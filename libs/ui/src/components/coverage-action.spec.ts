@@ -85,7 +85,9 @@ describe('coverage action wording', () => {
     });
 
     it('takes the sentence from the locale table', () => {
-        setLocale({ 'coverage.coveredText': 'Le {whole} couvre chaque {part}.' });
+        setLocale({
+            'coverage.coveredText': 'Le {whole} couvre chaque {part}.',
+        });
         expect(action(COVERED, OWN_WORDS).text).toBe(
             'Le banner couvre chaque portion.',
         );

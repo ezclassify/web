@@ -1047,8 +1047,8 @@ export abstract class ReadOnlyComponentBase
     /**
      * Whether this field shows a part: the host said so
      * ({@link ComponentOptions.holdsPart}) and the scheme has parts. Under a
-     * scheme with none the field is written as a whole, and a request that names
-     * the part role is the engine's to refuse.
+     * scheme with none the field is written as a whole, and a request that
+     * names the part role is the engine's to refuse.
      */
     protected holdsPartRole(): boolean {
         return !!this.options.holdsPart && schemeHasParts(this.scheme);

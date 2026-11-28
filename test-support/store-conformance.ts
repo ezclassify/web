@@ -103,7 +103,11 @@ export interface ConformanceEngine {
     ): ConformanceAggregateResult | Promise<ConformanceAggregateResult>;
     aggregateAssertions(
         assertionSets: Assertion[][],
-        options?: { outputFormat?: string; signal?: AbortSignal },
+        options?: {
+            outputFormat?: string;
+            context?: ProcessingContext;
+            signal?: AbortSignal;
+        },
     ): ConformanceAggregateResult | Promise<ConformanceAggregateResult>;
     /**
      * Scheme identity + scope configuration. The store reads `defaultScope` and
@@ -382,8 +386,8 @@ export function createPassThroughEngine(
 /**
  * Run the contract for a scheme with no parts: the engine's view says
  * `hasParts: false`, so the store rolls nothing up from a marking placed as a
- * part. The part keeps its own value and still reads in the part role, which
- * is what lets the engine's refusal reach the host.
+ * part. The part keeps its own value and still reads in the part role, which is
+ * what lets the engine's refusal reach the host.
  *
  * ```ts
  * runEzClassifyStoreNoPartsConformance((engine) => new MyStore(engine));

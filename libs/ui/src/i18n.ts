@@ -108,7 +108,8 @@ export const defaultLocale = {
     'coverage.uncoveredLabel':
         '{Whole} marking does not cover all {parts}; review suggested correction',
     'coverage.coveredText': 'The declared {whole} covers every {part}.',
-    'coverage.uncoveredLead': 'The declared {whole} does not cover the {parts}.',
+    'coverage.uncoveredLead':
+        'The declared {whole} does not cover the {parts}.',
     'coverage.missing': 'is missing {labels}',
     'coverage.excess': 'carries {labels} beyond what the {parts} allow',
     'coverage.reasonJoin': ' and ',

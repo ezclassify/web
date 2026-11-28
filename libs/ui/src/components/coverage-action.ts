@@ -270,9 +270,9 @@ async function apply(
 }
 
 /**
- * Say why the declared whole does not cover its parts: what it is missing,
- * what it carries beyond what the parts allow, or, when the engine named
- * neither, the marking the parts require.
+ * Say why the declared whole does not cover its parts: what it is missing, what
+ * it carries beyond what the parts allow, or, when the engine named neither,
+ * the marking the parts require.
  */
 function coverageText(
     report: CoverageReport,
@@ -311,8 +311,8 @@ function coverageText(
  * @param writable - Authorable whole field resolved by the partition index
  * @param current - Current authored whole marking
  * @param report - Engine coverage result for the parts against that whole
- * @param vocabulary - The scheme's vocabulary, for its own words for the
- *   whole and the part; absent, the generic words
+ * @param vocabulary - The scheme's vocabulary, for its own words for the whole
+ *   and the part; absent, the generic words
  */
 export function syncCoverageAction(
     ctx: FormsContext,
@@ -335,7 +335,10 @@ export function syncCoverageAction(
     if (!report || report.covered || !report.rendered) {
         states.delete(root);
         root.className = 'ez-coverage-action ez-coverage-action--quiet';
-        trigger.setAttribute('aria-label', fill('coverage.coveredLabel', words));
+        trigger.setAttribute(
+            'aria-label',
+            fill('coverage.coveredLabel', words),
+        );
         popover.hidden = true;
         popover.replaceChildren(
             Object.assign(writable.ownerDocument.createElement('span'), {
@@ -359,10 +362,7 @@ export function syncCoverageAction(
         root.classList.contains('ez-coverage-action--seen')
             ? 'ez-coverage-action ez-coverage-action--seen'
             : 'ez-coverage-action ez-coverage-action--unseen';
-    trigger.setAttribute(
-        'aria-label',
-        fill('coverage.uncoveredLabel', words),
-    );
+    trigger.setAttribute('aria-label', fill('coverage.uncoveredLabel', words));
 
     const text = writable.ownerDocument.createElement('span');
     text.className = 'ez-coverage-action__text';

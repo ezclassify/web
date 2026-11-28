@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
 import { connectDemoContext } from '../../../../test-support/demo-runtime';
 import { EzClassifyUI } from '../ezclassify-ui';
-import { MarkedInput } from './marked-input';
+import { ComponentBase } from './component-base';
 
 function wait(ms = 60): Promise<void> {
     return new Promise((r) => setTimeout(r, ms));
@@ -70,7 +70,10 @@ async function createContext(withParts: boolean) {
 }
 
 /** Exposes the part role helper of the field it extends. */
-class RoleProbe extends MarkedInput {
+class RoleProbe extends ComponentBase {
+    protected setup(): void {}
+    protected render(): void {}
+    destroy(): void {}
     role(): boolean {
         return this.holdsPartRole();
     }

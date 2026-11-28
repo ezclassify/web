@@ -41,6 +41,7 @@ describe('renderTagChips', () => {
                 },
                 defaultRenderFormat: 'default',
                 labelPresets: [],
+                hasParts: true,
                 concepts,
                 categories: [
                     category('level'),
@@ -137,6 +138,7 @@ describe('renderTagChips', () => {
                 },
                 defaultRenderFormat: 'default',
                 labelPresets: [],
+                hasParts: true,
                 concepts: [typed],
                 categories: [category('classified_by')],
                 formats: [

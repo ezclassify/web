@@ -45,6 +45,7 @@ function createProfile(): SchemePublicView {
         referenceSurfaceLabel: { singular: 'Handbook', plural: 'Handbooks' },
         defaultRenderFormat: 'portion',
         labelPresets: [],
+        hasParts: true,
         concepts: [
             {
                 id: 'U',
