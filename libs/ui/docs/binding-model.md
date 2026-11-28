@@ -388,6 +388,23 @@ another element needs an explicit `id`. An explicit `bound-to`, `facet-of`,
 registering another marking. The initial scan indexes identities before
 binding views, so a preview may precede its marking control in the document.
 
+### Schemes with no parts
+
+A scheme's public view says whether it has parts (`hasParts`). When it says
+`false`, nothing in the scheme is read as a part, and the ui follows the view
+and nothing else:
+
+- Marked fields offer no add-marking action and name no part format, and a
+  field's `holdsPart` option is ignored, so it is written as a whole.
+- The store rolls nothing up from the parts of a whole, and a part keeps only
+  its own value.
+- A host that still declares a part (`part-of`, a nested part, `role="part"`)
+  is not corrected by the ui. Its marking is read in the part role, and the
+  engine refuses that request; the refusal surfaces on the host like any other
+  engine error.
+
+A view that does not carry `hasParts` leaves parts available.
+
 ### 2.1 Collections
 
 `data-ezclassify-collection="<id>"` on a container declares a collection. The

@@ -4,6 +4,7 @@ import {
     runEzClassifyStoreConformance,
     runEzClassifyStoreBudgetConformance,
     runEzClassifyStoreSeedConformance,
+    runEzClassifyStoreNoPartsConformance,
 } from '../../../test-support/store-conformance';
 import {
     EMPTY_EZCLASSIFY_STATE,
@@ -50,6 +51,11 @@ runEzClassifyStoreBudgetConformance(
 );
 
 runEzClassifyStoreSeedConformance(
+    (engine) => new ReactEzClassifyStore(engine as EzClassifyStoreEngine),
+    { suiteName: 'ReactEzClassifyStore' },
+);
+
+runEzClassifyStoreNoPartsConformance(
     (engine) => new ReactEzClassifyStore(engine as EzClassifyStoreEngine),
     { suiteName: 'ReactEzClassifyStore' },
 );

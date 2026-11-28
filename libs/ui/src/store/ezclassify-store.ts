@@ -211,6 +211,13 @@ export interface EzClassifyStoreEngine {
      * through the lossy banner round-trip, so the store refuses to construct.
      */
     listCategories(schemeId?: string): EzClassifyStoreCategoryMeta[];
+    /**
+     * The scheme's public view, of which the store reads only `hasParts`.
+     * False means the scheme has no parts, so the store rolls no whole up from
+     * parts. Optional: an engine without it leaves parts available, and the
+     * engine's own refusal rejects a part read under a scheme with none.
+     */
+    getScheme?(schemeId?: string): { hasParts?: boolean };
 }
 
 /**

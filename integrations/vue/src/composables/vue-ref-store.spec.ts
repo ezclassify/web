@@ -12,6 +12,7 @@ import {
     runEzClassifyStoreConformance,
     runEzClassifyStoreBudgetConformance,
     runEzClassifyStoreSeedConformance,
+    runEzClassifyStoreNoPartsConformance,
 } from '../../../../test-support/store-conformance';
 import { VueRefStore } from './vue-ref-store';
 
@@ -44,6 +45,11 @@ runEzClassifyStoreBudgetConformance(
 );
 
 runEzClassifyStoreSeedConformance(
+    (engine) => new VueRefStore(engine as EzClassifyStoreEngine),
+    { suiteName: 'VueRefStore' },
+);
+
+runEzClassifyStoreNoPartsConformance(
     (engine) => new VueRefStore(engine as EzClassifyStoreEngine),
     { suiteName: 'VueRefStore' },
 );

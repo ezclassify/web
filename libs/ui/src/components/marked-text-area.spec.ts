@@ -89,7 +89,7 @@ function createProfile(): SchemePublicView {
 
 /**
  * Engine that follows the bare-render architecture: the part format returns "U"
- * (no parens); MTA wraps once via embedded_marking.template → "(U) ".
+ * (no parens); MTA wraps once via part.embedded template → "(U) ".
  */
 async function createBareFormatEngine(): Promise<LocalContextSchemeEngineAdapter> {
     return openContext(
@@ -136,12 +136,15 @@ async function createBareFormatEngine(): Promise<LocalContextSchemeEngineAdapter
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [
@@ -209,12 +212,15 @@ async function createTestEngine(): Promise<LocalContextSchemeEngineAdapter> {
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [
@@ -237,7 +243,7 @@ async function createTestEngine(): Promise<LocalContextSchemeEngineAdapter> {
 }
 
 /**
- * Same U/S vocabulary and embedded_marking template as `createTestEngine`, but
+ * Same U/S vocabulary and part.embedded template as `createTestEngine`, but
  * returns the raw `Context` (not narrowed to `.scheme`) so favorites tests can
  * mount MarkedTextArea directly via `.init()`: favorites config is a plain JS
  * function with no declarative `data-ezclassify-*` equivalent.
@@ -288,12 +294,15 @@ async function createTestContext() {
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [
@@ -696,7 +705,7 @@ describe('MarkedTextArea', () => {
 
     it('picker write-back wraps exactly once via embedded template (bare-format engine)', async () => {
         // Architecture rule: render formats return bare markings ("U", not "(U)").
-        // The embedded_marking template is the single wrapping authority. The
+        // The part.embedded template is the single wrapping authority. The
         // picker write-back applies the template once → "(U)", never "((U))".
         const engine = await createBareFormatEngine();
         root.innerHTML = `

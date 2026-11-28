@@ -51,12 +51,15 @@ async function createEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [

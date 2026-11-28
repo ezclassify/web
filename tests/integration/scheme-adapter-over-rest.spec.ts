@@ -38,14 +38,13 @@ import multiScopeSource from '../../libs/ui/test-fixtures/multi-scope-regression
 
 /**
  * What the annotated fixture adds to the multi-scope fixture. No built-in demo
- * scheme declares a definition, guidance and role-aware processing together, so
- * without this one the suite could not tell a wire that carries those optional
- * summary fields from one that drops them.
+ * scheme declares a definition and guidance together, so without this one the
+ * suite could not tell a wire that carries those optional summary fields from
+ * one that drops them.
  */
 const ANNOTATIONS = {
     definition: 'A district file marking, written once per file.',
     guidance: 'Mark the whole file first, then each part that differs.',
-    role_aware: true,
 } as const;
 
 /** The multi-scope fixture with {@link ANNOTATIONS} on its scheme. */

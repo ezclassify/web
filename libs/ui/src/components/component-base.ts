@@ -1621,7 +1621,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             this.formatId,
             this.options.scope,
             this.options.scopes,
-            !!this.options.holdsPart,
+            this.holdsPartRole(),
         );
     }
 

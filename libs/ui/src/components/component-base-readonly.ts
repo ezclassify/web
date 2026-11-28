@@ -28,6 +28,7 @@ import {
     type ValidateResult,
     type Warning,
 } from '@ezclassify/types';
+import { schemeHasParts } from '../scheme-parts';
 import {
     withStatedAssertions,
     withoutTakenFromWhole,
@@ -531,7 +532,7 @@ export abstract class ReadOnlyComponentBase
         this.schemeMeta = schemeMeta;
         this.formatId =
             options?.formatId ??
-            (options?.holdsPart
+            (this.holdsPartRole()
                 ? schemeMeta.defaultPartRenderFormat
                 : undefined) ??
             this.resolveDefaultFormatId(schemeMeta);
@@ -545,7 +546,7 @@ export abstract class ReadOnlyComponentBase
                 this.formatId = viewOutputOf(
                     schemeMeta,
                     listed,
-                    !!options?.holdsPart,
+                    this.holdsPartRole(),
                 );
             assertWritesScopes(
                 this.engine,
@@ -1044,6 +1045,16 @@ export abstract class ReadOnlyComponentBase
     }
 
     /**
+     * Whether this field shows a part: the host said so
+     * ({@link ComponentOptions.holdsPart}) and the scheme has parts. Under a
+     * scheme with none the field is written as a whole, and a request that names
+     * the part role is the engine's to refuse.
+     */
+    protected holdsPartRole(): boolean {
+        return !!this.options.holdsPart && schemeHasParts(this.scheme);
+    }
+
+    /**
      * Get the current processing context (resolved at call time for fresh whole
      * value).
      */
@@ -1410,7 +1421,7 @@ export abstract class ReadOnlyComponentBase
     protected writingField(): WritingField {
         return {
             formatId: this.formatId,
-            part: !!this.options.holdsPart,
+            part: this.holdsPartRole(),
             scopes: scopeSetOf(listedScopesOf(this.options), this.schemeMeta),
         };
     }

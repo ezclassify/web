@@ -82,6 +82,7 @@ import {
 } from './components/component-utils';
 import { HiddenAssertionField } from './components/hidden-assertion-field';
 import type { MarkedTextArea } from './components/marked-text-area';
+import { schemeHasParts } from './scheme-parts';
 import { EMPTY_VALUE } from './text-utils';
 import type {
     BucketScheme,
@@ -3861,6 +3862,18 @@ export class EzClassifyUI {
         const drawer = controller === 'context-reference';
         const resolved = drawer ? null : this.contextForMount(el);
         if (!drawer && !resolved) return;
+
+        // A scheme with no parts has nothing to edit as a part: a field that
+        // would show one is not mounted. The ui reads only `hasParts`.
+        if (
+            resolved &&
+            (holdsPart(el) ||
+                showsStandalonePart(el) ||
+                this.partOfMap.has(el) ||
+                wholeOfShownMarking(el)) &&
+            !schemeHasParts(schemeEngineOf(resolved, el).getScheme())
+        )
+            return;
 
         // Skip duplicates
         if (controller === 'tags') {

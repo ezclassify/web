@@ -66,9 +66,11 @@ async function settle(): Promise<void> {
  */
 const BRACKETED_SCHEME = (() => {
     const doc = structuredClone(SURFACES_SCHEME);
-    doc.scheme.embedded_marking = [
-        { pattern: '\\[(.+?)\\]', template: '[{marking}] ' },
-    ];
+    doc.scheme.part = {
+        ...doc.scheme.part,
+        embedded: [{ pattern: '\\[(.+?)\\]', template: '[{marking}] ' }],
+        required: true,
+    };
     return doc;
 })();
 

@@ -15,7 +15,7 @@
  * factory call site in each spec will stop compiling, which is the right
  * failure mode for a contract test.
  *
- * Four conformance functions are exported:
+ * Five conformance functions are exported:
  *
  * - `runEzClassifyStoreConformance`: core publish/subscribe/aggregate contract
  * - `runEzClassifyStoreBudgetConformance`: recompute-budget (aggregateAssertions
@@ -24,6 +24,8 @@
  *   contract
  * - `runEzClassifyStoreSeedConformance`: seeds and edits under a late-answering
  *   engine
+ * - `runEzClassifyStoreNoPartsConformance`: a scheme whose view says it has no
+ *   parts
  */
 import { describe, it, expect, vi } from 'vitest';
 import type {
@@ -117,6 +119,11 @@ export interface ConformanceEngine {
      * by `EzClassifyStore`, paired with {@link getSchemeMeta}.
      */
     listCategories(schemeId?: string): ConformanceCategoryMeta[];
+    /**
+     * The scheme's public view, of which the store reads only `hasParts`.
+     * Optional: an engine that omits it leaves parts available.
+     */
+    getScheme?(schemeId?: string): { hasParts?: boolean };
 }
 
 /**
@@ -231,7 +238,9 @@ const EMPTY_STATE_SHAPE: ConformanceState = {
  * assesses the string it returns, writes into `renders` only the outputs a
  * process call names, and refuses one it does not declare.
  */
-export function createPassThroughEngine(): ConformanceEngine {
+export function createPassThroughEngine(
+    options: { hasParts?: boolean } = {},
+): ConformanceEngine {
     const processed = (
         rendered: string,
         assertions: Assertion[],
@@ -364,7 +373,70 @@ export function createPassThroughEngine(): ConformanceEngine {
             // metadata to report.
             return [];
         },
+        getScheme(): { hasParts: boolean } {
+            return { hasParts: options.hasParts ?? true };
+        },
     };
+}
+
+/**
+ * Run the contract for a scheme with no parts: the engine's view says
+ * `hasParts: false`, so the store rolls nothing up from a marking placed as a
+ * part. The part keeps its own value and still reads in the part role, which
+ * is what lets the engine's refusal reach the host.
+ *
+ * ```ts
+ * runEzClassifyStoreNoPartsConformance((engine) => new MyStore(engine));
+ * ```
+ */
+export function runEzClassifyStoreNoPartsConformance(
+    factory: (engine: ConformanceEngine) => ConformanceStore,
+    options: { suiteName?: string } = {},
+): void {
+    const label = options.suiteName
+        ? `${options.suiteName}: scheme with no parts`
+        : 'EzClassifyStore: scheme with no parts';
+
+    describe(label, () => {
+        const flush = async () => {
+            for (let i = 0; i < 4; i++) await Promise.resolve();
+        };
+
+        function makeEngine(hasParts: boolean) {
+            const base = createPassThroughEngine({ hasParts });
+            const rollupContexts: Array<ProcessingContext | undefined> = [];
+            const aggregateAssertions: ConformanceEngine['aggregateAssertions'] =
+                (sets, options) => {
+                    rollupContexts.push(options?.context);
+                    return base.aggregateAssertions(sets, options);
+                };
+            return { engine: { ...base, aggregateAssertions }, rollupContexts };
+        }
+
+        it('rolls nothing up from the parts of a whole', async () => {
+            const { engine, rollupContexts } = makeEngine(false);
+            const store = factory(engine);
+            store.setPartOf('p1', 'doc');
+            await store.publishRendered('doc', 'tier:public');
+            await store.publishRendered('p1', 'tier:secret');
+            await flush();
+            expect(store.getWholeRollup('doc').rendered).toBe('');
+            expect(rollupContexts.some((c) => c?.role === 'part')).toBe(false);
+            expect(store.get('p1').rendered).toBe('tier:secret');
+        });
+
+        it('rolls the parts up when the scheme has them', async () => {
+            const { engine } = makeEngine(true);
+            const store = factory(engine);
+            store.setPartOf('p1', 'doc');
+            await store.publishRendered('doc', 'tier:public');
+            await store.publishRendered('p1', 'tier:secret');
+            await flush();
+            expect(store.getWholeRollup('doc').rendered).toContain(
+                'tier:secret',
+            );
+        });
+    });
 }
 
 /**

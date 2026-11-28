@@ -101,6 +101,19 @@ export const defaultLocale = {
     'aria.unprintedSuffix': ' (not shown in the marking)',
     'aria.unreadSuffix': ' (not recognized)',
     'aria.overallMarkingPrefix': 'Overall marking: ',
+
+    // {whole}, {parts} and {part} are the scheme's own words for its roles, or
+    // the generic words when it names none. {Whole} is {whole} capitalized.
+    'coverage.coveredLabel': '{Whole} marking covers all {parts}',
+    'coverage.uncoveredLabel':
+        '{Whole} marking does not cover all {parts}; review suggested correction',
+    'coverage.coveredText': 'The declared {whole} covers every {part}.',
+    'coverage.uncoveredLead': 'The declared {whole} does not cover the {parts}.',
+    'coverage.missing': 'is missing {labels}',
+    'coverage.excess': 'carries {labels} beyond what the {parts} allow',
+    'coverage.reasonJoin': ' and ',
+    'coverage.requiredMarking': 'The required marking is {rendered}.',
+    'coverage.source': '{whole}-over-{parts} coverage',
     'aria.favorites': 'Favorites',
 
     'tools.findings': 'Needs attention',

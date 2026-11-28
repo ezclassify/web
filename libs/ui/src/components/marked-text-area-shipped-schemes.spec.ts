@@ -92,9 +92,10 @@ const SELF_WRAPPED_LEVELS = {
                 message: 'Choose a protection level.',
             },
         ],
-        embedded_marking: [
-            { pattern: '\\(([^)]+)\\)', template: '({marking})' },
-        ],
+        part: {
+            embedded: [{ pattern: '\\(([^)]+)\\)', template: '({marking})' }],
+            required: true,
+        },
         parse: {},
         render: {
             default: 'default',

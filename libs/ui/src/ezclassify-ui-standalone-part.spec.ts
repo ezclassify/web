@@ -34,7 +34,7 @@ async function context() {
                     version: '1.0.0',
                     name: 'Standalone part',
                     description: 'Standalone part test fixture.',
-                    role_aware: true,
+                    part: { read_with_whole: true, required: false },
                     data: {
                         concepts: [
                             concept('LOW', 'level', 1),
@@ -135,10 +135,11 @@ async function twoFormatContext() {
                     version: '1.0.0',
                     name: 'Two formats',
                     description: 'Two formats test fixture.',
-                    role_aware: true,
-                    role_detection: {
-                        whole: { views: ['whole'] },
-                        part: { views: ['portion'] },
+                    whole: { read_in: ['whole'] },
+                    part: {
+                        read_in: ['portion'],
+                        read_with_whole: true,
+                        required: true,
                     },
                     data: {
                         concepts: [level],

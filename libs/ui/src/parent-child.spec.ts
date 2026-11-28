@@ -1017,7 +1017,7 @@ describe('parent-child integration via updateRollup', () => {
             .querySelector<HTMLButtonElement>('.ez-coverage-action__trigger')!
             .click();
         expect(correction!.textContent).toContain(
-            'The declared overall does not cover the parts. It carries CAN beyond what the parts allow.',
+            'The declared whole does not cover the parts. It carries CAN beyond what the parts allow.',
         );
         document.body.replaceChildren();
     });

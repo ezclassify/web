@@ -78,13 +78,14 @@ export const WHOLE_STAND_IN_SCHEME = {
         version: '1.0.0',
         name: 'Whole stand-in',
         description: 'A whole whose partners a part may stand in for.',
-        role_aware: true,
-        role_detection: {
-            whole: { views: ['banner'] },
-            part: { views: ['portion'] },
+        whole: { read_in: ['banner'] },
+        part: {
+            read_in: ['portion'],
+            embedded: [{ pattern: '\\((.+)\\)', template: '({marking}) ' }],
+            governs: 'until-next',
+            read_with_whole: true,
+            required: true,
         },
-        part_scope: 'until-next',
-        embedded_marking: [{ pattern: '\\((.+)\\)', template: '({marking}) ' }],
         data: {
             categories: [
                 {

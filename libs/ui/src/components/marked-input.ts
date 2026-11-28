@@ -1597,6 +1597,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
 
         if (!this.picker && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
             e.preventDefault();
+            if (!this.partsAvailable) return;
             void this.openPicker({ fromTyped: true });
             return;
         }

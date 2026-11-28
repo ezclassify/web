@@ -996,6 +996,7 @@ async function runPartitionCoverage(
             writable,
             bucket.parentRendered,
             actionReport,
+            bucket.scheme.getSchemeMeta().vocabulary,
         );
     }
 

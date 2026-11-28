@@ -3558,6 +3558,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             (e.ctrlKey || e.metaKey)
         ) {
             e.preventDefault();
+            if (!this.partsAvailable) return;
             const selStart = this.textarea.selectionStart;
             const selEnd = this.textarea.selectionEnd;
 

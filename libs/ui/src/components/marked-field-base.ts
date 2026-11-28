@@ -41,6 +41,7 @@ import { isMacPlatform } from './dom-helpers';
 import { takenFromWhole } from '../assertion-identity';
 import { renderViewRefused } from '../render-refusal';
 import { t } from '../i18n';
+import { schemeHasParts } from '../scheme-parts';
 import {
     markAttention,
     templateDelimiters,
@@ -222,6 +223,12 @@ export abstract class MarkedFieldBase<
     private undoAnnouncer: HTMLElement | null = null;
 
     protected embeddedStyle: EmbeddedMarkingStyle | null = null;
+    /**
+     * Whether the scheme declares parts, read in bindEngine. The field writes
+     * part marks, so under a scheme with none it offers no add action and names
+     * no part format.
+     */
+    protected partsAvailable = true;
     /** Resolved from the scheme in bindEngine; empty until then. */
     protected scanFormat = '';
     protected scanSeq = 0;
@@ -354,6 +361,7 @@ export abstract class MarkedFieldBase<
         this.schemeId = resolveProfile(resolvedEngine);
         const resolvedScheme = resolvedEngine.getScheme();
         this.scheme = resolvedScheme;
+        this.partsAvailable = schemeHasParts(resolvedScheme);
         this.embeddedStyle =
             (
                 resolvedScheme as unknown as {
@@ -589,36 +597,39 @@ export abstract class MarkedFieldBase<
      * field's text layers reserve the room it takes.
      */
     protected appendFooter(): void {
-        const footer = document.createElement('div');
-        footer.className = `ez-marked-field-footer ${this.classNames.footer}`;
-        // The desktop action doubles as a visible shortcut reminder. Phones
-        // use the interactive marking or inline Add action.
-        const touchAdd = document.createElement('button');
-        touchAdd.type = 'button';
-        touchAdd.className = this.classNames.touchAdd;
-        const label = t(this.markingActionKey);
-        const shortcut = isMacPlatform() ? '⌘+Enter' : 'Ctrl+Enter';
-        const keycap = document.createElement('kbd');
-        keycap.className = 'ez-marked-field-shortcut';
-        keycap.setAttribute('aria-hidden', 'true');
-        keycap.textContent = shortcut;
-        // No aria-label: the keycap is aria-hidden, so the name comes from the
-        // visible label text and always contains it (WCAG 2.5.3, axe
-        // label-content-name-mismatch). An aria-label here would have to
-        // repeat the keycap to match what sighted users read.
-        touchAdd.append(keycap, document.createTextNode(` ${label}`));
-        touchAdd.title = `${label} (${shortcut})`;
-        touchAdd.setAttribute(
-            'aria-keyshortcuts',
-            isMacPlatform() ? 'Meta+Enter' : 'Control+Enter',
-        );
-        touchAdd.addEventListener('click', (e) => {
-            e.preventDefault();
-            this.triggerAddMarking();
-        });
-        footer.appendChild(touchAdd);
+        // Adding a mark adds a part: a scheme with none offers no action.
+        if (this.partsAvailable) {
+            const footer = document.createElement('div');
+            footer.className = `ez-marked-field-footer ${this.classNames.footer}`;
+            // The desktop action doubles as a visible shortcut reminder. Phones
+            // use the interactive marking or inline Add action.
+            const touchAdd = document.createElement('button');
+            touchAdd.type = 'button';
+            touchAdd.className = this.classNames.touchAdd;
+            const label = t(this.markingActionKey);
+            const shortcut = isMacPlatform() ? '⌘+Enter' : 'Ctrl+Enter';
+            const keycap = document.createElement('kbd');
+            keycap.className = 'ez-marked-field-shortcut';
+            keycap.setAttribute('aria-hidden', 'true');
+            keycap.textContent = shortcut;
+            // No aria-label: the keycap is aria-hidden, so the name comes from the
+            // visible label text and always contains it (WCAG 2.5.3, axe
+            // label-content-name-mismatch). An aria-label here would have to
+            // repeat the keycap to match what sighted users read.
+            touchAdd.append(keycap, document.createTextNode(` ${label}`));
+            touchAdd.title = `${label} (${shortcut})`;
+            touchAdd.setAttribute(
+                'aria-keyshortcuts',
+                isMacPlatform() ? 'Meta+Enter' : 'Control+Enter',
+            );
+            touchAdd.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.triggerAddMarking();
+            });
+            footer.appendChild(touchAdd);
 
-        this.wrap.appendChild(footer);
+            this.wrap.appendChild(footer);
+        }
 
         // Last in the wrap, so Tab reaches the field, its fixes and the action
         // before the chrome.
@@ -779,7 +790,7 @@ export abstract class MarkedFieldBase<
                 meta,
                 field: {
                     formatId: this.scanFormat,
-                    part: true,
+                    part: this.partsAvailable,
                     scopes: scopeSetOf(listedScopesOf(this.options), meta),
                 },
             };
@@ -829,6 +840,7 @@ export abstract class MarkedFieldBase<
      * @returns The format id, or undefined when the scheme declares none
      */
     protected pickPartFormat(): string | undefined {
+        if (!this.partsAvailable) return undefined;
         return this.engine.getSchemeMeta().defaultPartRenderFormat ?? undefined;
     }
 
@@ -1513,6 +1525,7 @@ export abstract class MarkedFieldBase<
     private phoneAddAction?: () => void;
 
     protected setPhoneAddAction(add?: () => void): void {
+        if (!this.partsAvailable) add = undefined;
         this.phoneAddAction = add;
         if (this.phoneAddButton) this.phoneAddButton.hidden = !add;
     }

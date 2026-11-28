@@ -40,6 +40,7 @@
  */
 
 import { acceptedValue, judgedAsHeld, keepsSource } from '../loaded-value';
+import { schemeHasParts } from '../scheme-parts';
 import type {
     Assertion,
     ProcessingContext,
@@ -2984,6 +2985,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return byBucket.size === 0 ? EMPTY_EZCLASSIFY_AGGREGATE : { byBucket };
     }
 
+    /** Whether the scheme a bucket reads declares parts (see `getScheme`). */
+    private bucketHasParts(key: BucketKey): boolean {
+        try {
+            return schemeHasParts(this.resolveBucket(key).engine.getScheme?.());
+        } catch {
+            return true;
+        }
+    }
+
     /** Roll up the parts of one whole, read against the whole's value. */
     private async recomputeWholeRollup(wholeId: string): Promise<void> {
         if (this.destroyed) return;
@@ -3001,7 +3011,11 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         this.wholeRollupAborts.set(wholeId, controller);
         const bucket = this.wholeBucketKey(wholeId);
         const { sets, mismatched } = this.gatherContributors(wholeId, bucket);
-        const next = await (bucket === undefined || sets.length === 0
+        // A scheme with no parts has nothing to roll up from them. Each part's
+        // own read still carries the part role, and the engine refuses it.
+        const next = await (bucket === undefined ||
+        sets.length === 0 ||
+        !this.bucketHasParts(bucket)
             ? EMPTY_EZCLASSIFY_STATE
             : this.rollupResult(
                   this.resolveBucket(bucket),

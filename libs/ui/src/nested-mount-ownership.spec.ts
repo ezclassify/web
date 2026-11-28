@@ -44,9 +44,15 @@ async function newMarkedEngine() {
                 ...document,
                 scheme: {
                     ...document.scheme,
-                    embedded_marking: [
-                        { pattern: '\\(([^)]+)\\)', template: '({marking}) ' },
-                    ],
+                    part: {
+                        embedded: [
+                            {
+                                pattern: '\\(([^)]+)\\)',
+                                template: '({marking}) ',
+                            },
+                        ],
+                        required: true,
+                    },
                 },
             },
         },

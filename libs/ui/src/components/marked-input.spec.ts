@@ -44,7 +44,7 @@ function wait(ms = 50): Promise<void> {
 
 /**
  * Engine that uses the correct bare-render architecture: the part format
- * returns "U" (no wrapping parens); MI applies the embedded_marking template to
+ * returns "U" (no wrapping parens); MI applies the part.embedded template to
  * produce "(U) " exactly once. The template is a parameter so specs can cover
  * schemes that declare no trailing space (e.g. "({marking})").
  */
@@ -96,9 +96,10 @@ async function createBareEngineWithTemplate(
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            { pattern: '\\(([^)]+)\\)', template },
-                        ],
+                        part: {
+                            embedded: [{ pattern: '\\(([^)]+)\\)', template }],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [
@@ -171,12 +172,15 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [
@@ -199,7 +203,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
 }
 
 /**
- * Same S/U vocabulary and embedded_marking template as `createTestEngine`, but
+ * Same S/U vocabulary and part.embedded template as `createTestEngine`, but
  * returns the raw `Context` (not narrowed to `.scheme`) so favorites tests can
  * mount MarkedInput directly via `.init()`: favorites config is a plain JS
  * function with no declarative `data-ezclassify-*` equivalent.
@@ -248,9 +252,15 @@ async function createTestContext() {
                         ],
                     },
                     rules: [],
-                    embedded_marking: [
-                        { pattern: '\\(([^)]+)\\)', template: '({marking}) ' },
-                    ],
+                    part: {
+                        embedded: [
+                            {
+                                pattern: '\\(([^)]+)\\)',
+                                template: '({marking}) ',
+                            },
+                        ],
+                        required: true,
+                    },
                     render: {
                         default: 'portion',
                         formats: [
@@ -348,12 +358,15 @@ async function createMultiCategoryEngine(): Promise<RemoteContextSchemeEngineAda
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'long',
                             formats: [
@@ -1844,7 +1857,7 @@ describe('MarkedInput', () => {
 
     it('setAssertions wraps exactly once via embedded template (bare-format engine)', async () => {
         // Architecture rule: render formats return bare markings ("S", not "(S)").
-        // The embedded_marking template is the single authority that adds the ()
+        // The part.embedded template is the single authority that adds the ()
         // wrapper. setAssertions should produce "(S) title text", never "((S))".
         const engine = await createBareFormatEngine();
         root.innerHTML = `

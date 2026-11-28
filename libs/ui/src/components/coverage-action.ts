@@ -1,4 +1,9 @@
-import type { CoverageReport } from '@ezclassify/types';
+import {
+    roleNoun,
+    type CoverageReport,
+    type Vocabulary,
+} from '@ezclassify/types';
+import { t } from '../i18n';
 import type { FormsContext } from '../forms/types';
 import { adoptStylesOnce } from '../styles/adopt';
 import coverageActionCss from './coverage-action.css?inline';
@@ -8,6 +13,24 @@ interface CoverageActionState {
     current: string;
     groupId: string;
     signature: string;
+}
+
+/** The words a scheme uses for its roles, filled into the coverage messages. */
+function roleWords(vocabulary: Vocabulary | null | undefined) {
+    const whole = roleNoun(vocabulary, 'whole');
+    return {
+        whole,
+        Whole: `${whole.charAt(0).toUpperCase()}${whole.slice(1)}`,
+        part: roleNoun(vocabulary, 'part'),
+        parts: roleNoun(vocabulary, 'part', 2),
+    };
+}
+
+/** Fill `{name}` slots in a translated message. */
+function fill(key: string, values: Record<string, string>): string {
+    return t(key).replace(/\{(\w+)\}/g, (slot, name: string) =>
+        Object.hasOwn(values, name) ? values[name] : slot,
+    );
 }
 
 const states = new WeakMap<HTMLElement, CoverageActionState>();
@@ -140,6 +163,7 @@ function mount(
     ctx: FormsContext,
     writable: HTMLElement,
     wholeId: string,
+    vocabulary: Vocabulary | null | undefined,
 ): HTMLElement {
     const mounted = mounts.get(writable);
     if (mounted?.isConnected) return mounted;
@@ -168,7 +192,10 @@ function mount(
     const trigger = writable.ownerDocument.createElement('button');
     trigger.type = 'button';
     trigger.className = 'ez-coverage-action__trigger';
-    trigger.setAttribute('aria-label', 'Overall marking covers all parts');
+    trigger.setAttribute(
+        'aria-label',
+        fill('coverage.coveredLabel', roleWords(vocabulary)),
+    );
     trigger.setAttribute('aria-expanded', 'false');
     trigger.innerHTML =
         glyph() +
@@ -243,23 +270,36 @@ async function apply(
 }
 
 /**
- * Say why the declared overall does not cover its parts: what it is missing,
+ * Say why the declared whole does not cover its parts: what it is missing,
  * what it carries beyond what the parts allow, or, when the engine named
  * neither, the marking the parts require.
  */
-function coverageText(report: CoverageReport): string {
+function coverageText(
+    report: CoverageReport,
+    vocabulary: Vocabulary | null | undefined,
+): string {
+    const words = roleWords(vocabulary);
     const reasons: string[] = [];
     if (report.missingLabels.length > 0) {
-        reasons.push(`is missing ${report.missingLabels.join(', ')}`);
+        reasons.push(
+            fill('coverage.missing', {
+                ...words,
+                labels: report.missingLabels.join(', '),
+            }),
+        );
     }
     if (report.excessLabels.length > 0) {
         reasons.push(
-            `carries ${report.excessLabels.join(', ')} beyond what the parts allow`,
+            fill('coverage.excess', {
+                ...words,
+                labels: report.excessLabels.join(', '),
+            }),
         );
     }
+    const lead = fill('coverage.uncoveredLead', words);
     return reasons.length > 0
-        ? `The declared overall does not cover the parts. It ${reasons.join(' and ')}.`
-        : `The declared overall does not cover the parts. The required marking is ${report.rendered}.`;
+        ? `${lead} It ${reasons.join(t('coverage.reasonJoin'))}.`
+        : `${lead} ${fill('coverage.requiredMarking', { rendered: report.rendered })}`;
 }
 
 /**
@@ -271,6 +311,8 @@ function coverageText(report: CoverageReport): string {
  * @param writable - Authorable whole field resolved by the partition index
  * @param current - Current authored whole marking
  * @param report - Engine coverage result for the parts against that whole
+ * @param vocabulary - The scheme's vocabulary, for its own words for the
+ *   whole and the part; absent, the generic words
  */
 export function syncCoverageAction(
     ctx: FormsContext,
@@ -278,9 +320,11 @@ export function syncCoverageAction(
     writable: HTMLElement | null,
     current: string,
     report: CoverageReport | null,
+    vocabulary?: Vocabulary | null,
 ): void {
     if (!writable) return;
-    const root = mount(ctx, writable, groupId);
+    const root = mount(ctx, writable, groupId, vocabulary);
+    const words = roleWords(vocabulary);
     const trigger = root.querySelector<HTMLButtonElement>(
         '.ez-coverage-action__trigger',
     )!;
@@ -291,12 +335,12 @@ export function syncCoverageAction(
     if (!report || report.covered || !report.rendered) {
         states.delete(root);
         root.className = 'ez-coverage-action ez-coverage-action--quiet';
-        trigger.setAttribute('aria-label', 'Overall marking covers all parts');
+        trigger.setAttribute('aria-label', fill('coverage.coveredLabel', words));
         popover.hidden = true;
         popover.replaceChildren(
             Object.assign(writable.ownerDocument.createElement('span'), {
                 className: 'ez-coverage-action__text',
-                textContent: 'The declared overall covers every part.',
+                textContent: fill('coverage.coveredText', words),
             }),
         );
         return;
@@ -317,15 +361,15 @@ export function syncCoverageAction(
             : 'ez-coverage-action ez-coverage-action--unseen';
     trigger.setAttribute(
         'aria-label',
-        'Overall marking does not cover all parts; review suggested correction',
+        fill('coverage.uncoveredLabel', words),
     );
 
     const text = writable.ownerDocument.createElement('span');
     text.className = 'ez-coverage-action__text';
-    text.textContent = coverageText(report);
+    text.textContent = coverageText(report, vocabulary);
     const source = writable.ownerDocument.createElement('span');
     source.className = 'ez-coverage-action__source';
-    source.textContent = 'whole-over-parts coverage';
+    source.textContent = fill('coverage.source', words);
     const button = writable.ownerDocument.createElement('button');
     button.type = 'button';
     button.className = 'ez-coverage-action__apply';
