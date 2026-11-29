@@ -1017,7 +1017,7 @@ describe('parent-child integration via updateRollup', () => {
             .querySelector<HTMLButtonElement>('.ez-coverage-action__trigger')!
             .click();
         expect(correction!.textContent).toContain(
-            'The declared whole does not cover the parts. It carries CAN beyond what the parts allow.',
+            'The declared banner does not cover the portions. It carries CAN beyond what the portions allow.',
         );
         document.body.replaceChildren();
     });
@@ -1066,7 +1066,7 @@ describe('parent-child integration via updateRollup', () => {
             .querySelector<HTMLButtonElement>('.ez-coverage-action__trigger')!
             .click();
         expect(correction!.textContent).toContain(
-            'It is missing NOFORN and carries REL TO, USA, CAN, GBR beyond what the parts allow.',
+            'It is missing NOFORN and carries REL TO, USA, CAN, GBR beyond what the portions allow.',
         );
         document.body.replaceChildren();
     });
