@@ -68,6 +68,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "Field Family Teardown Test test fixture.",
+                "hasParts": false,
                 "id": "field-family-teardown-test",
                 "name": "Field Family Teardown Test",
                 "referenceSurfaceLabel": {

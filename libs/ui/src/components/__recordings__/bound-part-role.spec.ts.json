@@ -2,57 +2,56 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0764a78c51e4fc7a812bae8ec4a3d878098667f794cb44af0c93f0344312b96b": {
-            "body": {
-                "contextId": "sbx-a37c46dd28ecfa17a2c700d4d5fd7c805c70904b46e4f6edc2ef1371942b4c85"
-            },
-            "method": "PUT",
+        "0362e28c11759677414100b1bc0fa86d3401c43c1572ddd3b75949f5e0bf5fb9": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "handling",
+                    "label": "Handling",
+                    "position": 2,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false
+                },
+                {
+                    "id": "partners",
+                    "label": "Partners",
+                    "position": 3,
+                    "required": false,
+                    "rollup": "intersection",
+                    "single": false
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
             "statusCode": 200
         },
-        "17e1cb25ba9fe9f09444f1c57e90b24104497022cf04aec15b60642d8af61362": {
+        "2d92c4e579f1c29cc2b4fef6b2d8df1ef47aea927c500404576fa6553a284b59": {
             "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "bound-part-role",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "bound-part-role",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+                "defaultRenderFormat": "default",
+                "description": "Bound part role test fixture.",
+                "hasParts": true,
+                "id": "bound-part-role",
+                "name": "Bound part role",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
+                "roleAware": true,
+                "version": "1.0.0"
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
-        "2552f707570223dda2e65fbb326e67a6ca4a225aeb6c8783bad24439db1ebc4b": {
+        "393869b57dc6d14b93542db4e39396592c282a85aae4a88a58a1b19a579ee2c2": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -73,7 +72,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
@@ -82,22 +81,10 @@
                             "source": "parse"
                         }
                     ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" },
-                            { "categoryId": "handling", "conceptId": "HOLD" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
                     "errors": [],
-                    "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//HOLD",
-                    "renders": {},
                     "valid": true,
                     "warnings": [
                         {
@@ -112,75 +99,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "33f556c45d9909883246fff8485b9f35fff42cc698113ec861cb93efeb378112": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "LOW",
-                    "name": "LOW",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "LOW" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["handling"],
-                    "id": "HOLD",
-                    "name": "HOLD",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "HOLD" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["partners"],
-                    "id": "ALPHA",
-                    "name": "ALPHA",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "ALPHA" }
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "452eab890daa52e375bac0ac452676102de987f5dc8abe9dd4147b78cf9af47f": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "handling", "partners"],
-                    "categorySeparators": {
-                        "handling": "/",
-                        "level": "/",
-                        "partners": ", "
-                    },
-                    "categoryViews": {
-                        "handling": "default",
-                        "level": "default",
-                        "partners": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "handling": "//", "partners": "//" },
-                    "surface": "marking"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "5bc2654f6897b7d8586229d7b46d549fd88c82bc60fd5da23840b06812547cdd": {
-            "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "705d863e7f51a2d29446c485328b62c7e2654b7126f74d73cc025655538c1c01": {
+        "461b0a48a8f53ce82dbd411f7d1b137b01b984b1d05d5fb2244f04534264ae23": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -238,94 +157,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "833ecf45362dc9dadab72e8256e25c16c9660416ca69b4cbb19709d6d5f7e670": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "bound-part-role",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "bound-part-role",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "HOLD",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "LOW//HOLD",
-                    "valid": true,
-                    "warnings": [
-                        {
-                            "kind": "notice",
-                            "message": "Unable to compare with whole: none given.",
-                            "ruleId": "_whole_unverified"
-                        }
-                    ]
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "91687c18ce872774383431e336a48d04e1b4218e36ab487d4d20ab4e5c56b1ba": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "description": "Bound part role test fixture.",
-                "id": "bound-part-role",
-                "name": "Bound part role",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": true,
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "9ed71c038850c6cd88575a9052f5ac5e7e26bb4185cf17552b1faf5e5bbdea8b": {
-            "body": {
-                "id": "bound-part-role",
-                "scheme": {
-                    "id": "bound-part-role",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "bound-part-role",
-                        "roles": ["primary"],
-                        "selector": "bound-part-role",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "be27e5e7c38ab598a3e43a5419d6829dc457276473c0ca65a0b1cb1f3b0a8cb8": {
+        "46b646151c59154645dca4f226b11a2ceaec2d8cab20bf20ac469c343e194aaf": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -392,35 +224,151 @@
             "method": "POST",
             "statusCode": 200
         },
-        "cf87545a9e62f33fca3aefb31541632349ef7d005da8c596e2be4b20f04563e0": {
+        "540b4534a2d23193bff64f3ef943fb83a39de9434493d31223c3adccc780f92a": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "55ee2109e3cb04a1b82734bb12a46350c41cbd9998b8f17ec78b9d4d10e894ce": {
             "body": [
                 {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "handling",
-                    "label": "Handling",
-                    "position": 2,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
-                },
-                {
-                    "id": "partners",
-                    "label": "Partners",
-                    "position": 3,
-                    "required": false,
-                    "rollup": "intersection",
-                    "single": false
+                    "categoryOrder": ["level", "handling", "partners"],
+                    "categorySeparators": {
+                        "handling": "/",
+                        "level": "/",
+                        "partners": ", "
+                    },
+                    "categoryViews": {
+                        "handling": "default",
+                        "level": "default",
+                        "partners": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "handling": "//", "partners": "//" },
+                    "surface": "marking"
                 }
             ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
+            "statusCode": 200
+        },
+        "6646ce85ff9ecfbe4c17e39bf4f7309881ce3148463bb12dd9bd79db9b858202": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "bound-part-role",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "bound-part-role",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "HOLD" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW//HOLD",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": [
+                        {
+                            "kind": "notice",
+                            "message": "Unable to compare with whole: none given.",
+                            "ruleId": "_whole_unverified"
+                        }
+                    ]
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "743449138b5557836d9e814db795be697a67bc9138e43cfd2455f2bfe5fa83fa": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "8355b6ef1101592d0364ac570ef407cb2be8a463c3cd68bf04c5e84b7ecb3f46": {
+            "body": {
+                "contextId": "sbx-6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "c0f86effe23c2207545fd306e6fcede044e90173f4925cca8e9b5093230f18e8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "bound-part-role",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "bound-part-role",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
             "statusCode": 200
         },
         "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
@@ -435,8 +383,61 @@
             "method": "GET",
             "statusCode": 200
         },
-        "e22921e88eca4329a64a6cc8acfe6448dc73abb9f3831e596828dbddd54a84ea": {
-            "body": [],
+        "e386b61b87b38f56a5166591a7bb978187856f522d2f3728882b48085aa5ac3f": {
+            "body": {
+                "id": "bound-part-role",
+                "scheme": {
+                    "id": "bound-part-role",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "bound-part-role",
+                        "roles": ["primary"],
+                        "selector": "bound-part-role",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "ff5f0125dd0fb895bd9b621719599c299ef2fff1f09bce19cdada349f707c8e6": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "LOW",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["handling"],
+                    "id": "HOLD",
+                    "name": "HOLD",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "HOLD" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["partners"],
+                    "id": "ALPHA",
+                    "name": "ALPHA",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "ALPHA" }
+                }
+            ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200

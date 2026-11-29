@@ -2,7 +2,267 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0c8582601c1501a43511ab5ea00ea56bc08814ed64d33454f8a4ef546c8081e2": {
+        "00e68a1511832340138105c524c153c4d029e256a9c0de0db2166a2fa984737c": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "sharing",
+                    "label": "Sharing",
+                    "required": false,
+                    "rollup": "first",
+                    "single": true
+                },
+                {
+                    "id": "keep",
+                    "label": "Keep for",
+                    "required": false,
+                    "rollup": "max",
+                    "scopes": ["retention"],
+                    "single": true
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "03d08ea9441194111b9de3c9d47c08182a240fd145081bc90f2a069989422e64": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CONFIDENTIAL",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "04f480d3576bfad965c04746457858f098a2641fff847934835eec20a09ba6f7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            },
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CONFIDENTIAL // KEEP 7 YEARS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0841d4020898c2031381033d826dd100d340e7bcf2cdcf5d1ae5a539d7d87ae8": {
+            "body": {
+                "contextId": "sbx-e880248a46af81d6963ddcfd725663b70a1a05120391bbc80e776cae566184a4"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "0b039152b3b53f42374460aabaa4472a6b54d8f05611b946f35c5dbd3d428eff": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "15d1b7a904b0703a71ffb800477db8eb879ea65b97857795b3e85de22f24e8cf": {
+            "body": [
+                { "id": "sensitivity", "label": "Sensitivity" },
+                { "id": "retention", "label": "Retention" }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "19c518e7a946b2ceb5cb7f98da9ff9d6aa327ee0f0cc295f6a1e92142bc8ef7d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "KEEP 7 YEARS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2298e9229615f2b4b6bf032f4b7d5be0eb0f6bd37fb67fe0339c5b647f42ede9": {
             "body": [
                 {
                     "categoryOrder": ["level"],
@@ -71,109 +331,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "12378fe9b9a2410a8e9730f76dd517a9d544216136d19980491d66a15d5da6c9": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "constraintId": "_required-category:level",
-                            "message": "Level is required."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "KEEP 7 YEARS",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "1f1f46a6a72e42fc8cee9f6f0087ad049c35f98b371921c3193af352ef547c3a": {
-            "body": [
-                { "id": "sensitivity", "label": "Sensitivity" },
-                { "id": "retention", "label": "Retention" }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "223885564908c9a6d64ce295e6d211416921167071d38888c0b7e564ba3d992e": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            },
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "result": "CONFIDENTIAL // KEEP 7 YEARS"
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "233244459ab56c07063c9594b76207dd9a41c3923bcab62c628af2a500c4f515": {
+        "383eb84ca4156fd69f3d734028ce818ecc5a946415a3f145593dbae4235106cd": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -235,132 +393,14 @@
             "method": "POST",
             "statusCode": 200
         },
-        "2f34b897eca910a5a5acc0f1c207ed8fd9af45299360d381381fc60f1da2238c": {
+        "3988d2f07a4fb04bc7606e562d7d2821bb8ae80925ad8169a2da673457126ca9": {
             "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
-                    "valid": true,
-                    "warnings": []
-                }
+                "contextId": "sbx-c5e12332669cf00bd6d179a1e51c95d7eef7239afe41c83cc54286a95b5af597"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "method": "PUT",
             "statusCode": 200
         },
-        "3a06a2136b512f55d6fc12e178b4b9df9c1feb36972bac755a4955ef34685424": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "sharing",
-                    "label": "Sharing",
-                    "required": false,
-                    "rollup": "first",
-                    "single": true
-                },
-                {
-                    "id": "keep",
-                    "label": "Keep for",
-                    "required": false,
-                    "rollup": "max",
-                    "scopes": ["retention"],
-                    "single": true
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "3ab5dbe176b168ff674b1c2fc966e0cdc4c42bdb57acd700679806e1c36ec51d": {
-            "body": [
-                {
-                    "categoryOrder": ["level"],
-                    "defaultFor": ["part"],
-                    "id": "sensitivity/short",
-                    "mode": "inline",
-                    "outputView": "short",
-                    "role": "part",
-                    "surface": "sensitivity",
-                    "view": "abbreviated"
-                },
-                {
-                    "categoryOrder": ["level", "sharing"],
-                    "categoryViews": {
-                        "level": "default",
-                        "sharing": "default"
-                    },
-                    "defaultFor": ["whole"],
-                    "id": "sensitivity/full",
-                    "mode": "inline",
-                    "outputView": "full",
-                    "role": "whole",
-                    "separator": " // ",
-                    "separatorBefore": { "sharing": " // " },
-                    "surface": "sensitivity"
-                },
-                {
-                    "categoryOrder": ["level", "sharing"],
-                    "categoryViews": {
-                        "level": "default",
-                        "sharing": "default"
-                    },
-                    "defaultFor": [],
-                    "id": "sensitivity/xml",
-                    "mode": "block",
-                    "outputView": "xml",
-                    "surface": "sensitivity",
-                    "syntax": { "type": "xml-attributes" }
-                },
-                {
-                    "categoryOrder": ["keep"],
-                    "categoryViews": { "keep": "default" },
-                    "defaultFor": ["whole", "part"],
-                    "id": "retention/block",
-                    "mode": "block",
-                    "outputView": "block",
-                    "surface": "retention"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "3b865093ca523eaa78e84a37e606d5d35a3164c8fb6ea37254404334ab586b2b": {
+        "398e2aad535ab9b271739e140982d1484785c604c49202d13053669bb6b4abdf": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -375,43 +415,20 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
                     "assessment": {
                         "collapsed": [],
                         "conflicts": [],
                         "emitted": [
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "omitted": [
                             {
                                 "categoryId": "level",
                                 "conceptId": "CONFIDENTIAL"
-                            }
+                            },
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
                         ],
+                        "omitted": [],
                         "unrepresentable": []
                     },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "KEEP 7 YEARS",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
+                    "result": "CONFIDENTIAL // KEEP 7 YEARS"
                 }
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
@@ -482,99 +499,31 @@
             "method": "POST",
             "statusCode": 200
         },
-        "3e498511a36e05e642371857ee21c13cfcdbe9e99e9bad078cbb002495d23b1c": {
-            "body": {
-                "contextId": "sbx-fcc5e3711e9b70a7bc70acf3de7afadc4c7bfe9962e686d571c974b02dc58d3a"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "3f0d07b673d2de815892c1d660b432435397d72dd0e873716b2727281752e100": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+        "451a8624eb179ae23a6fadecf8a69a65e2a9150e80d479bd94895fa2e2c103ab": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "40ad769c5c2ffb882a5561f2b37153b6a769b83c3c411227545533e12c8eb8b4": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+                {
+                    "id": "sharing",
+                    "label": "Sharing",
+                    "required": false,
+                    "rollup": "first",
+                    "single": true
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
-                    "valid": true,
-                    "warnings": []
+                {
+                    "id": "keep",
+                    "label": "Keep for",
+                    "required": false,
+                    "rollup": "max",
+                    "scopes": ["sensitivity", "retention"],
+                    "single": true
                 }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "478cfa84cfef322450980693daf5d8d4d4a57d51d7bb32783086f4ec28e84094": {
-            "body": [],
+            ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
@@ -633,34 +582,42 @@
             "method": "POST",
             "statusCode": 200
         },
-        "50a29d44c7a184ddf0fffa3d9e982c24793ec6ddc09f0843068f790f12a167f1": {
+        "515731f53ecbfe1bd7b04956b36859d53252633205a86e4dd5f0997398a8a934": {
             "body": {
-                "contextFormats": {
-                    "part": ["short_line", "short_shared_line"],
-                    "whole": ["full_line", "full_line_2019"]
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
                 },
-                "defaultPartRenderFormat": "sensitivity/short",
-                "defaultRenderFormat": "sensitivity/full",
-                "defaultScope": "sensitivity",
-                "defaultWholeRenderFormat": "sensitivity/full",
-                "description": "Surfaces test fixture.",
-                "embeddedMarking": [
-                    { "pattern": "\\((.+)\\)", "template": "({marking}) " }
-                ],
-                "id": "surfaces",
-                "name": "Surfaces",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            },
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "result": "CONFIDENTIAL // KEEP 7 YEARS"
+                }
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
+            "method": "POST",
             "statusCode": 200
         },
-        "54f2325b407f86db0649a095c79470fe2ba29b6e8c6e735cdd50f3f8c39283a3": {
+        "52886603f85efb1dae394f533d881c62e997292ebf1a2663892f94bb1b3e0c4f": {
             "body": {
                 "id": "surfaces",
                 "scheme": {
@@ -730,7 +687,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "5b4abec753f84ecf5b72ad0b58aa82b755c11d28b0ca87adabba5cd88fd9975a": {
+        "5956765efc48eaa4edb15b83df9a1a41c6d2caaee96839ce78b1dcdbe05bf724": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -758,64 +715,6 @@
                             "conceptId": "KEEP_7Y",
                             "confidence": "certain",
                             "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            }
-                        ],
-                        "omitted": [
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CONF",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "5b93f8a72bca64c6f3cd223de1113b3a5891fb2ac527076501c3e3dfa53b6b3f": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "user"
                         }
                     ],
                     "assessment": {
@@ -835,6 +734,11 @@
                     "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
                     "rendered": "CONFIDENTIAL // KEEP 7 YEARS",
                     "renders": {},
                     "valid": true,
@@ -883,6 +787,157 @@
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5cf363b75b850be8085f6a9e2278dd1091622fae9bbd66759060ac3c9984c04c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            },
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "result": "CONFIDENTIAL // KEEP 7 YEARS"
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5ed9e746560ec01884c42ea37756ea20b353b45a5f225651c363b0df6e4c9b74": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "constraintId": "_required-category:level",
+                            "message": "Level is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "KEEP 7 YEARS",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5fea78e7505262bce38c013c22b38a4bab422d8822cb09180e731f1e474cd489": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "KEEP 7 YEARS",
                     "renders": {},
                     "valid": true,
                     "warnings": []
@@ -977,94 +1032,50 @@
             "method": "POST",
             "statusCode": 200
         },
-        "67b0822eda53e65352d9a40be375c351b914f236933f12fa230fba909412af40": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "6cdd7dc96875a0f82f4c98e4553efbb1bbc23f9effd5572652f2215584134366": {
-            "body": {
-                "contextFormats": {
-                    "part": ["short_line", "short_shared_line"],
-                    "whole": ["full_line", "full_line_2019"]
-                },
-                "defaultPartRenderFormat": "sensitivity/short",
-                "defaultRenderFormat": "sensitivity/full",
-                "defaultScope": "sensitivity",
-                "defaultWholeRenderFormat": "sensitivity/full",
-                "description": "Surfaces test fixture.",
-                "embeddedMarking": [
-                    { "pattern": "\\((.+)\\)", "template": "({marking}) " }
-                ],
-                "id": "surfaces",
-                "name": "Surfaces",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "6de9f6ab2b32def8e9f084d5bfa234b08338fcfed792ca6e86a07f071bac515d": {
+        "7211e7dcba50c21d5aa41ed5485ce58a4d8616dfa4c615e10e172d3518e2953b": {
             "body": [
                 {
-                    "id": "level",
-                    "label": "Level",
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "INTERNAL",
+                    "name": "Internal",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "abbreviated": "INT", "default": "INTERNAL" }
                 },
                 {
-                    "id": "sharing",
-                    "label": "Sharing",
-                    "required": false,
-                    "rollup": "first",
-                    "single": true
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "CONFIDENTIAL",
+                    "name": "Confidential",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": {
+                        "abbreviated": "CONF",
+                        "default": "CONFIDENTIAL"
+                    }
                 },
                 {
-                    "id": "keep",
-                    "label": "Keep for",
-                    "required": false,
-                    "rollup": "max",
-                    "scopes": ["sensitivity", "retention"],
-                    "single": true
+                    "aliases": [],
+                    "categories": ["sharing"],
+                    "id": "PARTNERS",
+                    "name": "Shared with partners",
+                    "parents": [],
+                    "position": 3,
+                    "rank": 3,
+                    "views": { "default": "PARTNERS" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["keep"],
+                    "id": "KEEP_7Y",
+                    "name": "Seven years",
+                    "parents": [],
+                    "position": 4,
+                    "rank": 4,
+                    "views": { "default": "KEEP 7 YEARS" }
                 }
             ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
@@ -1271,59 +1282,61 @@
             "method": "GET",
             "statusCode": 200
         },
-        "7cb7c83311bc28c4b5b50d959755fed80a3f0ed325a0e21ecda5adf72f09cb6a": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+        "7fb30b3141ac05aa25ef872550c1d4b9a5d5c5393613c0f958b457d8470443b1": {
+            "body": [
+                {
+                    "categoryOrder": ["level"],
+                    "defaultFor": ["part"],
+                    "id": "sensitivity/short",
+                    "mode": "inline",
+                    "outputView": "short",
+                    "role": "part",
+                    "surface": "sensitivity",
+                    "view": "abbreviated"
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
+                {
+                    "categoryOrder": ["level", "sharing"],
+                    "categoryViews": {
+                        "level": "default",
+                        "sharing": "default"
                     },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "status": "complete",
-                        "unmatched": []
+                    "defaultFor": ["whole"],
+                    "id": "sensitivity/full",
+                    "mode": "inline",
+                    "outputView": "full",
+                    "role": "whole",
+                    "separator": " // ",
+                    "separatorBefore": { "sharing": " // " },
+                    "surface": "sensitivity"
+                },
+                {
+                    "categoryOrder": ["level", "sharing"],
+                    "categoryViews": {
+                        "level": "default",
+                        "sharing": "default"
                     },
-                    "rendered": "KEEP 7 YEARS",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
+                    "defaultFor": [],
+                    "id": "sensitivity/xml",
+                    "mode": "block",
+                    "outputView": "xml",
+                    "surface": "sensitivity",
+                    "syntax": { "type": "xml-attributes" }
+                },
+                {
+                    "categoryOrder": ["keep"],
+                    "categoryViews": { "keep": "default" },
+                    "defaultFor": ["whole", "part"],
+                    "id": "retention/block",
+                    "mode": "block",
+                    "outputView": "block",
+                    "surface": "retention"
                 }
-            },
+            ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
-        "8091298bee55a1ce1e599924420fe30f758cac904d86f66f8c331f97d15d7b6a": {
+        "8308a81e62903c6dfb6a4325280868752f308656d394c59e8628bf80f76307f2": {
             "body": [
                 {
                     "aliases": [],
@@ -1376,11 +1389,11 @@
         "865603a297d92900c437d452fa5be46c0fe5d02e90d3100750518d8e775fdec4": {
             "body": {
                 "contextFormats": { "part": [], "whole": [] },
-                "defaultPartRenderFormat": "label/line",
                 "defaultRenderFormat": "label/line",
                 "defaultScope": "label",
                 "defaultWholeRenderFormat": "label/line",
                 "description": "A marking written as a label line and an origin block.",
+                "hasParts": false,
                 "id": "two-scope-flow",
                 "name": "Two-scope flow",
                 "referenceSurfaceLabel": {
@@ -1394,93 +1407,29 @@
             "method": "GET",
             "statusCode": 200
         },
-        "8bdfa1b29af682fe68b5aad20db34d457c5479c971d246a33a7f2f099d0f59f3": {
+        "8bddd356936255bab6af1195f65e201afec0804b1286e631fb6e86a84e39a33d": {
             "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+                "id": "surfaces",
+                "scheme": {
+                    "id": "surfaces",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
                 },
-                "result": {
-                    "limits": { "regionsFound": 1, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 30,
-                            "inner": "CONFIDENTIAL // KEEP 7 YEARS",
-                            "marking": "(CONFIDENTIAL // KEEP 7 YEARS)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "CONFIDENTIAL",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "keep",
-                                        "conceptId": "KEEP_7Y",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "CONFIDENTIAL"
-                                        },
-                                        {
-                                            "categoryId": "keep",
-                                            "conceptId": "KEEP_7Y"
-                                        }
-                                    ],
-                                    "omitted": [],
-                                    "unrepresentable": []
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "status": "complete",
-                                    "unmatched": []
-                                },
-                                "rendered": "CONFIDENTIAL // KEEP 7 YEARS",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "sensitivity/short",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
-                }
+                "schemes": [
+                    {
+                        "id": "surfaces",
+                        "roles": ["primary"],
+                        "selector": "surfaces",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8fcc14088f99886ff8c4c36c885cf738a2d659fd2d733025110a4521ca7c8a41": {
-            "body": [
-                { "id": "sensitivity", "label": "Sensitivity" },
-                { "id": "retention", "label": "Retention" }
-            ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
         },
-        "9145fc62e0182d57bf38847d230edfdedfef6d5c509a641157cb70e0e48436a8": {
+        "8e17418b812cbf37be5ac4a74c28bf565888381f1594f23c3a2ac5a3239b8fb5": {
             "body": [],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
@@ -1550,6 +1499,12 @@
             "method": "GET",
             "statusCode": 200
         },
+        "921764266abd2985b0449f421ae5a5671f5074d7cb17339aef1801aba6484af6": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
         "9d5820b3bdf8e99dbb58b94f3c2384d0308d04a2976fa232d48827a1c735ca96": {
             "body": {
                 "resolution": {
@@ -1589,7 +1544,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "9dfced2ea9a905b90e8ff799c64fce5d5dfbdc2dffab604bce3c30ffba0c5afd": {
+        "a1313e284bf2bb2cc60611cc9d3a50c1489ed13ad64f453f4a38e3d3492e17fa": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1610,97 +1565,19 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "aggregate"
                         },
                         {
                             "categoryId": "keep",
                             "conceptId": "KEEP_7Y",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "aggregate"
                         }
                     ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            },
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
                     "errors": [],
-                    "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "CONFIDENTIAL // KEEP 7 YEARS",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "a180a64d1e5ff9e11012427aa90c598cb1d4200b965875beeb21df7f494f36ba": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "KEEP 7 YEARS",
-                    "renders": {},
+                    "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
                     "valid": true,
                     "warnings": []
                 }
@@ -1798,6 +1675,58 @@
             "method": "POST",
             "statusCode": 200
         },
+        "a8d305e40d88c6fcf92a646ec6cabdf5508edb85314c20e449e5d2d8beb075c1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "KEEP 7 YEARS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
         "a95d6e15a1a3ce3d7d72bb15c58b9e194680f9a2e40aa53cb470c5c9cf7eb1ac": {
             "body": {
                 "resolution": {
@@ -1877,64 +1806,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "abef3c0583c774670193a2a3e0b3ba66298a7082762996d2cc255dda4b9db836": {
-            "body": {
-                "contextId": "sbx-89afcb26a25880641fbc15ea128804021f736fbcb4bff6d09a806acfa32b623e"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "add423be66ff853165887dc8a76e111043e7e230094990261a3e5efc0f422a70": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "INTERNAL",
-                    "name": "Internal",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "abbreviated": "INT", "default": "INTERNAL" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "CONFIDENTIAL",
-                    "name": "Confidential",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": {
-                        "abbreviated": "CONF",
-                        "default": "CONFIDENTIAL"
-                    }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["sharing"],
-                    "id": "PARTNERS",
-                    "name": "Shared with partners",
-                    "parents": [],
-                    "position": 3,
-                    "rank": 3,
-                    "views": { "default": "PARTNERS" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["keep"],
-                    "id": "KEEP_7Y",
-                    "name": "Seven years",
-                    "parents": [],
-                    "position": 4,
-                    "rank": 4,
-                    "views": { "default": "KEEP 7 YEARS" }
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "b3b7fecdfc80087ce9dd39884d0cbceae77dfec9a412ca792c8a91f38e6da393": {
+        "ad59ecec287835167ca56abe4b098399f216a54fc4cba917e495e2f528a44162": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1955,19 +1827,35 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "user"
                         },
                         {
                             "categoryId": "keep",
                             "conceptId": "KEEP_7Y",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "user"
                         }
                     ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "unrepresentable": []
+                    },
                     "errors": [],
+                    "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
+                    "rendered": "CONFIDENTIAL",
+                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }
@@ -1976,7 +1864,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "c1135582053e96aad390fb86134940067b5ceb2c89d339e3896cb7f2ce4921a9": {
+        "ad6b3d21b98089b203cd7a5be9eca7250ae935e48eb1bd41de21128a5c1f8ffb": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2012,6 +1900,91 @@
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "POST",
+            "statusCode": 200
+        },
+        "b49475193a56c50cd4db08f3c4a5113f0b9aba5177d63368ae96ff15e07fcfc7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            },
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CONFIDENTIAL // KEEP 7 YEARS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bfd67d34474d7d10e2522aa2b7436448613f4363ec0cad02688487c7e330b8ff": {
+            "body": {
+                "contextFormats": {
+                    "part": ["short_line", "short_shared_line"],
+                    "whole": ["full_line", "full_line_2019"]
+                },
+                "defaultPartRenderFormat": "sensitivity/short",
+                "defaultRenderFormat": "sensitivity/full",
+                "defaultScope": "sensitivity",
+                "defaultWholeRenderFormat": "sensitivity/full",
+                "description": "Surfaces test fixture.",
+                "embeddedMarking": [
+                    { "pattern": "\\((.+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "id": "surfaces",
+                "name": "Surfaces",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
             "statusCode": 200
         },
         "c3b98e3f518fb9ee5ae4dfd14e06e7b1f193b98bb0950014769457de7b6cc809": {
@@ -2214,61 +2187,41 @@
             "method": "POST",
             "statusCode": 200
         },
-        "cb1b9340f725c11a14c5d2b7c409f5a902c9a51eabb62b9c887516aa15506be7": {
+        "ca5e0951028dbbd03ee86f4dfe57353629d102559be9b6524524f1948509fc74": {
             "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+                "contextFormats": {
+                    "part": ["short_line", "short_shared_line"],
+                    "whole": ["full_line", "full_line_2019"]
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            },
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CONFIDENTIAL // KEEP 7 YEARS",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
+                "defaultPartRenderFormat": "sensitivity/short",
+                "defaultRenderFormat": "sensitivity/full",
+                "defaultScope": "sensitivity",
+                "defaultWholeRenderFormat": "sensitivity/full",
+                "description": "Surfaces test fixture.",
+                "embeddedMarking": [
+                    { "pattern": "\\((.+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "id": "surfaces",
+                "name": "Surfaces",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "method": "GET",
+            "statusCode": 200
+        },
+        "cca5b2e9aa177af4c785e86628250cad799c82589905a8dad3f8e56ca324afd2": {
+            "body": [
+                { "id": "sensitivity", "label": "Sensitivity" },
+                { "id": "retention", "label": "Retention" }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
             "statusCode": 200
         },
         "d1d8115932544e2b227555107330acb125cc391830f2ad61aee51ea97065b5fc": {
@@ -2300,64 +2253,6 @@
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d30cdf14907052dc79dae93e532a037f5ef4e88699a8cbd4935072a5191b5d80": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            }
-                        ],
-                        "omitted": [
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CONFIDENTIAL",
                     "renders": {},
                     "valid": true,
                     "warnings": []
@@ -2433,7 +2328,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "e15150ee5915f731379455f5d8a71127e8225220a5a91d5ddbafab4a7686b07c": {
+        "e1251461eef3a2accdd2179d3d2be32d40f15d2d76f962a6b046820fc663c8ad": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2454,7 +2349,13 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
-                            "source": "user"
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "parse"
                         }
                     ],
                     "assessment": {
@@ -2464,7 +2365,8 @@
                             {
                                 "categoryId": "level",
                                 "conceptId": "CONFIDENTIAL"
-                            }
+                            },
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
                         ],
                         "omitted": [],
                         "unrepresentable": []
@@ -2472,9 +2374,8 @@
                     "errors": [],
                     "inputWasValid": true,
                     "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CONFIDENTIAL",
-                    "renders": {},
+                    "recognition": { "status": "complete", "unmatched": [] },
+                    "rendered": "CONFIDENTIAL // KEEP 7 YEARS",
                     "valid": true,
                     "warnings": []
                 }
@@ -2531,42 +2432,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "e3fd10d6cc8311a25f18b5cf44ee8b743e36bd1a4cd8a31590564fad9fbe641b": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            },
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "result": "CONFIDENTIAL // KEEP 7 YEARS"
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "e8c350688553bd0c78c9bc8df3ac5c1d8b0e42f25263884ebb9e86b58d73fa9d": {
+        "e4ab4634e9b5404bccae2bdd0f0f0909d6b7adb970d8e456310c7e32689c0c4e": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2587,13 +2453,93 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
-                            "source": "user"
+                            "source": "aggregate"
                         },
                         {
                             "categoryId": "keep",
                             "conceptId": "KEEP_7Y",
                             "confidence": "certain",
-                            "source": "user"
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e5c1fd4aa57555a48bb253aa17805e9f231f53dc5fea4f21f04c6092d97e20df": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "efea3c9960b760ae23d5e634317fb157df8bdd3bc92f4d9ce05ea9ab7a82d400": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "parse"
                         }
                     ],
                     "assessment": {
@@ -2614,7 +2560,7 @@
                     "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "CONFIDENTIAL",
+                    "rendered": "CONF",
                     "renders": {},
                     "valid": true,
                     "warnings": []
@@ -2624,7 +2570,13 @@
             "method": "POST",
             "statusCode": 200
         },
-        "ec8389f23411bff5f2d84688e0849733e579fa7177611f66625fd3e37d5a1030": {
+        "f352b39a9a3b15f06f20d23f63507ee7a3a526303274ed0588a56feb5eb3f4f3": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "f4dd695153b643b7d57de04a0f4f9d3e08051461bb0038e9fb56a8ae2d76d7e2": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2639,55 +2591,69 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 30,
+                            "inner": "CONFIDENTIAL // KEEP 7 YEARS",
+                            "marking": "(CONFIDENTIAL // KEEP 7 YEARS)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CONFIDENTIAL",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "keep",
+                                        "conceptId": "KEEP_7Y",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "CONFIDENTIAL"
+                                        },
+                                        {
+                                            "categoryId": "keep",
+                                            "conceptId": "KEEP_7Y"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "status": "complete",
+                                    "unmatched": []
+                                },
+                                "rendered": "CONFIDENTIAL // KEEP 7 YEARS",
+                                "valid": true,
+                                "warnings": []
                             },
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "result": "CONFIDENTIAL // KEEP 7 YEARS"
+                            "role": "part",
+                            "start": 0,
+                            "type": "sensitivity/short",
+                            "wrapped": true
+                        }
+                    ],
+                    "unread": []
                 }
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "POST",
             "statusCode": 200
         },
-        "ef8bc34ce12a9dd454dd7e2297e9644ba156e967ef977fab1c647e1e27a80aa1": {
-            "body": {
-                "id": "surfaces",
-                "scheme": {
-                    "id": "surfaces",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "surfaces",
-                        "roles": ["primary"],
-                        "selector": "surfaces",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "f352b39a9a3b15f06f20d23f63507ee7a3a526303274ed0588a56feb5eb3f4f3": {
-            "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "fd77422d7e0d9c7bceda5f7708b7ea011c1e0d3a5c3db1488e8961fee7081c1f": {
+        "f73ad515e91daa6eda9da52c914b1ccb8c4687599bc6ff65bd1dabd1827d854a": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2708,13 +2674,49 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "aggregate"
                         },
                         {
                             "categoryId": "keep",
                             "conceptId": "KEEP_7Y",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fa0f21ca02f7af65f8cffa35845e1ed63f9423fbe907e4997b64228908ccf404": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "user"
                         }
                     ],
                     "assessment": {
@@ -2724,8 +2726,7 @@
                             {
                                 "categoryId": "level",
                                 "conceptId": "CONFIDENTIAL"
-                            },
-                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                            }
                         ],
                         "omitted": [],
                         "unrepresentable": []
@@ -2733,8 +2734,9 @@
                     "errors": [],
                     "inputWasValid": true,
                     "notices": [],
-                    "recognition": { "status": "complete", "unmatched": [] },
-                    "rendered": "CONFIDENTIAL // KEEP 7 YEARS",
+                    "proposedFixes": [],
+                    "rendered": "CONFIDENTIAL",
+                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }

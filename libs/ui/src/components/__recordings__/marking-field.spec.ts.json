@@ -725,6 +725,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "MarkingField Test test fixture.",
+                "hasParts": false,
                 "id": "mf-test",
                 "name": "MarkingField Test",
                 "referenceSurfaceLabel": {
@@ -981,6 +982,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "MarkingField Test test fixture.",
+                "hasParts": false,
                 "id": "mf-test",
                 "name": "MarkingField Test",
                 "referenceSurfaceLabel": {
@@ -2612,6 +2614,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "MarkingField Test test fixture.",
+                "hasParts": false,
                 "id": "mf-test",
                 "name": "MarkingField Test",
                 "referenceSurfaceLabel": {
@@ -3046,6 +3049,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "MarkingField Test test fixture.",
+                "hasParts": false,
                 "id": "mf-test",
                 "name": "MarkingField Test",
                 "referenceSurfaceLabel": {
@@ -3601,6 +3605,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "MarkingField Test test fixture.",
+                "hasParts": false,
                 "id": "mf-test",
                 "name": "MarkingField Test",
                 "referenceSurfaceLabel": {
@@ -8372,6 +8377,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "MarkingField Test test fixture.",
+                "hasParts": false,
                 "id": "mf-test",
                 "name": "MarkingField Test",
                 "referenceSurfaceLabel": {
@@ -9329,6 +9335,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "MarkingField Test test fixture.",
+                "hasParts": false,
                 "id": "mf-test",
                 "name": "MarkingField Test",
                 "referenceSurfaceLabel": {
@@ -9368,6 +9375,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "MarkingField Test test fixture.",
+                "hasParts": false,
                 "id": "mf-test",
                 "name": "MarkingField Test",
                 "referenceSurfaceLabel": {
@@ -10705,6 +10713,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "MarkingField Favorites Test test fixture.",
+                "hasParts": false,
                 "id": "mf-fav-test",
                 "name": "MarkingField Favorites Test",
                 "referenceSurfaceLabel": {

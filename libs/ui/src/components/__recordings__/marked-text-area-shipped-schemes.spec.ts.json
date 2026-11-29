@@ -234,6 +234,42 @@
             "method": "POST",
             "statusCode": 200
         },
+        "07c51710ea45ad4437326658ea319fec2dc4345e94e67e62709a7678e94ffe01": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "(CONFIDENTIAL)",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
         "0c93d36a51cf102fe8ac4ab891f30c9bf4ad21165ee93af1dcfbada572861425": {
             "body": {
                 "resolution": {
@@ -422,31 +458,6 @@
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "POST",
-            "statusCode": 200
-        },
-        "1258f021262a9913968014b6b96b99d2282912fa73c86767afa0347926b9f9be": {
-            "body": [
-                {
-                    "categoryOrder": ["level"],
-                    "categorySeparators": { "level": "/" },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "surface": "marking",
-                    "view": "default"
-                },
-                {
-                    "categoryOrder": ["level"],
-                    "categorySeparators": { "level": "/" },
-                    "id": "short",
-                    "mode": "inline",
-                    "separator": "//",
-                    "surface": "marking",
-                    "view": "short"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
             "statusCode": 200
         },
         "1406fcf6afec5e871f0180508d9a111a1f20910577ed7203c66ef5e4b606ed0d": {
@@ -683,42 +694,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1a798764054111283ccefcccd95064e6978d7545614a5915d91f3caab2f33786": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "(CONFIDENTIAL)",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
         "1af5910915cc2f4ad8a558cc71adc911c196b27869afce5407ce64ccd51efd0b": {
             "body": {
                 "resolution": {
@@ -814,60 +789,6 @@
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "C//FINANCIAL",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "1e92780b1eef1205da6601cebebedfb052d82b576166f8167172b46660135fd7": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "INTERNAL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "INTERNAL" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "(INTERNAL)",
                     "renders": {},
                     "valid": true,
                     "warnings": []
@@ -1071,8 +992,24 @@
             "method": "POST",
             "statusCode": 200
         },
-        "2c5cdca25c50d82da1cd6e73d9dcec100070e750aadb323ac003c81c0e0c8ad1": {
-            "body": [],
+        "286991d0a2296c01f1de29fde2674ae2193d0ac9a7fc3ace97ab7057f298170f": {
+            "body": {
+                "id": "self-wrapped-levels",
+                "scheme": {
+                    "id": "self-wrapped-levels",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "self-wrapped-levels",
+                        "roles": ["primary"],
+                        "selector": "self-wrapped-levels",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
@@ -1091,6 +1028,7 @@
                         "template": "({marking}) "
                     }
                 ],
+                "hasParts": true,
                 "id": "cedar-valley",
                 "name": "Cedar Valley District Files",
                 "referenceSurfaceLabel": {
@@ -1269,6 +1207,13 @@
             "method": "GET",
             "statusCode": 200
         },
+        "3b9d4f41304ef23aea0b73d0865f1880db977fa62dc269dd14e4e7aef40f4953": {
+            "body": {
+                "contextId": "sbx-2d6b28e8b270b5b4b2b05d1502a7dad9750dbc6b42dc98593f5507029ce800aa"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
         "3d10429e6548e71e857e572685fbcdb8855b60a72a411315bfc92d8d1f787760": {
             "body": {
                 "resolution": {
@@ -1334,6 +1279,31 @@
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "POST",
+            "statusCode": 200
+        },
+        "3e8847b816f9d6c9c446fe6b23194743b4c900900be690cfc8766367e65cce84": {
+            "body": [
+                {
+                    "categoryOrder": ["level"],
+                    "categorySeparators": { "level": "/" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "surface": "marking",
+                    "view": "default"
+                },
+                {
+                    "categoryOrder": ["level"],
+                    "categorySeparators": { "level": "/" },
+                    "id": "short",
+                    "mode": "inline",
+                    "separator": "//",
+                    "surface": "marking",
+                    "view": "short"
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
             "statusCode": 200
         },
         "43a3e29143323df9de503458c6395f763ef42ec2020d6dc11eb23d2bfa1307f4": {
@@ -1550,6 +1520,12 @@
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "POST",
+            "statusCode": 200
+        },
+        "45e684ded4ce7ca1f70dd5ffc99f469d3defb1048992a94202f89eb8e5356e1c": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
             "statusCode": 200
         },
         "475238b7a7b06530770ec14dbfcc3d45855d17f3420804ad88e1efaf206d1ec2": {
@@ -1799,7 +1775,120 @@
             "method": "GET",
             "statusCode": 200
         },
-        "4fb87d85300f9c83d2d45c4b25b9adf7ee4a9ddd631512910edda0d1516fac54": {
+        "5762ddeb416a928b383aa6f4867dd8b52b574070bf716f4ee3e0fa937ffe5ea7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 4, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 10,
+                            "inner": "INTERNAL",
+                            "marking": "(INTERNAL)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "INTERNAL",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "INTERNAL"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "(INTERNAL)",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "default",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 39,
+                            "inner": "CONFIDENTIAL",
+                            "marking": "(CONFIDENTIAL)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CONFIDENTIAL",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "CONFIDENTIAL"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "(CONFIDENTIAL)",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 25,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "61042c6791d4328357a86ef0443d8f0efab5c99bb3597890f1da58eeb8a317d5": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1818,7 +1907,7 @@
                     "assertions": [
                         {
                             "categoryId": "level",
-                            "conceptId": "INTERNAL",
+                            "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
                             "source": "aggregate"
                         }
@@ -1826,35 +1915,13 @@
                     "errors": [],
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "(INTERNAL)",
+                    "rendered": "(CONFIDENTIAL)",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "POST",
-            "statusCode": 200
-        },
-        "62a8c89c6fb0bcdd6343d45696e9679cf84bf7c8cd60a8603bfc70eb30bd42fb": {
-            "body": {
-                "id": "self-wrapped-levels",
-                "scheme": {
-                    "id": "self-wrapped-levels",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "self-wrapped-levels",
-                        "roles": ["primary"],
-                        "selector": "self-wrapped-levels",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
             "statusCode": 200
         },
         "673f5e6ce6e8ca5a9893bf801744b5f37a75cd96fac35f4feebcbe1f4352ad87": {
@@ -1936,7 +2003,57 @@
             "method": "POST",
             "statusCode": 200
         },
-        "6daa721636f242675f22cd0d7cc83bcd14188592345d21513eba4bcaf5d88154": {
+        "6855d3e113944f4a0ff2c2ab87b63a6a876af860d50735d985156ddda861f7af": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "(CONFIDENTIAL)",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "699bbf3b64fd60c9f568a4f62998337a47d1e44aa73b83289b693311d60fb684": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1955,19 +2072,22 @@
                         "collapsed": [],
                         "conflicts": [],
                         "emitted": [
-                            { "categoryId": "level", "conceptId": "INTERNAL" }
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
                         ],
                         "omitted": [],
                         "unrepresentable": []
                     },
-                    "result": "(INTERNAL)"
+                    "result": "(CONFIDENTIAL)"
                 }
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "POST",
             "statusCode": 200
         },
-        "6efa470c67c2f842a88a4f6f3cf10a9c07f9021f066b9a1d4faba0f8ad82b364": {
+        "6ab2ef1944f1b12282133223a314555d979a39268cf47336e0fb9814776b6a7e": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1995,6 +2115,60 @@
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "(INTERNAL)",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "6b317bfea31a7a88b6968ea6a996b7ee510511695743d8a69bcad7369256556f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "INTERNAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "INTERNAL" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "marking",
+                        "unmatched": []
+                    },
+                    "rendered": "(INTERNAL)",
+                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }
@@ -2074,19 +2248,6 @@
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "POST",
-            "statusCode": 200
-        },
-        "7470664274f8f2345fba34b2ee36cd4c979f99d097eeaad98592eb51ffa521b6": {
-            "body": {
-                "contextId": "sbx-700af1b7ee377df491e4fe39b1bb7179a4e7a5762be2070a6b7234e0fd72dbec"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "75347babc4051dde7313afa1f98591591a6d69df2847fb952fff34c8fe387db2": {
-            "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
             "statusCode": 200
         },
         "76368fd0e69141bb92df5f80d603570a9b3461efdb603d2054087252c1e6ddc6": {
@@ -2503,6 +2664,53 @@
             "method": "GET",
             "statusCode": 200
         },
+        "7984524f2d6e370a785b6fe0477d5801370b2164528df34fd8dd2fee1e4c3330": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "INTERNAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "INTERNAL" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "(INTERNAL)",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
         "7b9d655d8408083e4f8ea50f5e5babc1ad749b962950bf93919a10b41b8852d8": {
             "body": {
                 "resolution": {
@@ -2642,6 +2850,42 @@
                     },
                     "rendered": "C//FINANCIAL",
                     "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7c10bda38def765873dbc4204f0f91c098a30e17391e592f766b07d4592feeba": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "INTERNAL",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "(INTERNAL)",
                     "valid": true,
                     "warnings": []
                 }
@@ -3286,7 +3530,145 @@
             "method": "POST",
             "statusCode": 200
         },
-        "86069c84b9de4cc751a8fd877a4b2b1bf774f2860fbeafe49894a10b04be8b47": {
+        "85297695b6b43255713fdd2e82afbecfbdd893ff6bf79ef96200b6e517175b89": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "description": "Levels whose views spell the part wrapper themselves.",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
+                ],
+                "hasParts": true,
+                "id": "self-wrapped-levels",
+                "name": "Self-wrapped levels",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "8c7cddfb6f3b754e12f93d740c03b8bb51a0077b7f0589b05ff2e921c482e322": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "PUBLIC" },
+                            {
+                                "categoryId": "permitted_schools",
+                                "conceptId": "OAKWOOD"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "result": "P//OAK"
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "920ec6b5be6b7ace15e448003527665b3120f156d8862b93b30941e4843c772c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "reorder",
+                            "message": "Read `INTERNAL` as `(INTERNAL)` (alias).",
+                            "ruleId": "_recognition_alias"
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "INTERNAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "INTERNAL" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [
+                            {
+                                "end": 8,
+                                "original": "INTERNAL",
+                                "reason": "alias",
+                                "replacement": "(INTERNAL)",
+                                "start": 0
+                            }
+                        ],
+                        "status": "complete",
+                        "surface": "marking",
+                        "unmatched": []
+                    },
+                    "rendered": "(INTERNAL)",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "921a2af09169da0961160296127050c422244cfbc37bc4fdd58cb4b9bf39df82": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -3347,266 +3729,6 @@
                         "unmatched": []
                     },
                     "rendered": "(CONFIDENTIAL)",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8667c46405ac307f06fcf8c35b0305a9036ee422b94644f345412f295aad2265": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "(CONFIDENTIAL)",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "872e9e5c9e9be8f83df6dd3e3ec7b93d24cc6fdf0530a1025d77fe81663d88c7": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "(CONFIDENTIAL)",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8c7cddfb6f3b754e12f93d740c03b8bb51a0077b7f0589b05ff2e921c482e322": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "PUBLIC" },
-                            {
-                                "categoryId": "permitted_schools",
-                                "conceptId": "OAKWOOD"
-                            }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "result": "P//OAK"
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8fd9d3ce6007af61d8f299017728f0d4b31efa651dcef1fd702e60ec4d8be65b": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "(CONFIDENTIAL)",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "96de2e2e2d1ca1cce7b124d05f2d2b59d72288dff879b8a389a08b9a2f058cf7": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "reorder",
-                            "message": "Read `INTERNAL` as `(INTERNAL)` (alias).",
-                            "ruleId": "_recognition_alias"
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "INTERNAL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "INTERNAL" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [
-                            {
-                                "end": 8,
-                                "original": "INTERNAL",
-                                "reason": "alias",
-                                "replacement": "(INTERNAL)",
-                                "start": 0
-                            }
-                        ],
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "(INTERNAL)",
                     "renders": {},
                     "valid": true,
                     "warnings": []
@@ -3815,6 +3937,37 @@
             "method": "POST",
             "statusCode": 200
         },
+        "a596984064c2e07ce285d24cdda1788782612351dc8fcd300e37928915ca62d6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "INTERNAL" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "result": "(INTERNAL)"
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
         "a859b25b6288f872cb1e09d75763ab1bf1fb6dcc1f3b84401f832f3baa630518": {
             "body": {
                 "resolution": {
@@ -3882,65 +4035,8 @@
             "method": "POST",
             "statusCode": 200
         },
-        "aa06242affa1e862caa96e2a83e63417d7fb2115092cc50f3f3b314517c07847": {
-            "body": [
-                {
-                    "aliases": ["public"],
-                    "categories": ["level"],
-                    "id": "PUBLIC",
-                    "name": "Public",
-                    "parents": [],
-                    "position": 0,
-                    "rank": -100,
-                    "views": {
-                        "default": "(PUBLIC)",
-                        "long": "(PUBLIC)",
-                        "short": "(P)"
-                    }
-                },
-                {
-                    "aliases": ["internal"],
-                    "categories": ["level"],
-                    "id": "INTERNAL",
-                    "name": "Internal",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 100,
-                    "views": {
-                        "default": "(INTERNAL)",
-                        "long": "(INTERNAL)",
-                        "short": "(I)"
-                    }
-                },
-                {
-                    "aliases": ["confidential"],
-                    "categories": ["level"],
-                    "id": "CONFIDENTIAL",
-                    "name": "Confidential",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 200,
-                    "views": {
-                        "default": "(CONFIDENTIAL)",
-                        "long": "(CONFIDENTIAL)",
-                        "short": "(C)"
-                    }
-                },
-                {
-                    "aliases": ["restricted"],
-                    "categories": ["level"],
-                    "id": "RESTRICTED",
-                    "name": "Restricted",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 300,
-                    "views": {
-                        "default": "(RESTRICTED)",
-                        "long": "(RESTRICTED)",
-                        "short": "(R)"
-                    }
-                }
-            ],
+        "a9c102a5762fbd1943124147278d0d569cd59de92d1990c552ed16f901552971": {
+            "body": [],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
@@ -4050,7 +4146,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "ad00ef519e8a79d0bc433563dee4c6ad789d92846c9125a88f1fc9930b8e2fcc": {
+        "b2e6ee053ff8d4d8b4b7262458979b53bf31a2a7f0aaa1eda5b9626b63642617": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -4080,109 +4176,6 @@
                     "rendered": "(CONFIDENTIAL)",
                     "valid": true,
                     "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "b8c480cef2d3c8467c5178274c6d94a460647e2407a760e674e8f96b8a0875fe": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 1, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 10,
-                            "inner": "INTERNAL",
-                            "marking": "(INTERNAL)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "INTERNAL",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "INTERNAL"
-                                        }
-                                    ],
-                                    "omitted": [],
-                                    "unrepresentable": []
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "default",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "(INTERNAL)",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "default",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "b9633452157ec23694d2867871473f3920956a2f01c4dfbba4c909760160ae71": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "result": "(CONFIDENTIAL)"
                 }
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
@@ -4359,51 +4352,67 @@
             "method": "POST",
             "statusCode": 200
         },
-        "c12e621fe0fcf5017a9ed811168cb5a2fa08e672a82d190bce3ef77574b3abad": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+        "bca506c5782ce555985df4601db321b39c423b315d73d63c48f1cf29d92d889f": {
+            "body": [
+                {
+                    "aliases": ["public"],
+                    "categories": ["level"],
+                    "id": "PUBLIC",
+                    "name": "Public",
+                    "parents": [],
+                    "position": 0,
+                    "rank": -100,
+                    "views": {
+                        "default": "(PUBLIC)",
+                        "long": "(PUBLIC)",
+                        "short": "(P)"
+                    }
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "INTERNAL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "INTERNAL" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "(INTERNAL)",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
+                {
+                    "aliases": ["internal"],
+                    "categories": ["level"],
+                    "id": "INTERNAL",
+                    "name": "Internal",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 100,
+                    "views": {
+                        "default": "(INTERNAL)",
+                        "long": "(INTERNAL)",
+                        "short": "(I)"
+                    }
+                },
+                {
+                    "aliases": ["confidential"],
+                    "categories": ["level"],
+                    "id": "CONFIDENTIAL",
+                    "name": "Confidential",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 200,
+                    "views": {
+                        "default": "(CONFIDENTIAL)",
+                        "long": "(CONFIDENTIAL)",
+                        "short": "(C)"
+                    }
+                },
+                {
+                    "aliases": ["restricted"],
+                    "categories": ["level"],
+                    "id": "RESTRICTED",
+                    "name": "Restricted",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 300,
+                    "views": {
+                        "default": "(RESTRICTED)",
+                        "long": "(RESTRICTED)",
+                        "short": "(R)"
+                    }
                 }
-            },
+            ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
         "c13b732312fa3169c7fb9650cffc76c0cc1c33e7af3ef467d13d7109e8d6b340": {
@@ -4515,26 +4524,6 @@
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "POST",
-            "statusCode": 200
-        },
-        "c22ab2f9b259a0c1eb0ef0ae80acc27b7cddb0d22a6708b8d1b125e3a929c803": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "description": "Levels whose views spell the part wrapper themselves.",
-                "embeddedMarking": [
-                    { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
-                ],
-                "id": "self-wrapped-levels",
-                "name": "Self-wrapped levels",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
             "statusCode": 200
         },
         "c4738db559afb125a6ca1c83b25f642eef28e5e0e2b34a65adc1782bbb8fb716": {
@@ -4655,7 +4644,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "c92c15997a74205f1cafb5461797618cf2d8dc29ab36e70c1b92b376e2345c92": {
+        "d1cb9ea67c3c083737cc6f6f222968528704e7b30b52491ed0d4aaeab0f11449": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -4670,98 +4659,42 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "limits": { "regionsFound": 4, "status": "complete" },
-                    "results": [
+                    "appliedFixes": [],
+                    "assertions": [
                         {
-                            "end": 10,
-                            "inner": "INTERNAL",
-                            "marking": "(INTERNAL)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "INTERNAL",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "INTERNAL"
-                                        }
-                                    ],
-                                    "omitted": [],
-                                    "unrepresentable": []
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "default",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "(INTERNAL)",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "default",
-                            "wrapped": true
-                        },
-                        {
-                            "end": 39,
-                            "inner": "CONFIDENTIAL",
-                            "marking": "(CONFIDENTIAL)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "CONFIDENTIAL",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "CONFIDENTIAL"
-                                        }
-                                    ],
-                                    "omitted": [],
-                                    "unrepresentable": []
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "default",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "(CONFIDENTIAL)",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 25,
-                            "type": "default",
-                            "wrapped": true
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "parse"
                         }
                     ],
-                    "unread": []
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "marking",
+                        "unmatched": []
+                    },
+                    "rendered": "(CONFIDENTIAL)",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
                 }
             },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
@@ -5013,6 +4946,75 @@
             "method": "POST",
             "statusCode": 200
         },
+        "dd078099b3a3feb51faa2b26b0186c8994114a054404c1f71a025c2b17490ad9": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 10,
+                            "inner": "INTERNAL",
+                            "marking": "(INTERNAL)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "INTERNAL",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "INTERNAL"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "(INTERNAL)",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
         "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
             "body": {
                 "abiVersion": "v1",
@@ -5083,7 +5085,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "edcd2f35f21277f0c709be35c69c5f539e2ec619941c07c65a2594e954a0c7ee": {
+        "ec18d541935fbca4aacab0eaeb7d25f069cdf2f3569601d901e6cb88c7751a06": {
             "body": [
                 {
                     "id": "level",

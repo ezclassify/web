@@ -407,6 +407,8 @@ describe('SingleSelect', () => {
         const source = base.getScheme();
         const scheme = {
             ...source,
+            // The fixture writes a part view, so the scheme declares parts.
+            hasParts: true,
             categories: [
                 ...source.categories.map((category) => ({
                     ...category,

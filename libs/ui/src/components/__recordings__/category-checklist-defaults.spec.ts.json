@@ -396,6 +396,7 @@
             "body": {
                 "defaultRenderFormat": "banner",
                 "description": "Checklist defaults test fixture.",
+                "hasParts": false,
                 "id": "checklist-defaults",
                 "name": "Checklist defaults",
                 "referenceSurfaceLabel": {
@@ -476,6 +477,7 @@
             "body": {
                 "defaultRenderFormat": "banner",
                 "description": "Checklist defaults test fixture.",
+                "hasParts": false,
                 "id": "checklist-defaults",
                 "name": "Checklist defaults",
                 "referenceSurfaceLabel": {

@@ -1581,6 +1581,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "Loaded values test fixture.",
+                "hasParts": false,
                 "id": "loaded-values",
                 "name": "Loaded values",
                 "referenceSurfaceLabel": {
@@ -2885,6 +2886,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "Loaded values test fixture.",
+                "hasParts": false,
                 "id": "loaded-values",
                 "name": "Loaded values",
                 "referenceSurfaceLabel": {
@@ -3060,6 +3062,7 @@
                 "defaultRenderFormat": "default",
                 "defaultScope": "marking",
                 "description": "Settled values test fixture.",
+                "hasParts": false,
                 "id": "settled-values",
                 "name": "Settled values",
                 "referenceSurfaceLabel": {

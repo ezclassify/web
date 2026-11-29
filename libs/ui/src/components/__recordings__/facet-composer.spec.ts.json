@@ -1171,6 +1171,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "Facet Composer test fixture.",
+                "hasParts": false,
                 "id": "facet-composer",
                 "name": "Facet Composer",
                 "referenceSurfaceLabel": {

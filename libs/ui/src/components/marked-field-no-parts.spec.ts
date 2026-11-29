@@ -174,7 +174,7 @@ describe('part fields under a scheme with no parts', () => {
     it('does not mount a field declared as a part', async () => {
         const context = await createContext(false);
         root.innerHTML =
-            '<input type="text" id="p" role="part" data-ezclassify-controller="marked-input">';
+            '<input type="text" id="p" data-ezclassify-role="part" data-ezclassify-controller="marked-input">';
         mounted.push(new EzClassifyUI(asContext(context as never), { root }));
         await wait();
         expect(root.querySelector('.marked-input-wrap')).toBeNull();

@@ -323,6 +323,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "",
+                "hasParts": false,
                 "id": "test-select",
                 "name": "Test Select",
                 "referenceSurfaceLabel": {
@@ -455,6 +456,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "",
+                "hasParts": false,
                 "id": "test-select",
                 "name": "Test Select",
                 "referenceSurfaceLabel": {
