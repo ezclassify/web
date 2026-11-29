@@ -388,23 +388,6 @@ another element needs an explicit `id`. An explicit `bound-to`, `facet-of`,
 registering another marking. The initial scan indexes identities before
 binding views, so a preview may precede its marking control in the document.
 
-### Schemes with no parts
-
-A scheme's public view says whether it has parts (`hasParts`). When it says
-`false`, nothing in the scheme is read as a part, and the ui follows the view
-and nothing else:
-
-- Marked fields offer no add-marking action and name no part format, and a
-  field's `holdsPart` option is ignored, so it is written as a whole.
-- The store rolls nothing up from the parts of a whole, and a part keeps only
-  its own value.
-- A host that still declares a part (`part-of`, a nested part, `role="part"`)
-  is not corrected by the ui. Its marking is read in the part role, and the
-  engine refuses that request; the refusal surfaces on the host like any other
-  engine error.
-
-A view that does not carry `hasParts` leaves parts available.
-
 ### 2.1 Collections
 
 `data-ezclassify-collection="<id>"` on a container declares a collection. The
@@ -429,6 +412,27 @@ of guessing: the element stays unenhanced, an `ezclassify:host-error` event
 bubbles from it, and every level above it is flagged incomplete. An unread
 marking is never treated as an absent one. The full list is in
 [`attributes.md`](./attributes.md#host-errors).
+
+### 2.4 Schemes with no parts
+
+A scheme's public view says whether it has parts (`hasParts`). When it says
+`false`, the scheme reads no marking as a part, and the ui offers none of its
+own part affordances:
+
+- Marked fields show no add-marking footer, and Ctrl/Cmd+Enter opens no part
+  composer. The key is left to the host.
+- A marked field reads its text as a whole and names no part format.
+
+The ui does not correct the host. A field the host declares as a part, through
+`data-ezclassify-part-of`, a host nested in a `data-ezclassify-whole`
+container, `data-ezclassify-role="part"` or the `holdsPart` option, still
+mounts, keeps its part role and asks the engine as a part. The engine refuses
+that read with `INVALID_INPUT`, and the field shows the refusal as it shows
+any read the engine refuses. The store likewise asks the engine for the
+whole's rollup from its parts rather than settling on an empty rollup itself.
+
+Under a scheme with parts nothing here applies. A view without `hasParts`, as
+an older server sends, means the scheme has parts.
 
 ## 3. Attribute vocabulary
 

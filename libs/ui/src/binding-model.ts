@@ -329,7 +329,7 @@ function collectionNamed(root: HTMLElement, id: string): HTMLElement | null {
 }
 
 /** Whether any element on the page declares a part of `wholeId`. */
-export function hasParts(root: HTMLElement, wholeId: string): boolean {
+export function wholeHasPartHosts(root: HTMLElement, wholeId: string): boolean {
     for (const attr of [WHOLE_ATTR, PART_OF_ATTR])
         for (const el of Array.from(root.querySelectorAll(`[${attr}]`)))
             if (valueOf(el, attr) === wholeId) return true;
@@ -693,7 +693,7 @@ function classifyHost(
         };
     }
 
-    if (noRollup && el.id && hasParts(root, el.id))
+    if (noRollup && el.id && wholeHasPartHosts(root, el.id))
         return {
             ...base,
             kind: 'whole',

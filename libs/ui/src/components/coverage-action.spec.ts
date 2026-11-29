@@ -56,7 +56,7 @@ describe('coverage action wording', () => {
     it("uses the scheme's own words when parts are not covered", () => {
         const shown = action(NOT_COVERED, OWN_WORDS);
         expect(shown.label).toBe(
-            'Banner marking does not cover all portions; review suggested correction',
+            'The banner marking does not cover every portion; review the suggested correction',
         );
         expect(shown.text).toBe(
             'The declared banner does not cover the portions. It is missing L2 and carries L9 beyond what the portions allow.',
@@ -66,7 +66,7 @@ describe('coverage action wording', () => {
 
     it("uses the scheme's own words when parts are covered", () => {
         const shown = action(COVERED, OWN_WORDS);
-        expect(shown.label).toBe('Banner marking covers all portions');
+        expect(shown.label).toBe('The banner marking covers every portion');
         expect(shown.text).toBe('The declared banner covers every portion.');
     });
 
@@ -76,7 +76,7 @@ describe('coverage action wording', () => {
             'The declared whole does not cover the parts. It is missing L2 and carries L9 beyond what the parts allow.',
         );
         expect(shown.label).toBe(
-            'Whole marking does not cover all parts; review suggested correction',
+            'The whole marking does not cover every part; review the suggested correction',
         );
         expect(shown.source).toBe('whole-over-parts coverage');
         expect(action(COVERED).text).toBe(
@@ -90,6 +90,19 @@ describe('coverage action wording', () => {
         });
         expect(action(COVERED, OWN_WORDS).text).toBe(
             'Le banner couvre chaque portion.',
+        );
+    });
+
+    it('takes the order and the joining words of a sentence with reasons from the locale table', () => {
+        setLocale({
+            'coverage.uncoveredReasons':
+                '{reasons}: so the {whole} misses its {parts}',
+            'coverage.reasonJoin': '; ',
+            'coverage.missing': 'lacks {labels}',
+            'coverage.excess': 'adds {labels}',
+        });
+        expect(action(NOT_COVERED, OWN_WORDS).text).toBe(
+            'lacks L2; adds L9: so the banner misses its portions',
         );
     });
 });

@@ -63,7 +63,7 @@ import {
     type TooltipPlacement,
 } from './tooltip-manager';
 import { derivedAssertion, takenFromWhole } from '../assertion-identity';
-import { t } from '../i18n';
+import { fill, t } from '../i18n';
 import { isMacPlatform } from './dom-helpers';
 import { writtenConcept, type ConceptWriting } from '../written-concept';
 import type { WrittenFactTest } from '../written-facts';
@@ -270,13 +270,6 @@ export function recordAppliedFixes(
         const key = fixKey(fix);
         if (!record.has(key)) record.set(key, fix);
     }
-}
-
-/** Put each `{name}` of `template` in its place. */
-function fill(template: string, values: Record<string, string>): string {
-    return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
-        name in values ? values[name] : whole,
-    );
 }
 
 /**

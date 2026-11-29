@@ -3,7 +3,7 @@ import {
     type CoverageReport,
     type Vocabulary,
 } from '@ezclassify/types';
-import { t } from '../i18n';
+import { fill, t } from '../i18n';
 import type { FormsContext } from '../forms/types';
 import { adoptStylesOnce } from '../styles/adopt';
 import coverageActionCss from './coverage-action.css?inline';
@@ -17,20 +17,20 @@ interface CoverageActionState {
 
 /** The words a scheme uses for its roles, filled into the coverage messages. */
 function roleWords(vocabulary: Vocabulary | null | undefined) {
-    const whole = roleNoun(vocabulary, 'whole');
     return {
-        whole,
-        Whole: `${whole.charAt(0).toUpperCase()}${whole.slice(1)}`,
+        whole: roleNoun(vocabulary, 'whole'),
         part: roleNoun(vocabulary, 'part'),
         parts: roleNoun(vocabulary, 'part', 2),
     };
 }
 
-/** Fill `{name}` slots in a translated message. */
-function fill(key: string, values: Record<string, string>): string {
-    return t(key).replace(/\{(\w+)\}/g, (slot, name: string) =>
-        Object.hasOwn(values, name) ? values[name] : slot,
-    );
+/** A coverage message with the scheme's role words and `values` filled in. */
+function message(
+    key: string,
+    words: ReturnType<typeof roleWords>,
+    values: Readonly<Record<string, string>> = {},
+): string {
+    return fill(t(key), { ...words, ...values });
 }
 
 const states = new WeakMap<HTMLElement, CoverageActionState>();
@@ -194,7 +194,7 @@ function mount(
     trigger.className = 'ez-coverage-action__trigger';
     trigger.setAttribute(
         'aria-label',
-        fill('coverage.coveredLabel', roleWords(vocabulary)),
+        message('coverage.coveredLabel', roleWords(vocabulary)),
     );
     trigger.setAttribute('aria-expanded', 'false');
     trigger.innerHTML =
@@ -279,27 +279,30 @@ function coverageText(
     vocabulary: Vocabulary | null | undefined,
 ): string {
     const words = roleWords(vocabulary);
+    const labels = (list: readonly string[]) =>
+        list.join(t('coverage.labelJoin'));
     const reasons: string[] = [];
     if (report.missingLabels.length > 0) {
         reasons.push(
-            fill('coverage.missing', {
-                ...words,
-                labels: report.missingLabels.join(', '),
+            message('coverage.missing', words, {
+                labels: labels(report.missingLabels),
             }),
         );
     }
     if (report.excessLabels.length > 0) {
         reasons.push(
-            fill('coverage.excess', {
-                ...words,
-                labels: report.excessLabels.join(', '),
+            message('coverage.excess', words, {
+                labels: labels(report.excessLabels),
             }),
         );
     }
-    const lead = fill('coverage.uncoveredLead', words);
     return reasons.length > 0
-        ? `${lead} It ${reasons.join(t('coverage.reasonJoin'))}.`
-        : `${lead} ${fill('coverage.requiredMarking', { rendered: report.rendered })}`;
+        ? message('coverage.uncoveredReasons', words, {
+              reasons: reasons.join(t('coverage.reasonJoin')),
+          })
+        : message('coverage.uncoveredRequired', words, {
+              rendered: report.rendered,
+          });
 }
 
 /**
@@ -337,13 +340,13 @@ export function syncCoverageAction(
         root.className = 'ez-coverage-action ez-coverage-action--quiet';
         trigger.setAttribute(
             'aria-label',
-            fill('coverage.coveredLabel', words),
+            message('coverage.coveredLabel', words),
         );
         popover.hidden = true;
         popover.replaceChildren(
             Object.assign(writable.ownerDocument.createElement('span'), {
                 className: 'ez-coverage-action__text',
-                textContent: fill('coverage.coveredText', words),
+                textContent: message('coverage.coveredText', words),
             }),
         );
         return;
@@ -362,14 +365,17 @@ export function syncCoverageAction(
         root.classList.contains('ez-coverage-action--seen')
             ? 'ez-coverage-action ez-coverage-action--seen'
             : 'ez-coverage-action ez-coverage-action--unseen';
-    trigger.setAttribute('aria-label', fill('coverage.uncoveredLabel', words));
+    trigger.setAttribute(
+        'aria-label',
+        message('coverage.uncoveredLabel', words),
+    );
 
     const text = writable.ownerDocument.createElement('span');
     text.className = 'ez-coverage-action__text';
     text.textContent = coverageText(report, vocabulary);
     const source = writable.ownerDocument.createElement('span');
     source.className = 'ez-coverage-action__source';
-    source.textContent = fill('coverage.source', words);
+    source.textContent = message('coverage.source', words);
     const button = writable.ownerDocument.createElement('button');
     button.type = 'button';
     button.className = 'ez-coverage-action__apply';

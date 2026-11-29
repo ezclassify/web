@@ -1,13 +1,15 @@
 /**
- * Under a scheme whose view says `hasParts: false`, the marked fields offer no
- * part editing: no add-marking footer, no Ctrl/Cmd+Enter picker, no part role.
- * Under a scheme with parts the same field offers all three.
+ * Under a scheme whose view says `hasParts: false`, the marked fields offer
+ * none of the ui's own part affordances: no add-marking footer and no
+ * Ctrl/Cmd+Enter composer. A field the host declares as a part still mounts and
+ * is read as a part, and the engine's refusal of that read is what the field
+ * shows. Under a scheme with parts the same fields work as before.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
 import { connectDemoContext } from '../../../../test-support/demo-runtime';
 import { EzClassifyUI } from '../ezclassify-ui';
-import { ComponentBase } from './component-base';
+import { t } from '../i18n';
 
 function wait(ms = 60): Promise<void> {
     return new Promise((r) => setTimeout(r, ms));
@@ -69,16 +71,6 @@ async function createContext(withParts: boolean) {
     });
 }
 
-/** Exposes the part role helper of the field it extends. */
-class RoleProbe extends ComponentBase {
-    protected setup(): void {}
-    protected render(): void {}
-    destroy(): void {}
-    role(): boolean {
-        return this.holdsPartRole();
-    }
-}
-
 let root: HTMLDivElement;
 const mounted: EzClassifyUI[] = [];
 
@@ -104,79 +96,114 @@ function ctrlEnter(el: HTMLElement): void {
     );
 }
 
-const FIELDS: ReadonlyArray<readonly [string, string, string]> = [
+/** Field markup, the wrap the ui puts round it, and the element it edits in. */
+const FIELDS: ReadonlyArray<readonly [string, string, string, string]> = [
     [
         'marked-input',
         '<input type="text" id="f" data-ezclassify-controller="marked-input">',
         '.marked-input-wrap',
+        '.marked-input-native',
     ],
     [
         'marked-textarea',
         '<textarea id="f" data-ezclassify-controller="marked-textarea"></textarea>',
         '.marked-textarea-wrap',
+        '.marked-textarea-input',
     ],
 ];
 
-describe.each(FIELDS)('%s footer and shortcut', (_name, markup, wrap) => {
-    it('offers the add-marking footer and shortcut when the scheme has parts', async () => {
+function shownComposer(): Element | null {
+    return document.querySelector('.ez-composer:not([hidden])');
+}
+
+describe.each(FIELDS)(
+    '%s footer and shortcut',
+    (_name, markup, wrap, editing) => {
+        it('offers the add-marking footer and the Ctrl+Enter composer when the scheme has parts', async () => {
+            const context = await createContext(true);
+            root.innerHTML = markup;
+            mounted.push(
+                new EzClassifyUI(asContext(context as never), { root }),
+            );
+            await wait();
+            expect(root.querySelector(wrap)).not.toBeNull();
+            expect(
+                root.querySelector('.ez-marked-field-footer'),
+            ).not.toBeNull();
+            const field = root.querySelector<HTMLElement>(editing);
+            expect(field).not.toBeNull();
+            ctrlEnter(field!);
+            await wait();
+            expect(shownComposer()).not.toBeNull();
+        });
+
+        it('mounts the field with no footer and leaves Ctrl+Enter alone when the scheme has no parts', async () => {
+            const context = await createContext(false);
+            root.innerHTML = markup;
+            mounted.push(
+                new EzClassifyUI(asContext(context as never), { root }),
+            );
+            await wait();
+            expect(root.querySelector(wrap)).not.toBeNull();
+            expect(root.querySelector('.ez-marked-field-footer')).toBeNull();
+            const field = root.querySelector<HTMLElement>(editing);
+            expect(field).not.toBeNull();
+            const key = new KeyboardEvent('keydown', {
+                key: 'Enter',
+                ctrlKey: true,
+                bubbles: true,
+                cancelable: true,
+            });
+            field!.dispatchEvent(key);
+            await wait();
+            expect(shownComposer()).toBeNull();
+            if (_name === 'marked-textarea')
+                expect(key.defaultPrevented).toBe(false);
+        });
+    },
+);
+
+/**
+ * Marking hosts that declare a part: one read in the part role with no whole on
+ * the page, and one placed in a whole from outside its container.
+ */
+const DECLARED_PARTS: ReadonlyArray<readonly [string, string]> = [
+    [
+        'data-ezclassify-role="part"',
+        '<input type="text" id="p" value="U" data-ezclassify-role="part" data-ezclassify-controller="marking">',
+    ],
+    [
+        'data-ezclassify-part-of',
+        '<input type="text" id="doc" value="U" data-ezclassify-controller="marking">' +
+            '<input type="text" id="p" value="U" data-ezclassify-part-of="doc" data-ezclassify-controller="marking">',
+    ],
+];
+
+/** The part field's host, once the ui has mounted it. */
+function partField(): HTMLElement | null {
+    return root.querySelector<HTMLElement>('.marking-field-wrap #p');
+}
+
+describe.each(DECLARED_PARTS)('a part declared with %s', (_name, markup) => {
+    it('mounts and shows the engine refusing it when the scheme has no parts', async () => {
+        const context = await createContext(false);
+        root.innerHTML = markup;
+        mounted.push(new EzClassifyUI(asContext(context as never), { root }));
+        await wait(150);
+        expect(partField()).not.toBeNull();
+        expect(
+            partField()!.closest('.marking-field-wrap')!.textContent,
+        ).toContain(t('composer.unverified'));
+    });
+
+    it('mounts and reads as a part when the scheme has parts', async () => {
         const context = await createContext(true);
         root.innerHTML = markup;
         mounted.push(new EzClassifyUI(asContext(context as never), { root }));
-        await wait();
-        expect(root.querySelector('.ez-marked-field-footer')).not.toBeNull();
-        expect(root.querySelector(wrap)).not.toBeNull();
-    });
-
-    it('mounts no footer and ignores Ctrl+Enter when the scheme has no parts', async () => {
-        const context = await createContext(false);
-        root.innerHTML = markup;
-        mounted.push(new EzClassifyUI(asContext(context as never), { root }));
-        await wait();
-        expect(root.querySelector('.ez-marked-field-footer')).toBeNull();
-        const editing = root.querySelector<HTMLElement>(
-            'textarea.marked-input-native, textarea.marked-textarea-native, textarea',
-        );
-        expect(editing).not.toBeNull();
-        ctrlEnter(editing!);
-        await wait();
-        expect(document.querySelector('.ez-composer:not([hidden])')).toBeNull();
-    });
-});
-
-describe('part role helper', () => {
-    async function probe(withParts: boolean, holdsPart: boolean) {
-        const context = await createContext(withParts);
-        const container = document.createElement('div');
-        const input = document.createElement('input');
-        container.append(input);
-        root.append(container);
-        const field = new RoleProbe();
-        await field.init(container, asContext(context as never), {
-            holdsPart,
-        });
-        return field;
-    }
-
-    it('holds the part role when the host says so and the scheme has parts', async () => {
-        expect((await probe(true, true)).role()).toBe(true);
-    });
-
-    it('never holds the part role under a scheme with no parts', async () => {
-        expect((await probe(false, true)).role()).toBe(false);
-    });
-
-    it('does not hold the part role unless the host says so', async () => {
-        expect((await probe(true, false)).role()).toBe(false);
-    });
-});
-
-describe('part fields under a scheme with no parts', () => {
-    it('does not mount a field declared as a part', async () => {
-        const context = await createContext(false);
-        root.innerHTML =
-            '<input type="text" id="p" data-ezclassify-role="part" data-ezclassify-controller="marked-input">';
-        mounted.push(new EzClassifyUI(asContext(context as never), { root }));
-        await wait();
-        expect(root.querySelector('.marked-input-wrap')).toBeNull();
+        await wait(150);
+        expect(partField()).not.toBeNull();
+        expect(
+            partField()!.closest('.marking-field-wrap')!.textContent,
+        ).not.toContain(t('composer.unverified'));
     });
 });

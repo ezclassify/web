@@ -40,7 +40,6 @@
  */
 
 import { acceptedValue, judgedAsHeld, keepsSource } from '../loaded-value';
-import { schemeHasParts } from '../scheme-parts';
 import type {
     Assertion,
     ProcessingContext,
@@ -2588,7 +2587,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return [null, ...this.collections.keys()];
     }
 
-    private hasParts(wholeId: string): boolean {
+    private wholeHasParts(wholeId: string): boolean {
         for (const parent of this.partOfByMarking.values())
             if (parent === wholeId) return true;
         return false;
@@ -2603,7 +2602,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return (
             this.noRollupMarkings.has(id) &&
             !this.partOfByMarking.has(id) &&
-            !this.hasParts(id)
+            !this.wholeHasParts(id)
         );
     }
 
@@ -2722,7 +2721,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             void this.recomputeLevel(this.levelOfWhole(whole));
             return;
         }
-        if (this.hasParts(id)) void this.recomputeWholeRollup(id);
+        if (this.wholeHasParts(id)) void this.recomputeWholeRollup(id);
         void this.recomputeLevel(levelBefore);
         const levelAfter = this.levelOfWhole(id);
         if (levelAfter !== levelBefore) void this.recomputeLevel(levelAfter);
@@ -2839,7 +2838,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     }
 
     private wholeRollupPending(wholeId: string): boolean {
-        if (!this.hasParts(wholeId)) return false;
+        if (!this.wholeHasParts(wholeId)) return false;
         return (
             this.heldWholeRollups.has(wholeId) ||
             this.wholeRollupAborts.has(wholeId) ||
@@ -2887,7 +2886,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (bucket === undefined) continue;
             const stated = this.markings.get(wholeId)?.cell.get().assertions;
             if (stated?.length) touch(bucket).push(stated);
-            if (this.hasParts(wholeId)) {
+            if (this.wholeHasParts(wholeId)) {
                 const rollup = this.wholeRollupCells.get(wholeId)?.get();
                 if (rollup?.assertions.length)
                     touch(bucket).push(rollup.assertions);
@@ -2985,15 +2984,6 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return byBucket.size === 0 ? EMPTY_EZCLASSIFY_AGGREGATE : { byBucket };
     }
 
-    /** Whether the scheme a bucket reads declares parts (see `getScheme`). */
-    private bucketHasParts(key: BucketKey): boolean {
-        try {
-            return schemeHasParts(this.resolveBucket(key).engine.getScheme?.());
-        } catch {
-            return true;
-        }
-    }
-
     /** Roll up the parts of one whole, read against the whole's value. */
     private async recomputeWholeRollup(wholeId: string): Promise<void> {
         if (this.destroyed) return;
@@ -3011,11 +3001,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         this.wholeRollupAborts.set(wholeId, controller);
         const bucket = this.wholeBucketKey(wholeId);
         const { sets, mismatched } = this.gatherContributors(wholeId, bucket);
-        // A scheme with no parts has nothing to roll up from them. Each part's
-        // own read still carries the part role, and the engine refuses it.
-        const next = await (bucket === undefined ||
-        sets.length === 0 ||
-        !this.bucketHasParts(bucket)
+        const next = await (bucket === undefined || sets.length === 0
             ? EMPTY_EZCLASSIFY_STATE
             : this.rollupResult(
                   this.resolveBucket(bucket),

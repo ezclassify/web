@@ -123,11 +123,6 @@ export interface ConformanceEngine {
      * by `EzClassifyStore`, paired with {@link getSchemeMeta}.
      */
     listCategories(schemeId?: string): ConformanceCategoryMeta[];
-    /**
-     * The scheme's public view, of which the store reads only `hasParts`.
-     * Optional: an engine that omits it leaves parts available.
-     */
-    getScheme?(schemeId?: string): { hasParts?: boolean };
 }
 
 /**
@@ -242,9 +237,7 @@ const EMPTY_STATE_SHAPE: ConformanceState = {
  * assesses the string it returns, writes into `renders` only the outputs a
  * process call names, and refuses one it does not declare.
  */
-export function createPassThroughEngine(
-    options: { hasParts?: boolean } = {},
-): ConformanceEngine {
+export function createPassThroughEngine(): ConformanceEngine {
     const processed = (
         rendered: string,
         assertions: Assertion[],
@@ -377,17 +370,16 @@ export function createPassThroughEngine(
             // metadata to report.
             return [];
         },
-        getScheme(): { hasParts: boolean } {
-            return { hasParts: options.hasParts ?? true };
-        },
     };
 }
 
 /**
- * Run the contract for a scheme with no parts: the engine's view says
- * `hasParts: false`, so the store rolls nothing up from a marking placed as a
- * part. The part keeps its own value and still reads in the part role, which is
- * what lets the engine's refusal reach the host.
+ * Run the contract for a scheme with no parts. The ui decides nothing about
+ * parts from the scheme: a marking placed as a part is read in the part role
+ * and its whole is rolled up from it, and the engine's refusal of that read is
+ * what reaches the caller. The suite's engine refuses as a real one does under
+ * such a scheme, with INVALID_INPUT for a read that names the part role or a
+ * whole.
  *
  * ```ts
  * runEzClassifyStoreNoPartsConformance((engine) => new MyStore(engine));
@@ -403,34 +395,64 @@ export function runEzClassifyStoreNoPartsConformance(
 
     describe(label, () => {
         const flush = async () => {
-            for (let i = 0; i < 4; i++) await Promise.resolve();
+            for (let i = 0; i < 8; i++) await Promise.resolve();
         };
 
-        function makeEngine(hasParts: boolean) {
-            const base = createPassThroughEngine({ hasParts });
-            const rollupContexts: Array<ProcessingContext | undefined> = [];
-            const aggregateAssertions: ConformanceEngine['aggregateAssertions'] =
-                (sets, options) => {
-                    rollupContexts.push(options?.context);
-                    return base.aggregateAssertions(sets, options);
-                };
-            return { engine: { ...base, aggregateAssertions }, rollupContexts };
+        const readsAsPart = (context: ProcessingContext | undefined) =>
+            context?.role === 'part' || context?.partOf !== undefined;
+
+        function refusal(): Error {
+            return Object.assign(
+                new Error(
+                    'The scheme has no parts, so a marking cannot be read as one.',
+                ),
+                { code: 'INVALID_INPUT' },
+            );
         }
 
-        it('rolls nothing up from the parts of a whole', async () => {
-            const { engine, rollupContexts } = makeEngine(false);
+        /**
+         * The pass-through engine, refusing part reads as under a scheme with
+         * none.
+         */
+        function makeEngine(refusesParts: boolean) {
+            const base = createPassThroughEngine();
+            const processContexts: Array<ProcessingContext | undefined> = [];
+            const rollupContexts: Array<ProcessingContext | undefined> = [];
+            const process: ConformanceEngine['process'] = (input, opts) => {
+                processContexts.push(opts?.context);
+                if (refusesParts && readsAsPart(opts?.context)) throw refusal();
+                return base.process(input, opts);
+            };
+            const aggregateAssertions: ConformanceEngine['aggregateAssertions'] =
+                (sets, opts) => {
+                    rollupContexts.push(opts?.context);
+                    if (refusesParts && readsAsPart(opts?.context))
+                        throw refusal();
+                    return base.aggregateAssertions(sets, opts);
+                };
+            return {
+                engine: { ...base, process, aggregateAssertions },
+                processContexts,
+                rollupContexts,
+            };
+        }
+
+        it('reads a marking placed as a part in the part role, and the refusal reaches the caller', async () => {
+            const { engine, processContexts } = makeEngine(true);
             const store = factory(engine);
             store.setPartOf('p1', 'doc');
             await store.publishRendered('doc', 'tier:public');
-            await store.publishRendered('p1', 'tier:secret');
+            await expect(
+                store.publishRendered('p1', 'tier:secret'),
+            ).rejects.toMatchObject({ code: 'INVALID_INPUT' });
             await flush();
-            expect(store.getWholeRollup('doc').rendered).toBe('');
-            expect(rollupContexts.some((c) => c?.role === 'part')).toBe(false);
-            expect(store.get('p1').rendered).toBe('tier:secret');
+            expect(processContexts.some(readsAsPart)).toBe(true);
+            expect(store.get('p1').assertions).toEqual([]);
+            expect(store.get('doc').rendered).toBe('tier:public');
         });
 
         it('rolls the parts up when the scheme has them', async () => {
-            const { engine } = makeEngine(true);
+            const { engine, rollupContexts } = makeEngine(false);
             const store = factory(engine);
             store.setPartOf('p1', 'doc');
             await store.publishRendered('doc', 'tier:public');
@@ -439,6 +461,7 @@ export function runEzClassifyStoreNoPartsConformance(
             expect(store.getWholeRollup('doc').rendered).toContain(
                 'tier:secret',
             );
+            expect(rollupContexts.some(readsAsPart)).toBe(true);
         });
     });
 }

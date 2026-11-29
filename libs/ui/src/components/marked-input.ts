@@ -1595,18 +1595,24 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
             return;
         }
 
-        if (!this.picker && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        // Adding a mark adds a part, so a scheme with none leaves the shortcut
+        // to the single-line guard below.
+        if (
+            !this.picker &&
+            this.partsAvailable &&
+            e.key === 'Enter' &&
+            (e.ctrlKey || e.metaKey)
+        ) {
             e.preventDefault();
-            if (!this.partsAvailable) return;
             void this.openPicker({ fromTyped: true });
             return;
         }
 
         // The owned editor is a <textarea>, but the field's VALUE is one single logical
         // line: a plain Enter (with or without Shift) must never insert the
-        // newline a real textarea would otherwise give it. Ctrl/Cmd+Enter is
-        // handled above and already returns before reaching here; every other
-        // Enter falls through to this guard.
+        // newline a real textarea would otherwise give it. Ctrl/Cmd+Enter that
+        // opens the picker returns above; every other Enter falls through to
+        // this guard.
         if (e.key === 'Enter') {
             e.preventDefault();
             return;

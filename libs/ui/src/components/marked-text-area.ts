@@ -3550,15 +3550,16 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             return;
         }
 
-        // Ctrl+Enter (Win/Linux) or Cmd+Enter (Mac): open picker
+        // Ctrl+Enter (Win/Linux) or Cmd+Enter (Mac): open picker. Adding a
+        // mark adds a part, so a scheme with none leaves the key to the host.
         if (
             !this.picker &&
+            this.partsAvailable &&
             !e.shiftKey &&
             e.key === 'Enter' &&
             (e.ctrlKey || e.metaKey)
         ) {
             e.preventDefault();
-            if (!this.partsAvailable) return;
             const selStart = this.textarea.selectionStart;
             const selEnd = this.textarea.selectionEnd;
 
