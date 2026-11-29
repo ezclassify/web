@@ -8,14 +8,25 @@
             "method": "GET",
             "statusCode": 200
         },
-        "1952b01c55cdcd61ededcc891e8987dc7549cc13c9406e161637e881ce393db2": {
-            "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "1ceefc66c4fbd7532768257bbbb58d125904ff62dbb2cc87ed759deb9acb2ac1": {
-            "body": [],
+        "2045f637e66f82cfa1469be4af130b784f97031f0b17fc8e4c7532432f4d17b0": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "controls",
+                    "label": "Controls",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false
+                }
+            ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
@@ -61,7 +72,13 @@
             "method": "GET",
             "statusCode": 200
         },
-        "46597b1cddf26b910ebb60a6d1061efac398686494f3ae6fcd1b3ad1a31b9ac9": {
+        "3b390bf00e66d56e09b7db9fc07ae18a77a2f0456434b3b38cf38c17157948f0": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4056d784442792a66399e2f98c606499aab4318319e092460edc3a9213f1bbad": {
             "body": [
                 {
                     "categoryOrder": ["level", "controls"],
@@ -85,74 +102,6 @@
                     "separatorBefore": { "controls": "/" },
                     "surface": "banner",
                     "view": "portion"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "49dd188e1b3bab7bd26ff22608065c9e02a05fc5444eb0939d259351e37253cf": {
-            "body": {
-                "id": "ref-marked-1",
-                "scheme": {
-                    "id": "ref-marked-1",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "ref-marked-1",
-                        "roles": ["primary"],
-                        "selector": "ref-marked-1",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "62ecaf77f80b3c88a3653a23a8b3eca6982e499ae470e0d6fed4e9e1d6dfa523": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "LOW",
-                    "name": "Low",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 0,
-                    "views": { "default": "LOW", "portion": "L" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "MED",
-                    "name": "Med",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "MED", "portion": "M" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "HIGH",
-                    "name": "High",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "HIGH", "portion": "H" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["controls"],
-                    "id": "CTRL-A",
-                    "name": "Control A",
-                    "parents": ["HIGH"],
-                    "position": 0,
-                    "views": { "default": "CTRL-A" }
                 }
             ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
@@ -185,6 +134,34 @@
                     "view": "portion"
                 }
             ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "796cda566afb52013b49afd50e01c18cd0cdd93861f33a7411442217d1667197": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "84e12e34174c7002bfbea905083e00dd68bdc5ae49e0f32088b7199b96b51b90": {
+            "body": {
+                "id": "ref-marked-1",
+                "scheme": {
+                    "id": "ref-marked-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-marked-1",
+                        "roles": ["primary"],
+                        "selector": "ref-marked-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
@@ -235,49 +212,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "89c27472b8014f3694ff7af13aa1094d2fc9953cefbceeb4ac003c4cfdffb9b0": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "controls",
-                    "label": "Controls",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "921e4727d8a34e562f4d64caac64761e6da1a326b7ebbc45595df0af40ef544d": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "defaultScope": "banner",
-                "description": "Marked conformance scheme. The same shape as ref-scheme-1, marked in its own scheme: the scheme block carries the whole marking, and a category, a concept, a render format and a rule each carry a part. An engine loads and answers it exactly as it would the same document with every marking left out.",
-                "hasParts": false,
-                "id": "ref-marked-1",
-                "marking": "HIGH/CTRL-A",
-                "name": "Reference Marked Scheme 1",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
         "9983e3d55f7d0deb29bf2b750789d694d1f840cd3a5a831dd464cf5b41f3e6c5": {
             "body": {
                 "contextId": "sbx-7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591"
@@ -308,9 +242,9 @@
             "method": "GET",
             "statusCode": 200
         },
-        "cfafd2d588dc83832b47ee45164c0babee0ba03d9faed3387bc5b9e51549c7e0": {
+        "c7a2ba51589d378cbb09d358c4a18f32f2cff15f66fa044c338982e2f9ae8052": {
             "body": {
-                "contextId": "sbx-fcd5748c9de7e0ad21abb860d994305bbcbd9a346fb4a57b5fb6d688697049f4"
+                "contextId": "sbx-5204f47ecbc9127902c2ff9c0d18f7c5f257fe288da38805c0f80173c39f2579"
             },
             "method": "PUT",
             "statusCode": 200
@@ -330,6 +264,72 @@
                 "openapiVersion": "1.0.0-dev.30",
                 "status": "ok"
             },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "f032558e158814c52d8a66be0c201ce5abbb45f4f3185a5f286c84eccf163c13": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "LOW", "portion": "L" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "MED",
+                    "name": "Med",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "MED", "portion": "M" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "HIGH", "portion": "H" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["controls"],
+                    "id": "CTRL-A",
+                    "name": "Control A",
+                    "parents": ["HIGH"],
+                    "position": 0,
+                    "views": { "default": "CTRL-A" }
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "fe58ea72fcd3e4c63d4ab19b3f2f46ed23a16cdcd38d8655abbfb8a821f418c9": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Marked conformance scheme. The same shape as ref-scheme-1, marked in its own scheme: the scheme block carries the whole marking, and a category, a concept, a render format and a rule each carry a part. An engine loads and answers it exactly as it would the same document with every marking left out.",
+                "hasParts": true,
+                "id": "ref-marked-1",
+                "marking": "HIGH/CTRL-A",
+                "name": "Reference Marked Scheme 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
         }
