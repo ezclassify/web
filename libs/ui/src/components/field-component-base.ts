@@ -136,9 +136,9 @@ export abstract class FieldComponentBase {
      * page: the runtime calls this when the store rejected the field's last
      * publish (true) and when a later publish for it landed (false). While it
      * is true the field reports itself unverified, the way a failed check of
-     * its text does, and says so under the field: the banner, rollups and
-     * hidden fields still show the value it had before. The value the user
-     * entered stays.
+     * its text does, and says so under the field: the whole, rollups and hidden
+     * fields still show the value it had before. The value the user entered
+     * stays.
      *
      * @param failed - Whether the field's last publish was rejected
      * @internal

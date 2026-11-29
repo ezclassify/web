@@ -639,7 +639,7 @@ export class EzClassifyUI {
     private _textIdCounter = 0;
     /**
      * MarkedTextAreas whose last scan did not read their whole text, each with
-     * the whole its portions roll up into, as reported to the store.
+     * the whole its parts roll up into, as reported to the store.
      */
     private readonly incompleteScans = new Map<string, string | null>();
     /**
@@ -1134,8 +1134,8 @@ export class EzClassifyUI {
      * Seed the store from a marking host's served value, once, in the step that
      * mounts it: a host with no controller once it and its part edge are
      * registered, a controller once its init has resolved, and a
-     * MarkedTextArea's portions once the textarea's has. A host mounted after
-     * the initial sweep is seeded the same way.
+     * MarkedTextArea's parts once the textarea's has. A host mounted after the
+     * initial sweep is seeded the same way.
      *
      * The initial sweep holds its seeds and starts them together once every
      * init has resolved (see {@link startInitialSeeds}). The inits read the
@@ -1220,16 +1220,16 @@ export class EzClassifyUI {
     }
 
     /**
-     * Seed the portions of a MarkedTextArea once its init has resolved. The
-     * textarea creates a host for each portion it parsed while it mounts, and
-     * it is what knows they are its served value; a portion created later by an
-     * edit is published by the textarea instead.
+     * Seed the parts of a MarkedTextArea once its init has resolved. The
+     * textarea creates a host for each part it parsed while it mounts, and it
+     * is what knows they are its served value; a part created later by an edit
+     * is published by the textarea instead.
      */
-    private seedPortionsOnMount(
+    private seedPartsOnMount(
         component: MarkedTextArea,
         mounted: unknown,
     ): void {
-        const seedPortions = () => {
+        const seedParts = () => {
             if (this._destroyed) return;
             for (const segment of component.getSegments()) {
                 const host = segment.entryId
@@ -1239,9 +1239,8 @@ export class EzClassifyUI {
                     this.seedOnMount(segment.entryId!, host);
             }
         };
-        if (mounted instanceof Promise)
-            void mounted.then(seedPortions, () => {});
-        else seedPortions();
+        if (mounted instanceof Promise) void mounted.then(seedParts, () => {});
+        else seedParts();
     }
 
     private async seedMarkingHost(
@@ -2415,7 +2414,7 @@ export class EzClassifyUI {
 
         clearMountOwner(host);
 
-        // A removal changes the aggregate: schedule a rollup so the banner moves.
+        // A removal changes the aggregate: schedule a rollup so the whole moves.
         if (!this._destroyed && !this.initializing) rollup.updateRollup(this);
     }
 
@@ -2444,7 +2443,7 @@ export class EzClassifyUI {
         }
         // A part's whole comes from structure: its `whole` container or its
         // `part-of`. A body editor that is not a marking itself routes its
-        // portions to the whole it sits in the same way.
+        // parts to the whole it sits in the same way.
         if (node.kind === 'part' || node.kind === 'whole') {
             // A marking is read in the bucket its Context and scheme resolve
             // to. Markup that resolves none is a host error on the element,
@@ -2488,7 +2487,7 @@ export class EzClassifyUI {
             if (this.validMarkingIds.has(sourceId)) {
                 // A mirror that names scopes shows those scopes' own output,
                 // as a text view does (see writeInScopes): an authority block
-                // mirror shows the authority block, not the banner. Only the
+                // mirror shows the authority block, not the whole. Only the
                 // newest state's write is shown.
                 const viewScopes = parseScopeList(
                     el.getAttribute('data-ezclassify-scope'),
@@ -2803,7 +2802,7 @@ export class EzClassifyUI {
         // the store writes the marking's `rendered` in: the part default for an
         // input that shows a part, `this.defaultFormat` for any other. When
         // present (e.g. a part editor bound to a marking whose scheme default
-        // is the whole/banner form), the input both commits and reflects
+        // is the whole form), the input both commits and reflects
         // sibling commits in this format. An input bound to a marking shows the
         // store's committed state, so its spelling is resolved to the output
         // the store's publishes can write.
@@ -4156,7 +4155,7 @@ export class EzClassifyUI {
             if (textareaMarkingId) componentOpts.partOfId = textareaMarkingId;
 
             // A scan that stopped early leaves the rest of the text unread, so
-            // the rollups the portions feed are missing whatever it holds. The
+            // the rollups the parts feed are missing whatever it holds. The
             // store counts the textarea as an incomplete contributor and flags
             // them stale until a complete scan clears it.
             const contributorId =
@@ -4857,7 +4856,7 @@ export class EzClassifyUI {
             }
         }
         // A controller that is its own marking host is seeded once its editor
-        // and subscription are ready. A MarkedTextArea's portion hosts are
+        // and subscription are ready. A MarkedTextArea's part hosts are
         // seeded by the textarea that parsed them.
         if (selfRenderedId && !el.hasAttribute('data-marked-textarea-field'))
             this.seedOnMount(
@@ -4867,7 +4866,7 @@ export class EzClassifyUI {
                 storeSeedFormat !== undefined,
             );
         if (controller === 'marked-textarea')
-            this.seedPortionsOnMount(component as MarkedTextArea, initPromise);
+            this.seedPartsOnMount(component as MarkedTextArea, initPromise);
     }
 
     /**
@@ -5069,7 +5068,7 @@ export class EzClassifyUI {
     }
 
     /**
-     * Each field's publishes to the store, by channel (its value, a portion's
+     * Each field's publishes to the store, by channel (its value, a part's
      * entry, its rollup): the newest publish of each, whether the store failed
      * to take it, and how to tell whether the store holds what the field holds
      * for it. Only the newest publish of a channel decides it, so an older one
@@ -5197,7 +5196,7 @@ export class EzClassifyUI {
     }
 
     /**
-     * Forget a channel whose subject is gone (a portion deleted from the text):
+     * Forget a channel whose subject is gone (a part deleted from the text):
      * nothing is left on the page for it to be shared.
      */
     private dropShare(owner: object, channel: string): void {
@@ -5228,10 +5227,10 @@ export class EzClassifyUI {
     }
 
     /**
-     * Forget a field's portion channels whose portion is gone.
+     * Forget a field's part channels whose part is gone.
      *
      * @param owner - The field's element
-     * @param present - The portion channels the field still has
+     * @param present - The part channels the field still has
      */
     private keepShareChannels(owner: object, present: readonly string[]): void {
         const channels = this.shareStates.get(owner);
@@ -5502,7 +5501,7 @@ export class EzClassifyUI {
     }
 
     /**
-     * Bind ordered portion IDs and their ordinary marking states while the
+     * Bind ordered part IDs and their ordinary marking states while the
      * textarea retains source/body ownership. A parent aggregate contributes to
      * scalar displays but cannot select a paragraph in a multi-entry body.
      * Custom scalar-only stores retain the existing publication contract.
@@ -5535,14 +5534,14 @@ export class EzClassifyUI {
         let sourceAmbiguous = false;
         let lastPublishedSig: string | undefined;
         const local = new Map<string, EngineAssertion[]>();
-        /** Portions whose newest publish the store rejected. */
+        /** Parts whose newest publish the store rejected. */
         const unshared = new Set<string>();
         const entrySubscriptions = new Map<string, () => void>();
         /**
          * Entries this textarea added to its collection whose state the store
          * has not committed yet. Until it does, `store.get` answers the empty
          * marking for them, and reflecting that would render an empty token
-         * over a portion mark the body still carries.
+         * over a part mark the body still carries.
          */
         const awaitingCommit = new Set<string>();
         const awaitNew = (ids: readonly string[]) => {
@@ -5551,7 +5550,7 @@ export class EzClassifyUI {
                 if (!committed.includes(id)) awaitingCommit.add(id);
         };
         const snapshotLocal = () => {
-            for (const segment of component.getCommittedPortions())
+            for (const segment of component.getCommittedParts())
                 if (segment.entryId)
                     local.set(segment.entryId, segment.assertions);
         };
@@ -5561,20 +5560,20 @@ export class EzClassifyUI {
             const ids = collections.get(binding.markingId) ?? [];
             try {
                 const revision = reflectRevision;
-                // An entry still awaiting its first commit keeps the portion
+                // An entry still awaiting its first commit keeps the part
                 // the body holds; the commit that settles it reflects again.
-                const segments = component.getCommittedPortions();
+                const segments = component.getCommittedParts();
                 const stateOf = (entryId: string): EzClassifyState => {
-                    const portion = awaitingCommit.has(entryId)
+                    const part = awaitingCommit.has(entryId)
                         ? segments.find((one) => one.entryId === entryId)
                         : undefined;
-                    return portion
+                    return part
                         ? {
-                              rendered: portion.rendered,
+                              rendered: part.rendered,
                               renders: {},
-                              assertions: portion.assertions,
-                              valid: portion.valid,
-                              errors: portion.validationErrors ?? [],
+                              assertions: part.assertions,
+                              valid: part.valid,
+                              errors: part.validationErrors ?? [],
                           }
                         : this.store.get(entryId);
                 };
@@ -5602,7 +5601,7 @@ export class EzClassifyUI {
                 );
                 if (applied) {
                     snapshotLocal();
-                    // The portions now hold what the page holds.
+                    // The parts now hold what the page holds.
                     this.recheckShare(binding.token.token as object);
                 } else if (!current() && !stopped && !this._destroyed)
                     reflectAgain = true;
@@ -5670,7 +5669,7 @@ export class EzClassifyUI {
                 }
         };
         const publishAggregate = (
-            segments: ReturnType<MarkedTextArea['getCommittedPortions']>,
+            segments: ReturnType<MarkedTextArea['getCommittedParts']>,
         ) => {
             if (!publishParent || stopped) return;
             const sets = segments.map((segment) => segment.assertions);
@@ -5695,15 +5694,15 @@ export class EzClassifyUI {
                     );
                 },
                 {
-                    // One portion rolls up to itself; the rollup of several
+                    // One part rolls up to itself; the rollup of several
                     // is the engine's to compute, so the page holding it can
                     // only be told by this textarea's own publish landing.
                     holds: () => {
-                        const portions = component.getCommittedPortions();
-                        return portions.length === 1
+                        const parts = component.getCommittedParts();
+                        return parts.length === 1
                             ? sameFacts(
                                   this.store.get(binding.markingId).assertions,
-                                  portions[0]!.assertions,
+                                  parts[0]!.assertions,
                               )
                             : undefined;
                     },
@@ -5712,16 +5711,16 @@ export class EzClassifyUI {
             );
         };
         /**
-         * Publish each portion's change against what this textarea last told
-         * the store. A portion the store has never been told about publishes in
-         * full, even when it holds nothing yet, so its entry always commits.
+         * Publish each part's change against what this textarea last told the
+         * store. A part the store has never been told about publishes in full,
+         * even when it holds nothing yet, so its entry always commits.
          */
         const publishEntries = (
-            segments: ReturnType<MarkedTextArea['getCommittedPortions']>,
+            segments: ReturnType<MarkedTextArea['getCommittedParts']>,
         ) => {
             for (const segment of segments) {
                 if (!segment.entryId) continue;
-                // A portion whose last publish the store rejected is told
+                // A part whose last publish the store rejected is told
                 // again in full, whatever this textarea last sent.
                 const told =
                     local.has(segment.entryId) &&
@@ -5762,20 +5761,20 @@ export class EzClassifyUI {
                         ),
                         (error) => {
                             // The store kept the entry's previous value: the
-                            // next change publishes this portion in full.
+                            // next change publishes this part in full.
                             unshared.add(entryId);
                             this.reportFailedPublish('portion', entryId, error);
                         },
                         {
                             holds: () => {
-                                const portion = component
-                                    .getCommittedPortions()
+                                const part = component
+                                    .getCommittedParts()
                                     .find((one) => one.entryId === entryId);
                                 return (
-                                    !portion ||
+                                    !part ||
                                     sameFacts(
                                         this.store.get(entryId).assertions,
-                                        portion.assertions,
+                                        part.assertions,
                                     )
                                 );
                             },
@@ -5788,7 +5787,7 @@ export class EzClassifyUI {
         };
         const handler = (event: Event) => {
             const detail = (event as CustomEvent<{ origin?: string }>).detail;
-            const segments = component.getCommittedPortions();
+            const segments = component.getCommittedParts();
             if (detail?.origin !== 'store') {
                 if (
                     textarea
@@ -5808,7 +5807,7 @@ export class EzClassifyUI {
                 // A source edit may have ended the draft that held a remote update.
                 scheduleReflect();
             }
-            // A portion deleted from the text has nothing left to share.
+            // A part deleted from the text has nothing left to share.
             this.keepShareChannels(
                 binding.token.token as object,
                 segments.flatMap((segment) =>
@@ -5830,7 +5829,7 @@ export class EzClassifyUI {
             const current = collections.get(binding.markingId);
             if (current === undefined) {
                 // This textarea is the collection's source. Its entries are
-                // seeded from their portions as it mounts (seedPortionsOnMount).
+                // seeded from their parts as it mounts (seedPartsOnMount).
                 const ids = component.getEntryIds();
                 awaitNew(ids);
                 collections.set(binding.markingId, ids, binding.token);
@@ -6244,7 +6243,7 @@ export class EzClassifyUI {
         this.wholeUnsubscribers.forEach((unsubscribe) => unsubscribe());
         this.wholeUnsubscribers.clear();
         // Zero out this scope's contribution, notify the parent to re-aggregate
-        // (the page banner loses this scope's whole) while the edge still exists,
+        // (the page marking loses this scope's whole) while the edge still exists,
         // THEN drop the edge from the registry.
         const hadParentContribution = this._childWholes.size > 0;
         this._childWholes = new Map();

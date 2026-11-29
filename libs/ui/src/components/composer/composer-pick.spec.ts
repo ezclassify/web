@@ -6,7 +6,7 @@
  * "/" within one), reads as picked, and a second press removes it.
  *
  * Driven through MarkingField and TagInput over a real engine, with a scheme
- * shaped like a classification banner: one level, a multi-choice control system
+ * shaped like a classification whole: one level, a multi-choice control system
  * category and a multi-choice dissemination category.
  */
 import { asContext } from '../../../test-fixtures/as-context';

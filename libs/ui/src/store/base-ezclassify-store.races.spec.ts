@@ -468,7 +468,7 @@ describe('BaseEzClassifyStore aggregate ordering', () => {
         // The two-marking rollup lands first, then the one-marking rollup it
         // superseded. A local engine ignores the abort, so the older answer
         // still arrives and the revision is the only thing that can reject it.
-        // Letting it through would drop `other` from the page banner, which no
+        // Letting it through would drop `other` from the page marking, which no
         // edit asked for.
         const freshRollup = harness
             .pending('aggregateAssertions')

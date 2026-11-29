@@ -374,10 +374,7 @@ function assertion(conceptId: string, categoryId: string): Assertion {
     return { conceptId, categoryId, confidence: 'certain', source: 'parse' };
 }
 
-/**
- * A `SECRET//REL TO USA, CAN, GBR` banner over a `(S//REL TO USA, GBR)`
- * portion.
- */
+/** A `SECRET//REL TO USA, CAN, GBR` whole over a `(S//REL TO USA, GBR)` part. */
 const OVER_RELEASE = {
     covered: false,
     missing: [],
@@ -974,7 +971,7 @@ describe('parent-child integration via updateRollup', () => {
         document.body.replaceChildren();
     });
 
-    it('puts a banner over-release on the banner and leaves the correct portion alone', async () => {
+    it('puts a banner over-release on the banner and leaves the correct part alone', async () => {
         const ctx = ctxReporting(OVER_RELEASE);
 
         const banner = document.createElement('input');
@@ -982,22 +979,22 @@ describe('parent-child integration via updateRollup', () => {
         banner.value = 'SECRET//REL TO USA, CAN, GBR';
         ctx.fields.push(banner);
 
-        const portion = document.createElement('input');
-        portion.id = 'portion';
-        portion.value = 'S//REL TO USA, GBR';
-        ctx.fields.push(portion);
-        ctx.partOfMap.set(portion, 'banner');
+        const part = document.createElement('input');
+        part.id = 'portion';
+        part.value = 'S//REL TO USA, GBR';
+        ctx.fields.push(part);
+        ctx.partOfMap.set(part, 'banner');
 
-        const portionValidation: CustomEvent[] = [];
+        const partValidation: CustomEvent[] = [];
         const coverageErrors: CustomEvent[] = [];
-        portion.addEventListener('ezclassify:validation', (e) =>
-            portionValidation.push(e as CustomEvent),
+        part.addEventListener('ezclassify:validation', (e) =>
+            partValidation.push(e as CustomEvent),
         );
-        portion.addEventListener('ezclassify:coverage-error', (e) =>
+        part.addEventListener('ezclassify:coverage-error', (e) =>
             coverageErrors.push(e as CustomEvent),
         );
 
-        document.body.append(banner, portion);
+        document.body.append(banner, part);
         await updateRollup(ctx);
 
         expect(noticeAfter(banner)?.textContent).toBe(
@@ -1006,9 +1003,9 @@ describe('parent-child integration via updateRollup', () => {
         expect(banner.hasAttribute('data-ezclassify-error')).toBe(true);
 
         expect(coverageErrors).toHaveLength(0);
-        expect(portionValidation.map((e) => e.detail.valid)).toEqual([true]);
-        expect(portion.hasAttribute('data-ezclassify-error')).toBe(false);
-        expect(noticeAfter(portion)).toBeNull();
+        expect(partValidation.map((e) => e.detail.valid)).toEqual([true]);
+        expect(part.hasAttribute('data-ezclassify-error')).toBe(false);
+        expect(noticeAfter(part)).toBeNull();
 
         const correction = document.querySelector<HTMLElement>(
             '.ez-coverage-action[data-ezclassify-for="banner"]',
@@ -1023,9 +1020,9 @@ describe('parent-child integration via updateRollup', () => {
     });
 
     it('names both what the banner is missing and what it carries in excess', async () => {
-        // `SECRET//REL TO USA, CAN, GBR` over `(S//NF)`: the portion needs
-        // NOFORN the banner lacks, and the banner releases to countries the
-        // portion does not allow.
+        // `SECRET//REL TO USA, CAN, GBR` over `(S//NF)`: the part needs
+        // NOFORN the whole lacks, and the whole releases to countries the
+        // part does not allow.
         const ctx = ctxReporting({
             covered: false,
             missing: [assertion('NF', 'dissem')],
@@ -1045,13 +1042,13 @@ describe('parent-child integration via updateRollup', () => {
         banner.value = 'SECRET//REL TO USA, CAN, GBR';
         ctx.fields.push(banner);
 
-        const portion = document.createElement('input');
-        portion.id = 'portion';
-        portion.value = 'S//NF';
-        ctx.fields.push(portion);
-        ctx.partOfMap.set(portion, 'banner');
+        const part = document.createElement('input');
+        part.id = 'portion';
+        part.value = 'S//NF';
+        ctx.fields.push(part);
+        ctx.partOfMap.set(part, 'banner');
 
-        document.body.append(banner, portion);
+        document.body.append(banner, part);
         await updateRollup(ctx);
 
         expect(noticeAfter(banner)?.textContent).toBe(

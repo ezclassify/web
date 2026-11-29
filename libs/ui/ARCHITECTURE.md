@@ -319,14 +319,14 @@ anyone comparing two loads of the same form.
   throws counts as one that read nothing. Integrity fails closed: nothing
   committed is dropped on the strength of text nobody read, the unread rest is
   flagged, and nothing waits on it.
-    - Portions up to where the scan stopped follow the scan. The scan reports no
+    - Parts up to where the scan stopped follow the scan. The scan reports no
       offset for that point, so the end of the last marking it returned stands
-      in. Portions committed earlier that sit past it are kept until a complete
+      in. Parts committed earlier that sit past it are kept until a complete
       scan replaces them: one whose mark the edit left in place stays where its
       mark now is, and one whose mark the edit rewrote or removed is held at an
       empty anchor, undisplayed, with what it committed. Store states are not
-      reflected into the body while a portion is held.
-    - The page aggregate and the rollup of the whole its portions feed are
+      reflected into the body while a part is held.
+    - The page aggregate and the rollup of the whole its parts feed are
       flagged `stale` until a complete scan clears it. A custom store without
       the reference stores' internal hook does not flag them.
     - The field shows the error on its status mark, in a visible notice beside
@@ -348,7 +348,7 @@ anyone comparing two loads of the same form.
   never hold it.
 - The runtime seeds each marking host once, in the step that mounts it: a host
   with no controller after its part edge is registered, a controller once its
-  init has resolved, and a MarkedTextArea's portions once the textarea's init
+  init has resolved, and a MarkedTextArea's parts once the textarea's init
   has. The initial sweep holds those seeds and starts them together once every
   init has resolved, because the inits read the engine and answer in any order;
   seeding each host as its own init resolved would let a part roll up before a
@@ -522,7 +522,7 @@ fix it proposes, so a raise never lands below what a part needs.
   marked, so it is offered the level the parts need.
 - Such a field reports `coversParts: true`, which is how the rollup knows to
   leave coverage to it.
-- MarkedTextArea never sends a whole's parts. Its marks are portions, and
+- MarkedTextArea never sends a whole's parts. Its marks are parts, and
   judging each paragraph against the others would be wrong.
 - A facet is one category of a marking, not the whole, and never receives
   parts.
@@ -540,7 +540,7 @@ It only means the part cannot be compared with the whole.
   MarkedTextArea does the same per mark: a mark that raises keeps what the
   scan found and is flagged with the message, and the other marks read.
 - MarkedInput reads its leading mark as a part the same way MarkedTextArea
-  reads its portions: with the whole's context when it is a part of a whole.
+  reads its parts: with the whole's context when it is a part of a whole.
   A MarkedInput that is its own marking host tells the store which whole it
   belongs to when it registers, so its commits reach the whole's rollup
   listeners and the whole field reads again.

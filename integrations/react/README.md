@@ -1,6 +1,6 @@
 # @ezclassify/react
 
-React component library for security markings and sensitivity labels: validate, combine portion marks into an overall marking, show the banner. Rules come from your EzClassify runtime: IC Classification and Control Markings (CAPCO), Controlled Unclassified Information (CUI), Traffic Light Protocol (TLP) 2.0, Common Vulnerability Scoring System (CVSS), or schemes you write yourself. This package needs a running EzClassify runtime. The free developer runtime includes TLP 2.0, CVSS and demo subsets of CAPCO and CUI. The full CAPCO and CUI schemes are licensed content.
+React component library for security markings and sensitivity labels: validate, combine part marks into an overall marking, show the banner. Rules come from your EzClassify runtime: IC Classification and Control Markings (CAPCO), Controlled Unclassified Information (CUI), Traffic Light Protocol (TLP) 2.0, Common Vulnerability Scoring System (CVSS), or schemes you write yourself. This package needs a running EzClassify runtime. The free developer runtime includes TLP 2.0, CVSS and demo subsets of CAPCO and CUI. The full CAPCO and CUI schemes are licensed content.
 
 ## Install
 
@@ -38,7 +38,7 @@ when it unmounts.
 `data-ezclassify-whole="document"` on the form says the form holds the
 `document` marking and its parts. The field with `id="document"` is the whole.
 Every other marked field inside the form is a part: the attachment
-MarkingField, the summary TagInput, the title MarkedInput and each portion in
+MarkingField, the summary TagInput, the title MarkedInput and each part in
 the body MarkedTextArea. A `source` banner shows the authored whole, and an
 `aggregate` banner shows what the parts require.
 
@@ -163,13 +163,13 @@ whole covers all current parts.
 
 The `whole` container creates the part relationship; it does not replace the
 author's document marking with the computed rollup. The MarkedTextArea
-registers its individual portions beneath that whole. Its body text stays in
+registers its individual parts beneath that whole. Its body text stays in
 the textarea's value. MarkedInput enhances a text input with one logical line
 of marked text.
 
 ### Try the capco-demo Context
 
-This one uses the `capco-demo` Context on the free developer runtime (the start command is in the section above). Against that runtime the engine reads `SECRET//NOFORN` as a valid marking, and rolls the portion marks `S//NF`, `C` and `U` up to the overall marking `SECRET//NOFORN`, which is what the aggregate banner shows.
+This one uses the `capco-demo` Context on the free developer runtime (the start command is in the section above). Against that runtime the engine reads `SECRET//NOFORN` as a valid marking, and rolls the part marks `S//NF`, `C` and `U` up to the overall marking `SECRET//NOFORN`, which is what the aggregate banner shows.
 
 ```tsx
 const client = await connectContext({

@@ -59,7 +59,7 @@
     }
 }
 
-/* MarkedInput and MarkedTextArea use one accent tint for a whole portion. */
+/* MarkedInput and MarkedTextArea use one accent tint for a whole part. */
 :where(.marked-input-chip, .marked-textarea-chip) {
     background: var(--ez-color-surface-active, rgba(253, 184, 39, 0.25));
     background: color-mix(

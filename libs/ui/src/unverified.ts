@@ -9,7 +9,7 @@
  *
  * Any field bound to a page marking shares its value with the rest of the page
  * through the store. When the store did not take it, the field keeps the user's
- * entry while the banner, rollups and hidden fields still show the value from
+ * entry while the whole, rollups and hidden fields still show the value from
  * before, until the page holds the field's value.
  *
  * The page hears both the same way: a presence-only attribute on the field's

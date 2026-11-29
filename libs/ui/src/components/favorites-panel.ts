@@ -114,7 +114,7 @@ export interface FavoritesPanelHost {
      * corrected. Used both to translate a favorite/preset into the field's
      * shape on apply and to compare against the field's current value for
      * current-row matching, so favorites are format-portable by construction: a
-     * banner-stored "HIGH/CTRL-A" resolves to "[[H/A]]" inside a MarkedTextArea
+     * whole-stored "HIGH/CTRL-A" resolves to "[[H/A]]" inside a MarkedTextArea
      * segment through this same call. Fields hand in their own richer
      * `readForFavorites` closure (which also returns assertions and applied
      * fixes), but the panel only ever reads `rendered`; the contract stays

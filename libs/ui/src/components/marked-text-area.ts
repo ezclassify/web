@@ -192,7 +192,7 @@ function unreadSegments(unread: readonly UnreadMark[]): MarkedSegment[] {
 export interface MarkedTextAreaOptions extends ComponentOptions {
     /** The host binds ordered entries; hidden children are projection-only. */
     entryStoreManaged?: boolean;
-    /** Resolve the whole/banner marking at call time for part-of context. */
+    /** Resolve the whole marking at call time for part-of context. */
     resolveContext?: () => ProcessingContext | undefined;
     /**
      * Marking id the hidden part fields declare themselves part-of. Per
@@ -208,10 +208,10 @@ export interface MarkedTextAreaOptions extends ComponentOptions {
     unregisterHiddenField?: (el: HTMLElement) => void;
     /**
      * Called when what the field's last scan read changes: whether it read the
-     * whole text, and whether it read the first portion at all. Called with
-     * both `true` when the field goes away having reported otherwise. The
-     * runtime records the field as an incomplete contributor to its rollups and
-     * flags a marking bound to an unread first portion.
+     * whole text, and whether it read the first part at all. Called with both
+     * `true` when the field goes away having reported otherwise. The runtime
+     * records the field as an incomplete contributor to its rollups and flags a
+     * marking bound to an unread first part.
      *
      * @internal
      */
@@ -265,13 +265,13 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
 
     private segments: MarkedSegment[] = [];
     /**
-     * Committed portions past where an incomplete scan stopped whose mark an
-     * edit rewrote or removed. Nothing has read what replaced them, so they
-     * keep what they committed, and their place in the rollups, until a
-     * complete scan replaces them. They have no mark in the text, so each sits
-     * at an empty anchor where its mark was and is not displayed.
+     * Committed parts past where an incomplete scan stopped whose mark an edit
+     * rewrote or removed. Nothing has read what replaced them, so they keep
+     * what they committed, and their place in the rollups, until a complete
+     * scan replaces them. They have no mark in the text, so each sits at an
+     * empty anchor where its mark was and is not displayed.
      */
-    private heldPortions: MarkedSegment[] = [];
+    private heldParts: MarkedSegment[] = [];
     private hiddenFields: (HiddenAssertionField | null)[] = [];
     private hiddenContainers: HTMLDivElement[] = [];
     private hiddenGeneration = 0;
@@ -291,7 +291,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
     /** The committed source geometry before a picker inserts or edits a mark. */
     private pickerCommittedState: {
         segments: MarkedSegment[];
-        heldPortions: MarkedSegment[];
+        heldParts: MarkedSegment[];
         emptyEntries: Array<MarkingEntrySpan & { entryId: string }>;
         entryOrder: readonly string[];
         lastSegmentedText: string;
@@ -360,7 +360,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
      * sets it.
      */
     private partOfId: string | undefined;
-    /** Names a portion entry when the textarea has no id and no whole. */
+    /** Names a part entry when the textarea has no id and no whole. */
     private readonly entryIdPrefix = 'para-';
 
     /**
@@ -963,7 +963,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
     /** Ordered marking identities; empty entries retain their source anchors. */
     getEntryIds(): readonly string[] {
         return [
-            ...this.committedPortions().filter((segment) => segment.entryId),
+            ...this.committedParts().filter((segment) => segment.entryId),
             ...this.emptyEntries,
         ]
             .sort(
@@ -993,10 +993,10 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         }
         if (
             this.textarea.value !== this.lastSegmentedText ||
-            // A held portion has no mark in the text to write a state into,
+            // A held part has no mark in the text to write a state into,
             // and the text past the cut is unread; a complete scan settles
             // the body before store states are reflected into it again.
-            this.heldPortions.length > 0
+            this.heldParts.length > 0
         )
             return false;
         const text = this.textarea.value;
@@ -1245,14 +1245,14 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
     }
 
     /**
-     * Every portion the field has committed, including any held past an
-     * incomplete scan's cut that has no mark in the text. The runtime publishes
-     * these, so a portion nobody has read again keeps its place in the store.
+     * Every part the field has committed, including any held past an incomplete
+     * scan's cut that has no mark in the text. The runtime publishes these, so
+     * a part nobody has read again keeps its place in the store.
      *
      * @internal
      */
-    getCommittedPortions(): MarkedSegment[] {
-        return this.committedPortions().map((s) => ({
+    getCommittedParts(): MarkedSegment[] {
+        return this.committedParts().map((s) => ({
             ...s,
             assertions: [...s.assertions],
         }));
@@ -1413,7 +1413,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         this.userEditPending = false;
         const previousScannedText = this.lastScannedText;
         const previousSegments = this.segments;
-        const previousHeld = this.heldPortions;
+        const previousHeld = this.heldParts;
         const previousSegmentedText = this.lastSegmentedText;
         this.lastScannedText = text;
         const mySeq = ++this.scanSeq;
@@ -1422,7 +1422,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         // when a remote adapter is unavailable, and invalidate the prior scan.
         if (!text) {
             this.segments = [];
-            this.heldPortions = [];
+            this.heldParts = [];
             this.emptyEntries = [];
             this.lastMarkingStrings = [];
             this.lastSegmentedText = '';
@@ -1462,7 +1462,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 this.lastScannedText = previousScannedText;
                 this.scanFailed = true;
                 // Fail closed: a scan that never answered read none of this
-                // text. The portions committed before stay, and the field says
+                // text. The parts committed before stay, and the field says
                 // the text is unchecked until a scan reads all of it.
                 this.scanComplete = false;
                 this.updateStatusMark();
@@ -1519,7 +1519,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             }
         }
         // The marks this user edit wrote. Only they may take the engine's safe
-        // repairs: a fix rewrites the portion that was edited and no other, so
+        // repairs: a fix rewrites the part that was edited and no other, so
         // typing in one paragraph never rewrites the mark of another. The
         // initial scan also accepts safe, settled repairs to loaded marks.
         const edited = new Set(
@@ -1696,20 +1696,20 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 (a, b) => a.start - b.start,
             );
         }
-        // Past where an incomplete scan stopped, the portions committed before
+        // Past where an incomplete scan stopped, the parts committed before
         // are kept rather than retired: dropping them would lower the rollups
         // on the strength of text nobody read. Each keeps its entry, its facts
         // and its place in the rollups until a complete scan replaces it.
         const { kept, held } = complete
             ? { kept: [], held: [] }
-            : this.portionsPastCut(
+            : this.partsPastCut(
                   previousSegmentedText,
                   previousSegments,
                   previousHeld,
                   text,
                   readTo,
               );
-        this.heldPortions = held;
+        this.heldParts = held;
         if (kept.length > 0) {
             this.segments = [...this.segments, ...kept].sort(
                 (a, b) => a.start - b.start,
@@ -1839,13 +1839,13 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         // text-change event, but skip syncHiddenFields, nothing in the hidden
         // fields / rollup / parent-child validation can have changed, and firing
         // that chain would trigger dozens of redundant engine calls.
-        // Portions kept past an incomplete scan's cut, or dropped when a
+        // Parts kept past an incomplete scan's cut, or dropped when a
         // complete scan replaces them, change the set even when every scanned
         // marking reads the same.
         const markingsUnchanged =
             changedIndices.length === 0 &&
             embedded.length === prevMarkings.length &&
-            this.committedPortions()
+            this.committedParts()
                 .filter((segment) => segment.entryId)
                 .map((segment) => segment.entryId)
                 .join('\n') ===
@@ -1856,8 +1856,8 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         if (!markingsUnchanged) {
             this.syncHiddenFields();
         }
-        // After the portions' publishes start, so the rollups it recomputes
-        // wait for them rather than run over the previous portions.
+        // After the parts' publishes start, so the rollups it recomputes
+        // wait for them rather than run over the previous parts.
         this.reportScanCompleteness();
         this.emitTextChange();
     }
@@ -1928,7 +1928,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
 
     private pruneFixHistories(): void {
         const owned = new Set(
-            this.committedPortions().map((segment) => segment.entryId),
+            this.committedParts().map((segment) => segment.entryId),
         );
         for (const entryId of this.appliedFixHistories.keys()) {
             if (!owned.has(entryId)) this.appliedFixHistories.delete(entryId);
@@ -2163,20 +2163,20 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
     }
 
     /**
-     * The portions committed before this scan that sit past where it stopped,
-     * moved onto the current text. A portion whose mark the edit left in place
-     * is kept where its mark now is. One whose mark the edit rewrote or removed
-     * is held: nothing has read what replaced it, so it keeps what it committed
-     * at an empty anchor where its mark was. Portions held by an earlier scan
-     * stay held while they remain past the cut.
+     * The parts committed before this scan that sit past where it stopped,
+     * moved onto the current text. A part whose mark the edit left in place is
+     * kept where its mark now is. One whose mark the edit rewrote or removed is
+     * held: nothing has read what replaced it, so it keeps what it committed at
+     * an empty anchor where its mark was. Parts held by an earlier scan stay
+     * held while they remain past the cut.
      *
-     * @param before - The text the previous portions were read from
-     * @param previous - Those portions
-     * @param previousHeld - Portions an earlier incomplete scan held
+     * @param before - The text the previous parts were read from
+     * @param previous - Those parts
+     * @param previousHeld - Parts an earlier incomplete scan held
      * @param after - The text just scanned
      * @param readTo - Where the scan stopped reading in `after`
      */
-    private portionsPastCut(
+    private partsPastCut(
         before: string,
         previous: readonly MarkedSegment[],
         previousHeld: readonly MarkedSegment[],
@@ -2192,30 +2192,30 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         );
         const kept: MarkedSegment[] = [];
         const held: MarkedSegment[] = [];
-        const hold = (portion: MarkedSegment) => {
-            const anchor = rebaseOffset(edit, portion.start);
+        const hold = (part: MarkedSegment) => {
+            const anchor = rebaseOffset(edit, part.start);
             if (anchor >= readTo)
-                held.push({ ...portion, start: anchor, end: anchor });
+                held.push({ ...part, start: anchor, end: anchor });
         };
-        for (const portion of previous) {
-            if (!portion.entryId) continue;
-            const span = rebased.get(portion.entryId);
-            if (span && after.slice(span.start, span.end) === portion.marking) {
+        for (const part of previous) {
+            if (!part.entryId) continue;
+            const span = rebased.get(part.entryId);
+            if (span && after.slice(span.start, span.end) === part.marking) {
                 if (span.start >= readTo)
-                    kept.push({ ...portion, start: span.start, end: span.end });
-            } else hold(portion);
+                    kept.push({ ...part, start: span.start, end: span.end });
+            } else hold(part);
         }
         previousHeld.forEach(hold);
         return { kept, held };
     }
 
     /**
-     * Every portion the field has committed, in text order: the ones in the
-     * text and the ones held past an incomplete scan's cut.
+     * Every part the field has committed, in text order: the ones in the text
+     * and the ones held past an incomplete scan's cut.
      */
-    private committedPortions(): MarkedSegment[] {
-        if (this.heldPortions.length === 0) return this.segments;
-        return [...this.segments, ...this.heldPortions].sort(
+    private committedParts(): MarkedSegment[] {
+        if (this.heldParts.length === 0) return this.segments;
+        return [...this.segments, ...this.heldParts].sort(
             (a, b) => a.start - b.start,
         );
     }
@@ -2278,7 +2278,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             let drift = 0;
             const spans = [
                 ...this.segments,
-                ...this.heldPortions,
+                ...this.heldParts,
                 ...this.emptyEntries,
             ].sort((left, right) => left.start - right.start);
             for (const span of spans) {
@@ -2415,9 +2415,9 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
 
         let cursor = 0;
 
-        // While a portion's editor is open, that paragraph (its mark and its
+        // While a part's editor is open, that paragraph (its mark and its
         // text up to the end of its line) sits in one highlighted run, so a
-        // long document still shows which portion the editor's list is for.
+        // long document still shows which part the editor's list is for.
         // Everything else is appended straight to the display.
         let into: HTMLElement = this.display;
         const leaveParagraph = () => {
@@ -2557,7 +2557,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 seg.end === this.activeRange.end
             ) {
                 // Keep the resting chip's shape without giving an empty
-                // portion template a fill that looks like text selection.
+                // part template a fill that looks like text selection.
                 const editorChip = document.createElement('span');
                 editorChip.className =
                     'marked-textarea-chip marked-textarea-chip--editing';
@@ -2677,11 +2677,11 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 { box, field: this.hiddenFields[index] },
             ]),
         );
-        const portions = this.committedPortions();
+        const parts = this.committedParts();
         this.hiddenFields = [];
         this.hiddenContainers = [];
-        for (let i = 0; i < portions.length; i++) {
-            const seg = portions[i];
+        for (let i = 0; i < parts.length; i++) {
+            const seg = parts[i];
             if (!seg.entryId) continue;
             const reused = previous.get(seg.entryId);
             previous.delete(seg.entryId);
@@ -2817,7 +2817,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             }));
         this.pickerCommittedState = {
             segments: copy(this.segments),
-            heldPortions: copy(this.heldPortions),
+            heldParts: copy(this.heldParts),
             emptyEntries: this.emptyEntries.map((span) => ({ ...span })),
             entryOrder: [...this.entryOrder],
             lastSegmentedText: this.lastSegmentedText,
@@ -3814,7 +3814,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         if (state) {
             ++this.scanSeq;
             this.segments = state.segments;
-            this.heldPortions = state.heldPortions;
+            this.heldParts = state.heldParts;
             this.emptyEntries = state.emptyEntries;
             this.entryOrder = state.entryOrder;
             this.lastSegmentedText = state.lastSegmentedText;

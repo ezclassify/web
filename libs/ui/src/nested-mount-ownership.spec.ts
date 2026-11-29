@@ -34,7 +34,7 @@ async function settle(): Promise<void> {
 
 /**
  * Ref-scheme-1 with an embedded-marking pattern, so a marked text area finds
- * `(LOW)` and `(HIGH)` portions in its body text.
+ * `(LOW)` and `(HIGH)` parts in its body text.
  */
 async function newMarkedEngine() {
     const document = loadScheme() as { scheme: Record<string, unknown> };
@@ -216,7 +216,7 @@ describe('nested-mount fix invariants', () => {
 
     // -------------------------------------------------------------------------
     // Depth-2 synchronous settle. A leaf change in the inner scope must reach the
-    // outer (page) banner within the settle window, the child notifies the
+    // outer (page) whole within the settle window, the child notifies the
     // parent synchronously (flushRollupNow), bypassing the parent debounce.
     // -------------------------------------------------------------------------
     it('depth-2 settle: an inner field marking reaches the outer banner', async () => {
@@ -247,7 +247,7 @@ describe('nested-mount fix invariants', () => {
 
     // -------------------------------------------------------------------------
     // Same-scheme co-aggregation is lossless. An outer field (LOW) and an inner
-    // field (HIGH) on the SAME scheme compose: the outer banner reflects the
+    // field (HIGH) on the SAME scheme compose: the outer whole reflects the
     // engine max-rollup of both (HIGH), not just one.
     // -------------------------------------------------------------------------
     it('same-scheme: outer banner co-aggregates own field + child whole', async () => {

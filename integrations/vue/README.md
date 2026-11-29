@@ -1,6 +1,6 @@
 # @ezclassify/vue
 
-Vue 3 component library for security markings and sensitivity labels: validate, combine portion marks into an overall marking, show the banner. Rules come from your EzClassify runtime: IC Classification and Control Markings (CAPCO), Controlled Unclassified Information (CUI), Traffic Light Protocol (TLP) 2.0, Common Vulnerability Scoring System (CVSS), or schemes you write yourself. This package needs a running EzClassify runtime. The free developer runtime includes TLP 2.0, CVSS and demo subsets of CAPCO and CUI. The full CAPCO and CUI schemes are licensed content.
+Vue 3 component library for security markings and sensitivity labels: validate, combine part marks into an overall marking, show the banner. Rules come from your EzClassify runtime: IC Classification and Control Markings (CAPCO), Controlled Unclassified Information (CUI), Traffic Light Protocol (TLP) 2.0, Common Vulnerability Scoring System (CVSS), or schemes you write yourself. This package needs a running EzClassify runtime. The free developer runtime includes TLP 2.0, CVSS and demo subsets of CAPCO and CUI. The full CAPCO and CUI schemes are licensed content.
 
 ## Install
 
@@ -36,7 +36,7 @@ descendants, and releases it when it unmounts.
 `data-ezclassify-whole="document"` on the form says the form holds the
 `document` marking and its parts. The field with `id="document"` is the whole.
 Every other marked field inside the form is a part: the attachment
-MarkingField, the summary TagInput, the title MarkedInput and each portion in
+MarkingField, the summary TagInput, the title MarkedInput and each part in
 the body MarkedTextArea. A `source` banner shows the authored whole, and an
 `aggregate` banner shows what the parts require. `connectContext` loads public
 vocabulary and UI metadata before returning. Rule evaluation stays on the REST
@@ -142,11 +142,11 @@ The initial whole is INTERNAL while the summary part is CONFIDENTIAL. The
 whole field shows the engine's coverage error and proposed fix. Editing a
 part changes what the whole must cover without silently replacing its authored
 value. MarkedInput enhances a text input for one logical line; MarkedTextArea
-registers its individual portions beneath the whole.
+registers its individual parts beneath the whole.
 
 ### Try the capco-demo Context
 
-This one uses the `capco-demo` Context on the free developer runtime (the start command is in the section above). Against that runtime the engine reads `SECRET//NOFORN` as a valid marking, and rolls the portion marks `S//NF`, `C` and `U` up to the overall marking `SECRET//NOFORN`, which is what the aggregate banner shows.
+This one uses the `capco-demo` Context on the free developer runtime (the start command is in the section above). Against that runtime the engine reads `SECRET//NOFORN` as a valid marking, and rolls the part marks `S//NF`, `C` and `U` up to the overall marking `SECRET//NOFORN`, which is what the aggregate banner shows.
 
 ```ts
 const client = await connectContext({

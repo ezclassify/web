@@ -109,13 +109,13 @@ describe('MarkedTextArea two-way entry bindings', () => {
             );
             await flush();
             const body = textarea.value;
-            const portions = component.getCommittedPortions();
+            const parts = component.getCommittedParts();
             const states = ids.map((id) => store.get(id).assertions);
             const declarations = ids.map((id) => document.getElementById(id));
             const editor = await openDraft(textarea, action === 'selection');
             await cancelDraft(editor);
             expect(textarea.value).toBe(body);
-            expect(component.getCommittedPortions()).toEqual(portions);
+            expect(component.getCommittedParts()).toEqual(parts);
             expect(component.getEntryIds()).toEqual(ids);
             expect(store.getEntryIds!('document')).toEqual(ids);
             expect(ids.map((id) => store.get(id).assertions)).toEqual(states);
@@ -1010,8 +1010,8 @@ describe('MarkedTextArea two-way entry bindings', () => {
 });
 
 /**
- * An engine across a network answers every read asynchronously, so the
- * portions' first commits land one at a time.
+ * An engine across a network answers every read asynchronously, so the parts'
+ * first commits land one at a time.
  */
 function overTheWire<T extends object>(
     engine: T,
@@ -1051,7 +1051,7 @@ function overTheWire<T extends object>(
     });
 }
 
-describe('MarkedTextArea portions of a whole over an asynchronous engine', () => {
+describe('MarkedTextArea parts of a whole over an asynchronous engine', () => {
     const body = '(SA) First body.\n(DC) Second body.';
     async function settle() {
         for (let i = 0; i < 10; i++) await flush();
@@ -1076,7 +1076,7 @@ describe('MarkedTextArea portions of a whole over an asynchronous engine', () =>
         return textarea;
     }
 
-    it('keeps every loaded portion mark while the portions commit one at a time', async () => {
+    it('keeps every loaded part mark while the parts commit one at a time', async () => {
         document.body.innerHTML =
             '<div id="root"><input id="document" value="SA" data-ezclassify-controller="marking"></div>';
         const root = document.querySelector<HTMLElement>('#root')!;
@@ -1093,7 +1093,7 @@ describe('MarkedTextArea portions of a whole over an asynchronous engine', () =>
         ]);
     });
 
-    it('commits the portions of a textarea mounted after the initial sweep', async () => {
+    it('commits the parts of a textarea mounted after the initial sweep', async () => {
         document.body.innerHTML =
             '<div id="root"><input id="document" value="SA" data-ezclassify-controller="marking"></div>';
         const root = document.querySelector<HTMLElement>('#root')!;
@@ -1111,13 +1111,13 @@ describe('MarkedTextArea portions of a whole over an asynchronous engine', () =>
         expect(ui!.store.getWholeRollup('document').rendered).not.toBe('');
     });
 
-    it('reflects store edits into the body while another portion has never committed', async () => {
+    it('reflects store edits into the body while another part has never committed', async () => {
         document.body.innerHTML =
             '<div id="root"><input id="document" value="SA" data-ezclassify-controller="marking"></div>';
         const root = document.querySelector<HTMLElement>('#root')!;
         const textarea = textareaPartOfDocument();
         root.appendChild(textarea);
-        // Every store read of the second portion fails.
+        // Every store read of the second part fails.
         let refused = false;
         await render(root, (method, args) => {
             const [input, options] = args as [

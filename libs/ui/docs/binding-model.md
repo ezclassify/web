@@ -89,7 +89,7 @@ ARCHITECTURE.md, "A whole is processed with its parts").
 Each level rolls up its members as facts, never as text:
 
 - **Whole rollup**: the parts of one whole, without the whole itself. It
-  proves "the body content requires the banner to at least cover Y." Read it
+  proves "the body content requires the whole to at least cover Y." Read it
   with `getWholeRollup(wholeId)` or `getAggregate(wholeId)`, and show it with
   `aggregate="<whole id>"`.
 - **Collection rollup**: each member whole contributes its own value and its
@@ -105,17 +105,17 @@ collection holding every whole gives the same page marking as the same wholes
 at the top level.
 
 The page aggregate and a whole rollup coincide only when a page has no
-markings outside one whole's parts. In any document with a banner field plus
+markings outside one whole's parts. In any document with a whole field plus
 body parts, they diverge:
 
-| Banner field  | Body parts                                     | Page aggregate       | doc-banner whole-rollup |
+| Whole field   | Body parts                                     | Page aggregate       | doc-banner whole-rollup |
 | ------------- | ---------------------------------------------- | -------------------- | ----------------------- |
 | `HIGH/AUTH-X` | `[[LOW]]`, `[[MED/CTRL-A]]`, `[[HIGH/CTRL-A]]` | `HIGH/AUTH-X/CTRL-A` | `HIGH/CTRL-A`           |
 | `HIGH/AUTH-X` | `[[LOW]]` only                                 | `HIGH/AUTH-X`        | `LOW`                   |
 | `MED`         | `[[HIGH]]` only                                | `HIGH`               | `HIGH`                  |
 
-Edit the banner alone, the page aggregate updates but the whole-rollup
-stays put; the banner isn't a part of itself. Edit a part, both
+Edit the whole alone, the page aggregate updates but the whole-rollup
+stays put; the whole isn't a part of itself. Edit a part, both
 update.
 
 ### 1.2 Buckets: Contexts and schemes
@@ -234,7 +234,7 @@ attribute: its category's declared scope decides.
 
 ### 1.4 Worked example: the marked-document demo
 
-Seeded state, banner field shows `HIGH/AUTH-X` (user-typed), MTA
+Seeded state, whole field shows `HIGH/AUTH-X` (user-typed), MTA
 parts read `[[LOW]] [[MED/CTRL-A]] [[HIGH/CTRL-A]]`. The DOM:
 
 ```html
@@ -249,7 +249,7 @@ parts read `[[LOW]] [[MED/CTRL-A]] [[HIGH/CTRL-A]]`. The DOM:
 </section>
 ```
 
-The MarkedTextArea creates one hidden marking object per portion under
+The MarkedTextArea creates one hidden marking object per part under
 `doc-body`'s mount container. They sit inside the `whole` container, so each
 is a part of `doc-banner`, and the store tracks them through `setPartOf`. Part
 edits update their rollups. Whole
@@ -260,14 +260,14 @@ conservative. Coverage validation against the changed whole still runs.
 What each display reads:
 
 - **Top + bottom green banners** ("LIVE COMPUTED PAGE CLASSIFICATION"),
-  `store.subscribeAggregate(…)`. Reads `HIGH/AUTH-X/CTRL-A` (banner OR'd
+  `store.subscribeAggregate(…)`. Reads `HIGH/AUTH-X/CTRL-A` (whole OR'd
   with parts; the highest level wins and the handling concepts union).
 - **Section-1 hint** ("computed part rollup: …"),
   `store.subscribeWholeRollup('doc-banner', …)`. Reads
-  `HIGH/CTRL-A` (parts only, so the banner's `AUTH-X` is excluded).
+  `HIGH/CTRL-A` (parts only, so the whole's `AUTH-X` is excluded).
 
-Edit the banner to `MED/CTRL-A`: page aggregate updates (the page is no
-longer dominated by a HIGH banner, so it falls back to the part
+Edit the whole to `MED/CTRL-A`: page aggregate updates (the page is no
+longer dominated by a HIGH whole, so it falls back to the part
 maximum which is `HIGH/CTRL-A`); the section-1 rollup stays the
 same (a whole edit changes none of its parts). Edit a part: both
 update.
@@ -830,7 +830,7 @@ A component picks its natural publish channel based on what its UI
 produces:
 
 - MarkingField publishes its marking text. TagInput and MarkedInput publish
-  their resolved assertions; MarkedTextArea publishes separate portion sets
+  their resolved assertions; MarkedTextArea publishes separate part sets
   through `publishAggregate`, never the full prose as marking text.
 - Category pickers and checklists publish assertion lists; those are
   what the user just clicked.
@@ -1323,14 +1323,14 @@ fields. Vanilla HTML, no framework, no JavaScript glue:
 ```
 
 The marking lives in `#doc-marking`. TagInput reads and edits the full marking.
-MarkedTextArea contributes its portions as separate assertion sets through
+MarkedTextArea contributes its parts as separate assertion sets through
 `store.publishAggregate(id, assertionSets, source)`. The engine aggregates them
 and the store retains that result's rendering, validity and errors. Reprocessing
 only the aggregate's assertions would lose failures in its contributors.
 Built-in stores provide this method; custom stores used for a bound
-MarkedTextArea must provide it too. Each portion also has a stable store entry ID. A store edit
-to one entry updates that portion's marking token while retaining its body.
-A parent-marking update can address a single portion; with several portions it
+MarkedTextArea must provide it too. Each part also has a stable store entry ID. A store edit
+to one entry updates that part's marking token while retaining its body.
+A parent-marking update can address a single part; with several parts it
 is ambiguous, so the textarea retains its exact text and reports an entry
 conflict instead of choosing a paragraph. The store fans committed changes out to the facet pickers. The facet-pickers each subscribe to a
 single category slice, `level`, `from_school`, and publish only
@@ -1357,9 +1357,9 @@ no prose. For example, after a textarea has mounted:
 
 ```ts
 const ids = forms.store.getEntryIds?.('doc-marking');
-if (!ids?.length) throw new Error('No portion entry is available');
+if (!ids?.length) throw new Error('No part entry is available');
 
-// Change only this portion's level. Other categories and captured values stay.
+// Change only this part's level. Other categories and captured values stay.
 await forms.store.publishAssertions(
     ids[0],
     [
@@ -1395,10 +1395,10 @@ to its paragraphs and reports `ambiguous-source-entries` instead.
 Rendering is guarded by entry membership, source revision and component
 lifetime. A late result cannot rewrite an edited body or restore a removed
 entry. A textarea that adds entries to its collection, on mount or through an
-edit, keeps each added portion as its body holds it until the store has
-committed that entry, so a portion whose first read is still on the wire, or
+edit, keeps each added part as its body holds it until the store has
+committed that entry, so a part whose first read is still on the wire, or
 failed, keeps its mark while store edits to the other entries still apply. A
-textarea seeds the entries it parsed from their portions as it mounts, whether
+textarea seeds the entries it parsed from their parts as it mounts, whether
 during the runtime's initial sweep or after it. Unresolved loaded text is retained and reports `unresolved-source` if
 an entry update cannot safely replace its token. A multi-entry parent update
 reports `ambiguous-parent`. These conflicts appear in
@@ -1488,7 +1488,7 @@ child element.
 
 Schemes split naturally into two patterns by what users type first.
 
-### String-primary (banner and part markings)
+### String-primary (whole and part markings)
 
 The user types `HIGH/CTRL-A`. The marking is a string; assertions are
 derived by the engine. Components surfacing this pattern:

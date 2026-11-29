@@ -1823,34 +1823,30 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
                 '(U) First.\n\n(S) Second.',
             );
             try {
-                const portions = field.getCommittedPortions();
-                expect(portions).toHaveLength(2);
-                expect(portions.every((portion) => !!portion.entryId)).toBe(
-                    true,
-                );
+                const parts = field.getCommittedParts();
+                expect(parts).toHaveLength(2);
+                expect(parts.every((part) => !!part.entryId)).toBe(true);
                 ta.focus();
-                moveCaret(ta, portions[action === 'remove' ? 1 : 0]!.start + 1);
+                moveCaret(ta, parts[action === 'remove' ? 1 : 0]!.start + 1);
                 await wait(80);
                 expect(
                     root.querySelector('.inline-editor-input'),
                 ).not.toBeNull();
                 const projection = (
-                    action === 'reorder'
-                        ? [portions[1]!, portions[0]!]
-                        : [portions[1]!]
-                ).map((portion) => ({
-                    entryId: portion.entryId!,
+                    action === 'reorder' ? [parts[1]!, parts[0]!] : [parts[1]!]
+                ).map((part) => ({
+                    entryId: part.entryId!,
                     state: {
-                        assertions: portion.assertions,
-                        rendered: portion.rendered,
+                        assertions: part.assertions,
+                        rendered: part.rendered,
                         renders: {},
-                        valid: portion.valid,
-                        errors: portion.validationErrors,
+                        valid: part.valid,
+                        errors: part.validationErrors,
                     },
                 }));
                 expect(await field.applyEntryStates(projection)).toBe(false);
                 ta.focus();
-                moveCaret(ta, portions[action === 'remove' ? 0 : 1]!.start + 1);
+                moveCaret(ta, parts[action === 'remove' ? 0 : 1]!.start + 1);
                 await wait(240);
                 expect(field.getEntryIds()).toEqual(
                     projection.map((entry) => entry.entryId),

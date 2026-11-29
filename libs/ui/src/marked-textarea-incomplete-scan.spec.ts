@@ -3,8 +3,8 @@
  * markings it reached and nothing past them, which reads exactly like prose
  * with no markings left in it. The field must not let that pass as a complete
  * reading: its status mark shows an error, the textarea is invalid, and the
- * rollups its portions feed are flagged stale, until a scan that reads the
- * whole text clears all three.
+ * rollups its parts feed are flagged stale, until a scan that reads the whole
+ * text clears all three.
  */
 import { textareaEditor } from '../test-fixtures/textarea-editor';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -24,8 +24,8 @@ const FORM = `<form id="root">
 (ST) Second.</textarea>
 </form>`;
 
-/** A body whose second portion outranks its first. */
-const PORTIONS_FORM = `<form id="root">
+/** A body whose second part outranks its first. */
+const PARTS_FORM = `<form id="root">
     <input id="document" value="DISTRICT COORDINATORS" data-ezclassify-controller="marking">
     <textarea id="body" data-ezclassify-controller="marked-textarea" data-ezclassify-part-of="document">(ST) First.
 (DC) Second.</textarea>
@@ -212,8 +212,8 @@ describe('MarkedTextArea scan that does not read the whole text', () => {
         store.destroy();
     });
 
-    it('keeps the portions past where the scan stopped until a complete scan replaces them', async () => {
-        document.body.innerHTML = PORTIONS_FORM;
+    it('keeps the parts past where the scan stopped until a complete scan replaces them', async () => {
+        document.body.innerHTML = PARTS_FORM;
         const root = document.querySelector<HTMLElement>('#root')!;
         const { engine, control } = await stoppingEngine();
         const isReady = ready(root);
@@ -222,21 +222,21 @@ describe('MarkedTextArea scan that does not read the whole text', () => {
         await settle();
         const textarea = root.querySelector<HTMLTextAreaElement>('#body')!;
         const field = ui.components.get(textarea) as MarkedTextArea;
-        const portions = () =>
+        const parts = () =>
             field
                 .getSegments()
                 .map((segment) => [segment.entryId, segment.marking]);
-        const read = portions();
+        const read = parts();
         expect(read.map(([, marking]) => marking)).toEqual(['(ST)', '(DC)']);
         expect(ui.store.getWholeRollup('document').rendered).toBe(
             'DISTRICT COORDINATORS',
         );
 
-        // The scan reaches the first portion only. The second sits past where
+        // The scan reaches the first part only. The second sits past where
         // it stopped, so it keeps its entry and still counts in the rollup.
         control.stopEarly = true;
         await type(textarea, '(ST) First, edited.\n(DC) Second.');
-        expect(portions()).toEqual(read);
+        expect(parts()).toEqual(read);
         expect(
             root.querySelectorAll('[data-marked-textarea-field]'),
         ).toHaveLength(2);
@@ -249,14 +249,14 @@ describe('MarkedTextArea scan that does not read the whole text', () => {
         // longer holds.
         control.stopEarly = false;
         await type(textarea, '(ST) First, edited.');
-        expect(portions().map(([, marking]) => marking)).toEqual(['(ST)']);
+        expect(parts().map(([, marking]) => marking)).toEqual(['(ST)']);
         const rollup = ui.store.getWholeRollup('document');
         expect(rollup.rendered).toBe('STUDENTS');
         expect(rollup.stale).toBeUndefined();
     });
 
-    it('holds a portion past the cut whose mark was rewritten, across incomplete scans', async () => {
-        document.body.innerHTML = PORTIONS_FORM;
+    it('holds a part past the cut whose mark was rewritten, across incomplete scans', async () => {
+        document.body.innerHTML = PARTS_FORM;
         const root = document.querySelector<HTMLElement>('#root')!;
         const { engine, control } = await stoppingEngine();
         const isReady = ready(root);
@@ -275,8 +275,8 @@ describe('MarkedTextArea scan that does not read the whole text', () => {
         await type(textarea, '(ST) First.\n(ST) Second.');
         const held = () =>
             field
-                .getCommittedPortions()
-                .find((portion) => portion.entryId === second.entryId);
+                .getCommittedParts()
+                .find((part) => part.entryId === second.entryId);
         expect(held()?.assertions).toEqual(second.assertions);
         expect(field.getSegments().map((segment) => segment.marking)).toEqual([
             '(ST)',
@@ -304,7 +304,7 @@ describe('MarkedTextArea scan that does not read the whole text', () => {
     });
 
     it('says the rollup is incomplete on its banner and its page output while it is stale', async () => {
-        document.body.innerHTML = PORTIONS_FORM;
+        document.body.innerHTML = PARTS_FORM;
         const root = document.querySelector<HTMLElement>('#root')!;
         root.insertAdjacentHTML(
             'beforeend',
@@ -425,7 +425,7 @@ describe('MarkedTextArea scan that does not read the whole text', () => {
     });
 
     it('treats a scan that fails as one that did not read the text', async () => {
-        document.body.innerHTML = PORTIONS_FORM;
+        document.body.innerHTML = PARTS_FORM;
         const root = document.querySelector<HTMLElement>('#root')!;
         const { engine, control } = await stoppingEngine();
         const isReady = ready(root);
@@ -459,7 +459,7 @@ describe('MarkedTextArea scan that does not read the whole text', () => {
     });
 
     it('announces the incomplete scan and says so in text, not color alone', async () => {
-        document.body.innerHTML = PORTIONS_FORM;
+        document.body.innerHTML = PARTS_FORM;
         const root = document.querySelector<HTMLElement>('#root')!;
         const { engine, control } = await stoppingEngine();
         const isReady = ready(root);

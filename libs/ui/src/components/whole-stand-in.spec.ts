@@ -242,7 +242,7 @@ describe.each(['marked-input', 'marked-textarea'] as const)(
             expect(partners(fieldAssertions(host))).toEqual(TAKEN);
         });
 
-        it('names only concepts written on the portion chip', async () => {
+        it('names only concepts written on the part chip', async () => {
             await mountPart(kind, '(L//SHARE) Quarterly notes');
             const chip = root.querySelector(
                 '.marked-input-chip, .marked-textarea-chip',
