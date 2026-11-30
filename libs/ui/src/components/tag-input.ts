@@ -56,6 +56,8 @@ export class TagInput extends ComposerFieldBase {
     /** The inline chrome: marking tools and clear. */
     private chrome: FieldChrome | null = null;
     private toolsButton: HTMLElement | null = null;
+    /** Re-picks the search hint when the filter's room changes. */
+    private filterRoomObserver: ResizeObserver | null = null;
     private wrapOuter!: HTMLDivElement;
     /**
      * Rendered-string preview bar, shared with every other field component;
@@ -139,6 +141,15 @@ export class TagInput extends ComposerFieldBase {
         this.emptyPlaceholder =
             this.enhancedInput?.placeholder?.trim() || this.searchPlaceholder;
         this.updateFilterPlaceholder();
+        // The filter's room changes after a render: the chrome publishes its
+        // reserve a frame later, and the field follows its page's width. The
+        // hint is picked again each time, so it is never left a size behind.
+        if (typeof ResizeObserver !== 'undefined') {
+            this.filterRoomObserver = new ResizeObserver(() =>
+                this.updateFilterPlaceholder(),
+            );
+            this.filterRoomObserver.observe(this.filterInput);
+        }
         this.filterInput.setAttribute('aria-label', t('aria.searchMarkings'));
         this.filterInput.setAttribute('autocomplete', 'off');
 
@@ -242,6 +253,8 @@ export class TagInput extends ComposerFieldBase {
         this.stopHostFrame();
         this.stopHostFrame = () => {};
         this.destroyFieldTools();
+        this.filterRoomObserver?.disconnect();
+        this.filterRoomObserver = null;
         this.chrome?.destroy();
         this.chrome = null;
         this.toolsButton = null;
