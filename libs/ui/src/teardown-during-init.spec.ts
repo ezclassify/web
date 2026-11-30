@@ -135,7 +135,7 @@ describe('an instance destroyed while its fields are initializing', () => {
 
 describe('an instance torn down beside a store that outlives it', () => {
     it('stops hearing the store before it releases its markings', async () => {
-        // The page's banner views a marking the instance holds. Releasing that
+        // The page's whole views a marking the instance holds. Releasing that
         // marking commits it empty; a view still listening then would read
         // again through a Context its host may already have destroyed.
         container.innerHTML = `

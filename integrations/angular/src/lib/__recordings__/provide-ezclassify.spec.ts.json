@@ -8,32 +8,20 @@
             "method": "GET",
             "statusCode": 200
         },
-        "0dff8ac121ab55ce65d548c830769640c4f15cf385aaf840dd51fd8a339aa203": {
+        "0df73f8be94f87902f220c36c15cc892d45bd27ced3753d0038691e5bc8672e9": {
             "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "1100e82de975301858a6562990c37da683988a4760080bd9d7c4842eebaebd35": {
+            "body": [{ "id": "banner", "label": "Banner" }],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
         },
         "113f196d7c76f2fb0e3266cf034abbe85c095c5ecbb42dbb8207e288de372935": {
             "body": [{ "id": "marking", "label": "Marking" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "12ff40c3ca2e084e37f5171f5c404cd472fb42cc561973d2e2fa655bda36b31e": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "defaultScope": "banner",
-                "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
-                "id": "ref-scheme-1",
-                "name": "Reference Scheme 1",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
@@ -55,32 +43,12 @@
             "method": "GET",
             "statusCode": 200
         },
-        "2043ef2b4024fc942f8b607624bdcdee0689e77f239e8bbfc36e76bba5f360bf": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "defaultScope": "banner",
-                "description": "Share-list conformance scheme. Two categories: level (max rollup, required) and share (intersection rollup, optional), so a whole can carry a share value that not every part allows. Parts are written in parentheses and run to the next part.",
-                "embeddedMarking": [
-                    { "pattern": "\\((.+)\\)", "template": "({marking}) " }
-                ],
-                "id": "ref-scheme-2",
-                "name": "Reference Scheme 2",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
         "2833f11453e94d3b64d22c7106c35dd0579a42b5c56d66cac523fcf612ee78b2": {
             "body": {
                 "defaultRenderFormat": "default",
                 "defaultScope": "marking",
                 "description": "",
+                "hasParts": false,
                 "id": "provision-test",
                 "name": "Provision Test",
                 "referenceSurfaceLabel": {
@@ -106,6 +74,7 @@
                 "defaultRenderFormat": "default",
                 "defaultScope": "marking",
                 "description": "",
+                "hasParts": false,
                 "id": "provision-test",
                 "name": "Provision Test",
                 "referenceSurfaceLabel": {
@@ -115,29 +84,6 @@
                 "roleAware": false,
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "3779e9fca9e86d9e78d88c2a05e0d30a318a5e6fa5eeaecf4606c6ad36c5b954": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "controls",
-                    "label": "Controls",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
-                }
-            ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
@@ -184,13 +130,73 @@
             "method": "POST",
             "statusCode": 200
         },
-        "3a772ec06799b425ab74321ff4a1a99201bda541b22df407db6e2874b8a925b3": {
-            "body": [{ "id": "banner", "label": "Banner" }],
+        "3e29e452aeb59b5d4bbe3111451dedbfc4c33714fc4b1e4d320a8ac949e13e0f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "ref-scheme-2",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "share",
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "share", "conceptId": "ALPHA" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "banner",
+                        "unmatched": []
+                    },
+                    "rendered": "LOW//ALPHA",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
+            "method": "POST",
             "statusCode": 200
         },
-        "3ecd0d87bb7e00f1d0971712703f8cd1ef45bac29035fdd3e3bf0364779051be": {
+        "43a22b44dc5c9bd2894ade97b851869240bd0e45a12208641d96d07155c8ecbd": {
             "body": [
                 {
                     "aliases": [],
@@ -277,7 +283,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "4718a1f70ca930082193f845e37735c41b7c9a5ea9b33b5920d7d4c1d01d2d55": {
+        "5510cf217448277c5e5a96c8a37cd3a4cd0230d4f7d67b4a74e26e21ab427623": {
             "body": [
                 {
                     "categoryOrder": ["level", "controls"],
@@ -307,91 +313,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "5b64f691730bdd14f382993adefff055278849d4a53b78e2ce8423ffb570e1e4": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "HIGH",
-                    "name": "High",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 0,
-                    "views": { "default": "HIGH" }
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "6eb1ccdbca24eed2ca0507861443a36dfb10d7a653b497dbcb0cbd85554cf60d": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "share",
-                    "label": "Share",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "intersection",
-                    "single": false
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "813984ac2a6f25dbb944780841858d2b7c58bc8a707037ac89e8df1663128ab7": {
-            "body": [
-                {
-                    "categoryOrder": ["level"],
-                    "categorySeparators": { "level": "/" },
-                    "categoryViews": { "level": "default" },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "surface": "marking"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "877dd9f1ae16cad1d89fbc6fd69d10bca423f7e5eafa5ccf8a75a30830f96dc7": {
-            "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "904fc74fddde4063a5dfeeda74692c763aae2b3b40cc4f5e1673b6c21a69266d": {
-            "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "91ee0fb04487191f75cf118689d2a45dd57142fae9063bc52515648d74416a0a": {
-            "body": [
-                {
-                    "hierarchyRoot": true,
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "9502ab4836a1d41d15a2acdf642bd0e45a17e40826fcb5ef365a8d67b6414499": {
+        "59d3114a92d3a0d3fce1c5068e75281f50c1c5e710bd50be2f8f50c02ce53cf3": {
             "body": {
                 "id": "ref-scheme-1",
                 "scheme": {
@@ -419,11 +341,178 @@
             "method": "GET",
             "statusCode": 200
         },
+        "5b64f691730bdd14f382993adefff055278849d4a53b78e2ce8423ffb570e1e4": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "HIGH" }
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "5cd2c6f4d6c0320c7f107b1ca4832649ec6868e17075dd998b5d784ee8fe3b35": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "ref-scheme-2",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "share",
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW//ALPHA",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "76b7b68950feb0cb49e45b3beea3dee52b66065a2edd783c2db5d45e198c2e0d": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
+                "hasParts": true,
+                "id": "ref-scheme-1",
+                "name": "Reference Scheme 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "813984ac2a6f25dbb944780841858d2b7c58bc8a707037ac89e8df1663128ab7": {
+            "body": [
+                {
+                    "categoryOrder": ["level"],
+                    "categorySeparators": { "level": "/" },
+                    "categoryViews": { "level": "default" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "surface": "marking"
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "8841c9eafde08e3e6a71570ed0402d49e6311c5b2245923018d2d73e6cff8021": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "91ee0fb04487191f75cf118689d2a45dd57142fae9063bc52515648d74416a0a": {
+            "body": [
+                {
+                    "hierarchyRoot": true,
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "9ddbd957bc66a76ff7cf2b129c9580d330b4f26eb63c8f1ffffd7039fe89bf5d": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Share-list conformance scheme. Two categories: level (max rollup, required) and share (intersection rollup, optional), so a whole can carry a share value that not every part allows. Parts are written in parentheses and run to the next part.",
+                "embeddedMarking": [
+                    { "pattern": "\\((.+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "id": "ref-scheme-2",
+                "name": "Reference Scheme 2",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
         "9dfb7fbae2d4e136d2dc88345bbcc254423ac4eb86ba3059d2118f0c79ff3045": {
             "body": {
                 "contextId": "sbx-99026745dbccd1b02da58ebd3794d37118a53d4bf5e3f4dc09a40bbea749e56e"
             },
             "method": "PUT",
+            "statusCode": 200
+        },
+        "a1794ca1d39563a915ce8042883512869ce9640675f18179f87257b088c03ebf": {
+            "body": {
+                "contextId": "sbx-1ee08cc08f67f4cdb39bcc90c31a9505c2afc4082b8fc5ef5ea1ccaa04e827b2"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "a348aaa6dca2c70c6868a4af7205c957d8f8edda0811c5025c9594d58961a2a8": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "share"],
+                    "categorySeparators": { "level": "/", "share": "/" },
+                    "categoryViews": { "level": "default", "share": "default" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "share": "//" },
+                    "surface": "banner"
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
             "statusCode": 200
         },
         "adcc57a6d24d4f77426dc97002434f9dd000b7b5c15294d4cbe7c4a3ca3f23ce": {
@@ -555,7 +644,57 @@
             "method": "POST",
             "statusCode": 200
         },
-        "b8c070086621bd6219c73a7b4751d4bfc4a6196793e8be10a956a097c9b82cda": {
+        "c6d0dcfc9b406de00802e0cabe22b92db1c417b7049b43f542edf7291c5ac336": {
+            "body": {
+                "id": "provision-test",
+                "scheme": {
+                    "id": "provision-test",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "provision-test",
+                        "roles": ["primary"],
+                        "selector": "provision-test",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "cd11a62eec1ee51a378207a654b9cca25744a492b9e7b2f0a0d6ef51de017ea5": {
+            "body": {
+                "id": "records",
+                "scheme": {
+                    "id": "provision-test",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "provision-test",
+                        "roles": ["primary"],
+                        "selector": "provision-test",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "ce388851bbbf07a931ebde1df5d07339e2bfe231f67247deb6d44b66dcea41ae": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "cfd9cbd4996da774c2cba4b559dec98a2de00947fe1b65dd33a948b11d18a7da": {
             "body": [
                 {
                     "aliases": [],
@@ -609,191 +748,33 @@
             "method": "GET",
             "statusCode": 200
         },
-        "c6d0dcfc9b406de00802e0cabe22b92db1c417b7049b43f542edf7291c5ac336": {
-            "body": {
-                "id": "provision-test",
-                "scheme": {
-                    "id": "provision-test",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "provision-test",
-                        "roles": ["primary"],
-                        "selector": "provision-test",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "cd11a62eec1ee51a378207a654b9cca25744a492b9e7b2f0a0d6ef51de017ea5": {
-            "body": {
-                "id": "records",
-                "scheme": {
-                    "id": "provision-test",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "provision-test",
-                        "roles": ["primary"],
-                        "selector": "provision-test",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "ceca0a2db73dbe39014d15e8160214c76224f4288c9b2cf6d2be887a89f6446f": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "share"],
-                    "categorySeparators": { "level": "/", "share": "/" },
-                    "categoryViews": { "level": "default", "share": "default" },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "share": "//" },
-                    "surface": "banner"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
         "d3fd3286063b984ef6ef81115ccc4d0b0ae18ba1b1c95081d484d1e13c4dfe19": {
             "body": [{ "id": "marking", "label": "Marking" }],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
         },
-        "d7f60002f757e9411bced5fbc27f7b08df6ae3c0d4f66ceb93158543a6d64114": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "ref-scheme-2",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+        "d5ec3f05c1cf32c2622cca0e156ab1b990e98135fbb8d9441404c28501425d7d": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "share",
-                            "conceptId": "ALPHA",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "LOW//ALPHA",
-                    "valid": true,
-                    "warnings": []
+                {
+                    "id": "controls",
+                    "label": "Controls",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false
                 }
-            },
+            ],
             "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d83ce0f7ba1c4831a40d00a4e47d04d4ec08f7da77ae66080425472c762b89b7": {
-            "body": {
-                "contextId": "sbx-75ff3358a33ed2567bf817a5ccdf171a5d88e506feff9f21e41db16ba05ac49f"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "ddb2f3b74e4d7525e71715b7e3161d1f18e44ca79ff2f72a6944f99aaa86d967": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "ref-scheme-2",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "share",
-                            "conceptId": "ALPHA",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" },
-                            { "categoryId": "share", "conceptId": "ALPHA" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "banner",
-                        "unmatched": []
-                    },
-                    "rendered": "LOW//ALPHA",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
         "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
@@ -805,6 +786,29 @@
                 "openapiVersion": "1.0.0-dev.30",
                 "status": "ok"
             },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e7c9554952f10f6e42436fbdda2cc2678c56a3bd50c98db2023091208598aabb": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "share",
+                    "label": "Share",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "intersection",
+                    "single": false
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
         },

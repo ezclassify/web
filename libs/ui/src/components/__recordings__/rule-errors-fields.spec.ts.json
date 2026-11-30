@@ -2,7 +2,7 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "114cb676a19d1667c6a8cf3fc3e22d168c6e9ecf3c8bbfd0054a51ce38118634": {
+        "190235ed41d86442ee2d71e654e32a53162bbc4d6775adb559ddaa312262bfc1": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -55,7 +55,305 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1177f68e47fd0feaa7ef7eee66c28b63be39695bbcf1ffb824cf4e5e65985128": {
+        "2df310ed27b12cda5759bdc94b88a134d786cc3f224549e4c8a4fca649a49868": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "LOW",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "HIGH",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["caveat"],
+                    "id": "HOLD",
+                    "name": "HOLD",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "HOLD" }
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "32bd636a4a28421a10fa33c2f0b55b49bfc20225a737e28dd5eecc5683d2f65d": {
+            "body": {
+                "id": "rule-errors-test",
+                "scheme": {
+                    "id": "rule-errors-test",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "rule-errors-test",
+                        "roles": ["primary"],
+                        "selector": "rule-errors-test",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "332ca48fac51073cf157b7d3c33ea3ff2e1e5b7c6c12a15f1ae786f5453ed765": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4139cee0f16cef9fa51520a4b8f8e923d7f741d037f1239f1c0a1f3adebcfc29": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "rule-errors-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "rule-errors-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH//HOLD",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "47ecaa5e797c09e7ca70c68897fa604051b6028fbaa2bc3d8412a4b3e2bd7ee6": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4a262035af6b4100cc6704b48538e4a15d14bd1c26cf1f285318f6fcd546400c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "rule-errors-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "rule-errors-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "description": "",
+                            "group": "Level",
+                            "label": "LOW",
+                            "name": "LOW",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "LOW" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "HOLD",
+                            "description": "",
+                            "group": "Caveat",
+                            "label": "HOLD",
+                            "name": "HOLD",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "HOLD" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4cf859013297a2fa0cf69c1b9b628ea0d0fd202b3bbeb23ed9cfe24b149c0314": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "rule-errors-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "rule-errors-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" },
+                            { "categoryId": "caveat", "conceptId": "HOLD" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH//HOLD",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "516c422e2a1d8a510c9b78a0a7d93681c3787023cef65df0673c626cf077d929": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "rule-errors-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "rule-errors-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "caveat", "conceptId": "HOLD" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["HIGH"],
+                            "constraintId": "caveat-needs-high",
+                            "message": "HOLD requires HIGH."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "HIGH" }
+                            ],
+                            "keeps": [
+                                { "categoryId": "caveat", "conceptId": "HOLD" }
+                            ],
+                            "message": "Replace LOW with HIGH.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "rendered": "HIGH//HOLD"
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "message": "Remove HOLD.",
+                            "removes": [
+                                { "categoryId": "caveat", "conceptId": "HOLD" }
+                            ],
+                            "rendered": "LOW"
+                        }
+                    ],
+                    "rendered": "LOW//HOLD",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "64fa43fcc0c417f2a07d9942c4c9726bc7941f503e70ab32ce42bab7ac1985f1": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -147,66 +445,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1554c47a314603ee973bc418d333ba0871a173ab57fcf14d40082d68f86938c7": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "LOW",
-                    "name": "LOW",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "LOW" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "HIGH",
-                    "name": "HIGH",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "HIGH" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["caveat"],
-                    "id": "HOLD",
-                    "name": "HOLD",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "HOLD" }
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "170482cd1bfc0158cdbf1b32ff76ca3d129b7b70af36e27a0ed25dfb83a0253e": {
-            "body": {
-                "id": "rule-errors-test",
-                "scheme": {
-                    "id": "rule-errors-test",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "rule-errors-test",
-                        "roles": ["primary"],
-                        "selector": "rule-errors-test",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "18037fd06f3e6c0e20e5de6a5c177924a84bad30e34fef806a82827d9e05ef5b": {
+        "691bac51a8b1ce153b43439c7bfd2d6d91e1540fd6e930dc3fa13485e275b3ae": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -227,24 +466,13 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "aggregate"
                         }
                     ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
                     "errors": [],
-                    "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW",
-                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }
@@ -253,7 +481,77 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1c15e8c62c411944e25c1c218fede7748abd82cfe34d6df10d6e7fc5153b8de4": {
+        "7a685fe2a8723425b0c1599514b84209a03d73ecc28174abb3f22258435d8e3f": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "description": "Rule Errors Test test fixture.",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "id": "rule-errors-test",
+                "name": "Rule Errors Test",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "829b684bf3ce991daab22833de3ffad60050545fa4a915aa25d207a171d88941": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "rule-errors-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "rule-errors-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH//HOLD",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "85d5e7b65e9e2fab67524b6fcf028e263093ad1870b3d844d71278d9ad53cc46": {
+            "body": {
+                "contextId": "sbx-b51678a8a783fad0a9bd122021ddeebaa74172f3a187283216be5d3a70a7c1e4"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "912ba73bb41fa8ed39563249279e11fbc7ec06b11660a196a0707e300608a129": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -367,7 +665,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "297d1b0ff49588da8c08f5ec9f8227428c707b256b717d3d39b1d696554dcf11": {
+        "9c3d5ea7107b7af8a89834067aba640e35dbf3de7a73c227928026c68f2d4d14": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -388,19 +686,31 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "user"
                         },
                         {
                             "categoryId": "caveat",
                             "conceptId": "HOLD",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "user"
                         }
                     ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" },
+                            { "categoryId": "caveat", "conceptId": "HOLD" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
                     "errors": [],
+                    "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//HOLD",
+                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }
@@ -409,14 +719,54 @@
             "method": "POST",
             "statusCode": 200
         },
-        "29907b3453becdcec2b4bb0c0aed3b0cd7b41ff616450a3d4dea72ab429d3f2c": {
+        "a8386aee0fac479fccbe4eaedd4ccb44de466391b63424fea24e0a755bd1afe1": {
             "body": {
-                "contextId": "sbx-03aa024b9ec553eec837198ae35b9dd5e1f01c638c00d68df0ad9f69dd2ea58e"
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "rule-errors-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "rule-errors-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
             },
-            "method": "PUT",
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
             "statusCode": 200
         },
-        "2ca8fbe8e258a7252c87429e906627b700fc1ce553602438d39a2b33e864fb94": {
+        "a8a2a44b6ad5520f566a8cb145d9ac169e91e84a95e025d51ca9e219e8fcd422": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -452,430 +802,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "3b4e45240dd7d6981b8645fc51b96eede963ce79d300da28070898147598febc": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "rule-errors-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "rule-errors-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "HOLD",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" },
-                            { "categoryId": "caveat", "conceptId": "HOLD" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": ["HIGH"],
-                            "constraintId": "caveat-needs-high",
-                            "message": "HOLD requires HIGH."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [
-                        {
-                            "adds": [
-                                { "categoryId": "level", "conceptId": "HIGH" }
-                            ],
-                            "keeps": [
-                                { "categoryId": "caveat", "conceptId": "HOLD" }
-                            ],
-                            "message": "Replace LOW with HIGH.",
-                            "removes": [
-                                { "categoryId": "level", "conceptId": "LOW" }
-                            ],
-                            "rendered": "HIGH//HOLD"
-                        },
-                        {
-                            "adds": [],
-                            "keeps": [
-                                { "categoryId": "level", "conceptId": "LOW" }
-                            ],
-                            "message": "Remove HOLD.",
-                            "removes": [
-                                { "categoryId": "caveat", "conceptId": "HOLD" }
-                            ],
-                            "rendered": "LOW"
-                        }
-                    ],
-                    "rendered": "LOW//HOLD",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3c100c5b0ccc93b15df421b1e2f0391fba929c95e9c717bde17e64c9f8760830": {
-            "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "5b58b3718d48240ea43332d649b65506ebea61dd522fdade23b75919cd885739": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "rule-errors-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "rule-errors-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "description": "",
-                            "group": "Level",
-                            "label": "LOW",
-                            "name": "LOW",
-                            "order": 1,
-                            "selected": true,
-                            "views": { "default": "LOW" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "HOLD",
-                            "description": "",
-                            "group": "Caveat",
-                            "label": "HOLD",
-                            "name": "HOLD",
-                            "order": 1,
-                            "selected": true,
-                            "views": { "default": "HOLD" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7c2ec297003611165143f27cabd5c927666834e8f5573314363cf57faa17d896": {
-            "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "8b8a61c472aef5e99d16570914edc450721f1e9a22f32db861a098cedfaa0a97": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "rule-errors-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "rule-errors-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "HOLD",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" },
-                            { "categoryId": "caveat", "conceptId": "HOLD" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "HIGH//HOLD",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8cf09a8f0c02e8082a43f7980f00c7635127fe50114b08229bf7c6499327879a": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "rule-errors-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "rule-errors-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "HOLD",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "HIGH//HOLD",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "95da99911994fb6c5464dca0ec140e78aca8ee5341a6eaf4562a6ca7fcbc67fe": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "rule-errors-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "rule-errors-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "HOLD",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" },
-                            { "categoryId": "caveat", "conceptId": "HOLD" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "HIGH//HOLD",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "9702f4501111ba6ced0814169f542c251696fb631ed0b158e1e90f3224acd74c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "rule-errors-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "rule-errors-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "LOW",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "979a22d4f29a65e686cdda9347d36cdfede8d90a0f1fac88d3a0e76f5a943b49": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "description": "Rule Errors Test test fixture.",
-                "embeddedMarking": [
-                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
-                ],
-                "id": "rule-errors-test",
-                "name": "Rule Errors Test",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "a659a0b9a86973ef5de0b9d1e3d9bda85ac3fda02dac97a18623fac7687ffc4f": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "caveat"],
-                    "categorySeparators": { "caveat": "/", "level": "/" },
-                    "categoryViews": {
-                        "caveat": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "caveat": "//" },
-                    "surface": "marking"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "a840cbc08bfd53640a228d190411836214f9feed113efdeca7804b9f71b2201c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "rule-errors-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "rule-errors-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "HOLD",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" },
-                            { "categoryId": "caveat", "conceptId": "HOLD" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "HIGH//HOLD",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "c32f9860374efcf34fd7b1a5e8deef75823d5b191ecd0375096516b0fdcbbb50": {
+        "aeb181ebb9f99e528b55cc14c71e4142a5cf20b33d6df187926cfc0348a987f8": {
             "body": [
                 {
                     "id": "level",
@@ -898,7 +825,19 @@
             "method": "GET",
             "statusCode": 200
         },
-        "c4d8d3a60ccc3ea30a83ee2758419bd37c02c1a1f7cdae4054dac39c1b8f2a1f": {
+        "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
+            "body": {
+                "abiVersion": "v1",
+                "engineSha": "",
+                "engineVersion": "1.0.0-dev.30",
+                "gitTag": "",
+                "openapiVersion": "1.0.0-dev.30",
+                "status": "ok"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e5e545ace7eee6419b5c0651015cc132b74d94a85b0ad282c791d6070984958b": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -945,15 +884,77 @@
             "method": "POST",
             "statusCode": 200
         },
-        "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
+        "fc3bb1b8d3a617f91b3e06b953a34c6846d9dd96b45a8465d2a50f30a1314ae3": {
             "body": {
-                "abiVersion": "v1",
-                "engineSha": "",
-                "engineVersion": "1.0.0-dev.30",
-                "gitTag": "",
-                "openapiVersion": "1.0.0-dev.30",
-                "status": "ok"
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "rule-errors-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "rule-errors-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" },
+                            { "categoryId": "caveat", "conceptId": "HOLD" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH//HOLD",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
             },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fffe29bfb51dd9b77d0d2f79d0a736a62dc02e593a34101f44c54b286a9f01a6": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "caveat"],
+                    "categorySeparators": { "caveat": "/", "level": "/" },
+                    "categoryViews": {
+                        "caveat": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "caveat": "//" },
+                    "surface": "marking"
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
         }

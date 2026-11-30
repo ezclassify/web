@@ -182,7 +182,7 @@
     border-radius: 0.125rem;
 }
 
-/* Leave the editor unfilled so an empty portion template does not look
+/* Leave the editor unfilled so an empty part template does not look
    selected. The editor's focus and caret show where the user is editing. */
 .marked-textarea-chip--editing {
     background: transparent;
@@ -221,7 +221,7 @@
 
 /* The paragraph whose mark is open in the editor: its mark and its text to
    the end of the line, tinted and ruled in the accent color, so the editor's
-   list is visibly about this portion in a long document. A background and an
+   list is visibly about this part in a long document. A background and an
    inset shadow only: no padding or border, so the text never reflows and the
    display stays in register with the invisible textarea above it. */
 .marked-textarea-active-paragraph {

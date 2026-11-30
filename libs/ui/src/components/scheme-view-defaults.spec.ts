@@ -3,8 +3,8 @@
  * part/whole role metadata rather than always using defaultRenderFormat.
  *
  * Design: the scheme declares a defaultPartRenderFormat (for inline/part
- * contexts) and a defaultWholeRenderFormat (for banner/whole-document
- * contexts). Components pick the right one based on their rendering role.
+ * contexts) and a defaultWholeRenderFormat (for whole-document contexts).
+ * Components pick the right one based on their rendering role.
  */
 
 import { describe, it, expect, vi, afterEach } from 'vitest';

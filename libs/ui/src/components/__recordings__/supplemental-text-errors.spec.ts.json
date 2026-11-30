@@ -6,6 +6,7 @@
             "body": {
                 "defaultRenderFormat": "compact",
                 "description": "Warehouse Entry test fixture.",
+                "hasParts": false,
                 "id": "warehouse-entry",
                 "name": "Warehouse Entry",
                 "referenceSurfaceLabel": {

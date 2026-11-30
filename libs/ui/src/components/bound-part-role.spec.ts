@@ -46,7 +46,7 @@ async function createEngine() {
                         version: '1.0.0',
                         name: 'Bound part role',
                         description: 'Bound part role test fixture.',
-                        role_aware: true,
+                        part: { read_with_whole: true, required: false },
                         data: {
                             concepts: [
                                 concept('LOW', 'level', 1),

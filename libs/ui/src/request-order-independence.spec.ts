@@ -88,7 +88,7 @@ async function run(delayOf: (call: number) => number) {
     await settle();
     await ui.store.publishRendered('document', 'STATE ASSESSMENT STAFF');
     await settle();
-    // One action that both commits a portion mark and changes the whole, the
+    // One action that both commits a part mark and changes the whole, the
     // way pressing a button that sets the whole leaves an open mark editor.
     const body = document.querySelector<HTMLTextAreaElement>('#body')!;
     body.value = body.value.replace('(SS)', '(DC)');
@@ -117,7 +117,7 @@ describe('engine requests under any answer order', () => {
         expect(shuffled.values).toEqual(inOrder.values);
         expect(shuffled.rollup).toBe(inOrder.rollup);
         expect(inOrder.rollup).not.toBe('');
-        // The body keeps its portion marks.
+        // The body keeps its part marks.
         expect(inOrder.values).toContain('body=(DC) First.\n(ST) Second.');
     }, 30_000);
 

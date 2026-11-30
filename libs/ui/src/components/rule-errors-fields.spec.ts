@@ -86,12 +86,15 @@ async function createEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 message: 'HOLD requires HIGH.',
                             },
                         ],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'default',
                             formats: [

@@ -15,7 +15,7 @@ async function engine(roleAware: boolean, hideValues = false) {
                     version: '1.0.0',
                     name: 'Whole dependency test',
                     description: 'Whole dependency test test fixture.',
-                    role_aware: roleAware,
+                    part: { read_with_whole: roleAware, required: false },
                     data: {
                         categories: [
                             {

@@ -426,6 +426,7 @@
                 "defaultRenderFormat": "default",
                 "defaultScope": "marking",
                 "description": "Adds four human handling instructions to the four protection levels. Handling instructions combine by union and do not themselves forward, redact, seal, collect, or prove a host action. This is a standalone fictional teaching example.",
+                "hasParts": false,
                 "id": "cedar-valley-handling",
                 "name": "Cedar Valley: Protection and Handling",
                 "referenceSurfaceLabel": {

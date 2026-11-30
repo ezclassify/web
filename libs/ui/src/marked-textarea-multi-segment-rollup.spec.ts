@@ -1,8 +1,8 @@
 /**
- * Bound MarkedTextArea portions contribute assertions to their shared marking.
- * The scheme's rollup rules resolve same-category values independently of
- * typing order; different categories combine. Replacing the portion set keeps
- * stale teardown publishes from clearing the newly committed result.
+ * Bound MarkedTextArea parts contribute assertions to their shared marking. The
+ * scheme's rollup rules resolve same-category values independently of typing
+ * order; different categories combine. Replacing the part set keeps stale
+ * teardown publishes from clearing the newly committed result.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -107,7 +107,7 @@ describe('MarkedTextArea bound-to: multi-segment publish rolls up per the docume
         ).toBe('STATE_ASSESSMENT_STAFF');
     });
 
-    it('ignores an older portion aggregate that answers after a replacement', async () => {
+    it('ignores an older part aggregate that answers after a replacement', async () => {
         const engine: RemoteContextSchemeEngineAdapter =
             await loadMultiScopeRegression();
         const aggregate = engine.aggregateAssertions.bind(engine);

@@ -90,7 +90,10 @@ export const SURFACES_SCHEME = {
                 value: 'PARTNERS',
             },
         },
-        embedded_marking: [{ pattern: '\\((.+)\\)', template: '({marking}) ' }],
+        part: {
+            embedded: [{ pattern: '\\((.+)\\)', template: '({marking}) ' }],
+            required: true,
+        },
         render: {
             surface_separator: '\n',
             formats: [

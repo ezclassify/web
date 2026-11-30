@@ -5861,7 +5861,7 @@ it("holds back the open step's required message while its chosen value is still 
 /**
  * A scheme whose line writes a control short on a whole marking and shorter on
  * a part, and whose notice block writes its handling as a sentence, the way a
- * banner, a portion mark and an authority block divide one marking.
+ * whole, a part mark and an authority block divide one marking.
  */
 function createLabelProfile(): SchemePublicView {
     const concepts = [

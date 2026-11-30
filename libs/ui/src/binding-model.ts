@@ -85,8 +85,8 @@ const MARKING_CONTROLLERS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * The controller whose markings are the portions it reads from its text, not
- * the element itself (unless the element is also declared a marking).
+ * The controller whose markings are the parts it reads from its text, not the
+ * element itself (unless the element is also declared a marking).
  */
 const BODY_CONTROLLER = 'marked-textarea';
 
@@ -169,7 +169,7 @@ export interface BindingNode {
     /**
      * For a part: the whole it is a part of, absent for a part whose whole is
      * not on the page (`role="part"`). For a body editor that is not a marking
-     * itself: the whole its portions are parts of, when it has one.
+     * itself: the whole its parts are parts of, when it has one.
      */
     wholeId?: string;
     /**
@@ -309,7 +309,7 @@ export function listsBuckets(el: Element): boolean {
     );
 }
 
-/** A body editor whose portions are its markings. */
+/** A body editor whose parts are its markings. */
 function isBodyEditor(el: Element): boolean {
     return (
         el.getAttribute(CONTROLLER_ATTR) === BODY_CONTROLLER &&
@@ -329,7 +329,7 @@ function collectionNamed(root: HTMLElement, id: string): HTMLElement | null {
 }
 
 /** Whether any element on the page declares a part of `wholeId`. */
-export function hasParts(root: HTMLElement, wholeId: string): boolean {
+export function wholeHasPartHosts(root: HTMLElement, wholeId: string): boolean {
     for (const attr of [WHOLE_ATTR, PART_OF_ATTR])
         for (const el of Array.from(root.querySelectorAll(`[${attr}]`)))
             if (valueOf(el, attr) === wholeId) return true;
@@ -602,7 +602,7 @@ function bodyEditorPartRole(el: HTMLElement): HostError {
     return hostError(
         el,
         'part-role-refused',
-        `${describe(el)} declares ${ROLE_ATTR}="part" on a ${BODY_CONTROLLER}. Its portions are parts, and a part cannot hold parts of its own.`,
+        `${describe(el)} declares ${ROLE_ATTR}="part" on a ${BODY_CONTROLLER}. Its marks are parts, and a part cannot hold parts of its own.`,
     );
 }
 
@@ -693,7 +693,7 @@ function classifyHost(
         };
     }
 
-    if (noRollup && el.id && hasParts(root, el.id))
+    if (noRollup && el.id && wholeHasPartHosts(root, el.id))
         return {
             ...base,
             kind: 'whole',

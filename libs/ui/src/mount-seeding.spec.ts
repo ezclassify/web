@@ -105,7 +105,7 @@ describe('seeding marking hosts on mount', () => {
             ...entries,
         ].sort();
         expect([...seeds.keys()].sort()).toEqual(hosts);
-        // They go out in the order the hosts mounted, the portions once their
+        // They go out in the order the hosts mounted, the parts once their
         // textarea has parsed them, so what each part's first read carries
         // does not depend on which init answered first.
         expect([...seeds.keys()]).toEqual([

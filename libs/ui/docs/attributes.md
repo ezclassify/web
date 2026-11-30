@@ -178,7 +178,7 @@ renamed. The cases:
 - `data-ezclassify-marking` together with a view attribute;
 - a nested library instance inside a `whole` container;
 - `role="part"` on the whole its container names, on a member of a collection,
-  or on a `marked-textarea`, whose portions are parts;
+  or on a `marked-textarea`, whose parts are parts;
 - a marking host that resolves no Context, or selects a scheme its Context
   does not hold, and one marking id on two marking hosts;
 - a `translate` view on a form control or a controller host, or with no
@@ -305,7 +305,7 @@ polite live region announces the message once when it appears. The notice is
 `hidden` otherwise.
 
 A banner showing a rollup the store flags `stale`, or a marking bound to a
-first portion no scan has read, gains `.status-banner--incomplete` and a
+first part no scan has read, gains `.status-banner--incomplete` and a
 `.status-banner-incomplete` line with `⚠`
 (`.status-banner-incomplete__icon`) and the `rollup.incomplete` message, which
 its accessible name also carries. An `aggregate` output the host placed

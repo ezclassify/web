@@ -628,7 +628,7 @@ describe('ComponentBase', () => {
         });
         (wholeEngine as any).process = vi.fn((_input: string, opts?: any) => ({
             assertions: opts?.assertions ?? [],
-            // A banner distinct from the conceptId join, so a shortcut and a real
+            // A whole distinct from the conceptId join, so a shortcut and a real
             // engine render are unambiguously distinguishable.
             rendered: 'WHOLE//BANNER',
             valid: true,

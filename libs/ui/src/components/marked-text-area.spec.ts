@@ -45,6 +45,7 @@ function createProfile(): SchemePublicView {
         referenceSurfaceLabel: { singular: 'Handbook', plural: 'Handbooks' },
         defaultRenderFormat: 'portion',
         labelPresets: [],
+        hasParts: true,
         concepts: [
             {
                 id: 'U',
@@ -89,7 +90,7 @@ function createProfile(): SchemePublicView {
 
 /**
  * Engine that follows the bare-render architecture: the part format returns "U"
- * (no parens); MTA wraps once via embedded_marking.template → "(U) ".
+ * (no parens); MTA wraps once via part.embedded template → "(U) ".
  */
 async function createBareFormatEngine(): Promise<LocalContextSchemeEngineAdapter> {
     return openContext(
@@ -136,12 +137,15 @@ async function createBareFormatEngine(): Promise<LocalContextSchemeEngineAdapter
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [
@@ -209,12 +213,15 @@ async function createTestEngine(): Promise<LocalContextSchemeEngineAdapter> {
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [
@@ -237,7 +244,7 @@ async function createTestEngine(): Promise<LocalContextSchemeEngineAdapter> {
 }
 
 /**
- * Same U/S vocabulary and embedded_marking template as `createTestEngine`, but
+ * Same U/S vocabulary and part.embedded template as `createTestEngine`, but
  * returns the raw `Context` (not narrowed to `.scheme`) so favorites tests can
  * mount MarkedTextArea directly via `.init()`: favorites config is a plain JS
  * function with no declarative `data-ezclassify-*` equivalent.
@@ -288,12 +295,15 @@ async function createTestContext() {
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [
@@ -696,7 +706,7 @@ describe('MarkedTextArea', () => {
 
     it('picker write-back wraps exactly once via embedded template (bare-format engine)', async () => {
         // Architecture rule: render formats return bare markings ("U", not "(U)").
-        // The embedded_marking template is the single wrapping authority. The
+        // The part.embedded template is the single wrapping authority. The
         // picker write-back applies the template once → "(U)", never "((U))".
         const engine = await createBareFormatEngine();
         root.innerHTML = `
@@ -1813,34 +1823,30 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
                 '(U) First.\n\n(S) Second.',
             );
             try {
-                const portions = field.getCommittedPortions();
-                expect(portions).toHaveLength(2);
-                expect(portions.every((portion) => !!portion.entryId)).toBe(
-                    true,
-                );
+                const parts = field.getCommittedParts();
+                expect(parts).toHaveLength(2);
+                expect(parts.every((part) => !!part.entryId)).toBe(true);
                 ta.focus();
-                moveCaret(ta, portions[action === 'remove' ? 1 : 0]!.start + 1);
+                moveCaret(ta, parts[action === 'remove' ? 1 : 0]!.start + 1);
                 await wait(80);
                 expect(
                     root.querySelector('.inline-editor-input'),
                 ).not.toBeNull();
                 const projection = (
-                    action === 'reorder'
-                        ? [portions[1]!, portions[0]!]
-                        : [portions[1]!]
-                ).map((portion) => ({
-                    entryId: portion.entryId!,
+                    action === 'reorder' ? [parts[1]!, parts[0]!] : [parts[1]!]
+                ).map((part) => ({
+                    entryId: part.entryId!,
                     state: {
-                        assertions: portion.assertions,
-                        rendered: portion.rendered,
+                        assertions: part.assertions,
+                        rendered: part.rendered,
                         renders: {},
-                        valid: portion.valid,
-                        errors: portion.validationErrors,
+                        valid: part.valid,
+                        errors: part.validationErrors,
                     },
                 }));
                 expect(await field.applyEntryStates(projection)).toBe(false);
                 ta.focus();
-                moveCaret(ta, portions[action === 'remove' ? 0 : 1]!.start + 1);
+                moveCaret(ta, parts[action === 'remove' ? 0 : 1]!.start + 1);
                 await wait(240);
                 expect(field.getEntryIds()).toEqual(
                     projection.map((entry) => entry.entryId),

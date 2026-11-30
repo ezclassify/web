@@ -3,14 +3,14 @@ import { textareaEditor } from '../../test-fixtures/textarea-editor';
 /**
  * What the marked fields show about each mark.
  *
- * In a MarkedTextArea, a portion whose marking breaks a rule or carries a
- * warning is a button in the text: hover or focus gives the reason, and
- * activating it opens the portion's editor, whose list reads the same as the
- * error area under every other field: the broken rules, then the warnings, then
- * the ways to fix it. A fix rewrites that portion's mark and no other. A valid
- * portion with nothing to say stays plain text (the demo e2e opens one and
- * finds no report). A MarkedInput marks its leading mark the same way and lists
- * the report under the field.
+ * In a MarkedTextArea, a part whose marking breaks a rule or carries a warning
+ * is a button in the text: hover or focus gives the reason, and activating it
+ * opens the part's editor, whose list reads the same as the error area under
+ * every other field: the broken rules, then the warnings, then the ways to fix
+ * it. A fix rewrites that part's mark and no other. A valid part with nothing
+ * to say stays plain text (the demo e2e opens one and finds no report). A
+ * MarkedInput marks its leading mark the same way and lists the report under
+ * the field.
  */
 import { asContext } from '../../test-fixtures/as-context';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -20,14 +20,14 @@ import { EzClassifyUI } from '../ezclassify-ui';
 import { openSurface, rows, wait } from './composer/composer-harness';
 import { connectDemoContext } from '../../../../test-support/demo-runtime';
 
-/** Cedar-valley spells FINANCIAL INFORMATION as FINANCIAL in a portion. */
+/** Cedar-valley spells FINANCIAL INFORMATION as FINANCIAL in a part. */
 const TEXT = [
     '(P//FINANCIAL) Budget notes.',
     '(C) A warned paragraph.',
     '(I) A plain paragraph.',
 ].join('\n');
 
-/** Laid over the engine's answer for the second portion's marking. */
+/** Laid over the engine's answer for the second part's marking. */
 const WARNING: Warning = {
     ruleId: '_whole_unverified',
     kind: 'rule',
@@ -80,7 +80,7 @@ async function mount(): Promise<HTMLTextAreaElement> {
     return textarea;
 }
 
-/** The chip of the portion whose mark starts with `mark`. */
+/** The chip of the part whose mark starts with `mark`. */
 function chip(mark: string): HTMLElement {
     const found = [
         ...root.querySelectorAll<HTMLElement>('.marked-textarea-chip'),
@@ -89,7 +89,7 @@ function chip(mark: string): HTMLElement {
     return found;
 }
 
-/** Open a portion's editor the way a keyboard user does. */
+/** Open a part's editor the way a keyboard user does. */
 async function activate(mark: string): Promise<void> {
     chip(mark).dispatchEvent(
         new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
@@ -114,8 +114,8 @@ function report() {
     };
 }
 
-describe('MarkedTextArea portion report', () => {
-    it('a portion that breaks rules is a button; its editor lists the errors and the ways to fix, and a fix rewrites that portion only', async () => {
+describe('MarkedTextArea part report', () => {
+    it('a part that breaks rules is a button; its editor lists the errors and the ways to fix, and a fix rewrites that part only', async () => {
         const textarea = await mount();
         const broken = chip('(P//FINANCIAL)');
         expect(broken.classList).toContain('marked-textarea-chip--invalid');
@@ -156,7 +156,7 @@ describe('MarkedTextArea portion report', () => {
         );
     });
 
-    it('a portion with only a warning stays valid, says so on the mark, and its editor shows the warning with nothing to fix', async () => {
+    it('a part with only a warning stays valid, says so on the mark, and its editor shows the warning with nothing to fix', async () => {
         await mount();
         const warned = chip('(C)');
         expect(warned.classList).toContain('marked-textarea-chip--warning');
@@ -173,7 +173,7 @@ describe('MarkedTextArea portion report', () => {
         });
     });
 
-    it('a valid portion with nothing to say is plain text, not a button', async () => {
+    it('a valid part with nothing to say is plain text, not a button', async () => {
         await mount();
         const plain = chip('(I)');
         expect(

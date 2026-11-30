@@ -4,7 +4,7 @@
  * outputs a host places, and the regions markup fences off.
  *
  * Each case drives `EzClassifyUI` over a DOM fragment and reads what a host
- * reads: the outputs it placed, the banner it placed, the store's levels, and
+ * reads: the outputs it placed, the whole it placed, the store's levels, and
  * the `ezclassify:host-error` events markup it got wrong raises.
  */
 

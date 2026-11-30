@@ -667,8 +667,8 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
     /**
      * Process options for this field's own mark: the parts it covers when it
      * holds a whole, and the whole's context when it is a part (read at call
-     * time, the way MarkedTextArea reads its portions), so a part is compared
-     * with its whole.
+     * time, the way MarkedTextArea reads its parts), so a part is compared with
+     * its whole.
      */
     private markOptions<T extends object>(options: T) {
         const context = this.options.resolveContext?.();
@@ -932,7 +932,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
             this.renderDisplay();
             // Emit only when the USER cleared a previously-marked value (e.g. deleted
             // the "(S)" prefix). That has to reach the store so a self-publishing
-            // marked-input drops out of the page aggregate, otherwise the banner
+            // marked-input drops out of the page aggregate, otherwise the whole
             // stays stuck on the deleted marking. We do NOT emit on the frequent
             // non-user empty syncs (init with a blank input, picker open/close); those
             // leave _userEdited false and would otherwise race the store's seed pass.
@@ -1595,7 +1595,14 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
             return;
         }
 
-        if (!this.picker && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        // Adding a mark adds a part, so a scheme with none leaves the shortcut
+        // to the single-line guard below.
+        if (
+            !this.picker &&
+            this.partsAvailable &&
+            e.key === 'Enter' &&
+            (e.ctrlKey || e.metaKey)
+        ) {
             e.preventDefault();
             void this.openPicker({ fromTyped: true });
             return;
@@ -1603,9 +1610,9 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
 
         // The owned editor is a <textarea>, but the field's VALUE is one single logical
         // line: a plain Enter (with or without Shift) must never insert the
-        // newline a real textarea would otherwise give it. Ctrl/Cmd+Enter is
-        // handled above and already returns before reaching here; every other
-        // Enter falls through to this guard.
+        // newline a real textarea would otherwise give it. Ctrl/Cmd+Enter that
+        // opens the picker returns above; every other Enter falls through to
+        // this guard.
         if (e.key === 'Enter') {
             e.preventDefault();
             return;

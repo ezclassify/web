@@ -164,7 +164,7 @@ describe.each(WHOLE_FIELDS)('%s bound to a whole', (_name, field, value) => {
 });
 
 describe('MarkedTextArea bound to a whole', () => {
-    it('never sends the whole’s parts: its marks are portions, not the whole', async () => {
+    it('never sends the whole’s parts: its marks are parts, not the whole', async () => {
         const host = await mount(
             '<textarea id="host" data-ezclassify-controller="marked-textarea" data-ezclassify-bound-to="doc"></textarea>',
             ['p1', 'p2'],

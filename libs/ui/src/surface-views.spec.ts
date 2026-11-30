@@ -370,9 +370,9 @@ describe('fields that show a part on that scheme and name no format', () => {
             <input id="portion" data-ezclassify-marking data-ezclassify-part-of="doc" />`);
         const process = vi.spyOn(engine, 'process');
 
-        const portion = input('portion');
-        portion.value = 'CONFIDENTIAL // PARTNERS';
-        portion.dispatchEvent(new Event('blur'));
+        const part = input('portion');
+        part.value = 'CONFIDENTIAL // PARTNERS';
+        part.dispatchEvent(new Event('blur'));
         await wait(300);
 
         expect(
@@ -383,7 +383,7 @@ describe('fields that show a part on that scheme and name no format', () => {
                         'sensitivity/short',
             ),
         ).toBe(true);
-        expect(portion.value).toBe('CONF // PARTNERS');
+        expect(part.value).toBe('CONF // PARTNERS');
     });
 });
 

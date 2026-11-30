@@ -53,12 +53,15 @@ async function engine() {
                             ],
                         },
                         rules: [],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'portion',
                             formats: [
@@ -433,7 +436,7 @@ for (const attribute of ['disabled', 'readonly']) {
     });
 }
 
-it('clears textarea portions and unregisters their store children without a runtime request', async () => {
+it('clears textarea parts and unregisters their store children without a runtime request', async () => {
     const root = document.createElement('div');
     document.body.appendChild(root);
     root.innerHTML = '<textarea>(LOW) A note.</textarea>';
@@ -476,7 +479,7 @@ it('clears an unfinished TagInput query when no marking has been committed', asy
     expect(mounted.getAssertions()).toEqual([]);
 });
 
-it('can edit a new first portion after clearing an open textarea editor', async () => {
+it('can edit a new first part after clearing an open textarea editor', async () => {
     const root = document.createElement('div');
     document.body.appendChild(root);
     root.innerHTML = '<textarea>(LOW) A note.</textarea>';

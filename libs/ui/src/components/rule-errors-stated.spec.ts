@@ -89,12 +89,15 @@ async function createEngine(): Promise<LocalContextSchemeEngineAdapter> {
                                 message: 'C requires HIGH.',
                             },
                         ],
-                        embedded_marking: [
-                            {
-                                pattern: '\\(([^)]+)\\)',
-                                template: '({marking}) ',
-                            },
-                        ],
+                        part: {
+                            embedded: [
+                                {
+                                    pattern: '\\(([^)]+)\\)',
+                                    template: '({marking}) ',
+                                },
+                            ],
+                            required: true,
+                        },
                         render: {
                             default: 'default',
                             formats: [

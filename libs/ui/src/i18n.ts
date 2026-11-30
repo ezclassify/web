@@ -101,7 +101,25 @@ export const defaultLocale = {
     'aria.unprintedSuffix': ' (not shown in the marking)',
     'aria.unreadSuffix': ' (not recognized)',
     'aria.overallMarkingPrefix': 'Overall marking: ',
+
     'aria.favorites': 'Favorites',
+
+    // {whole}, {part} and {parts} are the scheme's own words for its roles, or
+    // the generic words when it names none. {labels} and {reasons} are lists
+    // joined with coverage.labelJoin and coverage.reasonJoin.
+    'coverage.coveredLabel': 'The {whole} marking covers every {part}',
+    'coverage.uncoveredLabel':
+        'The {whole} marking does not cover every {part}; review the suggested correction',
+    'coverage.coveredText': 'The declared {whole} covers every {part}.',
+    'coverage.uncoveredReasons':
+        'The declared {whole} does not cover the {parts}. It {reasons}.',
+    'coverage.uncoveredRequired':
+        'The declared {whole} does not cover the {parts}. The required marking is {rendered}.',
+    'coverage.missing': 'is missing {labels}',
+    'coverage.excess': 'carries {labels} beyond what the {parts} allow',
+    'coverage.labelJoin': ', ',
+    'coverage.reasonJoin': ' and ',
+    'coverage.source': '{whole}-over-{parts} coverage',
 
     'tools.findings': 'Needs attention',
     'tools.errorCount': '{count} unresolved errors',
@@ -278,4 +296,20 @@ export function resetLocale(): void {
  */
 export function t(key: string): string {
     return key in _locale ? _locale[key as LocaleKeys] : key;
+}
+
+/**
+ * Put each `{name}` of `template` in its place, leaving a slot with no value as
+ * written.
+ *
+ * @param template - A translated message, usually from {@link t}
+ * @param values - The value for each slot, by name
+ */
+export function fill(
+    template: string,
+    values: Readonly<Record<string, string>>,
+): string {
+    return template.replace(/\{(\w+)\}/g, (slot, name: string) =>
+        Object.hasOwn(values, name) ? values[name] : slot,
+    );
 }

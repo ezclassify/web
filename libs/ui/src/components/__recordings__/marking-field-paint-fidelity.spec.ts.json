@@ -42,17 +42,6 @@
                         },
                         {
                             "categoryId": "basic_category",
-                            "conceptId": "PROPIN",
-                            "description": "Proprietary Business Information",
-                            "group": "CUI Basic Category",
-                            "label": "PROPIN",
-                            "name": "Proprietary Business Information",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "PROPIN" }
-                        },
-                        {
-                            "categoryId": "basic_category",
                             "conceptId": "EXPT",
                             "description": "Export Controlled",
                             "group": "CUI Basic Category",
@@ -63,15 +52,15 @@
                             "views": { "default": "EXPT" }
                         },
                         {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "description": "Not Releasable to Foreign Nationals",
-                            "group": "Limited Dissemination Control",
-                            "label": "NOFORN",
-                            "name": "Not Releasable to Foreign Nationals",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "NOFORN" }
+                            "categoryId": "basic_category",
+                            "conceptId": "PROPIN",
+                            "description": "Proprietary Business Information",
+                            "group": "CUI Basic Category",
+                            "label": "PROPIN",
+                            "name": "Proprietary Business Information",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "PROPIN" }
                         },
                         {
                             "categoryId": "dissem",
@@ -83,6 +72,17 @@
                             "order": 1,
                             "selected": true,
                             "views": { "default": "FED ONLY" }
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOFORN",
+                            "description": "Not Releasable to Foreign Nationals",
+                            "group": "Limited Dissemination Control",
+                            "label": "NOFORN",
+                            "name": "Not Releasable to Foreign Nationals",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOFORN" }
                         },
                         {
                             "categoryId": "dissem",
@@ -107,6 +107,7 @@
             "body": {
                 "defaultRenderFormat": "banner",
                 "description": "MarkingField prefixed-category fixture test fixture.",
+                "hasParts": false,
                 "id": "mf-prefixed",
                 "name": "MarkingField prefixed-category fixture",
                 "referenceSurfaceLabel": {
@@ -949,17 +950,6 @@
                         },
                         {
                             "categoryId": "basic_category",
-                            "conceptId": "PROPIN",
-                            "description": "Proprietary Business Information",
-                            "group": "CUI Basic Category",
-                            "label": "PROPIN",
-                            "name": "Proprietary Business Information",
-                            "order": 2,
-                            "selected": true,
-                            "views": { "default": "PROPIN" }
-                        },
-                        {
-                            "categoryId": "basic_category",
                             "conceptId": "EXPT",
                             "description": "Export Controlled",
                             "group": "CUI Basic Category",
@@ -970,15 +960,15 @@
                             "views": { "default": "EXPT" }
                         },
                         {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "description": "Not Releasable to Foreign Nationals",
-                            "group": "Limited Dissemination Control",
-                            "label": "NOFORN",
-                            "name": "Not Releasable to Foreign Nationals",
-                            "order": 0,
+                            "categoryId": "basic_category",
+                            "conceptId": "PROPIN",
+                            "description": "Proprietary Business Information",
+                            "group": "CUI Basic Category",
+                            "label": "PROPIN",
+                            "name": "Proprietary Business Information",
+                            "order": 2,
                             "selected": true,
-                            "views": { "default": "NOFORN" }
+                            "views": { "default": "PROPIN" }
                         },
                         {
                             "categoryId": "dissem",
@@ -990,6 +980,17 @@
                             "order": 1,
                             "selected": true,
                             "views": { "default": "FED ONLY" }
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOFORN",
+                            "description": "Not Releasable to Foreign Nationals",
+                            "group": "Limited Dissemination Control",
+                            "label": "NOFORN",
+                            "name": "Not Releasable to Foreign Nationals",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOFORN" }
                         },
                         {
                             "categoryId": "dissem",
@@ -1336,6 +1337,7 @@
             "body": {
                 "defaultRenderFormat": "banner",
                 "description": "MarkingField tiered-category fixture test fixture.",
+                "hasParts": false,
                 "id": "mf-tiered",
                 "name": "MarkingField tiered-category fixture",
                 "referenceSurfaceLabel": {

@@ -56,9 +56,15 @@ export async function createUnverifiableContext(controls: { down: boolean }) {
                         ],
                     },
                     rules: [],
-                    embedded_marking: [
-                        { pattern: '\\(([^)]+)\\)', template: '({marking}) ' },
-                    ],
+                    part: {
+                        embedded: [
+                            {
+                                pattern: '\\(([^)]+)\\)',
+                                template: '({marking}) ',
+                            },
+                        ],
+                        required: true,
+                    },
                     render: {
                         default: 'default',
                         formats: [

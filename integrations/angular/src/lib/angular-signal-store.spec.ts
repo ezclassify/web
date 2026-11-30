@@ -10,6 +10,7 @@ import {
     runEzClassifyStoreConformance,
     runEzClassifyStoreBudgetConformance,
     runEzClassifyStoreSeedConformance,
+    runEzClassifyStoreNoPartsConformance,
 } from '../../../../test-support/store-conformance';
 import type { Assertion, RenderAssessment } from '@ezclassify/types';
 import { AngularSignalStore } from './angular-signal-store';
@@ -49,6 +50,11 @@ runEzClassifyStoreBudgetConformance(
 );
 
 runEzClassifyStoreSeedConformance(
+    (engine) => new AngularSignalStore(engine as EzClassifyStoreEngine),
+    { suiteName: 'AngularSignalStore' },
+);
+
+runEzClassifyStoreNoPartsConformance(
     (engine) => new AngularSignalStore(engine as EzClassifyStoreEngine),
     { suiteName: 'AngularSignalStore' },
 );

@@ -15,7 +15,7 @@
  * factory call site in each spec will stop compiling, which is the right
  * failure mode for a contract test.
  *
- * Four conformance functions are exported:
+ * Five conformance functions are exported:
  *
  * - `runEzClassifyStoreConformance`: core publish/subscribe/aggregate contract
  * - `runEzClassifyStoreBudgetConformance`: recompute-budget (aggregateAssertions
@@ -24,6 +24,8 @@
  *   contract
  * - `runEzClassifyStoreSeedConformance`: seeds and edits under a late-answering
  *   engine
+ * - `runEzClassifyStoreNoPartsConformance`: a scheme whose view says it has no
+ *   parts
  */
 import { describe, it, expect, vi } from 'vitest';
 import type {
@@ -101,7 +103,11 @@ export interface ConformanceEngine {
     ): ConformanceAggregateResult | Promise<ConformanceAggregateResult>;
     aggregateAssertions(
         assertionSets: Assertion[][],
-        options?: { outputFormat?: string; signal?: AbortSignal },
+        options?: {
+            outputFormat?: string;
+            context?: ProcessingContext;
+            signal?: AbortSignal;
+        },
     ): ConformanceAggregateResult | Promise<ConformanceAggregateResult>;
     /**
      * Scheme identity + scope configuration. The store reads `defaultScope` and
@@ -365,6 +371,99 @@ export function createPassThroughEngine(): ConformanceEngine {
             return [];
         },
     };
+}
+
+/**
+ * Run the contract for a scheme with no parts. The ui decides nothing about
+ * parts from the scheme: a marking placed as a part is read in the part role
+ * and its whole is rolled up from it, and the engine's refusal of that read is
+ * what reaches the caller. The suite's engine refuses as a real one does under
+ * such a scheme, with INVALID_INPUT for a read that names the part role or a
+ * whole.
+ *
+ * ```ts
+ * runEzClassifyStoreNoPartsConformance((engine) => new MyStore(engine));
+ * ```
+ */
+export function runEzClassifyStoreNoPartsConformance(
+    factory: (engine: ConformanceEngine) => ConformanceStore,
+    options: { suiteName?: string } = {},
+): void {
+    const label = options.suiteName
+        ? `${options.suiteName}: scheme with no parts`
+        : 'EzClassifyStore: scheme with no parts';
+
+    describe(label, () => {
+        const flush = async () => {
+            for (let i = 0; i < 8; i++) await Promise.resolve();
+        };
+
+        const readsAsPart = (context: ProcessingContext | undefined) =>
+            context?.role === 'part' || context?.partOf !== undefined;
+
+        function refusal(): Error {
+            return Object.assign(
+                new Error(
+                    'The scheme has no parts, so a marking cannot be read as one.',
+                ),
+                { code: 'INVALID_INPUT' },
+            );
+        }
+
+        /**
+         * The pass-through engine, refusing part reads as under a scheme with
+         * none.
+         */
+        function makeEngine(refusesParts: boolean) {
+            const base = createPassThroughEngine();
+            const processContexts: Array<ProcessingContext | undefined> = [];
+            const rollupContexts: Array<ProcessingContext | undefined> = [];
+            const process: ConformanceEngine['process'] = (input, opts) => {
+                processContexts.push(opts?.context);
+                if (refusesParts && readsAsPart(opts?.context)) throw refusal();
+                return base.process(input, opts);
+            };
+            const aggregateAssertions: ConformanceEngine['aggregateAssertions'] =
+                (sets, opts) => {
+                    rollupContexts.push(opts?.context);
+                    if (refusesParts && readsAsPart(opts?.context))
+                        throw refusal();
+                    return base.aggregateAssertions(sets, opts);
+                };
+            return {
+                engine: { ...base, process, aggregateAssertions },
+                processContexts,
+                rollupContexts,
+            };
+        }
+
+        it('reads a marking placed as a part in the part role, and the refusal reaches the caller', async () => {
+            const { engine, processContexts } = makeEngine(true);
+            const store = factory(engine);
+            store.setPartOf('p1', 'doc');
+            await store.publishRendered('doc', 'tier:public');
+            await expect(
+                store.publishRendered('p1', 'tier:secret'),
+            ).rejects.toMatchObject({ code: 'INVALID_INPUT' });
+            await flush();
+            expect(processContexts.some(readsAsPart)).toBe(true);
+            expect(store.get('p1').assertions).toEqual([]);
+            expect(store.get('doc').rendered).toBe('tier:public');
+        });
+
+        it('rolls the parts up when the scheme has them', async () => {
+            const { engine, rollupContexts } = makeEngine(false);
+            const store = factory(engine);
+            store.setPartOf('p1', 'doc');
+            await store.publishRendered('doc', 'tier:public');
+            await store.publishRendered('p1', 'tier:secret');
+            await flush();
+            expect(store.getWholeRollup('doc').rendered).toContain(
+                'tier:secret',
+            );
+            expect(rollupContexts.some(readsAsPart)).toBe(true);
+        });
+    });
 }
 
 /**

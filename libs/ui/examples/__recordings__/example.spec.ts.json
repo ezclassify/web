@@ -49,6 +49,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "Example profile for forms library e2e spec",
+                "hasParts": false,
                 "id": "forms-example",
                 "name": "Forms Example",
                 "referenceSurfaceLabel": {

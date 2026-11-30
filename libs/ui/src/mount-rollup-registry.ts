@@ -6,7 +6,7 @@
  * its own. That correctly stops a parent instance from double-enhancing a field
  * that a nested child instance already owns, but it also severs any cross-mount
  * rollup contribution a whole-subtree scan would provide. A nested child's
- * marking must still flow up into the parent's banner; this registry carries
+ * marking must still flow up into the parent's whole; this registry carries
  * that edge explicitly.
  *
  * Model:

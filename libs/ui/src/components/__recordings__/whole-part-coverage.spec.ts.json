@@ -2473,6 +2473,7 @@
                         "template": "({marking}) "
                     }
                 ],
+                "hasParts": true,
                 "id": "cedar-valley",
                 "name": "Cedar Valley District Files",
                 "referenceSurfaceLabel": {

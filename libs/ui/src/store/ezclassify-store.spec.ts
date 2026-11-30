@@ -4,6 +4,7 @@ import {
     runEzClassifyStoreConformance,
     runEzClassifyStoreBudgetConformance,
     runEzClassifyStoreSeedConformance,
+    runEzClassifyStoreNoPartsConformance,
 } from '../../../../test-support/store-conformance';
 import { loadMultiScopeRegression } from '../../test-fixtures/load-multi-scope-regression';
 import {
@@ -29,6 +30,11 @@ runEzClassifyStoreBudgetConformance(
 );
 
 runEzClassifyStoreSeedConformance(
+    (engine) => new VanillaEzClassifyStore(engine),
+    { suiteName: 'VanillaEzClassifyStore' },
+);
+
+runEzClassifyStoreNoPartsConformance(
     (engine) => new VanillaEzClassifyStore(engine),
     { suiteName: 'VanillaEzClassifyStore' },
 );

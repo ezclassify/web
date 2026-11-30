@@ -53,6 +53,7 @@ function makeScheme(
         ],
         defaultRenderFormat: 'default',
         labelPresets: [],
+        hasParts: true,
         ...overrides,
     };
 }

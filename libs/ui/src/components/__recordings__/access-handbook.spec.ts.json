@@ -159,6 +159,7 @@
                 "defaultRenderFormat": "default",
                 "defaultScope": "marking",
                 "description": "Start here. Four protection levels describe how closely a Cedar Valley file must be protected and roll up by maximum sensitivity. The companion access policy separately compares a trusted host-provided clearance. This is a fictional teaching example, not district policy.",
+                "hasParts": false,
                 "id": "cedar-valley-protection",
                 "name": "Cedar Valley: Protection",
                 "referenceSurfaceLabel": {
@@ -306,6 +307,7 @@
             "body": {
                 "defaultRenderFormat": "default",
                 "description": "",
+                "hasParts": false,
                 "id": "test-access",
                 "name": "Test",
                 "referenceSurfaceLabel": {

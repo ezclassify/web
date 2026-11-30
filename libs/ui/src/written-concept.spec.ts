@@ -4,8 +4,8 @@
  * that scope and the field's role, else by its name.
  *
  * The scheme here writes a document line in a short whole view and a shorter
- * part view, and a notice block in a spelled-out view, the way a banner, a
- * portion mark and an authority block divide a marking.
+ * part view, and a notice block in a spelled-out view, the way a whole, a part
+ * mark and an authority block divide a marking.
  */
 import { describe, expect, it } from 'vitest';
 import type {

@@ -38,14 +38,15 @@ import multiScopeSource from '../../libs/ui/test-fixtures/multi-scope-regression
 
 /**
  * What the annotated fixture adds to the multi-scope fixture. No built-in demo
- * scheme declares a definition, guidance and role-aware processing together, so
- * without this one the suite could not tell a wire that carries those optional
- * summary fields from one that drops them.
+ * scheme declares a definition and guidance together, so without this one the
+ * suite could not tell a wire that carries those optional summary fields from
+ * one that drops them. The profile's `roleAware` comes from the base fixture
+ * itself: multi-scope-regression.yaml reads its parts with their whole
+ * (`part.read_with_whole`).
  */
 const ANNOTATIONS = {
     definition: 'A district file marking, written once per file.',
     guidance: 'Mark the whole file first, then each part that differs.',
-    role_aware: true,
 } as const;
 
 /** The multi-scope fixture with {@link ANNOTATIONS} on its scheme. */
@@ -560,7 +561,7 @@ describe('getFormatCoverage over REST answers what the engine recorded', () => {
 });
 
 describe('the profile carries the optional fields a scheme declares', () => {
-    it('definition, guidance and role-aware processing reach the client', async () => {
+    it('definition, guidance and reading parts with their whole reach the client', async () => {
         const client = await connectDemoContext(annotatedDraft());
         try {
             expect(client.scheme.getSchemeMeta()).toMatchObject({

@@ -197,7 +197,7 @@ describe('nested-mount harness (DOM/SDK level)', () => {
         // …but the inner field's HIGH marking STILL reaches the OUTER rollup, now
         // via the INTENTIONAL inferred ancestry edge in the mount-rollup registry:
         // the inner scope publishes its rolled-up WHOLE up to the outer scope,
-        // which composes it into its own banner. The inner sink reads HIGH from its
+        // which composes it into its own whole. The inner sink reads HIGH from its
         // own field; the outer sink reads HIGH from the inner scope's contribution.
         expect(rollupValueOf(outer, 'c2-outer-rollup')).toContain('HIGH');
         expect(rollupValueOf(inner, 'c2-inner-rollup')).toContain('HIGH');
@@ -347,7 +347,7 @@ describe('nested-mount harness (DOM/SDK level)', () => {
     // C7, NO-ROLLUP across the nested contribution edge
     // A no-rollup field in an INNER scope must not leak upward either: the new
     // ancestry contribution edge must respect no-rollup, so an excluded inner
-    // marking never reaches the OUTER banner. (Opted-out element contributes
+    // marking never reaches the OUTER whole. (Opted-out element contributes
     // nothing at any level, the spec §4b "automatic, no special parent logic".)
     // -------------------------------------------------------------------------
     it('C7: an inner no-rollup field does not contribute to the outer rollup', async () => {
@@ -385,7 +385,7 @@ describe('nested-mount harness (DOM/SDK level)', () => {
 
         // Excluded from the inner scope's own rollup…
         expect(rollupValueOf(inner, 'c7-inner-rollup')).not.toContain('HIGH');
-        // …and therefore never contributes upward: the outer banner stays LOW.
+        // …and therefore never contributes upward: the outer whole stays LOW.
         expect(rollupValueOf(outer, 'c7-outer-rollup')).toContain('LOW');
         expect(rollupValueOf(outer, 'c7-outer-rollup')).not.toContain('HIGH');
     });

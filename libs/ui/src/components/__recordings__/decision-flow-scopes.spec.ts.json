@@ -5061,11 +5061,11 @@
         "865603a297d92900c437d452fa5be46c0fe5d02e90d3100750518d8e775fdec4": {
             "body": {
                 "contextFormats": { "part": [], "whole": [] },
-                "defaultPartRenderFormat": "label/line",
                 "defaultRenderFormat": "label/line",
                 "defaultScope": "label",
                 "defaultWholeRenderFormat": "label/line",
                 "description": "A marking written as a label line and an origin block.",
+                "hasParts": false,
                 "id": "two-scope-flow",
                 "name": "Two-scope flow",
                 "referenceSurfaceLabel": {

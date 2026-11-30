@@ -1,6 +1,6 @@
 # @ezclassify/ui
 
-UI component library for security markings and sensitivity labels: marking and label fields, pickers and document banners for any web page, driven by HTML attributes. Validate a security marking or sensitivity label as people type, combine portion marks into an overall marking, and show the banner. Rules come from your EzClassify runtime: IC Classification and Control Markings (CAPCO), Controlled Unclassified Information (CUI), Traffic Light Protocol (TLP) 2.0, Common Vulnerability Scoring System (CVSS), or schemes you write yourself. This package needs a running EzClassify runtime. The free developer runtime includes TLP 2.0, CVSS and demo subsets of CAPCO and CUI. The full CAPCO and CUI schemes are licensed content.
+UI component library for security markings and sensitivity labels: marking and label fields, pickers and document banners for any web page, driven by HTML attributes. Validate a security marking or sensitivity label as people type, combine part marks into an overall marking, and show the banner. Rules come from your EzClassify runtime: IC Classification and Control Markings (CAPCO), Controlled Unclassified Information (CUI), Traffic Light Protocol (TLP) 2.0, Common Vulnerability Scoring System (CVSS), or schemes you write yourself. This package needs a running EzClassify runtime. The free developer runtime includes TLP 2.0, CVSS and demo subsets of CAPCO and CUI. The full CAPCO and CUI schemes are licensed content.
 
 It is the shared UI layer under the React, Vue and Angular integrations, and it mounts over plain markup with no framework at all. You initialize it once. Everything after that is HTML attributes.
 
@@ -83,7 +83,7 @@ docker run --rm -p 3000:8080 \
 `data-ezclassify-whole="document"` on the form says the form holds the
 `document` marking and its parts. The field with `id="document"` is the whole.
 Every other marked field inside the form is a part: the attachment
-MarkingField, the summary TagInput, the title MarkedInput and each portion in
+MarkingField, the summary TagInput, the title MarkedInput and each part in
 the body MarkedTextArea. A `source` banner shows the authored whole, and an
 `aggregate` banner shows what the parts require. The complete app is in
 [`examples/vanilla-example`](https://github.com/ezclassify/web/tree/main/examples/vanilla-example).
@@ -184,7 +184,7 @@ coverage of its parts. `aggregate="document"` shows only the parts. A bare
 
 ### Try the capco-demo Context
 
-This one uses the `capco-demo` Context on the free developer runtime (the start command is in the section above). Against that runtime the engine reads `SECRET//NOFORN` as a valid marking, and rolls the portion marks `S//NF`, `C` and `U` up to the overall marking `SECRET//NOFORN`, which is what the aggregate banner shows.
+This one uses the `capco-demo` Context on the free developer runtime (the start command is in the section above). Against that runtime the engine reads `SECRET//NOFORN` as a valid marking, and rolls the part marks `S//NF`, `C` and `U` up to the overall marking `SECRET//NOFORN`, which is what the aggregate banner shows.
 
 ```html
 <form data-ezclassify-whole="document">
@@ -674,7 +674,7 @@ the original control with its current value.
 
 ## Browse marking categories
 
-A MarkedTextArea exposes each portion through a stable store entry ID. Edit an
+A MarkedTextArea exposes each part through a stable store entry ID. Edit an
 entry to update only its marking token; add/remove IDs through the store's
 optional ordered-entry capability. Body prose stays with its source span, and
 ambiguous parent updates preserve the text. See
@@ -731,11 +731,11 @@ the warning clears once the whole is valid. If the engine raises instead of
 answering, the field still mounts and shows the message where its errors go.
 
 The marked fields report on each mark. MarkedInput lists its leading mark's
-report under the field. In a MarkedTextArea each portion reports on itself: a
-portion that breaks a rule or carries a warning is marked in the text and is a
+report under the field. In a MarkedTextArea each part reports on itself: a
+part that breaks a rule or carries a warning is marked in the text and is a
 button, whose tooltip gives the reason. Opening it shows the same report in the
 editor's list: the broken rules, the warnings, then the ways to fix, and a fix
-rewrites that portion's mark and no other.
+rewrites that part's mark and no other.
 
 Read-only views report state and do not judge it. `banner` shows the marking,
 or its empty state when there is nothing to render, and never a rule error.
@@ -759,7 +759,7 @@ reached the rest of the page: the field keeps what was entered, while the
 banner, rollups and hidden fields still show the value from before. It says
 "Your entry is kept, but it has not reached the rest of the page yet." The note
 goes away when the page holds the field's value, or, for a MarkedTextArea with
-several portions, when its own next send lands. MarkingField, TagInput,
+several parts, when its own next send lands. MarkingField, TagInput,
 CategorySelector, SingleSelect, CategoryChecklist and DecisionFlow send the
 value again when the user leaves them, and changing it sends it too. MarkedInput
 and MarkedTextArea send it again when a marking is confirmed in their editor.

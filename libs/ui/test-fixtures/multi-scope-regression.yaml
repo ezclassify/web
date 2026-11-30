@@ -5,19 +5,12 @@ scheme:
   description: >-
     An authored UI regression fixture with marking and office-record scopes, gated category
     choices, free-text capture, alternate render views, and whole/part rollup behavior.
-  role_aware: true
-  vocabulary:
-    whole:
+  whole:
+    called:
       singular: test
       plural: tests
-    part:
-      singular: question
-      plural: questions
-  role_detection:
-    whole:
+    read_in:
       - long
-    part:
-      - short
   default_scope: marking
   scopes:
     - id: marking
@@ -889,9 +882,17 @@ scheme:
               - in_class_recipients
         - then:
             union: true
-  embedded_marking:
-    - pattern: \(([^)]+)\)
-      template: ({marking})
+  part:
+    called:
+      singular: question
+      plural: questions
+    read_in:
+      - short
+    embedded:
+      - pattern: \(([^)]+)\)
+        template: ({marking})
+    read_with_whole: true
+    required: true
   render:
     color_from: level
     default: long

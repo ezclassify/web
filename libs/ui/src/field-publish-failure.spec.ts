@@ -1,7 +1,7 @@
 /**
  * A field's value the store could not take. The store's publish makes a runtime
  * call of its own, after the field's, and rejects when that call fails; the
- * store then keeps its previous value, so the banner, rollups and hidden fields
+ * store then keeps its previous value, so the whole, rollups and hidden fields
  * show the old one. The field keeps what the user entered and reports itself
  * unverified, the way a failed check of its text does, until a later publish of
  * it lands. Committing the value it holds sends it again.
@@ -234,7 +234,7 @@ describe.each(['marking', 'tags', 'marked-input', 'marked-textarea'] as const)(
     },
 );
 
-describe('a MarkedTextArea portion whose publish failed', () => {
+describe('a MarkedTextArea part whose publish failed', () => {
     it('leaves nothing unshared once it is deleted from the text', async () => {
         const page = await mountBound('marked-textarea');
         await enter(page, 'secret');
