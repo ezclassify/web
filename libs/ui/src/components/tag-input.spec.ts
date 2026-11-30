@@ -690,6 +690,64 @@ describe('TagInput', () => {
         ).toBeTruthy();
     });
 
+    it('picks the search hint again when the room beside the chips changes', async () => {
+        // Jsdom lays nothing out, so the test gives the filter its room and
+        // the hint its width, and reports the resize a browser would.
+        const resized: (() => void)[] = [];
+        const disconnect = vi.fn();
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                private readonly targets = new Set<Element>();
+                constructor(callback: () => void) {
+                    resized.push(() => {
+                        if (this.targets.has(filter)) callback();
+                    });
+                }
+                observe(target: Element): void {
+                    this.targets.add(target);
+                }
+                unobserve(target: Element): void {
+                    this.targets.delete(target);
+                }
+                disconnect(): void {
+                    this.targets.clear();
+                    disconnect();
+                }
+            },
+        );
+        const measured = vi
+            .spyOn(HTMLSpanElement.prototype, 'getBoundingClientRect')
+            .mockImplementation(function (this: HTMLSpanElement) {
+                return {
+                    width: (this.textContent ?? '').length * 8,
+                } as DOMRect;
+            });
+        let filter!: HTMLInputElement;
+        try {
+            const { tags } = await mountTagInput('SECRET');
+            filter = root.querySelector<HTMLInputElement>('.tag-input-filter')!;
+            const room = (width: number) => {
+                Object.defineProperty(filter, 'clientWidth', {
+                    configurable: true,
+                    value: width,
+                });
+                for (const report of resized) report();
+            };
+            expect(filter.placeholder).toBe('Search markings');
+            // The chrome took its lane: the full hint no longer fits.
+            room(100);
+            expect(filter.placeholder).toBe('Search\u2026');
+            room(200);
+            expect(filter.placeholder).toBe('Search markings');
+            tags.destroy();
+            expect(disconnect).toHaveBeenCalled();
+        } finally {
+            measured.mockRestore();
+            vi.unstubAllGlobals();
+        }
+    });
+
     it('leaves its chrome in place while the picker is open', async () => {
         await mountTagInput('');
         const wrap = root.querySelector('.tag-input-wrap') as HTMLElement;
