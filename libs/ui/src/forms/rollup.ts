@@ -22,11 +22,12 @@ import {
     viewAttrOf,
 } from '../binding-model';
 import { showsStandalonePart } from '../format-resolver';
+import { schemeHasParts } from '../scheme-parts';
 import { getFormat, toFieldAssertions } from './state';
 import { showCopiedIndicator } from './dom';
 import { isOwnedBy } from '../element-scanner';
 import { TRANSLATE_ATTRIBUTE } from '../components/translated-view';
-import { t } from '../i18n';
+import { fill, t } from '../i18n';
 import {
     indexCoverageTargets,
     removeCoverageAction,
@@ -1030,6 +1031,7 @@ async function runPartitionCoverage(
         ctx,
         buckets,
         reportByParent,
+        parentValid,
         isCurrent,
     );
 }
@@ -1059,6 +1061,37 @@ function dispatchParentValidation(
             parentRendered,
             childRendered: rolledUp,
         });
+        return;
+    }
+    if (!schemeHasParts(bucket.scheme)) {
+        // No part role, so no word for one: the finding names the markings.
+        const join = t('coverage.labelJoin');
+        const reasons = [
+            report.missingLabels.length > 0
+                ? fill(t('coverage.coveringMissing'), {
+                      labels: report.missingLabels.join(join),
+                  })
+                : '',
+            report.excessLabels.length > 0
+                ? fill(t('coverage.coveringExcess'), {
+                      labels: report.excessLabels.join(join),
+                  })
+                : '',
+        ].filter(Boolean);
+        dispatchValidation(
+            parentEl,
+            {
+                valid: false,
+                parentRendered,
+                childRendered: rolledUp,
+                error:
+                    reasons.join(' ') ||
+                    fill(t('coverage.coveringRequired'), {
+                        rendered: rolledUp,
+                    }),
+            },
+            notice,
+        );
         return;
     }
     const vocabulary = bucket.scheme.getSchemeMeta().vocabulary;
@@ -1098,6 +1131,38 @@ function dispatchParentValidation(
 const EXCEEDS_WHOLE = '_exceeds_whole';
 
 /**
+ * The error of one marking that the marking it sits in does not cover, under a
+ * scheme with no parts. Such a scheme has no part role for the engine to
+ * compare the two in, so the engine's coverage check is asked about this one
+ * marking, and what it finds missing is reported in the place the part role's
+ * `_exceeds_whole` error takes under a scheme with parts.
+ *
+ * Only what the covering marking lacks is this marking's finding. What it
+ * carries in excess is judged against every marking in it together, so that
+ * finding stays on the covering marking.
+ *
+ * @param report - The engine's coverage of this one marking by `covering`
+ * @param covering - The marking it sits in, as written
+ * @returns No errors when nothing this marking carries is missing
+ */
+function uncoveredMemberErrors(
+    report: CoverageReport,
+    covering: string,
+): ValidationError[] {
+    if (report.covered || report.missing.length === 0) return [];
+    const labels = report.missingLabels.join(t('coverage.labelJoin'));
+    return [
+        {
+            constraintId: EXCEEDS_WHOLE,
+            message: labels
+                ? fill(t('coverage.memberMissing'), { covering, labels })
+                : fill(t('coverage.memberUncovered'), { covering }),
+            affectedConcepts: report.missing.map(({ conceptId }) => conceptId),
+        },
+    ];
+}
+
+/**
  * Per-whole part validation. Reads each part through the engine in the part
  * role with its whole as `partOf` (cached), and dispatches the general
  * `ezclassify:validation` event on each part, plus the coverage-specific
@@ -1108,6 +1173,13 @@ const EXCEEDS_WHOLE = '_exceeds_whole';
  * itself, so a part under a clean whole stays clean when an unrelated whole on
  * the same page fails coverage, and a part is never faulted for a finding no
  * single part causes, which stays on the whole.
+ *
+ * A scheme with no parts has no part role. Each marking placed in another is
+ * read as a whole. When both read as valid, and the engine has not already said
+ * the marking it sits in covers everything in it, the engine's coverage check
+ * is asked about that one marking (see {@link uncoveredMemberErrors}). One whose
+ * coverage the engine cannot answer is reported as not checked, never as
+ * covered.
  */
 async function validateChildrenAgainstParents(
     ctx: FormsContext,
@@ -1120,6 +1192,7 @@ async function validateChildrenAgainstParents(
         childRendereds: string[];
     }>,
     reportByParent: Map<HTMLElement, CoverageReport | null>,
+    parentValid: Map<HTMLElement, boolean>,
     isCurrent: () => boolean,
 ): Promise<void> {
     type ChildInfo = {
@@ -1127,24 +1200,29 @@ async function validateChildrenAgainstParents(
         exceeds: ValidationError[];
     };
     const childProcessed = new Map<HTMLElement, ChildInfo>();
+    // Markings whose coverage the engine could not answer.
+    const unchecked = new Set<HTMLElement>();
 
     await Promise.all(
         buckets.flatMap((bucket) =>
             bucket.childEls.map(async (childEl, i) => {
                 const childRendered = bucket.childRendereds[i];
-                const partContext = bucket.parentRendered
-                    ? {
-                          role: 'part' as const,
-                          partOf: { rendered: bucket.parentRendered },
-                      }
-                    : { role: 'part' as const };
+                const readsParts = schemeHasParts(bucket.scheme);
+                const readContext = !readsParts
+                    ? { role: 'whole' as const }
+                    : bucket.parentRendered
+                      ? {
+                            role: 'part' as const,
+                            partOf: { rendered: bucket.parentRendered },
+                        }
+                      : { role: 'part' as const };
                 let processed: ProcessResult;
                 try {
                     processed = await processRollupMarking(
                         ctx,
                         bucket.scheme,
                         childRendered,
-                        partContext,
+                        readContext,
                     );
                 } catch {
                     // A part the engine cannot read against its whole reports
@@ -1152,7 +1230,37 @@ async function validateChildrenAgainstParents(
                     return;
                 }
                 if (!isCurrent()) return;
-                const errors = processed.errors ?? [];
+                let uncovered: ValidationError[] = [];
+                // The engine compares two markings only when both read as
+                // valid, as it does in the part role. A whole the engine says
+                // covers everything in it lacks nothing any one of them
+                // carries. Any other answer, or none, is asked per marking,
+                // so one unreadable marking never hides another's finding.
+                if (
+                    !readsParts &&
+                    childRendered &&
+                    processed.valid &&
+                    bucket.parentRendered &&
+                    parentValid.get(bucket.parentEl) === true &&
+                    reportByParent.get(bucket.parentEl)?.covered !== true
+                ) {
+                    try {
+                        uncovered = uncoveredMemberErrors(
+                            await Promise.resolve(
+                                bucket.scheme.checkCoverage(
+                                    [childRendered],
+                                    bucket.parentRendered,
+                                    { outputFormat: ctx.defaultFormat },
+                                ),
+                            ),
+                            bucket.parentRendered,
+                        );
+                    } catch {
+                        if (isCurrent()) unchecked.add(childEl);
+                    }
+                    if (!isCurrent()) return;
+                }
+                const errors = [...(processed.errors ?? []), ...uncovered];
                 childProcessed.set(childEl, {
                     rendered: processed.rendered,
                     exceeds: errors.filter(
@@ -1176,6 +1284,17 @@ async function validateChildrenAgainstParents(
             if (!isCurrent()) return;
             const child = childProcessed.get(childEl);
             if (!child) continue;
+            if (unchecked.has(childEl)) {
+                // Its own reading stands, and its coverage is unknown: say so
+                // beside it, where a component shows only its own findings.
+                dispatchValidation(childEl, {
+                    valid: false,
+                    parentRendered: bucket.parentRendered,
+                    childRendered: child.rendered,
+                    error: t('composer.unverified'),
+                });
+                continue;
+            }
             if (child.exceeds.length === 0) {
                 dispatchValidation(childEl, {
                     valid: true,
@@ -1333,7 +1452,7 @@ export async function copyMarkingToClipboard(
     const result = await Promise.resolve(
         scheme.validate(lastValid, {
             outputFormat: format,
-            ...(showsStandalonePart(field)
+            ...(schemeHasParts(scheme) && showsStandalonePart(field)
                 ? { context: { role: 'part' as const } }
                 : {}),
         }),

@@ -2,8 +2,8 @@
  * Under a scheme whose view says `hasParts: false`, the marked fields offer
  * none of the ui's own part affordances: no add-marking footer and no
  * Ctrl/Cmd+Enter composer. A field the host declares as a part still mounts and
- * is read as a part, and the engine's refusal of that read is what the field
- * shows. Under a scheme with parts the same fields work as before.
+ * is read as a whole, since the scheme has no part role to read it in. Under a
+ * scheme with parts the same fields work as before.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
@@ -185,7 +185,7 @@ function partField(): HTMLElement | null {
 }
 
 describe.each(DECLARED_PARTS)('a part declared with %s', (_name, markup) => {
-    it('mounts and shows the engine refusing it when the scheme has no parts', async () => {
+    it('mounts and reads as a whole when the scheme has no parts', async () => {
         const context = await createContext(false);
         root.innerHTML = markup;
         mounted.push(new EzClassifyUI(asContext(context as never), { root }));
@@ -193,7 +193,7 @@ describe.each(DECLARED_PARTS)('a part declared with %s', (_name, markup) => {
         expect(partField()).not.toBeNull();
         expect(
             partField()!.closest('.marking-field-wrap')!.textContent,
-        ).toContain(t('composer.unverified'));
+        ).not.toContain(t('composer.unverified'));
     });
 
     it('mounts and reads as a part when the scheme has parts', async () => {

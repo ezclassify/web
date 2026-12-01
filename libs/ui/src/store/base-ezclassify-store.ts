@@ -40,6 +40,7 @@
  */
 
 import { acceptedValue, judgedAsHeld, keepsSource } from '../loaded-value';
+import { contextUnderScheme } from '../scheme-parts';
 import type {
     Assertion,
     ProcessingContext,
@@ -2480,8 +2481,34 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      */
     private wholeContextOf(id: string): ProcessingContext | undefined {
         const wholeId = this.partOfByMarking.get(id);
-        if (wholeId) return this.wholeContext(wholeId) ?? { role: 'part' };
-        return this.standaloneParts.has(id) ? { role: 'part' } : undefined;
+        const declared: ProcessingContext | undefined = wholeId
+            ? (this.wholeContext(wholeId) ?? { role: 'part' })
+            : this.standaloneParts.has(id)
+              ? { role: 'part' }
+              : undefined;
+        const bucket = this.bucketKeyOf(id);
+        return declared && bucket !== undefined
+            ? this.contextIn(this.resolveBucket(bucket), declared)
+            : declared;
+    }
+
+    /**
+     * A part context as the bucket's scheme reads it: as declared when the
+     * scheme has parts, none when it has no parts, so a marking placed in a
+     * whole and that whole's rollup are read as wholes (see
+     * `contextUnderScheme`).
+     */
+    private contextIn(
+        bucket: ResolvedBucket,
+        declared: ProcessingContext,
+    ): ProcessingContext | undefined {
+        let scheme: { readonly hasParts?: boolean } | undefined;
+        try {
+            scheme = bucket.engine.getScheme?.();
+        } catch {
+            // An engine that cannot say yet is asked as declared.
+        }
+        return contextUnderScheme(scheme, declared);
     }
 
     /**
@@ -3008,8 +3035,12 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                   sets,
                   // Parts of a whole that holds nothing yet are still parts:
                   // read by the part rules, as each one is on its own (see
-                  // wholeContextOf), never as wholes.
-                  this.wholeContext(wholeId) ?? { role: 'part' },
+                  // wholeContextOf), never as wholes. Only a scheme with no
+                  // parts reads them as wholes.
+                  this.contextIn(
+                      this.resolveBucket(bucket),
+                      this.wholeContext(wholeId) ?? { role: 'part' },
+                  ),
               ));
         if (
             revision !== this.wholeRollupRevisions.get(wholeId) ||

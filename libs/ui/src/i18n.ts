@@ -120,6 +120,18 @@ export const defaultLocale = {
     'coverage.labelJoin': ', ',
     'coverage.reasonJoin': ' and ',
     'coverage.source': '{whole}-over-{parts} coverage',
+    // Under a scheme with no parts, where the roles have no words. A marking
+    // the one it sits in does not cover: {covering} is that marking as
+    // written. Then the same finding on the covering marking itself.
+    'coverage.memberMissing':
+        '{covering} does not cover {labels}, which this marking carries.',
+    'coverage.memberUncovered': '{covering} does not cover this marking.',
+    'coverage.coveringMissing':
+        'This marking does not cover {labels}, which a marking in it carries.',
+    'coverage.coveringExcess':
+        'This marking carries {labels} beyond what the markings in it allow.',
+    'coverage.coveringRequired':
+        'This marking does not cover the markings in it. The required marking is {rendered}.',
 
     'tools.findings': 'Needs attention',
     'tools.errorCount': '{count} unresolved errors',

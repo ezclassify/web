@@ -87,6 +87,14 @@ import type { BucketKey } from './store-shared';
  * one that never committed is flagged {@link EzClassifyState.stale}.
  */
 export interface EzClassifyStoreEngine {
+    /**
+     * The scheme the engine reads in, as far as the store needs it: whether it
+     * has parts. Under a scheme that says `hasParts: false` the store reads a
+     * marking placed in a whole, and that whole's rollup, with no part context,
+     * which the engine reads as wholes. An engine without this method is asked
+     * in the part role.
+     */
+    getScheme?(): { readonly hasParts?: boolean };
     process(
         input: string | Assertion[],
         options?: {

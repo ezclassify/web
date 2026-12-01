@@ -362,6 +362,10 @@ export abstract class MarkedFieldBase<
         const resolvedScheme = resolvedEngine.getScheme();
         this.scheme = resolvedScheme;
         this.partsAvailable = schemeHasParts(resolvedScheme);
+        // A scheme with no parts has no part role to read the field's marking
+        // in, whatever context its place declares.
+        if (!this.partsAvailable && this.options.resolveContext)
+            this.options = { ...this.options, resolveContext: undefined };
         this.embeddedStyle =
             (
                 resolvedScheme as unknown as {

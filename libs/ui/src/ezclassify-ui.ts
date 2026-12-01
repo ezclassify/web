@@ -162,6 +162,7 @@ import {
     viewOutputOf,
     wholeOfShownMarking,
 } from './format-resolver';
+import { schemeHasParts } from './scheme-parts';
 import {
     factsInScopes,
     factsOfScopeSet,
@@ -1020,6 +1021,9 @@ export class EzClassifyUI {
         const scheme: BucketScheme = {
             bucket: resolved.bucket,
             adapter: engine,
+            get hasParts() {
+                return engine.getScheme().hasParts;
+            },
             process: (input, options) => engine.process(input, options),
             validate: (input, options) => engine.validate(input, options),
             checkCoverage: (children, parent, options) =>
@@ -4051,7 +4055,13 @@ export class EzClassifyUI {
                     | undefined) ?? this.colorMap,
             favorites: this.favorites,
         });
-        if (holdsPart(el)) componentOpts.holdsPart = true;
+        // Under a scheme with no parts every marking reads as a whole: a
+        // field in a part's place keeps the place, which says which marking
+        // has to cover it, and takes no part role.
+        const readsParts =
+            !resolved ||
+            schemeHasParts(schemeEngineOf(resolved, el).getScheme());
+        if (readsParts && holdsPart(el)) componentOpts.holdsPart = true;
 
         // A field that holds a whole marking judges it against the parts that
         // name it: every process call carries their current markings (see
@@ -4085,7 +4095,7 @@ export class EzClassifyUI {
         }
 
         // Part-of fields resolve their context dynamically (reads the whole's current value)
-        if (partOfId) {
+        if (readsParts && partOfId) {
             componentOpts.resolveContext = (): {
                 role: 'part';
                 partOf?: { rendered: string };
@@ -4108,7 +4118,7 @@ export class EzClassifyUI {
                 }
                 return { role: 'part' };
             };
-        } else if (showsStandalonePart(el)) {
+        } else if (readsParts && showsStandalonePart(el)) {
             // With no whole on the page, rules that ask about the whole stay
             // unresolved and the whole's own rules never judge the part.
             componentOpts.resolveContext = () => ({ role: 'part' });

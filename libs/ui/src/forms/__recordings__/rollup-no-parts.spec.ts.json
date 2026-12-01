@@ -1,0 +1,1929 @@
+{
+    "engineVersion": "1.0.0-dev.30",
+    "openapiVersion": "1.0.0-dev.30",
+    "responses": {
+        "027fdc1567c2e8dc321185288159150a8906dbb67cff7e7a096e72c1bfc9e6ff": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_GREEN"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["TLP_RED"],
+                            "categoryId": "tlp_level",
+                            "constraintId": "_part-coverage:tlp_level:TLP_RED",
+                            "message": "The whole does not cover TLP:RED, which a part carries."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_RED"
+                                }
+                            ],
+                            "keeps": [],
+                            "message": "Replace TLP:GREEN with TLP:RED.",
+                            "removes": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_GREEN"
+                                }
+                            ],
+                            "rendered": "TLP:RED"
+                        }
+                    ],
+                    "rendered": "TLP:GREEN",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0329e637985945d211a63b5a3717ac69e3a17941f91ff9577f5d8278d32d8297": {
+            "body": [
+                {
+                    "id": "tlp_level",
+                    "label": "TLP Level",
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "03bc32165e2d2158e986e2d777f426d0902415612017dc55f044c7a34eeaa2f6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_RED"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ff2b2b"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "default",
+                        "unmatched": []
+                    },
+                    "rendered": "TLP:RED",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0835ff9b5aeae8022f7c72680f2a90bdd8505c6a674bc6f895002b9033ce21ed": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_GREEN"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["TLP_RED"],
+                            "categoryId": "tlp_level",
+                            "constraintId": "_part-coverage:tlp_level:TLP_RED",
+                            "message": "The whole does not cover TLP:RED, which a part carries."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_RED"
+                                }
+                            ],
+                            "keeps": [],
+                            "message": "Replace TLP:GREEN with TLP:RED.",
+                            "removes": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_GREEN"
+                                }
+                            ],
+                            "rendered": "TLP:RED"
+                        }
+                    ],
+                    "rendered": "TLP:GREEN",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "12347a1869df2fe658271451a611c9b7899f489ff4986b37ca5d102ee398a4ac": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [
+                            {
+                                "assertions": [
+                                    {
+                                        "categoryId": "tlp_level",
+                                        "conceptId": "TLP_GREEN"
+                                    },
+                                    {
+                                        "categoryId": "tlp_level",
+                                        "conceptId": "TLP_RED"
+                                    }
+                                ],
+                                "field": "tlp_level"
+                            }
+                        ],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_GREEN"
+                            },
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_RED"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": [
+                            {
+                                "conceptId": "TLP_GREEN",
+                                "detail": "`tlp_level`: this field was given 2 values (`TLP_GREEN`, `TLP_RED`) and declares no separator, so nothing says where one ends and the next begins.",
+                                "reason": "unframable"
+                            },
+                            {
+                                "conceptId": "TLP_RED",
+                                "detail": "`tlp_level`: this field was given 2 values (`TLP_GREEN`, `TLP_RED`) and declares no separator, so nothing says where one ends and the next begins.",
+                                "reason": "unframable"
+                            }
+                        ]
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "constraintId": "exclusive-tlp",
+                            "message": "Only one TLP level may be specified"
+                        },
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "categoryId": "tlp_level",
+                            "constraintId": "_single-category:tlp_level",
+                            "message": "TLP Level allows one value; TLP:GREEN and TLP:RED were given."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`default` could not write `TLP_GREEN` (unframable): `tlp_level`: this field was given 2 values (`TLP_GREEN`, `TLP_RED`) and declares no separator, so nothing says where one ends and the next begins."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_RED"
+                                }
+                            ],
+                            "message": "Remove TLP:GREEN.",
+                            "removes": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_GREEN"
+                                }
+                            ],
+                            "rendered": "TLP:RED"
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_GREEN"
+                                }
+                            ],
+                            "message": "Remove TLP:RED.",
+                            "removes": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_RED"
+                                }
+                            ],
+                            "rendered": "TLP:GREEN"
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "partial",
+                        "surface": "default",
+                        "unmatched": []
+                    },
+                    "rendered": "[unrepresentable:unframable]",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "182a1abda0116ee3b10912e6b5a7dc0b1cf6e2e3ec742c0c1b362908e86760a1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": false,
+                    "excess": [],
+                    "excessLabels": [],
+                    "missing": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "missingLabels": ["TLP:RED"],
+                    "rendered": "TLP:RED"
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "21f86b340020162aa55c3a97147f43db26b2a9ea5396613829233c4cc0391fd1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ff2b2b"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:RED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "26db872380d71d61d8e910c4c2ee5f627741ad3a26ba2e551ef1e3c584852325": {
+            "body": [],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "2ff949a127769fa4c312adaf29438b4a67bce9f9d2b69840a800bbd5fbfe99b9": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ff2b2b"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:RED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "335ebfbfc06572c0e85b1a1a3d05167629121f46721057e6d6f15fd59c610b9e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": false,
+                    "excess": [],
+                    "excessLabels": [],
+                    "missing": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "missingLabels": ["TLP:RED"],
+                    "rendered": "TLP:RED"
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "38076682a0161d2fd6fa77a3ba1087dbceacd3f6018dc49a6db5f7b4998ad0da": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_GREEN"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["TLP_AMBER"],
+                            "categoryId": "tlp_level",
+                            "constraintId": "_part-coverage:tlp_level:TLP_AMBER",
+                            "message": "The whole does not cover TLP:AMBER, which a part carries."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_AMBER"
+                                }
+                            ],
+                            "keeps": [],
+                            "message": "Replace TLP:GREEN with TLP:AMBER.",
+                            "removes": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_GREEN"
+                                }
+                            ],
+                            "rendered": "TLP:AMBER"
+                        }
+                    ],
+                    "rendered": "TLP:GREEN",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "39067fe37f4a30cc442f1303c7ea1ba3b0f83b02727d4e5a659c3695fb61c652": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_AMBER",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_AMBER"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ffc000"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "default",
+                        "unmatched": []
+                    },
+                    "rendered": "TLP:AMBER",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3fcc9a554c9047d8999978b6bb36201f162c5e2ac6c10471857dc99aac14bc73": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_AMBER",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_AMBER"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ffc000"
+                    },
+                    "errors": [
+                        {
+                            "constraintId": "_invalid_part",
+                            "message": "Part 1 does not read as a valid part marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:AMBER",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "473837e0dccc5a124368ef0571c34d2a2ffebb5847e7b8086a2756be3233c12a": {
+            "body": [
+                {
+                    "categoryOrder": ["tlp_level"],
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "",
+                    "surface": "default",
+                    "view": "default"
+                },
+                {
+                    "categoryOrder": ["tlp_level"],
+                    "id": "short",
+                    "mode": "inline",
+                    "separator": "",
+                    "surface": "default",
+                    "view": "short"
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "5519382ab59cad1db804078bfff98d9f241eadcd53ff3951c41859bfd76a6340": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:GREEN",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "602fde65ff11562813530d4ce1e4b05e96f9b7804b9d96a68dd1136d97f9b8df": {
+            "body": {
+                "colorFrom": "tlp_level",
+                "defaultRenderFormat": "default",
+                "defaultScope": "default",
+                "definition": "TLP labels a report with how far its recipient may pass it on. It is a sharing convention rather than a classification system, and it is deliberately small: four labels, with AMBER+STRICT for organization-only sharing.",
+                "description": "Traffic Light Protocol (TLP) v2.0 from FIRST.org. Defines information sharing boundaries for cybersecurity intelligence and incident response.\n",
+                "guidance": "Apply the label the producer of the material chose, and expect every later holder to honor it. Rank runs from TLP:CLEAR up to TLP:RED, so a rollup across several inputs lands on the most restrictive label present. Source: FIRST Traffic Light Protocol v2.0, https://www.first.org/tlp/.",
+                "hasParts": false,
+                "id": "tlp",
+                "name": "Traffic Light Protocol",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "2.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "64746c61aad5e11bef12dcb0ccc3f9e18698709c0e37478ada398dc474867098": {
+            "body": { "code": "INVALID_INPUT", "error": "invalid_input" },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 400
+        },
+        "6651d0e23bdfac35a72ce0d449b971cdb53ef24bc646b5de7e4ee1bcca530587": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["TLP_RED"],
+                            "categoryId": "tlp_level",
+                            "constraintId": "_part-coverage:tlp_level:TLP_RED",
+                            "message": "The whole does not cover TLP:RED, which a part carries."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_RED"
+                                }
+                            ],
+                            "keeps": [],
+                            "message": "Add TLP:RED.",
+                            "removes": [],
+                            "rendered": "TLP:RED"
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "6bfdf9d1610e080c5d52359854e0a34f5ad208443957567d3c094746b3125a18": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": true,
+                    "excess": [],
+                    "excessLabels": [],
+                    "missing": [],
+                    "missingLabels": [],
+                    "rendered": "TLP:GREEN"
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "73f6c89bf349a22ecf4b1ed4ae6c32c74dcab50b80e9bffb6421fe2259674548": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_AMBER",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ffc000"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:AMBER",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "796475b0426fcc9c72d1d6e561b85224478a4840d2063dbefc0ce39b468c67cc": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ff2b2b"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "constraintId": "_invalid_contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "constraintId": "exclusive-tlp",
+                            "message": "Contributor 1: Only one TLP level may be specified"
+                        },
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "categoryId": "tlp_level",
+                            "constraintId": "_single-category:tlp_level",
+                            "message": "Contributor 1: TLP Level allows one value; TLP:GREEN and TLP:RED were given."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:RED",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "82855b1683e668475b226f4448c7f5f3e7d8239edc9d5d05908a295f49e4c2e1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_AMBER",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_AMBER"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ffc000"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "default",
+                        "unmatched": []
+                    },
+                    "rendered": "TLP:AMBER",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "851430b243e9f9a09926c4627582bdd2fca6beb8880da21937f1ffcd5025544e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:GREEN",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "888207b240a29bef8c0ee1e36647fadc214c202c5d48bca866d8b4bbf3684dc2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_RED"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ff2b2b"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "default",
+                        "unmatched": []
+                    },
+                    "rendered": "TLP:RED",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8c23f9e91a39cc111bfa8f36486674de7a85c3a2989ce1f100ee624e4ce4ece4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": false,
+                    "excess": [],
+                    "excessLabels": [],
+                    "missing": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_AMBER",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "missingLabels": ["TLP:AMBER"],
+                    "rendered": "TLP:AMBER"
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "90d36f0ac687d7d32a2f79cd432c92a0cb7d7dc6ee0c18d506a248eaab81d7d9": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ff2b2b"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:RED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a4048245b9de6d1a696235862a29e50dbe4ddab98d4b814e1dcfa916fb73c89d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_AMBER",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ffc000"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:AMBER",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a8e1b1eb0f56da3335d640c7cad3a02433a61763460cc193df72aea37adb6165": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ff2b2b"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "constraintId": "_invalid_contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "constraintId": "exclusive-tlp",
+                            "message": "Contributor 2: Only one TLP level may be specified"
+                        },
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "categoryId": "tlp_level",
+                            "constraintId": "_single-category:tlp_level",
+                            "message": "Contributor 2: TLP Level allows one value; TLP:GREEN and TLP:RED were given."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:RED",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a96dfb200f419bf5fcebc6b6cfd33008706874c04d814f630ee044910a6fe02e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_AMBER",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_AMBER"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ffc000"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:AMBER",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bb37bde9a29aa291f886fef27a08d15a02ce9edc9474629a3eaabba490c4fe13": {
+            "body": [
+                {
+                    "aliases": ["CLEAR", "TLP:CLEAR", "WHITE", "TLP:WHITE"],
+                    "categories": ["tlp_level"],
+                    "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:CLEAR), https://www.first.org/tlp/",
+                    "color": { "background": "#000000", "text": "#ffffff" },
+                    "definition": "The recipient may share the material with anyone. There is no limit on disclosure.",
+                    "guidance": "Use this label when release carries little or no foreseeable risk of misuse and the ordinary rules for public release are met. Standard copyright terms still apply.",
+                    "id": "TLP_CLEAR",
+                    "name": "TLP:CLEAR",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "TLP:CLEAR", "short": "CLEAR" }
+                },
+                {
+                    "aliases": ["GREEN", "TLP:GREEN"],
+                    "categories": ["tlp_level"],
+                    "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:GREEN), https://www.first.org/tlp/",
+                    "color": { "background": "#000000", "text": "#33ff00" },
+                    "definition": "The recipient may share with peers and partner organizations in its community, but not publicly.",
+                    "guidance": "Use this label when the material helps the wider community or sector stay aware. Publicly accessible channels, web sites and social media included, are out of bounds.",
+                    "id": "TLP_GREEN",
+                    "name": "TLP:GREEN",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 1,
+                    "views": { "default": "TLP:GREEN", "short": "GREEN" }
+                },
+                {
+                    "aliases": ["AMBER", "TLP:AMBER"],
+                    "categories": ["tlp_level"],
+                    "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:AMBER), https://www.first.org/tlp/",
+                    "color": { "background": "#000000", "text": "#ffc000" },
+                    "definition": "The recipient may share within its own organization and with that organization's clients, on a need-to-know basis.",
+                    "guidance": "Use this label when acting on the material needs help from the recipient's clients, and exposure beyond that circle would still carry risk to the parties involved.",
+                    "id": "TLP_AMBER",
+                    "name": "TLP:AMBER",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 2,
+                    "views": { "default": "TLP:AMBER", "short": "AMBER" }
+                },
+                {
+                    "aliases": ["AMBER+STRICT", "TLP:AMBER+STRICT"],
+                    "categories": ["tlp_level"],
+                    "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:AMBER+STRICT), https://www.first.org/tlp/",
+                    "color": { "background": "#000000", "text": "#ffc000" },
+                    "definition": "The recipient may share within its own organization on a need-to-know basis, and no further.",
+                    "guidance": "Use this label when acting on the material needs support inside the recipient's organization, but the organization boundary has to be hard. It exists because plain TLP:AMBER lets a recipient include its clients.",
+                    "id": "TLP_AMBER_STRICT",
+                    "name": "TLP:AMBER+STRICT",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 3,
+                    "views": {
+                        "default": "TLP:AMBER+STRICT",
+                        "short": "AMBER+STRICT"
+                    }
+                },
+                {
+                    "aliases": ["RED", "TLP:RED"],
+                    "categories": ["tlp_level"],
+                    "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:RED), https://www.first.org/tlp/",
+                    "color": { "background": "#000000", "text": "#ff2b2b" },
+                    "definition": "The recipient may not pass the material on. It stops with the people who received it directly.",
+                    "guidance": "Producers reach for this label when a wider release would create real harm to the privacy, reputation, or operations of the parties involved. In a meeting, the label covers the people in the room and no one else.",
+                    "id": "TLP_RED",
+                    "name": "TLP:RED",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 4,
+                    "views": { "default": "TLP:RED", "short": "RED" }
+                }
+            ],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "cc3a276a47171f15a50e94d6dc9591c57bcc557b49fe1e2855cd335786da8e1a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": true,
+                    "excess": [],
+                    "excessLabels": [],
+                    "missing": [],
+                    "missingLabels": [],
+                    "rendered": "TLP:GREEN"
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d1f33a211e5ba6420d871a2e6f3e1f2c3d0ab806fce6bcc0dc0eb8724e74d760": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_AMBER",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ffc000"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:AMBER",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "dbb3840bb4c4f69bce87a697b8ea49d4e3e413951a2b81b562b636f22b37981c": {
+            "body": [{ "id": "default", "label": "Default" }],
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e066950a4a3675f0d67effe7ac49e5629c0a5a6e4f6dc9b2fbbcd34abe14678b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ff2b2b"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:RED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
+            "body": {
+                "abiVersion": "v1",
+                "engineSha": "",
+                "engineVersion": "1.0.0-dev.30",
+                "gitTag": "",
+                "openapiVersion": "1.0.0-dev.30",
+                "status": "ok"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e45e556e9d3f345740a44fc3df419bb520526f064cb024c2b38d448b9ed512b7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#ff2b2b"
+                    },
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TLP:RED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e46f86e90c397b667712af526413060074bd830f8aa38366cd41c990530c56d5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_GREEN"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "default",
+                        "unmatched": []
+                    },
+                    "rendered": "TLP:GREEN",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "eb6765e74ba3d91041da9e281148a357dda018b20eb818875052598726206735": {
+            "body": {
+                "description": "Traffic Light Protocol 2.0 on its own, as the website TLP, multi-scheme and platform demos use it.",
+                "id": "tlp",
+                "scheme": {
+                    "id": "tlp",
+                    "resolvedVersion": "2.0.0",
+                    "version": "2.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "tlp",
+                        "roles": ["primary"],
+                        "selector": "tlp",
+                        "version": "2.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "ee9aa49d0de18b235e5355495cbc5e2fb519ea9c080d2678d403707d55f774d2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_RED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [
+                            {
+                                "assertions": [
+                                    {
+                                        "categoryId": "tlp_level",
+                                        "conceptId": "TLP_GREEN"
+                                    },
+                                    {
+                                        "categoryId": "tlp_level",
+                                        "conceptId": "TLP_RED"
+                                    }
+                                ],
+                                "field": "tlp_level"
+                            }
+                        ],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_GREEN"
+                            },
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_RED"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": [
+                            {
+                                "conceptId": "TLP_GREEN",
+                                "detail": "`tlp_level`: this field was given 2 values (`TLP_GREEN`, `TLP_RED`) and declares no separator, so nothing says where one ends and the next begins.",
+                                "reason": "unframable"
+                            },
+                            {
+                                "conceptId": "TLP_RED",
+                                "detail": "`tlp_level`: this field was given 2 values (`TLP_GREEN`, `TLP_RED`) and declares no separator, so nothing says where one ends and the next begins.",
+                                "reason": "unframable"
+                            }
+                        ]
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "constraintId": "exclusive-tlp",
+                            "message": "Only one TLP level may be specified"
+                        },
+                        {
+                            "affectedConcepts": ["TLP_GREEN", "TLP_RED"],
+                            "categoryId": "tlp_level",
+                            "constraintId": "_single-category:tlp_level",
+                            "message": "TLP Level allows one value; TLP:GREEN and TLP:RED were given."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`default` could not write `TLP_GREEN` (unframable): `tlp_level`: this field was given 2 values (`TLP_GREEN`, `TLP_RED`) and declares no separator, so nothing says where one ends and the next begins."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_RED"
+                                }
+                            ],
+                            "message": "Remove TLP:GREEN.",
+                            "removes": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_GREEN"
+                                }
+                            ],
+                            "rendered": "TLP:RED"
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_GREEN"
+                                }
+                            ],
+                            "message": "Remove TLP:RED.",
+                            "removes": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_RED"
+                                }
+                            ],
+                            "rendered": "TLP:GREEN"
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "partial",
+                        "surface": "default",
+                        "unmatched": []
+                    },
+                    "rendered": "[unrepresentable:unframable]",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ef8ea2d3654d55b664d7841ac139cc8426d2db59d910184ce4f4ba981df1b8bf": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_GREEN"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [
+                        {
+                            "constraintId": "_invalid_part",
+                            "message": "Part 2 does not read as a valid part marking."
+                        },
+                        {
+                            "affectedConcepts": ["TLP_RED"],
+                            "categoryId": "tlp_level",
+                            "constraintId": "_part-coverage:tlp_level:TLP_RED",
+                            "message": "The whole does not cover TLP:RED, which a part carries."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_RED"
+                                }
+                            ],
+                            "keeps": [],
+                            "message": "Replace TLP:GREEN with TLP:RED.",
+                            "removes": [
+                                {
+                                    "categoryId": "tlp_level",
+                                    "conceptId": "TLP_GREEN"
+                                }
+                            ],
+                            "rendered": "TLP:RED"
+                        }
+                    ],
+                    "rendered": "TLP:GREEN",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f261ccea33f7fd1007700bfe46082d77c178b8706d39704582f039054a22360a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
+                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
+                    ],
+                    "contextId": "tlp",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tlp_level",
+                            "conceptId": "TLP_GREEN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "tlp_level",
+                                "conceptId": "TLP_GREEN"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#000000",
+                        "text": "#33ff00"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "default",
+                        "unmatched": []
+                    },
+                    "rendered": "TLP:GREEN",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f9a8b3d726a0b525ed43646fb16b2d6137a88f53e6203c641ea5d4ee6e9f096b": {
+            "body": { "code": "INVALID_INPUT", "error": "invalid_input" },
+            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "method": "POST",
+            "statusCode": 400
+        }
+    }
+}
