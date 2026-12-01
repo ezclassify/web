@@ -23,8 +23,11 @@ for (const viewport of [
             );
             await page.goto('/');
             expect((await refusal).status()).toBe(404);
+            // A Context the deployment does not hold is refused with the same
+            // constant body as an unauthenticated request, so it names
+            // nothing; a missing version of a held Context names the version.
             await expect(page.getByTestId('connection-error')).toContainText(
-                scenario === 'context-not-found' ? 'no-such-context' : '9.9.9',
+                scenario === 'context-not-found' ? 'not_found' : '9.9.9',
             );
             await expect(page.locator('.marking-field-host')).toHaveCount(0);
             await page.screenshot({

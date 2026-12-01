@@ -30,12 +30,12 @@
  * client.destroy();
  * ```
  *
- * - `connectDemoContext(target, options?)` returns a connected `EzClassifyClient`
- *   from `@ezclassify/rest-client`. `target` is either `{ contextId,
- *   contextVersion? }` for a built-in Context, or `{ draft }` for documents
- *   sent through `PUT /v1/sandbox/ctx`; a draft binds at its version `0.0.0`.
- *   `options` are the remaining `connectContext` options (`timeout`, `headers`
- *   and so on). The base URL and transport are the harness's.
+ * - `connectDemoContext(target, options?)` returns a connected, loaded
+ *   `EzClassifyClient` from `@ezclassify/rest-client`. `target` is either `{
+ *   contextId, contextVersion? }` for a built-in Context, or `{ draft }` for
+ *   documents sent through `PUT /v1/sandbox/ctx`; a draft binds at its version
+ *   `0.0.0`. `options` are the remaining `connectContext` options (`timeout`,
+ *   `headers` and so on). The base URL and transport are the harness's.
  * - `sendDraft(draft)` sends documents through the draft door and returns the
  *   Context id the runtime assigned. It rejects with {@link DraftRefusedError},
  *   carrying the status and the runtime's error body, when the documents do not
@@ -359,11 +359,16 @@ export async function sendDraft(draft: DraftComponents): Promise<string> {
 }
 
 /**
- * Connect a REST client to a demo Context through the harness.
+ * Connect a REST client to a demo Context through the harness, and load it.
+ *
+ * Specs hand the client to components directly as often as to `EzClassifyUI`,
+ * and a component reads the scheme synchronously, which a client answers only
+ * once its `load()` has settled. `EzClassifyUI` loads a Context itself; a
+ * loaded one costs it nothing more.
  *
  * @param target - A built-in Context id, or documents for the draft door
  * @param options - The remaining `connectContext` options
- * @returns A connected client; the spec destroys it
+ * @returns A connected, loaded client; the spec destroys it
  */
 export async function connectDemoContext(
     target: DemoContextTarget,
@@ -376,12 +381,14 @@ export async function connectDemoContext(
                   contextVersion: DRAFT_VERSION,
               }
             : target;
-    return connectContext({
+    const client = await connectContext({
         ...options,
         ...binding,
         baseUrl: baseUrl(),
         fetchImpl: demoRuntimeFetch(),
     });
+    await client.load();
+    return client;
 }
 
 /** The most quiet-checks {@link demoRuntimeSettled} makes before it gives up. */

@@ -50,6 +50,7 @@ import {
     type ContextAdapter,
     type ContextSchemeDescriptor,
     type ContextSchemeEngineAdapter,
+    type RemoteContextAdapter,
 } from '@ezclassify/types';
 import {
     bucketKey,
@@ -107,8 +108,8 @@ export interface ResolvedContext {
 /**
  * Why an element's Context or scheme did not resolve.
  *
- * - `context-unresolved`: no Context, an unknown key, or a key on a
- *   single-Context instance.
+ * - `context-unresolved`: no Context, an unknown key, a key on a single-Context
+ *   instance, or a Context whose `load()` failed.
  * - `scheme-unresolved`: the selector names no scheme the Context holds, or the
  *   Context could not list its schemes.
  * - `scheme-pending`: the Context has not listed its schemes yet. The runtime
@@ -138,11 +139,12 @@ export class ContextResolutionError extends Error {
     }
 }
 
-/** What loading one Context's scheme list produced. */
+/** What loading one Context and its scheme list produced. */
 type SchemeList =
     | { readonly state: 'pending' }
     | { readonly state: 'loaded'; readonly schemes: ContextSchemeDescriptor[] }
-    | { readonly state: 'failed'; readonly reason: string };
+    | { readonly state: 'failed'; readonly reason: string }
+    | { readonly state: 'unloaded'; readonly reason: string };
 
 /**
  * The Contexts of one instance, with the scheme lists their selectors resolve
@@ -153,6 +155,8 @@ export class ContextSet {
     readonly single: boolean;
     private readonly byKey: ReadonlyMap<string, ContextAdapter>;
     private readonly schemeLists = new Map<string, SchemeList>();
+    /** Context loads started by {@link load} that have not settled. */
+    private unsettledLoads = 0;
 
     private constructor(single: boolean, byKey: Map<string, ContextAdapter>) {
         this.single = single;
@@ -232,41 +236,78 @@ export class ContextSet {
     }
 
     /**
-     * Learn which schemes each Context holds, so declared selectors resolve.
-     * Completes synchronously when every Context answers synchronously (a local
-     * Context), and returns a promise otherwise. A Context that cannot list its
-     * schemes still marks in its primary scheme; only an element that declares
-     * a selector in it is a host error, naming the reason.
+     * Load each Context and learn which schemes it holds, so its synchronous
+     * reads answer and declared selectors resolve. A remote Context's `load()`
+     * is awaited first: its synchronous reads throw until it settles. Completes
+     * synchronously when every Context answers synchronously (a local Context),
+     * and returns a promise otherwise. A Context whose load fails is reported
+     * for every element in it; one that cannot list its schemes is reported for
+     * any element that declares a selector in it. Either report names the
+     * reason.
      */
     load(): void | Promise<void> {
         const waits: Promise<void>[] = [];
         for (const [key, context] of this.byKey) {
             if (this.schemeLists.get(key)?.state !== 'pending') continue;
-            let answer:
-                ContextSchemeDescriptor[] | Promise<ContextSchemeDescriptor[]>;
+            let loading: Promise<void> | undefined;
             try {
-                answer = context.describeSchemes();
+                loading = loadOf(context);
             } catch (err) {
-                this.schemeLists.set(key, failed(err));
+                this.schemeLists.set(key, unloaded(err));
                 continue;
             }
-            if (Array.isArray(answer)) {
-                this.schemeLists.set(key, loaded(answer));
-                continue;
-            }
-            waits.push(
-                Promise.resolve(answer).then(
-                    (schemes) => {
-                        this.schemeLists.set(key, loaded(schemes));
-                    },
-                    (err: unknown) => {
-                        this.schemeLists.set(key, failed(err));
-                    },
-                ),
-            );
+            if (loading) this.unsettledLoads += 1;
+            const listing = loading
+                ? loading
+                      .then(
+                          () => this.list(key, context),
+                          (err: unknown) => {
+                              this.schemeLists.set(key, unloaded(err));
+                          },
+                      )
+                      .finally(() => {
+                          this.unsettledLoads -= 1;
+                      })
+                : this.list(key, context);
+            if (listing) waits.push(listing);
         }
         if (waits.length === 0) return;
         return Promise.all(waits).then(() => undefined);
+    }
+
+    /**
+     * Whether a Context's `load()` is still running, so its synchronous reads
+     * do not answer yet.
+     */
+    get loading(): boolean {
+        return this.unsettledLoads > 0;
+    }
+
+    /**
+     * Record one Context's scheme list, at once when it answers synchronously
+     * and through the returned promise otherwise.
+     */
+    private list(key: string, context: ContextAdapter): Promise<void> | void {
+        let answer:
+            ContextSchemeDescriptor[] | Promise<ContextSchemeDescriptor[]>;
+        try {
+            answer = context.describeSchemes();
+        } catch (err) {
+            this.schemeLists.set(key, failed(err));
+            return;
+        }
+        if (Array.isArray(answer)) {
+            this.schemeLists.set(key, loaded(answer));
+            return;
+        }
+        return Promise.resolve(answer).then(
+            (schemes) => {
+                this.schemeLists.set(key, loaded(schemes));
+            },
+            (err: unknown) => {
+                this.schemeLists.set(key, failed(err));
+            },
+        );
     }
 
     /**
@@ -301,12 +342,21 @@ export class ContextSet {
     resolve(el: Element, root: Element): ResolvedContext {
         const contextKey = this.resolveContextKey(el, root);
         const context = this.byKey.get(contextKey)!;
+        const list = this.schemeLists.get(contextKey)!;
+        const label = this.single ? 'the Context' : `Context '${contextKey}'`;
+        // A Context that did not load answers no synchronous read, so nothing
+        // in it can mark, its primary scheme included.
+        if (list.state === 'unloaded') {
+            throw new ContextResolutionError(
+                'context-unresolved',
+                `${label} could not load (${list.reason}).`,
+                el,
+            );
+        }
         const declared = this.declaredSchemeSelector(el, root);
         if (declared === null) {
             return primaryOf(contextKey, context);
         }
-        const list = this.schemeLists.get(contextKey)!;
-        const label = this.single ? 'the Context' : `Context '${contextKey}'`;
         if (list.state === 'pending') {
             throw new ContextResolutionError(
                 'scheme-pending',
@@ -629,8 +679,24 @@ function declaredWithin(
     return null;
 }
 
+/**
+ * The load a remote Context runs before its synchronous reads answer, started,
+ * or undefined for a Context that has none to run.
+ */
+function loadOf(context: ContextAdapter): Promise<void> | undefined {
+    const { load } = context as Partial<Pick<RemoteContextAdapter, 'load'>>;
+    return typeof load === 'function' ? load.call(context) : undefined;
+}
+
 function loaded(schemes: ContextSchemeDescriptor[]): SchemeList {
     return { state: 'loaded', schemes };
+}
+
+function unloaded(err: unknown): SchemeList {
+    return {
+        state: 'unloaded',
+        reason: err instanceof Error ? err.message : String(err),
+    };
 }
 
 function failed(err: unknown): SchemeList {

@@ -743,27 +743,21 @@ export class EzClassifyUI {
         },
     ) {
         this.contexts = ContextSet.from(contexts);
-        // Selectors other than the primary resolve against each Context's
-        // scheme list. A local Context lists synchronously; a remote one
-        // answers from the description it cached when it connected.
+        // A remote Context loads what its synchronous reads answer from, and
+        // every Context lists its schemes so selectors other than the primary
+        // resolve. Nothing that reads a scheme runs before a load settles.
         const listing = this.contexts.load();
+        const loaded = !this.contexts.loading;
         this.root = options?.root ?? document.body;
         // Stamp the ownership boundary marker. Every element whose nearest
         // `data-ezclassify-mount-root` ancestor is THIS id is owned by this
         // instance; the scanner skips the rest. This is what stops an enclosing
         // instance from re-enhancing a field a nested instance already owns.
         this.root.setAttribute(MOUNT_ROOT_ATTR, this._instanceId);
-        // The host's format is the one it authors whole markings in. A part is
-        // written in the scheme's part default, as the store writes it. With
-        // several Contexts each bucket takes its scheme's defaults instead
-        // (see formatsOf); the host's format, when given, applies to all.
-        const meta = this.contexts.single
-            ? this.contexts.get(SINGLE_CONTEXT_KEY)!.scheme.getSchemeMeta()
-            : undefined;
         this.hostFormat = options?.format;
-        this.defaultFormat = options?.format ?? meta?.defaultRenderFormat ?? '';
-        this.defaultPartFormat =
-            meta?.defaultPartRenderFormat ?? this.defaultFormat;
+        this.defaultFormat = options?.format ?? '';
+        this.defaultPartFormat = this.defaultFormat;
+        if (loaded) this.readSchemeDefaults();
         if (options?.colorMap) this.colorMap = options.colorMap;
         if (options?.tooltipConceptProperty)
             this.tooltipConceptProperty = options.tooltipConceptProperty;
@@ -810,18 +804,25 @@ export class EzClassifyUI {
         injectDefaultStyles(
             this.root === document.body ? undefined : this.root,
         );
-        this.enhance();
-        this.observeDOM();
         this.injectScopedStyles();
+        if (loaded) {
+            this.enhance();
+            this.observeDOM();
+        }
 
-        // An element that declares a scheme selector waits for its Context's
-        // scheme list (see resolveContext); once every list is in, the tree
-        // is read again so those elements mount. Already-mounted elements are
-        // skipped by the mount guards.
+        // A Context still loading answers no synchronous read, so elements
+        // mount once every load has settled, and elements added meanwhile are
+        // found by that first pass. An element that declares a scheme selector
+        // waits for its Context's scheme list (see resolveContext); once every
+        // list is in, the tree is read again so those elements mount.
+        // Already-mounted elements are skipped by the mount guards.
         const listed =
             listing instanceof Promise
                 ? listing.then(() => {
-                      if (!this._destroyed) this.enhance();
+                      if (this._destroyed) return;
+                      if (!loaded) this.readSchemeDefaults();
+                      this.enhance();
+                      if (!loaded) this.observeDOM();
                   })
                 : undefined;
 
@@ -844,6 +845,30 @@ export class EzClassifyUI {
             rollup.updateRollup(this);
             this.fireReady();
         });
+    }
+
+    /**
+     * Take the default formats from the only Context's scheme. The host's
+     * format is the one it authors whole markings in; a part is written in the
+     * scheme's part default, as the store writes it. With several Contexts each
+     * bucket takes its scheme's defaults instead (see formatsOf); the host's
+     * format, when given, applies to all.
+     */
+    private readSchemeDefaults(): void {
+        if (!this.contexts.single) return;
+        let meta: ReturnType<ComponentSchemeEngine['getSchemeMeta']>;
+        try {
+            meta = this.contexts
+                .get(SINGLE_CONTEXT_KEY)!
+                .scheme.getSchemeMeta();
+        } catch {
+            // A Context that did not load is reported on every element it
+            // would have marked; the host's format stays the default.
+            return;
+        }
+        this.defaultFormat = this.hostFormat ?? meta.defaultRenderFormat ?? '';
+        this.defaultPartFormat =
+            meta.defaultPartRenderFormat ?? this.defaultFormat;
     }
 
     /**
@@ -6160,7 +6185,8 @@ export class EzClassifyUI {
      * `ezclassify:host-error` event like any marked element there.
      *
      * Calling it again on the same element replaces what the earlier call
-     * wrote.
+     * wrote. The element mounts during the call once the instance's Contexts
+     * have loaded; added before then, it mounts with the rest of the page.
      *
      * ```ts
      * ui.add(titleInput, 'marking');

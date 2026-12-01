@@ -356,6 +356,68 @@ describe('ContextSet.resolve', () => {
     });
 });
 
+describe('ContextSet.load with a remote Context', () => {
+    /** A remote Context whose load() settles when `settle` says. */
+    function remote(schemes: ContextSchemeDescriptor[]) {
+        let settle!: (failure?: Error) => void;
+        const loading = new Promise<void>((resolve, reject) => {
+            settle = (failure) => (failure ? reject(failure) : resolve());
+        });
+        const order: string[] = [];
+        const context = Object.assign(contextHolding(schemes), {
+            load: vi.fn(() => {
+                order.push('load');
+                return loading;
+            }),
+        });
+        const listSchemes = context.describeSchemes;
+        context.describeSchemes = () => {
+            order.push('describeSchemes');
+            return listSchemes();
+        };
+        return { context, settle, order };
+    }
+
+    it("awaits the Context's load() before it lists the schemes", async () => {
+        const { context, settle, order } = remote(CROSSWALK_SCHEMES);
+        const set = ContextSet.from(context);
+
+        const listing = set.load();
+        expect(listing).toBeInstanceOf(Promise);
+        expect(set.loading).toBe(true);
+        expect(order).toEqual(['load']);
+
+        settle();
+        await listing;
+        expect(set.loading).toBe(false);
+        expect(order).toEqual(['load', 'describeSchemes']);
+        expect(context.load).toHaveBeenCalledTimes(1);
+    });
+
+    it('refuses every element of a Context whose load() failed, its primary included', async () => {
+        const { context, settle, order } = remote(CROSSWALK_SCHEMES);
+        const set = ContextSet.from(context);
+        const { root, field } = tree({});
+
+        const listing = set.load();
+        settle(new Error('offline'));
+        await listing;
+
+        expect(set.loading).toBe(false);
+        expect(order).toEqual(['load']);
+        const err = resolutionError(() => set.resolve(field, root));
+        expect(err.code).toBe('context-unresolved');
+        expect(err.message).toContain('offline');
+    });
+
+    it('loads nothing for a Context that has no load()', () => {
+        const set = ContextSet.from(contextHolding(CROSSWALK_SCHEMES));
+
+        expect(set.load()).toBeUndefined();
+        expect(set.loading).toBe(false);
+    });
+});
+
 describe('ContextSet.bucketsNamed', () => {
     it('names each Context primary and other schemes, filtered by key and selector', () => {
         const set = ContextSet.from({

@@ -69,9 +69,9 @@ async function stoppingEngine() {
                         ),
                         unread: [],
                         limits: {
-                            status: 'truncated',
+                            status: 'resource-limit',
+                            limitHit: 'sweep',
                             regionsFound: outcome.results.length,
-                            regionsCapped: true,
                         },
                     } satisfies ScanOutcome;
                 };

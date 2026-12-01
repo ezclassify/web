@@ -32,7 +32,10 @@
                     "view": "long"
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "849009487f5a43cdeeb17e9cad30810e16789c1069b40f6e15e1b2076c7f906d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -67,7 +70,10 @@
                 ],
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "849009487f5a43cdeeb17e9cad30810e16789c1069b40f6e15e1b2076c7f906d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -103,7 +109,10 @@
                     }
                 ]
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "849009487f5a43cdeeb17e9cad30810e16789c1069b40f6e15e1b2076c7f906d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -125,7 +134,10 @@
                 ],
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9922f0b6597001b244b024c86997af0b0400c03b8731da73a50170ac21e4405a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -149,7 +161,10 @@
                     "views": { "default": "L1" }
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9922f0b6597001b244b024c86997af0b0400c03b8731da73a50170ac21e4405a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -175,7 +190,10 @@
                     }
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "849009487f5a43cdeeb17e9cad30810e16789c1069b40f6e15e1b2076c7f906d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -191,7 +209,10 @@
                     "single": true
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9922f0b6597001b244b024c86997af0b0400c03b8731da73a50170ac21e4405a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -266,7 +287,10 @@
                     }
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "849009487f5a43cdeeb17e9cad30810e16789c1069b40f6e15e1b2076c7f906d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -281,47 +305,14 @@
                     "single": true
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "8cb9ebecb82314273ded7ee0c96d5c45ae7a6a841594e7a185f2c03d216dbccc": {
-            "body": [{ "id": "marking", "label": "File marking" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "8fb08adeec8945e5c2a6960166b033672594bfd6d596ff8f4f7c96993b951a28": {
-            "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "90ee1759b34bb7be96576d6a6fd7fd0bafb270fcbb4110706d5d842e2a7205ae": {
-            "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "95b6b3e6a3c9a0c7fdc24f60de33e8b66a09e5ffe76f245e3f3fde6eec16139a": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "description": "",
-                "hasParts": false,
-                "id": "test-access",
-                "name": "Test",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
+            "headers": {
+                "x-ezclassify-resolved-composition": "849009487f5a43cdeeb17e9cad30810e16789c1069b40f6e15e1b2076c7f906d",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
         },
-        "a0d87fe4ce0313f745c4b7c91d73a3b6a20f6399dc1d8ce6be08135490ca2d7a": {
+        "7467f68d557966356b485c87563e5e3b6d06e3ca42e415bdd4b110080c6707ec": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -437,13 +428,67 @@
                     "uncategorized": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "headers": {
+                "x-ezclassify-resolved-composition": "849009487f5a43cdeeb17e9cad30810e16789c1069b40f6e15e1b2076c7f906d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "8cb9ebecb82314273ded7ee0c96d5c45ae7a6a841594e7a185f2c03d216dbccc": {
+            "body": [{ "id": "marking", "label": "File marking" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "849009487f5a43cdeeb17e9cad30810e16789c1069b40f6e15e1b2076c7f906d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "8fb08adeec8945e5c2a6960166b033672594bfd6d596ff8f4f7c96993b951a28": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9922f0b6597001b244b024c86997af0b0400c03b8731da73a50170ac21e4405a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "90ee1759b34bb7be96576d6a6fd7fd0bafb270fcbb4110706d5d842e2a7205ae": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "849009487f5a43cdeeb17e9cad30810e16789c1069b40f6e15e1b2076c7f906d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "95b6b3e6a3c9a0c7fdc24f60de33e8b66a09e5ffe76f245e3f3fde6eec16139a": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "description": "",
+                "hasParts": false,
+                "id": "test-access",
+                "name": "Test",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9922f0b6597001b244b024c86997af0b0400c03b8731da73a50170ac21e4405a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "b617f63c67289f6d8fc7b00a19043defd5bcd60010e5e4ec218938f35b3c6b7f": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9922f0b6597001b244b024c86997af0b0400c03b8731da73a50170ac21e4405a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -459,18 +504,9 @@
                     "surface": "marking"
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
-            "body": {
-                "abiVersion": "v1",
-                "engineSha": "",
-                "engineVersion": "1.0.0-dev.30",
-                "gitTag": "",
-                "openapiVersion": "1.0.0-dev.30",
-                "status": "ok"
+            "headers": {
+                "x-ezclassify-resolved-composition": "9922f0b6597001b244b024c86997af0b0400c03b8731da73a50170ac21e4405a",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
