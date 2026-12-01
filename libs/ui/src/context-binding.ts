@@ -50,8 +50,12 @@ import {
     type ContextAdapter,
     type ContextSchemeDescriptor,
     type ContextSchemeEngineAdapter,
-    type RemoteContextAdapter,
 } from '@ezclassify/types';
+import {
+    recoveringContext,
+    type Recovery,
+    type RecoveryEvent,
+} from './context-recovery';
 import {
     bucketKey,
     bucketParts,
@@ -139,9 +143,21 @@ export class ContextResolutionError extends Error {
     }
 }
 
+/**
+ * How long to wait before each automatic retry of a Context whose load failed.
+ * A runtime restarting or a short outage comes back without the page being
+ * reloaded; a Context that does not exist is not polled forever. Reading one of
+ * its elements still retries at once after these run out.
+ */
+const RETRY_DELAYS_MS = [1_000, 5_000, 30_000] as const;
+
+/** Hears a remote Context of a {@link ContextSet} start loading and settle. */
+export type ContextSetListener = (key: string, event: RecoveryEvent) => void;
+
 /** What loading one Context and its scheme list produced. */
 type SchemeList =
     | { readonly state: 'pending' }
+    | { readonly state: 'loading' }
     | { readonly state: 'loaded'; readonly schemes: ContextSchemeDescriptor[] }
     | { readonly state: 'failed'; readonly reason: string }
     | { readonly state: 'unloaded'; readonly reason: string };
@@ -155,14 +171,31 @@ export class ContextSet {
     readonly single: boolean;
     private readonly byKey: ReadonlyMap<string, ContextAdapter>;
     private readonly schemeLists = new Map<string, SchemeList>();
-    /** Context loads started by {@link load} that have not settled. */
-    private unsettledLoads = 0;
+    /** Each remote Context's load state; absent for a Context with none. */
+    private readonly recoveries = new Map<string, Recovery>();
+    /** Retries already made of each Context whose load failed. */
+    private readonly retries = new Map<string, number>();
+    private readonly retryTimers = new Map<
+        string,
+        ReturnType<typeof setTimeout>
+    >();
+    private readonly listeners = new Set<ContextSetListener>();
+    private readonly unsubscribes: Array<() => void> = [];
+    private closed = false;
 
     private constructor(single: boolean, byKey: Map<string, ContextAdapter>) {
         this.single = single;
-        this.byKey = byKey;
-        for (const key of byKey.keys())
+        // Every reader on the page reads a Context through the same
+        // recovering one, so a load any of them starts is the one they all
+        // wait for.
+        const read = new Map<string, ContextAdapter>();
+        for (const [key, context] of byKey) {
+            const { context: through, recovery } = recoveringContext(context);
+            read.set(key, through);
+            if (recovery) this.recoveries.set(key, recovery);
             this.schemeLists.set(key, { state: 'pending' });
+        }
+        this.byKey = read;
     }
 
     /**
@@ -238,49 +271,148 @@ export class ContextSet {
     /**
      * Load each Context and learn which schemes it holds, so its synchronous
      * reads answer and declared selectors resolve. A remote Context's `load()`
-     * is awaited first: its synchronous reads throw until it settles. Completes
-     * synchronously when every Context answers synchronously (a local Context),
-     * and returns a promise otherwise. A Context whose load fails is reported
-     * for every element in it; one that cannot list its schemes is reported for
+     * is awaited first: its synchronous reads throw until it settles.
+     *
+     * Afterwards each remote Context is watched. When an answer reports that
+     * its composition moved, it loads again; while it does, its elements
+     * resolve as `scheme-pending`, and {@link subscribe} hears it start and
+     * settle. A Context whose load fails is reported for every element in it
+     * and loaded again, a bounded number of times by itself and whenever one of
+     * its elements is read; one that cannot list its schemes is reported for
      * any element that declares a selector in it. Either report names the
      * reason.
+     *
+     * @returns Whether a remote Context is still loading, and what settles when
+     *   every Context has loaded and listed its schemes; `done` is undefined
+     *   when everything answered synchronously
      */
-    load(): void | Promise<void> {
+    load(): { readonly loading: boolean; readonly done?: Promise<void> } {
         const waits: Promise<void>[] = [];
+        let loading = false;
         for (const [key, context] of this.byKey) {
             if (this.schemeLists.get(key)?.state !== 'pending') continue;
-            let loading: Promise<void> | undefined;
-            try {
-                loading = loadOf(context);
-            } catch (err) {
-                this.schemeLists.set(key, unloaded(err));
+            const recovery = this.recoveries.get(key);
+            if (recovery) {
+                loading = true;
+                // Watched once the first load has settled: that one is the
+                // caller's to await, and every later one is a reload.
+                waits.push(
+                    this.loadContext(key, context, recovery).then(() =>
+                        this.watch(key, recovery),
+                    ),
+                );
                 continue;
             }
-            if (loading) this.unsettledLoads += 1;
-            const listing = loading
-                ? loading
-                      .then(
-                          () => this.list(key, context),
-                          (err: unknown) => {
-                              this.schemeLists.set(key, unloaded(err));
-                          },
-                      )
-                      .finally(() => {
-                          this.unsettledLoads -= 1;
-                      })
-                : this.list(key, context);
+            const listing = this.list(key, context);
             if (listing) waits.push(listing);
         }
-        if (waits.length === 0) return;
-        return Promise.all(waits).then(() => undefined);
+        if (waits.length === 0) return { loading };
+        return {
+            loading,
+            done: Promise.all(waits).then(() => undefined),
+        };
     }
 
     /**
-     * Whether a Context's `load()` is still running, so its synchronous reads
-     * do not answer yet.
+     * Hear a remote Context start loading again after a move or a failure, and
+     * settle.
+     *
+     * @returns Stops hearing
      */
-    get loading(): boolean {
-        return this.unsettledLoads > 0;
+    subscribe(listener: ContextSetListener): () => void {
+        this.listeners.add(listener);
+        return () => this.listeners.delete(listener);
+    }
+
+    /** Stop watching every Context and cancel pending retries. */
+    close(): void {
+        this.closed = true;
+        for (const stop of this.unsubscribes.splice(0)) stop();
+        for (const timer of this.retryTimers.values()) clearTimeout(timer);
+        this.retryTimers.clear();
+        this.listeners.clear();
+    }
+
+    /**
+     * Load a Context whose load failed again now, unless a load of it is
+     * already running. An element read in it is what asks.
+     */
+    retry(key: string): void {
+        const recovery = this.recoveries.get(key);
+        const context = this.byKey.get(key);
+        if (!recovery || !context || recovery.loading || this.closed) return;
+        if (this.schemeLists.get(key)?.state !== 'unloaded') return;
+        void this.loadContext(key, context, recovery);
+    }
+
+    /** Run one Context's load and record what it produced. */
+    private loadContext(
+        key: string,
+        context: ContextAdapter,
+        recovery: Recovery,
+    ): Promise<void> {
+        this.schemeLists.set(key, { state: 'loading' });
+        return recovery.ensure().then(
+            () => this.list(key, context),
+            (err: unknown) => {
+                this.schemeLists.set(key, unloaded(err));
+                this.scheduleRetry(key);
+            },
+        );
+    }
+
+    /**
+     * Follow a remote Context's own loads: one started after a move by any
+     * reader on the page, and how each settles.
+     */
+    private watch(key: string, recovery: Recovery): void {
+        if (this.closed) return;
+        this.unsubscribes.push(
+            recovery.subscribe((event) => this.observe(key, event)),
+        );
+    }
+
+    private observe(key: string, event: RecoveryEvent): void {
+        if (this.closed) return;
+        if (event.kind === 'loading') {
+            // Its elements stay resolvable while it reloads: they are already
+            // mounted, and they read what they read last until it settles.
+            if (this.schemeLists.get(key)?.state === 'unloaded') {
+                this.schemeLists.set(key, { state: 'loading' });
+            }
+            this.notify(key, event);
+            return;
+        }
+        if (event.kind === 'failed') {
+            this.schemeLists.set(key, unloaded(event.error));
+            this.notify(key, event);
+            return;
+        }
+        this.retries.delete(key);
+        const context = this.byKey.get(key)!;
+        // The composition moved, so the scheme list may have too.
+        void Promise.resolve(this.list(key, context)).then(() => {
+            if (!this.closed) this.notify(key, event);
+        });
+    }
+
+    /** Load a failed Context again after the next retry delay, if any is left. */
+    private scheduleRetry(key: string): void {
+        const made = this.retries.get(key) ?? 0;
+        const delay = RETRY_DELAYS_MS[made];
+        if (delay === undefined || this.retryTimers.has(key)) return;
+        this.retries.set(key, made + 1);
+        this.retryTimers.set(
+            key,
+            setTimeout(() => {
+                this.retryTimers.delete(key);
+                this.retry(key);
+            }, delay),
+        );
+    }
+
+    private notify(key: string, event: RecoveryEvent): void {
+        for (const listener of [...this.listeners]) listener(key, event);
     }
 
     /**
@@ -344,9 +476,20 @@ export class ContextSet {
         const context = this.byKey.get(contextKey)!;
         const list = this.schemeLists.get(contextKey)!;
         const label = this.single ? 'the Context' : `Context '${contextKey}'`;
+        // A Context loading answers no synchronous read yet; its elements
+        // are read again once it has.
+        if (list.state === 'loading') {
+            throw new ContextResolutionError(
+                'scheme-pending',
+                `${label} is loading.`,
+                el,
+            );
+        }
         // A Context that did not load answers no synchronous read, so nothing
-        // in it can mark, its primary scheme included.
+        // in it can mark, its primary scheme included. Reading one of its
+        // elements is what tries it again.
         if (list.state === 'unloaded') {
+            this.retry(contextKey);
             throw new ContextResolutionError(
                 'context-unresolved',
                 `${label} could not load (${list.reason}).`,
@@ -677,15 +820,6 @@ function declaredWithin(
         if (at === root) break;
     }
     return null;
-}
-
-/**
- * The load a remote Context runs before its synchronous reads answer, started,
- * or undefined for a Context that has none to run.
- */
-function loadOf(context: ContextAdapter): Promise<void> | undefined {
-    const { load } = context as Partial<Pick<RemoteContextAdapter, 'load'>>;
-    return typeof load === 'function' ? load.call(context) : undefined;
 }
 
 function loaded(schemes: ContextSchemeDescriptor[]): SchemeList {

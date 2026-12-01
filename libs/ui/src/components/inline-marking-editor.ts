@@ -20,6 +20,7 @@
  * Lifecycle: created when the user opens a marking, destroyed when the host
  * closes it.
  */
+import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
     Change,
@@ -200,6 +201,9 @@ export class InlineMarkingEditor {
         initialValue: string,
         options: InlineMarkingEditorOptions,
     ): Promise<void> {
+        // A host may hand a component a remote Context that has not loaded.
+        const loading = whenLoaded(engineOrContext);
+        if (loading) await loading;
         this.engine = isComponentContextAdapter(engineOrContext)
             ? engineOrContext.scheme
             : engineOrContext;

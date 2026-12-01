@@ -60,6 +60,7 @@ import {
     type EzClassifyContexts,
     type ResolvedContext,
 } from './context-binding';
+import type { RecoveryEvent } from './context-recovery';
 import {
     ensureMarkingFavorites,
     type FavoritesConfig,
@@ -746,8 +747,11 @@ export class EzClassifyUI {
         // A remote Context loads what its synchronous reads answer from, and
         // every Context lists its schemes so selectors other than the primary
         // resolve. Nothing that reads a scheme runs before a load settles.
-        const listing = this.contexts.load();
-        const loaded = !this.contexts.loading;
+        const { loading, done: listing } = this.contexts.load();
+        const loaded = !loading;
+        this.contexts.subscribe((key, event) =>
+            this.contextLoading(key, event),
+        );
         this.root = options?.root ?? document.body;
         // Stamp the ownership boundary marker. Every element whose nearest
         // `data-ezclassify-mount-root` ancestor is THIS id is owned by this
@@ -817,7 +821,7 @@ export class EzClassifyUI {
         // list is in, the tree is read again so those elements mount.
         // Already-mounted elements are skipped by the mount guards.
         const listed =
-            listing instanceof Promise
+            listing !== undefined
                 ? listing.then(() => {
                       if (this._destroyed) return;
                       if (!loaded) this.readSchemeDefaults();
@@ -845,6 +849,46 @@ export class EzClassifyUI {
             rollup.updateRollup(this);
             this.fireReady();
         });
+    }
+
+    /**
+     * Follow a remote Context loading again after a move or a failed load.
+     *
+     * While it loads, its elements stay as they are: a synchronous read they
+     * make answers what it answered last, and a write the store commits
+     * meanwhile still reaches them. Releasing them at the start would lose such
+     * a write, because an element mounted again reads its value from its host.
+     * Once the load settles and the store is idle, they are mounted again from
+     * the new composition; a load that failed reports each of them as a host
+     * error instead, and one that succeeds later clears those.
+     */
+    private contextLoading(key: string, event: RecoveryEvent): void {
+        if (this._destroyed || event.kind === 'loading') return;
+        const remount = (): void => {
+            if (this._destroyed) return;
+            for (const el of [...this.mounted.keys()]) {
+                if (this.contextKeyOf(el) === key) this.teardownElement(el);
+            }
+            if (event.kind === 'loaded') {
+                for (const [el, entry] of [...this.hostErrors]) {
+                    if (
+                        entry.error.code === 'context-unresolved' &&
+                        this.contextKeyOf(el) === key
+                    ) {
+                        this.clearHostError(el);
+                    }
+                }
+                if (key === SINGLE_CONTEXT_KEY) this.readSchemeDefaults();
+            }
+            this.enhance();
+        };
+        if (this.whenStoreIdle(remount)) remount();
+    }
+
+    /** The key of the Context an element's markup places it in, if any. */
+    private contextKeyOf(el: HTMLElement): string | null {
+        if (this.contexts.single) return SINGLE_CONTEXT_KEY;
+        return this.contexts.declaredContextKey(el, this.root);
     }
 
     /**
@@ -6268,6 +6312,7 @@ export class EzClassifyUI {
      */
     destroy(): void {
         this._destroyed = true;
+        this.contexts.close();
         // Stop hearing the store first. Releasing this instance's markings
         // below commits them empty, and a store its host owns lives on: a view
         // still listening would read again through a Context that may already

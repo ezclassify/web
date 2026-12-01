@@ -27,6 +27,7 @@
  * marking at all. A view never contributes to a roll-up.
  */
 
+import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
     AssertionReference,
@@ -156,6 +157,9 @@ export class TranslatedView implements ComponentInstance {
         engineOrContext?: ComponentEngineSource | null,
         options?: TranslatedViewOptions,
     ): Promise<void> {
+        // A host may hand a component a remote Context that has not loaded.
+        const loading = whenLoaded(engineOrContext);
+        if (loading) await loading;
         if (container.matches('input, textarea, select')) {
             throw new TranslateHostError(
                 `${TRANSLATE_ATTRIBUTE} shows text; place it on an element that is not a form control.`,

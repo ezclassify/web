@@ -16,6 +16,7 @@ import { markingTarget, setMarkingEntry } from './marking-target';
  * this subclass supplies the multi-line, many-segment specifics.
  */
 
+import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
     ProcessResult,
@@ -532,6 +533,9 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         engineOrContext?: ComponentEngineSource | null,
         options?: MarkedTextAreaOptions,
     ): Promise<void> {
+        // A host may hand a component a remote Context that has not loaded.
+        const loading = whenLoaded(engineOrContext);
+        if (loading) await loading;
         this.options = options ?? {};
         setMarkingEntry(this, {
             id: () => this.favoriteEntryId(),

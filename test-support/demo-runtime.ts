@@ -361,10 +361,11 @@ export async function sendDraft(draft: DraftComponents): Promise<string> {
 /**
  * Connect a REST client to a demo Context through the harness, and load it.
  *
- * Specs hand the client to components directly as often as to `EzClassifyUI`,
- * and a component reads the scheme synchronously, which a client answers only
- * once its `load()` has settled. `EzClassifyUI` loads a Context itself; a
- * loaded one costs it nothing more.
+ * Specs build stores over the client directly as often as they hand it to
+ * `EzClassifyUI` or a component, and a store reads the scheme synchronously,
+ * which a client answers only once its `load()` has settled. `EzClassifyUI` and
+ * the components load a Context themselves; a loaded one costs them nothing
+ * more.
  *
  * @param target - A built-in Context id, or documents for the draft door
  * @param options - The remaining `connectContext` options

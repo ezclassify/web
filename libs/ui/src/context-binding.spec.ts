@@ -12,6 +12,7 @@ import {
     contextStoreBuckets,
     PRIMARY_SCHEME_SELECTOR,
     schemeEngineOf,
+    SINGLE_CONTEXT_KEY,
 } from './context-binding';
 
 /** A Context that holds the given schemes, primary first. */
@@ -326,7 +327,7 @@ describe('ContextSet.resolve', () => {
             section: { 'data-ezclassify-scheme': 'tier' },
         });
 
-        const listing = set.load();
+        const { done: listing } = set.load();
         expect(resolutionError(() => set.resolve(field, root)).code).toBe(
             'scheme-pending',
         );
@@ -347,7 +348,7 @@ describe('ContextSet.resolve', () => {
             section: { 'data-ezclassify-scheme': 'tier' },
         });
 
-        await set.load();
+        await set.load().done;
 
         const err = resolutionError(() => set.resolve(field, root));
         expect(err.code).toBe('scheme-unresolved');
@@ -357,17 +358,45 @@ describe('ContextSet.resolve', () => {
 });
 
 describe('ContextSet.load with a remote Context', () => {
-    /** A remote Context whose load() settles when `settle` says. */
-    function remote(schemes: ContextSchemeDescriptor[]) {
-        let settle!: (failure?: Error) => void;
-        const loading = new Promise<void>((resolve, reject) => {
-            settle = (failure) => (failure ? reject(failure) : resolve());
-        });
+    /**
+     * A remote Context whose loads settle as `outcomes` says, in turn, the last
+     * repeating. `move()` makes its synchronous reads refuse with NOT_LOADED
+     * until its next load, as a client's do after an answer reports a
+     * composition move.
+     */
+    function remote(
+        schemes: ContextSchemeDescriptor[],
+        outcomes: Array<'ok' | Error | 'held'> = ['ok'],
+    ) {
         const order: string[] = [];
-        const context = Object.assign(contextHolding(schemes), {
+        let moved = false;
+        let release!: () => void;
+        const base = contextHolding(schemes);
+        const scheme = base.scheme as unknown as Record<string, unknown>;
+        const meta = scheme['getSchemeMeta'] as () => unknown;
+        scheme['getSchemeMeta'] = () => {
+            if (moved)
+                throw Object.assign(new Error('moved'), { code: 'NOT_LOADED' });
+            return meta();
+        };
+        scheme['process'] = () => Promise.resolve({ rendered: '' });
+        let calls = 0;
+        const context = Object.assign(base, {
             load: vi.fn(() => {
                 order.push('load');
-                return loading;
+                const outcome = outcomes[Math.min(calls, outcomes.length - 1)]!;
+                calls += 1;
+                if (outcome === 'held') {
+                    return new Promise<void>((resolve) => {
+                        release = () => {
+                            moved = false;
+                            resolve();
+                        };
+                    });
+                }
+                if (outcome instanceof Error) return Promise.reject(outcome);
+                moved = false;
+                return Promise.resolve();
             }),
         });
         const listSchemes = context.describeSchemes;
@@ -375,46 +404,148 @@ describe('ContextSet.load with a remote Context', () => {
             order.push('describeSchemes');
             return listSchemes();
         };
-        return { context, settle, order };
+        return {
+            context,
+            order,
+            move: () => {
+                moved = true;
+            },
+            release: () => release(),
+        };
     }
 
-    it("awaits the Context's load() before it lists the schemes", async () => {
-        const { context, settle, order } = remote(CROSSWALK_SCHEMES);
+    /** Let promise callbacks and scheduled loads run. */
+    async function flush(): Promise<void> {
+        for (let turn = 0; turn < 10; turn += 1) await Promise.resolve();
+    }
+
+    it("awaits the Context's load() before it lists the schemes, and says it is loading", async () => {
+        const { context, order, release } = remote(CROSSWALK_SCHEMES, ['held']);
         const set = ContextSet.from(context);
 
-        const listing = set.load();
-        expect(listing).toBeInstanceOf(Promise);
-        expect(set.loading).toBe(true);
+        const { loading, done } = set.load();
+        expect(loading).toBe(true);
         expect(order).toEqual(['load']);
 
-        settle();
-        await listing;
-        expect(set.loading).toBe(false);
+        release();
+        await done;
         expect(order).toEqual(['load', 'describeSchemes']);
         expect(context.load).toHaveBeenCalledTimes(1);
     });
 
     it('refuses every element of a Context whose load() failed, its primary included', async () => {
-        const { context, settle, order } = remote(CROSSWALK_SCHEMES);
+        const { context, order } = remote(CROSSWALK_SCHEMES, [
+            new Error('offline'),
+        ]);
         const set = ContextSet.from(context);
         const { root, field } = tree({});
 
-        const listing = set.load();
-        settle(new Error('offline'));
-        await listing;
+        await set.load().done;
 
-        expect(set.loading).toBe(false);
         expect(order).toEqual(['load']);
         const err = resolutionError(() => set.resolve(field, root));
         expect(err.code).toBe('context-unresolved');
         expect(err.message).toContain('offline');
+        set.close();
+    });
+
+    it('loads a failed Context again when one of its elements is read, and resolves it once that load succeeds', async () => {
+        const { context } = remote(CROSSWALK_SCHEMES, [
+            new Error('offline'),
+            'ok',
+        ]);
+        const set = ContextSet.from(context);
+        const { root, field } = tree({});
+        await set.load().done;
+        const heard: string[] = [];
+        set.subscribe((_key, event) => heard.push(event.kind));
+
+        expect(resolutionError(() => set.resolve(field, root)).code).toBe(
+            'context-unresolved',
+        );
+        await flush();
+
+        expect(context.load).toHaveBeenCalledTimes(2);
+        expect(heard).toEqual(['loading', 'loaded']);
+        expect(set.resolve(field, root).primary).toBe(true);
+        set.close();
+    });
+
+    it('loads a failed Context again by itself, a bounded number of times', async () => {
+        vi.useFakeTimers();
+        try {
+            const { context } = remote(CROSSWALK_SCHEMES, [
+                new Error('offline'),
+            ]);
+            const set = ContextSet.from(context);
+            await set.load().done;
+
+            for (let tick = 0; tick < 10; tick += 1) {
+                await vi.advanceTimersByTimeAsync(60_000);
+            }
+
+            // The first load and three retries, then nothing more by itself.
+            expect(context.load).toHaveBeenCalledTimes(4);
+            set.close();
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('loads a moved Context again once, and its reads answer what they answered last while it does', async () => {
+        const { context, move, release } = remote(CROSSWALK_SCHEMES, [
+            'ok',
+            'held',
+        ]);
+        const set = ContextSet.from(context);
+        const { root, field } = tree({});
+        await set.load().done;
+        const heard: string[] = [];
+        set.subscribe((_key, event) => heard.push(event.kind));
+        const read = set.get(SINGLE_CONTEXT_KEY)!.scheme;
+        const before = read.getSchemeMeta();
+
+        move();
+        await read.process('OPEN');
+        await flush();
+
+        expect(context.load).toHaveBeenCalledTimes(2);
+        expect(heard).toEqual(['loading']);
+        // While it loads, a read answers what it answered last, and the
+        // Context's elements still resolve: they are mounted already.
+        expect(read.getSchemeMeta()).toEqual(before);
+        expect(set.resolve(field, root).primary).toBe(true);
+
+        release();
+        await flush();
+        expect(heard).toEqual(['loading', 'loaded']);
+        expect(set.resolve(field, root).primary).toBe(true);
+        expect(context.load).toHaveBeenCalledTimes(2);
+        set.close();
+    });
+
+    it('reloads only the Context that moved', async () => {
+        const first = remote(CROSSWALK_SCHEMES);
+        const second = remote(CROSSWALK_SCHEMES);
+        const set = ContextSet.from({
+            contexts: { first: first.context, second: second.context },
+        });
+        await set.load().done;
+
+        first.move();
+        await set.get('first')!.scheme.process('OPEN');
+        await set.get('second')!.scheme.process('OPEN');
+        await flush();
+
+        expect(first.context.load).toHaveBeenCalledTimes(2);
+        expect(second.context.load).toHaveBeenCalledTimes(1);
+        set.close();
     });
 
     it('loads nothing for a Context that has no load()', () => {
         const set = ContextSet.from(contextHolding(CROSSWALK_SCHEMES));
 
-        expect(set.load()).toBeUndefined();
-        expect(set.loading).toBe(false);
+        expect(set.load()).toEqual({ loading: false });
     });
 });
 

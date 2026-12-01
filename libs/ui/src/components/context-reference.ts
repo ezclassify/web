@@ -45,6 +45,7 @@
  * artifact into the context (or not mounting the drawer at all).
  */
 
+import { whenLoaded } from '../context-recovery';
 import type {
     ContextAdapter,
     ContextCrosswalkDescriptor,
@@ -309,6 +310,9 @@ export class ContextReference
         engineOrContext?: ContextReferenceSource | null,
         options?: ComponentOptions,
     ): Promise<void> {
+        // A host may hand a component a remote Context that has not loaded.
+        const loading = whenLoaded(engineOrContext);
+        if (loading) await loading;
         this.shown = resolveShownContexts(engineOrContext);
         this.engine = this.shown[0].engine;
         this.context = this.shown[0].context;

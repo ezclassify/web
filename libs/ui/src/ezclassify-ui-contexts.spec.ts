@@ -7,6 +7,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import type { ContextAdapter } from '@ezclassify/types';
 import { EzClassifyUI } from './ezclassify-ui';
+import { hostContext } from './context-recovery';
 import { connectDemoContext } from '../../../test-support/demo-runtime';
 import { expectConsoleError } from '../../../test-support/fail-on-console-error';
 
@@ -18,14 +19,17 @@ function waitForReady(root: HTMLElement): Promise<void> {
     });
 }
 
-/** The Context a mounted component on `el` was initialized with. */
+/**
+ * The Context a mounted component on `el` was initialized with, as the host
+ * handed it over: the UI reads a remote Context through its recovery.
+ */
 function contextOf(
     forms: EzClassifyUI,
     el: HTMLElement,
 ): ContextAdapter | null {
     const component = forms.components.get(el) as unknown as
         { context: ContextAdapter | null } | undefined;
-    return component?.context ?? null;
+    return component?.context ? hostContext(component.context) : null;
 }
 
 function field(parent: HTMLElement, id: string): HTMLInputElement {

@@ -23,6 +23,7 @@
  * The handbook decides nothing about a marking.
  */
 
+import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
     AssertionReference,
@@ -223,6 +224,9 @@ export class CrosswalkHandbook implements ComponentInstance {
         engineOrContext?: ComponentEngineSource | null,
         options?: CrosswalkHandbookOptions,
     ): Promise<void> {
+        // A host may hand a component a remote Context that has not loaded.
+        const loading = whenLoaded(engineOrContext);
+        if (loading) await loading;
         const context: ContextAdapter | null =
             resolveContextSource(engineOrContext);
         if (!context) {
