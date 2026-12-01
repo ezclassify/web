@@ -10,11 +10,11 @@ EzClassify server it connects to.
 The developer runtime is a free Docker image that serves the public demo
 Contexts, Cedar Valley (a fictional school district's teaching policy) among
 them, so you can see the form working before you have a runtime of your own.
-`EZCLASSIFY_DEMO_ALLOWED_ORIGINS` is the app's exact origin. In one terminal:
+`EZCLASSIFY_ALLOWED_ORIGINS` is the app's exact origin. In one terminal:
 
 ```bash
 docker run --rm -p 3000:8080 \
-  -e EZCLASSIFY_DEMO_ALLOWED_ORIGINS=http://localhost:4200 \
+  -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:4200 \
   ghcr.io/ezclassify/developer-runtime
 ```
 

@@ -71,12 +71,12 @@ page talks to it through the same client and components it will use in
 production.
 
 Start the runtime. A browser app on a different origin from the runtime needs
-`EZCLASSIFY_DEMO_ALLOWED_ORIGINS` set to that exact origin (no wildcard). `5173` is the Vite
+`EZCLASSIFY_ALLOWED_ORIGINS` set to that exact origin (no wildcard). `5173` is the Vite
 default, so use your dev server's own origin if it differs.
 
 ```bash
 docker run --rm -p 3000:8080 \
-  -e EZCLASSIFY_DEMO_ALLOWED_ORIGINS=http://localhost:5173 \
+  -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:5173 \
   ghcr.io/ezclassify/developer-runtime
 ```
 
