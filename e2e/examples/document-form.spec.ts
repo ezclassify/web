@@ -602,7 +602,7 @@ for (const viewport of [
 test.describe('README document form with touch input', () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-    test('opens the sheet directly from a painted marking', async ({
+    test('opens the sheet from a painted marking through its actions', async ({
         page,
     }, info) => {
         test.skip(
@@ -622,7 +622,17 @@ test.describe('README document form with touch input', () => {
             const chip = page.locator(selector).getByText(`(${value})`, {
                 exact: true,
             });
-            await chip.tap({ position: { x: 2, y: 8 } });
+            // A coarse-pointer tap offers the mark's actions first. The field
+            // may still be settling its first reading when the page appears,
+            // so the tap is repeated until the actions show.
+            const edit = page
+                .locator('.ez-marking-touch-actions')
+                .getByRole('button', { name: 'Edit marking' });
+            await expect(async () => {
+                await chip.tap({ position: { x: 2, y: 8 } });
+                await expect(edit).toBeVisible({ timeout: 2_000 });
+            }).toPass({ timeout: 30_000 });
+            await edit.tap();
             await expect(
                 sheet.locator('.ez-composer__sheet-input'),
             ).toHaveValue(value);

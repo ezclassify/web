@@ -2,80 +2,12 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "07a374d5f7b44a33b975b626404dd67812d5ddd21260c7c405df375be2196497": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "ref-guide-1",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "categories": [],
-                    "description": "Canonical conformance test guide. Three rules: rule-high (keywords: critical, sensitive → outcome HIGH), rule-low (keywords: public, open → outcome LOW), rule-ctrl-a (keywords: controlled, restricted → outcome HIGH/CTRL-A). Tests: scan finds keyword hits, evaluate aggregates outcomes, evaluateMany rolls up the outcomes of the rules selected from each guide.",
-                    "id": "ref-guide-1",
-                    "name": "Reference Guide 1",
-                    "uncategorized": [
-                        {
-                            "dependsOn": [],
-                            "dependsOnNames": [],
-                            "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
-                            "id": "rule-high",
-                            "isComputed": false,
-                            "keywords": ["critical", "sensitive"],
-                            "matcherLabels": [],
-                            "name": "High Sensitivity",
-                            "outcomeText": "HIGH",
-                            "overrideNames": [],
-                            "overrides": []
-                        },
-                        {
-                            "dependsOn": [],
-                            "dependsOnNames": [],
-                            "description": "Applies when document is public or open. Contributes LOW level marking.",
-                            "id": "rule-low",
-                            "isComputed": false,
-                            "keywords": ["public", "open"],
-                            "matcherLabels": [],
-                            "name": "Low Sensitivity",
-                            "outcomeText": "LOW",
-                            "overrideNames": [],
-                            "overrides": []
-                        },
-                        {
-                            "dependsOn": [],
-                            "dependsOnNames": [],
-                            "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
-                            "id": "rule-ctrl-a",
-                            "isComputed": false,
-                            "keywords": ["controlled", "restricted"],
-                            "matcherLabels": [],
-                            "name": "Control A",
-                            "outcomeText": "HIGH/CTRL-A",
-                            "overrideNames": [],
-                            "overrides": []
-                        }
-                    ]
-                }
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
         "0a2e4129b69485543844a69c46d59ed591cad4e53af5fbe9d118566449be8694": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -98,19 +30,28 @@
                     "single": false
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
         "0f602a6e6c9c5f841024700792ab9e2da64c8974d15356742c90ff071b665570": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
         "10647f6eb05b831046e404f1cb26121a83dd3d67a9c4e55a01ef446551f62247": {
             "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -129,84 +70,11 @@
                 "roleAware": false,
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "1bba8e41cd2bfaf7e11163c78d3bf1a9021785f3cc536385e090f3badd08a1b4": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "ref-guide-1",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "ref-guide-1-2",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "categories": [],
-                    "description": "Canonical conformance test guide. Three rules: rule-high (keywords: critical, sensitive → outcome HIGH), rule-low (keywords: public, open → outcome LOW), rule-ctrl-a (keywords: controlled, restricted → outcome HIGH/CTRL-A). Tests: scan finds keyword hits, evaluate aggregates outcomes, evaluateMany rolls up the outcomes of the rules selected from each guide.",
-                    "id": "ref-guide-1",
-                    "name": "Reference Guide 1",
-                    "uncategorized": [
-                        {
-                            "dependsOn": [],
-                            "dependsOnNames": [],
-                            "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
-                            "id": "rule-high",
-                            "isComputed": false,
-                            "keywords": ["critical", "sensitive"],
-                            "matcherLabels": [],
-                            "name": "High Sensitivity",
-                            "outcomeText": "HIGH",
-                            "overrideNames": [],
-                            "overrides": []
-                        },
-                        {
-                            "dependsOn": [],
-                            "dependsOnNames": [],
-                            "description": "Applies when document is public or open. Contributes LOW level marking.",
-                            "id": "rule-low",
-                            "isComputed": false,
-                            "keywords": ["public", "open"],
-                            "matcherLabels": [],
-                            "name": "Low Sensitivity",
-                            "outcomeText": "LOW",
-                            "overrideNames": [],
-                            "overrides": []
-                        },
-                        {
-                            "dependsOn": [],
-                            "dependsOnNames": [],
-                            "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
-                            "id": "rule-ctrl-a",
-                            "isComputed": false,
-                            "keywords": ["controlled", "restricted"],
-                            "matcherLabels": [],
-                            "name": "Control A",
-                            "outcomeText": "HIGH/CTRL-A",
-                            "overrideNames": [],
-                            "overrides": []
-                        }
-                    ]
-                }
+            "headers": {
+                "x-ezclassify-resolved-composition": "d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
         "264aee6b2b8d518a639980129259d10024566863d8fe26652b034fb5ba7f094e": {
@@ -251,7 +119,10 @@
                     "views": { "default": "CTRL-A" }
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -270,7 +141,10 @@
                 "roleAware": false,
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -304,689 +178,14 @@
                     }
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "3096b8f755c6cb2f0cda26f8848e14022b79827b8d2cad9d05d82de7352aca1f": {
-            "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "326c5ef1c38b7cc2e210bf00013bf30a7c312226a2d252b5f0b79036d2ef83fd": {
-            "body": {
-                "id": "ref-scheme-1",
-                "scheme": {
-                    "id": "ref-scheme-1",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "ref-scheme-1",
-                        "roles": ["primary"],
-                        "selector": "ref-scheme-1",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
             "method": "GET",
             "statusCode": 200
         },
-        "3747dd908dd4808006e4fc48a18dabe1a535689cf5f521e3b4f20d132ecb6541": {
-            "body": {
-                "contextId": "sbx-b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "3b9ae2fdbad6b29d5ea7301e5b9d65d7a665ef85e8e670dc1e2a5fc570adfa89": {
-            "body": {
-                "access": {
-                    "id": "cedar-valley-access",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "description": "Explore Cedar Valley district files across protection, sensitive content, school eligibility, external sharing, and handling. The host supplies trusted identity and authorization facts.",
-                "guides": [
-                    {
-                        "id": "cedar-valley-guide",
-                        "resolvedVersion": "1.0.0",
-                        "version": "1.0.0"
-                    }
-                ],
-                "id": "cedar-valley",
-                "scheme": {
-                    "id": "cedar-valley",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "cedar-valley",
-                        "roles": ["primary"],
-                        "selector": "cedar-valley",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "4ce2fae01d7f1dfad9756b02b462861483eddfd25ce5f98717ecc5d939e142d4": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "defaultScope": "banner",
-                "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
-                "hasParts": true,
-                "id": "ref-scheme-1",
-                "name": "Reference Scheme 1",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "4f8a0880ec9bcd92c8e41a094d459fe407b37b78019ee213ad3c0ee2d7f1fcf4": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Protection",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "sensitive_content",
-                    "label": "Sensitive content",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false,
-                    "sort": "alphabetical"
-                },
-                {
-                    "id": "permitted_schools",
-                    "label": "Permitted schools",
-                    "position": 2,
-                    "required": false,
-                    "rollup": "pipeline",
-                    "single": false,
-                    "sort": "alphabetical"
-                },
-                {
-                    "id": "allow_sharing_with",
-                    "label": "Allow sharing with",
-                    "position": 3,
-                    "required": false,
-                    "rollup": "pipeline",
-                    "single": false,
-                    "sort": "alphabetical"
-                },
-                {
-                    "id": "handling",
-                    "label": "Handling",
-                    "position": 4,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false,
-                    "sort": "alphabetical"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "5bb1f3705305d1f68d020ccaa540cce4b5382f1d81ebbea3db34094a9778597c": {
-            "body": { "crosswalks": [] },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "63f268e5f1264cb8c8ad38503599dfad821500a1b663b49b979373b794f034ba": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "categoryViews": {
-                        "controls": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner"
-                },
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "id": "portion",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner",
-                    "view": "portion"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "65a5d4fdf1b28399b033447889dd15ea9f5c10fa0a5e573c2abf654de6136765": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "LOW",
-                    "name": "Low",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 0,
-                    "views": { "default": "LOW", "portion": "L" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "MED",
-                    "name": "Med",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "MED", "portion": "M" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "HIGH",
-                    "name": "High",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "HIGH", "portion": "H" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["controls"],
-                    "id": "CTRL-A",
-                    "name": "Control A",
-                    "parents": ["HIGH"],
-                    "position": 0,
-                    "views": { "default": "CTRL-A" }
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "688f850a2f878c2eb10d94a06a93207ac6e99f7156d3f2f500894ac12ffa8ab1": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "categoryViews": {
-                        "controls": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner"
-                },
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "id": "portion",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner",
-                    "view": "portion"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "6fa9841244853ae012a7192a3d87023b56abba415737a4cacd77d40e40e480d2": {
-            "body": { "crosswalks": [] },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "76368fd0e69141bb92df5f80d603570a9b3461efdb603d2054087252c1e6ddc6": {
-            "body": [
-                {
-                    "aliases": ["public"],
-                    "categories": ["level"],
-                    "color": { "background": "#2e7d32", "text": "#ffffff" },
-                    "definition": "This exact version is approved for anyone to read or share. An unmarked file is not automatically public.",
-                    "guidance": "Use for a published lunch menu, school calendar, or released practice questions.",
-                    "id": "PUBLIC",
-                    "name": "Public",
-                    "parents": [],
-                    "position": 0,
-                    "rank": -100,
-                    "views": {
-                        "default": "PUBLIC",
-                        "long": "PUBLIC",
-                        "short": "P"
-                    }
-                },
-                {
-                    "aliases": ["internal"],
-                    "categories": ["level"],
-                    "color": { "background": "#1565c0", "text": "#ffffff" },
-                    "definition": "Routine Cedar Valley business that has not been approved for public distribution.",
-                    "guidance": "Use for a staff plan, district memo, or bus operations schedule without student names or home addresses.",
-                    "id": "INTERNAL",
-                    "name": "Internal",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 100,
-                    "views": {
-                        "default": "INTERNAL",
-                        "long": "INTERNAL",
-                        "short": "I"
-                    }
-                },
-                {
-                    "aliases": ["confidential"],
-                    "categories": ["level"],
-                    "color": { "background": "#6a1b9a", "text": "#ffffff" },
-                    "definition": "Private information that must be protected from unauthorized disclosure.",
-                    "guidance": "Use for student records, employee evaluations, or nonpublic purchasing information. The host application still verifies the reader’s record relationship or approved business purpose.",
-                    "id": "CONFIDENTIAL",
-                    "name": "Confidential",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 200,
-                    "views": {
-                        "default": "CONFIDENTIAL",
-                        "long": "CONFIDENTIAL",
-                        "short": "C"
-                    }
-                },
-                {
-                    "aliases": ["restricted"],
-                    "categories": ["level"],
-                    "color": { "background": "#c62828", "text": "#ffffff" },
-                    "definition": "Information needing the strongest protection because disclosure could compromise safety, an investigation, or an assessment.",
-                    "guidance": "Use for building access codes, an active investigation file, or live assessment questions. The host application verifies explicit assignment to the file, case, assessment, or team.",
-                    "id": "RESTRICTED",
-                    "name": "Restricted",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 300,
-                    "views": {
-                        "default": "RESTRICTED",
-                        "long": "RESTRICTED",
-                        "short": "R"
-                    }
-                },
-                {
-                    "aliases": ["student information", "student record"],
-                    "categories": ["sensitive_content"],
-                    "definition": "Protected information about identifiable students, including learning, support, attendance, or individual results.",
-                    "guidance": "Access to one student’s information does not grant access to every student. The host application supplies the record relationship.",
-                    "id": "STUDENT_INFORMATION",
-                    "name": "Student information",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "STUDENT INFORMATION",
-                        "long": "STUDENT INFORMATION",
-                        "short": "STUDENT"
-                    }
-                },
-                {
-                    "aliases": ["employee information", "personnel"],
-                    "categories": ["sensitive_content"],
-                    "definition": "Private information about individual employees or personnel matters.",
-                    "guidance": "Use for an employee evaluation or personnel investigation. The host application supplies the record or case authorization.",
-                    "id": "EMPLOYEE_INFORMATION",
-                    "name": "Employee information",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "EMPLOYEE INFORMATION",
-                        "long": "EMPLOYEE INFORMATION",
-                        "short": "EMPLOYEE"
-                    }
-                },
-                {
-                    "aliases": ["financial information", "purchasing notes"],
-                    "categories": ["sensitive_content"],
-                    "definition": "Nonpublic purchasing, payment, or financial information.",
-                    "guidance": "Use for supplier bids or evaluation notes during an active purchasing review. A published budget does not need this tag.",
-                    "id": "FINANCIAL_INFORMATION",
-                    "name": "Financial information",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "FINANCIAL INFORMATION",
-                        "long": "FINANCIAL INFORMATION",
-                        "short": "FINANCIAL"
-                    }
-                },
-                {
-                    "aliases": [
-                        "secure assessments",
-                        "live exam",
-                        "answer key"
-                    ],
-                    "categories": ["sensitive_content"],
-                    "definition": "Unreleased questions, answer keys, and other controlled assessment material.",
-                    "guidance": "Use for a live assessment booklet or its answer key. The host application verifies assignment to the assessment.",
-                    "id": "SECURE_ASSESSMENTS",
-                    "name": "Secure assessments",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "SECURE ASSESSMENTS",
-                        "long": "SECURE ASSESSMENTS",
-                        "short": "ASSESSMENT"
-                    }
-                },
-                {
-                    "aliases": ["security information", "access code"],
-                    "categories": ["sensitive_content"],
-                    "definition": "Details that could expose people, buildings, or systems to harm.",
-                    "guidance": "Use for door access codes or security-system blind spots. The host application verifies a reader’s operational need.",
-                    "id": "SECURITY_INFORMATION",
-                    "name": "Security information",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "SECURITY INFORMATION",
-                        "long": "SECURITY INFORMATION",
-                        "short": "SECURITY"
-                    }
-                },
-                {
-                    "aliases": ["all", "all schools"],
-                    "categories": ["permitted_schools"],
-                    "definition": "A finite group containing Oakwood Middle School, Pinecrest Middle School, and Riverside High School. It is not a wildcard or an access grant.",
-                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking; permission for all three is displayed as ALL.",
-                    "id": "ALL",
-                    "members": ["OAKWOOD", "PINECREST", "RIVERSIDE"],
-                    "name": "All three schools",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "ALL",
-                        "long": "ALL SCHOOLS",
-                        "short": "ALL"
-                    }
-                },
-                {
-                    "aliases": ["oakwood", "oakwood middle school"],
-                    "categories": ["permitted_schools"],
-                    "definition": "Permitted for Oakwood Middle School. Other protection and access requirements still apply.",
-                    "guidance": "Use for an Oakwood staffing plan or include it with another school when both may receive the file.",
-                    "id": "OAKWOOD",
-                    "name": "Oakwood Middle School",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "OAKWOOD",
-                        "long": "OAKWOOD MIDDLE SCHOOL",
-                        "short": "OAK"
-                    }
-                },
-                {
-                    "aliases": ["pinecrest", "pinecrest middle school"],
-                    "categories": ["permitted_schools"],
-                    "definition": "Permitted for Pinecrest Middle School. Other protection and access requirements still apply.",
-                    "guidance": "Use for a Pinecrest file or include it with another school when both may receive the file.",
-                    "id": "PINECREST",
-                    "name": "Pinecrest Middle School",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "PINECREST",
-                        "long": "PINECREST MIDDLE SCHOOL",
-                        "short": "PINE"
-                    }
-                },
-                {
-                    "aliases": ["riverside", "riverside high school"],
-                    "categories": ["permitted_schools"],
-                    "definition": "Permitted for Riverside High School. Other protection and access requirements still apply.",
-                    "guidance": "Use for a Riverside file or include it with another school when both may receive the file.",
-                    "id": "RIVERSIDE",
-                    "name": "Riverside High School",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "RIVERSIDE",
-                        "long": "RIVERSIDE HIGH SCHOOL",
-                        "short": "RIVER"
-                    }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["allow_sharing_with"],
-                    "definition": "The implicit internal recipient for every nonpublic Cedar Valley file. Authors do not select it; the scheme derives it from Internal, Confidential, or Restricted protection.",
-                    "guidance": "Its presence makes blank external sharing district-only and preserves district access when an external organization is also permitted.",
-                    "id": "CEDAR_VALLEY_DISTRICT",
-                    "name": "Cedar Valley District (implicit)",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "CEDAR VALLEY DISTRICT",
-                        "long": "CEDAR VALLEY DISTRICT",
-                        "short": "DISTRICT"
-                    }
-                },
-                {
-                    "aliases": [
-                        "commonwealth education department",
-                        "education department"
-                    ],
-                    "categories": ["allow_sharing_with"],
-                    "definition": "Allows delivery to authorized staff of the fictional state education department, in addition to authorized Cedar Valley recipients.",
-                    "guidance": "Use only when this exact nonpublic file may be shared with the department. The marking does not establish a recipient’s identity or business need.",
-                    "id": "COMMONWEALTH_EDUCATION_DEPARTMENT",
-                    "name": "Commonwealth Education Department",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "COMMONWEALTH EDUCATION DEPARTMENT",
-                        "long": "COMMONWEALTH EDUCATION DEPARTMENT",
-                        "short": "EDUCATION DEPARTMENT"
-                    }
-                },
-                {
-                    "aliases": [
-                        "student transportation services",
-                        "transportation services"
-                    ],
-                    "categories": ["allow_sharing_with"],
-                    "definition": "Allows delivery to authorized staff of Cedar Valley’s contracted transportation provider, in addition to authorized Cedar Valley recipients.",
-                    "guidance": "Use for an approved provider copy such as a bus operations plan without student names or home addresses. The marking does not verify the recipient.",
-                    "id": "STUDENT_TRANSPORTATION_SERVICES",
-                    "name": "Student Transportation Services",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "STUDENT TRANSPORTATION SERVICES",
-                        "long": "STUDENT TRANSPORTATION SERVICES",
-                        "short": "TRANSPORTATION"
-                    }
-                },
-                {
-                    "aliases": ["do not forward", "no forward"],
-                    "categories": ["handling"],
-                    "definition": "Do not pass this copy on. Ask the owner before distributing it further.",
-                    "guidance": "A human instruction for material such as an internal purchasing memo circulated for review. The marking does not technically block forwarding.",
-                    "id": "DO_NOT_FORWARD",
-                    "name": "Do not forward",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "DO NOT FORWARD",
-                        "long": "DO NOT FORWARD",
-                        "short": "NO FWD"
-                    }
-                },
-                {
-                    "aliases": ["redact before release", "redact"],
-                    "categories": ["handling"],
-                    "definition": "Remove protected information and obtain approval for a separate public version. This copy stays protected.",
-                    "guidance": "A human instruction for material such as a purchasing report with private contact or payment information. The marking does not perform redaction.",
-                    "id": "REDACT_BEFORE_RELEASE",
-                    "name": "Redact before release",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "REDACT BEFORE RELEASE",
-                        "long": "REDACT BEFORE RELEASE",
-                        "short": "REDACT"
-                    }
-                },
-                {
-                    "aliases": ["keep sealed", "sealed"],
-                    "categories": ["handling"],
-                    "definition": "Keep the packet closed until its authorized opening time or event.",
-                    "guidance": "A human instruction for a live assessment packet awaiting its scheduled session. The marking does not run a clock or verify the seal.",
-                    "id": "KEEP_SEALED",
-                    "name": "Keep sealed",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "KEEP SEALED",
-                        "long": "KEEP SEALED",
-                        "short": "SEALED"
-                    }
-                },
-                {
-                    "aliases": ["collect after use", "collect"],
-                    "categories": ["handling"],
-                    "definition": "Collect every issued copy after the authorized activity and return it to its custodian.",
-                    "guidance": "A human instruction for controlled packets or temporary plans. The marking does not prove that every copy was returned.",
-                    "id": "COLLECT_AFTER_USE",
-                    "name": "Collect after use",
-                    "parents": [],
-                    "position": 0,
-                    "views": {
-                        "default": "COLLECT AFTER USE",
-                        "long": "COLLECT AFTER USE",
-                        "short": "COLLECT"
-                    }
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "796ebe93cc0998890b50ffaa43542db81baffcef12e437091ed8942890693e29": {
-            "body": [
-                {
-                    "categoryOrder": [
-                        "level",
-                        "sensitive_content",
-                        "permitted_schools",
-                        "allow_sharing_with",
-                        "handling"
-                    ],
-                    "categorySeparators": {
-                        "allow_sharing_with": "/",
-                        "handling": "/",
-                        "level": "/",
-                        "permitted_schools": "/",
-                        "sensitive_content": "/"
-                    },
-                    "id": "long",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": {
-                        "allow_sharing_with": "//",
-                        "handling": "//",
-                        "permitted_schools": "//",
-                        "sensitive_content": "//"
-                    },
-                    "surface": "marking",
-                    "view": "default"
-                },
-                {
-                    "categoryOrder": [
-                        "level",
-                        "sensitive_content",
-                        "permitted_schools",
-                        "allow_sharing_with",
-                        "handling"
-                    ],
-                    "categorySeparators": {
-                        "allow_sharing_with": "/",
-                        "handling": "/",
-                        "level": "/",
-                        "permitted_schools": "/",
-                        "sensitive_content": "/"
-                    },
-                    "id": "short",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": {
-                        "allow_sharing_with": "//",
-                        "handling": "//",
-                        "permitted_schools": "//",
-                        "sensitive_content": "//"
-                    },
-                    "surface": "marking",
-                    "view": "short"
-                },
-                {
-                    "categoryOrder": [
-                        "level",
-                        "sensitive_content",
-                        "permitted_schools",
-                        "allow_sharing_with",
-                        "handling"
-                    ],
-                    "categorySeparators": {
-                        "allow_sharing_with": ", ",
-                        "handling": ", ",
-                        "level": ", ",
-                        "permitted_schools": ", ",
-                        "sensitive_content": ", "
-                    },
-                    "id": "instructions",
-                    "mode": "inline",
-                    "separator": " // ",
-                    "separatorBefore": {
-                        "allow_sharing_with": " // ",
-                        "handling": " // ",
-                        "permitted_schools": " // ",
-                        "sensitive_content": " // "
-                    },
-                    "surface": "marking",
-                    "view": "long"
-                }
-            ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "7a8587bd2858f762ba722a64940bda97af06773f8ab2bd4966aff937b9f69d50": {
-            "body": { "crosswalks": [] },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "81234dfa18ec7b6f164b3292088b5a901b9659645dc03273d4c218165c0824b0": {
+        "3050fa8035af46aa73896eb983cbaa2d63528e378e4925acfda860d8ce56b8ab": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1372,8 +571,886 @@
                     "uncategorized": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "3096b8f755c6cb2f0cda26f8848e14022b79827b8d2cad9d05d82de7352aca1f": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "326c5ef1c38b7cc2e210bf00013bf30a7c312226a2d252b5f0b79036d2ef83fd": {
+            "body": {
+                "id": "ref-scheme-1",
+                "scheme": {
+                    "id": "ref-scheme-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-scheme-1",
+                        "roles": ["primary"],
+                        "selector": "ref-scheme-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "3747dd908dd4808006e4fc48a18dabe1a535689cf5f521e3b4f20d132ecb6541": {
+            "body": {
+                "contextId": "sbx-b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "3b9ae2fdbad6b29d5ea7301e5b9d65d7a665ef85e8e670dc1e2a5fc570adfa89": {
+            "body": {
+                "access": {
+                    "id": "cedar-valley-access",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "description": "Explore Cedar Valley district files across protection, sensitive content, school eligibility, external sharing, and handling. The host supplies trusted identity and authorization facts.",
+                "guides": [
+                    {
+                        "id": "cedar-valley-guide",
+                        "resolvedVersion": "1.0.0",
+                        "version": "1.0.0"
+                    }
+                ],
+                "id": "cedar-valley",
+                "scheme": {
+                    "id": "cedar-valley",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "cedar-valley",
+                        "roles": ["primary"],
+                        "selector": "cedar-valley",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4ce2fae01d7f1dfad9756b02b462861483eddfd25ce5f98717ecc5d939e142d4": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
+                "hasParts": true,
+                "id": "ref-scheme-1",
+                "name": "Reference Scheme 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4f8a0880ec9bcd92c8e41a094d459fe407b37b78019ee213ad3c0ee2d7f1fcf4": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Protection",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "sensitive_content",
+                    "label": "Sensitive content",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false,
+                    "sort": "alphabetical"
+                },
+                {
+                    "id": "permitted_schools",
+                    "label": "Permitted schools",
+                    "position": 2,
+                    "required": false,
+                    "rollup": "pipeline",
+                    "single": false,
+                    "sort": "alphabetical"
+                },
+                {
+                    "id": "allow_sharing_with",
+                    "label": "Allow sharing with",
+                    "position": 3,
+                    "required": false,
+                    "rollup": "pipeline",
+                    "single": false,
+                    "sort": "alphabetical"
+                },
+                {
+                    "id": "handling",
+                    "label": "Handling",
+                    "position": 4,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false,
+                    "sort": "alphabetical"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "5bb1f3705305d1f68d020ccaa540cce4b5382f1d81ebbea3db34094a9778597c": {
+            "body": { "crosswalks": [] },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "63f268e5f1264cb8c8ad38503599dfad821500a1b663b49b979373b794f034ba": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "categoryViews": {
+                        "controls": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner"
+                },
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "id": "portion",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner",
+                    "view": "portion"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "65a5d4fdf1b28399b033447889dd15ea9f5c10fa0a5e573c2abf654de6136765": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "LOW", "portion": "L" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "MED",
+                    "name": "Med",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "MED", "portion": "M" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "HIGH", "portion": "H" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["controls"],
+                    "id": "CTRL-A",
+                    "name": "Control A",
+                    "parents": ["HIGH"],
+                    "position": 0,
+                    "views": { "default": "CTRL-A" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "688f850a2f878c2eb10d94a06a93207ac6e99f7156d3f2f500894ac12ffa8ab1": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "categoryViews": {
+                        "controls": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner"
+                },
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "id": "portion",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner",
+                    "view": "portion"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "6fa9841244853ae012a7192a3d87023b56abba415737a4cacd77d40e40e480d2": {
+            "body": { "crosswalks": [] },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "76368fd0e69141bb92df5f80d603570a9b3461efdb603d2054087252c1e6ddc6": {
+            "body": [
+                {
+                    "aliases": ["public"],
+                    "categories": ["level"],
+                    "color": { "background": "#2e7d32", "text": "#ffffff" },
+                    "definition": "This exact version is approved for anyone to read or share. An unmarked file is not automatically public.",
+                    "guidance": "Use for a published lunch menu, school calendar, or released practice questions.",
+                    "id": "PUBLIC",
+                    "name": "Public",
+                    "parents": [],
+                    "position": 0,
+                    "rank": -100,
+                    "views": {
+                        "default": "PUBLIC",
+                        "long": "PUBLIC",
+                        "short": "P"
+                    }
+                },
+                {
+                    "aliases": ["internal"],
+                    "categories": ["level"],
+                    "color": { "background": "#1565c0", "text": "#ffffff" },
+                    "definition": "Routine Cedar Valley business that has not been approved for public distribution.",
+                    "guidance": "Use for a staff plan, district memo, or bus operations schedule without student names or home addresses.",
+                    "id": "INTERNAL",
+                    "name": "Internal",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 100,
+                    "views": {
+                        "default": "INTERNAL",
+                        "long": "INTERNAL",
+                        "short": "I"
+                    }
+                },
+                {
+                    "aliases": ["confidential"],
+                    "categories": ["level"],
+                    "color": { "background": "#6a1b9a", "text": "#ffffff" },
+                    "definition": "Private information that must be protected from unauthorized disclosure.",
+                    "guidance": "Use for student records, employee evaluations, or nonpublic purchasing information. The host application still verifies the reader’s record relationship or approved business purpose.",
+                    "id": "CONFIDENTIAL",
+                    "name": "Confidential",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 200,
+                    "views": {
+                        "default": "CONFIDENTIAL",
+                        "long": "CONFIDENTIAL",
+                        "short": "C"
+                    }
+                },
+                {
+                    "aliases": ["restricted"],
+                    "categories": ["level"],
+                    "color": { "background": "#c62828", "text": "#ffffff" },
+                    "definition": "Information needing the strongest protection because disclosure could compromise safety, an investigation, or an assessment.",
+                    "guidance": "Use for building access codes, an active investigation file, or live assessment questions. The host application verifies explicit assignment to the file, case, assessment, or team.",
+                    "id": "RESTRICTED",
+                    "name": "Restricted",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 300,
+                    "views": {
+                        "default": "RESTRICTED",
+                        "long": "RESTRICTED",
+                        "short": "R"
+                    }
+                },
+                {
+                    "aliases": ["student information", "student record"],
+                    "categories": ["sensitive_content"],
+                    "definition": "Protected information about identifiable students, including learning, support, attendance, or individual results.",
+                    "guidance": "Access to one student’s information does not grant access to every student. The host application supplies the record relationship.",
+                    "id": "STUDENT_INFORMATION",
+                    "name": "Student information",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "STUDENT INFORMATION",
+                        "long": "STUDENT INFORMATION",
+                        "short": "STUDENT"
+                    }
+                },
+                {
+                    "aliases": ["employee information", "personnel"],
+                    "categories": ["sensitive_content"],
+                    "definition": "Private information about individual employees or personnel matters.",
+                    "guidance": "Use for an employee evaluation or personnel investigation. The host application supplies the record or case authorization.",
+                    "id": "EMPLOYEE_INFORMATION",
+                    "name": "Employee information",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "EMPLOYEE INFORMATION",
+                        "long": "EMPLOYEE INFORMATION",
+                        "short": "EMPLOYEE"
+                    }
+                },
+                {
+                    "aliases": ["financial information", "purchasing notes"],
+                    "categories": ["sensitive_content"],
+                    "definition": "Nonpublic purchasing, payment, or financial information.",
+                    "guidance": "Use for supplier bids or evaluation notes during an active purchasing review. A published budget does not need this tag.",
+                    "id": "FINANCIAL_INFORMATION",
+                    "name": "Financial information",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "FINANCIAL INFORMATION",
+                        "long": "FINANCIAL INFORMATION",
+                        "short": "FINANCIAL"
+                    }
+                },
+                {
+                    "aliases": [
+                        "secure assessments",
+                        "live exam",
+                        "answer key"
+                    ],
+                    "categories": ["sensitive_content"],
+                    "definition": "Unreleased questions, answer keys, and other controlled assessment material.",
+                    "guidance": "Use for a live assessment booklet or its answer key. The host application verifies assignment to the assessment.",
+                    "id": "SECURE_ASSESSMENTS",
+                    "name": "Secure assessments",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "SECURE ASSESSMENTS",
+                        "long": "SECURE ASSESSMENTS",
+                        "short": "ASSESSMENT"
+                    }
+                },
+                {
+                    "aliases": ["security information", "access code"],
+                    "categories": ["sensitive_content"],
+                    "definition": "Details that could expose people, buildings, or systems to harm.",
+                    "guidance": "Use for door access codes or security-system blind spots. The host application verifies a reader’s operational need.",
+                    "id": "SECURITY_INFORMATION",
+                    "name": "Security information",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "SECURITY INFORMATION",
+                        "long": "SECURITY INFORMATION",
+                        "short": "SECURITY"
+                    }
+                },
+                {
+                    "aliases": ["all", "all schools"],
+                    "categories": ["permitted_schools"],
+                    "definition": "A finite group containing Oakwood Middle School, Pinecrest Middle School, and Riverside High School. It is not a wildcard or an access grant.",
+                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking; permission for all three is displayed as ALL.",
+                    "id": "ALL",
+                    "members": ["OAKWOOD", "PINECREST", "RIVERSIDE"],
+                    "name": "All three schools",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "ALL",
+                        "long": "ALL SCHOOLS",
+                        "short": "ALL"
+                    }
+                },
+                {
+                    "aliases": ["oakwood", "oakwood middle school"],
+                    "categories": ["permitted_schools"],
+                    "definition": "Permitted for Oakwood Middle School. Other protection and access requirements still apply.",
+                    "guidance": "Use for an Oakwood staffing plan or include it with another school when both may receive the file.",
+                    "id": "OAKWOOD",
+                    "name": "Oakwood Middle School",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "OAKWOOD",
+                        "long": "OAKWOOD MIDDLE SCHOOL",
+                        "short": "OAK"
+                    }
+                },
+                {
+                    "aliases": ["pinecrest", "pinecrest middle school"],
+                    "categories": ["permitted_schools"],
+                    "definition": "Permitted for Pinecrest Middle School. Other protection and access requirements still apply.",
+                    "guidance": "Use for a Pinecrest file or include it with another school when both may receive the file.",
+                    "id": "PINECREST",
+                    "name": "Pinecrest Middle School",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "PINECREST",
+                        "long": "PINECREST MIDDLE SCHOOL",
+                        "short": "PINE"
+                    }
+                },
+                {
+                    "aliases": ["riverside", "riverside high school"],
+                    "categories": ["permitted_schools"],
+                    "definition": "Permitted for Riverside High School. Other protection and access requirements still apply.",
+                    "guidance": "Use for a Riverside file or include it with another school when both may receive the file.",
+                    "id": "RIVERSIDE",
+                    "name": "Riverside High School",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "RIVERSIDE",
+                        "long": "RIVERSIDE HIGH SCHOOL",
+                        "short": "RIVER"
+                    }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["allow_sharing_with"],
+                    "definition": "The implicit internal recipient for every nonpublic Cedar Valley file. Authors do not select it; the scheme derives it from Internal, Confidential, or Restricted protection.",
+                    "guidance": "Its presence makes blank external sharing district-only and preserves district access when an external organization is also permitted.",
+                    "id": "CEDAR_VALLEY_DISTRICT",
+                    "name": "Cedar Valley District (implicit)",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "CEDAR VALLEY DISTRICT",
+                        "long": "CEDAR VALLEY DISTRICT",
+                        "short": "DISTRICT"
+                    }
+                },
+                {
+                    "aliases": [
+                        "commonwealth education department",
+                        "education department"
+                    ],
+                    "categories": ["allow_sharing_with"],
+                    "definition": "Allows delivery to authorized staff of the fictional state education department, in addition to authorized Cedar Valley recipients.",
+                    "guidance": "Use only when this exact nonpublic file may be shared with the department. The marking does not establish a recipient’s identity or business need.",
+                    "id": "COMMONWEALTH_EDUCATION_DEPARTMENT",
+                    "name": "Commonwealth Education Department",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "COMMONWEALTH EDUCATION DEPARTMENT",
+                        "long": "COMMONWEALTH EDUCATION DEPARTMENT",
+                        "short": "EDUCATION DEPARTMENT"
+                    }
+                },
+                {
+                    "aliases": [
+                        "student transportation services",
+                        "transportation services"
+                    ],
+                    "categories": ["allow_sharing_with"],
+                    "definition": "Allows delivery to authorized staff of Cedar Valley’s contracted transportation provider, in addition to authorized Cedar Valley recipients.",
+                    "guidance": "Use for an approved provider copy such as a bus operations plan without student names or home addresses. The marking does not verify the recipient.",
+                    "id": "STUDENT_TRANSPORTATION_SERVICES",
+                    "name": "Student Transportation Services",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "STUDENT TRANSPORTATION SERVICES",
+                        "long": "STUDENT TRANSPORTATION SERVICES",
+                        "short": "TRANSPORTATION"
+                    }
+                },
+                {
+                    "aliases": ["do not forward", "no forward"],
+                    "categories": ["handling"],
+                    "definition": "Do not pass this copy on. Ask the owner before distributing it further.",
+                    "guidance": "A human instruction for material such as an internal purchasing memo circulated for review. The marking does not technically block forwarding.",
+                    "id": "DO_NOT_FORWARD",
+                    "name": "Do not forward",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "DO NOT FORWARD",
+                        "long": "DO NOT FORWARD",
+                        "short": "NO FWD"
+                    }
+                },
+                {
+                    "aliases": ["redact before release", "redact"],
+                    "categories": ["handling"],
+                    "definition": "Remove protected information and obtain approval for a separate public version. This copy stays protected.",
+                    "guidance": "A human instruction for material such as a purchasing report with private contact or payment information. The marking does not perform redaction.",
+                    "id": "REDACT_BEFORE_RELEASE",
+                    "name": "Redact before release",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "REDACT BEFORE RELEASE",
+                        "long": "REDACT BEFORE RELEASE",
+                        "short": "REDACT"
+                    }
+                },
+                {
+                    "aliases": ["keep sealed", "sealed"],
+                    "categories": ["handling"],
+                    "definition": "Keep the packet closed until its authorized opening time or event.",
+                    "guidance": "A human instruction for a live assessment packet awaiting its scheduled session. The marking does not run a clock or verify the seal.",
+                    "id": "KEEP_SEALED",
+                    "name": "Keep sealed",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "KEEP SEALED",
+                        "long": "KEEP SEALED",
+                        "short": "SEALED"
+                    }
+                },
+                {
+                    "aliases": ["collect after use", "collect"],
+                    "categories": ["handling"],
+                    "definition": "Collect every issued copy after the authorized activity and return it to its custodian.",
+                    "guidance": "A human instruction for controlled packets or temporary plans. The marking does not prove that every copy was returned.",
+                    "id": "COLLECT_AFTER_USE",
+                    "name": "Collect after use",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "COLLECT AFTER USE",
+                        "long": "COLLECT AFTER USE",
+                        "short": "COLLECT"
+                    }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "796ebe93cc0998890b50ffaa43542db81baffcef12e437091ed8942890693e29": {
+            "body": [
+                {
+                    "categoryOrder": [
+                        "level",
+                        "sensitive_content",
+                        "permitted_schools",
+                        "allow_sharing_with",
+                        "handling"
+                    ],
+                    "categorySeparators": {
+                        "allow_sharing_with": "/",
+                        "handling": "/",
+                        "level": "/",
+                        "permitted_schools": "/",
+                        "sensitive_content": "/"
+                    },
+                    "id": "long",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "allow_sharing_with": "//",
+                        "handling": "//",
+                        "permitted_schools": "//",
+                        "sensitive_content": "//"
+                    },
+                    "surface": "marking",
+                    "view": "default"
+                },
+                {
+                    "categoryOrder": [
+                        "level",
+                        "sensitive_content",
+                        "permitted_schools",
+                        "allow_sharing_with",
+                        "handling"
+                    ],
+                    "categorySeparators": {
+                        "allow_sharing_with": "/",
+                        "handling": "/",
+                        "level": "/",
+                        "permitted_schools": "/",
+                        "sensitive_content": "/"
+                    },
+                    "id": "short",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "allow_sharing_with": "//",
+                        "handling": "//",
+                        "permitted_schools": "//",
+                        "sensitive_content": "//"
+                    },
+                    "surface": "marking",
+                    "view": "short"
+                },
+                {
+                    "categoryOrder": [
+                        "level",
+                        "sensitive_content",
+                        "permitted_schools",
+                        "allow_sharing_with",
+                        "handling"
+                    ],
+                    "categorySeparators": {
+                        "allow_sharing_with": ", ",
+                        "handling": ", ",
+                        "level": ", ",
+                        "permitted_schools": ", ",
+                        "sensitive_content": ", "
+                    },
+                    "id": "instructions",
+                    "mode": "inline",
+                    "separator": " // ",
+                    "separatorBefore": {
+                        "allow_sharing_with": " // ",
+                        "handling": " // ",
+                        "permitted_schools": " // ",
+                        "sensitive_content": " // "
+                    },
+                    "surface": "marking",
+                    "view": "long"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "7a8587bd2858f762ba722a64940bda97af06773f8ab2bd4966aff937b9f69d50": {
+            "body": { "crosswalks": [] },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "7b85d6e753759df7f5faec5f0481bd8d2f14b02e3c899f1184855f3fd8df7464": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "ref-guide-1",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "ref-guide-1-2",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "categories": [],
+                    "description": "Canonical conformance test guide. Three rules: rule-high (keywords: critical, sensitive → outcome HIGH), rule-low (keywords: public, open → outcome LOW), rule-ctrl-a (keywords: controlled, restricted → outcome HIGH/CTRL-A). Tests: scan finds keyword hits, evaluate aggregates outcomes, evaluateMany rolls up the outcomes of the rules selected from each guide.",
+                    "id": "ref-guide-1-2",
+                    "name": "Reference Guide 1",
+                    "uncategorized": [
+                        {
+                            "dependsOn": [],
+                            "dependsOnNames": [],
+                            "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
+                            "id": "rule-high",
+                            "isComputed": false,
+                            "keywords": ["critical", "sensitive"],
+                            "matcherLabels": [],
+                            "name": "High Sensitivity",
+                            "outcomeText": "HIGH",
+                            "overrideNames": [],
+                            "overrides": []
+                        },
+                        {
+                            "dependsOn": [],
+                            "dependsOnNames": [],
+                            "description": "Applies when document is public or open. Contributes LOW level marking.",
+                            "id": "rule-low",
+                            "isComputed": false,
+                            "keywords": ["public", "open"],
+                            "matcherLabels": [],
+                            "name": "Low Sensitivity",
+                            "outcomeText": "LOW",
+                            "overrideNames": [],
+                            "overrides": []
+                        },
+                        {
+                            "dependsOn": [],
+                            "dependsOnNames": [],
+                            "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
+                            "id": "rule-ctrl-a",
+                            "isComputed": false,
+                            "keywords": ["controlled", "restricted"],
+                            "matcherLabels": [],
+                            "name": "Control A",
+                            "outcomeText": "HIGH/CTRL-A",
+                            "overrideNames": [],
+                            "overrides": []
+                        }
+                    ]
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "882c0f8d269b3c0bbef14030e981ff27da0278bc64e2281419237dbfbc43d95c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "ref-guide-1",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "ref-guide-1-2",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "categories": [],
+                    "description": "Canonical conformance test guide. Three rules: rule-high (keywords: critical, sensitive → outcome HIGH), rule-low (keywords: public, open → outcome LOW), rule-ctrl-a (keywords: controlled, restricted → outcome HIGH/CTRL-A). Tests: scan finds keyword hits, evaluate aggregates outcomes, evaluateMany rolls up the outcomes of the rules selected from each guide.",
+                    "id": "ref-guide-1",
+                    "name": "Reference Guide 1",
+                    "uncategorized": [
+                        {
+                            "dependsOn": [],
+                            "dependsOnNames": [],
+                            "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
+                            "id": "rule-high",
+                            "isComputed": false,
+                            "keywords": ["critical", "sensitive"],
+                            "matcherLabels": [],
+                            "name": "High Sensitivity",
+                            "outcomeText": "HIGH",
+                            "overrideNames": [],
+                            "overrides": []
+                        },
+                        {
+                            "dependsOn": [],
+                            "dependsOnNames": [],
+                            "description": "Applies when document is public or open. Contributes LOW level marking.",
+                            "id": "rule-low",
+                            "isComputed": false,
+                            "keywords": ["public", "open"],
+                            "matcherLabels": [],
+                            "name": "Low Sensitivity",
+                            "outcomeText": "LOW",
+                            "overrideNames": [],
+                            "overrides": []
+                        },
+                        {
+                            "dependsOn": [],
+                            "dependsOnNames": [],
+                            "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
+                            "id": "rule-ctrl-a",
+                            "isComputed": false,
+                            "keywords": ["controlled", "restricted"],
+                            "matcherLabels": [],
+                            "name": "Control A",
+                            "outcomeText": "HIGH/CTRL-A",
+                            "overrideNames": [],
+                            "overrides": []
+                        }
+                    ]
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "88c38a7dcf439fe3df118c0d0c41f0a4b9be2e0780badd0dbdb56a7c27b01910": {
@@ -1418,7 +1495,84 @@
                     "views": { "default": "CTRL-A" }
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "949c3ba016c13a2c3cf8ea71a562f291952f605a75eba242e44f9861a09066bc": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "ref-guide-1",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "categories": [],
+                    "description": "Canonical conformance test guide. Three rules: rule-high (keywords: critical, sensitive → outcome HIGH), rule-low (keywords: public, open → outcome LOW), rule-ctrl-a (keywords: controlled, restricted → outcome HIGH/CTRL-A). Tests: scan finds keyword hits, evaluate aggregates outcomes, evaluateMany rolls up the outcomes of the rules selected from each guide.",
+                    "id": "ref-guide-1",
+                    "name": "Reference Guide 1",
+                    "uncategorized": [
+                        {
+                            "dependsOn": [],
+                            "dependsOnNames": [],
+                            "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
+                            "id": "rule-high",
+                            "isComputed": false,
+                            "keywords": ["critical", "sensitive"],
+                            "matcherLabels": [],
+                            "name": "High Sensitivity",
+                            "outcomeText": "HIGH",
+                            "overrideNames": [],
+                            "overrides": []
+                        },
+                        {
+                            "dependsOn": [],
+                            "dependsOnNames": [],
+                            "description": "Applies when document is public or open. Contributes LOW level marking.",
+                            "id": "rule-low",
+                            "isComputed": false,
+                            "keywords": ["public", "open"],
+                            "matcherLabels": [],
+                            "name": "Low Sensitivity",
+                            "outcomeText": "LOW",
+                            "overrideNames": [],
+                            "overrides": []
+                        },
+                        {
+                            "dependsOn": [],
+                            "dependsOnNames": [],
+                            "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
+                            "id": "rule-ctrl-a",
+                            "isComputed": false,
+                            "keywords": ["controlled", "restricted"],
+                            "matcherLabels": [],
+                            "name": "Control A",
+                            "outcomeText": "HIGH/CTRL-A",
+                            "overrideNames": [],
+                            "overrides": []
+                        }
+                    ]
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1447,7 +1601,10 @@
                 ],
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1477,7 +1634,10 @@
                     "single": false
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1500,7 +1660,10 @@
                     "single": false
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1541,25 +1704,37 @@
                 ],
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
         "c8da5c0a1c75e2dde1d0dd7c2337127f712dd4fe5c8b3370ade50513cab9a147": {
             "body": { "crosswalks": [] },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
         "cd187220f921539c2f5e701eb4f973d6c3f390f893eeacd3e48cb0740c84a4ef": {
             "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
         "d2c21f9ba4fbffa46e0ab447382d3ab2b3551b6be8854e1145458aed00f4d26f": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1673,31 +1848,28 @@
                     }
                 ]
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
-            "body": {
-                "abiVersion": "v1",
-                "engineSha": "",
-                "engineVersion": "1.0.0-dev.30",
-                "gitTag": "",
-                "openapiVersion": "1.0.0-dev.30",
-                "status": "ok"
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
         "e8cef6bcdf5dba84ad758f88fe66adb0553cabf4bc763c805450fe17ca7d3303": {
             "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
         "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
             "body": [{ "id": "marking", "label": "File marking" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1f6461b8aa33b53cef96fa35f27b05babe7de7e07b555ab25dbcd0437070ead3",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1727,84 +1899,11 @@
                     "view": "portion"
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "f9a3f0283e56ef5709ebc2c4f48920515dcef1089e3f542b7c772bc945ee1cf4": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "ref-guide-1",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "ref-guide-1-2",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "categories": [],
-                    "description": "Canonical conformance test guide. Three rules: rule-high (keywords: critical, sensitive → outcome HIGH), rule-low (keywords: public, open → outcome LOW), rule-ctrl-a (keywords: controlled, restricted → outcome HIGH/CTRL-A). Tests: scan finds keyword hits, evaluate aggregates outcomes, evaluateMany rolls up the outcomes of the rules selected from each guide.",
-                    "id": "ref-guide-1-2",
-                    "name": "Reference Guide 1",
-                    "uncategorized": [
-                        {
-                            "dependsOn": [],
-                            "dependsOnNames": [],
-                            "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
-                            "id": "rule-high",
-                            "isComputed": false,
-                            "keywords": ["critical", "sensitive"],
-                            "matcherLabels": [],
-                            "name": "High Sensitivity",
-                            "outcomeText": "HIGH",
-                            "overrideNames": [],
-                            "overrides": []
-                        },
-                        {
-                            "dependsOn": [],
-                            "dependsOnNames": [],
-                            "description": "Applies when document is public or open. Contributes LOW level marking.",
-                            "id": "rule-low",
-                            "isComputed": false,
-                            "keywords": ["public", "open"],
-                            "matcherLabels": [],
-                            "name": "Low Sensitivity",
-                            "outcomeText": "LOW",
-                            "overrideNames": [],
-                            "overrides": []
-                        },
-                        {
-                            "dependsOn": [],
-                            "dependsOnNames": [],
-                            "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
-                            "id": "rule-ctrl-a",
-                            "isComputed": false,
-                            "keywords": ["controlled", "restricted"],
-                            "matcherLabels": [],
-                            "name": "Control A",
-                            "outcomeText": "HIGH/CTRL-A",
-                            "overrideNames": [],
-                            "overrides": []
-                        }
-                    ]
-                }
+            "headers": {
+                "x-ezclassify-resolved-composition": "b09c5e242f75092b5ee7e4c95f0f72608e1662a767df6dd24fb8a5fac4945475",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         }
     }

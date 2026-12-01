@@ -34,7 +34,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -81,7 +84,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -117,7 +123,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -183,13 +192,19 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
         "10647f6eb05b831046e404f1cb26121a83dd3d67a9c4e55a01ef446551f62247": {
             "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -277,7 +292,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -307,7 +325,10 @@
                     "view": "portion"
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -361,7 +382,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -384,7 +408,10 @@
                     "single": false
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -443,7 +470,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -479,7 +509,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -505,7 +538,10 @@
                 "roleAware": false,
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -527,7 +563,10 @@
                 ],
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -563,7 +602,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -582,7 +624,10 @@
                 "roleAware": false,
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -610,7 +655,10 @@
                 ],
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -646,7 +694,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -682,7 +733,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -704,7 +758,10 @@
                 ],
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -738,7 +795,10 @@
                     "rendered": "HIGH"
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -784,7 +844,10 @@
                     "views": { "default": "CTRL-A" }
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -845,7 +908,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -899,7 +965,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -935,7 +1004,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -971,13 +1043,19 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
         "5988e2b22e4fd8cf33f62b28b8517817264b39f8f4a6e81a519bd5818f7ec332": {
             "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1013,13 +1091,19 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
         "5eea36a635a35a9667ab6b51e2eaecb7cd3ee66478ac345423bc211a6345578c": {
             "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1041,7 +1125,10 @@
                 "roleAware": false,
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1071,7 +1158,10 @@
                     "view": "portion"
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1125,7 +1215,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1148,7 +1241,10 @@
                     "single": false
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1202,7 +1298,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1244,13 +1343,19 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
         "716f5f9edae42b53091ca1b7f5e0056f46f70db721de86fe58f118da7fb8eb99": {
             "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1286,7 +1391,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1332,7 +1440,10 @@
                     "views": { "default": "CTRL-A" }
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1354,7 +1465,10 @@
                 "roleAware": false,
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1408,7 +1522,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1469,7 +1586,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1523,13 +1643,19 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
         "a65fa4fb786d30959ace8c342667ff20cdb0781c3d64a461ed58117c3e8ebbe3": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1565,7 +1691,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1601,7 +1730,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1624,7 +1756,10 @@
                     "single": false
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1690,7 +1825,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1751,7 +1889,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1805,7 +1946,10 @@
                     "views": { "default": "CHARLIE" }
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1839,7 +1983,10 @@
                     "rendered": "HIGH"
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1875,13 +2022,19 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
         "ba9bdde46aa35c7441e561665e33411adf48c7e92b9f29e99521ba578fb9f64a": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -1942,7 +2095,49 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c22de95937a60ab2b976de8d4f51d06b803e5d992008dff125b5e74808c8b0ed": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -1978,7 +2173,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2032,7 +2230,10 @@
                     "views": { "default": "CHARLIE" }
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -2093,7 +2294,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2129,13 +2333,19 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
         "d2c21f9ba4fbffa46e0ab447382d3ab2b3551b6be8854e1145458aed00f4d26f": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -2158,7 +2368,10 @@
                     "single": false
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -2212,7 +2425,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2276,20 +2492,11 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
-            "body": {
-                "abiVersion": "v1",
-                "engineSha": "",
-                "engineVersion": "1.0.0-dev.30",
-                "gitTag": "",
-                "openapiVersion": "1.0.0-dev.30",
-                "status": "ok"
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "GET",
+            "method": "POST",
             "statusCode": 200
         },
         "e32d66a8e32068eddf7064fff33931b67359fb38e50b9a382c696372a1e0f7cd": {
@@ -2349,7 +2556,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2366,7 +2576,10 @@
                     "surface": "banner"
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ce0945bb26effc969d018e3370859e90a205b264172e01ba0c93a38e9f9fb297",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -2400,7 +2613,49 @@
                     "rendered": "MED"
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e602bd461fe1b69468189a3b6e721003782f7ab2d013fbb9dc6201058058f3e1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2436,7 +2691,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2472,7 +2730,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2545,7 +2806,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2581,7 +2845,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2635,7 +2902,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2671,7 +2941,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -2698,13 +2971,19 @@
                     "rendered": "LOW"
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
         "fb0e0b8a9e8dc62e3417cbcc7a9d2acb21811e4725b0edab1cb9d2636a2f3a8f": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -2721,7 +3000,10 @@
                     "surface": "banner"
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d789bc839419660c1873b80f3cc9fb80bb31eb8b37ed8bdb0a440d2531adb0b7",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -2782,7 +3064,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         }

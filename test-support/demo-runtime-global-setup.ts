@@ -90,8 +90,11 @@ const STARTUP_TIMEOUT_MS = 30_000;
 /** How long a stop waits for the runtime to exit before killing it. */
 const STOP_TIMEOUT_MS = 25_000;
 
-/** The runtime's own environment namespaces; it refuses unknown names there. */
-const RUNTIME_NAMESPACES = ['EZCLASSIFY_DEMO_', 'EZCLASSIFY_DRAFT_'];
+/**
+ * The runtime reads its settings from this namespace, so the runtime starts
+ * with none inherited: a setting from the shell would change what is recorded.
+ */
+const RUNTIME_NAMESPACE = 'EZCLASSIFY_';
 
 /** A sibling checkout, or a failure that says which one is missing. */
 function sibling(name: string, marker: string): string {
@@ -343,20 +346,19 @@ function buildRuntime(): { binary: string; contextIds: string[] } {
     return { binary, contextIds };
 }
 
-/** The environment the runtime starts with: ours, minus its namespaces. */
+/** The environment the runtime starts with: ours, minus its namespace. */
 function runtimeEnvironment(): NodeJS.ProcessEnv {
     const env: NodeJS.ProcessEnv = {};
     for (const [name, value] of Object.entries(process.env)) {
-        if (!RUNTIME_NAMESPACES.some((prefix) => name.startsWith(prefix))) {
-            env[name] = value;
-        }
+        if (!name.startsWith(RUNTIME_NAMESPACE)) env[name] = value;
     }
     return {
         ...env,
-        EZCLASSIFY_DEMO_LISTEN: '127.0.0.1:0',
-        EZCLASSIFY_DEMO_LOG_LEVEL: 'info',
+        EZCLASSIFY_HOST: '127.0.0.1',
+        EZCLASSIFY_PORT: '0',
+        EZCLASSIFY_LOG_LEVEL: 'info',
         // Test workers send far more requests at once than one Playground page.
-        EZCLASSIFY_DEMO_MAX_REQUESTS_IN_FLIGHT: '1024',
+        EZCLASSIFY_MAX_REQUESTS_IN_FLIGHT: '1024',
         // A recording run holds every draft it sends for its whole length.
         EZCLASSIFY_DRAFT_IDLE_SECONDS: '3600',
     };

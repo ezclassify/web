@@ -365,7 +365,9 @@ describe('a translated view', () => {
         };
         expect(last.crosswalkId).toBe('ref-to-label');
         expect(last.marking.map((a) => a.conceptId)).toContain('HIGH');
-        expect(output('page').value).toBe('HIGH');
+        // The page output is written by its own rollup notification, which
+        // can land after the translated view paints.
+        await expect.poll(() => output('page').value).toBe('HIGH');
         expect(ui.store.getAggregate().byBucket.size).toBe(1);
     });
 

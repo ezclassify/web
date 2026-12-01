@@ -282,6 +282,8 @@ describe('<EzClassify>', () => {
         await nextTick();
         const runtime = ui!.value!;
         expect(runtime.root).toBe(wrapper!.element);
+        // A remote Context mounts once its load has settled.
+        await vi.waitFor(() => expect(runtime.isReady).toBe(true));
 
         const title = document.getElementById('title') as HTMLInputElement;
         runtime.add(title, 'marking');
@@ -324,7 +326,8 @@ describe('<EzClassify>', () => {
         await nextTick();
 
         expect(store).toBeInstanceOf(VueRefStore);
-        expect(meta).toHaveBeenCalled();
+        // Read once the Context's load has settled.
+        await vi.waitFor(() => expect(meta).toHaveBeenCalled());
         host.unmount();
         wrapper = null;
         await expect(store!.publishRendered('doc', 'A')).rejects.toThrow(

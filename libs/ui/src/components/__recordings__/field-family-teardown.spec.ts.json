@@ -18,7 +18,10 @@
                     "surface": "marking"
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -31,13 +34,19 @@
         },
         "1efeaabe09b5416009155b3132bfc5a0dd4a9cd23c585793c59e5d4d3214f917": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
         "39f05c8d1442f2cb25abd9d8d8a6a5ca50b7e509075a11055ba150b2e01b8ec7": {
             "body": [],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -60,7 +69,10 @@
                     "single": false
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -78,7 +90,10 @@
                 "roleAware": false,
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -100,7 +115,10 @@
                 ],
                 "version": "1.0.0"
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "GET",
             "statusCode": 200
         },
@@ -164,7 +182,10 @@
                     "warnings": []
                 }
             },
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
             "method": "POST",
             "statusCode": 200
         },
@@ -211,18 +232,9 @@
                     "views": { "default": "ORCON" }
                 }
             ],
-            "headers": { "x-ezclassify-resolved-version": "1.0.0" },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "e070dec6e78862435e7c23c92a6e4a93a9667377aed0b78b533966687028c314": {
-            "body": {
-                "abiVersion": "v1",
-                "engineSha": "",
-                "engineVersion": "1.0.0-dev.30",
-                "gitTag": "",
-                "openapiVersion": "1.0.0-dev.30",
-                "status": "ok"
+            "headers": {
+                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200

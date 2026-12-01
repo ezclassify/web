@@ -91,7 +91,7 @@ The README examples follow their own rules:
   inside a control.
 
     The README path is the free developer runtime, started with
-    `docker run --rm -p 3000:8080 -e EZCLASSIFY_DEMO_ALLOWED_ORIGINS=<origin> ghcr.io/ezclassify/developer-runtime`,
+    `docker run --rm -p 3000:8080 -e EZCLASSIFY_ALLOWED_ORIGINS=<origin> ghcr.io/ezclassify/developer-runtime`,
     where `<origin>` is the example's own. The e2e lane below does not use it:
     its replay server is test tooling that stands in for the runtime.
 

@@ -329,7 +329,7 @@ describe("a MarkedTextArea's status mark", () => {
         );
     }
 
-    function deferScan(truncated = false) {
+    function deferScan(incomplete = false) {
         const scan = runtime.scan.bind(runtime);
         let finish!: () => void;
         let didScan!: () => void;
@@ -338,14 +338,14 @@ describe("a MarkedTextArea's status mark", () => {
         });
         vi.spyOn(runtime, 'scan').mockImplementationOnce((text) => {
             const full = scan(text);
-            const outcome = truncated
+            const outcome = incomplete
                 ? {
                       results: [],
                       unread: [],
                       limits: {
-                          status: 'truncated' as const,
+                          status: 'resource-limit' as const,
+                          limitHit: 'sweep' as const,
                           regionsFound: full.results.length,
-                          regionsCapped: true,
                       },
                   }
                 : full;
@@ -357,16 +357,16 @@ describe("a MarkedTextArea's status mark", () => {
         return { began, release: () => finish() };
     }
 
-    it.each(['superseded', 'truncated'] as const)(
+    it.each(['superseded', 'incomplete'] as const)(
         'keeps a committed mark through prose changes after its scan is %s',
         async (scanState) => {
             const editor = await draftAtEnd('LOW');
-            const deferred = deferScan(scanState === 'truncated');
+            const deferred = deferScan(scanState === 'incomplete');
             submit(editor);
             await deferred.began;
             const process = vi.spyOn(runtime, 'process');
 
-            if (scanState === 'truncated') {
+            if (scanState === 'incomplete') {
                 deferred.release();
                 await vi.waitFor(() =>
                     expect(textarea.getAttribute('aria-invalid')).toBe('true'),

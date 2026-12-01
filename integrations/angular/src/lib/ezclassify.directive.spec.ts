@@ -214,6 +214,8 @@ describe('injectEzClassifyUI', () => {
         await Promise.resolve();
         const ui = reader.ui()!;
         expect(ui.root).toBe(fixture.nativeElement.querySelector('form'));
+        // A remote Context mounts once its load has settled.
+        await expect.poll(() => ui.isReady).toBe(true);
 
         const title: HTMLInputElement =
             fixture.nativeElement.querySelector('#title');

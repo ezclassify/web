@@ -49,11 +49,11 @@ Context metadata.
 Start the free developer runtime first. It serves the public demo Contexts,
 Cedar Valley (a fictional school district's teaching policy) among them, over
 real HTTP, so the form works before you have a runtime of your own.
-`EZCLASSIFY_DEMO_ALLOWED_ORIGINS` is your dev server's exact origin; `http://localhost:5173` is the Vite default.
+`EZCLASSIFY_ALLOWED_ORIGINS` is your dev server's exact origin; `http://localhost:5173` is the Vite default.
 
 ```bash
 docker run --rm -p 3000:8080 \
-  -e EZCLASSIFY_DEMO_ALLOWED_ORIGINS=http://localhost:5173 \
+  -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:5173 \
   ghcr.io/ezclassify/developer-runtime
 ```
 

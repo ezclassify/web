@@ -6,6 +6,7 @@
  * without rendering an editable widget.
  */
 
+import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
     RenderAssessment,
@@ -38,6 +39,9 @@ export class HiddenAssertionField implements ComponentInstance {
         engineOrContext?: ComponentEngineSource | null,
         options?: ComponentOptions,
     ): Promise<void> {
+        // A host may hand a component a remote Context that has not loaded.
+        const loading = whenLoaded(engineOrContext);
+        if (loading) await loading;
         const resolved = resolveSchemeEngine(
             engineOrContext,
             'HiddenAssertionField',

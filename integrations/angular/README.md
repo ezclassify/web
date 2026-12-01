@@ -41,18 +41,18 @@ its descendants, and releases it when Angular destroys the host.
 Every other marked field inside the form is a part: the attachment
 MarkingField, the summary TagInput, the title MarkedInput and each part in
 the body MarkedTextArea. A `source` banner shows the authored whole, and an
-`aggregate` banner shows what the parts require. `connectContext` loads public
-vocabulary and UI metadata before returning. Rule evaluation stays on the REST
-deployment.
+`aggregate` banner shows what the parts require. The UI loads the public
+vocabulary and UI metadata through the client before it enhances the form.
+Rule evaluation stays on the REST deployment.
 
 Start the free developer runtime first. It serves the public demo Contexts,
 Cedar Valley (a fictional school district's teaching policy) among them, over
 real HTTP, so the form works before you have a runtime of your own.
-`EZCLASSIFY_DEMO_ALLOWED_ORIGINS` is your dev server's exact origin; `http://localhost:4200` is the Angular CLI default.
+`EZCLASSIFY_ALLOWED_ORIGINS` is your dev server's exact origin; `http://localhost:4200` is the Angular CLI default.
 
 ```bash
 docker run --rm -p 3000:8080 \
-  -e EZCLASSIFY_DEMO_ALLOWED_ORIGINS=http://localhost:4200 \
+  -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:4200 \
   ghcr.io/ezclassify/developer-runtime
 ```
 

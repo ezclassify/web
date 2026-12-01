@@ -8,6 +8,7 @@
  * their dependency surface minimal.
  */
 
+import { whenLoaded } from '../context-recovery';
 import { FieldComponentBase } from './field-component-base';
 import {
     type ContextAdapter,
@@ -521,6 +522,9 @@ export abstract class ReadOnlyComponentBase
         options?: ComponentOptions,
     ): Promise<void> {
         const componentLabel = this.constructor?.name ?? 'EzClassifyComponent';
+        // A host may hand a component a remote Context that has not loaded.
+        const loading = whenLoaded(engineOrContext);
+        if (loading) await loading;
         this.engine = resolveSchemeEngine(engineOrContext, componentLabel);
         this.assertEngineCapabilities(componentLabel);
         this.context = resolveContextSource(engineOrContext);

@@ -14,6 +14,7 @@
  * would be a lot of churn).
  */
 
+import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
     ProcessingContext,
@@ -98,6 +99,9 @@ export class EzClassifyText implements ComponentInstance {
         engineOrContext?: ComponentEngineSource | null,
         options?: ComponentOptions,
     ): Promise<void> {
+        // A host may hand a component a remote Context that has not loaded.
+        const loading = whenLoaded(engineOrContext);
+        if (loading) await loading;
         this.engine = resolveSchemeEngine(engineOrContext, 'EzClassifyText');
         this.host = container;
         this.options = (options ?? {}) as EzClassifyTextOptions;

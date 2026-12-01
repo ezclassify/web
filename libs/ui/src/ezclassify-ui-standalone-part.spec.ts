@@ -193,6 +193,8 @@ describe('a part in a scheme with a part format', () => {
     async function mountTwoFormats(markup: string): Promise<EzClassifyUI> {
         root.innerHTML = markup;
         ui = new EzClassifyUI(await twoFormatContext(), { root });
+        // A remote Context mounts once its load has settled.
+        await expect.poll(() => ui!.isReady).toBe(true);
         return ui;
     }
 

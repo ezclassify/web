@@ -1,4 +1,5 @@
 import { bindTextToolsEdges } from './text-caret-edge';
+import { whenLoaded } from '../context-recovery';
 import { markingTarget } from './marking-target';
 /**
  * Enhances a native text input containing one inline marking and free text. An
@@ -168,6 +169,9 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         engineOrContext?: ComponentEngineSource | null,
         options?: MarkedInputOptions,
     ): Promise<void> {
+        // A host may hand a component a remote Context that has not loaded.
+        const loading = whenLoaded(engineOrContext);
+        if (loading) await loading;
         this.options = options ?? {};
         this.bindEngine(container, engineOrContext, options?.formatId);
 
