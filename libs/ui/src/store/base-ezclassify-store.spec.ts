@@ -306,6 +306,41 @@ describe('BaseEzClassifyStore', () => {
         expect(store.getWholeRollup('whole').displayColor).toEqual(rollupColor);
     });
 
+    it.each([
+        ['a scheme with parts', { hasParts: true }, 'part'],
+        ['a scheme that does not say', {}, 'part'],
+        ['a scheme with no parts', { hasParts: false }, undefined],
+    ] as const)(
+        'reads a marking placed in a whole, and that rollup, under %s',
+        async (_name, scheme, role) => {
+            const reads: unknown[] = [];
+            const rollups: unknown[] = [];
+            const engine = passThroughEngine({
+                getScheme: () => scheme,
+                process(input, options) {
+                    reads.push(options?.context?.role);
+                    return passThroughEngine().process(input);
+                },
+                aggregateAssertions(sets, options) {
+                    rollups.push(options?.context?.role);
+                    return passThroughEngine().aggregateAssertions(sets);
+                },
+            });
+            const store = new TestStore(engine);
+            store.setPartOf('doc', 'whole');
+
+            await store.publishRendered('doc', 'cat:concept');
+            await flushMicrotasks();
+
+            // The marking's own read, and the rollup of the whole it sits in.
+            // A level's rollup is over wholes under any scheme.
+            expect(reads).toEqual([role]);
+            expect(rollups.includes('part')).toBe(role === 'part');
+            expect(rollups.length).toBeGreaterThan(0);
+            expect(store.getWholeRollup('whole').rendered).toBe('cat:concept');
+        },
+    );
+
     it('skips the originating listener via PublishSource token (cycle protection)', async () => {
         const store = new TestStore(passThroughEngine());
         const source = { token: Symbol('view') };

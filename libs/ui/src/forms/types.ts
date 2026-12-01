@@ -38,6 +38,12 @@ export interface BucketScheme {
      * clears only its own.
      */
     readonly adapter: object;
+    /**
+     * The scheme view's `hasParts`, read with `schemeHasParts`: false when the
+     * scheme has no parts. Every marking then reads as a whole, and a marking
+     * placed in another is only held to what that one covers.
+     */
+    readonly hasParts?: boolean;
     process(
         input: string,
         options: { outputFormat?: string; context?: ProcessingContext },

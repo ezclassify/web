@@ -28,6 +28,7 @@ import type {
 } from './component-base-readonly';
 import { resolveProfile, resolveSchemeEngine } from './component-base-readonly';
 import { t } from '../i18n';
+import { schemeHasParts } from '../scheme-parts';
 import {
     renderViewRefusalMessages,
     renderViewRefused,
@@ -105,15 +106,18 @@ export class EzClassifyText implements ComponentInstance {
         // Roles come from structure: a host inside a whole, or one naming its
         // whole with `data-ezclassify-part-of`, holds a part. `role="part"`
         // remains only for a part whose whole is not on the page. Any other
-        // host reads with no role, which the engine reads as a whole.
+        // host reads with no role, which the engine reads as a whole, and so
+        // does every host under a scheme with no parts.
         const readsAsPart =
             container.getAttribute('data-ezclassify-role') === 'part' ||
             options?.holdsPart === true;
-        this.resolveRoleContext = options?.resolveContext
-            ? () => options.resolveContext?.() ?? { role: 'part' }
-            : readsAsPart
-              ? () => ({ role: 'part' })
-              : undefined;
+        this.resolveRoleContext = !schemeHasParts(this.engine.getScheme())
+            ? undefined
+            : options?.resolveContext
+              ? () => options.resolveContext?.() ?? { role: 'part' }
+              : readsAsPart
+                ? () => ({ role: 'part' })
+                : undefined;
 
         const schemeMeta = this.engine.getSchemeMeta();
         const scopes = this.options.scopes ?? [];

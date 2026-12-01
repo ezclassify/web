@@ -1025,6 +1025,53 @@ describe('multi-whole partition (binding-model §16)', () => {
         expect(children[1].hasAttribute('data-ezclassify-error')).toBe(false);
     });
 
+    it('reports a marking as not checked, never as covered, when a scheme with no parts gets no coverage answer', async () => {
+        const ctx = createMockCtx();
+        const scheme = { ...bucketScheme(ctx.engine), hasParts: false };
+        ctx.schemeOf = () => scheme;
+
+        const parent = document.createElement('input') as HTMLInputElement;
+        parent.id = 'doc-parent';
+        parent.value = 'PARENT';
+        const child = document.createElement('input') as HTMLInputElement;
+        child.id = 'child';
+        child.value = 'OVER';
+        document.body.append(parent, child);
+        ctx.fields.push(parent, child);
+        ctx.partOfMap.set(child, 'doc-parent');
+        (
+            ctx.engine.checkCoverage as ReturnType<typeof vi.fn>
+        ).mockRejectedValue(new Error('no answer'));
+
+        const roles: unknown[] = [];
+        const process = ctx.engine.process as ReturnType<typeof vi.fn>;
+        const read = process.getMockImplementation() as (
+            input: string,
+            options?: unknown,
+        ) => unknown;
+        process.mockImplementation((input: string, options?: any) => {
+            roles.push(options?.context?.role);
+            return read(input, options);
+        });
+        const coverageErrors: string[] = [];
+        let validation: { valid: boolean; error?: string } | undefined;
+        child.addEventListener('ezclassify:coverage-error', () =>
+            coverageErrors.push(child.id),
+        );
+        child.addEventListener('ezclassify:validation', (e) => {
+            validation = (e as CustomEvent).detail;
+        });
+
+        await updateRollup(ctx);
+
+        expect(roles).not.toContain('part');
+        expect(validation).toMatchObject({
+            valid: false,
+            error: t('composer.unverified'),
+        });
+        expect(coverageErrors).toEqual([]);
+    });
+
     it('still reports a child that exceeds its whole when the whole cannot be checked, with no report', async () => {
         const ctx = createMockCtx();
 

@@ -423,13 +423,25 @@ own part affordances:
   composer. The key is left to the host.
 - A marked field reads its text as a whole and names no part format.
 
-The ui does not correct the host. A field the host declares as a part, through
-`data-ezclassify-part-of`, a host nested in a `data-ezclassify-whole`
-container, `data-ezclassify-role="part"` or the `holdsPart` option, still
-mounts, keeps its part role and asks the engine as a part. The engine refuses
-that read with `INVALID_INPUT`, and the field shows the refusal as it shows
-any read the engine refuses. The store likewise asks the engine for the
-whole's rollup from its parts rather than settling on an empty rollup itself.
+The host's markup stays as it is under any scheme. A marking the host places
+in another, through `data-ezclassify-part-of`, a host nested in a
+`data-ezclassify-whole` container, `data-ezclassify-role="part"`, the
+`holdsPart` option or a component's `resolveContext`, still mounts. The scheme
+has no part role to read it in, so the ui reads it as a whole and never sends
+a part context, which the engine would refuse with `INVALID_INPUT`.
+
+The place still says which marking has to cover it:
+
+- The marking it sits in is read against the markings placed in it, and
+  reports what it does not cover.
+- A marking placed in it is checked on its own with the engine's coverage
+  call when both read as valid, unless the engine has already said the
+  marking it sits in covers everything in it. One it does not cover gets the
+  error and the `ezclassify:coverage-error` event, as a part that exceeds its
+  whole does. What the covering marking carries beyond the markings in it is
+  reported on the covering marking only. A coverage call the engine does not
+  answer is reported as a check that could not run, never as covered.
+- The store rolls the markings placed in a whole up as wholes.
 
 Under a scheme with parts nothing here applies. A view without `hasParts`, as
 an older server sends, means the scheme has parts.

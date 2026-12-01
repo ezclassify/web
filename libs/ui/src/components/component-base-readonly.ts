@@ -66,6 +66,7 @@ import { unverifiedHostOf, setUnverified } from '../unverified';
 import { schemeChangeWords, type ChangeWords } from './status-mark';
 import type { MarkingUndo } from './marking-undo';
 import { assertWritesScopes, viewOutputOf } from '../format-resolver';
+import { schemeHasParts } from '../scheme-parts';
 import { categoriesByScope, listedScopesOf, scopeSetOf } from '../scopes';
 import type { ConceptWriting, WritingField } from '../written-concept';
 import {
@@ -556,7 +557,11 @@ export abstract class ReadOnlyComponentBase
             );
         }
         this.colorFrom = schemeMeta.colorFrom;
-        this._resolveContext = options?.resolveContext;
+        // A scheme with no parts has no part role to read the marking in,
+        // whatever context its place declares.
+        this._resolveContext = schemeHasParts(this.scheme)
+            ? options?.resolveContext
+            : undefined;
         this._resolveParts = options?.resolveParts;
 
         // Inject default design tokens (no-op if already present)
