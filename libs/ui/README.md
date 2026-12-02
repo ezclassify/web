@@ -596,6 +596,19 @@ may be incomplete. Persist structured `state.assertions` alongside the host
 document, rather than expecting every category/capture value in a rendered
 string. Keep the marked textarea/input prose in their native form values.
 
+You can seed and publish as soon as the store exists. Every store loads its
+Context itself: `forms.store`, the store a React, Vue or Angular root builds,
+one you build over a Context with
+`new VanillaEzClassifyStore({ buckets: contextStoreBuckets(client) })`, and one
+you build over `client.scheme` and hand to `new EzClassifyUI(client, { store })`.
+Until the load settles, `get(id)` returns the empty state, rollups read as
+pending, and seeds and publishes wait, then run in the order you made them. If
+the load fails, those seeds and publishes reject with its error. An output you
+pass to `requestOutput` before the load can't be checked yet, so the next
+publish of that marking checks it and rejects if the scheme doesn't declare it.
+A store over `client.scheme` that nothing else on the page shares the client
+with has no Context to load; call `await client.load()` before you use it.
+
 At document close, unsubscribe host listeners, then call `forms.destroy()` and
 `forms.store.destroy()`. Destroy the application-owned client once at
 application or session teardown.

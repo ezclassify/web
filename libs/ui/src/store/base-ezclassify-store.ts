@@ -41,6 +41,11 @@
 
 import { acceptedValue, judgedAsHeld, keepsSource } from '../loaded-value';
 import { contextUnderScheme } from '../scheme-parts';
+import {
+    isNotLoaded,
+    recoveringSurface,
+    type Recovery,
+} from '../context-recovery';
 import type {
     Assertion,
     ProcessingContext,
@@ -101,7 +106,14 @@ interface ScopeIndex {
  * value is read once.
  */
 interface ResolvedBucket {
-    engine: EzClassifyStoreEngine;
+    /**
+     * The engine as the buckets resolved it, read through its Context's
+     * recovery once anything on the page reads that Context (see
+     * `recoveringSurface`), which can be after the bucket resolved.
+     */
+    readonly engine: EzClassifyStoreEngine;
+    /** The Context's recovery, once known; undefined for a local engine. */
+    readonly recovery: Recovery | undefined;
     /**
      * The format the bucket's whole markings are written in, if the host names
      * one.
@@ -650,6 +662,16 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     private readonly wholeRollupAborts = new Map<string, AbortController>();
     private readonly levelAborts = new Map<LevelId, AbortController>();
     /**
+     * Markings with a publish or seed waiting for their Context's load, with
+     * how many. A waiting marking is unsettled, as one on the wire is.
+     */
+    private readonly loadWaits = new Map<string, number>();
+    /**
+     * Outputs requested before the marking's Context had loaded, which only its
+     * scheme can check: see {@link requestOutput}.
+     */
+    private readonly uncheckedOutputs = new Map<string, Set<string>>();
+    /**
      * Facet state: markingId → categoryId → cell + listeners. The cell is the
      * state; the listener set is a view over it, so a framework that can read
      * the cell directly needs no mirror of its own.
@@ -713,8 +735,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         }
         this.levelCells.set(null, this.createCell(EMPTY_EZCLASSIFY_AGGREGATE));
         idleWatches.set(this, {
-            busy: () => this.publishAborts.size > 0,
-            composing: (id) => this.publishAborts.has(id),
+            busy: () => this.publishAborts.size > 0 || this.loadWaits.size > 0,
+            composing: (id) =>
+                this.publishAborts.has(id) || this.loadWaits.has(id),
             waiting: new Set(),
         });
     }
@@ -815,7 +838,19 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
 
     requestOutput(id: string, output: string): () => void {
         this.assertAlive();
-        this.assertDeclaredOutput(id, output, 'requestOutput');
+        const loading = this.contextLoadFor(id);
+        if (loading === undefined) {
+            this.assertDeclaredOutput(id, output, 'requestOutput');
+        } else {
+            // The publish that carries the output reports a failed load.
+            loading.catch(() => undefined);
+            let unchecked = this.uncheckedOutputs.get(id);
+            if (!unchecked) {
+                unchecked = new Set();
+                this.uncheckedOutputs.set(id, unchecked);
+            }
+            unchecked.add(output);
+        }
         let held = this.outputRequests.get(id);
         if (!held) {
             held = new Map();
@@ -830,9 +865,36 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             const count = current?.get(output);
             if (!current || count === undefined) return;
             if (count > 1) current.set(output, count - 1);
-            else current.delete(output);
+            else {
+                current.delete(output);
+                this.uncheckedOutputs.get(id)?.delete(output);
+            }
             if (current.size === 0) this.outputRequests.delete(id);
         };
+    }
+
+    /**
+     * Check the outputs requested for `id` before its Context had loaded, now
+     * that it has. An undeclared one is released, and the publish that would
+     * have carried it rejects with the error `requestOutput` throws for it once
+     * the Context has loaded.
+     */
+    private checkRequestedOutputs(id: string): void {
+        const unchecked = this.uncheckedOutputs.get(id);
+        if (!unchecked) return;
+        this.uncheckedOutputs.delete(id);
+        let refusal: unknown;
+        for (const output of unchecked) {
+            try {
+                this.assertDeclaredOutput(id, output, 'requestOutput');
+            } catch (error) {
+                refusal ??= error;
+                const held = this.outputRequests.get(id);
+                held?.delete(output);
+                if (held?.size === 0) this.outputRequests.delete(id);
+            }
+        }
+        if (refusal !== undefined) throw refusal;
     }
 
     /** Throw unless the scheme of `id`'s bucket declares `output`. */
@@ -884,16 +946,18 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (this.destroyed) return Promise.reject(this.destroyedError());
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
-        this.materializeAggregateEdit(id);
-        const { edits } = this.layersOf(id);
-        edits.rendered = { text: rendered };
-        for (const categoryId of edits.categories.keys()) {
-            if (this.isDefaultScope(id, categoryId))
-                edits.categories.delete(categoryId);
-        }
-        // An empty string states nothing in either scope.
-        if (!rendered) edits.categories.clear();
-        return this.recompose(id, { source, rendered });
+        return this.afterContextLoad(id, () => {
+            this.materializeAggregateEdit(id);
+            const { edits } = this.layersOf(id);
+            edits.rendered = { text: rendered };
+            for (const categoryId of edits.categories.keys()) {
+                if (this.isDefaultScope(id, categoryId))
+                    edits.categories.delete(categoryId);
+            }
+            // An empty string states nothing in either scope.
+            if (!rendered) edits.categories.clear();
+            return this.recompose(id, { source, rendered });
+        });
     }
 
     /**
@@ -937,20 +1001,23 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (this.destroyed) return Promise.reject(this.destroyedError());
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
-        // A field that read this part against its whole says so before the
-        // engine answers, so a whole that changes meanwhile reads it again.
-        if (assertions.some(takenFromWhole)) this.standInParts.add(id);
-        const { edits } = this.layersOf(id);
-        const stated = options?.categories?.length
-            ? options.categories
-            : changedCategories(this.get(id).assertions, assertions);
-        for (const categoryId of stated) {
-            edits.categories.set(
-                categoryId,
-                assertions.filter((a) => a.categoryId === categoryId),
-            );
-        }
-        return this.recompose(id, { source, assertions });
+        return this.afterContextLoad(id, () => {
+            // A field that read this part against its whole says so before
+            // the engine answers, so a whole that changes meanwhile reads it
+            // again.
+            if (assertions.some(takenFromWhole)) this.standInParts.add(id);
+            const { edits } = this.layersOf(id);
+            const stated = options?.categories?.length
+                ? options.categories
+                : changedCategories(this.get(id).assertions, assertions);
+            for (const categoryId of stated) {
+                edits.categories.set(
+                    categoryId,
+                    assertions.filter((a) => a.categoryId === categoryId),
+                );
+            }
+            return this.recompose(id, { source, assertions });
+        });
     }
 
     /** Publish separate contributors through the engine's aggregate operation. */
@@ -962,11 +1029,13 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (this.destroyed) return Promise.reject(this.destroyedError());
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
-        const { edits } = this.layersOf(id);
-        edits.aggregate = assertionSets.map((set) => [...set]);
-        delete edits.rendered;
-        edits.categories.clear();
-        return this.recompose(id, { source });
+        return this.afterContextLoad(id, () => {
+            const { edits } = this.layersOf(id);
+            edits.aggregate = assertionSets.map((set) => [...set]);
+            delete edits.rendered;
+            edits.categories.clear();
+            return this.recompose(id, { source });
+        });
     }
 
     /** A later explicit edit starts from the computed value the author saw. */
@@ -1004,8 +1073,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (this.destroyed) return Promise.reject(this.destroyedError());
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
-        this.layersOf(id).baseline = { text: rendered };
-        return this.recompose(id);
+        return this.afterContextLoad(id, () => {
+            this.layersOf(id).baseline = { text: rendered };
+            return this.recompose(id);
+        });
     }
 
     /** @internal Seed a native field, checking that its served text still holds. */
@@ -1013,8 +1084,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (this.destroyed) return Promise.reject(this.destroyedError());
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
-        this.layersOf(id).baseline = { text: readNative() };
-        return this.recompose(id, { readNative });
+        return this.afterContextLoad(id, () => {
+            this.layersOf(id).baseline = { text: readNative() };
+            return this.recompose(id, { readNative });
+        });
     }
 
     /**
@@ -1030,11 +1103,13 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (this.destroyed) return Promise.reject(this.destroyedError());
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
-        const layers = this.layersOf(id);
-        layers.baseline = { text: rendered };
-        for (const [category, assertions] of facets)
-            layers.edits.categories.set(category, assertions);
-        return this.recompose(id);
+        return this.afterContextLoad(id, () => {
+            const layers = this.layersOf(id);
+            layers.baseline = { text: rendered };
+            for (const [category, assertions] of facets)
+                layers.edits.categories.set(category, assertions);
+            return this.recompose(id);
+        });
     }
 
     /**
@@ -1046,8 +1121,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (this.destroyed) return Promise.reject(this.destroyedError());
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
-        this.layersOf(id).baseline = { assertions };
-        return this.recompose(id);
+        return this.afterContextLoad(id, () => {
+            this.layersOf(id).baseline = { assertions };
+            return this.recompose(id);
+        });
     }
 
     /**
@@ -1060,8 +1137,90 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      */
     releaseSeed(id: string): void {
         if (this.destroyed) return;
-        this.layers.delete(id);
-        void this.recompose(id);
+        // After a seed still waiting for the load, never before it.
+        this.afterContextLoad(id, () => {
+            this.layers.delete(id);
+            return this.recompose(id);
+        }).catch(() => undefined);
+    }
+
+    /**
+     * The load the Context behind `id`'s bucket has to finish before its scheme
+     * can be read, started or joined; undefined when it can be read now. A
+     * local engine, a Context that has loaded, and a scheme surface whose
+     * Context nothing on the page reads all answer at once, the last by
+     * refusing its reads.
+     */
+    private contextLoadFor(id: string): Promise<void> | undefined {
+        const key = this.bucketKeyOf(id);
+        if (key === undefined) return undefined;
+        const { recovery } = this.resolveBucket(key);
+        if (!recovery?.refusesReads()) return undefined;
+        return recovery.ensure();
+    }
+
+    /**
+     * Run a publish or seed of `id` now, or, while its Context is loading, once
+     * the load settles: publishes and seeds made meanwhile run in the order
+     * they were made, and the marking counts as reading until then, so its
+     * rollups hold rather than read it as absent. A load that fails rejects
+     * every one of them with its error and settles the marking as a failed
+     * read. A store destroyed meanwhile runs none and resolves.
+     *
+     * A scheme surface whose Context the store cannot find refuses its reads;
+     * that refusal rejects the publish the same way.
+     */
+    private afterContextLoad(
+        id: string,
+        run: () => Promise<void>,
+    ): Promise<void> {
+        const now = (): Promise<void> => {
+            try {
+                this.checkRequestedOutputs(id);
+                return run();
+            } catch (error) {
+                if (isNotLoaded(error)) this.readFailed(id);
+                return Promise.reject(error);
+            }
+        };
+        const loading = this.contextLoadFor(id);
+        if (!loading) return now();
+        this.loadWaits.set(id, (this.loadWaits.get(id) ?? 0) + 1);
+        this.holdLevelForReading(id);
+        return loading.then(
+            () => {
+                this.endLoadWait(id);
+                return this.destroyed ? undefined : now();
+            },
+            (error: unknown) => {
+                this.endLoadWait(id);
+                if (this.destroyed) return;
+                this.readFailed(id);
+                throw error;
+            },
+        );
+    }
+
+    /** One publish or seed of `id` stopped waiting for its Context's load. */
+    private endLoadWait(id: string): void {
+        const waiting = (this.loadWaits.get(id) ?? 1) - 1;
+        if (waiting > 0) this.loadWaits.set(id, waiting);
+        else this.loadWaits.delete(id);
+        this.releaseIdleWaiters();
+    }
+
+    /**
+     * Settle `id` as a read that failed before it could reach the engine:
+     * rollups held for it compute without it and say so.
+     */
+    private readFailed(id: string): void {
+        if (this.destroyed) return;
+        // A publish that never reached its layers still names a marking its
+        // rollups miss.
+        this.ensureEntry(id);
+        if (!this.committedMarkings.has(id)) this.failedMarkings.add(id);
+        this.recomputeAround(id, this.levelOfWhole(id));
+        this.rerunHeldRollups();
     }
 
     /**
@@ -1082,7 +1241,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * failure here is the engine being unreachable.
      */
     private async recompose(id: string, trigger: Trigger = {}): Promise<void> {
-        let composition = this.compose(id);
+        let composition: Composition;
+        try {
+            composition = this.compose(id);
+        } catch (error) {
+            // Only a scheme surface whose Context the store cannot find, so
+            // cannot load, refuses here.
+            if (isNotLoaded(error)) this.readFailed(id);
+            throw error;
+        }
         const publish = this.beginPublish(id);
         const awaitRead = <T>(answer: T | PromiseLike<T>) => {
             const result = answerOrAbort(answer, publish.signal);
@@ -1967,7 +2134,12 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     private endPublish(id: string, publish: PublishTicket): void {
         if (this.publishAborts.get(id)?.signal !== publish.signal) return;
         this.publishAborts.delete(id);
-        if (this.publishAborts.size > 0) return;
+        this.releaseIdleWaiters();
+    }
+
+    /** Hand the store's idle waiters their turn once nothing is reading. */
+    private releaseIdleWaiters(): void {
+        if (this.publishAborts.size > 0 || this.loadWaits.size > 0) return;
         // After the commit this composition is about to make, which can start
         // the next ones; a waiter re-checks and waits again if it did.
         queueMicrotask(() => {
@@ -2001,10 +2173,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * @internal
      */
     usesRenderedFormat(id: string, formatId: string): boolean {
-        return (
-            this.bucketKeyOf(id) !== undefined &&
-            (this.formatFor(id) ?? '') === formatId
-        );
+        if (this.bucketKeyOf(id) === undefined) return false;
+        try {
+            return (this.formatFor(id) ?? '') === formatId;
+        } catch (error) {
+            // Until its Context loads, the store writes the marking in no
+            // format a view could paint.
+            if (isNotLoaded(error)) return false;
+            throw error;
+        }
     }
 
     /**
@@ -2123,10 +2300,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     private resolveBucket(key: BucketKey): ResolvedBucket {
         let bucket = this.resolvedBuckets.get(key);
         if (!bucket) {
-            const { engine, format } = this.buckets.resolve(key);
-            assertLosslessCapabilities(engine);
+            const { engine: own, format } = this.buckets.resolve(key);
+            assertLosslessCapabilities(own);
             bucket = {
-                engine,
+                get engine() {
+                    return recoveringSurface(own).surface;
+                },
+                get recovery() {
+                    return recoveringSurface(own).recovery;
+                },
                 ...(format !== undefined ? { format } : {}),
                 scopeIndex: null,
                 partFormat: undefined,
@@ -2282,12 +2464,27 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const controller = new AbortController();
         this.facetAborts.set(markingId, controller);
 
-        const suggestResultsPerCategory = await this.suggestForFacets(
-            markingId,
-            categoryIds,
-            state,
-            controller.signal,
-        );
+        let suggestResultsPerCategory: (Suggestion[] | null)[];
+        try {
+            const loading = this.contextLoadFor(markingId);
+            if (loading) {
+                await loading;
+                if (this.destroyed) return;
+                if (revision !== this.facetRevisions.get(markingId)) return;
+            }
+            suggestResultsPerCategory = await this.suggestForFacets(
+                markingId,
+                categoryIds,
+                state,
+                controller.signal,
+            );
+        } catch {
+            // The Context did not load. Its facets stay without a current
+            // answer, so the next commit or listener asks for one again.
+            if (this.facetAborts.get(markingId) === controller)
+                this.facetAborts.delete(markingId);
+            return;
+        }
         if (this.destroyed) return;
         if (revision !== this.facetRevisions.get(markingId)) return;
         if (this.facetAborts.get(markingId) === controller)
@@ -3132,15 +3329,17 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
 
     /**
      * Whether the store has nothing pending for marking `id`: no composition is
-     * on the wire, and a read it was asked for has committed or failed. A
-     * marking nobody has seeded or published was never asked for and is
-     * settled; it contributes nothing until it is, and the commit of that first
-     * read asks for the rollups again. Nothing here waits on a timer: every
-     * engine call answers or rejects in bounded time (see
-     * {@link EzClassifyStoreEngine}), so a marking that is asked for settles.
+     * on the wire or waiting for its Context's load, and a read it was asked
+     * for has committed or failed. A marking nobody has seeded or published was
+     * never asked for and is settled; it contributes nothing until it is, and
+     * the commit of that first read asks for the rollups again. Nothing here
+     * waits on a timer: every engine call answers or rejects in bounded time
+     * (see {@link EzClassifyStoreEngine}), so a marking that is asked for
+     * settles.
      */
     private settled(id: string): boolean {
-        if (this.hasCompositionInFlight(id)) return false;
+        if (this.hasCompositionInFlight(id) || this.loadWaits.has(id))
+            return false;
         if (!this.layers.has(id)) return true;
         return this.committedMarkings.has(id) || this.failedMarkings.has(id);
     }

@@ -36,6 +36,8 @@
  *   documents sent through `PUT /v1/sandbox/ctx`; a draft binds at its version
  *   `0.0.0`. `options` are the remaining `connectContext` options (`timeout`,
  *   `headers` and so on). The base URL and transport are the harness's.
+ * - `connectUnloadedDemoContext(target, options?)` is the same connection left
+ *   unloaded, as a host connects one, for specs about what loads it.
  * - `sendDraft(draft)` sends documents through the draft door and returns the
  *   Context id the runtime assigned. It rejects with {@link DraftRefusedError},
  *   carrying the status and the runtime's error body, when the documents do not
@@ -361,17 +363,36 @@ export async function sendDraft(draft: DraftComponents): Promise<string> {
 /**
  * Connect a REST client to a demo Context through the harness, and load it.
  *
- * Specs build stores over the client directly as often as they hand it to
- * `EzClassifyUI` or a component, and a store reads the scheme synchronously,
- * which a client answers only once its `load()` has settled. `EzClassifyUI` and
- * the components load a Context themselves; a loaded one costs them nothing
- * more.
+ * Many specs take the client's scheme view on its own and wrap it in a test
+ * double (`schemeOnlyContext`, `openOperations`) or build a store over it with
+ * nothing else on the page holding the client. Such a view has no `load()` of
+ * its own and nothing reaches the client's, so these specs need it loaded.
+ * `EzClassifyUI`, the components and the stores load a Context they are handed
+ * themselves; a loaded one costs them nothing more. A spec about that loading
+ * connects with {@link connectUnloadedDemoContext}.
  *
  * @param target - A built-in Context id, or documents for the draft door
  * @param options - The remaining `connectContext` options
  * @returns A connected, loaded client; the spec destroys it
  */
 export async function connectDemoContext(
+    target: DemoContextTarget,
+    options: DemoConnectOptions = {},
+): Promise<EzClassifyClient> {
+    const client = await connectUnloadedDemoContext(target, options);
+    await client.load();
+    return client;
+}
+
+/**
+ * Connect a REST client to a demo Context through the harness and leave it
+ * unloaded, as a host's `connectContext` does.
+ *
+ * @param target - A built-in Context id, or documents for the draft door
+ * @param options - The remaining `connectContext` options
+ * @returns A connected client nothing has loaded; the spec destroys it
+ */
+export async function connectUnloadedDemoContext(
     target: DemoContextTarget,
     options: DemoConnectOptions = {},
 ): Promise<EzClassifyClient> {
@@ -382,14 +403,12 @@ export async function connectDemoContext(
                   contextVersion: DRAFT_VERSION,
               }
             : target;
-    const client = await connectContext({
+    return connectContext({
         ...options,
         ...binding,
         baseUrl: baseUrl(),
         fetchImpl: demoRuntimeFetch(),
     });
-    await client.load();
-    return client;
 }
 
 /** The most quiet-checks {@link demoRuntimeSettled} makes before it gives up. */
