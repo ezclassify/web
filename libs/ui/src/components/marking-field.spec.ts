@@ -565,6 +565,69 @@ async function mount(
     return { input, field };
 }
 
+/** The field's status mark, its first stop after the input. */
+function statusMark(): HTMLElement {
+    return root.querySelector<HTMLElement>('.ez-status-mark')!;
+}
+
+/**
+ * Press Tab (or Shift+Tab) the way a browser does: the key goes to the focused
+ * element, and unless a handler cancels it, focus moves to the next (or
+ * previous) element in sequential focus order. jsdom does not move focus on
+ * Tab, so the move is made here, in document order over the elements a browser
+ * would stop on.
+ */
+function tabFrom(from: HTMLElement, shift = false): KeyboardEvent {
+    const event = press(from, 'Tab', { shiftKey: shift });
+    if (event.defaultPrevented) return event;
+    const stops = Array.from(
+        document.querySelectorAll<HTMLElement>(
+            'a[href], button, input, select, textarea, [tabindex]',
+        ),
+    ).filter(
+        (el) =>
+            el.tabIndex >= 0 &&
+            !el.matches(':disabled, input[type=hidden]') &&
+            !el.closest('[hidden], [inert]') &&
+            getComputedStyle(el).display !== 'none' &&
+            getComputedStyle(el).visibility !== 'hidden',
+    );
+    stops[stops.indexOf(from) + (shift ? -1 : 1)]?.focus();
+    return event;
+}
+
+/** A coarse pointer on a phone-width window; returns the undo. */
+function emulatePhone(): () => void {
+    const originalMatchMedia = window.matchMedia;
+    const originalWidth = window.innerWidth;
+    window.matchMedia = ((query: string) => ({
+        matches: query.includes('coarse'),
+        media: query,
+        addEventListener() {},
+        removeEventListener() {},
+    })) as unknown as typeof window.matchMedia;
+    Object.defineProperty(window, 'innerWidth', {
+        configurable: true,
+        value: 390,
+    });
+    return () => {
+        window.matchMedia = originalMatchMedia;
+        Object.defineProperty(window, 'innerWidth', {
+            configurable: true,
+            value: originalWidth,
+        });
+    };
+}
+
+/** A finger tap: the pointer events a touch screen sends, then the click. */
+function tap(target: HTMLElement): void {
+    const touch = { bubbles: true, cancelable: true };
+    target.dispatchEvent(new Event('pointerdown', touch));
+    target.focus();
+    target.dispatchEvent(new Event('pointerup', touch));
+    target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+}
+
 /** Focus the field and ask for the picker, as a keyboard user does. */
 async function openPicker(input: HTMLTextAreaElement): Promise<void> {
     input.focus();
@@ -1319,6 +1382,25 @@ describe('MarkingField', () => {
         expect(field.getAssertions()).toEqual([]);
         await commit(input);
 
+        expect(field.getRendered()).toBe('SECRET');
+        expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
+    });
+
+    it('Tab accepts the armed row, and the next Tab commits it on the way to the status mark', async () => {
+        const { input, field } = await mount('');
+        input.focus();
+        await typeIn(input, 'SEC');
+        expect(activeRow(input)?.textContent).toContain('SECRET');
+
+        expect(tabFrom(input).defaultPrevented).toBe(true);
+        await wait();
+        expect(document.activeElement).toBe(input);
+        expect(input.value).toBe('SECRET');
+        expect(field.getAssertions()).toEqual([]);
+
+        expect(tabFrom(input).defaultPrevented).toBe(false);
+        expect(document.activeElement).toBe(statusMark());
+        await wait(250);
         expect(field.getRendered()).toBe('SECRET');
         expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
     });
@@ -2236,13 +2318,78 @@ describe('MarkingField', () => {
             expect(input.value).toBe('SECRET//SI/TK');
         });
 
-        it('Tab leaves the field and the blur commits all three facts', async () => {
+        it('Tab leaves the field for its status mark and commits all three facts', async () => {
             const { input, field } = await typeThreeTokens();
-            const tab = press(input, 'Tab');
+            const tab = tabFrom(input);
             expect(tab.defaultPrevented).toBe(false);
-            await leave(input);
+            expect(document.activeElement).toBe(statusMark());
+            await wait(250);
             expect(conceptIds(field)).toEqual(['S', 'SI', 'TK']);
             expect(input.value).toBe('SECRET//SI/TK');
+            expect(openSurface()).toBeNull();
+        });
+
+        it('Tab and Shift+Tab move through the field chrome to the next control and back', async () => {
+            const { input } = await typeThreeTokens();
+            root.insertAdjacentHTML(
+                'beforeend',
+                '<button id="after" type="button">Next</button>',
+            );
+            const after = document.getElementById('after')!;
+            // The field's own stops are the input and its chrome, so the next
+            // control is reached in a bounded number of presses, and no stop
+            // holds the key.
+            const forward: Element[] = [];
+            let at: HTMLElement = input;
+            for (let i = 0; i < 4 && at !== after; i++) {
+                expect(tabFrom(at).defaultPrevented).toBe(false);
+                at = document.activeElement as HTMLElement;
+                forward.push(at);
+            }
+            expect(at).toBe(after);
+            expect(forward[0]).toBe(statusMark());
+            await wait(250);
+            // The commit does not pull focus back into the field.
+            expect(document.activeElement).toBe(after);
+
+            const back: Element[] = [];
+            for (let i = 0; i < 4 && at !== input; i++) {
+                expect(tabFrom(at, true).defaultPrevented).toBe(false);
+                at = document.activeElement as HTMLElement;
+                back.push(at);
+            }
+            expect(at).toBe(input);
+            expect(back).toEqual([...forward.slice(0, -1).reverse(), input]);
+        });
+
+        it('on a phone, the edit has ended by the time the next control is pressed after Tab', async () => {
+            const restore = emulatePhone();
+            try {
+                const { input, field } = await typeThreeTokens();
+                root.insertAdjacentHTML(
+                    'beforeend',
+                    '<button id="other" type="button">Other</button>',
+                );
+                const other = document.getElementById('other')!;
+                const pressed = vi.fn();
+                other.addEventListener('click', pressed);
+
+                tabFrom(input);
+                await wait(250);
+                // Committing at the press instead would repaint the field
+                // between the finger going down and coming up, moving the
+                // control out from under it.
+                expect(openSurface()).toBeNull();
+                expect(conceptIds(field)).toEqual(['S', 'SI', 'TK']);
+                const rendered = field.getRendered();
+
+                tap(other);
+                await wait(250);
+                expect(pressed).toHaveBeenCalledOnce();
+                expect(field.getRendered()).toBe(rendered);
+            } finally {
+                restore();
+            }
         });
 
         it('a click on the row keeps all three facts', async () => {

@@ -149,7 +149,8 @@ export interface ComposerViewOptions {
     /**
      * Whether a node focus moves to is the field's own chrome (its favorites
      * button, say). Focus there keeps the edit open until it leaves the chrome,
-     * so a control acting on that edit retains its target.
+     * so a control acting on that edit retains its target. Tab out of the input
+     * is the exception: it leaves the field, so its blur commits.
      */
     readonly isFieldChrome?: (node: Node) => boolean;
     /** Park focus after Escape closes a clean phone sheet. */
@@ -309,6 +310,13 @@ export class ComposerView {
     private destroyed = false;
     private chromeSuspended = false;
     private suspendingTools = false;
+    /**
+     * Set by a Tab that lets focus leave the input. Tab is the keyboard's way
+     * of leaving the field, so the blur it causes commits even when focus lands
+     * on the field's own chrome; a press or an arrow into the chrome still
+     * keeps the edit open for the tools.
+     */
+    private leavingByTab = false;
     /** Nonzero while the field writes its own committed value back. */
     private muted = 0;
 
@@ -896,8 +904,17 @@ export class ComposerView {
                 return;
             }
             case 'Tab':
-                if (e.shiftKey) return;
-                if (this.controller.tab()) e.preventDefault();
+                if (!e.shiftKey && this.controller.tab()) {
+                    e.preventDefault();
+                    return;
+                }
+                this.leavingByTab = true;
+                // The browser moves focus as this event's default action, in
+                // the same task. A Tab that something else cancels moves
+                // nothing, so the mark must not outlive it.
+                setTimeout(() => {
+                    this.leavingByTab = false;
+                }, 0);
                 return;
             case 'Escape': {
                 // Keep an ongoing edit alive without committing on blur. A
@@ -1004,9 +1021,11 @@ export class ComposerView {
         ) {
             return;
         }
+        const byTab = this.leavingByTab;
+        this.leavingByTab = false;
         if (
             this.pressInSurface ||
-            (next instanceof Node && this.opts.isFieldChrome?.(next))
+            (!byTab && next instanceof Node && this.opts.isFieldChrome?.(next))
         ) {
             this.scheduleBlur();
             return;

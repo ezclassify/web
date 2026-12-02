@@ -645,6 +645,78 @@ test.describe('README document form with touch input', () => {
     });
 });
 
+for (const viewport of [
+    { name: 'desktop', width: 1280, height: 900, hasTouch: false },
+    { name: 'phone', width: 390, height: 844, hasTouch: true },
+]) {
+    test.describe(`README document form keyboard order (${viewport.name})`, () => {
+        test.use({
+            viewport: { width: viewport.width, height: viewport.height },
+            hasTouch: viewport.hasTouch,
+        });
+
+        test('Tab moves from a marking field through its chrome to the next field, and Shift+Tab comes back', async ({
+            page,
+        }, info) => {
+            test.skip(
+                info.project.name !== 'vanilla-example',
+                'Shared UI keyboard behavior',
+            );
+            const observed = observe(page);
+            await page.goto('/');
+            const fields = page.locator('textarea[role=combobox]');
+            await expect(fields.nth(1)).toBeVisible({ timeout: 60_000 });
+            await settle(observed);
+
+            const focused = () =>
+                page.evaluate(() => {
+                    const element = document.activeElement as HTMLElement;
+                    return (
+                        element.getAttribute('aria-label') ??
+                        element.id ??
+                        element.tagName
+                    );
+                });
+            await fields.nth(0).focus();
+            await expect(fields.nth(0)).toBeFocused();
+            // The field's stops after its text are its own chrome; the next
+            // field is reached in a bounded number of presses, so no stop
+            // holds the key.
+            const forward: string[] = [];
+            for (let i = 0; i < 4; i++) {
+                await page.keyboard.press('Tab');
+                if (
+                    await fields
+                        .nth(1)
+                        .evaluate((f) => f === document.activeElement)
+                )
+                    break;
+                forward.push(await focused());
+            }
+            await expect(fields.nth(1)).toBeFocused();
+            expect(forward[0]).toMatch(/^Enhanced by EzClassify/);
+            expect(forward.length).toBeLessThanOrEqual(3);
+
+            const back: string[] = [];
+            for (let i = 0; i < 4; i++) {
+                await page.keyboard.press('Shift+Tab');
+                if (
+                    await fields
+                        .nth(0)
+                        .evaluate((f) => f === document.activeElement)
+                )
+                    break;
+                back.push(await focused());
+            }
+            await expect(fields.nth(0)).toBeFocused();
+            expect(back).toEqual([...forward].reverse());
+            await settle(observed);
+            expect(observed.failures).toEqual([]);
+            expect(observed.errors).toEqual([]);
+        });
+    });
+}
+
 test.describe('README document form beside monospace fields', () => {
     test.use({ viewport: { width: 1280, height: 900 } });
 
