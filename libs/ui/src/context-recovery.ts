@@ -18,6 +18,11 @@
  *   that to show the Context's elements as it does during the first load and to
  *   mount them again from the new composition.
  *
+ * A store is built over a scheme surface, not its Context, so every surface a
+ * recovering Context hands out is found again from either of its objects
+ * ({@link recoveringSurface}): the store reads through it and awaits the same
+ * load before it reads the scheme.
+ *
  * A Context with no `load()`, such as a local one, answers synchronously
  * already and is read as it is.
  */
@@ -213,6 +218,39 @@ export function whenLoaded(source: unknown): Promise<void> | undefined {
         : undefined;
 }
 
+/** A surface of a remote Context, read through its Context's recovery. */
+interface RecoveringSurface {
+    readonly surface: object;
+    readonly recovery: Recovery;
+}
+
+/**
+ * Every surface a {@link RecoveringContext} hands out, under the surface itself
+ * and under the Context's own object it reads through. A store is built over a
+ * scheme surface rather than its Context, so this is how it finds the Context
+ * to load, whether the host handed it the surface or the Context's own.
+ */
+const surfaces = new WeakMap<object, RecoveringSurface>();
+
+/**
+ * A scheme surface read through the recovery of the Context it belongs to, with
+ * that recovery, once anything on the page reads that Context: an
+ * `EzClassifyUI`, a component, a framework root or `contextStoreBuckets`.
+ * Anything else, a local engine among it, is returned as it is, with no
+ * recovery.
+ *
+ * @param surface - A scheme surface, as the host handed it over or as a
+ *   recovering Context handed it out
+ */
+export function recoveringSurface<T extends object>(
+    surface: T,
+): { readonly surface: T; readonly recovery: Recovery | undefined } {
+    const known = surfaces.get(surface);
+    return known
+        ? { surface: known.surface as T, recovery: known.recovery }
+        : { surface, recovery: undefined };
+}
+
 /** A Context read through its {@link Recovery}. */
 export interface RecoveringContext {
     /** The Context every reader on the page uses. */
@@ -246,6 +284,9 @@ export function recoveringContext(adapter: ContextAdapter): RecoveringContext {
     unwrapped.set(context, host);
     const entry: RecoveringContext = { context, recovery };
     recovering.set(host, entry);
+    // Read once so a store over the host's own `scheme` finds this Context
+    // before any other reader has touched it.
+    void context.scheme;
     return entry;
 }
 
@@ -271,7 +312,7 @@ function readThrough<T extends object>(
     recovery: Recovery,
     path: string,
 ): T {
-    const surfaces = new Map<string, object>();
+    const handedOut = new Map<string, object>();
     // One wrapper per method, so a method read twice is the same function.
     const methods = new Map<string, (...args: unknown[]) => unknown>();
     return new Proxy(target, {
@@ -283,14 +324,15 @@ function readThrough<T extends object>(
                 typeof value === 'object' &&
                 (SURFACES.has(property) || property === 'schemes')
             ) {
-                let surface = surfaces.get(property);
+                let surface = handedOut.get(property);
                 if (!surface) {
                     surface = readThrough(
                         value,
                         recovery,
                         `${path}.${property}`,
                     );
-                    surfaces.set(property, surface);
+                    handedOut.set(property, surface);
+                    register(value, surface, recovery);
                 }
                 return surface;
             }
@@ -323,7 +365,7 @@ function readThrough<T extends object>(
                     return answer;
                 }
                 if (path.endsWith('.schemes') && property === 'get') {
-                    return viewFor(surfaces, answer, recovery, path, args);
+                    return viewFor(handedOut, answer, recovery, path, args);
                 }
                 recovery.remember(key, answer);
                 return answer;
@@ -336,7 +378,7 @@ function readThrough<T extends object>(
 
 /** The read-through view `schemes.get(key)` hands out, one per key. */
 function viewFor(
-    surfaces: Map<string, object>,
+    handedOut: Map<string, object>,
     view: unknown,
     recovery: Recovery,
     path: string,
@@ -344,12 +386,21 @@ function viewFor(
 ): unknown {
     if (view === null || typeof view !== 'object') return view;
     const name = `get:${String(args[0])}`;
-    let surface = surfaces.get(name);
+    let surface = handedOut.get(name);
     if (!surface) {
         surface = readThrough(view, recovery, `${path}.${name}`);
-        surfaces.set(name, surface);
+        handedOut.set(name, surface);
+        register(view, surface, recovery);
     }
     return surface;
+}
+
+/** Let {@link recoveringSurface} find a surface by either of its objects. */
+function register(own: object, surface: object, recovery: Recovery): void {
+    const entry: RecoveringSurface = { surface, recovery };
+    surfaces.set(surface, entry);
+    // A surface of a Context read through two recoveries keeps the first.
+    if (!surfaces.has(own)) surfaces.set(own, entry);
 }
 
 function isPromiseLike(value: unknown): value is PromiseLike<unknown> {
