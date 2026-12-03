@@ -31,12 +31,16 @@ updates:
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
+      # The library's Angular 20 toolchain and the Angular 22 consumers
+      # share an npm workspace. Update each framework line together.
       - dependency-name: '@angular/*'
         update-types:
-          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
       - dependency-name: '@angular-devkit/*'
         update-types:
-          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
       - dependency-name: '@angular-eslint/*'
         update-types:
           - version-update:semver-major
@@ -60,7 +64,8 @@ updates:
           - version-update:semver-major
       - dependency-name: 'ng-packagr'
         update-types:
-          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
       - dependency-name: 'vite'
         update-types:
           - version-update:semver-major
