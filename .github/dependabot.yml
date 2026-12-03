@@ -37,6 +37,9 @@ updates:
         update-types:
           - version-update:semver-minor
           - version-update:semver-patch
+      # The Angular 20 library is the only workspace that declares zone.js.
+      - dependency-name: 'zone.js'
+        versions: ['>=0.16.0']
       - dependency-name: '@angular-devkit/*'
         update-types:
           - version-update:semver-minor
