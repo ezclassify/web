@@ -466,6 +466,19 @@ audit for the answer and no preview had produced one.
 with an empty `computedRules`: remove what you wrote from them. `report` is null
 when the document holds no text.
 
+Type each `detail` with `GuideDecisionEventDetail`, `GuideDecisionsEventDetail`
+and `GuideCompilationEventDetail`, exported from `@ezclassify/ui`:
+
+```ts
+import type { GuideDecisionsEventDetail } from '@ezclassify/ui';
+
+host.addEventListener('ezclassify:guide-decisions', (event) => {
+    const { decisions } = (event as CustomEvent<GuideDecisionsEventDetail>)
+        .detail;
+    save(decisions);
+});
+```
+
 ## Context reference drawer
 
 The `context-reference` controller mounts in place and reads these presentation

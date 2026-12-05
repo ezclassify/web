@@ -59,6 +59,11 @@ export type { MarkedTextAreaOptions, MarkedSegment } from './components';
 export { MarkedInput } from './components';
 export type { MarkedInputOptions } from './components';
 export type {
+    GuideDecisionEventDetail,
+    GuideDecisionsEventDetail,
+    GuideCompilationEventDetail,
+} from './components';
+export type {
     FavoriteEntry,
     FavoritesConfig,
     FavoritesContext,

@@ -19,6 +19,11 @@ import * as path from 'node:path';
 import ts from 'typescript';
 import { describe, it, expect } from 'vitest';
 import * as ui from './index';
+import type {
+    GuideCompilationEventDetail,
+    GuideDecisionEventDetail,
+    GuideDecisionsEventDetail,
+} from './index';
 
 describe('@ezclassify/ui public surface', () => {
     const intendedPublicComponents = [
@@ -67,6 +72,20 @@ describe('@ezclassify/ui public surface', () => {
         'getComponentStyles',
         'CATEGORY_COLORS',
     ];
+
+    // A host types the `detail` of the guide-findings events from the entry,
+    // so the three detail types are importable without a deep path.
+    it('exports the guide-findings event detail types', () => {
+        const decisions: GuideDecisionsEventDetail = { decisions: [] };
+        const compilation: GuideCompilationEventDetail = {
+            computedRules: [],
+            report: null,
+        };
+        const decision: Pick<GuideDecisionEventDetail, 'recorded'> = {
+            recorded: null,
+        };
+        expect([decisions, compilation, decision]).toHaveLength(3);
+    });
 
     it.each(internalSymbols)('does not expose internal symbol %s', (name) => {
         expect((ui as Record<string, unknown>)[name]).toBeUndefined();
