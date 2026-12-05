@@ -873,6 +873,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
     private buildRuleCheckboxes(container: HTMLElement): void {
         const opts = this.options as GuideChecklistOptions;
         const showOutcomes = opts.showOutcomes !== false;
+        const showRationale = opts.showRationale === true;
         const multiGuide = this.views.length > 1;
 
         for (const [viewIndex, view] of this.views.entries()) {
@@ -913,6 +914,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
                             viewIndex,
                             rule,
                             showOutcomes,
+                            showRationale,
                         ),
                     );
                 }
@@ -927,6 +929,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
                         viewIndex,
                         rule,
                         showOutcomes,
+                        showRationale,
                     ),
                 );
             }
@@ -975,6 +978,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
         viewIndex: number,
         rule: GuideRuleView,
         showOutcomes: boolean,
+        showRationale: boolean,
     ): HTMLDivElement {
         const key = selectionKey(guideId, rule.id);
         // The guide's position, not its id, keeps the detail id a valid,
@@ -1036,6 +1040,13 @@ export class GuideChecklist extends ReadOnlyComponentBase {
             detailWrap.className = 'ezc-guide-rule-detail';
             detailWrap.textContent = rule.description;
             row.appendChild(detailWrap);
+        }
+
+        if (showRationale && rule.rationale) {
+            const rationaleEl = document.createElement('div');
+            rationaleEl.className = 'ezc-guide-rule-rationale';
+            rationaleEl.textContent = rule.rationale;
+            row.appendChild(rationaleEl);
         }
 
         return row;

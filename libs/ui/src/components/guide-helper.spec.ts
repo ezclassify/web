@@ -150,6 +150,59 @@ describe('GuideChecklist', () => {
         checklist = new GuideChecklist();
     });
 
+    describe('showRationale', () => {
+        const withRemarks: GuideStructuralView = {
+            ...TEST_GUIDE_VIEW,
+            categories: [
+                {
+                    id: 'cat-1',
+                    label: 'Category One',
+                    items: [
+                        makeRule('rule-a', 'Rule Alpha', {
+                            rationale: 'Alpha remarks as written.',
+                        }),
+                        makeRule('rule-b', 'Rule Bravo'),
+                    ],
+                },
+            ],
+        };
+
+        it("shows each rule's rationale on its row when true", async () => {
+            await checklist.init(container, toCtx(engine), {
+                guides: withRemarks,
+                showRationale: true,
+            });
+            const shown = container.querySelectorAll(
+                '.ezc-guide-rule-rationale',
+            );
+            expect(shown).toHaveLength(1);
+            expect(shown[0].textContent).toBe('Alpha remarks as written.');
+            expect(shown[0].closest('.ezc-guide-rule')?.dataset.ruleId).toBe(
+                'rule-a',
+            );
+        });
+
+        it('leaves rationale out by default', async () => {
+            await checklist.init(container, toCtx(engine), {
+                guides: withRemarks,
+            });
+            expect(
+                container.querySelector('.ezc-guide-rule-rationale'),
+            ).toBeNull();
+        });
+
+        it('renders rationale as text, never markup', async () => {
+            const hostile = structuredClone(withRemarks);
+            hostile.categories[0].items[0].rationale =
+                '<img src=x onerror="window.__pwned=1">';
+            await checklist.init(container, toCtx(engine), {
+                guides: hostile,
+                showRationale: true,
+            });
+            expect(container.querySelector('.ezc-guide-rule img')).toBeNull();
+        });
+    });
+
     it('shows a rule id two guides share once per guide and selects each by its guide', async () => {
         const first = {
             ...TEST_GUIDE_VIEW,

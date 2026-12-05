@@ -254,6 +254,13 @@
     color: var(--ez-color-muted);
 }
 
+.ezc-guide-rule-rationale {
+    margin-left: 1.5rem;
+    font-size: calc(1em * 0.8125);
+    font-style: italic;
+    color: var(--ez-color-muted);
+}
+
 .ezc-guide-rule--inactive {
     opacity: 0.45;
 }
