@@ -1688,7 +1688,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
                             .map((d) => ({ ...d })),
                         manualSelections: [],
                     },
-                    decision: determination,
+                    determination,
                 };
                 const answer = await bounded(() => this.context!.decide(input));
                 if (token !== this.answerToken || this._destroyed) return;

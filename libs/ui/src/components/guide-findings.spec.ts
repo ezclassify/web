@@ -48,6 +48,7 @@ function ruleRef(ruleId: string): RuleReference {
 }
 
 const SUMMARY: GuideSummary = {
+    kind: 'guide',
     id: GUIDE.id,
     version: GUIDE.version,
     name: 'Operations Guide',
@@ -313,7 +314,7 @@ function runtime(
     const decide = vi.fn<DecideFn>(async (input) => {
         const decisions = [
             ...(input.guideDeterminations?.findings ?? []),
-            input.decision,
+            input.determination,
         ];
         return envelope({
             recorded: true,
@@ -321,8 +322,8 @@ function runtime(
                 decisionDigest: 'sha256:record',
                 decidedAt: '2026-12-05T16:02:11.402Z',
                 actor: input.actor,
-                findingId: input.decision.findingId,
-                decision: input.decision.decision,
+                findingId: input.determination.findingId,
+                decision: input.determination.decision,
                 guide: SUMMARY,
                 rule: ruleRef('dates'),
                 ruleName: 'Dates or locations of test events',
@@ -843,7 +844,7 @@ describe('GuideFindings', () => {
 
             expect(rt.decide).toHaveBeenCalledTimes(1);
             const sent = rt.decide.mock.calls[0][0];
-            expect(sent.decision).toEqual({
+            expect(sent.determination).toEqual({
                 findingId: 'finding-dates',
                 decision: 'accepted',
             });
@@ -884,7 +885,7 @@ describe('GuideFindings', () => {
             await settle();
             button('confirm').click();
             await settle();
-            expect(rt.decide.mock.calls[0][0].decision.reason).toBe(
+            expect(rt.decide.mock.calls[0][0].determination.reason).toBe(
                 'The north site is a public address.',
             );
         });
@@ -951,7 +952,7 @@ describe('GuideFindings', () => {
             button('does-not-apply').click();
             await settle();
             expect(rt.decide).toHaveBeenCalledTimes(1);
-            expect(rt.decide.mock.calls[0][0].decision).toEqual({
+            expect(rt.decide.mock.calls[0][0].determination).toEqual({
                 findingId: 'finding-dates',
                 decision: 'rejected',
             });
@@ -977,7 +978,7 @@ describe('GuideFindings', () => {
             field.dispatchEvent(new Event('input'));
             button('does-not-apply').click();
             await settle();
-            expect(rt.decide.mock.calls[0][0].decision.reason).toBe(
+            expect(rt.decide.mock.calls[0][0].determination.reason).toBe(
                 'Public information.',
             );
             expect(text('.ez-guide-findings__answered-note')).toBe(
@@ -1440,7 +1441,7 @@ describe('GuideFindings', () => {
                         SUMMARY,
                         {
                             ...SUMMARY,
-                            guide: { ...GUIDE, id: 'other' },
+                            id: 'other',
                             name: 'Other Guide',
                             issued: undefined,
                         },
@@ -1977,7 +1978,7 @@ describe('GuideFindings', () => {
                 await runtime().decide({
                     text: DOCUMENT,
                     actor: { id: 'a', name: 'A' },
-                    decision: {
+                    determination: {
                         findingId: 'finding-dates',
                         decision: 'rejected',
                     },
