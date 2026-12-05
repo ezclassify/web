@@ -417,8 +417,8 @@ Each match is a card with two equal answers, "It applies" and "It does not apply
 Neither is chosen for the author. "It applies" shows a preview of the marking and
 the recorded basis before and after, and nothing is kept until the author
 confirms it. An optional note travels with the answer. When the guide computes
-its rules from several answers, the same preview and confirmation apply to the
-compiled result.
+a rule from the answers the author confirmed, the rule is applied for them and
+shown with what it adds. It asks nothing.
 
 The component says what was checked. It reports how many matches are
 unanswered, and states plainly when the runtime could not be reached, when a
@@ -434,7 +434,7 @@ Events, on the host, bubbling and composed:
 | ------------------------------ | ----------------------------------------------------------------------------- |
 | `ezclassify:guide-decision`    | `{ determination, recorded, record?, report }` for each answer confirmed      |
 | `ezclassify:guide-decisions`   | `{ decisions }`, every answer so far; keep it and pass it back as `decisions` |
-| `ezclassify:guide-compilation` | `{ computedRules, report }` when the author confirms the compiled result      |
+| `ezclassify:guide-compilation` | `{ computedRules, report }` when answers activate a computed rule             |
 
 `recorded` is true only when the runtime wrote and synced its record of the
 answer.

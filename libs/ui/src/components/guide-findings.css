@@ -193,6 +193,23 @@
     font-size: calc(1em * 0.8125);
 }
 
+/* Limits of the audit, stated as plainly as a failed check. */
+.ez-guide-findings__limits-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-left: 0.625rem;
+    border-left: 0.25rem solid
+        var(--ez-color-warning, var(--_ez-default-color-warning, #b45309));
+    font-size: calc(1em * 0.875);
+}
+
+.ez-guide-findings__card--compilation .ez-guide-findings__status {
+    margin: 0;
+    font-size: calc(1em * 0.8125);
+    color: var(--ez-color-muted);
+}
+
 .ez-guide-findings__notice {
     padding-left: 0.625rem;
     border-left: 0.25rem solid
@@ -308,8 +325,7 @@
     color: var(--ez-color-warning-text, var(--ez-color-text));
 }
 
-.ez-guide-findings__card[data-state='answered'],
-.ez-guide-findings__card--compilation[data-state='dismissed'] {
+.ez-guide-findings__card[data-state='answered'] {
     background: transparent;
 }
 

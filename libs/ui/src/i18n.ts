@@ -100,13 +100,13 @@ export const defaultLocale = {
     'findings.checking': 'Checking the guides\u2026',
     'findings.notChecked': 'Not checked',
     'findings.notCheckedDetail':
-        'The guides could not be searched just now. Nothing is held back, and you can keep working.',
+        'Your text was not checked against the guides just now. Nothing is held back, and you can keep working.',
     'findings.previewChecking': 'Checking what would change\u2026',
     'findings.previewNotChecked':
         'Not checked: what this would change could not be read just now. Your text is unchanged.',
     'findings.textChanged':
         'The text changed, so the preview was closed. Answer again.',
-    'findings.none': 'No guide item matched this text.',
+    'findings.none': 'No guide match was found in this text.',
     'findings.unanswered.one': '{count} match not answered yet',
     'findings.unanswered.other': '{count} matches not answered yet',
     'findings.allAnswered': 'Every match is answered',
@@ -126,9 +126,9 @@ export const defaultLocale = {
     'findings.doesNotStand': 'Does not stand as written:',
     'findings.compilation':
         'Because you confirmed {confirmed}, {applying} applies.',
-    'findings.compilationConfirmed': 'You confirmed this.',
-    'findings.compilationDismissed': 'Not applied.',
-    'findings.reviewAgain': 'Review again',
+    'findings.compilationApplied':
+        'Applied for you. There is nothing to answer.',
+    'findings.appliedHeading': 'Added to the marking',
     'findings.listJoin': ', ',
     'findings.listLast': ' and ',
     'findings.announceDecided': '{heading}: {answer}',

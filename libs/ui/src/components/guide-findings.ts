@@ -10,8 +10,8 @@
  * "It applies" first previews everything that would change (the part, the
  * whole, each other surface the scheme records, and the basis the marking rests
  * on) and waits for Confirm. "It does not apply" is recorded in one click.
- * Rules a guide computes from the rules the author confirmed are shown the same
- * way, with the same preview and Confirm.
+ * Rules a guide computes from the rules the author confirmed are applied
+ * automatically and shown, with what they add. They are never asked.
  *
  * The component holds no marking logic and no guide vocabulary. Every marking,
  * label, rule term and citation it shows is the runtime's answer, rendered as
@@ -123,7 +123,7 @@ export interface GuideDecisionsEventDetail {
 
 /** What `ezclassify:guide-compilation` carries. */
 export interface GuideCompilationEventDetail {
-    /** The computed rules the author confirmed. */
+    /** The computed rules the confirmed answers activated. */
     computedRules: GuideComputedRule[];
     /** The audit whose marking, surfaces and basis the host writes. */
     report: DocumentAuditReport;
@@ -184,13 +184,6 @@ interface CardState {
     notice: 'not-checked' | 'text-changed' | null;
     /** Ticket of the preview audit in flight. */
     previewTicket: number;
-}
-
-/** The computed rules awaiting the author's confirmation, as one card. */
-interface CompilationState {
-    confirmed: Set<string>;
-    /** The pending set the author put aside, as a key. */
-    dismissed: string | null;
 }
 
 /** A finding id as a token an element id can carry. */
@@ -392,10 +385,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private markup!: FindingsMarkup;
     private decisions = new Map<string, GuideFindingDetermination>();
     private cards = new Map<string, CardState>();
-    private compilation: CompilationState = {
-        confirmed: new Set(),
-        dismissed: null,
-    };
+    /** The computed rules last reported to the host, as a key. */
+    private reportedCompilation = '';
     private report: DocumentAuditReport | null = null;
     private reportJson = '';
     private phase: 'checking' | 'checked' | 'not-checked' = 'checking';
@@ -700,6 +691,25 @@ export class GuideFindings extends ReadOnlyComponentBase {
             }
         }
         this.render();
+        this.reportCompilation();
+    }
+
+    /**
+     * Tell the host about computed rules when the set the audit reports
+     * changes, so it writes the marking they lead to. Nothing is asked of the
+     * author.
+     */
+    private reportCompilation(): void {
+        const computed = this.computedRules();
+        const key = computed.map(compilationKey).join('|');
+        if (key === this.reportedCompilation) return;
+        this.reportedCompilation = key;
+        if (computed.length > 0 && this.report) {
+            this.emit<GuideCompilationEventDetail>(
+                'ezclassify:guide-compilation',
+                { computedRules: computed, report: this.report },
+            );
+        }
     }
 
     private nominations(): GuideNomination[] {
@@ -816,9 +826,44 @@ export class GuideFindings extends ReadOnlyComponentBase {
         this.listEl.textContent = '';
         for (const nomination of this.nominations())
             this.listEl.appendChild(this.renderCard(nomination));
-        const pending = this.pendingCompilation();
-        if (pending.length > 0)
-            this.listEl.appendChild(this.renderCompilation(pending));
+        const computed = this.computedRules();
+        if (computed.length > 0)
+            this.listEl.appendChild(this.renderCompilation(computed));
+        const limits = this.guideLimits();
+        if (limits.length > 0)
+            this.listEl.appendChild(this.renderLimits(limits));
+    }
+
+    /** What the audit could not complete for the guides, in the runtime's words. */
+    private guideLimits(): string[] {
+        return (this.report?.limitations ?? [])
+            .filter((limit: AssessmentLimitation) => limit.scope === 'guide')
+            .map((limit) => limit.reason);
+    }
+
+    /**
+     * The limits stated plainly: nothing is filled in for what was not
+     * resolved.
+     */
+    private renderLimits(limits: readonly string[]): HTMLElement {
+        const el = document.createElement('section');
+        el.className = `${ROOT_CLASS}__limits-panel`;
+        el.setAttribute('role', 'group');
+        const headingId = `${ROOT_CLASS}-${this.uid}-limits`;
+        el.setAttribute('aria-labelledby', headingId);
+        const heading = document.createElement('h3');
+        heading.id = headingId;
+        heading.className = `${ROOT_CLASS}__heading`;
+        heading.textContent = t('findings.limits');
+        const items = document.createElement('ul');
+        items.className = `${ROOT_CLASS}__limits`;
+        for (const reason of limits) {
+            const item = document.createElement('li');
+            item.textContent = reason;
+            items.appendChild(item);
+        }
+        el.append(heading, items);
+        return el;
     }
 
     /** The guide a nomination's rule belongs to, as the audit summarized it. */
@@ -1200,6 +1245,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 after: nomination.proposedRendered,
             });
         }
+        // A limit the panel already states for the current audit is not
+        // repeated inside the preview.
+        const stated = new Set(this.guideLimits());
+        model.limits = model.limits.filter((reason) => !stated.has(reason));
         return model;
     }
 
@@ -1519,21 +1568,12 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
     // ── Compilation ───────────────────────────────────────────────────────
 
-    /**
-     * The computed rules the decided rules activated that the author has not
-     * confirmed.
-     */
-    private pendingCompilation(): GuideComputedRule[] {
-        const computed =
+    /** The computed rules the confirmed answers activated. */
+    private computedRules(): GuideComputedRule[] {
+        return (
             this.report?.guideAssessment?.determinedRequiredWhole
-                ?.computedRules ?? [];
-        return computed.filter(
-            (entry) => !this.compilation.confirmed.has(compilationKey(entry)),
+                ?.computedRules ?? []
         );
-    }
-
-    private pendingKey(pending: readonly GuideComputedRule[]): string {
-        return pending.map(compilationKey).join('|');
     }
 
     /**
@@ -1583,14 +1623,15 @@ export class GuideFindings extends ReadOnlyComponentBase {
         );
     }
 
-    private renderCompilation(pending: GuideComputedRule[]): HTMLElement {
+    /**
+     * Computed rules are applied for the author: the card says why, quotes the
+     * rule and shows what it adds. It holds no controls.
+     */
+    private renderCompilation(computed: GuideComputedRule[]): HTMLElement {
         this.loadRuleViews();
-        const key = this.pendingKey(pending);
-        const dismissed = this.compilation.dismissed === key;
-
         const el = document.createElement('section');
         el.className = `${ROOT_CLASS}__card ${ROOT_CLASS}__card--compilation`;
-        el.dataset.state = dismissed ? 'dismissed' : 'preview';
+        el.dataset.state = 'applied';
         el.setAttribute('role', 'group');
         const headingId = `${ROOT_CLASS}-${this.uid}-compilation`;
         el.setAttribute('aria-labelledby', headingId);
@@ -1598,9 +1639,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const heading = document.createElement('h3');
         heading.id = headingId;
         heading.className = `${ROOT_CLASS}__heading`;
-        heading.tabIndex = -1;
-        heading.dataset.focus = 'heading';
-        heading.textContent = pending
+        heading.textContent = computed
             .map((entry) =>
                 fill(t('findings.compilation'), {
                     confirmed: joinWords(
@@ -1614,25 +1653,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
             .join(' ');
         el.appendChild(heading);
 
-        if (dismissed) {
-            const status = document.createElement('p');
-            status.className = `${ROOT_CLASS}__status`;
-            status.textContent = t('findings.compilationDismissed');
-            const again = document.createElement('button');
-            again.type = 'button';
-            again.className = `${ROOT_CLASS}__link`;
-            again.dataset.focus = 'review';
-            again.textContent = t('findings.reviewAgain');
-            again.addEventListener('click', () => {
-                this.compilation.dismissed = null;
-                this.pendingFocus = { key: 'confirm', finding: '' };
-                this.render();
-            });
-            el.append(status, again);
-            return el;
-        }
-
-        for (const entry of pending) {
+        for (const entry of computed) {
             const text = this.ruleWords(entry.rule).text;
             if (!text) continue;
             const line = document.createElement('p');
@@ -1641,49 +1662,18 @@ export class GuideFindings extends ReadOnlyComponentBase {
             el.appendChild(line);
         }
 
+        const model = this.modelOf(this.report!, this.report!.whole);
+        // The panel states the limits once, below the cards.
+        model.limits = [];
         const slot = document.createElement('div');
         slot.className = `${ROOT_CLASS}__preview`;
-        slot.appendChild(
-            this.previewNode(
-                this.modelOf(this.report!, this.report!.whole),
-                t('findings.previewHeading'),
-            ),
-        );
+        slot.appendChild(this.previewNode(model, t('findings.appliedHeading')));
         el.appendChild(slot);
 
-        const row = document.createElement('div');
-        row.className = `${ROOT_CLASS}__actions`;
-        const confirm = document.createElement('button');
-        confirm.type = 'button';
-        confirm.className = `${ROOT_CLASS}__button`;
-        confirm.dataset.focus = 'confirm';
-        confirm.textContent = t('findings.confirm');
-        confirm.addEventListener('click', () => {
-            for (const entry of pending)
-                this.compilation.confirmed.add(compilationKey(entry));
-            this.render();
-            this.summaryEl.focus();
-            announce(this.announcer, t('findings.compilationConfirmed'));
-            this.emit<GuideCompilationEventDetail>(
-                'ezclassify:guide-compilation',
-                { computedRules: pending, report: this.report! },
-            );
-        });
-        const cancel = document.createElement('button');
-        cancel.type = 'button';
-        cancel.className = `${ROOT_CLASS}__button`;
-        cancel.dataset.focus = 'cancel';
-        cancel.textContent = t('findings.cancel');
-        cancel.addEventListener('click', () => {
-            this.compilation.dismissed = key;
-            this.pendingFocus = { key: 'review', finding: '' };
-            this.render();
-        });
-        row.append(confirm, cancel);
-        el.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') cancel.click();
-        });
-        el.appendChild(row);
+        const status = document.createElement('p');
+        status.className = `${ROOT_CLASS}__status`;
+        status.textContent = t('findings.compilationApplied');
+        el.appendChild(status);
         return el;
     }
 
@@ -1708,16 +1698,11 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const target = this.pendingFocus;
         if (!target) return;
         this.pendingFocus = null;
-        const scope =
-            target.finding === ''
-                ? this.listEl.querySelector<HTMLElement>(
-                      `.${ROOT_CLASS}__card--compilation`,
-                  )
-                : [
-                      ...this.listEl.querySelectorAll<HTMLElement>(
-                          `.${ROOT_CLASS}__card[data-finding-id]`,
-                      ),
-                  ].find((card) => card.dataset.findingId === target.finding);
+        const scope = [
+            ...this.listEl.querySelectorAll<HTMLElement>(
+                `.${ROOT_CLASS}__card[data-finding-id]`,
+            ),
+        ].find((card) => card.dataset.findingId === target.finding);
         const el = scope?.querySelector<HTMLElement>(
             `[data-focus="${target.key}"]`,
         );

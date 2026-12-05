@@ -177,9 +177,10 @@ describe('GuideChecklist', () => {
             );
             expect(shown).toHaveLength(1);
             expect(shown[0].textContent).toBe('Alpha remarks as written.');
-            expect(shown[0].closest('.ezc-guide-rule')?.dataset.ruleId).toBe(
-                'rule-a',
-            );
+            expect(
+                shown[0].closest<HTMLElement>('.ezc-guide-rule')?.dataset
+                    .ruleId,
+            ).toBe('rule-a');
         });
 
         it('leaves rationale out by default', async () => {

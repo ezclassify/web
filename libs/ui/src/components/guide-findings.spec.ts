@@ -755,6 +755,9 @@ describe('GuideFindings', () => {
             expect(text('.ez-guide-findings__limits')).toBe(
                 'No document date was given, so no duration was recorded.',
             );
+            expect(
+                container.querySelectorAll('.ez-guide-findings__limits'),
+            ).toHaveLength(1);
             expect(text('.ez-guide-findings__problems')).toContain(
                 'A date is required.',
             );
@@ -1261,7 +1264,7 @@ describe('GuideFindings', () => {
         it('says no item matched when there are no nominations, with the standing note', async () => {
             await mount(runtime([]));
             expect(text('.ez-guide-findings__summary-lead')).toBe(
-                'No guide item matched this text.',
+                'No guide match was found in this text.',
             );
             expect(
                 container.querySelector('.ez-guide-findings__card'),
@@ -1277,7 +1280,7 @@ describe('GuideFindings', () => {
             await mount(rt);
             expect(rt.audit).not.toHaveBeenCalled();
             expect(text('.ez-guide-findings__summary-lead')).toBe(
-                'No guide item matched this text.',
+                'No guide match was found in this text.',
             );
         });
 
@@ -1367,7 +1370,7 @@ describe('GuideFindings', () => {
             }
         }
 
-        it('shows a computed rule with the same preview and Confirm, naming what was confirmed', async () => {
+        it('applies a computed rule without asking, naming what was confirmed and what it adds', async () => {
             await answerBoth(withComputed());
             const compilation = container.querySelector<HTMLElement>(
                 '.ez-guide-findings__card--compilation',
@@ -1383,63 +1386,47 @@ describe('GuideFindings', () => {
                 compilation.querySelector('.ez-guide-findings__change dd')!
                     .textContent,
             ).toContain('MARKING-HIGH');
-            expect(
-                compilation.querySelector('[data-focus="confirm"]'),
-            ).not.toBeNull();
-            expect(
-                compilation.querySelector('[data-focus="cancel"]'),
-            ).not.toBeNull();
+            expect(compilation.querySelector('button')).toBeNull();
+            expect(compilation.textContent).toContain(
+                'There is nothing to answer.',
+            );
         });
 
-        it('Confirm reports the computed rules and the audit to the host, once', async () => {
+        it('reports the computed rules and the audit to the host once, without a confirmation', async () => {
             const onCompilation = vi.fn();
             container.addEventListener('ezclassify:guide-compilation', (e) =>
                 onCompilation((e as CustomEvent).detail),
             );
             await answerBoth(withComputed());
-            container
-                .querySelector<HTMLButtonElement>(
-                    '.ez-guide-findings__card--compilation [data-focus="confirm"]',
-                )!
-                .click();
             expect(onCompilation).toHaveBeenCalledTimes(1);
             const detail = onCompilation.mock.calls[0][0];
             expect(detail.computedRules[0].rule.ruleId).toBe('both');
             expect(
                 detail.report.guideAssessment.determinedRequiredWhole.rendered,
             ).toBe('MARKING-HIGH');
-            expect(
-                container.querySelector(
-                    '.ez-guide-findings__card--compilation',
-                ),
-            ).toBeNull();
         });
 
-        it('Cancel puts it aside and offers to review it again', async () => {
-            const onCompilation = vi.fn();
-            container.addEventListener(
-                'ezclassify:guide-compilation',
-                onCompilation,
+        it('states a limit of the audit plainly in the panel, with no value filled in', async () => {
+            await mount(
+                runtime([nomination()], {
+                    limitations: [
+                        {
+                            code: 'duration-not-resolved',
+                            scope: 'guide',
+                            reason: 'No document date was given, so no duration was recorded.',
+                        },
+                    ],
+                }),
             );
-            await answerBoth(withComputed());
-            container
-                .querySelector<HTMLButtonElement>(
-                    '.ez-guide-findings__card--compilation [data-focus="cancel"]',
-                )!
-                .click();
-            const compilation = container.querySelector<HTMLElement>(
-                '.ez-guide-findings__card--compilation',
+            const panel = container.querySelector<HTMLElement>(
+                '.ez-guide-findings__limits-panel',
             )!;
-            expect(compilation.dataset.state).toBe('dismissed');
-            expect(onCompilation).not.toHaveBeenCalled();
-            compilation
-                .querySelector<HTMLButtonElement>('[data-focus="review"]')!
-                .click();
-            expect(
-                container.querySelector<HTMLElement>(
-                    '.ez-guide-findings__card--compilation',
-                )!.dataset.state,
-            ).toBe('preview');
+            expect(panel.querySelector('h3')!.textContent).toBe(
+                'Not completed',
+            );
+            expect(panel.textContent).toContain(
+                'No document date was given, so no duration was recorded.',
+            );
         });
     });
 
