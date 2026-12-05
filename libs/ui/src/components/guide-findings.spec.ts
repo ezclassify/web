@@ -1025,6 +1025,22 @@ describe('GuideFindings', () => {
             expect(onDecision.mock.calls[0][0].recorded).toBe(false);
         });
 
+        it('announces an answer and what is known of its record as one sentence each', async () => {
+            const rt = runtime();
+            rt.decide.mockImplementationOnce(async (input) => {
+                const answer = await runtime().decide(input);
+                return envelope({ ...answer.result, recorded: false });
+            });
+            await mount(rt);
+            button('does-not-apply').click();
+            await settle();
+            const live = container.querySelector('[aria-live="polite"]')!;
+            await new Promise((resolve) => setTimeout(resolve, 30));
+            expect(live.textContent).toBe(
+                'Operations Guide, item 4.2: You answered that it does not apply. Not recorded',
+            );
+        });
+
         it('says "Not recorded" when the runtime refused the answer', async () => {
             const rt = runtime();
             rt.decide.mockRejectedValueOnce(refusal(400, 'invalid-reason'));

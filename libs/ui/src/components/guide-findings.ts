@@ -1744,7 +1744,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
             }) +
                 (recording === 'recorded'
                     ? ''
-                    : `. ${t(RECORDING_LEAD[recording])}`),
+                    : ` ${t(RECORDING_LEAD[recording])}`),
         );
 
         this.emitDecisions();
