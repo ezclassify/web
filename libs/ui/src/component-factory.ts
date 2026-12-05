@@ -32,6 +32,7 @@ import { AccessHandbook } from './components/access-handbook';
 import { CrosswalkHandbook } from './components/crosswalk-handbook';
 import { ContextReference } from './components/context-reference';
 import { GuideChecklist } from './components/guide-helper';
+import { GuideFindings } from './components/guide-findings';
 import { DecisionFlow } from './components/decision-flow';
 import { HiddenAssertionField } from './components/hidden-assertion-field';
 import { MarkedTextArea } from './components/marked-text-area';
@@ -83,6 +84,24 @@ export function parseComponentOptions(
     ) {
         opts.noLive = opts['no-live'] !== 'false';
         delete opts['no-live'];
+    }
+    if (el.getAttribute('data-ezclassify-controller') === 'guide-findings') {
+        if (typeof opts['actor-id'] === 'string') {
+            opts.actorId = opts['actor-id'];
+            delete opts['actor-id'];
+        }
+        if (typeof opts['actor-name'] === 'string') {
+            opts.actorName = opts['actor-name'];
+            delete opts['actor-name'];
+        }
+        if (typeof opts['document-date'] === 'string') {
+            opts.documentDate = opts['document-date'];
+            delete opts['document-date'];
+        }
+        if ('show-rationale' in opts) {
+            opts.showRationale = opts['show-rationale'] !== 'false';
+            delete opts['show-rationale'];
+        }
     }
     if (typeof opts['current-label'] === 'string') {
         opts.currentLabel = opts['current-label'];
@@ -263,6 +282,10 @@ const COMPONENT_REGISTRY: ReadonlyMap<string, ComponentRegistration> = new Map([
     [
         'guide-checklist',
         { name: 'GuideChecklist', create: () => new GuideChecklist() },
+    ],
+    [
+        'guide-findings',
+        { name: 'GuideFindings', create: () => new GuideFindings() },
     ],
     [
         'decisionflow',

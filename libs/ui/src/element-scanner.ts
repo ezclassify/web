@@ -44,6 +44,7 @@ export const CONTROLLER_NAMES = [
     'crosswalk-handbook',
     'context-reference',
     'guide-checklist',
+    'guide-findings',
     'decisionflow',
     'hidden',
     'marked-textarea',

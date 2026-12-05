@@ -44,7 +44,7 @@ The attributes split into five groups:
 
 | Attribute                              | Owner                                             | Audience | Values                                                                                                                                                                                                                                                                                              | Default                       |
 | -------------------------------------- | ------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| `data-ezclassify-controller`           | `element-scanner`                                 | author   | one of: `tags`, `select`, `checklist`, `selector`, `banner`, `handbook`, `guidebook`, `access-handbook`, `crosswalk-handbook`, `guide-checklist`, `decisionflow`, `hidden`, `marked-textarea`, `marked-input`, `marking`, `text`, `equivalency`, `context-reference`                                | (none)                        |
+| `data-ezclassify-controller`           | `element-scanner`                                 | author   | one of: `tags`, `select`, `checklist`, `selector`, `banner`, `handbook`, `guidebook`, `access-handbook`, `crosswalk-handbook`, `guide-checklist`, `guide-findings`, `decisionflow`, `hidden`, `marked-textarea`, `marked-input`, `marking`, `text`, `equivalency`, `context-reference`              | (none)                        |
 | `data-ezclassify-marking`              | `binding-model` / `ezclassify-ui`                 | author   | presence-only; a marking with no controller, whose DOM `id` is the marking id. A visible text input gets the validation helper, a hidden input holds the value as data, and any other element shows the rendered text. A native `<select>` with `facet-of` and `category` binds in place without it | (none)                        |
 | `data-ezclassify-whole`                | `binding-model`                                   | author   | on a container: the marking id of the whole it holds. The host with that DOM id is the whole; every other marking host inside is a part of it                                                                                                                                                       | (none)                        |
 | `data-ezclassify-part-of`              | `binding-model`                                   | author   | whole marking id, on a part that does not sit inside its whole's container. It always names a whole and the host always reads as a part                                                                                                                                                             | (none)                        |
@@ -188,7 +188,13 @@ renamed. The cases:
 - a `guide-checklist` with a `selected` that is not a list of selectable rules
   in its guides (`guide-selection-refused`), or an `editor` or `result` naming
   no such element (`guide-target-missing`). See
-  [Declaring a guide checklist](#declaring-a-guide-checklist).
+  [Declaring a guide checklist](#declaring-a-guide-checklist);
+- a `guide-findings` with no resolvable Context (`guide-context-missing`), a
+  `text` naming no element (`guide-target-missing`), an `actor-id` or
+  `actor-name` that is missing or too long (`guide-actor-refused`), a
+  `document-date` that is not a calendar date (`guide-date-refused`), or
+  `decisions` that are not a list of answers (`guide-decisions-refused`). See
+  [Declaring guide findings](#declaring-guide-findings).
 
 ### Rollup outputs and buckets
 
@@ -346,6 +352,12 @@ verbatim and have no effect unless the controller reads them.
 | `data-ezclassify-guide-checklist-selected`        | `guide-checklist`    | author   | JSON array of `{ guideId, ruleId }`; the rules selected when the checklist opens                                                  | none selected                      |
 | `data-ezclassify-guide-checklist-editor`          | `guide-checklist`    | author   | empty or `"true"` for a built-in textarea; else the id of a `<textarea>` on the page; `"false"` for none                          | no text analysis                   |
 | `data-ezclassify-guide-checklist-result`          | `guide-checklist`    | author   | id of the element that shows the computed marking and its breakdown                                                               | the checklist panel                |
+| `data-ezclassify-guide-findings-text`             | `guide-findings`     | author   | id of the element holding the document; a form control's value or any other element's text. Audited again after typing pauses     | (required)                         |
+| `data-ezclassify-guide-findings-actor-id`         | `guide-findings`     | author   | the identifier your application knows the person applying guidance by; recorded with each answer                                  | (required)                         |
+| `data-ezclassify-guide-findings-actor-name`       | `guide-findings`     | author   | the person's name, and position where you have it; recorded with each answer                                                      | (required)                         |
+| `data-ezclassify-guide-findings-document-date`    | `guide-findings`     | author   | the document's date, `YYYY-MM-DD`, which a duration in years counts from                                                          | none sent                          |
+| `data-ezclassify-guide-findings-decisions`        | `guide-findings`     | author   | JSON array of the answers to open with, as reported by `ezclassify:guide-decisions`                                               | none answered                      |
+| `data-ezclassify-guide-findings-show-rationale`   | `guide-findings`     | author   | `"false"` hides each rule's remarks on its card                                                                                   | shown                              |
 
 > Shared options harvested off the host (not under the controller prefix):
 > `data-ezclassify-format`, `data-ezclassify-scope`, `data-ezclassify-scheme`
@@ -383,6 +395,49 @@ the evaluation, so a page showing the marking elsewhere starts out correct.
 These options are read once. Anything the checklist cannot honor refuses the
 whole checklist: it shows that it is unavailable, evaluates nothing, and fires
 `ezclassify:host-error`.
+
+### Declaring guide findings
+
+Guide findings shows each place in a document where a guide's rule may apply,
+with the guide's own text and the rule's words, and asks the author whether it
+applies. It reads the text, asks the Context's runtime for the matches, and
+never changes your document.
+
+```html
+<textarea id="notes">The server at 10.42.0.1 is in Building 7.</textarea>
+
+<div
+    data-ezclassify-controller="guide-findings"
+    data-ezclassify-guide-findings-text="notes"
+    data-ezclassify-guide-findings-actor-id="jsmith"
+    data-ezclassify-guide-findings-actor-name="J. Smith"></div>
+```
+
+Each match is a card with two equal answers, "It applies" and "It does not apply".
+Neither is chosen for the author. "It applies" shows a preview of the marking and
+the recorded basis before and after, and nothing is kept until the author
+confirms it. An optional note travels with the answer. When the guide computes
+its rules from several answers, the same preview and confirmation apply to the
+compiled result.
+
+The component says what was checked. It reports how many matches are
+unanswered, and states plainly when the runtime could not be reached, when a
+check was not run, and when an answer was not recorded by the runtime. Every
+request to the runtime is abandoned after 10 seconds and a late reply is
+dropped. An unreachable runtime never blocks the author's work.
+
+Guide text, rule text and the passage are rendered as text, never as markup.
+
+Events, on the host, bubbling and composed:
+
+| Event                          | `detail`                                                                      |
+| ------------------------------ | ----------------------------------------------------------------------------- |
+| `ezclassify:guide-decision`    | `{ determination, recorded, record?, report }` for each answer confirmed      |
+| `ezclassify:guide-decisions`   | `{ decisions }`, every answer so far; keep it and pass it back as `decisions` |
+| `ezclassify:guide-compilation` | `{ computedRules, report }` when the author confirms the compiled result      |
+
+`recorded` is true only when the runtime wrote and synced its record of the
+answer.
 
 ## Context reference drawer
 

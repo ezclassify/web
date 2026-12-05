@@ -9,10 +9,10 @@ import {
 } from './element-scanner';
 
 describe('CONTROLLER_NAMES', () => {
-    it('contains all 18 recognized controllers', () => {
+    it('contains all 19 recognized controllers', () => {
         // 2 framework/GRC controllers (scorecard, matrix) are deferred
         // from the 1.0 surface.
-        expect(CONTROLLER_NAMES).toHaveLength(18);
+        expect(CONTROLLER_NAMES).toHaveLength(19);
     });
 
     it('starts with tags', () => {

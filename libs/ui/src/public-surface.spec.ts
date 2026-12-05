@@ -39,6 +39,7 @@ describe('@ezclassify/ui public surface', () => {
         'StatusBanner',
         'Guidebook',
         'GuideChecklist',
+        'GuideFindings',
         'DecisionFlow',
         'HiddenAssertionField',
         'EzClassifyText',

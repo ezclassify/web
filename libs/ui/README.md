@@ -273,6 +273,26 @@ const client = await connectContext({
 
 The markup and the rest of `main.ts` stay as they are.
 
+## Guide findings
+
+`guide-findings` lists where a guide's rules may apply in a document and asks
+the author about each one. Point it at the element holding the text and name the
+person answering:
+
+```html
+<textarea id="notes"></textarea>
+<div
+    data-ezclassify-controller="guide-findings"
+    data-ezclassify-guide-findings-text="notes"
+    data-ezclassify-guide-findings-actor-id="jsmith"
+    data-ezclassify-guide-findings-actor-name="J. Smith"></div>
+```
+
+Each answer is confirmed after a preview of what it would change, and is
+reported in `ezclassify:guide-decision`. Keep the `decisions` from
+`ezclassify:guide-decisions` to reopen the same answers. The options and events
+are in [docs/attributes.md](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#declaring-guide-findings).
+
 ## Favorites
 
 Editable marking controls put Favorites in the EzClassify branding button's
