@@ -98,10 +98,14 @@ export function parseComponentOptions(
             opts.documentDate = opts['document-date'];
             delete opts['document-date'];
         }
-        if ('show-rationale' in opts) {
-            opts.showRationale = opts['show-rationale'] !== 'false';
-            delete opts['show-rationale'];
-        }
+    }
+    const controller = el.getAttribute('data-ezclassify-controller');
+    if (
+        (controller === 'guide-findings' || controller === 'guide-checklist') &&
+        'show-rationale' in opts
+    ) {
+        opts.showRationale = opts['show-rationale'] !== 'false';
+        delete opts['show-rationale'];
     }
     if (typeof opts['current-label'] === 'string') {
         opts.currentLabel = opts['current-label'];

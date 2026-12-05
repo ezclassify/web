@@ -72,6 +72,7 @@ export const defaultLocale = {
     // and the rule's reference, or the rule's name when it has none.
     'findings.region': 'Guide matches',
     'findings.heading': '{guide}, {rule} may apply',
+    'findings.headingAnswered': '{guide}, {rule}',
     'findings.yourText': 'Your text',
     'findings.inTheGuide': 'In the guide',
     'findings.marksAs': 'The guide marks this: {rendered}',
@@ -96,16 +97,22 @@ export const defaultLocale = {
     'findings.recorded': 'Recorded',
     'findings.notRecorded': 'Not recorded',
     'findings.notRecordedDetail':
-        'The runtime did not keep a record of this answer. It still stands here.',
+        'The runtime answered that it kept no record of this answer. It still stands here.',
+    'findings.notConfirmed': 'Not confirmed',
+    'findings.notConfirmedDetail':
+        'The runtime did not answer, so this answer stands here and may or may not have been recorded.',
     'findings.checking': 'Checking the guides\u2026',
     'findings.notChecked': 'Not checked',
     'findings.notCheckedDetail':
         'Your text was not checked against the guides just now. Nothing is held back, and you can keep working.',
     'findings.previewChecking': 'Checking what would change\u2026',
+    'findings.notCurrent':
+        'The matches below are from the last check and may not match your text now.',
+    'findings.checkAgain': 'Check again',
     'findings.previewNotChecked':
         'Not checked: what this would change could not be read just now. Your text is unchanged.',
     'findings.textChanged':
-        'The text changed, so the preview was closed. Answer again.',
+        'The text changed, so this match was checked again and nothing was kept. Answer again.',
     'findings.none': 'No guide match was found in this text.',
     'findings.unanswered.one': '{count} match not answered yet',
     'findings.unanswered.other': '{count} matches not answered yet',
@@ -119,7 +126,8 @@ export const defaultLocale = {
     'findings.previewWhole': 'The {whole}',
     'findings.becomes': 'becomes',
     'findings.nothing': 'nothing yet',
-    'findings.unchanged': 'No change',
+    'findings.unchanged': 'no change',
+    'findings.notComputed': 'No marking was computed.',
     'findings.added': 'Added: {label}',
     'findings.basis': 'Basis',
     'findings.limits': 'Not completed',

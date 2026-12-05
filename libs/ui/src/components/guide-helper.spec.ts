@@ -167,6 +167,42 @@ describe('GuideChecklist', () => {
             ],
         };
 
+        it.each([
+            ['an empty value', '', true],
+            ['"true"', 'true', true],
+            ['"false"', 'false', false],
+        ])(
+            'reads data-ezclassify-guide-checklist-show-rationale with %s',
+            (_what, value, expected) => {
+                const host = document.createElement('div');
+                host.setAttribute(
+                    'data-ezclassify-controller',
+                    'guide-checklist',
+                );
+                host.setAttribute(
+                    'data-ezclassify-guide-checklist-show-rationale',
+                    value,
+                );
+                expect(
+                    parseComponentOptions(
+                        host,
+                        harvestControllerOptions(host, 'guide-checklist'),
+                    ),
+                ).toMatchObject({ showRationale: expected });
+            },
+        );
+
+        it('leaves the rationale hidden when the attribute is absent', () => {
+            const host = document.createElement('div');
+            host.setAttribute('data-ezclassify-controller', 'guide-checklist');
+            expect(
+                parseComponentOptions(
+                    host,
+                    harvestControllerOptions(host, 'guide-checklist'),
+                ),
+            ).not.toHaveProperty('showRationale');
+        });
+
         it("shows each rule's rationale on its row when true", async () => {
             await checklist.init(container, toCtx(engine), {
                 guides: withRemarks,

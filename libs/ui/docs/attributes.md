@@ -352,6 +352,7 @@ verbatim and have no effect unless the controller reads them.
 | `data-ezclassify-guide-checklist-selected`        | `guide-checklist`    | author   | JSON array of `{ guideId, ruleId }`; the rules selected when the checklist opens                                                  | none selected                      |
 | `data-ezclassify-guide-checklist-editor`          | `guide-checklist`    | author   | empty or `"true"` for a built-in textarea; else the id of a `<textarea>` on the page; `"false"` for none                          | no text analysis                   |
 | `data-ezclassify-guide-checklist-result`          | `guide-checklist`    | author   | id of the element that shows the computed marking and its breakdown                                                               | the checklist panel                |
+| `data-ezclassify-guide-checklist-show-rationale`  | `guide-checklist`    | author   | empty or `"true"` shows each rule's remarks under it; `"false"` hides them                                                        | hidden                             |
 | `data-ezclassify-guide-findings-text`             | `guide-findings`     | author   | id of the element holding the document; a form control's value or any other element's text. Audited again after typing pauses     | (required)                         |
 | `data-ezclassify-guide-findings-actor-id`         | `guide-findings`     | author   | the identifier your application knows the person applying guidance by; recorded with each answer                                  | (required)                         |
 | `data-ezclassify-guide-findings-actor-name`       | `guide-findings`     | author   | the person's name, and position where you have it; recorded with each answer                                                      | (required)                         |
@@ -421,10 +422,30 @@ a rule from the answers the author confirmed, the rule is applied for them and
 shown with what it adds. It asks nothing.
 
 The component says what was checked. It reports how many matches are
-unanswered, and states plainly when the runtime could not be reached, when a
-check was not run, and when an answer was not recorded by the runtime. Every
-request to the runtime is abandoned after 10 seconds and a late reply is
-dropped. An unreachable runtime never blocks the author's work.
+unanswered and states plainly what it does not know:
+
+- When the runtime cannot be reached, the panel says "Not checked", keeps the
+  last matches on screen marked as not current, and offers "Check again".
+- When the runtime answers that it kept no record of an answer, the card says
+  "Not recorded".
+- When the runtime does not answer a decision at all (a timeout, a dropped
+  connection or an unreadable reply), the card says "Not confirmed": the answer
+  stands in the panel and may or may not have been recorded.
+- When the runtime reports that the text changed under an answer, nothing is
+  kept, the match is checked again and asked as changed text.
+
+Every request to the runtime is abandoned after 10 seconds and a late reply is
+dropped. An unreachable runtime never blocks the author's work. Answers for
+matches the document no longer holds are dropped after each completed check and
+reported in `ezclassify:guide-decisions`.
+
+`actor-id` and `actor-name` may not be blank or hold control characters; the
+component refuses them with `guide-actor-refused`. A note holds at most 1000
+characters, a limit of this component.
+
+Unlike the checklist, which is a reference list, this panel asks a question, so
+each card shows the rule's remarks unless you set `show-rationale` to `"false"`.
+The guide checklist shows them only when you set `show-rationale`.
 
 Guide text, rule text and the passage are rendered as text, never as markup.
 
@@ -432,12 +453,18 @@ Events, on the host, bubbling and composed:
 
 | Event                          | `detail`                                                                      |
 | ------------------------------ | ----------------------------------------------------------------------------- |
-| `ezclassify:guide-decision`    | `{ determination, recorded, record?, report }` for each answer confirmed      |
+| `ezclassify:guide-decision`    | `{ determination, recorded, record?, report }` for every answer given         |
 | `ezclassify:guide-decisions`   | `{ decisions }`, every answer so far; keep it and pass it back as `decisions` |
-| `ezclassify:guide-compilation` | `{ computedRules, report }` when answers activate a computed rule             |
+| `ezclassify:guide-compilation` | `{ computedRules, report }` whenever the set of computed rules changes        |
 
-`recorded` is true only when the runtime wrote and synced its record of the
-answer.
+`recorded` is true when the runtime wrote and synced its record of the answer,
+false when it answered that it kept none, and null when it did not answer and
+the record may or may not exist. `report` is null when the runtime gave no
+audit for the answer and no preview had produced one.
+
+`ezclassify:guide-compilation` also fires when computed rules stop applying,
+with an empty `computedRules`: remove what you wrote from them. `report` is null
+when the document holds no text.
 
 ## Context reference drawer
 

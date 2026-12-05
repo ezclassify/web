@@ -11,14 +11,17 @@
  * whole, each other surface the scheme records, and the basis the marking rests
  * on) and waits for Confirm. "It does not apply" is recorded in one click.
  * Rules a guide computes from the rules the author confirmed are applied
- * automatically and shown, with what they add. They are never asked.
+ * automatically and shown, with what each adds. They are never asked.
  *
  * The component holds no marking logic and no guide vocabulary. Every marking,
  * label, rule term and citation it shows is the runtime's answer, rendered as
  * text. It is a decision aid and never in the author's way: an unreachable
- * runtime is shown as "Not checked", an answer the runtime did not keep as "Not
- * recorded", and the host keeps working in both. Every wait is bounded, and an
- * answer that arrives after a newer request is dropped.
+ * runtime is shown as "Not checked" (the last matches stay on screen, marked as
+ * not current, with a way to check again). An answer the runtime refused is
+ * shown as "Not recorded". An answer the runtime never acknowledged is "Not
+ * confirmed": it stands here, and it may or may not have been recorded. The
+ * host keeps working in every case. Every wait is bounded, and an answer that
+ * arrives after a newer request is dropped.
  *
  * Markup declares the rest. `text` names the element holding the document,
  * `actorId` and `actorName` the person the host identified, `documentDate` the
@@ -63,14 +66,28 @@ const WAIT_LIMIT_MS = 10_000;
 /** How long typing must pause before the text is audited again. */
 const AUDIT_DEBOUNCE_MS = 400;
 
-/** The longest note the decision contract takes. */
+/**
+ * The longest note this component accepts. The limit is the component's own, a
+ * bound on what one answer's note field holds; the runtime sets none.
+ */
 const NOTE_MAX_LENGTH = 1000;
 
-/** The longest actor id and name the decision contract takes. */
-const ACTOR_ID_MAX_LENGTH = 2048;
-const ACTOR_NAME_MAX_LENGTH = 256;
+/** Control characters, which an actor's id or name may not carry. */
+const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/;
 
 const ROOT_CLASS = 'ez-guide-findings';
+
+/** What the card says of an answer's record, by what is known of it. */
+const RECORDING_LEAD = {
+    'recorded': 'findings.recorded',
+    'not-recorded': 'findings.notRecorded',
+    'not-confirmed': 'findings.notConfirmed',
+} as const;
+const RECORDING_DETAIL = {
+    'recorded': null,
+    'not-recorded': 'findings.notRecordedDetail',
+    'not-confirmed': 'findings.notConfirmedDetail',
+} as const;
 
 /** The nouns the page's locale gives the chrome when a guide names none. */
 function guideFindingsDefaults() {
@@ -107,12 +124,20 @@ export interface GuideFindingsOptions extends ComponentOptions {
 export interface GuideDecisionEventDetail {
     /** The answer the author gave. */
     determination: GuideFindingDetermination;
-    /** True only when the runtime wrote and synced its record of the answer. */
-    recorded: boolean;
+    /**
+     * True when the runtime wrote and synced its record of the answer, false
+     * when it answered that it kept none, and null when it did not answer at
+     * all and the record may or may not exist.
+     */
+    recorded: boolean | null;
     /** The runtime's record of the answer, when it made one. */
     record?: GuideDecisionRecord;
-    /** The audit with the answer applied. */
-    report: DocumentAuditReport;
+    /**
+     * The audit with the answer applied. Null when the runtime gave none, which
+     * happens when it did not answer the decision and no preview had audited
+     * the answer.
+     */
+    report: DocumentAuditReport | null;
 }
 
 /** What `ezclassify:guide-decisions` carries. */
@@ -123,10 +148,18 @@ export interface GuideDecisionsEventDetail {
 
 /** What `ezclassify:guide-compilation` carries. */
 export interface GuideCompilationEventDetail {
-    /** The computed rules the confirmed answers activated. */
+    /**
+     * The computed rules the confirmed answers activate now. An empty list says
+     * the rules reported before no longer apply, and the host removes what it
+     * wrote from them.
+     */
     computedRules: GuideComputedRule[];
-    /** The audit whose marking, surfaces and basis the host writes. */
-    report: DocumentAuditReport;
+    /**
+     * The audit whose marking, surfaces and basis the host writes. Null when
+     * the document holds no text, so nothing computed applies. `computedRules`
+     * is then empty.
+     */
+    report: DocumentAuditReport | null;
 }
 
 /** Markup the component refuses, reported as an `ezclassify:host-error`. */
@@ -160,7 +193,8 @@ interface FindingsMarkup {
  * written.
  */
 interface PreviewModel {
-    changes: { label: string; before?: string; after: string }[];
+    /** `after` is absent when the runtime computed no value for the line. */
+    changes: { label: string; before?: string; after?: string }[];
     surfaces: { label: string; rendered: string; problems: string[] }[];
     basis: string[];
     limits: string[];
@@ -179,8 +213,8 @@ interface CardState {
     reopened: boolean;
     note: string;
     noteOpen: boolean;
-    /** What the runtime said of the last answer, or null when nothing was asked. */
-    recorded: boolean | null;
+    /** What is known of the last answer's record, or null when none was asked. */
+    recording: 'recorded' | 'not-recorded' | 'not-confirmed' | null;
     notice: 'not-checked' | 'text-changed' | null;
     /** Ticket of the preview audit in flight. */
     previewTicket: number;
@@ -189,6 +223,19 @@ interface CardState {
 /** A finding id as a token an element id can carry. */
 function domToken(finding: string): string {
     return finding.replace(/[^\w-]/g, '');
+}
+
+/**
+ * What a failed request says of the runtime's part in it: whether the runtime
+ * answered by refusing (a 4xx status) and the stable detail it gave.
+ */
+function refusalOf(error: unknown): { refused: boolean; detail?: string } {
+    if (typeof error !== 'object' || error === null) return { refused: false };
+    const { status, detail } = error as { status?: unknown; detail?: unknown };
+    return {
+        refused: typeof status === 'number' && status >= 400 && status < 500,
+        ...(typeof detail === 'string' ? { detail } : {}),
+    };
 }
 
 /** Whether a value is an object with string keys. */
@@ -397,6 +444,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private ruleViewsRequested = false;
     private lastSummary = '';
     private pendingFocus: { key: string; finding: string } | null = null;
+    /** Rules whose answer was refused because the text had changed. */
+    private changedRules: RuleReference[] = [];
 
     /**
      * Monotonic ticket for the audit in flight. Two audits can answer out of
@@ -455,6 +504,14 @@ export class GuideFindings extends ReadOnlyComponentBase {
         this.summaryEl.tabIndex = -1;
         this.listEl = document.createElement('div');
         this.listEl.className = `${ROOT_CLASS}__list`;
+        this.listEl.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+            const open = (event.target as HTMLElement).closest<HTMLElement>(
+                `.${ROOT_CLASS}__card[data-state="preview"]`,
+            );
+            if (open?.dataset.findingId)
+                this.cancelPreview(open.dataset.findingId);
+        });
         this.footerEl = document.createElement('div');
         this.footerEl.className = `${ROOT_CLASS}__footer`;
         this.announcer = createAnnouncer();
@@ -467,6 +524,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
         this.render();
         void this.refresh();
+    }
+
+    protected override get abandoned(): boolean {
+        return this._destroyed;
     }
 
     destroy(): void {
@@ -547,14 +608,14 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const id = opts.actorId ?? '';
         const name = opts.actorName ?? '';
         if (
-            id === '' ||
-            name === '' ||
-            id.length > ACTOR_ID_MAX_LENGTH ||
-            name.length > ACTOR_NAME_MAX_LENGTH
+            id.trim() === '' ||
+            name.trim() === '' ||
+            CONTROL_CHARACTERS.test(id) ||
+            CONTROL_CHARACTERS.test(name)
         ) {
             throw new RefusedMarkup(
                 'guide-actor-refused',
-                `[GuideFindings] "actorId" (1 to ${ACTOR_ID_MAX_LENGTH} characters) and "actorName" (1 to ${ACTOR_NAME_MAX_LENGTH}) are both required: the host names the person it signed in.`,
+                '[GuideFindings] "actorId" and "actorName" are both required, may not be blank and may not hold control characters: the host names the person it signed in.',
             );
         }
 
@@ -606,7 +667,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 findings: decisions.map((d) => ({ ...d })),
                 manualSelections: [],
             },
-            responseProfile: 'full',
             actor: this.markup.actor,
             ...(this.markup.documentDate
                 ? { documentDate: this.markup.documentDate }
@@ -643,7 +703,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const text = this.readText();
         const token = ++this.auditToken;
         if (text.trim() === '') {
-            this.adopt(null, 'checked');
+            this.adopt(null);
             return;
         }
         if (this.phase !== 'checked') {
@@ -657,12 +717,23 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 ),
             );
             if (token !== this.auditToken || this._destroyed) return;
-            this.adopt(answer.result, 'checked');
+            this.adopt(answer.result);
         } catch (error) {
             if (token !== this.auditToken || this._destroyed) return;
             console.error('[GuideFindings] the audit was not answered:', error);
-            this.adopt(null, 'not-checked');
+            this.markNotChecked();
         }
+    }
+
+    /**
+     * The audit was not answered. The last report stays on screen, marked as
+     * not current, so answers already given and matches already shown do not
+     * vanish with the connection.
+     */
+    private markNotChecked(): void {
+        if (this.phase === 'not-checked') return;
+        this.phase = 'not-checked';
+        this.render();
     }
 
     /**
@@ -670,13 +741,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
      * from an earlier audit, so it closes when the audit changes: Confirm only
      * ever writes what the author was shown.
      */
-    private adopt(
-        report: DocumentAuditReport | null,
-        phase: 'checked' | 'not-checked',
-    ): void {
+    private adopt(report: DocumentAuditReport | null): void {
         const json = report ? JSON.stringify(report) : '';
-        if (phase === this.phase && json === this.reportJson) return;
-        this.phase = phase;
+        if (this.phase === 'checked' && json === this.reportJson) return;
+        this.phase = 'checked';
         this.report = report;
         this.reportJson = json;
 
@@ -690,26 +758,62 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 card.notice = 'text-changed';
             }
         }
+        this.carryChangedText();
+        const pruned = this.pruneDecisions(live);
         this.render();
+        if (pruned) this.emitDecisions();
         this.reportCompilation();
     }
 
     /**
+     * Drop the answers for findings the document no longer holds. They would
+     * otherwise be sent with every audit and handed back to the host forever.
+     *
+     * @returns Whether any answer was dropped.
+     */
+    private pruneDecisions(live: ReadonlySet<string>): boolean {
+        let pruned = false;
+        for (const finding of [...this.decisions.keys()]) {
+            if (live.has(finding)) continue;
+            this.decisions.delete(finding);
+            pruned = true;
+        }
+        return pruned;
+    }
+
+    /**
+     * A match whose answer the runtime refused because the text had moved on
+     * comes back from the next audit under a new finding id. It is shown as
+     * changed text, not as a match nobody had looked at.
+     */
+    private carryChangedText(): void {
+        if (this.changedRules.length === 0) return;
+        for (const nomination of this.nominations()) {
+            if (this.cards.has(nomination.findingId)) continue;
+            if (
+                this.changedRules.some((rule) =>
+                    sameRule(rule, nomination.rule),
+                )
+            )
+                this.card(nomination.findingId).notice = 'text-changed';
+        }
+        this.changedRules = [];
+    }
+
+    /**
      * Tell the host about computed rules when the set the audit reports
-     * changes, so it writes the marking they lead to. Nothing is asked of the
-     * author.
+     * changes, so it writes the marking they lead to, or takes back what it
+     * wrote from rules that no longer apply. Nothing is asked of the author.
      */
     private reportCompilation(): void {
         const computed = this.computedRules();
         const key = computed.map(compilationKey).join('|');
         if (key === this.reportedCompilation) return;
         this.reportedCompilation = key;
-        if (computed.length > 0 && this.report) {
-            this.emit<GuideCompilationEventDetail>(
-                'ezclassify:guide-compilation',
-                { computedRules: computed, report: this.report },
-            );
-        }
+        this.emit<GuideCompilationEventDetail>('ezclassify:guide-compilation', {
+            computedRules: computed,
+            report: this.report,
+        });
     }
 
     private nominations(): GuideNomination[] {
@@ -739,7 +843,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 reopened: false,
                 note: this.decisions.get(finding)?.reason ?? '',
                 noteOpen: false,
-                recorded: null,
+                recording: null,
                 notice: null,
                 previewTicket: 0,
             };
@@ -757,8 +861,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
     /** The one line that says where the panel stands. */
     private summaryText(): string {
         if (this.phase === 'not-checked') return t('findings.notChecked');
-        if (this.phase === 'checking' && !this.report)
-            return t('findings.checking');
+        if (this.phase === 'checking') return t('findings.checking');
         if (this.nominations().length === 0) return t('findings.none');
         const open = this.unansweredCount();
         if (open === 0) return t('findings.allAnswered');
@@ -783,8 +886,20 @@ export class GuideFindings extends ReadOnlyComponentBase {
         if (this.phase === 'not-checked') {
             const detail = document.createElement('span');
             detail.className = `${ROOT_CLASS}__summary-detail`;
-            detail.textContent = t('findings.notCheckedDetail');
+            detail.textContent = this.report
+                ? `${t('findings.notCheckedDetail')} ${t('findings.notCurrent')}`
+                : t('findings.notCheckedDetail');
             this.summaryEl.appendChild(detail);
+            const again = document.createElement('button');
+            again.type = 'button';
+            again.className = `${ROOT_CLASS}__link`;
+            again.dataset.focus = 'check-again';
+            again.textContent = t('findings.checkAgain');
+            again.addEventListener('click', () => {
+                this.pendingFocus = { key: 'check-again', finding: '' };
+                void this.refresh();
+            });
+            this.summaryEl.appendChild(again);
         }
         if (text !== this.lastSummary) {
             this.lastSummary = text;
@@ -823,15 +938,69 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     private renderList(): void {
-        this.listEl.textContent = '';
-        for (const nomination of this.nominations())
-            this.listEl.appendChild(this.renderCard(nomination));
+        const held = this.heldNoteCard();
+        const wanted: HTMLElement[] = [];
+        for (const nomination of this.nominations()) {
+            const fresh = this.renderCard(nomination);
+            wanted.push(
+                held?.dataset.findingId === nomination.findingId
+                    ? (this.patchCard(held, fresh) ?? fresh)
+                    : fresh,
+            );
+        }
         const computed = this.computedRules();
-        if (computed.length > 0)
-            this.listEl.appendChild(this.renderCompilation(computed));
+        if (computed.length > 0) wanted.push(this.renderCompilation(computed));
         const limits = this.guideLimits();
-        if (limits.length > 0)
-            this.listEl.appendChild(this.renderLimits(limits));
+        if (limits.length > 0) wanted.push(this.renderLimits(limits));
+        this.listEl.dataset.stale = String(this.phase === 'not-checked');
+
+        // Reconcile in place instead of clearing the list: removing the element
+        // the author types in would end the caret, the selection and any IME
+        // composition.
+        wanted.forEach((el, index) => {
+            const at = this.listEl.children[index];
+            if (at !== el) this.listEl.insertBefore(el, at ?? null);
+        });
+        while (this.listEl.children.length > wanted.length)
+            this.listEl.lastElementChild?.remove();
+    }
+
+    /** The card whose note field has focus, which must not be rebuilt. */
+    private heldNoteCard(): HTMLElement | null {
+        const active = document.activeElement;
+        if (
+            !(active instanceof HTMLTextAreaElement) ||
+            active.dataset.focus !== 'note' ||
+            !this.listEl.contains(active)
+        )
+            return null;
+        return active.closest<HTMLElement>(
+            `.${ROOT_CLASS}__card[data-finding-id]`,
+        );
+    }
+
+    /**
+     * Bring a card on screen up to date around its note, which stays where it
+     * is. Returns null when the new card holds no note to keep.
+     */
+    private patchCard(
+        held: HTMLElement,
+        fresh: HTMLElement,
+    ): HTMLElement | null {
+        const keep = held.querySelector<HTMLElement>(`.${ROOT_CLASS}__note`);
+        const replacement = fresh.querySelector<HTMLElement>(
+            `.${ROOT_CLASS}__note`,
+        );
+        if (!keep || !replacement) return null;
+        for (const child of [...held.children])
+            if (child !== keep) child.remove();
+        for (const child of [...fresh.children])
+            if (child !== replacement) held.insertBefore(child, keep);
+        held.dataset.state = fresh.dataset.state ?? '';
+        if (fresh.dataset.decision)
+            held.dataset.decision = fresh.dataset.decision;
+        else delete held.dataset.decision;
+        return held;
     }
 
     /** What the audit could not complete for the guides, in the runtime's words. */
@@ -870,8 +1039,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private guideOf(rule: RuleReference): GuideSummary | undefined {
         return this.report?.guideAssessment?.guides.find(
             (guide) =>
-                guide.guide.id === rule.artifact.id &&
-                guide.guide.version === rule.artifact.version,
+                guide.id === rule.artifact.id &&
+                guide.version === rule.artifact.version,
         );
     }
 
@@ -879,18 +1048,21 @@ export class GuideFindings extends ReadOnlyComponentBase {
      * The card's heading: the guide, the guide's word for a rule, its
      * reference.
      */
-    private headingText(nomination: GuideNomination): string {
+    private headingText(nomination: GuideNomination, answered = false): string {
         const guide = this.guideOf(nomination.rule);
         const term = resolveVocabulary(
             guide?.vocabulary,
             guideFindingsDefaults(),
         ).rule.singular;
-        return fill(t('findings.heading'), {
-            guide: guide?.name ?? nomination.rule.artifact.id,
-            rule: nomination.reference
-                ? `${term} ${nomination.reference}`
-                : nomination.ruleName,
-        });
+        return fill(
+            t(answered ? 'findings.headingAnswered' : 'findings.heading'),
+            {
+                guide: guide?.name ?? nomination.rule.artifact.id,
+                rule: nomination.reference
+                    ? `${term} ${nomination.reference}`
+                    : nomination.ruleName,
+            },
+        );
     }
 
     private renderCard(nomination: GuideNomination): HTMLElement {
@@ -919,7 +1091,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         heading.className = `${ROOT_CLASS}__heading`;
         heading.tabIndex = -1;
         heading.dataset.focus = 'heading';
-        heading.textContent = this.headingText(nomination);
+        heading.textContent = this.headingText(nomination, answered);
         el.appendChild(heading);
 
         if (state === 'answered' && decision) {
@@ -965,11 +1137,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
             this.renderActions(nomination, card, state === 'preview'),
         );
         el.appendChild(this.renderNote(finding, card));
-        if (state === 'preview') {
-            el.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape') this.cancelPreview(finding);
-            });
-        }
         return el;
     }
 
@@ -1019,12 +1186,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         };
         line('rule-text', nomination.description ?? nomination.ruleName);
         if (nomination.proposedRendered) {
-            line(
-                'marks-as',
-                fill(t('findings.marksAs'), {
-                    rendered: nomination.proposedRendered,
-                }),
-            );
+            body.appendChild(this.marksAsLine(nomination.proposedRendered));
         }
         if (nomination.duration)
             line('duration', durationText(nomination.duration));
@@ -1037,6 +1199,18 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const contact = this.guideOf(nomination.rule)?.contact;
         if (contact) line('contact', fill(t('findings.contact'), { contact }));
         return body;
+    }
+
+    /** "The guide marks this: X", with the marking set as a marking. */
+    private marksAsLine(rendered: string): HTMLElement {
+        const p = document.createElement('p');
+        p.className = `${ROOT_CLASS}__marks-as`;
+        const [lead, tail = ''] = t('findings.marksAs').split('{rendered}');
+        const marking = document.createElement('span');
+        marking.className = `${ROOT_CLASS}__marking`;
+        marking.textContent = rendered;
+        p.append(lead, marking, tail);
+        return p;
     }
 
     private renderActions(
@@ -1160,18 +1334,16 @@ export class GuideFindings extends ReadOnlyComponentBase {
             });
             body.appendChild(note);
         }
-        if (card.recorded !== null) {
+        if (card.recording !== null) {
             const record = document.createElement('p');
             record.className = `${ROOT_CLASS}__record`;
-            record.dataset.recorded = String(card.recorded);
+            record.dataset.recording = card.recording;
             const lead = document.createElement('span');
             lead.className = `${ROOT_CLASS}__record-lead`;
-            lead.textContent = t(
-                card.recorded ? 'findings.recorded' : 'findings.notRecorded',
-            );
+            lead.textContent = t(RECORDING_LEAD[card.recording]);
             record.appendChild(lead);
-            if (!card.recorded)
-                record.append(` ${t('findings.notRecordedDetail')}`);
+            const detail = RECORDING_DETAIL[card.recording];
+            if (detail) record.append(` ${t(detail)}`);
             body.appendChild(record);
         }
         const change = document.createElement('button');
@@ -1236,14 +1408,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
             model.changes.unshift({
                 label: partLabel,
                 before: part.marking,
-                after:
-                    unit?.determined?.rendered ?? nomination.proposedRendered,
+                after: unit?.determined?.rendered,
             });
         } else if (current.markingRequirements.part) {
-            model.changes.unshift({
-                label: partLabel,
-                after: nomination.proposedRendered,
-            });
+            model.changes.unshift({ label: partLabel });
         }
         // A limit the panel already states for the current audit is not
         // repeated inside the preview.
@@ -1294,7 +1462,16 @@ export class GuideFindings extends ReadOnlyComponentBase {
                     : surface.errors.map((error) => error.message),
             }),
         );
-        model.basis = determined.basis.map((basis) => basis.citation);
+        // A surface that already carries a citation states it; the list names
+        // only the citations no surface does.
+        model.basis = determined.basis
+            .map((basis) => basis.citation)
+            .filter(
+                (citation) =>
+                    !determined.surfaces.some((surface) =>
+                        surface.rendered.includes(citation),
+                    ),
+            );
         return model;
     }
 
@@ -1327,18 +1504,22 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
         for (const change of model.changes) {
             const detail = row(change.label);
-            if (change.before === change.after) {
+            if (change.after === undefined) {
+                detail.append(t('findings.notComputed'));
+            } else if (change.before === change.after) {
                 detail.append(
                     marking(change.after, 'after'),
                     ` (${t('findings.unchanged')})`,
                 );
-                continue;
+            } else {
+                if (change.before === undefined) {
+                    detail.append(t('findings.nothing'));
+                } else detail.append(marking(change.before, 'before'));
+                detail.append(
+                    ` ${t('findings.becomes')} `,
+                    marking(change.after, 'after'),
+                );
             }
-            detail.append(
-                marking(change.before ?? t('findings.nothing'), 'before'),
-                ` ${t('findings.becomes')} `,
-                marking(change.after, 'after'),
-            );
         }
         for (const surface of model.surfaces) {
             const detail = row(
@@ -1490,32 +1671,48 @@ export class GuideFindings extends ReadOnlyComponentBase {
         this.answering = finding;
         this.render();
 
-        let recorded = false;
+        let recording: NonNullable<CardState['recording']> = 'not-confirmed';
         let record: GuideDecisionRecord | undefined;
         let report: DocumentAuditReport | null = preview?.report ?? null;
-        try {
-            const input: DocumentDecisionInput = {
-                ...this.auditInput(text, this.decisionsWith(determination)),
-                actor: this.markup.actor,
-                guideDeterminations: {
-                    findings: [...this.decisions.values()]
-                        .filter((d) => d.findingId !== finding)
-                        .map((d) => ({ ...d })),
-                    manualSelections: [],
-                },
-                decision: determination,
-            };
-            const answer = await bounded(() => this.context!.decide(input));
-            if (token !== this.answerToken || this._destroyed) return;
-            recorded = answer.result.recorded === true;
-            record = answer.result.record;
-            report = answer.result.report;
-        } catch (error) {
-            if (token !== this.answerToken || this._destroyed) return;
-            console.error(
-                '[GuideFindings] the answer was not recorded:',
-                error,
-            );
+        if (typeof this.context?.decide !== 'function') {
+            // The request never left, so the runtime certainly kept nothing.
+            recording = 'not-recorded';
+        } else {
+            try {
+                const input: DocumentDecisionInput = {
+                    ...this.auditInput(text, this.decisionsWith(determination)),
+                    actor: this.markup.actor,
+                    guideDeterminations: {
+                        findings: [...this.decisions.values()]
+                            .filter((d) => d.findingId !== finding)
+                            .map((d) => ({ ...d })),
+                        manualSelections: [],
+                    },
+                    decision: determination,
+                };
+                const answer = await bounded(() => this.context!.decide(input));
+                if (token !== this.answerToken || this._destroyed) return;
+                recording =
+                    answer.result.recorded === true
+                        ? 'recorded'
+                        : 'not-recorded';
+                record = answer.result.record;
+                report = answer.result.report;
+            } catch (error) {
+                if (token !== this.answerToken || this._destroyed) return;
+                console.error(
+                    '[GuideFindings] the answer was not recorded:',
+                    error,
+                );
+                const refusal = refusalOf(error);
+                if (refusal.detail === 'unknown-finding') {
+                    this.reopenAsChanged(nomination, card);
+                    return;
+                }
+                // A refusal is an answer: the runtime kept nothing. Anything
+                // else leaves it unknown.
+                if (refusal.refused) recording = 'not-recorded';
+            }
         }
 
         this.answering = null;
@@ -1525,10 +1722,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
         card.preview = null;
         card.reopened = false;
         card.notice = null;
-        card.recorded = recorded;
+        card.recording = recording;
 
         if (report && this.readText() === text) {
-            this.adopt(report, 'checked');
+            this.adopt(report);
         } else {
             void this.refresh();
         }
@@ -1538,26 +1735,58 @@ export class GuideFindings extends ReadOnlyComponentBase {
         announce(
             this.announcer,
             fill(t('findings.announceDecided'), {
-                heading: this.headingText(nomination),
+                heading: this.headingText(nomination, true),
                 answer: t(
                     decision === 'accepted'
                         ? 'findings.answeredApplies'
                         : 'findings.answeredDoesNotApply',
                 ),
-            }) + (recorded ? '' : `. ${t('findings.notRecorded')}`),
+            }) +
+                (recording === 'recorded'
+                    ? ''
+                    : `. ${t(RECORDING_LEAD[recording])}`),
         );
 
+        this.emitDecisions();
+        this.emit<GuideDecisionEventDetail>('ezclassify:guide-decision', {
+            determination,
+            recorded:
+                recording === 'recorded'
+                    ? true
+                    : recording === 'not-recorded'
+                      ? false
+                      : null,
+            ...(record ? { record } : {}),
+            report,
+        });
+    }
+
+    /**
+     * The runtime holds no such finding: the passage changed between the audit
+     * and the answer. Nothing is stored. The match is asked again from a fresh
+     * audit, as changed text.
+     */
+    private reopenAsChanged(
+        nomination: GuideNomination,
+        card: CardState,
+    ): void {
+        const finding = nomination.findingId;
+        this.answering = null;
+        card.previewing = false;
+        card.previewLoading = false;
+        card.preview = null;
+        card.notice = 'text-changed';
+        this.changedRules.push(nomination.rule);
+        this.pendingFocus = { key: 'applies', finding };
+        this.render();
+        announce(this.announcer, t('findings.textChanged'));
+        void this.refresh();
+    }
+
+    private emitDecisions(): void {
         this.emit<GuideDecisionsEventDetail>('ezclassify:guide-decisions', {
             decisions: this.getDecisions(),
         });
-        if (report) {
-            this.emit<GuideDecisionEventDetail>('ezclassify:guide-decision', {
-                determination,
-                recorded,
-                ...(record ? { record } : {}),
-                report,
-            });
-        }
     }
 
     private emit<T>(name: string, detail: T): void {
@@ -1581,7 +1810,11 @@ export class GuideFindings extends ReadOnlyComponentBase {
      * its name. Nominations carry them; for a computed rule, which no
      * nomination names, the guide's own view of its rules does.
      */
-    private ruleWords(ref: RuleReference): { label: string; text?: string } {
+    private ruleWords(ref: RuleReference): {
+        label: string;
+        text?: string;
+        outcome?: string;
+    } {
         const nominated = this.nominations().find((n) => sameRule(n.rule, ref));
         const guideView = this.ruleViews?.find((v) => v.id === ref.artifact.id);
         const view = guideView
@@ -1600,6 +1833,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 ? `${term} ${reference}`
                 : (nominated?.ruleName ?? view?.name ?? ref.ruleId),
             text: nominated?.description ?? view?.description,
+            outcome:
+                nominated?.proposedRendered ?? (view?.outcomeText || undefined),
         };
     }
 
@@ -1653,22 +1888,35 @@ export class GuideFindings extends ReadOnlyComponentBase {
             .join(' ');
         el.appendChild(heading);
 
+        const added = document.createElement('div');
+        added.className = `${ROOT_CLASS}__added`;
+        const label = document.createElement('div');
+        label.className = `${ROOT_CLASS}__label`;
+        label.textContent = t('findings.appliedHeading');
+        added.appendChild(label);
+        const basis =
+            this.report?.guideAssessment?.determinedRequiredWhole?.basis;
         for (const entry of computed) {
-            const text = this.ruleWords(entry.rule).text;
-            if (!text) continue;
-            const line = document.createElement('p');
-            line.className = `${ROOT_CLASS}__rule-text`;
-            line.textContent = text;
-            el.appendChild(line);
+            const words = this.ruleWords(entry.rule);
+            if (words.text) {
+                const line = document.createElement('p');
+                line.className = `${ROOT_CLASS}__rule-text`;
+                line.textContent = words.text;
+                added.appendChild(line);
+            }
+            if (words.outcome)
+                added.appendChild(this.marksAsLine(words.outcome));
+            const citations = (basis ?? [])
+                .filter((item) => sameRule(item.rule, entry.rule))
+                .map((item) => item.citation);
+            if (citations.length > 0) {
+                const line = document.createElement('p');
+                line.className = `${ROOT_CLASS}__basis-line`;
+                line.textContent = `${t('findings.basis')}: ${citations.join(t('findings.listJoin'))}`;
+                added.appendChild(line);
+            }
         }
-
-        const model = this.modelOf(this.report!, this.report!.whole);
-        // The panel states the limits once, below the cards.
-        model.limits = [];
-        const slot = document.createElement('div');
-        slot.className = `${ROOT_CLASS}__preview`;
-        slot.appendChild(this.previewNode(model, t('findings.appliedHeading')));
-        el.appendChild(slot);
+        el.appendChild(added);
 
         const status = document.createElement('p');
         status.className = `${ROOT_CLASS}__status`;
@@ -1682,7 +1930,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
     /** The control inside the panel that has focus, by card and role. */
     private focusedControl(): { key: string; finding: string } | null {
         const active = document.activeElement;
-        if (!(active instanceof HTMLElement) || !this.listEl.contains(active))
+        if (
+            !(active instanceof HTMLElement) ||
+            !(this.listEl.contains(active) || this.summaryEl.contains(active))
+        )
             return null;
         const key = active.dataset.focus;
         if (!key) return null;
@@ -1698,6 +1949,12 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const target = this.pendingFocus;
         if (!target) return;
         this.pendingFocus = null;
+        if (target.finding === '') {
+            this.summaryEl
+                .querySelector<HTMLElement>(`[data-focus="${target.key}"]`)
+                ?.focus();
+            return;
+        }
         const scope = [
             ...this.listEl.querySelectorAll<HTMLElement>(
                 `.${ROOT_CLASS}__card[data-finding-id]`,
