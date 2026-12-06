@@ -419,9 +419,12 @@ Neither is chosen for the author. "It applies" shows a preview of what the guida
 requires and the recorded basis, and nothing is kept until the author confirms
 it. The preview states a requirement, such as "must cover" a marking, and says
 whether the marking the document carries already covers it. It never says the
-document's marking becomes the required one. An optional note travels with the answer. When the guide computes
-a rule from the answers the author confirmed, the rule is applied for them and
-shown with what it adds. It asks nothing.
+document's marking becomes the required one. When the guidance states nothing
+on a marking's own surface, the preview says it requires nothing of that
+marking and shows no coverage line. Facts the guidance states on other surfaces
+are listed below. An optional note travels with the answer. When the guide
+computes a rule from the answers the author confirmed, the rule is applied for
+them and shown with what it adds. It asks nothing.
 
 The component says what was checked. It reports how many matches are
 unanswered and states plainly what it does not know:
@@ -453,27 +456,36 @@ Guide text, rule text and the passage are rendered as text, never as markup.
 
 Events, on the host, bubbling and composed:
 
-| Event                          | `detail`                                                                      |
-| ------------------------------ | ----------------------------------------------------------------------------- |
-| `ezclassify:guide-decision`    | `{ determination, recorded, record?, report }` for every answer given         |
-| `ezclassify:guide-decisions`   | `{ decisions }`, every answer so far; keep it and pass it back as `decisions` |
-| `ezclassify:guide-compilation` | `{ computedRules, report }` whenever the set of computed rules changes        |
+| Event                          | `detail`                                                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `ezclassify:guide-decision`    | `{ determination, recorded, record?, report }` for every answer given; read it, never write from it         |
+| `ezclassify:guide-decisions`   | `{ decisions }`, every answer so far; keep it and pass it back as `decisions`                               |
+| `ezclassify:guide-compilation` | `{ computedRules, report }` whenever the result the guidance determines changes; write from this event only |
 
 `recorded` is true when the runtime wrote and synced its record of the answer,
 false when it answered that it kept none, and null when it did not answer and
-the record may or may not exist. `report` is null when the runtime gave no
-audit for the answer and no preview had produced one.
+the record may or may not exist. `report` on `ezclassify:guide-decision` is
+null when the runtime gave no audit for the answer and no preview had produced
+one, and when the text changed while the answer was in flight.
 
-`ezclassify:guide-compilation` also fires when computed rules stop applying,
-with an empty `computedRules`: remove what you wrote from them. `report` is null
-when the document holds no text.
+Write the marking and the surfaces from `ezclassify:guide-compilation` only. It
+fires whenever the result the host should have written changes, whatever
+changed it: an answer confirmed, changed or dropped because its passage was
+edited away, computed rules changing, or the text changing. It never fires
+twice for an unchanged result, and it does not fire on mount when nothing is
+determined. `report` is null, with an empty `computedRules`, when nothing is
+determined any more: take back what you wrote from this component, only where
+the field still holds it.
 
 The `rendered` marking on `report.guideAssessment.determinedRequiredWhole` is
 the minimum the guidance requires, not the marking to write. Combine it with the
 marking the document already carries through the runtime's aggregate before you
 write anything, and never write it over a stricter marking.
 `determinedWholeCoverage.covered` says whether the document's marking already
-covers it.
+covers it. An empty `rendered` means the guidance requires nothing of the
+marking: leave the marking as it is and never write an empty one. `rendered`
+holds only what the marking's own surface carries. The `surfaces` in the same
+result are written separately from the marking, each to its own place.
 
 Type each `detail` with `GuideDecisionEventDetail`, `GuideDecisionsEventDetail`
 and `GuideCompilationEventDetail`, exported from `@ezclassify/ui`:

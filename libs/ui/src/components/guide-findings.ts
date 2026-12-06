@@ -39,6 +39,7 @@ import {
     type DocumentDecisionInput,
     type ContentEvidenceSpan,
     type GuideActor,
+    type GuideCompiledResult,
     type GuideComputedRule,
     type GuideDecisionRecord,
     type GuideDuration,
@@ -133,9 +134,11 @@ export interface GuideDecisionEventDetail {
     /** The runtime's record of the answer, when it made one. */
     record?: GuideDecisionRecord;
     /**
-     * The audit with the answer applied. Null when the runtime gave none, which
-     * happens when it did not answer the decision and no preview had audited
-     * the answer.
+     * The audit with the answer applied, for the host to read and not to write
+     * from: write only from `ezclassify:guide-compilation`. Null when the
+     * runtime gave none (it did not answer the decision and no preview had
+     * audited the answer) and when the text changed while the decision was in
+     * flight, so a result computed for older text is never handed over.
      */
     report: DocumentAuditReport | null;
 }
@@ -146,21 +149,25 @@ export interface GuideDecisionsEventDetail {
     decisions: GuideFindingDetermination[];
 }
 
-/** What `ezclassify:guide-compilation` carries. */
+/**
+ * What `ezclassify:guide-compilation` carries. It fires whenever the result the
+ * host should have written changes, from any cause: an answer given, changed or
+ * dropped because its passage was edited away, computed rules changing, the
+ * text changing, or nothing being determined any more. It does not repeat an
+ * unchanged result.
+ */
 export interface GuideCompilationEventDetail {
-    /**
-     * The computed rules the confirmed answers activate now. An empty list says
-     * the rules reported before no longer apply, and the host removes what it
-     * wrote from them.
-     */
+    /** The computed rules the confirmed answers activate now. */
     computedRules: GuideComputedRule[];
     /**
      * The audit that carries the guidance to write. Its determined `rendered`
      * markings are the minimum the guidance requires, not a replacement:
      * combine each with the marking the document already carries through the
-     * runtime's aggregate, and never write it over a stricter marking. Null
-     * when the document holds no text, so nothing computed applies.
-     * `computedRules` is then empty.
+     * runtime's aggregate, and never write it over a stricter marking. An empty
+     * `rendered` requires nothing of the marking. `surfaces` are written
+     * separately from the marking. Null when nothing is determined: the host
+     * takes back what it wrote from this component, only where the field still
+     * holds it. `computedRules` is then empty.
      */
     report: DocumentAuditReport | null;
 }
@@ -197,8 +204,14 @@ interface FindingsMarkup {
  */
 interface PreviewRequirement {
     label: string;
-    /** The minimum the runtime determined; absent when it computed none. */
+    /**
+     * The minimum the runtime determined; absent when it computed none. An
+     * empty string is a requirement of its own: the guidance states nothing on
+     * this marking's surface and nothing is required of the marking.
+     */
     required?: string;
+    /** What the row says when `required` is empty. */
+    nothing?: string;
     /** The marking the document carries now; absent when none is set. */
     current?: string;
     /**
@@ -362,6 +375,25 @@ function sameRule(a: RuleReference, b: RuleReference): boolean {
 function compilationKey(entry: GuideComputedRule): string {
     const activators = entry.activatedBy.map((rule) => rule.ruleId).sort();
     return `${entry.rule.artifact.id}@${entry.rule.artifact.version}#${entry.rule.ruleId}<${activators.join(',')}>`;
+}
+
+/**
+ * What a host would write from a determined result: the whole, the surfaces
+ * with the scope each belongs to, the basis and the computed rules. Two results
+ * with the same key ask the host to write the same thing.
+ */
+function determinedKey(determined: GuideCompiledResult | null): string {
+    if (!determined) return '';
+    return JSON.stringify([
+        determined.rendered,
+        determined.valid,
+        determined.surfaces.map((surface) => [
+            surface.scopeId,
+            surface.rendered,
+        ]),
+        determined.basis.map((item) => item.citation),
+        determined.computedRules.map(compilationKey),
+    ]);
 }
 
 /**
@@ -820,18 +852,21 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * Tell the host about computed rules when the set the audit reports
-     * changes, so it writes the marking they lead to, or takes back what it
-     * wrote from rules that no longer apply. Nothing is asked of the author.
+     * Tell the host what the guidance determines whenever that result changes,
+     * whatever changed it, so it writes the result or takes back what it wrote
+     * when nothing is determined any more. An unchanged result is not repeated,
+     * and nothing is reported before anything was determined. Nothing is asked
+     * of the author.
      */
     private reportCompilation(): void {
-        const computed = this.computedRules();
-        const key = computed.map(compilationKey).join('|');
+        const determined =
+            this.report?.guideAssessment?.determinedRequiredWhole ?? null;
+        const key = determinedKey(determined);
         if (key === this.reportedCompilation) return;
         this.reportedCompilation = key;
         this.emit<GuideCompilationEventDetail>('ezclassify:guide-compilation', {
-            computedRules: computed,
-            report: this.report,
+            computedRules: this.computedRules(),
+            report: determined ? this.report : null,
         });
     }
 
@@ -1431,6 +1466,9 @@ export class GuideFindings extends ReadOnlyComponentBase {
             model.changes.unshift({
                 label: partLabel,
                 required: unit?.determined?.rendered,
+                nothing: fill(t('findings.requiresNothingPart'), {
+                    part: roleNoun(current.vocabulary, 'part'),
+                }),
                 current: part.marking || undefined,
                 covered: coverage?.covered,
             });
@@ -1465,17 +1503,14 @@ export class GuideFindings extends ReadOnlyComponentBase {
             problems: [],
         };
         if (!determined) return model;
-        if (determined.rendered) {
-            model.changes.push({
-                label: fill(t('findings.previewWhole'), {
-                    whole: roleNoun(audit.vocabulary, 'whole'),
-                }),
-                required: determined.rendered,
-                current: wholeNow || undefined,
-                covered:
-                    audit.guideAssessment?.determinedWholeCoverage?.covered,
-            });
-        }
+        const whole = roleNoun(audit.vocabulary, 'whole');
+        model.changes.push({
+            label: fill(t('findings.previewWhole'), { whole }),
+            required: determined.rendered,
+            nothing: fill(t('findings.requiresNothingWhole'), { whole }),
+            current: wholeNow || undefined,
+            covered: audit.guideAssessment?.determinedWholeCoverage?.covered,
+        });
         model.problems = determined.valid
             ? []
             : determined.errors.map((error) => error.message);
@@ -1532,6 +1567,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
             const detail = row(change.label);
             if (change.required === undefined) {
                 detail.append(t('findings.notComputed'));
+                continue;
+            }
+            if (change.required === '') {
+                detail.append(change.nothing ?? '');
                 continue;
             }
             detail.append(
@@ -1796,6 +1835,9 @@ export class GuideFindings extends ReadOnlyComponentBase {
         );
 
         this.emitDecisions();
+        // A result computed for text the author has since edited is not the
+        // document's result.
+        if (report && this.readText() !== text) report = null;
         this.emit<GuideDecisionEventDetail>('ezclassify:guide-decision', {
             determination,
             recorded:
@@ -1940,10 +1982,15 @@ export class GuideFindings extends ReadOnlyComponentBase {
         added.className = `${ROOT_CLASS}__added`;
         const label = document.createElement('div');
         label.className = `${ROOT_CLASS}__label`;
-        label.textContent = t('findings.appliedHeading');
+        const determined =
+            this.report?.guideAssessment?.determinedRequiredWhole;
+        label.textContent = t(
+            determined?.rendered === ''
+                ? 'findings.appliedHeadingNoMarking'
+                : 'findings.appliedHeading',
+        );
         added.appendChild(label);
-        const basis =
-            this.report?.guideAssessment?.determinedRequiredWhole?.basis;
+        const basis = determined?.basis;
         for (const entry of computed) {
             const words = this.ruleWords(entry.rule);
             if (words.text) {

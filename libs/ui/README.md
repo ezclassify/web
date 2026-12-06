@@ -293,11 +293,19 @@ reported in `ezclassify:guide-decision`. Keep the `decisions` from
 `ezclassify:guide-decisions` to reopen the same answers. The options and events
 are in [docs/attributes.md](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#declaring-guide-findings).
 
-The `rendered` marking on `guideAssessment.determinedRequiredWhole` in the
-`report` of `ezclassify:guide-decision` and `ezclassify:guide-compilation` is
-the minimum the guidance requires. Combine it with the marking the document
-already carries through the runtime's aggregate before you write it, and never
-write it over a stricter marking.
+Write from `ezclassify:guide-compilation` only. It fires whenever the result
+the guidance determines changes, and its `report` is null when nothing is
+determined any more: take back what you wrote from this component, only where
+the field still holds it. `ezclassify:guide-decision` reports the answer and
+whether it was recorded, and its `report` is null when the text changed while
+the answer was in flight; read it, never write from it.
+
+The `rendered` marking on `guideAssessment.determinedRequiredWhole` is the
+minimum the guidance requires. Combine it with the marking the document already
+carries through the runtime's aggregate before you write it, and never write it
+over a stricter marking. An empty `rendered` means the guidance requires nothing
+of the marking, so leave the marking as it is. `rendered` never contains the
+`surfaces` of the same result; write those separately from the marking.
 
 ## Favorites
 

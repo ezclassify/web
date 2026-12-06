@@ -806,6 +806,76 @@ describe('GuideFindings', () => {
                 );
             });
 
+            describe('when the guidance requires nothing of the marking', () => {
+                it('says so for the whole, without a blank requirement or a coverage line, and still lists the surfaces', async () => {
+                    const shown = await preview({
+                        whole: 'MARKING-LOW',
+                        accepted: compiled({ rendered: '' }),
+                        wholeCovered: true,
+                    });
+                    expect(shown.whole).toBe(
+                        'The messageThis guidance requires nothing of the message marking.',
+                    );
+                    expect(shown.all).not.toContain('must cover');
+                    expect(shown.all).not.toContain('Your marking');
+                    expect(shown.all).toContain(
+                        'Added: Record of authorityApplied by: J. Rivera',
+                    );
+                });
+
+                it('says so for the whole when the document has no marking yet', async () => {
+                    const shown = await preview({
+                        whole: null,
+                        accepted: compiled({ rendered: '' }),
+                    });
+                    expect(shown.whole).toBe(
+                        'The messageThis guidance requires nothing of the message marking.',
+                    );
+                    expect(shown.all).not.toContain('No marking is set yet.');
+                });
+
+                it('says so for the part with and without a current marking', async () => {
+                    for (const marked of ['(L)', '']) {
+                        container.replaceChildren();
+                        const shown = await preview({
+                            whole: 'MARKING-HIGH',
+                            accepted: compiled({ rendered: 'MARKING-HIGH' }),
+                            parts: part(marked),
+                            units: [partUnit('')],
+                            wholeCovered: true,
+                            partCovered: true,
+                        });
+                        expect(shown.part).toBe(
+                            'This partThis guidance requires nothing of this part marking.',
+                        );
+                        expect(shown.whole).toBe(
+                            'The messagemust cover MARKING-HIGHYour marking already covers it: MARKING-HIGH',
+                        );
+                    }
+                });
+
+                it('announces the confirmed answer without claiming anything about the marking', async () => {
+                    await mount(
+                        runtime([nomination()], {
+                            whole: 'MARKING-LOW',
+                            accepted: compiled({ rendered: '' }),
+                            wholeCovered: true,
+                        }),
+                    );
+                    button('applies').click();
+                    await settle();
+                    button('confirm').click();
+                    await settle();
+                    const live = container.querySelector(
+                        '[aria-live="polite"]',
+                    )!;
+                    await new Promise((resolve) => setTimeout(resolve, 30));
+                    expect(live.textContent).toBe(
+                        'Operations Guide, item 4.2: You confirmed that it applies.',
+                    );
+                });
+            });
+
             it('announces the answer over a stricter whole without claiming a change to it', async () => {
                 await mount(
                     runtime([nomination()], {
@@ -1627,8 +1697,194 @@ describe('GuideFindings', () => {
         });
     });
 
+    describe('what the host writes from', () => {
+        const first = (): GuideNomination =>
+            nomination({ findingId: 'f-1', reference: '1.1' });
+        const second = (): GuideNomination =>
+            nomination({ findingId: 'f-2', reference: '1.2' });
+
+        /**
+         * A runtime whose determined whole names the accepted findings, so a
+         * change of answers changes the result the host should write.
+         */
+        function byAnswers(nominations: GuideNomination[]) {
+            const rt = runtime(nominations);
+            const reportFor = (
+                answers: readonly GuideFindingDetermination[],
+            ): DocumentAuditReport => {
+                const accepted = answers
+                    .filter((d) => d.decision === 'accepted')
+                    .map((d) => d.findingId)
+                    .sort();
+                return auditReport({
+                    nominations,
+                    decisions: [...answers],
+                    accepted: compiled({
+                        rendered: accepted.join('+'),
+                        surfaces: [],
+                    }),
+                });
+            };
+            rt.audit.mockImplementation(async (input) =>
+                envelope(reportFor(input.guideDeterminations?.findings ?? [])),
+            );
+            rt.decide.mockImplementation(async (input) => {
+                const answers = [
+                    ...(input.guideDeterminations?.findings ?? []),
+                    input.determination,
+                ];
+                return envelope({
+                    recorded: true,
+                    record: undefined,
+                    report: reportFor(answers),
+                } as unknown as Awaited<ReturnType<DecideFn>>['result']);
+            });
+            return rt;
+        }
+
+        const onFinding = (id: string, focus: string): void =>
+            container
+                .querySelector<HTMLButtonElement>(
+                    `[data-finding-id="${id}"] [data-focus="${focus}"]`,
+                )!
+                .click();
+
+        async function answer(
+            id: string,
+            decision: 'applies' | 'does-not-apply',
+        ): Promise<void> {
+            onFinding(id, decision);
+            await settle();
+            if (decision === 'applies') {
+                onFinding(id, 'confirm');
+                await settle();
+            }
+        }
+
+        function listen(): {
+            compilations: Array<{
+                computedRules: unknown[];
+                report: DocumentAuditReport | null;
+            }>;
+            decisions: Array<{ report: DocumentAuditReport | null }>;
+        } {
+            const seen = {
+                compilations: [] as Array<{
+                    computedRules: unknown[];
+                    report: DocumentAuditReport | null;
+                }>,
+                decisions: [] as Array<{ report: DocumentAuditReport | null }>,
+            };
+            container.addEventListener('ezclassify:guide-compilation', (e) =>
+                seen.compilations.push((e as CustomEvent).detail),
+            );
+            container.addEventListener('ezclassify:guide-decision', (e) =>
+                seen.decisions.push((e as CustomEvent).detail),
+            );
+            return seen;
+        }
+
+        const rendered = (report: DocumentAuditReport | null) =>
+            report?.guideAssessment?.determinedRequiredWhole?.rendered;
+
+        it('reports the determined result when an answer is confirmed, though no rule is computed', async () => {
+            const seen = listen();
+            await mount(byAnswers([first()]));
+            expect(seen.compilations).toEqual([]);
+            await answer('f-1', 'applies');
+            expect(seen.compilations).toHaveLength(1);
+            expect(seen.compilations[0].computedRules).toEqual([]);
+            expect(rendered(seen.compilations[0].report)).toBe('f-1');
+        });
+
+        it('tells the host to take back what it wrote when the accepted answer is withdrawn', async () => {
+            const seen = listen();
+            await mount(byAnswers([first()]));
+            await answer('f-1', 'applies');
+            onFinding('f-1', 'change');
+            await settle();
+            await answer('f-1', 'does-not-apply');
+            expect(seen.compilations).toHaveLength(2);
+            expect(seen.compilations[1]).toEqual({
+                computedRules: [],
+                report: null,
+            });
+        });
+
+        it('reports the reduced result when one of two accepted answers is withdrawn', async () => {
+            const seen = listen();
+            await mount(byAnswers([first(), second()]));
+            await answer('f-1', 'applies');
+            await answer('f-2', 'applies');
+            onFinding('f-2', 'change');
+            await settle();
+            await answer('f-2', 'does-not-apply');
+            expect(seen.compilations.map((c) => rendered(c.report))).toEqual([
+                'f-1',
+                'f-1+f-2',
+                'f-1',
+            ]);
+        });
+
+        it('reports nothing determined when the answered passage is edited away', async () => {
+            const seen = listen();
+            const rt = byAnswers([first()]);
+            await mount(rt);
+            await answer('f-1', 'applies');
+            rt.audit.mockResolvedValueOnce(
+                envelope(auditReport({ nominations: [] })),
+            );
+            source.dispatchEvent(new Event('input'));
+            await new Promise((resolve) => setTimeout(resolve, 450));
+            await settle();
+            expect(seen.compilations).toHaveLength(2);
+            expect(seen.compilations[1]).toEqual({
+                computedRules: [],
+                report: null,
+            });
+        });
+
+        it('does not repeat a result that did not change', async () => {
+            const seen = listen();
+            const rt = byAnswers([first()]);
+            await mount(rt);
+            await answer('f-1', 'applies');
+            source.value = `${DOCUMENT} More.`;
+            source.dispatchEvent(new Event('input'));
+            await new Promise((resolve) => setTimeout(resolve, 450));
+            await settle();
+            expect(rt.audit.mock.calls.length).toBeGreaterThan(2);
+            expect(seen.compilations).toHaveLength(1);
+        });
+
+        it('hands the host no report for a decision whose text changed in flight', async () => {
+            const seen = listen();
+            const rt = byAnswers([first()]);
+            const inFlight = deferred<Awaited<ReturnType<DecideFn>>>();
+            const decide = rt.decide.getMockImplementation()!;
+            rt.decide.mockImplementationOnce(async (input) => {
+                const answered = await decide(input);
+                await inFlight.promise;
+                return answered;
+            });
+            await mount(rt);
+            onFinding('f-1', 'applies');
+            await settle();
+            onFinding('f-1', 'confirm');
+            await settle();
+            source.value = `${DOCUMENT} Edited.`;
+            inFlight.resolve(undefined as never);
+            await settle();
+            await new Promise((resolve) => setTimeout(resolve, 20));
+            expect(seen.decisions).toHaveLength(1);
+            expect(seen.decisions[0].report).toBeNull();
+        });
+    });
+
     describe('compilation', () => {
-        function withComputed(): ReturnType<typeof runtime> {
+        function withComputed(
+            rendered = 'MARKING-HIGH',
+        ): ReturnType<typeof runtime> {
             const first = nomination({
                 findingId: 'f-1',
                 reference: '2.1',
@@ -1668,6 +1924,7 @@ describe('GuideFindings', () => {
             } as unknown as GuideStructuralView;
             const rt = runtime([first, second], {
                 accepted: compiled({
+                    rendered,
                     computedRules: [
                         {
                             rule: ruleRef('both'),
@@ -1750,6 +2007,17 @@ describe('GuideFindings', () => {
             expect(compilation.textContent).toContain(
                 'There is nothing to answer.',
             );
+        });
+
+        it('does not say a marking is added when the guidance requires nothing of it', async () => {
+            await answerBoth(withComputed(''));
+            const compilation = container.querySelector<HTMLElement>(
+                '.ez-guide-findings__card--compilation',
+            )!;
+            expect(
+                compilation.querySelector('.ez-guide-findings__label')!
+                    .textContent,
+            ).toBe('Added by the guidance');
         });
 
         it('reports the computed rules and the audit to the host once, without a confirmation', async () => {

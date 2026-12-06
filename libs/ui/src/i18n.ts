@@ -125,6 +125,10 @@ export const defaultLocale = {
     'findings.previewPart': 'This {part}',
     'findings.previewWhole': 'The {whole}',
     'findings.mustCover': 'must cover',
+    'findings.requiresNothingWhole':
+        'This guidance requires nothing of the {whole} marking.',
+    'findings.requiresNothingPart':
+        'This guidance requires nothing of this {part} marking.',
     'findings.coverSufficient': 'Your marking already covers it:',
     'findings.coverInsufficient': 'Your marking does not cover it yet:',
     'findings.coverNone': 'No marking is set yet.',
@@ -138,6 +142,7 @@ export const defaultLocale = {
     'findings.compilationApplied':
         'Applied for you. There is nothing to answer.',
     'findings.appliedHeading': 'Added to the marking',
+    'findings.appliedHeadingNoMarking': 'Added by the guidance',
     'findings.listJoin': ', ',
     'findings.listLast': ' and ',
     'findings.announceDecided': '{heading}: {answer}',
