@@ -209,6 +209,20 @@
     padding-left: 1.125rem;
 }
 
+.ez-guide-findings__reasons {
+    margin-top: 0.125rem;
+    font-size: calc(1em * 0.8125);
+}
+
+.ez-guide-findings__reasons ul {
+    margin: 0.125rem 0 0;
+    padding-left: 1.125rem;
+}
+
+.ez-guide-findings__change--review dt {
+    color: var(--ez-color-warning-text, var(--ez-color-warning, #b45309));
+}
+
 .ez-guide-findings__problems {
     margin-top: 0.25rem;
     color: var(--ez-color-error-text, var(--ez-color-error, #b91c1c));
@@ -216,6 +230,7 @@
 }
 
 /* Limits of the audit, stated as plainly as a failed check. */
+.ez-guide-findings__review-panel,
 .ez-guide-findings__limits-panel {
     display: flex;
     flex-direction: column;
@@ -388,4 +403,14 @@
         background: Mark;
         color: MarkText;
     }
+}
+
+.ez-guide-findings__review-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.ez-guide-findings__review-label {
+    margin: 0;
+    font-weight: 600;
 }

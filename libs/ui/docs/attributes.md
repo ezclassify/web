@@ -422,7 +422,10 @@ whether the marking the document carries already covers it. It never says the
 document's marking becomes the required one. When the guidance states nothing
 on a marking's own surface, the preview says it requires nothing of that
 marking and shows no coverage line. Facts the guidance states on other surfaces
-are listed below. An optional note travels with the answer. When the guide
+are listed below, each with its own label, in the order the runtime gives them,
+whatever their number. A surface the runtime could not settle is listed as
+"Needs your review" with the runtime's reasons and none of its text, and the
+panel keeps saying so after the answer is confirmed. An optional note travels with the answer. When the guide
 computes a rule from the answers the author confirmed, the rule is applied for
 them and shown with what it adds. It asks nothing.
 
@@ -486,6 +489,15 @@ covers it. An empty `rendered` means the guidance requires nothing of the
 marking: leave the marking as it is and never write an empty one. `rendered`
 holds only what the marking's own surface carries. The `surfaces` in the same
 result are written separately from the marking, each to its own place.
+
+Write a surface only when its `valid` is true. The runtime marks a surface
+`valid: false`, with its `errors`, when it could not settle what the surface
+holds, for example two durations it cannot combine. Its `rendered` text is not
+written and the author sees the surface as needing review. The event reports a
+surface turning invalid like any other change: when a surface you wrote is no
+longer valid, take back what you wrote for it. `basis` has one entry per
+accepted rule, so a guide cited for several items appears once per item. The
+preview lists a basis entry only when no valid surface already states it.
 
 Type each `detail` with `GuideDecisionEventDetail`, `GuideDecisionsEventDetail`
 and `GuideCompilationEventDetail`, exported from `@ezclassify/ui`:

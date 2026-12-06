@@ -140,11 +140,19 @@ function compiled(
 }
 
 /** The runtime's coverage of an authored marking against a determined one. */
-function coverageReport(covered: boolean): CoverageReport {
+function coverageReport(
+    covered: boolean,
+    missing: string[] = [],
+): CoverageReport {
     return {
         covered,
-        missing: [],
-        missingLabels: [],
+        missing: missing.map((conceptId) => ({
+            conceptId,
+            categoryId: 'category',
+            confidence: 'certain',
+            source: 'guide',
+        })),
+        missingLabels: missing,
         excess: [],
         excessLabels: [],
         rendered: '',
@@ -163,6 +171,8 @@ function auditReport(
         partRequired?: boolean;
         /** The runtime's coverage of the whole; absent when it reports none. */
         wholeCovered?: boolean;
+        /** What the runtime reports the whole is missing, by concept. */
+        wholeMissing?: string[];
         /** The runtime's coverage of part-1; absent when it reports none. */
         partCovered?: boolean;
         guides?: GuideSummary[];
@@ -243,7 +253,10 @@ function auditReport(
                       projectedRequiredWhole: null,
                       determinedWholeCoverage:
                           accepted && options.wholeCovered !== undefined
-                              ? coverageReport(options.wholeCovered)
+                              ? coverageReport(
+                                    options.wholeCovered,
+                                    options.wholeMissing,
+                                )
                               : null,
                       projectedWholeCoverage: null,
                   },
@@ -1015,9 +1028,10 @@ describe('GuideFindings', () => {
             expect(
                 container.querySelectorAll('.ez-guide-findings__limits'),
             ).toHaveLength(1);
-            expect(text('.ez-guide-findings__problems')).toContain(
-                'A date is required.',
-            );
+            const review = container.querySelector<HTMLElement>(
+                '.ez-guide-findings__change--review',
+            )!;
+            expect(review.textContent).toContain('A date is required.');
         });
 
         it('Confirm records the decision with the person, then reports it to the host', async () => {
@@ -1878,6 +1892,435 @@ describe('GuideFindings', () => {
             await new Promise((resolve) => setTimeout(resolve, 20));
             expect(seen.decisions).toHaveLength(1);
             expect(seen.decisions[0].report).toBeNull();
+        });
+    });
+
+    describe('a result the runtime could not settle', () => {
+        const unsettled = (
+            label = 'Record of authority',
+            message = 'Two durations cannot be combined.',
+        ) => ({
+            scopeId: 'record',
+            label,
+            rendered: 'Applied by: nobody\nEnds: [unsettled]',
+            valid: false,
+            errors: [{ constraintId: 'one-end', message }],
+        });
+        const standing = (
+            scopeId: string,
+            label: string,
+            rendered: string,
+        ) => ({
+            scopeId,
+            label,
+            rendered,
+            valid: true,
+            errors: [],
+        });
+        const accepted = [
+            { findingId: 'finding-dates', decision: 'accepted' as const },
+        ];
+
+        const previewRows = (): string[] =>
+            [...container.querySelectorAll('.ez-guide-findings__change')].map(
+                (row) => row.textContent ?? '',
+            );
+
+        async function openPreview(
+            report: Parameters<typeof runtime>[1],
+            nominations = [nomination()],
+        ): Promise<void> {
+            await mount(runtime(nominations, report));
+            button('applies').click();
+            await settle();
+        }
+
+        const listedBasis = (): (string | null)[] =>
+            [...container.querySelectorAll('.ez-guide-findings__basis li')].map(
+                (item) => item.textContent,
+            );
+
+        it('shows a surface the runtime could not settle as needing review, with its reasons and none of its text', async () => {
+            await openPreview({
+                accepted: compiled({ surfaces: [unsettled()] }),
+            });
+            const rows = previewRows();
+            const review = rows.find((row) =>
+                row.startsWith('Needs your review: Record of authority'),
+            )!;
+            expect(review).toContain('Not added until it is settled.');
+            expect(review).toContain('Two durations cannot be combined.');
+            expect(rows.some((row) => row.startsWith('Added: Record'))).toBe(
+                false,
+            );
+            expect(text('.ez-guide-findings__preview')).not.toContain(
+                'Applied by: nobody',
+            );
+            expect(
+                container.querySelector('.ez-guide-findings__marking--surface'),
+            ).toBeNull();
+        });
+
+        it('says the surface needs review even when the runtime gave no reason', async () => {
+            await openPreview({
+                accepted: compiled({
+                    surfaces: [{ ...unsettled(), errors: [] }],
+                }),
+            });
+            const review = previewRows().find((row) =>
+                row.startsWith('Needs your review:'),
+            )!;
+            expect(review).toContain('Not added until it is settled.');
+            expect(
+                container.querySelector('.ez-guide-findings__reasons ul'),
+            ).toBeNull();
+        });
+
+        it("lists every surface in the runtime's order with its own label, whatever their number", async () => {
+            await openPreview({
+                accepted: compiled({
+                    surfaces: [
+                        standing(
+                            'record',
+                            'Record of authority',
+                            'Applied by: A',
+                        ),
+                        standing('lineage', 'Lineage', 'From: B'),
+                        unsettled('Sources'),
+                    ],
+                    basis: [],
+                }),
+            });
+            expect(previewRows().slice(1)).toEqual([
+                'Added: Record of authorityApplied by: A',
+                'Added: LineageFrom: B',
+                'Needs your review: SourcesNot added until it is settled.Two durations cannot be combined.',
+            ]);
+        });
+
+        it('lists a citation when the shown surface states only a longer reference of its guide', async () => {
+            await openPreview(
+                {
+                    accepted: compiled({
+                        surfaces: [
+                            standing(
+                                'record',
+                                'Record of authority',
+                                'Derived from: Operations Guide, item 1.10',
+                            ),
+                        ],
+                        basis: [
+                            {
+                                citation: 'Operations Guide, item 1.1',
+                                rule: ruleRef('dates'),
+                            },
+                        ],
+                    }),
+                },
+                [nomination({ reference: '1.1' })],
+            );
+            expect(listedBasis()).toEqual(['Operations Guide, item 1.1']);
+        });
+
+        describe('the basis when a surface groups the items of one guide', () => {
+            const items = (): GuideNomination[] => [
+                nomination({
+                    findingId: 'f-1',
+                    reference: '1.1',
+                    rule: ruleRef('first'),
+                }),
+                nomination({
+                    findingId: 'f-2',
+                    reference: '4.2',
+                    rule: ruleRef('second'),
+                }),
+            ];
+            const basis = [
+                {
+                    citation: 'Operations Guide, item 1.1',
+                    rule: ruleRef('first'),
+                },
+                {
+                    citation: 'Operations Guide, item 4.2',
+                    rule: ruleRef('second'),
+                },
+            ];
+
+            it('states the basis once when the surface cites the guide with both items', async () => {
+                await openPreview(
+                    {
+                        accepted: compiled({
+                            surfaces: [
+                                standing(
+                                    'record',
+                                    'Record of authority',
+                                    'Derived from: Operations Guide, items 1.1, 4.2\nEnds: 2036',
+                                ),
+                            ],
+                            basis,
+                        }),
+                    },
+                    items(),
+                );
+                expect(
+                    container.querySelector('.ez-guide-findings__basis'),
+                ).toBeNull();
+            });
+
+            it('lists the item-level citations when the surface that groups them needs review', async () => {
+                await openPreview(
+                    {
+                        accepted: compiled({
+                            surfaces: [
+                                {
+                                    ...unsettled(),
+                                    rendered:
+                                        'Derived from: Operations Guide, items 1.1, 4.2',
+                                },
+                            ],
+                            basis,
+                        }),
+                    },
+                    items(),
+                );
+                expect(listedBasis()).toEqual([
+                    'Operations Guide, item 1.1',
+                    'Operations Guide, item 4.2',
+                ]);
+            });
+
+            it('lists only the item the surface leaves out', async () => {
+                await openPreview(
+                    {
+                        accepted: compiled({
+                            surfaces: [
+                                standing(
+                                    'record',
+                                    'Record of authority',
+                                    'Derived from: Operations Guide, item 1.1.',
+                                ),
+                            ],
+                            basis,
+                        }),
+                    },
+                    items(),
+                );
+                expect(listedBasis()).toEqual(['Operations Guide, item 4.2']);
+            });
+        });
+
+        describe('after the answer is confirmed', () => {
+            const confirm = async (
+                report: Parameters<typeof runtime>[1],
+            ): Promise<void> => {
+                await mount(runtime([nomination()], report));
+                button('applies').click();
+                await settle();
+                button('confirm').click();
+                await settle();
+            };
+            const panel = (): HTMLElement | null =>
+                container.querySelector<HTMLElement>(
+                    '.ez-guide-findings__review-panel',
+                );
+
+            it("keeps saying the surface needs review, with the runtime's reasons and none of its text", async () => {
+                await confirm({
+                    accepted: compiled({
+                        surfaces: [
+                            standing('lineage', 'Lineage', 'From: B'),
+                            unsettled('Sources'),
+                        ],
+                    }),
+                });
+                const shown = panel()!;
+                expect(shown.querySelector('h3')!.textContent).toBe(
+                    'Needs your review',
+                );
+                const entries = [
+                    ...shown.querySelectorAll(
+                        '.ez-guide-findings__review-item',
+                    ),
+                ];
+                expect(entries.map((entry) => entry.textContent)).toEqual([
+                    'SourcesNot added until it is settled.Two durations cannot be combined.',
+                ]);
+                expect(shown.textContent).not.toContain('Applied by: nobody');
+            });
+
+            it('says the whole needs review when the runtime could not settle it', async () => {
+                await confirm({
+                    accepted: compiled({
+                        valid: false,
+                        errors: [
+                            {
+                                constraintId: 'one-value',
+                                message: 'Only one value is allowed.',
+                            },
+                        ],
+                        surfaces: [],
+                    }),
+                });
+                expect(panel()!.textContent).toContain('The message');
+                expect(panel()!.textContent).toContain(
+                    'Only one value is allowed.',
+                );
+            });
+
+            it('shows no review panel when every surface stands', async () => {
+                await confirm({ accepted: compiled() });
+                expect(panel()).toBeNull();
+            });
+        });
+
+        describe('what the host is told', () => {
+            const listen = () => {
+                const seen: Array<{ report: DocumentAuditReport | null }> = [];
+                container.addEventListener(
+                    'ezclassify:guide-compilation',
+                    (e) => seen.push((e as CustomEvent).detail),
+                );
+                return seen;
+            };
+            const surfacesOf = (report: DocumentAuditReport | null) =>
+                report!.guideAssessment!.determinedRequiredWhole!.surfaces;
+
+            it('carries each surface with its own validity and reasons, so a host writes only the ones that stand', async () => {
+                const seen = listen();
+                await mount(
+                    runtime([nomination()], {
+                        accepted: compiled({
+                            surfaces: [
+                                standing('lineage', 'Lineage', 'From: B'),
+                                unsettled('Sources'),
+                            ],
+                        }),
+                    }),
+                );
+                button('applies').click();
+                await settle();
+                button('confirm').click();
+                await settle();
+                expect(seen).toHaveLength(1);
+                expect(
+                    surfacesOf(seen[0].report).map((surface) => [
+                        surface.scopeId,
+                        surface.valid,
+                        surface.errors.length,
+                    ]),
+                ).toEqual([
+                    ['lineage', true, 0],
+                    ['record', false, 1],
+                ]);
+            });
+
+            it('reports again when a surface that stood no longer does, so the host takes back what it wrote', async () => {
+                const seen = listen();
+                const rt = runtime([nomination()], {
+                    accepted: compiled({
+                        surfaces: [
+                            standing('record', 'Record', 'Applied by: A'),
+                        ],
+                    }),
+                });
+                await mount(rt);
+                button('applies').click();
+                await settle();
+                button('confirm').click();
+                await settle();
+                expect(seen).toHaveLength(1);
+                rt.audit.mockResolvedValueOnce(
+                    envelope(
+                        auditReport({
+                            nominations: [nomination()],
+                            decisions: accepted,
+                            accepted: compiled({
+                                surfaces: [
+                                    {
+                                        ...unsettled('Record'),
+                                        rendered: 'Applied by: A',
+                                    },
+                                ],
+                            }),
+                        }),
+                    ),
+                );
+                source.value = `${DOCUMENT} Edited.`;
+                source.dispatchEvent(new Event('input'));
+                await new Promise((resolve) => setTimeout(resolve, 450));
+                await settle();
+                expect(seen).toHaveLength(2);
+                expect(surfacesOf(seen[1].report)[0].valid).toBe(false);
+            });
+        });
+    });
+
+    describe('what a short marking is told', () => {
+        it('says a part below the guidance does not cover it while the whole does', async () => {
+            await mount(
+                runtime([nomination()], {
+                    whole: 'MARKING-HIGH',
+                    parts: [
+                        {
+                            marking: '(L)',
+                            start: PASSAGE_START,
+                            end: PASSAGE_END,
+                            offsetEncoding: 'utf-8-bytes',
+                            scopeId: 'part-1',
+                            validation: {
+                                assertions: [],
+                                recognition: {} as never,
+                                valid: true,
+                                inputWasValid: true,
+                                errors: [],
+                                proposedFixes: [],
+                                appliedFixes: [],
+                                rendered: 'L',
+                            },
+                        },
+                    ],
+                    units: [
+                        {
+                            scopeId: 'part-1',
+                            determined: { rendered: 'MARKING-HIGH' },
+                        } as unknown as GuideUnitEvaluation,
+                    ],
+                    wholeCovered: true,
+                    partCovered: false,
+                }),
+            );
+            button('applies').click();
+            await settle();
+            const lines = [
+                ...container.querySelectorAll('.ez-guide-findings__change'),
+            ].map((line) => line.textContent);
+            expect(lines).toContain(
+                'This partmust cover MARKING-HIGHYour marking does not cover it yet: (L)',
+            );
+            expect(lines).toContain(
+                'The messagemust cover MARKING-HIGHYour marking already covers it: MARKING-HIGH',
+            );
+        });
+
+        it('says no marking is set for an unmarked document, whatever the runtime lists as missing', async () => {
+            await mount(
+                runtime([nomination()], {
+                    whole: null,
+                    wholeCovered: false,
+                    wholeMissing: ['FIRST', 'SECOND'],
+                }),
+            );
+            button('applies').click();
+            await settle();
+            const whole = [
+                ...container.querySelectorAll('.ez-guide-findings__change'),
+            ]
+                .map((line) => line.textContent ?? '')
+                .find((line) => line.startsWith('The message'))!;
+            expect(whole).toBe(
+                'The messagemust cover MARKING-HIGHNo marking is set yet.',
+            );
+            expect(text('.ez-guide-findings__preview')).not.toContain('FIRST');
         });
     });
 

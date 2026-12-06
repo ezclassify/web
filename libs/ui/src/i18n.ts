@@ -136,6 +136,9 @@ export const defaultLocale = {
     'findings.added': 'Added: {label}',
     'findings.basis': 'Basis',
     'findings.limits': 'Not completed',
+    'findings.review': 'Needs your review: {label}',
+    'findings.reviewHeading': 'Needs your review',
+    'findings.notAdded': 'Not added until it is settled.',
     'findings.doesNotStand': 'Does not stand as written:',
     'findings.compilation':
         'Because you confirmed {confirmed}, {applying} applies.',

@@ -165,9 +165,12 @@ export interface GuideCompilationEventDetail {
      * combine each with the marking the document already carries through the
      * runtime's aggregate, and never write it over a stricter marking. An empty
      * `rendered` requires nothing of the marking. `surfaces` are written
-     * separately from the marking. Null when nothing is determined: the host
-     * takes back what it wrote from this component, only where the field still
-     * holds it. `computedRules` is then empty.
+     * separately from the marking, and only those with `valid` true: a surface
+     * with `valid` false could not be settled, carries its reasons in `errors`,
+     * and is never written. One written earlier that is no longer valid is
+     * taken back. Null when nothing is determined: the host takes back what it
+     * wrote from this component, only where the field still holds it.
+     * `computedRules` is then empty.
      */
     report: DocumentAuditReport | null;
 }
@@ -227,7 +230,13 @@ interface PreviewRequirement {
  */
 interface PreviewModel {
     changes: PreviewRequirement[];
-    surfaces: { label: string; rendered: string; problems: string[] }[];
+    surfaces: {
+        label: string;
+        rendered: string;
+        /** The runtime could not settle the surface: it is not written. */
+        review: boolean;
+        problems: string[];
+    }[];
     basis: string[];
     limits: string[];
     problems: string[];
@@ -371,6 +380,62 @@ function sameRule(a: RuleReference, b: RuleReference): boolean {
     );
 }
 
+/** Whether `char` can be part of a reference such as `4.2` or `A-1`. */
+const isWordChar = (char: string | undefined): boolean =>
+    char !== undefined && /[\p{L}\p{N}_]/u.test(char);
+
+/**
+ * Whether `line` holds `needle` as a whole token: not inside a longer word or a
+ * longer dotted or dashed reference (`1.1` is not in `1.10` or `1.1.2`, and is
+ * in `1.1, 4.2` and in `item 1.1.`).
+ */
+function holdsToken(line: string, needle: string): boolean {
+    for (let at = line.indexOf(needle); at >= 0;) {
+        const before = line[at - 1];
+        const beforeBefore = line[at - 2];
+        const after = line[at + needle.length];
+        const afterAfter = line[at + needle.length + 1];
+        const joinedBefore =
+            isWordChar(before) ||
+            ((before === '.' || before === '-') && isWordChar(beforeBefore));
+        const joinedAfter =
+            isWordChar(after) ||
+            ((after === '.' || after === '-') && isWordChar(afterAfter));
+        if (!joinedBefore && !joinedAfter) return true;
+        at = line.indexOf(needle, at + 1);
+    }
+    return false;
+}
+
+/**
+ * Whether the text a marking's surfaces show already states a basis citation. A
+ * citation ends in its rule's reference, and a surface that groups the items of
+ * one guide states the guide once with every reference after it, so a citation
+ * is stated when its guide part is on a line that also carries its reference. A
+ * rule with no reference is stated when its whole citation is.
+ */
+function citationStated(
+    citation: string,
+    reference: string | undefined,
+    shown: readonly string[],
+): boolean {
+    const lines = shown.flatMap((text) => text.split('\n'));
+    if (lines.some((line) => holdsToken(line, citation))) return true;
+    if (!reference || !citation.endsWith(reference)) return false;
+    // What precedes the reference is the guide's citation and its word for a
+    // rule: drop the word and the separator before it.
+    const head = citation
+        .slice(0, citation.length - reference.length)
+        .trimEnd()
+        .replace(/\s*\S+$/u, '')
+        .replace(/[\s,;:]+$/u, '');
+    if (head === '') return false;
+    return lines.some((line) => {
+        const at = line.indexOf(head);
+        return at >= 0 && holdsToken(line.slice(at + head.length), reference);
+    });
+}
+
 /** The key a computed rule and the rules that activated it are tracked under. */
 function compilationKey(entry: GuideComputedRule): string {
     const activators = entry.activatedBy.map((rule) => rule.ruleId).sort();
@@ -379,8 +444,9 @@ function compilationKey(entry: GuideComputedRule): string {
 
 /**
  * What a host would write from a determined result: the whole, the surfaces
- * with the scope each belongs to, the basis and the computed rules. Two results
- * with the same key ask the host to write the same thing.
+ * with the scope each belongs to and whether each stands, the basis and the
+ * computed rules. Two results with the same key ask the host to write the same
+ * thing, so a surface that stops standing is reported like one that changes.
  */
 function determinedKey(determined: GuideCompiledResult | null): string {
     if (!determined) return '';
@@ -390,6 +456,8 @@ function determinedKey(determined: GuideCompiledResult | null): string {
         determined.surfaces.map((surface) => [
             surface.scopeId,
             surface.rendered,
+            surface.valid,
+            surface.errors.map((error) => error.message),
         ]),
         determined.basis.map((item) => item.citation),
         determined.computedRules.map(compilationKey),
@@ -1004,6 +1072,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
         }
         const computed = this.computedRules();
         if (computed.length > 0) wanted.push(this.renderCompilation(computed));
+        const review = this.reviewItems();
+        if (review.length > 0) wanted.push(this.renderReview(review));
         const limits = this.guideLimits();
         if (limits.length > 0) wanted.push(this.renderLimits(limits));
         this.listEl.dataset.stale = String(this.phase === 'not-checked');
@@ -1055,6 +1125,60 @@ export class GuideFindings extends ReadOnlyComponentBase {
             held.dataset.decision = fresh.dataset.decision;
         else delete held.dataset.decision;
         return held;
+    }
+
+    /**
+     * What the confirmed answers determine that the runtime could not settle:
+     * each surface and the whole that is not valid, with its reasons.
+     */
+    private reviewItems(): { label: string; reasons: string[] }[] {
+        const determined =
+            this.report?.guideAssessment?.determinedRequiredWhole;
+        if (!determined) return [];
+        const items = determined.surfaces
+            .filter((surface) => !surface.valid)
+            .map((surface) => ({
+                label: surface.label,
+                reasons: surface.errors.map((error) => error.message),
+            }));
+        if (!determined.valid)
+            items.unshift({
+                label: fill(t('findings.previewWhole'), {
+                    whole: roleNoun(this.report!.vocabulary, 'whole'),
+                }),
+                reasons: determined.errors.map((error) => error.message),
+            });
+        return items;
+    }
+
+    /**
+     * What was determined but is not added: the author settles it, and the
+     * runtime's reasons are stated as written.
+     */
+    private renderReview(
+        items: readonly { label: string; reasons: string[] }[],
+    ): HTMLElement {
+        const el = document.createElement('section');
+        el.className = `${ROOT_CLASS}__review-panel`;
+        el.setAttribute('role', 'group');
+        const headingId = `${ROOT_CLASS}-${this.uid}-review`;
+        el.setAttribute('aria-labelledby', headingId);
+        const heading = document.createElement('h3');
+        heading.id = headingId;
+        heading.className = `${ROOT_CLASS}__heading`;
+        heading.textContent = t('findings.reviewHeading');
+        el.appendChild(heading);
+        for (const item of items) {
+            const entry = document.createElement('div');
+            entry.className = `${ROOT_CLASS}__review-item`;
+            const label = document.createElement('p');
+            label.className = `${ROOT_CLASS}__review-label`;
+            label.textContent = item.label;
+            entry.appendChild(label);
+            this.appendReasons(entry, item.reasons);
+            el.appendChild(entry);
+        }
+        return el;
     }
 
     /** What the audit could not complete for the guides, in the runtime's words. */
@@ -1518,21 +1642,26 @@ export class GuideFindings extends ReadOnlyComponentBase {
             (surface: RenderedSurface) => ({
                 label: surface.label,
                 rendered: surface.rendered,
-                problems: surface.valid
-                    ? []
-                    : surface.errors.map((error) => error.message),
+                review: !surface.valid,
+                problems: surface.errors.map((error) => error.message),
             }),
         );
-        // A surface that already carries a citation states it; the list names
-        // only the citations no surface does.
+        // A surface that stands states the citations it carries; one that
+        // needs review shows no text, so it states none. The list names only
+        // the citations no standing surface carries.
+        const shown = determined.surfaces
+            .filter((surface) => surface.valid)
+            .map((surface) => surface.rendered);
         model.basis = determined.basis
-            .map((basis) => basis.citation)
             .filter(
-                (citation) =>
-                    !determined.surfaces.some((surface) =>
-                        surface.rendered.includes(citation),
+                (basis) =>
+                    !citationStated(
+                        basis.citation,
+                        this.referenceOf(basis.rule),
+                        shown,
                     ),
-            );
+            )
+            .map((basis) => basis.citation);
         return model;
     }
 
@@ -1581,12 +1710,20 @@ export class GuideFindings extends ReadOnlyComponentBase {
             if (state) detail.appendChild(state);
         }
         for (const surface of model.surfaces) {
+            if (surface.review) {
+                const detail = row(
+                    fill(t('findings.review'), { label: surface.label }),
+                );
+                detail.parentElement?.classList.add(
+                    `${ROOT_CLASS}__change--review`,
+                );
+                this.appendReasons(detail, surface.problems);
+                continue;
+            }
             const detail = row(
                 fill(t('findings.added'), { label: surface.label }),
             );
-            const body = marking(surface.rendered, 'surface');
-            detail.appendChild(body);
-            this.appendProblems(detail, surface.problems);
+            detail.appendChild(marking(surface.rendered, 'surface'));
         }
         if (model.basis.length > 0) {
             const detail = row(t('findings.basis'));
@@ -1657,6 +1794,28 @@ export class GuideFindings extends ReadOnlyComponentBase {
             items.appendChild(item);
         }
         wrap.appendChild(items);
+        parent.appendChild(wrap);
+    }
+
+    /**
+     * Say that a result is not added and why, in the runtime's words. Nothing
+     * of the result itself is shown, so it cannot be read as written.
+     */
+    private appendReasons(parent: HTMLElement, reasons: string[]): void {
+        const wrap = document.createElement('div');
+        wrap.className = `${ROOT_CLASS}__reasons`;
+        const lead = document.createElement('span');
+        lead.textContent = t('findings.notAdded');
+        wrap.appendChild(lead);
+        if (reasons.length > 0) {
+            const items = document.createElement('ul');
+            for (const reason of reasons) {
+                const item = document.createElement('li');
+                item.textContent = reason;
+                items.appendChild(item);
+            }
+            wrap.appendChild(items);
+        }
         parent.appendChild(wrap);
     }
 
@@ -1907,12 +2066,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
     } {
         const nominated = this.nominations().find((n) => sameRule(n.rule, ref));
         const guideView = this.ruleViews?.find((v) => v.id === ref.artifact.id);
-        const view = guideView
-            ? [
-                  ...guideView.categories.flatMap((c) => c.items),
-                  ...guideView.uncategorized,
-              ].find((r) => r.id === ref.ruleId)
-            : undefined;
+        const view = this.viewOf(ref);
         const reference = nominated?.reference ?? view?.reference;
         const term = resolveVocabulary(
             this.guideOf(ref)?.vocabulary ?? guideView?.vocabulary,
@@ -1926,6 +2080,25 @@ export class GuideFindings extends ReadOnlyComponentBase {
             outcome:
                 nominated?.proposedRendered ?? (view?.outcomeText || undefined),
         };
+    }
+
+    /** The guide's own view of a rule, once the guides have been asked. */
+    private viewOf(ref: RuleReference) {
+        const guideView = this.ruleViews?.find((v) => v.id === ref.artifact.id);
+        return guideView
+            ? [
+                  ...guideView.categories.flatMap((c) => c.items),
+                  ...guideView.uncategorized,
+              ].find((r) => r.id === ref.ruleId)
+            : undefined;
+    }
+
+    /** The reference a rule carries in its guide, when it has one. */
+    private referenceOf(ref: RuleReference): string | undefined {
+        return (
+            this.nominations().find((n) => sameRule(n.rule, ref))?.reference ??
+            this.viewOf(ref)?.reference
+        );
     }
 
     /** Ask the guides for their rules once, so a computed rule can be named. */

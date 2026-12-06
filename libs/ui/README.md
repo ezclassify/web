@@ -307,6 +307,13 @@ over a stricter marking. An empty `rendered` means the guidance requires nothing
 of the marking, so leave the marking as it is. `rendered` never contains the
 `surfaces` of the same result; write those separately from the marking.
 
+Write a surface only when its `valid` is true. A surface with `valid: false`
+could not be settled, for example because two durations cannot be combined. Its
+`errors` give the reason, its `rendered` text is not to be written, and the
+author sees it as needing review. When a surface you wrote stops being valid,
+the event fires again with that surface marked `valid: false`: take back what
+you wrote for it.
+
 ## Favorites
 
 Editable marking controls put Favorites in the EzClassify branding button's
