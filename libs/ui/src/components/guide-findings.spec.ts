@@ -11,6 +11,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import type {
+    CoverageReport,
     ArtifactReference,
     ContextAdapter,
     ContextOperationResult,
@@ -138,6 +139,19 @@ function compiled(
     };
 }
 
+/** The runtime's coverage of an authored marking against a determined one. */
+function coverageReport(covered: boolean): CoverageReport {
+    return {
+        covered,
+        missing: [],
+        missingLabels: [],
+        excess: [],
+        excessLabels: [],
+        rendered: '',
+        refusals: [],
+    };
+}
+
 /** An audit answer over the nominations, with `accepted` findings decided. */
 function auditReport(
     options: {
@@ -147,6 +161,10 @@ function auditReport(
         whole?: string | null;
         parts?: DocumentAuditReport['parts'];
         partRequired?: boolean;
+        /** The runtime's coverage of the whole; absent when it reports none. */
+        wholeCovered?: boolean;
+        /** The runtime's coverage of part-1; absent when it reports none. */
+        partCovered?: boolean;
         guides?: GuideSummary[];
         limitations?: DocumentAuditReport['limitations'];
         guideAssessment?: boolean;
@@ -207,12 +225,26 @@ function auditReport(
                           units: options.units ?? [],
                           limitations: [],
                       },
-                      unitCoverage: [],
+                      unitCoverage:
+                          accepted && options.partCovered !== undefined
+                              ? [
+                                    {
+                                        scopeId: 'part-1',
+                                        determinedCoverage: coverageReport(
+                                            options.partCovered,
+                                        ),
+                                        projectedCoverage: null,
+                                    },
+                                ]
+                              : [],
                       determinedRequiredWhole: accepted
                           ? (options.accepted ?? compiled())
                           : null,
                       projectedRequiredWhole: null,
-                      determinedWholeCoverage: null,
+                      determinedWholeCoverage:
+                          accepted && options.wholeCovered !== undefined
+                              ? coverageReport(options.wholeCovered)
+                              : null,
                       projectedWholeCoverage: null,
                   },
         limitations: options.limitations ?? [],
@@ -670,6 +702,8 @@ describe('GuideFindings', () => {
                 parts: part('(L)'),
                 accepted: compiled({ rendered: 'MARKING-HIGH' }),
                 units: [partUnit('MARKING-HIGH')],
+                wholeCovered: false,
+                partCovered: false,
             });
             await mount(rt);
             button('applies').click();
@@ -689,9 +723,11 @@ describe('GuideFindings', () => {
             const lines = [
                 ...container.querySelectorAll('.ez-guide-findings__change'),
             ].map((line) => line.textContent);
-            expect(lines).toContain('This part(L) becomes MARKING-HIGH');
             expect(lines).toContain(
-                'The messageMARKING-LOW becomes MARKING-HIGH',
+                'This partmust cover MARKING-HIGHYour marking does not cover it yet: (L)',
+            );
+            expect(lines).toContain(
+                'The messagemust cover MARKING-HIGHYour marking does not cover it yet: MARKING-LOW',
             );
             expect(lines).toContain(
                 'Added: Record of authorityApplied by: J. Rivera\nBasis: Operations Guide, item 4.2',
@@ -699,6 +735,94 @@ describe('GuideFindings', () => {
             expect(button('confirm').textContent).toBe('Confirm');
             expect(button('cancel').textContent).toBe('Cancel');
             expect(card().dataset.state).toBe('preview');
+        });
+
+        describe('what the guidance requires of the whole and the part', () => {
+            const preview = async (
+                report: Parameters<typeof auditReport>[0],
+            ): Promise<{ whole: string; part: string; all: string }> => {
+                await mount(runtime([nomination()], report));
+                button('applies').click();
+                await settle();
+                const lines = [
+                    ...container.querySelectorAll('.ez-guide-findings__change'),
+                ].map((line) => line.textContent ?? '');
+                return {
+                    whole: lines.find((l) => l.startsWith('The message'))!,
+                    part: lines.find((l) => l.startsWith('This part'))!,
+                    all: container.querySelector('.ez-guide-findings__preview')!
+                        .textContent!,
+                };
+            };
+
+            it('says a stricter whole already covers the requirement and never says it becomes it', async () => {
+                const shown = await preview({
+                    whole: 'MARKING-HIGH//EXTRA//MORE',
+                    accepted: compiled({ rendered: 'MARKING-HIGH' }),
+                    wholeCovered: true,
+                });
+                expect(shown.whole).toBe(
+                    'The messagemust cover MARKING-HIGHYour marking already covers it: MARKING-HIGH//EXTRA//MORE',
+                );
+                expect(shown.all).not.toContain('becomes');
+            });
+
+            it('says a lower whole does not cover the requirement yet', async () => {
+                const shown = await preview({
+                    whole: 'MARKING-LOW',
+                    wholeCovered: false,
+                });
+                expect(shown.whole).toBe(
+                    'The messagemust cover MARKING-HIGHYour marking does not cover it yet: MARKING-LOW',
+                );
+            });
+
+            it('says no marking is set yet when the document has no whole', async () => {
+                const shown = await preview({
+                    whole: null,
+                    wholeCovered: false,
+                });
+                expect(shown.whole).toBe(
+                    'The messagemust cover MARKING-HIGHNo marking is set yet.',
+                );
+                expect(shown.all).not.toContain('nothing yet');
+            });
+
+            it('states only the requirement when the runtime reports no coverage', async () => {
+                const shown = await preview({ whole: 'MARKING-LOW' });
+                expect(shown.whole).toBe('The messagemust cover MARKING-HIGH');
+            });
+
+            it('judges the part by its own coverage', async () => {
+                const shown = await preview({
+                    whole: 'MARKING-HIGH',
+                    parts: part('(H)'),
+                    units: [partUnit('MARKING-HIGH')],
+                    wholeCovered: true,
+                    partCovered: true,
+                });
+                expect(shown.part).toBe(
+                    'This partmust cover MARKING-HIGHYour marking already covers it: (H)',
+                );
+            });
+
+            it('announces the answer over a stricter whole without claiming a change to it', async () => {
+                await mount(
+                    runtime([nomination()], {
+                        whole: 'MARKING-HIGH//EXTRA',
+                        wholeCovered: true,
+                    }),
+                );
+                button('applies').click();
+                await settle();
+                button('confirm').click();
+                await settle();
+                const live = container.querySelector('[aria-live="polite"]')!;
+                await new Promise((resolve) => setTimeout(resolve, 30));
+                expect(live.textContent).toBe(
+                    'Operations Guide, item 4.2: You confirmed that it applies.',
+                );
+            });
         });
 
         it('moves focus to Confirm when the preview opens', async () => {

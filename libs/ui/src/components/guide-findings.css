@@ -167,6 +167,7 @@
 }
 
 .ez-guide-findings__marking {
+    overflow-wrap: anywhere;
     font-family:
         ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
         monospace;
@@ -185,10 +186,14 @@
     font-size: 0.95em;
 }
 
-.ez-guide-findings__marking--before {
-    text-decoration: line-through;
-    text-decoration-thickness: 1px;
+.ez-guide-findings__marking--current {
     font-weight: 400;
+}
+
+.ez-guide-findings__coverage {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--ez-color-muted);
 }
 
 .ez-guide-findings__marking--surface {

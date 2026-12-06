@@ -155,9 +155,12 @@ export interface GuideCompilationEventDetail {
      */
     computedRules: GuideComputedRule[];
     /**
-     * The audit whose marking, surfaces and basis the host writes. Null when
-     * the document holds no text, so nothing computed applies. `computedRules`
-     * is then empty.
+     * The audit that carries the guidance to write. Its determined `rendered`
+     * markings are the minimum the guidance requires, not a replacement:
+     * combine each with the marking the document already carries through the
+     * runtime's aggregate, and never write it over a stricter marking. Null
+     * when the document holds no text, so nothing computed applies.
+     * `computedRules` is then empty.
      */
     report: DocumentAuditReport | null;
 }
@@ -189,12 +192,28 @@ interface FindingsMarkup {
 }
 
 /**
- * What a preview shows: the changes, then the other facts that would be
- * written.
+ * What the accepted guidance requires of one marking: a minimum the marking
+ * must cover, never a replacement for it.
+ */
+interface PreviewRequirement {
+    label: string;
+    /** The minimum the runtime determined; absent when it computed none. */
+    required?: string;
+    /** The marking the document carries now; absent when none is set. */
+    current?: string;
+    /**
+     * Whether `current` covers `required`, as the accepted audit's own coverage
+     * reports it; absent when the runtime reported none.
+     */
+    covered?: boolean;
+}
+
+/**
+ * What a preview shows: what the guidance requires of the whole and the part,
+ * then the other facts that would be written.
  */
 interface PreviewModel {
-    /** `after` is absent when the runtime computed no value for the line. */
-    changes: { label: string; before?: string; after?: string }[];
+    changes: PreviewRequirement[];
     surfaces: { label: string; rendered: string; problems: string[] }[];
     basis: string[];
     limits: string[];
@@ -1383,9 +1402,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * What accepting `nomination` would change: the part it sits in and the
-     * whole, from the audit now against the audit with the finding accepted,
-     * then the other surfaces and the basis the accepted audit carries.
+     * What accepting `nomination` requires: the minimum the part it sits in and
+     * the whole must cover, from the audit with the finding accepted, and
+     * whether the marking the document carries now covers it, then the other
+     * surfaces and the basis the accepted audit carries.
      */
     private previewOf(
         nomination: GuideNomination,
@@ -1405,10 +1425,14 @@ export class GuideFindings extends ReadOnlyComponentBase {
             const unit = accepted.guideAssessment?.evaluation?.units.find(
                 (u) => u.scopeId === part.scopeId,
             );
+            const coverage = accepted.guideAssessment?.unitCoverage.find(
+                (u) => u.scopeId === part.scopeId,
+            )?.determinedCoverage;
             model.changes.unshift({
                 label: partLabel,
-                before: part.marking,
-                after: unit?.determined?.rendered,
+                required: unit?.determined?.rendered,
+                current: part.marking || undefined,
+                covered: coverage?.covered,
             });
         } else if (current.markingRequirements.part) {
             model.changes.unshift({ label: partLabel });
@@ -1426,7 +1450,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
      */
     private modelOf(
         audit: DocumentAuditReport,
-        wholeBefore: string | null,
+        wholeNow: string | null,
     ): PreviewModel {
         const determined = audit.guideAssessment?.determinedRequiredWhole;
         const model: PreviewModel = {
@@ -1446,8 +1470,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 label: fill(t('findings.previewWhole'), {
                     whole: roleNoun(audit.vocabulary, 'whole'),
                 }),
-                before: wholeBefore ?? undefined,
-                after: determined.rendered,
+                required: determined.rendered,
+                current: wholeNow || undefined,
+                covered:
+                    audit.guideAssessment?.determinedWholeCoverage?.covered,
             });
         }
         model.problems = determined.valid
@@ -1504,22 +1530,16 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
         for (const change of model.changes) {
             const detail = row(change.label);
-            if (change.after === undefined) {
+            if (change.required === undefined) {
                 detail.append(t('findings.notComputed'));
-            } else if (change.before === change.after) {
-                detail.append(
-                    marking(change.after, 'after'),
-                    ` (${t('findings.unchanged')})`,
-                );
-            } else {
-                if (change.before === undefined) {
-                    detail.append(t('findings.nothing'));
-                } else detail.append(marking(change.before, 'before'));
-                detail.append(
-                    ` ${t('findings.becomes')} `,
-                    marking(change.after, 'after'),
-                );
+                continue;
             }
+            detail.append(
+                `${t('findings.mustCover')} `,
+                marking(change.required, 'required'),
+            );
+            const state = this.coverageNode(change, marking);
+            if (state) detail.appendChild(state);
         }
         for (const surface of model.surfaces) {
             const detail = row(
@@ -1554,6 +1574,34 @@ export class GuideFindings extends ReadOnlyComponentBase {
         wrap.appendChild(list);
         this.appendProblems(wrap, model.problems);
         return wrap;
+    }
+
+    /**
+     * Whether the marking the document carries covers the requirement, in the
+     * runtime's own words. Nothing is said when the runtime reported no
+     * coverage for a marking that is set.
+     */
+    private coverageNode(
+        change: PreviewRequirement,
+        marking: (text: string, className: string) => HTMLElement,
+    ): HTMLElement | null {
+        const state = document.createElement('span');
+        state.className = `${ROOT_CLASS}__coverage`;
+        if (change.current === undefined) {
+            state.textContent = t('findings.coverNone');
+        } else if (change.covered === undefined) {
+            return null;
+        } else {
+            state.append(
+                `${t(
+                    change.covered
+                        ? 'findings.coverSufficient'
+                        : 'findings.coverInsufficient',
+                )} `,
+                marking(change.current, 'current'),
+            );
+        }
+        return state;
     }
 
     private appendProblems(parent: HTMLElement, problems: string[]): void {

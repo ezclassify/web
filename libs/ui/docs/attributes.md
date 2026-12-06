@@ -415,9 +415,11 @@ never changes your document.
 ```
 
 Each match is a card with two equal answers, "It applies" and "It does not apply".
-Neither is chosen for the author. "It applies" shows a preview of the marking and
-the recorded basis before and after, and nothing is kept until the author
-confirms it. An optional note travels with the answer. When the guide computes
+Neither is chosen for the author. "It applies" shows a preview of what the guidance
+requires and the recorded basis, and nothing is kept until the author confirms
+it. The preview states a requirement, such as "must cover" a marking, and says
+whether the marking the document carries already covers it. It never says the
+document's marking becomes the required one. An optional note travels with the answer. When the guide computes
 a rule from the answers the author confirmed, the rule is applied for them and
 shown with what it adds. It asks nothing.
 
@@ -465,6 +467,13 @@ audit for the answer and no preview had produced one.
 `ezclassify:guide-compilation` also fires when computed rules stop applying,
 with an empty `computedRules`: remove what you wrote from them. `report` is null
 when the document holds no text.
+
+The `rendered` marking on `report.guideAssessment.determinedRequiredWhole` is
+the minimum the guidance requires, not the marking to write. Combine it with the
+marking the document already carries through the runtime's aggregate before you
+write anything, and never write it over a stricter marking.
+`determinedWholeCoverage.covered` says whether the document's marking already
+covers it.
 
 Type each `detail` with `GuideDecisionEventDetail`, `GuideDecisionsEventDetail`
 and `GuideCompilationEventDetail`, exported from `@ezclassify/ui`:

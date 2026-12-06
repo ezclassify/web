@@ -288,10 +288,16 @@ person answering:
     data-ezclassify-guide-findings-actor-name="J. Smith"></div>
 ```
 
-Each answer is confirmed after a preview of what it would change, and is
+Each answer is confirmed after a preview of what the guidance requires, and is
 reported in `ezclassify:guide-decision`. Keep the `decisions` from
 `ezclassify:guide-decisions` to reopen the same answers. The options and events
 are in [docs/attributes.md](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#declaring-guide-findings).
+
+The `rendered` marking on `guideAssessment.determinedRequiredWhole` in the
+`report` of `ezclassify:guide-decision` and `ezclassify:guide-compilation` is
+the minimum the guidance requires. Combine it with the marking the document
+already carries through the runtime's aggregate before you write it, and never
+write it over a stricter marking.
 
 ## Favorites
 
