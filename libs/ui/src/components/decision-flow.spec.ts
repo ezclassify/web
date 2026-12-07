@@ -1616,6 +1616,97 @@ function createTextInputEngine(): SchemeEngineAdapter {
     } as unknown as SchemeEngineAdapter);
 }
 
+describe('DecisionFlow: a multi-valued text step', () => {
+    let container: HTMLDivElement;
+    let flow: DecisionFlow;
+
+    beforeEach(async () => {
+        const engine = createTextInputEngine();
+        const profile = engine.getScheme() as SchemePublicView;
+        profile.categories.find((c) => c.id === 'label')!.single = false;
+        (
+            profile.concepts.find((c) => c.id === 'LABEL_TEXT')!
+                .textInput as Record<string, unknown>
+        ).encoding = { type: 'text', pattern: '^[^,]+$' };
+        container = document.createElement('div');
+        container.setAttribute(
+            'data-ezclassify-decisionflow-categories',
+            '["level","label"]',
+        );
+        document.body.appendChild(container);
+        flow = new DecisionFlow();
+        await flow.init(container, toCtx(engine));
+        await enterFlow(container);
+        container
+            .querySelectorAll<HTMLButtonElement>(
+                '.ez-decision-flow__step-dot',
+            )[1]
+            .click();
+    });
+
+    afterEach(() => {
+        flow.destroy();
+        container.remove();
+    });
+
+    const lines = () =>
+        container.querySelector<HTMLTextAreaElement>(
+            '.ez-decision-flow__text-field',
+        )!;
+    const labels = () =>
+        flow
+            .getAssertions()
+            .filter((a) => a.categoryId === 'label')
+            .map((a) => a.value);
+    const type = (value: string) => {
+        lines().value = value;
+        lines().dispatchEvent(new Event('input'));
+    };
+
+    it('draws one box with a line for each value, named by the concept', () => {
+        expect(lines().tagName).toBe('TEXTAREA');
+        expect(lines().getAttribute('aria-label')).toBe('Labeled By');
+        expect(
+            container.querySelector('.ez-decision-flow__text-hint')
+                ?.textContent,
+        ).toBe('Name or initials (one per line)');
+    });
+
+    it('states each complete line as its own value, in the order typed', () => {
+        type('Smith\nJones\n\nLee');
+        expect(labels()).toEqual(['Smith', 'Jones', 'Lee']);
+        type('Smith\nLee');
+        expect(labels()).toEqual(['Smith', 'Lee']);
+        type('');
+        expect(labels()).toEqual([]);
+    });
+
+    it('keeps a line out of the marking while it does not fit the value form, and says so', () => {
+        type('Smith\nbad, line');
+        expect(labels()).toEqual(['Smith']);
+        expect(lines().getAttribute('aria-invalid')).toBe('true');
+        expect(
+            container.querySelector('.ez-decision-flow__value-error')
+                ?.textContent,
+        ).toContain('Invalid format');
+        expect(lines().value).toBe('Smith\nbad, line');
+    });
+
+    it('shows the values the marking holds, whoever stated them, one to a line', async () => {
+        flow.setAssertions(
+            ['Guide A, item 1', 'Guide B, item 2'].map((value) => ({
+                conceptId: 'LABEL_TEXT',
+                categoryId: 'label',
+                value,
+                confidence: 'certain',
+                source: 'rule',
+            })) as Assertion[],
+        );
+        await settle();
+        expect(lines().value).toBe('Guide A, item 1\nGuide B, item 2');
+    });
+});
+
 describe('DecisionFlow: text_input steps', () => {
     let container: HTMLDivElement;
     let tiEngine: SchemeEngineAdapter;

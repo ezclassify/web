@@ -144,6 +144,9 @@ export interface DecisionFlowOptions extends ComponentOptions {
     nativeFields?: readonly (HTMLInputElement | HTMLTextAreaElement)[];
 }
 
+/** A box the author types a value into. */
+type ValueControl = HTMLInputElement | HTMLTextAreaElement;
+
 interface ConceptDef {
     id: string;
     /**
@@ -308,7 +311,7 @@ export class DecisionFlow extends ComponentBase {
      * Each value field's line for its expected form, used when the box is too
      * narrow.
      */
-    private readonly formatHints = new WeakMap<HTMLInputElement, HTMLElement>();
+    private readonly formatHints = new WeakMap<ValueControl, HTMLElement>();
     /** Refits the open value fields' expected form as their boxes resize. */
     private formatObserver: ResizeObserver | null = null;
     /** Under the step's options: why the option in question is unavailable. */
@@ -2336,7 +2339,9 @@ export class DecisionFlow extends ComponentBase {
         const concepts = this.visibleConcepts(step).filter((c) => c.textInput);
         const named = concepts.length > 1;
         for (const concept of concepts) {
-            const { input, after } = this.valueField(step, concept, false);
+            const { input, after } = step.single
+                ? this.valueField(step, concept, false)
+                : this.linesField(step, concept);
             const wrap = document.createElement('div');
             wrap.className = 'ez-decision-flow__text-field-wrap';
             if (named) {
@@ -2463,10 +2468,146 @@ export class DecisionFlow extends ComponentBase {
     }
 
     /**
+     * A multi-valued category's value-taking concept: one box holding a value
+     * to a line. Each complete line is a value the marking states, in the order
+     * typed, and the box shows every value the marking holds for the concept,
+     * whoever stated it. Lines that do not fit the concept's form stay in the
+     * box, unstated, with the problem named under it.
+     */
+    private linesField(
+        step: StepDef,
+        concept: ConceptDef,
+    ): { input: HTMLTextAreaElement; after: HTMLElement[] } {
+        const ti = concept.textInput!;
+        const fieldId = `df-value-${step.categoryId}-${concept.id}`;
+
+        // The browser checks a line against the concept's form the way it
+        // checks a single value field.
+        const probe = document.createElement('input');
+        applyTextInputAttributes(probe, ti);
+        const lineProblem = (line: string): string => {
+            probe.value = line;
+            return capturedValueProblem(probe, ti, false);
+        };
+        const linesOf = (text: string): string[] =>
+            text
+                .split('\n')
+                .map((line) => line.trim())
+                .filter((line) => line !== '');
+
+        const held = this.assertions
+            .filter(
+                (a) =>
+                    a.conceptId === concept.id &&
+                    a.categoryId === step.categoryId &&
+                    a.value,
+            )
+            .map((a) => this.shownValue(step, concept, a.value!));
+        // What the author is typing stays as typed while the values it
+        // states are the ones the marking holds; any other change to the
+        // marking's values shows instead.
+        const pending =
+            this.pendingText?.conceptId === concept.id &&
+            this.pendingText.categoryId === step.categoryId
+                ? this.pendingText.value
+                : null;
+        const typedStates =
+            pending !== null &&
+            JSON.stringify(
+                linesOf(pending).filter((line) => !lineProblem(line)),
+            ) === JSON.stringify(held);
+
+        const input = document.createElement('textarea');
+        input.id = fieldId;
+        input.rows = 3;
+        input.dataset.conceptId = concept.id;
+        input.readOnly = this.locked;
+        input.className = 'ez-decision-flow__text-field';
+        input.setAttribute('aria-label', ti.label ?? concept.name);
+        input.value = typedStates ? pending : held.join('\n');
+
+        const hint = document.createElement('div');
+        hint.className = 'ez-decision-flow__text-hint';
+        hint.id = `${fieldId}-hint`;
+        hint.textContent = ti.placeholder
+            ? `${ti.placeholder} (one per line)`
+            : 'One per line';
+        const errorEl = document.createElement('div');
+        errorEl.className = 'ez-decision-flow__value-error';
+        errorEl.id = `${fieldId}-error`;
+        errorEl.setAttribute('role', 'alert');
+        input.setAttribute('aria-describedby', `${hint.id} ${errorEl.id}`);
+
+        const lines = (): string[] => linesOf(input.value);
+        const showError = () => {
+            const message = lines().map(lineProblem).find(Boolean) ?? '';
+            errorEl.textContent = message;
+            if (message) input.setAttribute('aria-invalid', 'true');
+            else input.removeAttribute('aria-invalid');
+        };
+
+        input.addEventListener('input', () => {
+            if (this._destroyed || this.nativeLocked) return;
+            showError();
+            this.enterValues(
+                step,
+                concept,
+                input.value,
+                lines().filter((line) => !lineProblem(line)),
+            );
+        });
+        // Enter starts the next line.
+        input.addEventListener('keydown', (e) => e.stopPropagation());
+        showError();
+        return { input, after: [hint, errorEl] };
+    }
+
+    /**
+     * The author edited a lines field. The concept's values become the complete
+     * lines, in the order typed; a value already held keeps its own fact, and
+     * the typed text stays in the field.
+     */
+    private enterValues(
+        step: StepDef,
+        concept: ConceptDef,
+        typed: string,
+        lines: string[],
+    ): void {
+        const held = this.assertions.filter(
+            (a) =>
+                a.conceptId === concept.id && a.categoryId === step.categoryId,
+        );
+        this.pendingText = {
+            categoryId: step.categoryId,
+            conceptId: concept.id,
+            value: typed,
+        };
+        const next = lines.map(
+            (line) =>
+                held.find((a) => a.value === line) ??
+                statedCapture(
+                    { conceptId: concept.id, categoryId: step.categoryId },
+                    line,
+                ),
+        );
+        if (held.length === next.length && held.every((a, i) => a === next[i]))
+            return;
+        const before = this.heldChoices();
+        this.beginUserEdit();
+        this.editedCategory = step.categoryId;
+        this._restoreFocusAfterRender = true;
+        this.assertions = [
+            ...this.assertions.filter((a) => !held.includes(a)),
+            ...next,
+        ];
+        void this.readChoice(before);
+    }
+
+    /**
      * Show a value field's expected form once: in the empty box when it fits
      * there, or else as the line under the box while the box is empty.
      */
-    private fitFormat(input: HTMLInputElement): void {
+    private fitFormat(input: ValueControl): void {
         const hint = this.formatHints.get(input);
         if (!hint) return;
         const text = hint.textContent ?? '';
@@ -2485,14 +2626,14 @@ export class DecisionFlow extends ComponentBase {
     /** Fit each open value field's expected form now and as its box resizes. */
     private fitFormats(): void {
         this.formatObserver?.disconnect();
-        const inputs = this.stepEl.querySelectorAll<HTMLInputElement>(
+        const inputs = this.stepEl.querySelectorAll<ValueControl>(
             '.ez-decision-flow__text-field',
         );
         if (inputs.length === 0) return;
         if (!this.formatObserver && typeof ResizeObserver === 'function')
             this.formatObserver = new ResizeObserver((entries) => {
                 for (const entry of entries)
-                    this.fitFormat(entry.target as HTMLInputElement);
+                    this.fitFormat(entry.target as ValueControl);
             });
         for (const input of inputs) {
             this.fitFormat(input);
@@ -3388,7 +3529,7 @@ function writeBreakableRun(el: HTMLElement, text: string): void {
  * with no width yet (a closed step, or no layout) counts as fitting; it is
  * measured again once it has one.
  */
-function formatFits(input: HTMLInputElement, text: string): boolean {
+function formatFits(input: ValueControl, text: string): boolean {
     const style = getComputedStyle(input);
     const room =
         input.clientWidth -
