@@ -357,7 +357,7 @@ verbatim and have no effect unless the controller reads them.
 | `data-ezclassify-guide-findings-actor-id`         | `guide-findings`     | author   | the identifier your application knows the person applying guidance by; recorded with each answer                                  | (required)                         |
 | `data-ezclassify-guide-findings-actor-name`       | `guide-findings`     | author   | the person's name, and position where you have it; recorded with each answer                                                      | (required)                         |
 | `data-ezclassify-guide-findings-document-date`    | `guide-findings`     | author   | the document's date, `YYYY-MM-DD`, which a duration in years counts from                                                          | none sent                          |
-| `data-ezclassify-guide-findings-decisions`        | `guide-findings`     | author   | JSON array of the answers to open with, as reported by `ezclassify:guide-decisions`                                               | none answered                      |
+| `data-ezclassify-guide-findings-decisions`        | `guide-findings`     | author   | JSON array of the answers to open with, as reported by `ezclassify:guide-decisions`; keep each answer's `recorded` with it        | none answered                      |
 | `data-ezclassify-guide-findings-show-rationale`   | `guide-findings`     | author   | `"false"` hides each rule's remarks on its card                                                                                   | shown                              |
 
 > Shared options harvested off the host (not under the controller prefix):
@@ -452,6 +452,13 @@ Every request to the runtime is abandoned after 10 seconds and a late reply is
 dropped. An unreachable runtime never blocks the author's work. Answers for
 matches the document no longer holds are dropped after each completed check and
 reported in `ezclassify:guide-decisions`.
+
+Each answer in `ezclassify:guide-decisions` carries `recorded`: `true` when the
+runtime recorded it, `false` when the runtime answered that it kept no record,
+and `null` when the runtime did not answer. Keep it with the answer and hand it
+back in `decisions`, so a reopened panel shows the same "Not recorded" or "Not
+confirmed" line under the answer. A `recorded` that is not `true`, `false` or
+`null` refuses `decisions`; an answer without one shows no line.
 
 `actor-id` and `actor-name` may not be blank or hold control characters; the
 component refuses them with `guide-actor-refused`. A note holds at most 1000

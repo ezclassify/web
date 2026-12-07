@@ -44,6 +44,7 @@ export {
     type GuideFindingsOptions,
     type GuideDecisionEventDetail,
     type GuideDecisionsEventDetail,
+    type GuideStoredDecision,
     type GuideCompilationEventDetail,
 } from './guide-findings';
 export { DecisionFlow } from './decision-flow';

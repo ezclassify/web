@@ -677,6 +677,93 @@ describe('GuideFindings', () => {
         });
     });
 
+    describe('the record outcome an answer carries', () => {
+        it.each([
+            [true, 'Recorded'],
+            [false, 'Not recorded'],
+            [null, 'Not confirmed'],
+        ])(
+            'shows the line for recorded %s when the host hands the answer back',
+            async (recorded, line) => {
+                await mount(runtime(), {
+                    decisions: JSON.stringify([
+                        {
+                            findingId: 'finding-dates',
+                            decision: 'accepted',
+                            recorded,
+                        },
+                    ]),
+                });
+                expect(card().dataset.state).toBe('answered');
+                expect(
+                    text('.ez-guide-findings__record')
+                        .replace(/\.$/, '')
+                        .toLowerCase(),
+                ).toContain(line.toLowerCase());
+            },
+        );
+
+        it('draws no line for an answer that carries none', async () => {
+            await mount(runtime(), {
+                decisions: [
+                    { findingId: 'finding-dates', decision: 'accepted' },
+                ],
+            });
+            expect(
+                container.querySelector('.ez-guide-findings__record'),
+            ).toBeNull();
+        });
+
+        it('stores the outcome with the answer, reports it, and replaces it on a later answer', async () => {
+            const rt = runtime();
+            rt.decide.mockRejectedValueOnce(new Error('offline'));
+            const lists: unknown[] = [];
+            container.addEventListener('ezclassify:guide-decisions', (e) =>
+                lists.push((e as CustomEvent).detail.decisions),
+            );
+            await mount(rt);
+            button('does-not-apply').click();
+            await settle();
+            expect(lists.at(-1)).toEqual([
+                expect.objectContaining({
+                    findingId: 'finding-dates',
+                    decision: 'rejected',
+                    recorded: null,
+                }),
+            ]);
+            errorLog.mockClear();
+            container
+                .querySelector<HTMLButtonElement>('[data-focus="change"]')!
+                .click();
+            await settle();
+            button('does-not-apply').click();
+            await settle();
+            expect(lists.at(-1)).toEqual([
+                expect.objectContaining({
+                    findingId: 'finding-dates',
+                    recorded: true,
+                }),
+            ]);
+            errorLog.mockClear();
+        });
+
+        it('keeps the outcome out of what the runtime is given', async () => {
+            const rt = runtime();
+            await mount(rt, {
+                decisions: [
+                    {
+                        findingId: 'finding-dates',
+                        decision: 'rejected',
+                        recorded: false,
+                    },
+                ],
+            });
+            expect(
+                rt.audit.mock.calls[0][0].guideDeterminations?.findings,
+            ).toEqual([{ findingId: 'finding-dates', decision: 'rejected' }]);
+        });
+    });
+
     describe('"It applies"', () => {
         const part = (marking: string): DocumentAuditReport['parts'] => [
             {
@@ -1069,7 +1156,11 @@ describe('GuideFindings', () => {
             ).toBe('MARKING-HIGH');
             expect(onDecisions.mock.calls[0][0]).toEqual({
                 decisions: [
-                    { findingId: 'finding-dates', decision: 'accepted' },
+                    {
+                        findingId: 'finding-dates',
+                        decision: 'accepted',
+                        recorded: true,
+                    },
                 ],
             });
             expect(card().dataset.state).toBe('answered');
@@ -1655,6 +1746,37 @@ describe('GuideFindings', () => {
             );
             expect(container.textContent).not.toMatch(
                 /fail|missed|forgot|blame|overdue/i,
+            );
+        });
+
+        it('counts an answer reopened with Change answer as not answered until it is answered again', async () => {
+            await mount(runtime([nomination()]));
+            container
+                .querySelector<HTMLButtonElement>(
+                    '[data-finding-id="finding-dates"] [data-focus="does-not-apply"]',
+                )!
+                .click();
+            await settle();
+            expect(text('.ez-guide-findings__summary-lead')).toBe(
+                'Every match is answered',
+            );
+            container
+                .querySelector<HTMLButtonElement>(
+                    '[data-finding-id="finding-dates"] [data-focus="change"]',
+                )!
+                .click();
+            await settle();
+            expect(text('.ez-guide-findings__summary-lead')).toBe(
+                '1 match not answered yet',
+            );
+            container
+                .querySelector<HTMLButtonElement>(
+                    '[data-finding-id="finding-dates"] [data-focus="does-not-apply"]',
+                )!
+                .click();
+            await settle();
+            expect(text('.ez-guide-findings__summary-lead')).toBe(
+                'Every match is answered',
             );
         });
 
@@ -2799,6 +2921,14 @@ describe('GuideFindings', () => {
             [
                 'a decision with an unknown answer',
                 { decisions: '[{"findingId":"x","decision":"maybe"}]' },
+                'guide-decisions-refused',
+            ],
+            [
+                'a decision whose recorded is not true, false or null',
+                {
+                    decisions:
+                        '[{"findingId":"x","decision":"accepted","recorded":"yes"}]',
+                },
                 'guide-decisions-refused',
             ],
             [

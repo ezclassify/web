@@ -61,6 +61,7 @@ export type { MarkedInputOptions } from './components';
 export type {
     GuideDecisionEventDetail,
     GuideDecisionsEventDetail,
+    GuideStoredDecision,
     GuideCompilationEventDetail,
 } from './components';
 export type {

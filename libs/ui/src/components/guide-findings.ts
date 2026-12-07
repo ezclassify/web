@@ -116,9 +116,22 @@ export interface GuideFindingsOptions extends ComponentOptions {
      * or the array itself. The host persists the answers the component reports
      * in `ezclassify:guide-decisions` and hands them back here.
      */
-    decisions?: string | readonly GuideFindingDetermination[];
+    decisions?: string | readonly GuideStoredDecision[];
     /** Show each rule's remarks on its card (default: true). */
     showRationale?: boolean;
+}
+
+/**
+ * An answer as the host keeps it: the determination plus what became of the
+ * runtime's record of it.
+ */
+export interface GuideStoredDecision extends GuideFindingDetermination {
+    /**
+     * True when the runtime recorded the answer, false when it answered that it
+     * kept none, null when it did not answer at all. Absent when nothing is
+     * known, as for an answer stored before it was submitted.
+     */
+    recorded?: boolean | null;
 }
 
 /** What `ezclassify:guide-decision` carries. */
@@ -146,7 +159,7 @@ export interface GuideDecisionEventDetail {
 /** What `ezclassify:guide-decisions` carries. */
 export interface GuideDecisionsEventDetail {
     /** Every answer the author has given, for the host to keep. */
-    decisions: GuideFindingDetermination[];
+    decisions: GuideStoredDecision[];
 }
 
 /**
@@ -198,7 +211,7 @@ interface FindingsMarkup {
     textElement: HTMLElement;
     actor: GuideActor;
     documentDate?: string;
-    decisions: GuideFindingDetermination[];
+    decisions: GuideStoredDecision[];
 }
 
 /**
@@ -304,7 +317,7 @@ function isCalendarDate(value: string): boolean {
  */
 function parseDecisions(
     value: string | readonly unknown[],
-): GuideFindingDetermination[] | null {
+): GuideStoredDecision[] | null {
     let parsed: unknown = value;
     if (typeof value === 'string') {
         try {
@@ -315,10 +328,10 @@ function parseDecisions(
     }
     if (!Array.isArray(parsed)) return null;
     const seen = new Set<string>();
-    const decisions: GuideFindingDetermination[] = [];
+    const decisions: GuideStoredDecision[] = [];
     for (const entry of parsed as unknown[]) {
         if (!isRecord(entry)) return null;
-        const { findingId, decision, reason, proposalOrigin } = entry;
+        const { findingId, decision, reason, proposalOrigin, recorded } = entry;
         if (typeof findingId !== 'string' || findingId === '') return null;
         if (decision !== 'accepted' && decision !== 'rejected') return null;
         if (seen.has(findingId)) return null;
@@ -335,14 +348,45 @@ function parseDecisions(
             proposalOrigin !== 'host-imported'
         )
             return null;
+        if (
+            recorded !== undefined &&
+            recorded !== null &&
+            typeof recorded !== 'boolean'
+        )
+            return null;
         decisions.push({
             findingId,
             decision,
             ...(reason !== undefined ? { reason } : {}),
             ...(proposalOrigin !== undefined ? { proposalOrigin } : {}),
+            ...(recorded !== undefined ? { recorded } : {}),
         });
     }
     return decisions;
+}
+
+/** What a stored answer says of its record, as the card states it. */
+function storedRecording(
+    stored: GuideStoredDecision | undefined,
+): CardState['recording'] {
+    if (stored?.recorded === undefined) return null;
+    return stored.recorded === null
+        ? 'not-confirmed'
+        : stored.recorded
+          ? 'recorded'
+          : 'not-recorded';
+}
+
+/**
+ * The determination the runtime is given: the stored answer without its record
+ * outcome.
+ */
+function determinationOf(
+    stored: GuideStoredDecision,
+): GuideFindingDetermination {
+    const determination: GuideStoredDecision = { ...stored };
+    delete determination.recorded;
+    return determination;
 }
 
 /**
@@ -550,7 +594,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private announcer!: HTMLElement;
 
     private markup!: FindingsMarkup;
-    private decisions = new Map<string, GuideFindingDetermination>();
+    private decisions = new Map<string, GuideStoredDecision>();
     private cards = new Map<string, CardState>();
     /** The computed rules last reported to the host, as a key. */
     private reportedCompilation = '';
@@ -672,7 +716,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /** The answers the author has given, as the host keeps them. */
-    getDecisions(): GuideFindingDetermination[] {
+    getDecisions(): GuideStoredDecision[] {
         return [...this.decisions.values()].map((d) => ({ ...d }));
     }
 
@@ -754,7 +798,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         if (!decisions) {
             throw new RefusedMarkup(
                 'guide-decisions-refused',
-                `[GuideFindings] "decisions" must be a JSON array of { findingId, decision: "accepted" | "rejected", reason? } with each finding once, got: ${String(opts.decisions)}`,
+                `[GuideFindings] "decisions" must be a JSON array of { findingId, decision: "accepted" | "rejected", reason?, recorded? } with each finding once, got: ${String(opts.decisions)}`,
             );
         }
 
@@ -784,7 +828,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         return {
             text,
             guideDeterminations: {
-                findings: decisions.map((d) => ({ ...d })),
+                findings: decisions.map(determinationOf),
                 manualSelections: [],
             },
             actor: this.markup.actor,
@@ -799,9 +843,9 @@ export class GuideFindings extends ReadOnlyComponentBase {
         determination: GuideFindingDetermination,
     ): GuideFindingDetermination[] {
         return [
-            ...[...this.decisions.values()].filter(
-                (d) => d.findingId !== determination.findingId,
-            ),
+            ...[...this.decisions.values()]
+                .filter((d) => d.findingId !== determination.findingId)
+                .map(determinationOf),
             determination,
         ];
     }
@@ -966,7 +1010,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 reopened: false,
                 note: this.decisions.get(finding)?.reason ?? '',
                 noteOpen: false,
-                recording: null,
+                recording: storedRecording(this.decisions.get(finding)),
                 notice: null,
                 previewTicket: 0,
             };
@@ -977,7 +1021,9 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
     private unansweredCount(): number {
         return this.nominations().filter(
-            (n) => !this.decisions.has(n.findingId),
+            (n) =>
+                !this.decisions.has(n.findingId) ||
+                this.cards.get(n.findingId)?.reopened === true,
         ).length;
     }
 
@@ -1970,7 +2016,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
                     guideDeterminations: {
                         findings: [...this.decisions.values()]
                             .filter((d) => d.findingId !== finding)
-                            .map((d) => ({ ...d })),
+                            .map(determinationOf),
                         manualSelections: [],
                     },
                     determination,
@@ -2001,7 +2047,15 @@ export class GuideFindings extends ReadOnlyComponentBase {
         }
 
         this.answering = null;
-        this.decisions.set(finding, determination);
+        this.decisions.set(finding, {
+            ...determination,
+            recorded:
+                recording === 'recorded'
+                    ? true
+                    : recording === 'not-recorded'
+                      ? false
+                      : null,
+        });
         card.previewing = false;
         card.previewLoading = false;
         card.preview = null;
