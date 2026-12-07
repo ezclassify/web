@@ -135,6 +135,25 @@ describe('component locator viewport labels', () => {
         window.dispatchEvent(new Event('resize'));
         expect(frames.size).toBe(1);
     });
+    it('keeps a label inside the visible right edge of its region', () => {
+        const { target, region, chip } = mount();
+        box(target, 0, 0, window.innerWidth, window.innerHeight);
+        box(region, 100, 100, 400, 50);
+        box(chip, 0, 0, 120, 20);
+        target.dispatchEvent(new Event('scroll'));
+        flush();
+        const x = Number.parseFloat(
+            chip.style.getPropertyValue('--ezx-label-left'),
+        );
+        expect(x + 120).toBeLessThanOrEqual(500);
+        box(region, 100, 100, 90, 50);
+        target.dispatchEvent(new Event('scroll'));
+        flush();
+        expect(
+            Number.parseFloat(chip.style.getPropertyValue('--ezx-label-left')) +
+                120,
+        ).toBeLessThanOrEqual(190);
+    });
     it('does not float labels for regions fully clipped inside a scroller', () => {
         const { target, region, chip } = mount();
         box(region, 30, 10, 200, 50);

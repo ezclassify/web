@@ -56,6 +56,7 @@ import {
     type ComponentEngineSource,
     type ComponentOptions,
 } from './component-base-readonly';
+import { setMarkingText } from './marking-text';
 import { createAnnouncer, announce } from './component-utils';
 import { fill, t } from '../i18n';
 import { getMountHost } from '../mount-host-registry';
@@ -112,9 +113,10 @@ export interface GuideFindingsOptions extends ComponentOptions {
     /** The document's date, YYYY-MM-DD, which a duration in years counts from. */
     documentDate?: string;
     /**
-     * The answers to open with: a JSON array of guide finding determinations,
-     * or the array itself. The host persists the answers the component reports
-     * in `ezclassify:guide-decisions` and hands them back here.
+     * The answers to open with: a JSON array of stored answers (determinations,
+     * each with its `recorded` when known), or the array itself. The host keeps
+     * the `stored` answers the component reports in
+     * `ezclassify:guide-decisions` and hands them back here.
      */
     decisions?: string | readonly GuideStoredDecision[];
     /** Show each rule's remarks on its card (default: true). */
@@ -158,8 +160,17 @@ export interface GuideDecisionEventDetail {
 
 /** What `ezclassify:guide-decisions` carries. */
 export interface GuideDecisionsEventDetail {
-    /** Every answer the author has given, for the host to keep. */
-    decisions: GuideStoredDecision[];
+    /**
+     * Every answer the author has given, as determinations: send these to the
+     * runtime, which accepts exactly this shape.
+     */
+    decisions: GuideFindingDetermination[];
+    /**
+     * The same answers with what became of the runtime's record of each: keep
+     * these, and pass them back as `decisions` to reopen the panel with the
+     * same lines under the answers. Never send these to the runtime.
+     */
+    stored: GuideStoredDecision[];
 }
 
 /**
@@ -715,8 +726,20 @@ export class GuideFindings extends ReadOnlyComponentBase {
         if (this.container) this.container.innerHTML = '';
     }
 
-    /** The answers the author has given, as the host keeps them. */
-    getDecisions(): GuideStoredDecision[] {
+    /**
+     * The answers the author has given, as determinations: what the runtime
+     * accepts.
+     */
+    getDecisions(): GuideFindingDetermination[] {
+        return [...this.decisions.values()].map(determinationOf);
+    }
+
+    /**
+     * The answers the author has given, with what became of the runtime's
+     * record of each, as the host keeps them to hand back as the `decisions`
+     * option.
+     */
+    getStoredDecisions(): GuideStoredDecision[] {
         return [...this.decisions.values()].map((d) => ({ ...d }));
     }
 
@@ -1433,7 +1456,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const [lead, tail = ''] = t('findings.marksAs').split('{rendered}');
         const marking = document.createElement('span');
         marking.className = `${ROOT_CLASS}__marking`;
-        marking.textContent = rendered;
+        setMarkingText(marking, rendered);
         p.append(lead, marking, tail);
         return p;
     }
@@ -1746,7 +1769,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const marking = (text: string, className: string) => {
             const span = document.createElement('span');
             span.className = `${ROOT_CLASS}__marking ${ROOT_CLASS}__marking--${className}`;
-            span.textContent = text;
+            setMarkingText(span, text);
             return span;
         };
 
@@ -2128,6 +2151,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private emitDecisions(): void {
         this.emit<GuideDecisionsEventDetail>('ezclassify:guide-decisions', {
             decisions: this.getDecisions(),
+            stored: this.getStoredDecisions(),
         });
     }
 

@@ -76,7 +76,10 @@ describe('@ezclassify/ui public surface', () => {
     // A host types the `detail` of the guide-findings events from the entry,
     // so the three detail types are importable without a deep path.
     it('exports the guide-findings event detail types', () => {
-        const decisions: GuideDecisionsEventDetail = { decisions: [] };
+        const decisions: GuideDecisionsEventDetail = {
+            decisions: [],
+            stored: [],
+        };
         const compilation: GuideCompilationEventDetail = {
             computedRules: [],
             report: null,

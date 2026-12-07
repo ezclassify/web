@@ -423,7 +423,7 @@
     display: none;
 }
 .ez-status-mark__count {
-    margin-inline-end: 0;
+    margin-inline-end: 0.25em;
     font-family: inherit;
     font-size: 0.8125em;
     font-weight: 700;

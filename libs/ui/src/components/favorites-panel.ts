@@ -28,6 +28,7 @@ import type {
     MaybePromise,
     SchemePublicView,
 } from '@ezclassify/types';
+import { setMarkingText } from './marking-text';
 import { createAnnouncer, announce } from './component-utils';
 import { adoptStylesOnce } from '../styles/adopt';
 import { t } from '../i18n';
@@ -859,12 +860,13 @@ export class FavoritesPanel {
         if (isCurrent) row.classList.add('proto-dropdown-item--selected');
         const label = document.createElement('div');
         label.className = 'proto-dropdown-item__label';
-        label.textContent = entry.label || entry.marking;
+        if (entry.label) label.textContent = entry.label;
+        else setMarkingText(label, entry.marking);
         row.appendChild(label);
         if (entry.label) {
             const desc = document.createElement('div');
             desc.className = 'proto-dropdown-item__desc';
-            desc.textContent = entry.marking;
+            setMarkingText(desc, entry.marking);
             row.appendChild(desc);
         }
         if (isCurrent) {

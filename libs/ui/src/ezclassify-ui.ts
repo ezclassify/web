@@ -31,6 +31,7 @@ import {
 import { acceptedValue, judgedAsHeld } from './loaded-value';
 import { assertionFactKey, assertionOriginKey } from './assertion-identity';
 import { fixAssertions } from './components/rule-errors';
+import { setMarkingText } from './components/marking-text';
 import {
     type Assertion as EngineAssertion,
     type ContextSchemeEngineAdapter,
@@ -2569,7 +2570,7 @@ export class EzClassifyUI {
                 const update = (s: EzClassifyState) => {
                     const write = ++scopedWrite;
                     if (viewScopes.length === 0 || renderViewRefused(s)) {
-                        el.textContent = s.rendered || EMPTY_VALUE;
+                        setMarkingText(el, s.rendered || EMPTY_VALUE);
                         return;
                     }
                     void this.writeInScopes(el, s.assertions, viewScopes)
@@ -2577,7 +2578,7 @@ export class EzClassifyUI {
                         .then((text) => {
                             if (write !== scopedWrite || this._destroyed)
                                 return;
-                            el.textContent = text || EMPTY_VALUE;
+                            setMarkingText(el, text || EMPTY_VALUE);
                         });
                 };
                 const unsub = this.store.subscribe(sourceId, update);

@@ -357,7 +357,7 @@ verbatim and have no effect unless the controller reads them.
 | `data-ezclassify-guide-findings-actor-id`         | `guide-findings`     | author   | the identifier your application knows the person applying guidance by; recorded with each answer                                  | (required)                         |
 | `data-ezclassify-guide-findings-actor-name`       | `guide-findings`     | author   | the person's name, and position where you have it; recorded with each answer                                                      | (required)                         |
 | `data-ezclassify-guide-findings-document-date`    | `guide-findings`     | author   | the document's date, `YYYY-MM-DD`, which a duration in years counts from                                                          | none sent                          |
-| `data-ezclassify-guide-findings-decisions`        | `guide-findings`     | author   | JSON array of the answers to open with, as reported by `ezclassify:guide-decisions`; keep each answer's `recorded` with it        | none answered                      |
+| `data-ezclassify-guide-findings-decisions`        | `guide-findings`     | author   | JSON array of the answers to open with: the `stored` answers reported by `ezclassify:guide-decisions`                             | none answered                      |
 | `data-ezclassify-guide-findings-show-rationale`   | `guide-findings`     | author   | `"false"` hides each rule's remarks on its card                                                                                   | shown                              |
 
 > Shared options harvested off the host (not under the controller prefix):
@@ -453,12 +453,17 @@ dropped. An unreachable runtime never blocks the author's work. Answers for
 matches the document no longer holds are dropped after each completed check and
 reported in `ezclassify:guide-decisions`.
 
-Each answer in `ezclassify:guide-decisions` carries `recorded`: `true` when the
-runtime recorded it, `false` when the runtime answered that it kept no record,
-and `null` when the runtime did not answer. Keep it with the answer and hand it
-back in `decisions`, so a reopened panel shows the same "Not recorded" or "Not
-confirmed" line under the answer. A `recorded` that is not `true`, `false` or
-`null` refuses `decisions`; an answer without one shows no line.
+`ezclassify:guide-decisions` reports every answer twice. `decisions` holds the
+determinations, exactly what the runtime accepts: send these to the runtime,
+for example as the `guideDeterminations` of a document audit. `stored` holds the
+same answers with `recorded`: `true` when the runtime recorded it, `false` when
+the runtime answered that it kept no record, and `null` when the runtime did
+not answer. Keep `stored` and hand it back in the `decisions` option, so a
+reopened panel shows the same "Not recorded" or "Not confirmed" line under the
+answer. Never send `stored` to the runtime, which rejects the unknown field.
+`getDecisions()` and `getStoredDecisions()` return the same two lists. A
+`recorded` that is not `true`, `false` or `null` refuses the `decisions`
+option; an answer without one shows no line.
 
 `actor-id` and `actor-name` may not be blank or hold control characters; the
 component refuses them with `guide-actor-refused`. A note holds at most 1000
@@ -472,11 +477,11 @@ Guide text, rule text and the passage are rendered as text, never as markup.
 
 Events, on the host, bubbling and composed:
 
-| Event                          | `detail`                                                                                                    |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `ezclassify:guide-decision`    | `{ determination, recorded, record?, report }` for every answer given; read it, never write from it         |
-| `ezclassify:guide-decisions`   | `{ decisions }`, every answer so far; keep it and pass it back as `decisions`                               |
-| `ezclassify:guide-compilation` | `{ computedRules, report }` whenever the result the guidance determines changes; write from this event only |
+| Event                          | `detail`                                                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `ezclassify:guide-decision`    | `{ determination, recorded, record?, report }` for every answer given; read it, never write from it           |
+| `ezclassify:guide-decisions`   | `{ decisions, stored }`, every answer so far; send `decisions` to the runtime, keep `stored` and pass it back |
+| `ezclassify:guide-compilation` | `{ computedRules, report }` whenever the result the guidance determines changes; write from this event only   |
 
 `recorded` is true when the runtime wrote and synced its record of the answer,
 false when it answered that it kept none, and null when it did not answer and
@@ -519,9 +524,12 @@ and `GuideCompilationEventDetail`, exported from `@ezclassify/ui`:
 import type { GuideDecisionsEventDetail } from '@ezclassify/ui';
 
 host.addEventListener('ezclassify:guide-decisions', (event) => {
-    const { decisions } = (event as CustomEvent<GuideDecisionsEventDetail>)
-        .detail;
-    save(decisions);
+    const { decisions, stored } = (
+        event as CustomEvent<GuideDecisionsEventDetail>
+    ).detail;
+    save(stored); // reopen with these as the `decisions` option
+    // `decisions` is what the runtime takes as guideDeterminations.findings
+    sendToRuntime(decisions);
 });
 ```
 

@@ -289,8 +289,9 @@ person answering:
 ```
 
 Each answer is confirmed after a preview of what the guidance requires, and is
-reported in `ezclassify:guide-decision`. Keep the `decisions` from
-`ezclassify:guide-decisions` to reopen the same answers. The options and events
+reported in `ezclassify:guide-decision`. Keep the `stored` answers from
+`ezclassify:guide-decisions` to reopen the same answers, and send its
+`decisions` to the runtime. The options and events
 are in [docs/attributes.md](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#declaring-guide-findings).
 
 Write from `ezclassify:guide-compilation` only. It fires whenever the result

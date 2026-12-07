@@ -34,6 +34,7 @@ import {
     type GuideRuleView,
     type MaybePromise,
 } from '@ezclassify/types';
+import { setMarkingText } from './marking-text';
 import type { ComponentEngineSource } from './component-base-readonly';
 import {
     isComponentContextAdapter,
@@ -1444,7 +1445,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
         const value = document.createElement('span');
         value.className = 'ezc-guide-marking-value';
         this.markingValue = value;
-        value.textContent = target.getCurrent().rendered || EMPTY_VALUE;
+        setMarkingText(value, target.getCurrent().rendered || EMPTY_VALUE);
         row.append(label, value);
         root.appendChild(row);
         this.markingTools = this.mountFieldTools(

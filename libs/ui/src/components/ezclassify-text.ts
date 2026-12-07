@@ -14,6 +14,7 @@
  * would be a lot of churn).
  */
 
+import { setMarkingText } from './marking-text';
 import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
@@ -323,7 +324,7 @@ export class EzClassifyText implements ComponentInstance {
                 } as ValidationError,
             ];
         }
-        this.host.textContent = this.rendered;
+        setMarkingText(this.host, this.rendered);
         this.applyValidationClasses();
         this.emitChange();
     }

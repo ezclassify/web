@@ -204,6 +204,17 @@ describe('EzClassifyText (standalone)', () => {
         }
     });
 
+    it('holds each hyphenated token of its marking together', async () => {
+        host.textContent = 'c1,c2';
+        await field.init(host as HTMLDivElement, toCtx(engine));
+        expect(host.textContent).toBe('c1,c2');
+        expect(
+            [...host.querySelectorAll<HTMLElement>('span')].map(
+                (run) => run.style.whiteSpace,
+            ),
+        ).toEqual(['nowrap']);
+    });
+
     it('reads a host that names one scope as that scope, in its output', async () => {
         const meta = engine.getSchemeMeta();
         engine.getSchemeMeta = () => ({
@@ -801,7 +812,7 @@ describe('EzClassifyText (declarative via EzClassifyUI)', () => {
         // Text-mirror sets textContent to the rendered value of the source marking.
         // The store seeds from the host, so the text may be set at init time.
         // At minimum, textContent should not be the EzClassifyText component chrome.
-        expect(out.children.length).toBe(0);
+        expect(out.querySelector('[class]')).toBeNull();
     });
 
     it('text-mirrors an empty source with a word a screen reader announces, not a dash', async () => {

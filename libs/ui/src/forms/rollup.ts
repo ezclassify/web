@@ -25,6 +25,7 @@ import { showsStandalonePart } from '../format-resolver';
 import { schemeHasParts } from '../scheme-parts';
 import { getFormat, toFieldAssertions } from './state';
 import { showCopiedIndicator } from './dom';
+import { setMarkingText } from '../components/marking-text';
 import { isOwnedBy } from '../element-scanner';
 import { TRANSLATE_ATTRIBUTE } from '../components/translated-view';
 import { fill, t } from '../i18n';
@@ -764,7 +765,7 @@ function writeOutputValue(el: HTMLElement, rendered: string): void {
         el.dispatchEvent(realmEvent(el, 'Event', 'input', { bubbles: true }));
         el.dispatchEvent(realmEvent(el, 'Event', 'change', { bubbles: true }));
     } else if (el.textContent !== rendered) {
-        el.textContent = rendered;
+        setMarkingText(el, rendered);
     }
 }
 

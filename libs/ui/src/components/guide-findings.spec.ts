@@ -537,6 +537,13 @@ describe('GuideFindings', () => {
             expect(text('.ez-guide-findings__marks-as')).toBe(
                 'The guide marks this: MARKING-HIGH',
             );
+            const held = container.querySelector<HTMLElement>(
+                '.ez-guide-findings__marks-as .ez-guide-findings__marking > span',
+            )!;
+            expect([held.textContent, held.style.whiteSpace]).toEqual([
+                'MARKING-HIGH',
+                'nowrap',
+            ]);
             expect(text('.ez-guide-findings__duration')).toBe(
                 'Lasts 10 years from the document date',
             );
@@ -718,12 +725,27 @@ describe('GuideFindings', () => {
             const rt = runtime();
             rt.decide.mockRejectedValueOnce(new Error('offline'));
             const lists: unknown[] = [];
-            container.addEventListener('ezclassify:guide-decisions', (e) =>
-                lists.push((e as CustomEvent).detail.decisions),
-            );
+            const plain: unknown[] = [];
+            container.addEventListener('ezclassify:guide-decisions', (e) => {
+                lists.push((e as CustomEvent).detail.stored);
+                plain.push((e as CustomEvent).detail.decisions);
+            });
             await mount(rt);
             button('does-not-apply').click();
             await settle();
+            expect(plain.at(-1)).toEqual([
+                { findingId: 'finding-dates', decision: 'rejected' },
+            ]);
+            expect(findings.getDecisions()).toEqual([
+                { findingId: 'finding-dates', decision: 'rejected' },
+            ]);
+            expect(findings.getStoredDecisions()).toEqual([
+                {
+                    findingId: 'finding-dates',
+                    decision: 'rejected',
+                    recorded: null,
+                },
+            ]);
             expect(lists.at(-1)).toEqual([
                 expect.objectContaining({
                     findingId: 'finding-dates',
@@ -761,6 +783,24 @@ describe('GuideFindings', () => {
             expect(
                 rt.audit.mock.calls[0][0].guideDeterminations?.findings,
             ).toEqual([{ findingId: 'finding-dates', decision: 'rejected' }]);
+        });
+
+        it('reopens from the stored answers with the line, and reports plain determinations', async () => {
+            const stored = [
+                {
+                    findingId: 'finding-dates',
+                    decision: 'rejected',
+                    recorded: false,
+                },
+            ] as const;
+            await mount(runtime(), { decisions: stored });
+            expect(text('.ez-guide-findings__record')).toContain(
+                'Not recorded',
+            );
+            expect(findings.getStoredDecisions()).toEqual(stored);
+            expect(findings.getDecisions()).toEqual([
+                { findingId: 'finding-dates', decision: 'rejected' },
+            ]);
         });
     });
 
@@ -831,6 +871,15 @@ describe('GuideFindings', () => {
             );
             expect(lines).toContain(
                 'Added: Record of authorityApplied by: J. Rivera\nBasis: Operations Guide, item 4.2',
+            );
+            const held = [
+                ...container.querySelectorAll<HTMLElement>(
+                    '.ez-guide-findings__change .ez-guide-findings__marking > span',
+                ),
+            ];
+            expect(held.length).toBeGreaterThan(0);
+            expect(held.every((r) => r.style.whiteSpace === 'nowrap')).toBe(
+                true,
             );
             expect(button('confirm').textContent).toBe('Confirm');
             expect(button('cancel').textContent).toBe('Cancel');
@@ -1156,6 +1205,9 @@ describe('GuideFindings', () => {
             ).toBe('MARKING-HIGH');
             expect(onDecisions.mock.calls[0][0]).toEqual({
                 decisions: [
+                    { findingId: 'finding-dates', decision: 'accepted' },
+                ],
+                stored: [
                     {
                         findingId: 'finding-dates',
                         decision: 'accepted',
@@ -1453,6 +1505,7 @@ describe('GuideFindings', () => {
                 container.querySelector('.ez-guide-findings__record'),
             ).toBeNull();
             expect(findings.getDecisions()).toEqual([]);
+            expect(findings.getStoredDecisions()).toEqual([]);
             expect(onDecision).not.toHaveBeenCalled();
             expect(onDecisions).not.toHaveBeenCalled();
         });
