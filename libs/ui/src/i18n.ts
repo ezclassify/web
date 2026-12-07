@@ -142,7 +142,8 @@ export const defaultLocale = {
     'findings.setYourself':
         'Your answers did not settle this. Set it yourself.',
     'findings.checkReported': 'What the check reported',
-    'findings.doesNotStand': 'Does not stand as written:',
+    'findings.checkFlagged':
+        'The check found a problem with these answers taken together. Review them yourself.',
     'findings.compilation':
         'Because you confirmed {confirmed}, {applying} applies.',
     'findings.compilationApplied':

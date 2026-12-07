@@ -239,6 +239,7 @@ interface PreviewModel {
     }[];
     basis: string[];
     limits: string[];
+    /** What the runtime reported about the whole that no surface repeats. */
     problems: string[];
 }
 
@@ -1635,17 +1636,28 @@ export class GuideFindings extends ReadOnlyComponentBase {
             current: wholeNow || undefined,
             covered: audit.guideAssessment?.determinedWholeCoverage?.covered,
         });
-        model.problems = determined.valid
-            ? []
-            : determined.errors.map((error) => error.message);
+        // A message the card already carries is stated once, wherever it
+        // comes first: the runtime reports the same constraint on the whole
+        // and on each surface it reaches.
+        const stated = new Set<string>();
+        const unstated = (errors: RenderedSurface['errors']): string[] =>
+            errors
+                .filter((error) => {
+                    const key = `${error.constraintId}\u0000${error.message}`;
+                    if (stated.has(key)) return false;
+                    stated.add(key);
+                    return true;
+                })
+                .map((error) => error.message);
         model.surfaces = determined.surfaces.map(
             (surface: RenderedSurface) => ({
                 label: surface.label,
                 rendered: surface.rendered,
                 review: !surface.valid,
-                problems: surface.errors.map((error) => error.message),
+                problems: surface.valid ? [] : unstated(surface.errors),
             }),
         );
+        model.problems = determined.valid ? [] : unstated(determined.errors);
         // A surface that stands states the citations it carries; one that
         // needs review shows no text, so it states none. The list names only
         // the citations no standing surface carries.
@@ -1710,20 +1722,32 @@ export class GuideFindings extends ReadOnlyComponentBase {
             if (state) detail.appendChild(state);
         }
         for (const surface of model.surfaces) {
-            if (surface.review) {
-                const detail = row(
-                    fill(t('findings.review'), { label: surface.label }),
-                );
-                detail.parentElement?.classList.add(
-                    `${ROOT_CLASS}__change--review`,
-                );
-                this.appendReasons(detail, surface.problems);
-                continue;
-            }
+            if (surface.review) continue;
             const detail = row(
                 fill(t('findings.added'), { label: surface.label }),
             );
             detail.appendChild(marking(surface.rendered, 'surface'));
+        }
+        for (const surface of model.surfaces) {
+            if (!surface.review) continue;
+            const detail = row(
+                fill(t('findings.review'), { label: surface.label }),
+            );
+            detail.parentElement?.classList.add(
+                `${ROOT_CLASS}__change--review`,
+            );
+            this.appendReasons(detail, surface.problems);
+        }
+        if (model.problems.length > 0) {
+            const detail = row(t('findings.reviewHeading'));
+            detail.parentElement?.classList.add(
+                `${ROOT_CLASS}__change--review`,
+            );
+            this.appendCheckReport(
+                detail,
+                t('findings.checkFlagged'),
+                model.problems,
+            );
         }
         if (model.basis.length > 0) {
             const detail = row(t('findings.basis'));
@@ -1748,7 +1772,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
             detail.appendChild(items);
         }
         wrap.appendChild(list);
-        this.appendProblems(wrap, model.problems);
         return wrap;
     }
 
@@ -1780,23 +1803,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
         return state;
     }
 
-    private appendProblems(parent: HTMLElement, problems: string[]): void {
-        if (problems.length === 0) return;
-        const wrap = document.createElement('div');
-        wrap.className = `${ROOT_CLASS}__problems`;
-        const lead = document.createElement('span');
-        lead.textContent = t('findings.doesNotStand');
-        wrap.appendChild(lead);
-        const items = document.createElement('ul');
-        for (const message of problems) {
-            const item = document.createElement('li');
-            item.textContent = message;
-            items.appendChild(item);
-        }
-        wrap.appendChild(items);
-        parent.appendChild(wrap);
-    }
-
     /**
      * Say that a result is not added and that the author sets it. The runtime's
      * reasons are engine diagnostics: they sit in a collapsed disclosure,
@@ -1808,25 +1814,48 @@ export class GuideFindings extends ReadOnlyComponentBase {
         wrap.className = `${ROOT_CLASS}__reasons`;
         const lead = document.createElement('span');
         lead.textContent = t('findings.notAdded');
+        wrap.appendChild(lead);
+        this.appendReport(wrap, t('findings.setYourself'), reasons);
+        parent.appendChild(wrap);
+    }
+
+    /**
+     * Say plainly that the check found something the author settles. The
+     * runtime's messages follow in a collapsed disclosure, as written.
+     */
+    private appendCheckReport(
+        parent: HTMLElement,
+        sentence: string,
+        messages: string[],
+    ): void {
+        const wrap = document.createElement('div');
+        wrap.className = `${ROOT_CLASS}__reasons`;
+        this.appendReport(wrap, sentence, messages);
+        parent.appendChild(wrap);
+    }
+
+    private appendReport(
+        wrap: HTMLElement,
+        sentence: string,
+        messages: string[],
+    ): void {
         const guidance = document.createElement('span');
         guidance.className = `${ROOT_CLASS}__reasons-guidance`;
-        guidance.textContent = t('findings.setYourself');
-        wrap.append(lead, guidance);
-        if (reasons.length > 0) {
-            const reported = document.createElement('details');
-            reported.className = `${ROOT_CLASS}__reported`;
-            const summary = document.createElement('summary');
-            summary.textContent = t('findings.checkReported');
-            const items = document.createElement('ul');
-            for (const reason of reasons) {
-                const item = document.createElement('li');
-                item.textContent = reason;
-                items.appendChild(item);
-            }
-            reported.append(summary, items);
-            wrap.appendChild(reported);
+        guidance.textContent = sentence;
+        wrap.appendChild(guidance);
+        if (messages.length === 0) return;
+        const reported = document.createElement('details');
+        reported.className = `${ROOT_CLASS}__reported`;
+        const summary = document.createElement('summary');
+        summary.textContent = t('findings.checkReported');
+        const items = document.createElement('ul');
+        for (const message of messages) {
+            const item = document.createElement('li');
+            item.textContent = message;
+            items.appendChild(item);
         }
-        parent.appendChild(wrap);
+        reported.append(summary, items);
+        wrap.appendChild(reported);
     }
 
     private openPreview(nomination: GuideNomination): void {

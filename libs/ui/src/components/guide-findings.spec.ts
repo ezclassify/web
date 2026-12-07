@@ -2022,6 +2022,87 @@ describe('GuideFindings', () => {
             ]);
         });
 
+        it('states a problem with the answers as a whole in a plain sentence with the messages in a collapsed disclosure', async () => {
+            await openPreview({
+                accepted: compiled({
+                    valid: false,
+                    errors: [
+                        { constraintId: 'one-value', message: 'Only one.' },
+                        { constraintId: 'one-end', message: 'No two ends.' },
+                    ],
+                }),
+            });
+            const rows = previewRows();
+            const review = rows[rows.length - 1];
+            expect(review).toBe(
+                'Needs your reviewThe check found a problem with these answers taken together. Review them yourself.What the check reportedOnly one.No two ends.',
+            );
+            const reported = container.querySelector<HTMLDetailsElement>(
+                '.ez-guide-findings__preview details',
+            )!;
+            expect(reported.open).toBe(false);
+            expect(text('.ez-guide-findings__preview')).not.toContain(
+                'Does not stand',
+            );
+        });
+
+        it('prints a runtime message once per card, whichever surface or the whole it comes from', async () => {
+            const shared = {
+                constraintId: 'one-end',
+                message: 'Two durations cannot be combined.',
+            };
+            await openPreview({
+                accepted: compiled({
+                    valid: false,
+                    errors: [shared, { constraintId: 'x', message: 'Extra.' }],
+                    surfaces: [
+                        { ...unsettled('Sources'), errors: [shared] },
+                        { ...unsettled('Lineage'), errors: [shared] },
+                    ],
+                }),
+            });
+            const reported = [
+                ...container.querySelectorAll('.ez-guide-findings__preview li'),
+            ].map((item) => item.textContent);
+            expect(reported.filter((m) => m === shared.message)).toHaveLength(
+                1,
+            );
+            expect(reported).toContain('Extra.');
+            expect(
+                previewRows().filter((r) => r.startsWith('Needs')).length,
+            ).toBe(3);
+        });
+
+        it('shows no second report when the whole reports only what a surface already holds', async () => {
+            const shared = { constraintId: 'one-end', message: 'Same.' };
+            await openPreview({
+                accepted: compiled({
+                    valid: false,
+                    errors: [shared],
+                    surfaces: [{ ...unsettled(), errors: [shared] }],
+                }),
+            });
+            expect(
+                previewRows().filter((row) => row.startsWith('Needs')),
+            ).toHaveLength(1);
+        });
+
+        it('reads what is written, then what needs review, then the basis', async () => {
+            await openPreview({
+                accepted: compiled({
+                    surfaces: [
+                        unsettled('Sources'),
+                        standing('lineage', 'Lineage', 'From: B'),
+                    ],
+                }),
+            });
+            const rows = previewRows().slice(1);
+            expect(rows).toHaveLength(3);
+            expect(rows[0]).toMatch(/^Added: Lineage/);
+            expect(rows[1]).toMatch(/^Needs your review: Sources/);
+            expect(rows[2]).toMatch(/^Basis/);
+        });
+
         it("lists every surface in the runtime's order with its own label, whatever their number", async () => {
             await openPreview({
                 accepted: compiled({

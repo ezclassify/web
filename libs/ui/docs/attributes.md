@@ -423,12 +423,15 @@ document's marking becomes the required one. When the guidance states nothing
 on a marking's own surface, the preview says it requires nothing of that
 marking and shows no coverage line. Facts the guidance states on other surfaces
 are listed below, each with its own label, in the order the runtime gives them,
-whatever their number. A surface the runtime could not settle is listed as
-"Needs your review". It says in a plain sentence that the answers did not
+whatever their number. What will be written comes first, then anything that
+needs review, then the basis. A surface the runtime could not settle is listed
+as "Needs your review". It says in a plain sentence that the answers did not
 settle it and the author sets it, and none of its text is shown. The runtime's
 reasons are kept verbatim in a collapsed "What the check reported" disclosure
-beneath that sentence, and the panel keeps saying so after the answer is
-confirmed. An optional note travels with the answer. When the guide
+beneath that sentence. A problem the runtime reports about the answers as a
+whole is stated the same way, and a message that already sits under a surface
+is not printed a second time in the preview. The panel keeps saying so after the
+answer is confirmed. An optional note travels with the answer. When the guide
 computes a rule from the answers the author confirmed, the rule is applied for
 them and shown with what it adds. It asks nothing.
 
