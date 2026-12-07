@@ -386,7 +386,7 @@ describe('MarkedTextArea repair rendering', () => {
         'accepts an initial engine repair only for a valid, fully read mark (valid=%s)',
         async (valid) => {
             const fix = {
-                ruleId: 'sig-requires-orcon',
+                ruleId: 'si-g-requires-orcon',
                 action: 'add',
                 add: [{ conceptId: 'ORCON', categoryId: 'dissem' }],
                 message: 'Added ORCON',

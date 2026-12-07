@@ -378,7 +378,7 @@ page, with no code:
     data-ezclassify-controller="guide-checklist"
     data-ezclassify-guide-checklist-editor="notes"
     data-ezclassify-guide-checklist-result="marking"
-    data-ezclassify-guide-checklist-selected='[{"guideId":"data-guide","ruleId":"ip_addr"}]'></div>
+    data-ezclassify-guide-checklist-selected='[{"guideId":"data-guide","ruleId":"ip-address"}]'></div>
 
 <div id="marking"></div>
 ```
