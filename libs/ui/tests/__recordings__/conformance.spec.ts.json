@@ -1271,6 +1271,75 @@
             "method": "GET",
             "statusCode": 200
         },
+        "235a80a38f1adf3d661b756945ebd923cb036be7d243925d81d651a92cd96a24": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "OPEN",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": ["OPEN", "HOLD"],
+                            "categoryId": "kind",
+                            "constraintId": "_single-category:kind",
+                            "message": "Kind allows one value; OPEN and HOLD were given."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`default` could not write `OPEN` (unframable): `kind`: this field was given 2 values (`OPEN`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "[unrepresentable:unframable]",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "236b6a65ed843c1b391055720ddc9c7578d23405b6fcd9d8c449e00eba81bf93": {
             "body": {
                 "resolution": {
@@ -1367,6 +1436,98 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "26a18b4856e179e5246d01dbcfd060c45ea764c5ebdf89d05185e0302327c756": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "ON",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2051-12-05"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "ON 2051-12-05",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "26b8727c9479feadbc8a41d80db58c628d278c15be28d819e4d223edae7d0967": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HOLD/UNTIL 2050-12-31/C1",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "28bd5e1d2051c7f4f2d253bd957c8dc64fe77296ae45eb40e435706168a899ea": {
@@ -1691,6 +1852,58 @@
             "method": "GET",
             "statusCode": 200
         },
+        "34fd7f9958b904ee50aaa50ee42c4ad33e1b14d7a9aef3cf7c906e5203b7dde2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HOLD/UNTIL 2050-12-31/C1",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "35689dcbd9f34ad0e3d1d1599cded0aae24dc09f7a0c656346f72ba83c2ca311": {
             "body": [
                 {
@@ -1777,6 +1990,28 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "369d8185a92d2ef3d5f6b0f8f0540ed0b7793135ea7dc2a8b11c7b1000634e78": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "line",
+                "description": "Conformance test scheme for the latest rollup step. A kind (a plain end on a date, an open kind with no end, or a hold ranked above both), the hold's own limit (an end on a date, or a limit of the same rank with no end), the hold's code and its tags are decided together by one pipeline. Ends are read in either date form the concepts accept. Tests: the later of two plain ends wins, in either form and in either order, and one day in two forms is one end; a higher rank wins over a lower one that ends no later, and wins with no end of its own; of equal ranks the later end wins with its own code; holding nothing in a category ranks as its lowest concept; and every contributor's facts are kept, for the scheme's own checks to judge, when a lower rank ends later than the winner, when a lower rank has no end to compare, when a contributor's ends name different days, or when equal ranks share an end or one has none. Kept facts in the tags, which hold several values, still make a valid marking.",
+                "hasParts": true,
+                "id": "ref-latest-1",
+                "name": "Reference Latest 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "36e15d6a9f524bc5f9d7fa5951c61943f5314a80ac2d4ae49c5b64437a0260d1": {
@@ -2627,6 +2862,70 @@
             "method": "GET",
             "statusCode": 200
         },
+        "4549a37a44de68a3bb736a0d1812dd6389b096a006ed2e9f713f2236d1b21ee7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "T1",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "T2",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HOLD/UNTIL 2050-12-31/C1/T1,T2",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "456f61fe28b8e52efbd4b8e9e7e7e15fdb400218f61e73e42d1b2357c108648f": {
             "body": [
                 {
@@ -2665,6 +2964,51 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "463b6ffc21b3581902210e1053e0d7efd89c8819db01dd87f7b89a9cb1055f6c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C2",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HOLD/C2",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "47b6afc2e89990ab961bf4b3f42f77bf4cd7aaf8b656e06e15ccd90f2793fe1f": {
@@ -3297,6 +3641,76 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "73b6cd83e978670dc9c49e653cf74b55d3c13f893fd8f185fd4b95cc1ccd42da",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "508ace428ab5676eff54864edcdeea22a2381d319349aef7ace8c9c44310f6c3": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "ON",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2051-12-05"
+                        },
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": ["ON", "HOLD"],
+                            "categoryId": "kind",
+                            "constraintId": "_single-category:kind",
+                            "message": "Kind allows one value; ON \"2051-12-05\" and HOLD were given."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "[unrepresentable:unframable]",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6408,6 +6822,46 @@
             "method": "POST",
             "statusCode": 200
         },
+        "8ae6269942017856c682385d4ee4253cf14f94fd5d261a50e4728b57e99ff97e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "ON",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "20511205"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "ON 2051-12-05",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "8b776c7ba3b154219e65e31b0333474cd50948dce212a6373c084297036fc784": {
             "body": [{ "id": "banner", "label": "Banner" }],
             "headers": {
@@ -6525,6 +6979,31 @@
             "method": "GET",
             "statusCode": 200
         },
+        "8faf97c96131dc7fa9a7eb7686677adbd8dd55fc13028931b1db4dbc10429cd9": {
+            "body": {
+                "id": "ref-latest-1",
+                "scheme": {
+                    "id": "ref-latest-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-latest-1",
+                        "roles": ["primary"],
+                        "selector": "ref-latest-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "8fbac1f9677f03a8faa1c1e2c298fc0d81e1d836eda428cd6d987ffaf02c9bca": {
             "body": {
                 "resolution": {
@@ -6637,6 +7116,58 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "92c7f460d96b29680800daf2bcadba1ce917f6b7abc99c8c5e2bf591be8ec992": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HOLD/UNTIL 2050-12-31/C1",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "93163baffd9a397169a43e68e3d97d357aa62bff0f408138a32b5ee27ddc263d": {
@@ -7010,6 +7541,74 @@
             "method": "GET",
             "statusCode": 200
         },
+        "997d08e7e740bb11d44c01d461b49cdcd84bebc199f5ab7fe050e0fc8f1bc1a4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "NO_END",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C2",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": ["C1", "C2"],
+                            "categoryId": "code",
+                            "constraintId": "_single-category:code",
+                            "message": "Code allows one value; C1 and C2 were given."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "[unrepresentable:unframable]",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "99b02f0ecec337539016c31b6336c22cfe5bc94941c8bc1dd0e217ec24a4e999": {
             "body": {
                 "contextId": "sbx-2c0395f9e3dba5dcd2990ff4619235c67c6fc9509705252d35e6c9cc57ac6cba"
@@ -7190,6 +7789,46 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "73b6cd83e978670dc9c49e653cf74b55d3c13f893fd8f185fd4b95cc1ccd42da",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "9fb754d597e8671cb79c5a46144771c8d0cc2167f7520d9c16a054c480f6cae5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "ON",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2051-12-05"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "ON 2051-12-05",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8126,6 +8765,35 @@
             "method": "GET",
             "statusCode": 200
         },
+        "ba92222707a0633e21a9e7bed2851915d789b9a0e21bb883aafc3e595ec1a99d": {
+            "body": [
+                {
+                    "categoryOrder": ["kind", "until", "code", "tag"],
+                    "categorySeparators": { "tag": "," },
+                    "categoryViews": {
+                        "code": "default",
+                        "kind": "default",
+                        "tag": "default",
+                        "until": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": {
+                        "code": "/",
+                        "tag": "/",
+                        "until": "/"
+                    },
+                    "surface": "line"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "bbe7c61bab1e626eb8612af605addd6950ad3742a334ffb16d23c5887dd6f786": {
             "body": {
                 "contextId": "sbx-73b6cd83e978670dc9c49e653cf74b55d3c13f893fd8f185fd4b95cc1ccd42da"
@@ -8337,6 +9005,141 @@
                 "contextId": "sbx-d3655ed5d131a4f566e2486b4a744a4de5391d592352ba20b67ef366e1e75fd8"
             },
             "method": "PUT",
+            "statusCode": 200
+        },
+        "beeb711d1ce10155499d0cac9dd06b587fd60863be2d96e96a249ad88fd81ba9": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "ON",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "20511205"
+                        },
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "20501231"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": ["ON", "HOLD"],
+                            "categoryId": "kind",
+                            "constraintId": "_single-category:kind",
+                            "message": "Kind allows one value; ON \"20511205\" and HOLD were given."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `HOLD`) and declares no separator, so nothing says where one ends and the next begins."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "[unrepresentable:unframable]",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bfa6956cd47ce355d81bf1694ea07b26d14f0ab615d939bb09ee8a5be4a63ab1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "ON",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2036-12-05"
+                        },
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "ON",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2051-12-05"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2060-01-01"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": ["ON"],
+                            "categoryId": "kind",
+                            "constraintId": "_single-category:kind",
+                            "message": "Kind allows one value; ON \"2036-12-05\" and ON \"2051-12-05\" were given."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`default` could not write `ON` (unframable): `kind`: this field was given 2 values (`ON`, `ON`) and declares no separator, so nothing says where one ends and the next begins."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "[unrepresentable:unframable]",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "c018da1813abed4630e7c5a809afbbf4d9ce805afb7f3958e0610db4983e0032": {
@@ -8996,11 +9799,205 @@
             "method": "GET",
             "statusCode": 200
         },
+        "d05f0fb2979ac544b239a976fe992719cbb000a3baf4ffcac782f13809625945": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "ON",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "20511205"
+                        }
+                    ],
+                    "errors": [],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "ON 2051-12-05",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d128af8fba9d7b39be8040acc75b53d0444021b9fa91897a22b912336d2bf15a": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["kind"],
+                    "id": "ON",
+                    "name": "Ends on",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "textInput": {
+                        "encoding": {
+                            "accepts": ["YYYY-MM-DD", "YYYYMMDD"],
+                            "canonical": "YYYY-MM-DD",
+                            "type": "calendar-date"
+                        },
+                        "label": "Date"
+                    },
+                    "views": { "default": "ON {value}" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["kind"],
+                    "id": "OPEN",
+                    "name": "Open",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 0,
+                    "views": { "default": "OPEN" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["kind"],
+                    "id": "HOLD",
+                    "name": "Hold",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 1,
+                    "views": { "default": "HOLD" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["until"],
+                    "id": "UNTIL",
+                    "name": "Held until",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "textInput": {
+                        "encoding": {
+                            "accepts": ["YYYY-MM-DD", "YYYYMMDD"],
+                            "canonical": "YYYY-MM-DD",
+                            "type": "calendar-date"
+                        },
+                        "label": "Date"
+                    },
+                    "views": { "default": "UNTIL {value}" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["until"],
+                    "id": "NO_END",
+                    "name": "Held with no end",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 0,
+                    "views": { "default": "NO END" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["code"],
+                    "id": "C1",
+                    "name": "Code 1",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "C1" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["code"],
+                    "id": "C2",
+                    "name": "Code 2",
+                    "parents": [],
+                    "position": 1,
+                    "views": { "default": "C2" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "T1",
+                    "name": "Tag 1",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "T1" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "T2",
+                    "name": "Tag 2",
+                    "parents": [],
+                    "position": 1,
+                    "views": { "default": "T2" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "d14ce05433e4812c3b8589603d83f24b30ae30b5797bdf51f87b5f6373394fe0": {
             "body": {
                 "contextId": "sbx-f9c828d908f977f7b71032e31005cf20fada96c3971a32600112db145fc72266"
             },
             "method": "PUT",
+            "statusCode": 200
+        },
+        "d288db42b1922620aae66025544ddadafd24ca5ffef85b555d8ae9f2e04e700f": {
+            "body": [
+                {
+                    "id": "kind",
+                    "label": "Kind",
+                    "position": 0,
+                    "required": false,
+                    "rollup": "pipeline",
+                    "single": true
+                },
+                {
+                    "id": "until",
+                    "label": "Until",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "pipeline",
+                    "single": true
+                },
+                {
+                    "id": "code",
+                    "label": "Code",
+                    "position": 2,
+                    "required": false,
+                    "rollup": "pipeline",
+                    "single": true
+                },
+                {
+                    "id": "tag",
+                    "label": "Tag",
+                    "position": 3,
+                    "required": false,
+                    "rollup": "pipeline",
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "d2cbe3d7859291a4470dc90ef80c2e546cc5ef98052fe784ba1b4c807fb9abdb": {
@@ -9566,6 +10563,75 @@
             "method": "POST",
             "statusCode": 200
         },
+        "ddd80b73b733e76e835f996727e96b63930bf4b0016dc551c1d8013265740be9": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C2",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": ["C1", "C2"],
+                            "categoryId": "code",
+                            "constraintId": "_single-category:code",
+                            "message": "Code allows one value; C1 and C2 were given."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "[unrepresentable:unframable]",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "df44ee8ce4a27765f1406066b27bab8c8591e655c563b5847d5daef019bc643f": {
             "body": {
                 "resolution": {
@@ -9883,6 +10949,75 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "e678f763ea6bdc9948ff9938baca47e064305d8ef436ba3835b2927a54832221": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-latest-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-latest-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "kind",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "until",
+                            "conceptId": "UNTIL",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C1",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "code",
+                            "conceptId": "C2",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": ["C1", "C2"],
+                            "categoryId": "code",
+                            "constraintId": "_single-category:code",
+                            "message": "Code allows one value; C1 and C2 were given."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`default` could not write `C1` (unframable): `code`: this field was given 2 values (`C1`, `C2`) and declares no separator, so nothing says where one ends and the next begins."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "[unrepresentable:unframable]",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "e6cf31f21e2417c4da6bb575341f4c5d19af0c5634c1d29b7acd5718943414c9": {
@@ -10300,6 +11435,15 @@
             "method": "POST",
             "statusCode": 200
         },
+        "f188fbae9ea60df0b9421d2b5f6f08095713ef1533ac4171e9370d887c424769": {
+            "body": [{ "id": "line", "label": "Line" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "f3a0c4c240218b2721633c9ec43f48f63d05dedad6cd08fba5b3012810ea53bb": {
             "body": {
                 "resolution": {
@@ -10598,6 +11742,13 @@
             "method": "POST",
             "statusCode": 200
         },
+        "f61b4f1082797e90f4e85e74c149de3c9146af5320c192ae1a365b3b0149c3b1": {
+            "body": {
+                "contextId": "sbx-3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
         "f6398a22f6b1075a325d1536bb81ca141f129638989dbf81d0733f282c00c38d": {
             "body": [
                 {
@@ -10859,6 +12010,15 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "fde470d6280365f32b283df1c0a166d07ab81bb0a43be7f0bb3b9c5ea015b9af": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3611a7fb59909172666be389d6c72608121bb2abb5021e46f10a2f5f9a325685",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "feedd10122c31e4b00bbe09c15550fe2021ed12a6f0d03bd3d832f8bf5d13ef8": {
