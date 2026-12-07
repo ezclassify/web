@@ -64,3 +64,8 @@ export {
     type FavoritesConfig,
     type FavoritesContext,
 } from './favorites-panel';
+export {
+    StatusMark,
+    type StatusMarkProps,
+    type StatusMarkState,
+} from './status-mark-display';

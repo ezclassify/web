@@ -13,6 +13,8 @@ export const defaultLocale = {
     'mark.rule': 'Rule: {rule}',
     'mark.changesOne': '1 change made by a marking rule',
     'mark.changesMany': '{count} changes made by marking rules',
+    'mark.standaloneLabel': 'EzClassify',
+    'mark.standaloneCount': '{label}, {count}',
     'mark.notReviewed': ', not yet reviewed',
     'mark.undoLastEdit': 'Undo last edit',
     'mark.undoLastEditDescription':

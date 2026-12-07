@@ -299,6 +299,38 @@ glyph's color. `data-ezclassify-no-tooltips` silences passive explanations;
 editable marking tools and error reports remain available. The mark itself is
 state display and cannot be disabled.
 
+### Status mark outside a field (programmatic, no attribute)
+
+A host that shows the mark in its own chrome, such as an add-in pane header,
+draws it with `StatusMark`. It needs no Context and no marking, and it takes no
+`data-ezclassify-*` attribute. The mark is the same glyph and stylesheet a field
+carries, so it follows the same light and dark themes, the same
+`--ez-status-mark-color`, `--ez-status-mark-strong-color` and `--ez-color-error`
+tokens, and the system palette under forced colors.
+
+```ts
+import { StatusMark } from '@ezclassify/ui';
+
+const mark = new StatusMark();
+mark.init(header, { state: 'live', count: 2, label: 'Findings' });
+mark.update({ state: 'error', label: 'Checking stopped' });
+mark.destroy();
+```
+
+| Property | Values                        | Shows                                                                       |
+| -------- | ----------------------------- | --------------------------------------------------------------------------- |
+| `state`  | `neutral` (default)           | The muted glyph, nothing to report                                          |
+|          | `live`                        | The strong glyph: the theme's text color on a light palette, gold on a dark |
+|          | `error`                       | The whole glyph in the error color                                          |
+| `count`  | positive integer              | The number beside the glyph, in any state                                   |
+| `label`  | string (default `EzClassify`) | The accessible name; a count is read after it                               |
+
+`update` replaces the description whole, so a property left out returns to its
+default. The glyph is one cap height tall, so it scales with the font size of
+its host. The mark is an image, not a control: it takes no focus and opens
+nothing. `init` and `update` throw on a state that is not listed or a count that
+is not a non-negative integer.
+
 ### Incomplete readings (runtime elements, not attributes)
 
 When a MarkedTextArea's scan stops before the end of its text, or fails, the

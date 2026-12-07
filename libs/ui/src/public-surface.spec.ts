@@ -23,6 +23,8 @@ import type {
     GuideCompilationEventDetail,
     GuideDecisionEventDetail,
     GuideDecisionsEventDetail,
+    StatusMarkProps,
+    StatusMarkState,
 } from './index';
 
 describe('@ezclassify/ui public surface', () => {
@@ -32,6 +34,7 @@ describe('@ezclassify/ui public surface', () => {
         'ContextReference',
         'MarkedTextArea',
         'MarkedInput',
+        'StatusMark',
     ] as const;
 
     // Every other control mounts through its data-ezclassify-controller
@@ -71,6 +74,9 @@ describe('@ezclassify/ui public surface', () => {
         'COMPONENT_CSS',
         'getComponentStyles',
         'CATEGORY_COLORS',
+        'ensureStatusMark',
+        'setStatusMarkError',
+        'buildMarkSvg',
     ];
 
     // A host types the `detail` of the guide-findings events from the entry,
@@ -88,6 +94,20 @@ describe('@ezclassify/ui public surface', () => {
             recorded: null,
         };
         expect([decisions, compilation, decision]).toHaveLength(3);
+    });
+
+    // A host draws the status mark from the entry alone, typing its
+    // description with the exported types.
+    it('draws the status mark from the entry', () => {
+        const state: StatusMarkState = 'live';
+        const props: StatusMarkProps = { state, count: 1, label: 'Findings' };
+        const host = document.createElement('div');
+        const mark = new ui.StatusMark();
+        mark.init(host, props);
+        expect(
+            host.querySelector('.ez-status-mark')?.getAttribute('aria-label'),
+        ).toBe('Findings, 1');
+        mark.destroy();
     });
 
     it.each(internalSymbols)('does not expose internal symbol %s', (name) => {

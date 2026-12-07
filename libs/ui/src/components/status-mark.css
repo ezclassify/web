@@ -442,6 +442,14 @@
     flex: 0 0 auto;
 }
 
+/* A mark a host draws outside a field (StatusMark) is an image: no pointer
+   affordance, and room for a count in any state. */
+.ez-status-mark.ez-status-mark--static {
+    width: auto;
+    min-width: 1.5rem;
+    cursor: default;
+}
+
 @media (forced-colors: active) {
     .ez-marking-tools__tab:focus-visible {
         outline: 2px solid Highlight;

@@ -713,6 +713,28 @@ turns it off.
 | `THEMES` / `applyTheme`                             | Built-in visual themes                           |
 | `defaultLocale` / `setLocale` / `resetLocale` / `t` | i18n support                                     |
 | `buildCategoryColorMap`                             | Map each scheme category id to its color         |
+| `StatusMark`                                        | Draw the status mark in your own chrome          |
+
+## Show the status mark in your own chrome
+
+Every enhanced field carries the EzClassify status mark. `StatusMark` draws the
+same glyph anywhere else on the page, such as an add-in pane header. It needs no
+Context and no marking:
+
+```ts
+import { StatusMark } from '@ezclassify/ui';
+
+const mark = new StatusMark();
+mark.init(document.querySelector('#pane-header')!, { state: 'live' });
+
+mark.update({ state: 'error', label: 'Checking stopped' });
+```
+
+`state` is `neutral` (muted), `live` (strong: the text color on a light theme,
+gold on a dark one) or `error`. `count` shows a number beside the glyph and
+`label` is the accessible name. The mark follows your light and dark themes and
+forced colors the way a field's mark does. See
+[`docs/attributes.md`](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#status-mark-outside-a-field-programmatic-no-attribute).
 
 ## Whole-marking fields
 

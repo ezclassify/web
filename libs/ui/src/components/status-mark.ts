@@ -637,7 +637,7 @@ function injectStyles(root: HTMLElement | undefined): void {
  * sparkle overhangs the slot and shares the color and status treatment of the
  * brackets and bars.
  */
-function buildMarkSvg(): string {
+export function buildMarkSvg(): string {
     return (
         '<svg viewBox="11 11 42 42" aria-hidden="true" focusable="false">' +
         '<path d="M20 14 H14 V50 H20" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="square" stroke-linejoin="miter"/>' +

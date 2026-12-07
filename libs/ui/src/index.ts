@@ -56,6 +56,8 @@ export type {
 } from './components';
 export { MarkedTextArea } from './components';
 export type { MarkedTextAreaOptions, MarkedSegment } from './components';
+export { StatusMark } from './components';
+export type { StatusMarkProps, StatusMarkState } from './components';
 export { MarkedInput } from './components';
 export type { MarkedInputOptions } from './components';
 export type {
