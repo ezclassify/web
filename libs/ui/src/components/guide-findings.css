@@ -214,8 +214,27 @@
     font-size: calc(1em * 0.8125);
 }
 
-.ez-guide-findings__reasons ul {
-    margin: 0.125rem 0 0;
+.ez-guide-findings__reasons-guidance {
+    display: block;
+}
+
+.ez-guide-findings__reported {
+    margin-top: 0.25rem;
+}
+
+.ez-guide-findings__reported > summary {
+    width: fit-content;
+    color: var(--ez-color-muted);
+    cursor: pointer;
+}
+
+.ez-guide-findings__reported > summary:focus-visible {
+    outline: 2px solid var(--ez-color-primary, var(--_ez-default-color-primary));
+    outline-offset: 2px;
+}
+
+.ez-guide-findings__reported ul {
+    margin: 0.25rem 0 0;
     padding-left: 1.125rem;
 }
 
@@ -309,8 +328,11 @@
 
 .ez-guide-findings__note-toggle,
 .ez-guide-findings__link {
+    min-height: 0;
+    margin: 0;
     padding: 0.125rem 0;
     border: 0;
+    line-height: 1.25;
     background: none;
     color: var(--ez-color-text, var(--_ez-default-color-text, inherit));
     font: inherit;

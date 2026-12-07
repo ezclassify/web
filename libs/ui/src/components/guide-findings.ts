@@ -1798,23 +1798,33 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * Say that a result is not added and why, in the runtime's words. Nothing
-     * of the result itself is shown, so it cannot be read as written.
+     * Say that a result is not added and that the author sets it. The runtime's
+     * reasons are engine diagnostics: they sit in a collapsed disclosure,
+     * stated as written. Nothing of the result itself is shown, so it cannot be
+     * read as written.
      */
     private appendReasons(parent: HTMLElement, reasons: string[]): void {
         const wrap = document.createElement('div');
         wrap.className = `${ROOT_CLASS}__reasons`;
         const lead = document.createElement('span');
         lead.textContent = t('findings.notAdded');
-        wrap.appendChild(lead);
+        const guidance = document.createElement('span');
+        guidance.className = `${ROOT_CLASS}__reasons-guidance`;
+        guidance.textContent = t('findings.setYourself');
+        wrap.append(lead, guidance);
         if (reasons.length > 0) {
+            const reported = document.createElement('details');
+            reported.className = `${ROOT_CLASS}__reported`;
+            const summary = document.createElement('summary');
+            summary.textContent = t('findings.checkReported');
             const items = document.createElement('ul');
             for (const reason of reasons) {
                 const item = document.createElement('li');
                 item.textContent = reason;
                 items.appendChild(item);
             }
-            wrap.appendChild(items);
+            reported.append(summary, items);
+            wrap.appendChild(reported);
         }
         parent.appendChild(wrap);
     }

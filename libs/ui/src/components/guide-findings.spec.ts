@@ -1949,6 +1949,9 @@ describe('GuideFindings', () => {
                 row.startsWith('Needs your review: Record of authority'),
             )!;
             expect(review).toContain('Not added until it is settled.');
+            expect(review).toContain(
+                'Your answers did not settle this. Set it yourself.',
+            );
             expect(review).toContain('Two durations cannot be combined.');
             expect(rows.some((row) => row.startsWith('Added: Record'))).toBe(
                 false,
@@ -1971,9 +1974,52 @@ describe('GuideFindings', () => {
                 row.startsWith('Needs your review:'),
             )!;
             expect(review).toContain('Not added until it is settled.');
+            expect(review).toContain(
+                'Your answers did not settle this. Set it yourself.',
+            );
             expect(
-                container.querySelector('.ez-guide-findings__reasons ul'),
+                container.querySelector('.ez-guide-findings__reported'),
             ).toBeNull();
+        });
+
+        it('keeps the runtime messages verbatim inside one collapsed disclosure under the plain sentence', async () => {
+            const messages = [
+                'Category "one" holds one concept; `rule/block` conflicts over `X`.',
+                'Second message, with "quotes" and `ids`.',
+            ];
+            await openPreview({
+                accepted: compiled({
+                    surfaces: [
+                        {
+                            ...unsettled(),
+                            errors: messages.map((message, index) => ({
+                                constraintId: `c${index}`,
+                                message,
+                            })),
+                        },
+                    ],
+                }),
+            });
+            const reasons = container.querySelector<HTMLElement>(
+                '.ez-guide-findings__reasons',
+            )!;
+            const reported = reasons.querySelector('details')!;
+            expect(reported.open).toBe(false);
+            expect(reported.querySelector('summary')!.textContent).toBe(
+                'What the check reported',
+            );
+            expect(
+                [...reported.querySelectorAll('li')].map(
+                    (item) => item.textContent,
+                ),
+            ).toEqual(messages);
+            const outside = [...reasons.children]
+                .filter((child) => child !== reported)
+                .map((child) => child.textContent);
+            expect(outside).toEqual([
+                'Not added until it is settled.',
+                'Your answers did not settle this. Set it yourself.',
+            ]);
         });
 
         it("lists every surface in the runtime's order with its own label, whatever their number", async () => {
@@ -1994,7 +2040,7 @@ describe('GuideFindings', () => {
             expect(previewRows().slice(1)).toEqual([
                 'Added: Record of authorityApplied by: A',
                 'Added: LineageFrom: B',
-                'Needs your review: SourcesNot added until it is settled.Two durations cannot be combined.',
+                'Needs your review: SourcesNot added until it is settled.Your answers did not settle this. Set it yourself.What the check reportedTwo durations cannot be combined.',
             ]);
         });
 
@@ -2143,7 +2189,7 @@ describe('GuideFindings', () => {
                     ),
                 ];
                 expect(entries.map((entry) => entry.textContent)).toEqual([
-                    'SourcesNot added until it is settled.Two durations cannot be combined.',
+                    'SourcesNot added until it is settled.Your answers did not settle this. Set it yourself.What the check reportedTwo durations cannot be combined.',
                 ]);
                 expect(shown.textContent).not.toContain('Applied by: nobody');
             });
@@ -2211,6 +2257,12 @@ describe('GuideFindings', () => {
                 ).toEqual([
                     ['lineage', true, 0],
                     ['record', false, 1],
+                ]);
+                expect(surfacesOf(seen[0].report)[1].errors).toEqual([
+                    {
+                        constraintId: 'one-end',
+                        message: 'Two durations cannot be combined.',
+                    },
                 ]);
             });
 

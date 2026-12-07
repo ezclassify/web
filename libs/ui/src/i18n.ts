@@ -139,6 +139,9 @@ export const defaultLocale = {
     'findings.review': 'Needs your review: {label}',
     'findings.reviewHeading': 'Needs your review',
     'findings.notAdded': 'Not added until it is settled.',
+    'findings.setYourself':
+        'Your answers did not settle this. Set it yourself.',
+    'findings.checkReported': 'What the check reported',
     'findings.doesNotStand': 'Does not stand as written:',
     'findings.compilation':
         'Because you confirmed {confirmed}, {applying} applies.',
