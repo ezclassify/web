@@ -1636,6 +1636,10 @@ describe('MarkingField', () => {
             'ON',
             'HOLD',
         ]);
+        // A line never ends inside a run (a hyphen joins the parts of one token).
+        for (const run of runs) {
+            expect((run as HTMLElement).style.whiteSpace).toBe('nowrap');
+        }
         // No run's own text is whitespace: the defect class this closes.
         for (const run of runs) {
             expect(run.textContent).not.toMatch(/^\s*$/);

@@ -188,6 +188,40 @@ describe('StatusBanner', () => {
         expect(container.hasAttribute('data-ezclassify-invalid')).toBe(false);
     });
 
+    it('holds each token of a hyphenated marking together so it wraps only at separators', async () => {
+        const hyphenated = createMockProfile();
+        hyphenated.concepts.find((c) => c.id === 'level-high')!.views = {
+            default: 'SP-PRVCY',
+        };
+        const hyphenEngine = createMockEngine(hyphenated);
+        (hyphenEngine.render as ReturnType<typeof vi.fn>).mockReturnValue({
+            rendered: 'CUI//SP-PRVCY/SP-PROPIN',
+            assessment: {
+                emitted: [],
+                omitted: [],
+                collapsed: [],
+                conflicts: [],
+                unrepresentable: [],
+            },
+        });
+        await component.init(container, toCtx(hyphenEngine));
+        component.setAssertions([
+            {
+                conceptId: 'level-high',
+                categoryId: 'level',
+                confidence: 'certain',
+                source: 'user',
+            },
+        ]);
+        const label = container.querySelector('.status-banner-label')!;
+        expect(label.textContent).toBe('CUI//SP-PRVCY/SP-PROPIN');
+        expect(
+            [...label.querySelectorAll<HTMLElement>('span')].map(
+                (run) => `${run.textContent}:${run.style.whiteSpace}`,
+            ),
+        ).toEqual(['CUI:nowrap', 'SP-PRVCY:nowrap', 'SP-PROPIN:nowrap']);
+    });
+
     it('displays the full rendered marking by default when assertions are set', async () => {
         await component.init(container, toCtx(engine));
         component.setAssertions([
