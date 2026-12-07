@@ -6,6 +6,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComposerController } from './composer-controller';
+import { registerMarkingTools } from '../marking-tools';
 import { createConceptDescriber } from '../concept-description';
 import type { ConceptDescription } from '@ezclassify/types';
 import {
@@ -1250,8 +1251,9 @@ describe('the sheet bar', () => {
                 tool.focus();
                 view.suspendForTools();
                 tab.focus();
+                return true;
             });
-            tool.addEventListener('click', opened);
+            registerMarkingTools(tool, { open: opened, close: vi.fn() });
             mount('whole', {
                 sheetTools: () => tool,
                 isFieldChrome: (node) =>

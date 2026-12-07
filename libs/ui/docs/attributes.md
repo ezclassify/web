@@ -331,6 +331,36 @@ its host. The mark is an image, not a control: it takes no focus and opens
 nothing. `init` and `update` throw on a state that is not listed or a count that
 is not a non-negative integer.
 
+### Opening a field's helper from the page (programmatic, no attribute)
+
+The helper the mark opens, which holds the auto-fixes, favorites and what needs
+attention, can be opened by a host's own button. There is no attribute for it:
+the host holds the `EzClassifyUI` runtime and names the field's element.
+
+```ts
+openHelper.addEventListener('click', () => {
+    ui.openHelper(titleInput, { returnFocus: openHelper });
+});
+```
+
+| Call                             | Does                                     |
+| -------------------------------- | ---------------------------------------- |
+| `ui.openHelper(field, options?)` | Opens the helper and moves focus into it |
+| `ui.closeHelper(field)`          | Closes it and returns focus              |
+| `ui.focusControl(field)`         | Puts focus in the field's editable part  |
+
+`options.returnFocus` is where focus goes when the helper closes. Without it,
+focus returns to the element that was focused outside the field when the helper
+opened, or to the field's mark. The mark's press and the keyboard shortcut run
+the same open and close, so every way in behaves alike. Escape closes the
+helper and returns focus the same way.
+
+Each call returns `done`, `not-mounted`, `disabled` or `unavailable`, and never
+throws or waits. `done` also answers a call that finds the helper already in the
+state asked for. Accepting a fix and clearing stay inside the helper and the
+field, where the person decides them; a host opens the helper and the person
+chooses.
+
 ### Incomplete readings (runtime elements, not attributes)
 
 When a MarkedTextArea's scan stops before the end of its text, or fails, the

@@ -28,6 +28,11 @@ const tooltipByRoot = new WeakMap<
         target?: Element;
         /** Tells {@link target}'s owner the tooltip no longer describes it. */
         release?: () => void;
+        /**
+         * Where focus goes when Escape closes the tooltip from inside it, when
+         * the one that showed it names a place other than the target.
+         */
+        returnFocus?: () => HTMLElement | null;
         /** Fixed field edge and opening side for this tools disclosure. */
         toolsPlacement?: ToolsPlacement;
         /** Field geometry the cached opening side and edge were measured for. */
@@ -83,9 +88,12 @@ function ensureTooltipForRoot(root: HTMLElement): HTMLDivElement {
         e.preventDefault();
         e.stopPropagation();
         const target = described();
+        const returnTo = tooltipByRoot.get(root)?.returnFocus?.();
         const focused = el.contains(document.activeElement);
         hideTooltip(root);
-        if (focused && target instanceof HTMLElement) target.focus();
+        if (!focused) return;
+        if (returnTo?.isConnected) returnTo.focus();
+        else if (target instanceof HTMLElement) target.focus();
     });
 
     tooltipByRoot.set(root, { el, style, handler });
@@ -595,6 +603,7 @@ export function showTooltip(
     root?: HTMLElement,
     placement?: TooltipPlacement,
     onRelease?: () => void,
+    returnFocus?: () => HTMLElement | null,
 ): void {
     // A dwell timer's target can be removed from the DOM between when the
     // timer was scheduled and when it fires: dropdown rows, TagInput chips, and
@@ -609,6 +618,7 @@ export function showTooltip(
     const tip = ensureTooltipForRoot(effectiveRoot);
     const opening = tooltipByRoot.get(effectiveRoot)!;
     opening.toolsPlacement = undefined;
+    opening.returnFocus = returnFocus;
     // A target can sit in a field's text (a marking in a text area's body),
     // which mirrors the control's font; the tooltip reads its root's.
     copyOverlayTheme(target, tip, effectiveRoot);

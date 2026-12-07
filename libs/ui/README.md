@@ -714,6 +714,7 @@ turns it off.
 | `defaultLocale` / `setLocale` / `resetLocale` / `t` | i18n support                                     |
 | `buildCategoryColorMap`                             | Map each scheme category id to its color         |
 | `StatusMark`                                        | Draw the status mark in your own chrome          |
+| `ui.openHelper` / `closeHelper` / `focusControl`    | Act on a marking control from your own UI        |
 
 ## Show the status mark in your own chrome
 
@@ -735,6 +736,32 @@ gold on a dark one) or `error`. `count` shows a number beside the glyph and
 `label` is the accessible name. The mark follows your light and dark themes and
 forced colors the way a field's mark does. See
 [`docs/attributes.md`](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#status-mark-outside-a-field-programmatic-no-attribute).
+
+## Open a field's helper from your own UI
+
+Each marking control has a helper: the tabbed panel that lists what EzClassify
+fixed and what needs attention. A person opens it with the mark or
+Ctrl+Shift+Enter (Cmd+Shift+Enter on Mac). A host can open it from its own UI
+too, such as a button in a notice that names a field:
+
+```ts
+const ui = new EzClassifyUI(context);
+
+openHelper.addEventListener('click', () => {
+    ui.openHelper(titleInput, { returnFocus: openHelper });
+});
+```
+
+Opening moves focus into the helper. Closing, by `ui.closeHelper(titleInput)`
+or Escape, returns focus to `returnFocus`; without one it returns to the
+element that was focused when the helper opened, or to the field's mark.
+`ui.focusControl(titleInput)` puts focus in the field itself.
+
+Each call returns a `ControlActionResult` and never throws or waits: `done`,
+`not-mounted` (nothing is mounted on that element, or the runtime is
+destroyed), `disabled`, or `unavailable` (the control is still loading or has
+no helper). The React, Vue and Angular roots hand you the same runtime, so the
+same calls work there.
 
 ## Whole-marking fields
 

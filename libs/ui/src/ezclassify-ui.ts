@@ -140,6 +140,7 @@ import {
 } from './store/store-shared';
 import { reportPublishFailure } from './store/publish-failure';
 import type { FieldComponentBase } from './components/field-component-base';
+import type { ControlActionResult } from './control-actions';
 import {
     parseComponentOptions,
     resolveNativeInput,
@@ -6296,6 +6297,75 @@ export class EzClassifyUI {
         // tears down the enhancement add built. An element that left the root
         // was torn down when it left, and is no longer recorded.
         if (this.domObserver) flushObserver(this.domObserver);
+    }
+
+    /**
+     * Open the helper of the marking control mounted on `field`, and move focus
+     * into it: the same helper the control's mark and its keyboard shortcut
+     * open. Focus returns to `options.returnFocus` when the helper closes; with
+     * none it returns to the element that was focused outside the control when
+     * this was called, else to the control's mark. Never throws: the result
+     * says what happened.
+     *
+     * ```ts
+     * button.addEventListener('click', () =>
+     *     ui.openHelper(field, { returnFocus: button }),
+     * );
+     * ```
+     *
+     * @param field - The element a marking control was mounted on
+     * @param options - `returnFocus`: where focus goes when the helper closes
+     * @returns `done` once the helper is open (also when it already was),
+     *   `not-mounted`, `disabled`, or `unavailable` (see
+     *   {@link ControlActionResult})
+     */
+    openHelper(
+        field: HTMLElement,
+        options?: { returnFocus?: HTMLElement },
+    ): ControlActionResult {
+        const control = this.controlFor(field);
+        if (typeof control === 'string') return control;
+        return control.openHelper?.(options?.returnFocus) ?? 'unavailable';
+    }
+
+    /**
+     * Close the helper of the marking control mounted on `field`, and return
+     * focus to where it came from. A control whose helper is closed answers
+     * `done`.
+     *
+     * @param field - The element a marking control was mounted on
+     * @returns `done`, `not-mounted`, `disabled`, or `unavailable`
+     */
+    closeHelper(field: HTMLElement): ControlActionResult {
+        const control = this.controlFor(field);
+        if (typeof control === 'string') return control;
+        return control.closeHelper?.() ?? 'unavailable';
+    }
+
+    /**
+     * Move focus into the marking control mounted on `field`: its editable
+     * part, which for a control that hides its host element is not `field`
+     * itself.
+     *
+     * @param field - The element a marking control was mounted on
+     * @returns `done`, `not-mounted`, `disabled`, or `unavailable`
+     */
+    focusControl(field: HTMLElement): ControlActionResult {
+        const control = this.controlFor(field);
+        if (typeof control === 'string') return control;
+        return control.focusControl?.() ? 'done' : 'unavailable';
+    }
+
+    /** The control mounted on `field`, or why a host action cannot reach one. */
+    private controlFor(
+        field: HTMLElement,
+    ): ComponentInstance | Exclude<ControlActionResult, 'done'> {
+        if (this._destroyed || !(field instanceof HTMLElement))
+            return 'not-mounted';
+        const control = this.mounted.get(field);
+        if (!control) return 'not-mounted';
+        if (field.matches(':disabled')) return 'disabled';
+        return control;
     }
 
     /**

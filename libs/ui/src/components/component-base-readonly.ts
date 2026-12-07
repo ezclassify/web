@@ -9,6 +9,7 @@
  */
 
 import { whenLoaded } from '../context-recovery';
+import type { ControlActionResult } from '../control-actions';
 import { FieldComponentBase } from './field-component-base';
 import {
     type ContextAdapter,
@@ -160,6 +161,12 @@ export interface ComponentInstance {
         engineOrContext?: ComponentEngineSource | null,
         options?: ComponentOptions,
     ): void | Promise<void>;
+    /** Open the control's helper (see `EzClassifyUI.openHelper`). */
+    openHelper?(returnFocus?: HTMLElement): ControlActionResult;
+    /** Close the control's helper (see `EzClassifyUI.closeHelper`). */
+    closeHelper?(): ControlActionResult;
+    /** Focus the control's editable part; false when it has none. */
+    focusControl?(): boolean;
     /** Get the current assertions */
     getAssertions(): Assertion[];
     /** Set assertions (replaces current state) */

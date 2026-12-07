@@ -23,6 +23,7 @@ import type {
     GuideCompilationEventDetail,
     GuideDecisionEventDetail,
     GuideDecisionsEventDetail,
+    ControlActionResult,
     StatusMarkProps,
     StatusMarkState,
 } from './index';
@@ -108,6 +109,17 @@ describe('@ezclassify/ui public surface', () => {
             host.querySelector('.ez-status-mark')?.getAttribute('aria-label'),
         ).toBe('Findings, 1');
         mark.destroy();
+    });
+
+    // A host reads the result of a control action from the entry's own type.
+    it('exports the control action result type', () => {
+        const results: ControlActionResult[] = [
+            'done',
+            'not-mounted',
+            'disabled',
+            'unavailable',
+        ];
+        expect(results).toHaveLength(4);
     });
 
     it.each(internalSymbols)('does not expose internal symbol %s', (name) => {
@@ -197,6 +209,9 @@ describe('EzClassifyUI published declaration', () => {
         'remove',
         'getAllAssertions',
         'copyMarkingToClipboard',
+        'openHelper',
+        'closeHelper',
+        'focusControl',
         'destroy',
     ];
 

@@ -24,6 +24,7 @@
  */
 export { EzClassifyUI } from './ezclassify-ui';
 export type { ControllerName } from './element-scanner';
+export type { ControlActionResult } from './control-actions';
 export { isUnverified, watchUnverified } from './unverified';
 export type { UnverifiedChangeDetail } from './unverified';
 export type { EzClassifyAttributes } from './added-attributes';
