@@ -200,3 +200,61 @@ describe('one path for every way in', () => {
         expect(mark.getAttribute('aria-expanded')).toBe('false');
     });
 });
+
+describe("a control's own UI", () => {
+    it('returns focus to the mark when the shortcut came from elsewhere in the control, such as its own search', () => {
+        document.body.innerHTML = '';
+        const control = document.createElement('div');
+        const search = document.createElement('input');
+        const tools = document.createElement('div');
+        control.append(search, tools);
+        document.body.append(control, invoker);
+        const own = ensureStatusMark(tools, {
+            shape: 'chrome',
+            tools: true,
+            keyboardRoot: control,
+        });
+        const popup = () =>
+            document.getElementById(own.getAttribute('aria-describedby')!)!;
+        for (const chord of [{ ctrlKey: true }, { metaKey: true }]) {
+            search.focus();
+            search.dispatchEvent(
+                new KeyboardEvent('keydown', {
+                    key: 'Enter',
+                    shiftKey: true,
+                    ...chord,
+                    bubbles: true,
+                    cancelable: true,
+                }),
+            );
+            expect(popup().contains(document.activeElement)).toBe(true);
+            popup().dispatchEvent(
+                new KeyboardEvent('keydown', {
+                    key: 'Escape',
+                    bubbles: true,
+                    cancelable: true,
+                }),
+            );
+            expect(own.getAttribute('aria-expanded')).toBe('false');
+            expect(document.activeElement).toBe(own);
+        }
+    });
+
+    it('still returns focus to an element outside the control that asked', () => {
+        document.body.innerHTML = '';
+        const control = document.createElement('div');
+        const tools = document.createElement('div');
+        control.append(tools);
+        document.body.append(control, invoker);
+        ensureStatusMark(tools, {
+            shape: 'chrome',
+            tools: true,
+            keyboardRoot: control,
+        });
+        invoker.focus();
+        const actions = statusMarkTools(tools)!;
+        expect(actions.open()).toBe(true);
+        expect(actions.close()).toBe(true);
+        expect(document.activeElement).toBe(invoker);
+    });
+});

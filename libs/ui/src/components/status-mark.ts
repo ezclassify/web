@@ -799,10 +799,19 @@ function outsideFocus(mark: HTMLElement): HTMLElement | undefined {
     const active = mark.ownerDocument.activeElement;
     if (!(active instanceof HTMLElement) || active === mark.ownerDocument.body)
         return undefined;
-    if (mark.contains(active) || fieldOf(mark).contains(active))
+    if (
+        mark.contains(active) ||
+        fieldOf(mark).contains(active) ||
+        markKeyboardRoot.get(mark)?.contains(active)
+    )
         return undefined;
     return active;
 }
+/**
+ * The complete control a mark's tools belong to, such as a guide helper with
+ * its own search: focus anywhere in it is the field's own, not an asker.
+ */
+const markKeyboardRoot = new WeakMap<HTMLElement, HTMLElement>();
 /** Removes the listeners that dismiss a mark's open popover. */
 const markDismissers = new WeakMap<HTMLElement, () => void>();
 /** Retain outgoing chrome ownership until its focusout has settled. */
@@ -1271,6 +1280,7 @@ export function ensureStatusMark(
 
     wrap.appendChild(mark);
     statusMarks.set(wrap, mark);
+    if (opts.keyboardRoot) markKeyboardRoot.set(mark, opts.keyboardRoot);
     if (opts.tools)
         bindMarkingToolsShortcut(opts.keyboardRoot ?? fieldOf(mark));
     return mark;
