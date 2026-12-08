@@ -175,6 +175,7 @@ function writable(...edits: Array<[string, string]>): GuideWriteSet {
             target: null,
             replaces: '',
             text,
+            assertions: [],
         })),
         refused: [],
     };
@@ -1034,8 +1035,8 @@ describe('GuideFindings', () => {
                     'Nothing is written. These could not be written safely:',
                 );
                 expect(shown.rows).toEqual([
-                    'This partRequires at least MARKING-HIGHCould not be written safely. Settle it yourself.What the check reportedThe part does not read in full.',
-                    'The messageRequires at least MARKING-HIGHCould not be written safely. Settle it yourself.What the check reportedThe whole would not cover a part.',
+                    'This partRequires at least MARKING-HIGHCould not be written safely:The part does not read in full.',
+                    'The messageRequires at least MARKING-HIGHCould not be written safely:The whole would not cover a part.',
                 ]);
                 expect(shown.all).not.toContain('Will read');
                 expect(
@@ -1043,11 +1044,19 @@ describe('GuideFindings', () => {
                         '.ez-guide-findings__change--review',
                     ),
                 ).toHaveLength(2);
-                expect(
-                    container.querySelector<HTMLDetailsElement>(
-                        '.ez-guide-findings__reported',
-                    )!.open,
-                ).toBe(false);
+            });
+
+            it("shows the runtime's reason for a scope the document has no place for as given, in view", async () => {
+                const reason =
+                    'The document has no place for the banner: submit it in held or add it to the text.';
+                await preview({ writes: refusedSet(['banner', reason]) });
+                const items = [
+                    ...container.querySelectorAll<HTMLElement>(
+                        '.ez-guide-findings__refusal-reasons li',
+                    ),
+                ];
+                expect(items.map((item) => item.textContent)).toEqual([reason]);
+                expect(items[0].closest('details')).toBeNull();
             });
 
             it('says a refused scope needs settling even when the runtime gave no reason', async () => {
@@ -1055,10 +1064,12 @@ describe('GuideFindings', () => {
                     writes: refusedSet(['document']),
                 });
                 expect(shown.rows).toEqual([
-                    'The messageRequires at least MARKING-HIGHCould not be written safely. Settle it yourself.',
+                    'The messageRequires at least MARKING-HIGHCould not be written safely:',
                 ]);
                 expect(
-                    container.querySelector('.ez-guide-findings__reported'),
+                    container.querySelector(
+                        '.ez-guide-findings__refusal-reasons',
+                    ),
                 ).toBeNull();
             });
 
@@ -1083,7 +1094,7 @@ describe('GuideFindings', () => {
                 });
                 const reported = [
                     ...container.querySelectorAll(
-                        '.ez-guide-findings__reported li',
+                        '.ez-guide-findings__refusal-reasons li',
                     ),
                 ].map((item) => item.textContent);
                 expect(reported).toEqual(['Same.', 'Extra.']);
@@ -2252,8 +2263,8 @@ describe('GuideFindings', () => {
                     (row) => row.textContent,
                 ),
             ).toEqual([
-                'The messageCould not be written safely. Settle it yourself.What the check reportedThe whole would not cover a part.',
-                'Record of authorityCould not be written safely. Settle it yourself.What the check reportedTwo durations cannot be combined.',
+                'The messageCould not be written safely:The whole would not cover a part.',
+                'Record of authorityCould not be written safely:Two durations cannot be combined.',
             ]);
             expect(panel()).toBeNull();
         });
@@ -2278,8 +2289,8 @@ describe('GuideFindings', () => {
                     ),
                 ].map((entry) => entry.textContent),
             ).toEqual([
-                'The messageCould not be written safely. Settle it yourself.What the check reportedThe whole would not cover a part.',
-                'Record of authorityCould not be written safely. Settle it yourself.What the check reportedTwo durations cannot be combined.',
+                'The messageCould not be written safely:The whole would not cover a part.',
+                'Record of authorityCould not be written safely:Two durations cannot be combined.',
             ]);
         });
 
@@ -3121,6 +3132,133 @@ describe('GuideFindings', () => {
         });
     });
 
+    describe('scopes the host holds', () => {
+        const banner = { scopeId: 'document', text: 'MARKING-LOW' };
+        const record = { scopeId: 'record', text: 'Applied by: A' };
+        const pause = () => new Promise((resolve) => setTimeout(resolve, 450));
+
+        it('sends them with every audit, preview and decision', async () => {
+            const rt = runtime();
+            await mount(rt, { held: [banner, record] });
+            button('applies').click();
+            await settle();
+            button('confirm').click();
+            await settle();
+            expect(rt.audit.mock.calls.length).toBeGreaterThanOrEqual(2);
+            for (const [input] of rt.audit.mock.calls)
+                expect(input.held).toEqual([banner, record]);
+            expect(rt.decide.mock.calls[0][0].held).toEqual([banner, record]);
+        });
+
+        it('reads them from JSON as declared in markup', async () => {
+            const rt = runtime();
+            await mount(rt, { held: JSON.stringify([banner]) });
+            expect(rt.audit.mock.calls[0][0].held).toEqual([banner]);
+        });
+
+        it('sends no held scopes when the host holds none', async () => {
+            const rt = runtime();
+            await mount(rt);
+            expect('held' in rt.audit.mock.calls[0][0]).toBe(false);
+        });
+
+        describe('when the host changes them', () => {
+            let host: HTMLElement;
+            const declare = async (
+                rt: ReturnType<typeof runtime>,
+                value: string,
+            ) => {
+                host = document.createElement('div');
+                host.setAttribute('data-ezclassify-guide-findings-held', value);
+                container.before(host);
+                setMountHost(container, host);
+                await mount(rt, { held: value });
+            };
+            afterEach(() => host?.remove());
+
+            it('audits again with what the host holds now', async () => {
+                const rt = runtime();
+                await declare(rt, JSON.stringify([banner]));
+                const changed = { ...banner, text: 'MARKING-HIGH' };
+                host.setAttribute(
+                    'data-ezclassify-guide-findings-held',
+                    JSON.stringify([changed]),
+                );
+                await pause();
+                await settle();
+                expect(rt.audit).toHaveBeenCalledTimes(2);
+                expect(rt.audit.mock.calls[1][0].held).toEqual([changed]);
+            });
+
+            it('does not audit again when the value is set to what it already holds', async () => {
+                const rt = runtime();
+                await declare(rt, JSON.stringify([banner]));
+                host.setAttribute(
+                    'data-ezclassify-guide-findings-held',
+                    JSON.stringify([banner]),
+                );
+                await pause();
+                await settle();
+                expect(rt.audit).toHaveBeenCalledTimes(1);
+            });
+
+            it('says Not checked for a value it cannot read, asks nothing, and checks again once the value is readable', async () => {
+                const rt = runtime();
+                const errors: { code: string }[] = [];
+                await declare(rt, JSON.stringify([banner]));
+                host.addEventListener('ezclassify:host-error', (e) =>
+                    errors.push((e as CustomEvent).detail),
+                );
+                host.setAttribute('data-ezclassify-guide-findings-held', '[{');
+                await settle();
+                expectLogged(/"held" must be a JSON array/);
+                expect(errors.map((e) => e.code)).toEqual([
+                    'guide-held-refused',
+                ]);
+                expect(text('.ez-guide-findings__summary-lead')).toBe(
+                    'Not checked',
+                );
+                source.dispatchEvent(new Event('input'));
+                await pause();
+                await settle();
+                expect(rt.audit).toHaveBeenCalledTimes(1);
+                expect(await findings.answer('finding-dates', 'rejected')).toBe(
+                    'unavailable',
+                );
+                expect(rt.decide).not.toHaveBeenCalled();
+
+                host.setAttribute(
+                    'data-ezclassify-guide-findings-held',
+                    JSON.stringify([banner]),
+                );
+                await pause();
+                await settle();
+                expect(rt.audit).toHaveBeenCalledTimes(2);
+                expect(text('.ez-guide-findings__summary-lead')).toBe(
+                    '1 match not answered yet',
+                );
+            });
+
+            it('refuses to confirm a preview made before the host changed them', async () => {
+                const rt = runtime();
+                await declare(rt, JSON.stringify([banner]));
+                button('applies').click();
+                await settle();
+                host.setAttribute(
+                    'data-ezclassify-guide-findings-held',
+                    JSON.stringify([{ ...banner, text: 'OTHER' }]),
+                );
+                await settle();
+                button('confirm').click();
+                await settle();
+                expect(rt.decide).not.toHaveBeenCalled();
+                expect(text('.ez-guide-findings__notice')).toBe(
+                    'The text changed, so this match was checked again and nothing was kept. Answer again.',
+                );
+            });
+        });
+    });
+
     describe('answers and redraws', () => {
         it('asks for the standard response profile: no profile is named', async () => {
             const rt = runtime();
@@ -3278,6 +3416,23 @@ describe('GuideFindings', () => {
                 'guide-decisions-refused',
             ],
             [
+                'held scopes that are not JSON',
+                { held: '[{' },
+                'guide-held-refused',
+            ],
+            [
+                'a held scope named twice',
+                {
+                    held: '[{"scopeId":"document","text":""},{"scopeId":"document","text":"A"}]',
+                },
+                'guide-held-refused',
+            ],
+            [
+                'a held scope with no text',
+                { held: '[{"scopeId":"document"}]' },
+                'guide-held-refused',
+            ],
+            [
                 'a finding answered twice',
                 {
                     decisions:
@@ -3340,6 +3495,7 @@ describe('GuideFindings', () => {
                 'actor-name': 'J. Rivera, Program Analyst',
                 'document-date': '2026-12-05',
                 'decisions': '[]',
+                'held': '[]',
                 'show-rationale': 'false',
             };
             for (const [name, value] of Object.entries(attributes))
@@ -3357,6 +3513,7 @@ describe('GuideFindings', () => {
                 actorName: 'J. Rivera, Program Analyst',
                 documentDate: '2026-12-05',
                 decisions: '[]',
+                held: '[]',
                 showRationale: false,
             });
             const rt = runtime();

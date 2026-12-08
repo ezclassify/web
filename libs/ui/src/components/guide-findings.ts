@@ -41,6 +41,7 @@ import {
     type DocumentAuditReport,
     type DocumentPassage,
     type DocumentDecisionInput,
+    type DocumentHeldScope,
     type ContentEvidenceSpan,
     type GuideActor,
     type GuideComputedRule,
@@ -85,6 +86,9 @@ const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/;
 
 const ROOT_CLASS = 'ez-guide-findings';
 
+/** The attribute a declared panel's held scopes are read from. */
+const HELD_ATTR = 'data-ezclassify-guide-findings-held';
+
 /** The scope id the runtime gives the unit of the whole document. */
 const WHOLE_SCOPE = 'document';
 
@@ -128,6 +132,15 @@ export interface GuideFindingsOptions extends ComponentOptions {
      * `ezclassify:guide-decisions` and hands them back here.
      */
     decisions?: string | readonly GuideStoredDecision[];
+    /**
+     * The scopes the host keeps outside the text, such as a field holding the
+     * whole or a record kept as fields: a JSON array of `{ scopeId, text }`, or
+     * the array itself, with each scope once. Each is sent with every audit and
+     * decision, and the runtime reads it as it would in the text. The document
+     * is audited again, after a pause, whenever the host changes the
+     * `data-ezclassify-guide-findings-held` attribute.
+     */
+    held?: string | readonly DocumentHeldScope[];
     /** Show each rule's remarks on its card (default: true). */
     showRationale?: boolean;
 }
@@ -264,7 +277,8 @@ class RefusedMarkup extends Error {
             | 'guide-context-missing'
             | 'guide-decisions-refused'
             | 'guide-actor-refused'
-            | 'guide-date-refused',
+            | 'guide-date-refused'
+            | 'guide-held-refused',
         message: string,
     ) {
         super(message);
@@ -280,6 +294,23 @@ interface FindingsMarkup {
     actor: GuideActor;
     documentDate?: string;
     decisions: GuideStoredDecision[];
+    held: DocumentHeldScope[];
+}
+
+/**
+ * The document as one request sends it: the text, and the scopes the host keeps
+ * outside it.
+ */
+interface DocumentState {
+    text: string;
+    held: DocumentHeldScope[];
+}
+
+/** Whether two states are the same document. */
+function sameState(a: DocumentState, b: DocumentState): boolean {
+    return (
+        a.text === b.text && JSON.stringify(a.held) === JSON.stringify(b.held)
+    );
 }
 
 /**
@@ -327,7 +358,7 @@ interface CardState {
     /** The preview's audit is on the wire. */
     previewLoading: boolean;
     /** The audit with the finding accepted, and the text it was run over. */
-    preview: { report: DocumentAuditReport; text: string } | null;
+    preview: { report: DocumentAuditReport; state: DocumentState } | null;
     /** The author asked to answer again after answering. */
     reopened: boolean;
     note: string;
@@ -427,6 +458,36 @@ function parseDecisions(
         });
     }
     return decisions;
+}
+
+/**
+ * Read a `held` value, or return null when it is not a list of scopes, each
+ * named once with its text.
+ */
+function parseHeld(
+    value: string | readonly unknown[],
+): DocumentHeldScope[] | null {
+    let parsed: unknown = value;
+    if (typeof value === 'string') {
+        try {
+            parsed = JSON.parse(value);
+        } catch {
+            return null;
+        }
+    }
+    if (!Array.isArray(parsed)) return null;
+    const seen = new Set<string>();
+    const held: DocumentHeldScope[] = [];
+    for (const entry of parsed as unknown[]) {
+        if (!isRecord(entry)) return null;
+        const { scopeId, text } = entry;
+        if (typeof scopeId !== 'string' || scopeId === '') return null;
+        if (typeof text !== 'string') return null;
+        if (seen.has(scopeId)) return null;
+        seen.add(scopeId);
+        held.push({ scopeId, text });
+    }
+    return held;
 }
 
 /** What a stored answer says of its record, as the card states it. */
@@ -700,6 +761,12 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private answerToken = 0;
     private auditTimer: ReturnType<typeof setTimeout> | null = null;
     private textListener: (() => void) | null = null;
+    private heldObserver: MutationObserver | null = null;
+    /**
+     * The host's `held` attribute holds a value that cannot be read. Nothing is
+     * audited until it holds one that can.
+     */
+    private heldRefused = false;
     private uid = Math.random().toString(36).slice(2, 8);
     /** Set by {@link destroy}; guards every late answer against a teardown. */
     private _destroyed = false;
@@ -765,6 +832,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
         this.textListener = () => this.scheduleAudit();
         this.markup.textElement.addEventListener('input', this.textListener);
+        this.watchHeld();
 
         this.render();
         void this.refresh();
@@ -789,6 +857,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 this.textListener,
             );
         this.textListener = null;
+        this.heldObserver?.disconnect();
+        this.heldObserver = null;
         this.report = null;
         this.cards.clear();
         this.decisions.clear();
@@ -819,12 +889,17 @@ export class GuideFindings extends ReadOnlyComponentBase {
      * host why, in the shape every other refused host reports.
      */
     private refuseMarkup(refusal: RefusedMarkup): void {
-        console.error(refusal.message);
         const failed = document.createElement('div');
         failed.className = `${ROOT_CLASS}__unavailable`;
         failed.setAttribute('role', 'alert');
         failed.textContent = t('findings.unavailableSetup');
         this.container.appendChild(failed);
+        this.reportHostError(refusal);
+    }
+
+    /** Tell the host what it declared that the component cannot honor. */
+    private reportHostError(refusal: RefusedMarkup): void {
+        console.error(refusal.message);
         (getMountHost(this.container) ?? this.container).dispatchEvent(
             new CustomEvent('ezclassify:host-error', {
                 bubbles: true,
@@ -894,12 +969,64 @@ export class GuideFindings extends ReadOnlyComponentBase {
             );
         }
 
+        const held = opts.held === undefined ? [] : parseHeld(opts.held);
+        if (!held) {
+            throw new RefusedMarkup(
+                'guide-held-refused',
+                `[GuideFindings] "held" must be a JSON array of { scopeId, text } with each scope once, got: ${String(opts.held)}`,
+            );
+        }
+
         return {
             textElement: found,
             actor: { id, name },
             documentDate: opts.documentDate,
             decisions,
+            held,
         };
+    }
+
+    /**
+     * Follow the host's `held` attribute. A new value is audited after the same
+     * pause as typing. A value the component cannot read is reported as an
+     * `ezclassify:host-error` and the panel says it is not checked: the last
+     * result no longer describes what the host holds.
+     */
+    private watchHeld(): void {
+        const host = getMountHost(this.container) ?? this.container;
+        if (typeof MutationObserver === 'undefined') return;
+        this.heldObserver = new MutationObserver(() => {
+            const value = host.getAttribute(HELD_ATTR);
+            const held = value === null ? [] : parseHeld(value);
+            if (!held) {
+                this.reportHostError(
+                    new RefusedMarkup(
+                        'guide-held-refused',
+                        `[GuideFindings] "held" must be a JSON array of { scopeId, text } with each scope once, got: ${value}`,
+                    ),
+                );
+                this.heldRefused = true;
+                // Drop any audit asked for with what the host held before.
+                if (this.auditTimer !== null) clearTimeout(this.auditTimer);
+                this.auditTimer = null;
+                this.auditToken++;
+                this.markNotChecked();
+                return;
+            }
+            const recovered = this.heldRefused;
+            this.heldRefused = false;
+            if (
+                !recovered &&
+                JSON.stringify(held) === JSON.stringify(this.markup.held)
+            )
+                return;
+            this.markup.held = held;
+            this.scheduleAudit();
+        });
+        this.heldObserver.observe(host, {
+            attributes: true,
+            attributeFilter: [HELD_ATTR],
+        });
     }
 
     /** The document's text as it stands now. */
@@ -910,15 +1037,21 @@ export class GuideFindings extends ReadOnlyComponentBase {
             : (el.textContent ?? '');
     }
 
+    /** The document as it stands now: its text and the scopes the host holds. */
+    private readState(): DocumentState {
+        return { text: this.readText(), held: this.markup.held };
+    }
+
     // ── Talking to the runtime ────────────────────────────────────────────
 
-    /** The audit request for `text` with `decisions` applied. */
+    /** The audit request for the document `state` with `decisions` applied. */
     private auditInput(
-        text: string,
+        state: DocumentState,
         decisions: readonly GuideFindingDetermination[],
     ): DocumentAssessmentInput {
         return {
-            text,
+            text: state.text,
+            ...(state.held.length > 0 ? { held: state.held } : {}),
             guideDeterminations: {
                 findings: decisions.map(determinationOf),
                 manualSelections: [],
@@ -956,9 +1089,13 @@ export class GuideFindings extends ReadOnlyComponentBase {
      */
     private async refresh(): Promise<void> {
         if (this._destroyed) return;
-        const text = this.readText();
+        if (this.heldRefused) {
+            this.markNotChecked();
+            return;
+        }
+        const state = this.readState();
         const token = ++this.auditToken;
-        if (text.trim() === '') {
+        if (state.text.trim() === '') {
             this.adopt(null);
             return;
         }
@@ -969,7 +1106,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         try {
             const answer = await bounded(() =>
                 this.context!.audit(
-                    this.auditInput(text, [...this.decisions.values()]),
+                    this.auditInput(state, [...this.decisions.values()]),
                 ),
             );
             if (token !== this.auditToken || this._destroyed) return;
@@ -2115,44 +2252,40 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * Say that a scope could not be written safely and that the author settles
-     * it. The runtime's reasons follow in a collapsed disclosure, as written.
+     * Say that a scope could not be written safely, followed by the runtime's
+     * reasons as it gave them. The reasons are what the author or the
+     * integrator acts on, such as a scope the document has no place for, so
+     * they are shown, not folded away.
      */
     private appendRefusal(parent: HTMLElement, reasons: string[]): void {
         const wrap = document.createElement('div');
         wrap.className = `${ROOT_CLASS}__reasons`;
-        this.appendReport(wrap, t('findings.writeRefused'), reasons);
-        parent.appendChild(wrap);
-    }
-
-    private appendReport(
-        wrap: HTMLElement,
-        sentence: string,
-        messages: string[],
-    ): void {
         const guidance = document.createElement('span');
         guidance.className = `${ROOT_CLASS}__reasons-guidance`;
-        guidance.textContent = sentence;
+        guidance.textContent = t('findings.writeRefused');
         wrap.appendChild(guidance);
-        if (messages.length === 0) return;
-        const reported = document.createElement('details');
-        reported.className = `${ROOT_CLASS}__reported`;
-        const summary = document.createElement('summary');
-        summary.textContent = t('findings.checkReported');
-        const items = document.createElement('ul');
-        for (const message of messages) {
-            const item = document.createElement('li');
-            item.textContent = message;
-            items.appendChild(item);
+        if (reasons.length > 0) {
+            const items = document.createElement('ul');
+            items.className = `${ROOT_CLASS}__refusal-reasons`;
+            for (const reason of reasons) {
+                const item = document.createElement('li');
+                item.textContent = reason;
+                items.appendChild(item);
+            }
+            wrap.appendChild(items);
         }
-        reported.append(summary, items);
-        wrap.appendChild(reported);
+        parent.appendChild(wrap);
     }
 
     private openPreview(nomination: GuideNomination): void {
         const finding = nomination.findingId;
         const card = this.card(finding);
-        const text = this.readText();
+        if (this.heldRefused) {
+            card.notice = 'not-checked';
+            this.render();
+            return;
+        }
+        const state = this.readState();
         const token = ++this.previewToken;
         card.previewing = true;
         card.previewLoading = true;
@@ -2165,12 +2298,12 @@ export class GuideFindings extends ReadOnlyComponentBase {
             try {
                 const answer = await bounded(() =>
                     this.context!.audit(
-                        this.auditInput(text, this.decisionsWith(accepted)),
+                        this.auditInput(state, this.decisionsWith(accepted)),
                     ),
                 );
                 if (card.previewTicket !== token || this._destroyed) return;
                 card.previewLoading = false;
-                card.preview = { report: answer.result, text };
+                card.preview = { report: answer.result, state };
                 this.pendingFocus = { key: 'confirm', finding };
             } catch (error) {
                 if (card.previewTicket !== token || this._destroyed) return;
@@ -2202,7 +2335,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const finding = nomination.findingId;
         const card = this.card(finding);
         if (!card.preview) return;
-        if (this.readText() !== card.preview.text) {
+        if (!sameState(this.readState(), card.preview.state)) {
             card.previewing = false;
             card.preview = null;
             card.notice = 'text-changed';
@@ -2237,12 +2370,14 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private async submit(
         nomination: GuideNomination,
         decision: 'accepted' | 'rejected',
-        preview?: { report: DocumentAuditReport; text: string },
+        preview?: { report: DocumentAuditReport; state: DocumentState },
     ): Promise<GuideAnswerResult> {
         const finding = nomination.findingId;
         const card = this.card(finding);
+        // Nothing is sent with scopes the host holds but the panel cannot read.
+        if (this.heldRefused) return 'unavailable';
         const determination = this.determination(finding, decision, card);
-        const text = preview?.text ?? this.readText();
+        const state = preview?.state ?? this.readState();
         const token = ++this.answerToken;
         this.answering = finding;
         this.render();
@@ -2256,7 +2391,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
         } else {
             try {
                 const input: DocumentDecisionInput = {
-                    ...this.auditInput(text, this.decisionsWith(determination)),
+                    ...this.auditInput(
+                        state,
+                        this.decisionsWith(determination),
+                    ),
                     actor: this.markup.actor,
                     guideDeterminations: {
                         findings: [...this.decisions.values()]
@@ -2311,7 +2449,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         card.recording = recording;
         this.outcomeFinding = finding;
 
-        if (report && this.readText() === text) {
+        if (report && sameState(this.readState(), state)) {
             this.adopt(report);
         } else {
             void this.refresh();
@@ -2335,9 +2473,9 @@ export class GuideFindings extends ReadOnlyComponentBase {
         );
 
         this.emitDecisions();
-        // A result computed for text the author has since edited is not the
-        // document's result.
-        if (report && this.readText() !== text) report = null;
+        // A result computed for a document the author or host has since
+        // changed is not the document's result.
+        if (report && !sameState(this.readState(), state)) report = null;
         const assessment = report?.guideAssessment ?? null;
         this.emit<GuideDecisionEventDetail>('ezclassify:guide-decision', {
             determination,

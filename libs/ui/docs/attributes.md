@@ -192,8 +192,9 @@ renamed. The cases:
 - a `guide-findings` with no resolvable Context (`guide-context-missing`), a
   `text` naming no element (`guide-target-missing`), an `actor-id` or
   `actor-name` that is missing or too long (`guide-actor-refused`), a
-  `document-date` that is not a calendar date (`guide-date-refused`), or
-  `decisions` that are not a list of answers (`guide-decisions-refused`). See
+  `document-date` that is not a calendar date (`guide-date-refused`),
+  `decisions` that are not a list of answers (`guide-decisions-refused`), or a
+  `held` that is not a list of scopes (`guide-held-refused`). See
   [Declaring guide findings](#declaring-guide-findings).
 
 ### Rollup outputs and buckets
@@ -420,6 +421,7 @@ verbatim and have no effect unless the controller reads them.
 | `data-ezclassify-guide-findings-actor-name`       | `guide-findings`     | author   | the person's name, and position where you have it; recorded with each answer                                                      | (required)                         |
 | `data-ezclassify-guide-findings-document-date`    | `guide-findings`     | author   | the document's date, `YYYY-MM-DD`, which a duration in years counts from                                                          | none sent                          |
 | `data-ezclassify-guide-findings-decisions`        | `guide-findings`     | author   | JSON array of the answers to open with: the `stored` answers reported by `ezclassify:guide-decisions`                             | none answered                      |
+| `data-ezclassify-guide-findings-held`             | `guide-findings`     | author   | JSON array of `{ scopeId, text }`, the scopes you keep outside the text, each once; sent with every audit and decision            | none held                          |
 | `data-ezclassify-guide-findings-show-rationale`   | `guide-findings`     | author   | `"false"` hides each rule's remarks on its card                                                                                   | shown                              |
 
 > Shared options harvested off the host (not under the controller prefix):
@@ -492,9 +494,9 @@ Then it says what the runtime's write set does, scope by scope:
   source is added to the record and no marking changes, then lists those
   surfaces. This is what citing a covered match does.
 - When the set is not writable, the preview says nothing is written and lists
-  each refused scope as needing to be settled. The runtime's reasons are kept
-  verbatim in a collapsed "What the check reported" disclosure, and a message
-  already shown for one scope is not printed again.
+  each refused scope with the runtime's reasons, shown as it gives them, such
+  as a scope the document has no place for. A message already shown for one
+  scope is not printed again.
 
 A scope is labeled from the scope ids the audit gives: the whole, the part the
 match is in, another part, a record surface by its own label, or elsewhere in
@@ -534,6 +536,16 @@ answer. Never send `stored` to the runtime, which rejects the unknown field.
 `getDecisions()` and `getStoredDecisions()` return the same two lists. A
 `recorded` that is not `true`, `false` or `null` refuses the `decisions`
 option; an answer without one shows no line.
+
+`held` names the scopes you keep outside the text, such as a field holding the
+whole or a record kept as fields: `scopeId` is the scope (`document` for the
+whole, or a surface's scope id) and `text` is what it holds now, empty when it
+holds nothing. The panel sends them as `held` with every audit and decision, and
+the runtime reads each as it would in the text. Set the attribute again whenever
+one changes: the panel audits again after the same pause as typing, and a
+preview made before the change is not confirmed. A value it cannot read is
+reported as `guide-held-refused`, and the panel says "Not checked" and sends
+nothing until the attribute holds one it can read.
 
 `actor-id` and `actor-name` may not be blank or hold control characters; the
 component refuses them with `guide-actor-refused`. A note holds at most 1000
@@ -580,16 +592,19 @@ answer together. It is null when no finding is accepted.
   names the `scopeId` it writes, the `target` byte range of the submitted text
   it replaces (UTF-8 bytes; `start` equal to `end` inserts), the `replaces` text
   found there, and the `text` to put in its place exactly as given. A `target`
-  of null writes a scope the host keeps outside the text, such as a field of
-  its own. A writable set with no edits needs nothing written.
+  of null writes a scope you submitted in `held`: its `replaces` is the text
+  you held, and its `assertions` are the facts `text` states, for a host that
+  keeps the scope as fields. A writable set with no edits needs nothing written.
 - When `writes.writable` is false, apply no edit. `writes.refused` lists each
   scope that could not be written safely with the runtime's `errors`.
 - Before applying, check that the document still holds each edit's `replaces`
   at its `target`. If it does not, the set is stale: write nothing and apply the
-  next set instead. `applyGuideWrites(text, writes)`, exported from
+  next set instead. `applyGuideWrites(text, writes, held?)`, exported from
   `@ezclassify/ui`, does this for a document held as one string: it returns the
-  new text and the edits with no target, or says the set is stale or not
-  writable.
+  new text and, in `elsewhere`, the edits for held scopes, or says the set is
+  `stale` or `not-writable`. Given the scopes you hold now as `held`, it also
+  reports `stale` when you no longer hold a held edit's scope or hold other
+  text there than its `replaces`.
 - Keep a record of each edit you applied against your own handle for the place
   you wrote, such as the paragraph or field, never against a scope id or an
   offset: what it held before and what you wrote. When a later set no longer

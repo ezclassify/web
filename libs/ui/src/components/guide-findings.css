@@ -255,22 +255,7 @@
     display: block;
 }
 
-.ez-guide-findings__reported {
-    margin-top: 0.25rem;
-}
-
-.ez-guide-findings__reported > summary {
-    width: fit-content;
-    color: var(--ez-color-muted);
-    cursor: pointer;
-}
-
-.ez-guide-findings__reported > summary:focus-visible {
-    outline: 2px solid var(--ez-color-primary, var(--_ez-default-color-primary));
-    outline-offset: 2px;
-}
-
-.ez-guide-findings__reported ul {
+.ez-guide-findings__refusal-reasons {
     margin: 0.25rem 0 0;
     padding-left: 1.125rem;
 }

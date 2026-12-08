@@ -32,12 +32,19 @@ function replace(
         },
         replaces,
         text,
+        assertions: [],
     };
 }
 
 /** An edit inserting `text` at byte offset `at`. */
 function insert(at: number, text: string, scopeId = 'scope'): GuideEdit {
-    return { scopeId, target: { start: at, end: at }, replaces: '', text };
+    return {
+        scopeId,
+        target: { start: at, end: at },
+        replaces: '',
+        text,
+        assertions: [],
+    };
 }
 
 function set(...edits: GuideEdit[]): GuideWriteSet {
@@ -119,6 +126,7 @@ describe('applyGuideWrites', () => {
             target: null,
             replaces: '',
             text: 'kept by the host',
+            assertions: [],
         };
         expect(
             applyGuideWrites(text, set(elsewhere, replace(text, 'b', 'B'))),
@@ -142,6 +150,63 @@ describe('applyGuideWrites', () => {
                 refused: [{ scopeId: 'document', errors: [] }],
             }),
         ).toEqual({ status: 'not-writable' });
+    });
+
+    describe('the scopes the host holds', () => {
+        /** An edit for a held scope: no target, replacing what it holds. */
+        const heldEdit = (scopeId: string, replaces: string): GuideEdit => ({
+            scopeId,
+            target: null,
+            replaces,
+            text: 'NEW',
+            assertions: [],
+        });
+
+        it('applies the set when the host still holds what each held edit replaces', () => {
+            const text = 'abc';
+            const edit = heldEdit('banner', 'OLD');
+            expect(
+                applyGuideWrites(text, set(edit, replace(text, 'b', 'B')), [
+                    { scopeId: 'other', text: 'X' },
+                    { scopeId: 'banner', text: 'OLD' },
+                ]),
+            ).toEqual({ status: 'applied', text: 'aBc', elsewhere: [edit] });
+        });
+
+        it('matches an empty held text against an empty replaces', () => {
+            const edit = heldEdit('record', '');
+            expect(
+                applyGuideWrites('abc', set(edit), [
+                    { scopeId: 'record', text: '' },
+                ]),
+            ).toMatchObject({ status: 'applied', elsewhere: [edit] });
+        });
+
+        it('is stale when the host holds something else for the scope now, and applies nothing', () => {
+            const text = 'abc';
+            expect(
+                applyGuideWrites(
+                    text,
+                    set(replace(text, 'b', 'B'), heldEdit('banner', 'OLD')),
+                    [{ scopeId: 'banner', text: 'EDITED' }],
+                ),
+            ).toEqual({ status: 'stale' });
+        });
+
+        it('is stale when the host no longer holds the scope', () => {
+            expect(
+                applyGuideWrites('abc', set(heldEdit('banner', 'OLD')), []),
+            ).toEqual({ status: 'stale' });
+        });
+
+        it('leaves held edits unchecked when the host passes no held scopes', () => {
+            const edit = heldEdit('banner', 'OLD');
+            expect(applyGuideWrites('abc', set(edit))).toEqual({
+                status: 'applied',
+                text: 'abc',
+                elsewhere: [edit],
+            });
+        });
     });
 
     describe('a stale set, which applies nothing', () => {
@@ -179,6 +244,7 @@ describe('applyGuideWrites', () => {
                         target: { start: 0.5, end: 1 },
                         replaces: 'a',
                         text: 'A',
+                        assertions: [],
                     }),
                 ),
             ).toEqual({ status: 'stale' });
@@ -190,6 +256,7 @@ describe('applyGuideWrites', () => {
                         target: { start: 2, end: 1 },
                         replaces: '',
                         text: 'A',
+                        assertions: [],
                     }),
                 ),
             ).toEqual({ status: 'stale' });

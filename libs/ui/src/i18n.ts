@@ -153,11 +153,10 @@ export const defaultLocale = {
         'The source is added to the record. No marking changes.',
     'findings.writesRefused':
         'Nothing is written. These could not be written safely:',
-    'findings.writeRefused': 'Could not be written safely. Settle it yourself.',
+    'findings.writeRefused': 'Could not be written safely:',
     'findings.noWrites': 'The runtime gave nothing to write.',
     'findings.limits': 'Not completed',
     'findings.reviewHeading': 'Needs your review',
-    'findings.checkReported': 'What the check reported',
     'findings.compilation':
         'Because you confirmed {confirmed}, {applying} applies.',
     'findings.compilationApplied':

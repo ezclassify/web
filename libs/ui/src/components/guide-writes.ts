@@ -6,17 +6,23 @@
  * nothing else: it never reads, builds or adjusts a marking.
  */
 
-import type { GuideEdit, GuideWriteSet } from '@ezclassify/types';
+import type {
+    DocumentHeldScope,
+    GuideEdit,
+    GuideWriteSet,
+} from '@ezclassify/types';
 
 /**
  * What {@link applyGuideWrites} did.
  *
  * - `applied`: every edit with a target was applied. `text` is the new document.
- *   `elsewhere` holds the edits whose `target` is null, for scopes the host
- *   keeps outside this text; the host writes each `text` there.
- * - `stale`: the text no longer holds what an edit replaces at its target, or a
- *   target does not fit the text. Nothing was applied: audit the text again and
- *   apply the new set.
+ *   `elsewhere` holds the edits whose `target` is null: the edits for the
+ *   scopes the host submitted as `held`. The host writes each `text` to the
+ *   place it holds that scope, or fills that place from its `assertions`.
+ * - `stale`: the text no longer holds what an edit replaces at its target, a
+ *   target does not fit the text, or, when `held` is given, the host no longer
+ *   holds what an edit with no target replaces. Nothing was applied: audit
+ *   again and apply the new set.
  * - `not-writable`: the set is not writable. Nothing was applied; show its
  *   `refused` scopes.
  */
@@ -40,14 +46,19 @@ function startsCharacter(bytes: Uint8Array, at: number): boolean {
  * text toward its start, so no edit moves another's offsets. Inserts at the
  * same point keep the order the set lists them in.
  *
+ * With `held`, each edit with no target is checked too: the host must still
+ * hold a scope with that id whose text is exactly the edit's `replaces`.
+ *
  * @param text - The document exactly as it was submitted for the audit the set
  *   came from, or as it stands now when the host has not changed it since
  * @param writes - The audit's `guideAssessment.writes`
+ * @param held - The scopes the host holds now, as it submits them
  * @returns See {@link GuideWriteApplication}
  */
 export function applyGuideWrites(
     text: string,
     writes: GuideWriteSet,
+    held?: readonly DocumentHeldScope[],
 ): GuideWriteApplication {
     if (!writes.writable) return { status: 'not-writable' };
     const encoder = new TextEncoder();
@@ -58,6 +69,14 @@ export function applyGuideWrites(
         if (edit.target === null) elsewhere.push(edit);
         else placed.push({ edit, index });
     });
+
+    if (held) {
+        for (const edit of elsewhere) {
+            const scope = held.find((h) => h.scopeId === edit.scopeId);
+            if (!scope || scope.text !== edit.replaces)
+                return { status: 'stale' };
+        }
+    }
 
     for (const { edit } of placed) {
         const { start, end } = edit.target!;

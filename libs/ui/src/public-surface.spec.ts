@@ -117,6 +117,7 @@ describe('@ezclassify/ui public surface', () => {
                     target: { start: 1, end: 2 },
                     replaces: 'b',
                     text: 'c',
+                    assertions: [],
                 },
             ],
             refused: [],

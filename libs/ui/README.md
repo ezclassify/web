@@ -305,8 +305,15 @@ submitted text it replaces (`target`), what is there now (`replaces`) and the
 text to put in its place exactly as given (`text`). When it is false, apply
 none; `writes.refused` says which scopes could not be written and why. Before
 applying, check that the document still holds `replaces` at each `target`, and
-write nothing if it does not. `applyGuideWrites(text, writes)` does this for a
-document held as one string.
+write nothing if it does not. `applyGuideWrites(text, writes, held?)` does this
+for a document held as one string, and checks the scopes you hold outside it
+when you pass them.
+
+Scopes you keep outside the text, such as a field holding the whole or a record
+kept as fields, go in `data-ezclassify-guide-findings-held` as a JSON array of
+`{ scopeId, text }`. The panel sends them with every audit and decision and
+audits again when you change the attribute. An edit for a held scope has no
+`target`: write its `text` to the place you hold that scope.
 
 Write from `ezclassify:guide-compilation`. It fires for each new write set and
 for each new document a set was computed for, and its `writes` is null when no
