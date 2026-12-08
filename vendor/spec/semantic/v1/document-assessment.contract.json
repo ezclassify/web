@@ -1115,7 +1115,7 @@
                 {
                     "operator": "equals",
                     "path": "result.guideAssessment.status",
-                    "value": "determined-sufficient"
+                    "value": "determined-insufficient"
                 }
             ],
             "implementation": "recorded",
@@ -1185,7 +1185,7 @@
                 {
                     "operator": "equals",
                     "path": "result.guideAssessment.status",
-                    "value": "determined-sufficient"
+                    "value": "determined-insufficient"
                 }
             ],
             "implementation": "recorded",

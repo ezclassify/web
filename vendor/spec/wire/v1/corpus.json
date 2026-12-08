@@ -542,6 +542,7 @@
                                 "manualSelections": [],
                                 "nominations": [
                                     {
+                                        "covered": false,
                                         "evidence": [
                                             {
                                                 "end": 32,
@@ -582,7 +583,8 @@
                                             "ruleDigest": "sha256:1f7f730b71fc7e8dbac9b19428396e100c1555987efc6b2f09acc1e1d8e03b49",
                                             "ruleId": "rule-sensitive"
                                         },
-                                        "ruleName": "Sensitive Content"
+                                        "ruleName": "Sensitive Content",
+                                        "scopeId": "document"
                                     }
                                 ],
                                 "rejectedFindingIds": [],
@@ -632,9 +634,6 @@
                                     {
                                         "determined": null,
                                         "end": 33,
-                                        "findingIds": [
-                                            "sha256:adca28b101a18bb38d132b34f0e2b20339514a018351ee11cc2d91e350dff1b6"
-                                        ],
                                         "offsetEncoding": "utf-8-bytes",
                                         "projected": {
                                             "assertions": [
@@ -893,6 +892,7 @@
                                 "manualSelections": [],
                                 "nominations": [
                                     {
+                                        "covered": false,
                                         "duration": {
                                             "years": 10
                                         },
@@ -951,7 +951,8 @@
                                             "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                             "ruleId": "rule-launch"
                                         },
-                                        "ruleName": "Launch dates"
+                                        "ruleName": "Launch dates",
+                                        "scopeId": "document"
                                     }
                                 ],
                                 "rejectedFindingIds": [],
@@ -1125,9 +1126,6 @@
                                     {
                                         "determined": null,
                                         "end": 39,
-                                        "findingIds": [
-                                            "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7"
-                                        ],
                                         "offsetEncoding": "utf-8-bytes",
                                         "projected": {
                                             "assertions": [
@@ -1728,6 +1726,7 @@
                                     "manualSelections": [],
                                     "nominations": [
                                         {
+                                            "covered": false,
                                             "duration": {
                                                 "years": 10
                                             },
@@ -1786,7 +1785,8 @@
                                                 "ruleDigest": "sha256:8ec5f34c0c078bb9775c3caf91bdd2ada529b8ce22481790952bb686c2d9ff3f",
                                                 "ruleId": "rule-launch"
                                             },
-                                            "ruleName": "Launch dates"
+                                            "ruleName": "Launch dates",
+                                            "scopeId": "document"
                                         }
                                     ],
                                     "rejectedFindingIds": [],
@@ -2091,9 +2091,6 @@
                                                 "warnings": []
                                             },
                                             "end": 39,
-                                            "findingIds": [
-                                                "sha256:11fc3f825270c7b48c6129be0191fe7a9be731a818a2a1840239cd026952f5e7"
-                                            ],
                                             "offsetEncoding": "utf-8-bytes",
                                             "projected": {
                                                 "assertions": [

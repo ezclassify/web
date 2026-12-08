@@ -5564,7 +5564,9 @@ components:
           description: Number of lexical nominations.
         unresolvedCount:
           type: integer
-          description: Number of unresolved nominations.
+          description: >-
+            Number of nominations the author still has to answer, as `GuideContentEvaluation.unresolvedFindingIds`
+            defines them.
         acceptedCount:
           type: integer
           description: Number of accepted nominations.
@@ -5802,6 +5804,11 @@ components:
     DocumentUnmarkedSpan:
       type: object
       properties:
+        scopeId:
+          type: string
+          description: >-
+            `unmarked-` followed by the span's one-based position among the unmarked spans. Guide results for the span
+            carry the same id.
         start:
           type: integer
           description: Zero-based inclusive offset in the accepted document.
@@ -5816,10 +5823,11 @@ components:
           type: string
           description: Authored text, omitted outside the full response profile.
       required:
+        - scopeId
         - start
         - end
         - offsetEncoding
-      description: A document range not governed by an authored marking.
+      description: "A document range not governed by an authored marking: the text one part marking would govern."
     DocumentWholeOccurrence:
       type: object
       properties:
@@ -6363,7 +6371,10 @@ components:
         - pending-determination
         - determined-sufficient
         - determined-insufficient
-      description: Closed status of the analyst-determined guide compilation dimension.
+      description: >-
+        Closed status of the analyst-determined guide compilation dimension. `determined-sufficient` means every
+        accepted finding's unit meets what is called for and the whole meets what the guidance calls for on the
+        document, as the audit's coverage reports state.
     GuideCompiledDetail:
       type: object
       properties:
@@ -6401,7 +6412,7 @@ components:
           type: boolean
           description: >-
             Whether the marking's own text stands: no entry of `errors` is an error, as `ValidateResult.valid` defines
-            it. Each entry of `surfaces` carries its own, so a host can write an output that stands while another does
+            it. Each entry of `surfaces` carries its own, so a host can tell an output that stands from one that does
             not. `detail.process` judges every fact and keeps every error.
         errors:
           type: array
@@ -6513,7 +6524,10 @@ components:
           type: array
           items:
             type: string
-          description: Nomination IDs awaiting analyst decision.
+          description: >-
+            Nomination IDs the author still has to answer: those with no decision whose unit's marking does not already
+            cover them. A covered nomination without a decision is in none of the accepted, rejected and unresolved
+            lists.
         acceptedFindingIds:
           type: array
           items:
@@ -6844,6 +6858,16 @@ components:
             What the rule's outcome reads as in the scheme, for display. A rule that states a marking shows it as
             stated. Facts the rule names are written as a marking's own text is, as `GuideCompiledResult.rendered`
             describes.
+        scopeId:
+          type: string
+          description: >-
+            The scope id of the unit the finding is about: the part or unmarked span that holds all of its evidence,
+            else `document`. A nomination whose evidence spans more than one unit belongs to `document`.
+        covered:
+          type: boolean
+          description: >-
+            Whether the authored marking of the finding's unit already meets what its rule calls for there. A covered
+            finding is not a question; accepting it cites the rule.
       required:
         - findingId
         - origin
@@ -6853,6 +6877,8 @@ components:
         - evidence
         - proposedAssertions
         - proposedRendered
+        - scopeId
+        - covered
       description: Evidence-preserving lexical nomination requiring analyst review.
     GuideRule:
       type: object
@@ -7166,11 +7192,6 @@ components:
           type: string
           const: utf-8-bytes
           description: Frozen byte-offset encoding.
-        findingIds:
-          type: array
-          items:
-            type: string
-          description: Nomination IDs whose evidence belongs to this unit.
         determined:
           anyOf:
             - $ref: "#/components/schemas/GuideCompiledResult"
@@ -7184,7 +7205,6 @@ components:
       required:
         - determined
         - end
-        - findingIds
         - offsetEncoding
         - projected
         - scopeId
