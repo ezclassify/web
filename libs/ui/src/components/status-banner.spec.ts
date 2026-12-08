@@ -217,9 +217,13 @@ describe('StatusBanner', () => {
         expect(label.textContent).toBe('CUI//SP-PRVCY/SP-PROPIN');
         expect(
             [...label.querySelectorAll<HTMLElement>('span')].map(
-                (run) => `${run.textContent}:${run.style.whiteSpace}`,
+                (run) => `${run.textContent}:${run.className}`,
             ),
-        ).toEqual(['CUI:nowrap', 'SP-PRVCY:nowrap', 'SP-PROPIN:nowrap']);
+        ).toEqual([
+            'CUI:ez-marking-run',
+            'SP-PRVCY:ez-marking-run',
+            'SP-PROPIN:ez-marking-run',
+        ]);
     });
 
     it('displays the full rendered marking by default when assertions are set', async () => {

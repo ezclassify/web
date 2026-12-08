@@ -1638,7 +1638,9 @@ describe('MarkingField', () => {
         ]);
         // A line never ends inside a run (a hyphen joins the parts of one token).
         for (const run of runs) {
-            expect((run as HTMLElement).style.whiteSpace).toBe('nowrap');
+            expect(
+                (run as HTMLElement).classList.contains('ez-marking-run'),
+            ).toBe(true);
         }
         // No run's own text is whitespace: the defect class this closes.
         for (const run of runs) {

@@ -1098,10 +1098,9 @@ export class MarkingField extends ComposerFieldBase {
             if (part === '') continue;
             if (underline && !/^\s+$/.test(part)) {
                 const run = document.createElement('span');
-                run.className = 'marking-field-token-run';
+                run.className = 'marking-field-token-run ez-marking-run';
                 // A line ends between words and tokens, never inside one at a
                 // hyphen.
-                run.style.whiteSpace = 'nowrap';
                 run.textContent = part;
                 container.appendChild(run);
             } else {

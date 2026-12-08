@@ -16,7 +16,7 @@ describe('setMarkingText', () => {
 
     it('holds each token together so a line never ends at a hyphen inside one', () => {
         const held = [...shown(MARKING).querySelectorAll('span')].filter(
-            (run) => run.style.whiteSpace === 'nowrap',
+            (run) => run.className === 'ez-marking-run',
         );
         expect(held.map((run) => run.textContent)).toEqual([
             'CUI',
@@ -34,9 +34,9 @@ describe('setMarkingText', () => {
         const el = shown('A-B/C-D//E');
         expect(el.querySelectorAll('wbr')).toHaveLength(3);
         expect(el.innerHTML).toBe(
-            '<span style="white-space: nowrap;">A-B</span>/<wbr>' +
-                '<span style="white-space: nowrap;">C-D</span>/<wbr>/<wbr>' +
-                '<span style="white-space: nowrap;">E</span>',
+            '<span class="ez-marking-run">A-B</span>/<wbr>' +
+                '<span class="ez-marking-run">C-D</span>/<wbr>/<wbr>' +
+                '<span class="ez-marking-run">E</span>',
         );
     });
 

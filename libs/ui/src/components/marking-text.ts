@@ -4,7 +4,8 @@
  * browser would otherwise end a line after any of them. Each run of characters
  * between separators (whitespace and the slash) is held together. A line may
  * end after a space or after a slash, and a browser offers no break after a
- * slash by itself, so one is offered there.
+ * slash by itself, so one is offered there. The `ez-marking-run` class (shared
+ * component styles and the controller styles) holds a run together.
  */
 export function setMarkingText(parent: HTMLElement, text: string): void {
     parent.textContent = '';
@@ -18,7 +19,7 @@ export function setMarkingText(parent: HTMLElement, text: string): void {
             continue;
         }
         const run = document.createElement('span');
-        run.style.whiteSpace = 'nowrap';
+        run.className = 'ez-marking-run';
         run.textContent = part;
         parent.appendChild(run);
     }

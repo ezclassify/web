@@ -226,9 +226,9 @@ describe('TranslatedView', () => {
         const run = el.querySelector<HTMLElement>(
             '.ez-translated-view__marking span',
         )!;
-        expect([run.textContent, run.style.whiteSpace]).toEqual([
+        expect([run.textContent, run.className]).toEqual([
             'RESTRICTED-LABEL',
-            'nowrap',
+            'ez-marking-run',
         ]);
     });
 

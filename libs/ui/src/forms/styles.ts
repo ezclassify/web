@@ -16,6 +16,9 @@ export function getControllerStyles(): string {
       white-space: nowrap;
       border: 0;
     }
+    .ez-marking-run {
+      white-space: nowrap;
+    }
     [data-ezclassify-error] {
       border-color: var(--ez-color-error, #b91c1c);
     }

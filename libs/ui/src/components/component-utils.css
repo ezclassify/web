@@ -531,3 +531,8 @@
         outline-color: Highlight;
     }
 }
+
+/* One token of a marking: a line never ends inside it. */
+.ez-marking-run {
+    white-space: nowrap;
+}
