@@ -141,6 +141,7 @@ import {
 import { reportPublishFailure } from './store/publish-failure';
 import type { FieldComponentBase } from './components/field-component-base';
 import type { ControlActionResult } from './control-actions';
+import type { GuideAnswerResult } from './components/guide-findings';
 import {
     parseComponentOptions,
     resolveNativeInput,
@@ -6354,6 +6355,39 @@ export class EzClassifyUI {
         const control = this.controlFor(field);
         if (typeof control === 'string') return control;
         return control.focusControl?.() ? 'done' : 'unavailable';
+    }
+
+    /**
+     * Answer a guide finding from your own UI, such as an inline control beside
+     * the text a match was found in. The answer takes the same path as the
+     * buttons of the `guide-findings` panel mounted on `panel`: the runtime
+     * records it, the panel shows it, and the panel's events report it. Never
+     * throws, and waits no longer than any other request to the runtime.
+     *
+     * ```ts
+     * const result = await ui.answerFinding(panel, findingId, 'accepted');
+     * ```
+     *
+     * @param panel - The element a `guide-findings` panel was mounted on
+     * @param findingId - The finding to answer, from the audit the panel shows
+     * @param decision - `accepted` when the rule applies, `rejected` when not
+     * @param note - Why, kept with the answer (at most 1000 characters)
+     * @returns `done`, `unknown-finding`, `refused`, `busy`, `unavailable` or
+     *   `not-mounted` (see {@link GuideAnswerResult})
+     */
+    async answerFinding(
+        panel: HTMLElement,
+        findingId: string,
+        decision: 'accepted' | 'rejected',
+        note?: string,
+    ): Promise<GuideAnswerResult> {
+        if (this._destroyed || !(panel instanceof HTMLElement))
+            return 'not-mounted';
+        const control = this.mounted.get(panel);
+        if (!control) return 'not-mounted';
+        return (
+            (await control.answer?.(findingId, decision, note)) ?? 'unavailable'
+        );
     }
 
     /** The control mounted on `field`, or why a host action cannot reach one. */

@@ -20,11 +20,14 @@ import type {
     DocumentDecisionInput,
     DocumentDecisionResult,
     GuideCompiledResult,
+    GuideCompilationStatus,
     GuideFindingDetermination,
     GuideNomination,
     GuideStructuralView,
     GuideSummary,
     GuideUnitEvaluation,
+    ProposedMarking,
+    ProposedWholeMarking,
     RuleReference,
     SchemeEngineAdapter,
 } from '@ezclassify/types';
@@ -102,6 +105,8 @@ function nomination(overrides: Partial<GuideNomination> = {}): GuideNomination {
         evidence: [evidenceOf('14 March'), evidenceOf('test')],
         proposedAssertions: [],
         proposedRendered: 'MARKING-HIGH',
+        scopeId: 'document',
+        covered: false,
         ...overrides,
     };
 }
@@ -121,6 +126,7 @@ function compiled(
                 label: 'Record of authority',
                 rendered:
                     'Applied by: J. Rivera\nBasis: Operations Guide, item 4.2',
+                assertions: [],
                 valid: true,
                 errors: [],
             },
@@ -129,6 +135,7 @@ function compiled(
             {
                 citation: 'Operations Guide, item 4.2',
                 rule: ruleRef('dates'),
+                statedOn: ['record'],
             },
         ],
         directRules: [ruleRef('dates')],
@@ -160,6 +167,28 @@ function coverageReport(
     };
 }
 
+/** A proposal the runtime says it will write. */
+function raised(
+    rendered: string,
+    from: GuideCompiledResult = compiled(),
+): ProposedWholeMarking {
+    return {
+        status: 'raised',
+        rendered,
+        errors: [],
+        surfaces: from.surfaces,
+    };
+}
+
+/** A proposal for one marking, as the runtime states it. */
+function proposal(
+    status: ProposedMarking['status'],
+    rendered = '',
+    errors: ProposedMarking['errors'] = [],
+): ProposedMarking {
+    return { status, rendered, errors };
+}
+
 /** An audit answer over the nominations, with `accepted` findings decided. */
 function auditReport(
     options: {
@@ -179,12 +208,26 @@ function auditReport(
         limitations?: DocumentAuditReport['limitations'];
         guideAssessment?: boolean;
         units?: GuideUnitEvaluation[];
+        /** The runtime's status; follows the nominations when absent. */
+        status?: GuideCompilationStatus;
+        /** Fewer nominations than the runtime counted. */
+        nominationCount?: number;
+        /**
+         * What the runtime proposes for the whole; follows `accepted` when
+         * absent.
+         */
+        proposedWhole?: ProposedWholeMarking | null;
     } = {},
 ): DocumentAuditReport {
     const nominations = options.nominations ?? [nomination()];
     const decisions = options.decisions ?? [];
     const decided = new Set(decisions.map((d) => d.findingId));
     const accepted = decisions.some((d) => d.decision === 'accepted');
+    // What the author still has to answer: no decision, and not covered.
+    const unresolved = nominations.filter(
+        (n) => !decided.has(n.findingId) && !n.covered,
+    );
+    const determined = accepted ? (options.accepted ?? compiled()) : null;
     return {
         markingRequirements: {
             whole: false,
@@ -204,12 +247,15 @@ function auditReport(
             options.guideAssessment === false
                 ? null
                 : {
-                      status: 'pending-determination',
+                      status:
+                          options.status ??
+                          (nominations.length === 0
+                              ? 'no-findings'
+                              : 'pending-determination'),
                       guides: options.guides ?? [SUMMARY],
-                      nominationCount: nominations.length,
-                      unresolvedCount: nominations.filter(
-                          (n) => !decided.has(n.findingId),
-                      ).length,
+                      nominationCount:
+                          options.nominationCount ?? nominations.length,
+                      unresolvedCount: unresolved.length,
                       acceptedCount: decisions.filter(
                           (d) => d.decision === 'accepted',
                       ).length,
@@ -222,9 +268,9 @@ function auditReport(
                           nominations,
                           determinations: decisions,
                           manualSelections: [],
-                          unresolvedFindingIds: nominations
-                              .filter((n) => !decided.has(n.findingId))
-                              .map((n) => n.findingId),
+                          unresolvedFindingIds: unresolved.map(
+                              (n) => n.findingId,
+                          ),
                           acceptedFindingIds: decisions
                               .filter((d) => d.decision === 'accepted')
                               .map((d) => d.findingId),
@@ -247,9 +293,7 @@ function auditReport(
                                     },
                                 ]
                               : [],
-                      determinedRequiredWhole: accepted
-                          ? (options.accepted ?? compiled())
-                          : null,
+                      determinedRequiredWhole: determined,
                       projectedRequiredWhole: null,
                       determinedWholeCoverage:
                           accepted && options.wholeCovered !== undefined
@@ -259,6 +303,12 @@ function auditReport(
                                 )
                               : null,
                       projectedWholeCoverage: null,
+                      proposedWhole:
+                          options.proposedWhole !== undefined
+                              ? options.proposedWhole
+                              : determined
+                                ? raised(determined.rendered, determined)
+                                : null,
                   },
         limitations: options.limitations ?? [],
     };
@@ -540,9 +590,9 @@ describe('GuideFindings', () => {
             const held = container.querySelector<HTMLElement>(
                 '.ez-guide-findings__marks-as .ez-guide-findings__marking > span',
             )!;
-            expect([held.textContent, held.style.whiteSpace]).toEqual([
+            expect([held.textContent, held.className]).toEqual([
                 'MARKING-HIGH',
-                'nowrap',
+                'ez-marking-run',
             ]);
             expect(text('.ez-guide-findings__duration')).toBe(
                 'Lasts 10 years from the document date',
@@ -825,25 +875,37 @@ describe('GuideFindings', () => {
             },
         ];
 
-        /** The runtime's own determined marking for the part above. */
-        const partUnit = (rendered: string): GuideUnitEvaluation => ({
-            scopeId: 'part-1',
+        /** The runtime's unit for the part above, with its own proposal. */
+        const partUnit = (
+            rendered: string,
+            proposed: ProposedMarking | null = proposal(
+                'raised',
+                `(${rendered})`,
+            ),
+            scopeId = 'part-1',
+        ): GuideUnitEvaluation => ({
+            scopeId,
             start: PASSAGE_START,
             end: PASSAGE_END,
             offsetEncoding: 'utf-8-bytes',
-            findingIds: ['finding-dates'],
             determined: compiled({ rendered }),
             projected: null,
+            proposed,
         });
 
+        /** A match whose answer writes to the part above. */
+        const inPart = (scopeId = 'part-1'): GuideNomination =>
+            nomination({ scopeId });
+
         it('previews what would change before anything is written, and takes no decision yet', async () => {
-            const rt = runtime([nomination()], {
+            const rt = runtime([inPart()], {
                 whole: 'MARKING-LOW',
                 parts: part('(L)'),
                 accepted: compiled({ rendered: 'MARKING-HIGH' }),
                 units: [partUnit('MARKING-HIGH')],
-                wholeCovered: false,
-                partCovered: false,
+                proposedWhole: {
+                    ...raised('MARKING-HIGH'),
+                },
             });
             await mount(rt);
             button('applies').click();
@@ -864,10 +926,10 @@ describe('GuideFindings', () => {
                 ...container.querySelectorAll('.ez-guide-findings__change'),
             ].map((line) => line.textContent);
             expect(lines).toContain(
-                'This partmust cover MARKING-HIGHYour marking does not cover it yet: (L)',
+                'This partRequires at least MARKING-HIGHBecomes (MARKING-HIGH)',
             );
             expect(lines).toContain(
-                'The messagemust cover MARKING-HIGHYour marking does not cover it yet: MARKING-LOW',
+                'The messageRequires at least MARKING-HIGHBecomes MARKING-HIGH',
             );
             expect(lines).toContain(
                 'Added: Record of authorityApplied by: J. Rivera\nBasis: Operations Guide, item 4.2',
@@ -878,19 +940,20 @@ describe('GuideFindings', () => {
                 ),
             ];
             expect(held.length).toBeGreaterThan(0);
-            expect(held.every((r) => r.style.whiteSpace === 'nowrap')).toBe(
-                true,
-            );
+            expect(
+                held.every((r) => r.classList.contains('ez-marking-run')),
+            ).toBe(true);
             expect(button('confirm').textContent).toBe('Confirm');
             expect(button('cancel').textContent).toBe('Cancel');
             expect(card().dataset.state).toBe('preview');
         });
 
-        describe('what the guidance requires of the whole and the part', () => {
+        describe('what the runtime proposes for each marking', () => {
             const preview = async (
                 report: Parameters<typeof auditReport>[0],
+                match: GuideNomination = nomination(),
             ): Promise<{ whole: string; part: string; all: string }> => {
-                await mount(runtime([nomination()], report));
+                await mount(runtime([match], report));
                 button('applies').click();
                 await settle();
                 const lines = [
@@ -903,104 +966,205 @@ describe('GuideFindings', () => {
                         .textContent!,
                 };
             };
-
-            it('says a stricter whole already covers the requirement and never says it becomes it', async () => {
-                const shown = await preview({
-                    whole: 'MARKING-HIGH//EXTRA//MORE',
-                    accepted: compiled({ rendered: 'MARKING-HIGH' }),
-                    wholeCovered: true,
-                });
-                expect(shown.whole).toBe(
-                    'The messagemust cover MARKING-HIGHYour marking already covers it: MARKING-HIGH//EXTRA//MORE',
-                );
-                expect(shown.all).not.toContain('becomes');
+            const error = (message: string) => ({
+                constraintId: 'c',
+                message,
             });
 
-            it('says a lower whole does not cover the requirement yet', async () => {
+            it('says a raised whole becomes the marking the runtime proposes', async () => {
                 const shown = await preview({
                     whole: 'MARKING-LOW',
-                    wholeCovered: false,
+                    proposedWhole: raised('MARKING-HIGH//EXTRA'),
                 });
                 expect(shown.whole).toBe(
-                    'The messagemust cover MARKING-HIGHYour marking does not cover it yet: MARKING-LOW',
+                    'The messageRequires at least MARKING-HIGHBecomes MARKING-HIGH//EXTRA',
                 );
             });
 
-            it('says no marking is set yet when the document has no whole', async () => {
+            it('says an unchanged whole already covers the requirement and writes nothing', async () => {
                 const shown = await preview({
-                    whole: null,
-                    wholeCovered: false,
+                    whole: 'MARKING-HIGH//EXTRA',
+                    proposedWhole: {
+                        ...raised(''),
+                        status: 'unchanged',
+                    },
                 });
                 expect(shown.whole).toBe(
-                    'The messagemust cover MARKING-HIGHNo marking is set yet.',
+                    'The messageRequires at least MARKING-HIGHAlready covers it. Nothing is written.',
                 );
-                expect(shown.all).not.toContain('nothing yet');
+                expect(shown.all).not.toContain('Becomes');
             });
 
-            it('states only the requirement when the runtime reports no coverage', async () => {
-                const shown = await preview({ whole: 'MARKING-LOW' });
-                expect(shown.whole).toBe('The messagemust cover MARKING-HIGH');
-            });
-
-            it('judges the part by its own coverage', async () => {
+            it('says a whole that needs review writes nothing, shows the runtime errors and never the marking it computed', async () => {
                 const shown = await preview({
-                    whole: 'MARKING-HIGH',
-                    parts: part('(H)'),
-                    units: [partUnit('MARKING-HIGH')],
-                    wholeCovered: true,
-                    partCovered: true,
+                    whole: 'MARKING-LOW',
+                    proposedWhole: {
+                        ...raised('NOT-STANDING'),
+                        status: 'needs-review',
+                        errors: [error('The marking does not stand.')],
+                    },
                 });
+                expect(shown.whole).toContain(
+                    'Needs your review. Nothing is written until you settle it.',
+                );
+                expect(shown.whole).toContain('The marking does not stand.');
+                expect(shown.all).not.toContain('NOT-STANDING');
+                expect(shown.all).not.toContain('Becomes');
+            });
+
+            it('says a whole the runtime could not combine is marked by hand, beside the minimum', async () => {
+                const shown = await preview({
+                    whole: 'UNREADABLE',
+                    proposedWhole: {
+                        ...raised(''),
+                        status: 'not-combined',
+                    },
+                });
+                expect(shown.whole).toBe(
+                    'The messageRequires at least MARKING-HIGHCould not be combined with the marking as written. Mark it by hand.',
+                );
+            });
+
+            it('reads the part from the unit its scope id names, never from offsets', async () => {
+                // The match lies inside part-1 by offsets and names part-2.
+                const shown = await preview(
+                    {
+                        whole: 'MARKING-HIGH',
+                        parts: part('(L)'),
+                        units: [
+                            partUnit('ONE', proposal('raised', '(ONE)')),
+                            partUnit('TWO', proposal('unchanged'), 'part-2'),
+                        ],
+                    },
+                    inPart('part-2'),
+                );
                 expect(shown.part).toBe(
-                    'This partmust cover MARKING-HIGHYour marking already covers it: (H)',
+                    'This partRequires at least TWOAlready covers it. Nothing is written.',
+                );
+            });
+
+            it.each([
+                [
+                    'raised',
+                    proposal('raised', '(MARKING-HIGH)'),
+                    'Becomes (MARKING-HIGH)',
+                ],
+                [
+                    'unchanged',
+                    proposal('unchanged'),
+                    'Already covers it. Nothing is written.',
+                ],
+                [
+                    'not-combined',
+                    proposal('not-combined'),
+                    'Could not be combined with the marking as written. Mark it by hand.',
+                ],
+            ] as const)(
+                'says what a %s part does',
+                async (_status, proposed, words) => {
+                    const shown = await preview(
+                        {
+                            parts: part('(L)'),
+                            units: [partUnit('MARKING-HIGH', proposed)],
+                        },
+                        inPart(),
+                    );
+                    expect(shown.part).toBe(
+                        `This partRequires at least MARKING-HIGH${words}`,
+                    );
+                },
+            );
+
+            it('shows the errors of a part that needs review and not its marking', async () => {
+                const shown = await preview(
+                    {
+                        parts: part('(L)'),
+                        units: [
+                            partUnit(
+                                'MARKING-HIGH',
+                                proposal('needs-review', '(GUESS)', [
+                                    error('The part does not stand.'),
+                                ]),
+                            ),
+                        ],
+                    },
+                    inPart(),
+                );
+                expect(shown.part).toContain('The part does not stand.');
+                expect(shown.part).not.toContain('(GUESS)');
+            });
+
+            it('shows the whole only for a match that writes to the whole, even when parts are required', async () => {
+                await mount(
+                    runtime([nomination()], {
+                        partRequired: true,
+                        proposedWhole: raised('MARKING-HIGH'),
+                    }),
+                );
+                button('applies').click();
+                await settle();
+                const labels = [
+                    ...container.querySelectorAll(
+                        '.ez-guide-findings__change dt',
+                    ),
+                ].map((dt) => dt.textContent);
+                expect(labels).toEqual([
+                    'The message',
+                    'Added: Record of authority',
+                ]);
+            });
+
+            it('says plainly when the runtime proposed nothing for a unit, never a blank or a dead end', async () => {
+                const shown = await preview(
+                    {
+                        parts: part('(L)'),
+                        units: [partUnit('MARKING-HIGH', null)],
+                    },
+                    inPart(),
+                );
+                expect(shown.part).toBe(
+                    'This partRequires at least MARKING-HIGHThe runtime proposed no marking for this part.',
+                );
+                expect(shown.all).not.toContain('No marking was computed');
+            });
+
+            it('says the runtime status when a unit the match names is not in the audit', async () => {
+                const shown = await preview(
+                    { status: 'not-evaluated' },
+                    inPart('part-9'),
+                );
+                expect(shown.part).toBe(
+                    'This partThe guidance could not be compared with the markings. Check them by hand.',
                 );
             });
 
             describe('when the guidance requires nothing of the marking', () => {
-                it('says so for the whole, without a blank requirement or a coverage line, and still lists the surfaces', async () => {
+                it('says so for the whole, without a blank requirement, and still lists the surfaces', async () => {
                     const shown = await preview({
                         whole: 'MARKING-LOW',
                         accepted: compiled({ rendered: '' }),
-                        wholeCovered: true,
+                        proposedWhole: {
+                            ...raised(''),
+                            status: 'unchanged',
+                        },
                     });
                     expect(shown.whole).toBe(
-                        'The messageThis guidance requires nothing of the message marking.',
+                        'The messageThis guidance requires nothing of the message marking.Already covers it. Nothing is written.',
                     );
-                    expect(shown.all).not.toContain('must cover');
-                    expect(shown.all).not.toContain('Your marking');
-                    expect(shown.all).toContain(
-                        'Added: Record of authorityApplied by: J. Rivera',
-                    );
+                    expect(shown.all).not.toContain('Requires at least');
                 });
 
-                it('says so for the whole when the document has no marking yet', async () => {
-                    const shown = await preview({
-                        whole: null,
-                        accepted: compiled({ rendered: '' }),
-                    });
-                    expect(shown.whole).toBe(
-                        'The messageThis guidance requires nothing of the message marking.',
+                it('says so for the part', async () => {
+                    const shown = await preview(
+                        {
+                            parts: part('(L)'),
+                            units: [partUnit('', proposal('unchanged'))],
+                        },
+                        inPart(),
                     );
-                    expect(shown.all).not.toContain('No marking is set yet.');
-                });
-
-                it('says so for the part with and without a current marking', async () => {
-                    for (const marked of ['(L)', '']) {
-                        container.replaceChildren();
-                        const shown = await preview({
-                            whole: 'MARKING-HIGH',
-                            accepted: compiled({ rendered: 'MARKING-HIGH' }),
-                            parts: part(marked),
-                            units: [partUnit('')],
-                            wholeCovered: true,
-                            partCovered: true,
-                        });
-                        expect(shown.part).toBe(
-                            'This partThis guidance requires nothing of this part marking.',
-                        );
-                        expect(shown.whole).toBe(
-                            'The messagemust cover MARKING-HIGHYour marking already covers it: MARKING-HIGH',
-                        );
-                    }
+                    expect(shown.part).toBe(
+                        'This partThis guidance requires nothing of this part marking.Already covers it. Nothing is written.',
+                    );
                 });
 
                 it('announces the confirmed answer without claiming anything about the marking', async () => {
@@ -1008,7 +1172,6 @@ describe('GuideFindings', () => {
                         runtime([nomination()], {
                             whole: 'MARKING-LOW',
                             accepted: compiled({ rendered: '' }),
-                            wholeCovered: true,
                         }),
                     );
                     button('applies').click();
@@ -1025,11 +1188,11 @@ describe('GuideFindings', () => {
                 });
             });
 
-            it('announces the answer over a stricter whole without claiming a change to it', async () => {
+            it('announces the answer over an unchanged whole without claiming a change to it', async () => {
                 await mount(
                     runtime([nomination()], {
                         whole: 'MARKING-HIGH//EXTRA',
-                        wholeCovered: true,
+                        proposedWhole: { ...raised(''), status: 'unchanged' },
                     }),
                 );
                 button('applies').click();
@@ -1051,64 +1214,97 @@ describe('GuideFindings', () => {
             expect(document.activeElement).toBe(button('confirm'));
         });
 
-        it('states the basis once: surfaces carry it, and only a citation no surface carries is listed', async () => {
-            await mount(
-                runtime([nomination()], {
-                    accepted: compiled({
-                        surfaces: [
-                            {
-                                scopeId: 'record',
-                                label: 'Record of authority',
-                                rendered: 'Applied by: J. Rivera',
-                                valid: true,
-                                errors: [],
-                            },
-                        ],
+        describe('the basis', () => {
+            const surface = (valid: boolean) => ({
+                scopeId: 'record',
+                label: 'Record of authority',
+                rendered: 'Applied by: J. Rivera',
+                assertions: [],
+                valid,
+                errors: valid
+                    ? []
+                    : [{ constraintId: 'c', message: 'A date is required.' }],
+            });
+            const basis = (citation: string, statedOn: string[]) => ({
+                citation,
+                rule: ruleRef('dates'),
+                statedOn,
+            });
+
+            it('lists only the citations no standing surface states', async () => {
+                const result = compiled({
+                    surfaces: [surface(true)],
+                    basis: [
+                        basis('Operations Guide, item 4.2', ['record']),
+                        basis('Operations Guide, item 9.9', []),
+                    ],
+                });
+                await mount(
+                    runtime([nomination()], {
+                        accepted: result,
+                        proposedWhole: raised('MARKING-HIGH', result),
                     }),
-                }),
-            );
-            button('applies').click();
-            await settle();
-            expect(text('.ez-guide-findings__basis')).toBe(
-                'Operations Guide, item 4.2',
-            );
-        });
+                );
+                button('applies').click();
+                await settle();
+                expect(text('.ez-guide-findings__basis')).toBe(
+                    'Operations Guide, item 9.9',
+                );
+            });
 
-        it('does not list a citation a rendered surface already states', async () => {
-            await mount(runtime());
-            button('applies').click();
-            await settle();
-            expect(
-                container.querySelector('.ez-guide-findings__basis'),
-            ).toBeNull();
-            expect(text('.ez-guide-findings__preview')).toContain(
-                'Basis: Operations Guide, item 4.2',
-            );
-        });
+            it('reads what a surface states from the runtime link, never from the surface text', async () => {
+                // The surface text names the citation and the link does not.
+                const result = compiled({
+                    surfaces: [
+                        {
+                            ...surface(true),
+                            rendered: 'Basis: Operations Guide, item 4.2',
+                        },
+                    ],
+                    basis: [basis('Operations Guide, item 4.2', [])],
+                });
+                await mount(
+                    runtime([nomination()], {
+                        accepted: result,
+                        proposedWhole: raised('MARKING-HIGH', result),
+                    }),
+                );
+                button('applies').click();
+                await settle();
+                expect(text('.ez-guide-findings__basis')).toBe(
+                    'Operations Guide, item 4.2',
+                );
+            });
 
-        it("says no marking was computed for a part the runtime did not compute, and never shows a rule's proposed marking in its place", async () => {
-            await mount(
-                runtime([nomination()], {
-                    whole: 'MARKING-LOW',
-                    parts: part('(L)'),
-                }),
-            );
-            button('applies').click();
-            await settle();
-            const lines = [
-                ...container.querySelectorAll('.ez-guide-findings__change'),
-            ].map((line) => line.textContent);
-            expect(lines[0]).toBe('This partNo marking was computed.');
-        });
+            it('lists a citation whose surface does not stand', async () => {
+                const result = compiled({
+                    surfaces: [surface(false)],
+                    basis: [basis('Operations Guide, item 4.2', ['record'])],
+                });
+                await mount(
+                    runtime([nomination()], {
+                        accepted: result,
+                        proposedWhole: raised('MARKING-HIGH', result),
+                    }),
+                );
+                button('applies').click();
+                await settle();
+                expect(text('.ez-guide-findings__basis')).toBe(
+                    'Operations Guide, item 4.2',
+                );
+            });
 
-        it('says no marking was computed when the document requires part markings and none governs the passage', async () => {
-            await mount(runtime([nomination()], { partRequired: true }));
-            button('applies').click();
-            await settle();
-            const lines = [
-                ...container.querySelectorAll('.ez-guide-findings__change'),
-            ].map((line) => line.textContent);
-            expect(lines[0]).toBe('This partNo marking was computed.');
+            it('does not list a citation a standing surface states', async () => {
+                await mount(runtime());
+                button('applies').click();
+                await settle();
+                expect(
+                    container.querySelector('.ez-guide-findings__basis'),
+                ).toBeNull();
+                expect(text('.ez-guide-findings__preview')).toContain(
+                    'Basis: Operations Guide, item 4.2',
+                );
+            });
         });
 
         it('shows no part, surface or basis line when the scheme returns none', async () => {
@@ -1144,6 +1340,7 @@ describe('GuideFindings', () => {
                                 scopeId: 'record',
                                 label: 'Record of authority',
                                 rendered: 'Applied by: nobody',
+                                assertions: [],
                                 valid: false,
                                 errors: [
                                     {
@@ -1795,7 +1992,7 @@ describe('GuideFindings', () => {
                 .click();
             await settle();
             expect(text('.ez-guide-findings__summary-lead')).toBe(
-                'Every match is answered',
+                'Every match is answered or already covered.',
             );
             expect(container.textContent).not.toMatch(
                 /fail|missed|forgot|blame|overdue/i,
@@ -1811,7 +2008,7 @@ describe('GuideFindings', () => {
                 .click();
             await settle();
             expect(text('.ez-guide-findings__summary-lead')).toBe(
-                'Every match is answered',
+                'Every match is answered or already covered.',
             );
             container
                 .querySelector<HTMLButtonElement>(
@@ -1829,7 +2026,7 @@ describe('GuideFindings', () => {
                 .click();
             await settle();
             expect(text('.ez-guide-findings__summary-lead')).toBe(
-                'Every match is answered',
+                'Every match is answered or already covered.',
             );
         });
 
@@ -1868,13 +2065,13 @@ describe('GuideFindings', () => {
             ).not.toBeNull();
         });
 
-        it('says no item matched, and asks nothing of the runtime, when there is no text', async () => {
+        it('says there is nothing to check, and asks nothing of the runtime, when there is no text', async () => {
             source.value = '   ';
             const rt = runtime();
             await mount(rt);
             expect(rt.audit).not.toHaveBeenCalled();
             expect(text('.ez-guide-findings__summary-lead')).toBe(
-                'No guide match was found in this text.',
+                'There is no text to check yet.',
             );
         });
 
@@ -2046,6 +2243,59 @@ describe('GuideFindings', () => {
             expect(seen.compilations).toHaveLength(1);
         });
 
+        it('reports again when a proposal changes status though the minimum stays the same', async () => {
+            const seen = listen();
+            const rt = byAnswers([first()]);
+            await mount(rt);
+            await answer('f-1', 'applies');
+            expect(seen.compilations).toHaveLength(1);
+            rt.audit.mockResolvedValueOnce(
+                envelope(
+                    auditReport({
+                        nominations: [first()],
+                        decisions: [{ findingId: 'f-1', decision: 'accepted' }],
+                        accepted: compiled({ rendered: 'f-1', surfaces: [] }),
+                        proposedWhole: { ...raised(''), status: 'unchanged' },
+                    }),
+                ),
+            );
+            source.value = `${DOCUMENT} More.`;
+            source.dispatchEvent(new Event('input'));
+            await new Promise((resolve) => setTimeout(resolve, 450));
+            await settle();
+            expect(seen.compilations).toHaveLength(2);
+            expect(
+                seen.compilations[1].report?.guideAssessment?.proposedWhole
+                    ?.status,
+            ).toBe('unchanged');
+        });
+
+        it('does not report when only the minimum changes and every proposal stays', async () => {
+            const seen = listen();
+            const rt = byAnswers([first()]);
+            await mount(rt);
+            await answer('f-1', 'applies');
+            expect(seen.compilations).toHaveLength(1);
+            rt.audit.mockResolvedValueOnce(
+                envelope(
+                    auditReport({
+                        nominations: [first()],
+                        decisions: [{ findingId: 'f-1', decision: 'accepted' }],
+                        accepted: compiled({ rendered: 'other', surfaces: [] }),
+                        proposedWhole: raised(
+                            'f-1',
+                            compiled({ surfaces: [] }),
+                        ),
+                    }),
+                ),
+            );
+            source.value = `${DOCUMENT} More.`;
+            source.dispatchEvent(new Event('input'));
+            await new Promise((resolve) => setTimeout(resolve, 450));
+            await settle();
+            expect(seen.compilations).toHaveLength(1);
+        });
+
         it('hands the host no report for a decision whose text changed in flight', async () => {
             const seen = listen();
             const rt = byAnswers([first()]);
@@ -2078,6 +2328,7 @@ describe('GuideFindings', () => {
             scopeId: 'record',
             label,
             rendered: 'Applied by: nobody\nEnds: [unsettled]',
+            assertions: [],
             valid: false,
             errors: [{ constraintId: 'one-end', message }],
         });
@@ -2089,6 +2340,7 @@ describe('GuideFindings', () => {
             scopeId,
             label,
             rendered,
+            assertions: [],
             valid: true,
             errors: [],
         });
@@ -2197,28 +2449,27 @@ describe('GuideFindings', () => {
             ]);
         });
 
-        it('states a problem with the answers as a whole in a plain sentence with the messages in a collapsed disclosure', async () => {
+        it('states a whole that needs review in a plain sentence with the runtime messages in a collapsed disclosure', async () => {
             await openPreview({
-                accepted: compiled({
-                    valid: false,
+                proposedWhole: {
+                    ...raised(''),
+                    status: 'needs-review',
                     errors: [
                         { constraintId: 'one-value', message: 'Only one.' },
                         { constraintId: 'one-end', message: 'No two ends.' },
                     ],
-                }),
+                },
             });
-            const rows = previewRows();
-            const review = rows[rows.length - 1];
+            const review = previewRows().find((row) =>
+                row.startsWith('The message'),
+            );
             expect(review).toBe(
-                'Needs your reviewThe check found a problem with these answers taken together. Review them yourself.What the check reportedOnly one.No two ends.',
+                'The messageRequires at least MARKING-HIGHNeeds your review. Nothing is written until you settle it.What the check reportedOnly one.No two ends.',
             );
             const reported = container.querySelector<HTMLDetailsElement>(
                 '.ez-guide-findings__preview details',
             )!;
             expect(reported.open).toBe(false);
-            expect(text('.ez-guide-findings__preview')).not.toContain(
-                'Does not stand',
-            );
         });
 
         it('prints a runtime message once per card, whichever surface or the whole it comes from', async () => {
@@ -2226,15 +2477,18 @@ describe('GuideFindings', () => {
                 constraintId: 'one-end',
                 message: 'Two durations cannot be combined.',
             };
+            const surfaces = [
+                { ...unsettled('Sources'), errors: [shared] },
+                { ...unsettled('Lineage'), errors: [shared] },
+            ];
             await openPreview({
-                accepted: compiled({
-                    valid: false,
+                accepted: compiled({ surfaces }),
+                proposedWhole: {
+                    status: 'needs-review',
+                    rendered: '',
                     errors: [shared, { constraintId: 'x', message: 'Extra.' }],
-                    surfaces: [
-                        { ...unsettled('Sources'), errors: [shared] },
-                        { ...unsettled('Lineage'), errors: [shared] },
-                    ],
-                }),
+                    surfaces,
+                },
             });
             const reported = [
                 ...container.querySelectorAll('.ez-guide-findings__preview li'),
@@ -2244,21 +2498,26 @@ describe('GuideFindings', () => {
             );
             expect(reported).toContain('Extra.');
             expect(
-                previewRows().filter((r) => r.startsWith('Needs')).length,
-            ).toBe(3);
+                container.querySelectorAll(
+                    '.ez-guide-findings__preview .ez-guide-findings__change--review',
+                ),
+            ).toHaveLength(3);
         });
 
         it('shows no second report when the whole reports only what a surface already holds', async () => {
             const shared = { constraintId: 'one-end', message: 'Same.' };
+            const surfaces = [{ ...unsettled(), errors: [shared] }];
             await openPreview({
-                accepted: compiled({
-                    valid: false,
+                accepted: compiled({ surfaces }),
+                proposedWhole: {
+                    status: 'needs-review',
+                    rendered: '',
                     errors: [shared],
-                    surfaces: [{ ...unsettled(), errors: [shared] }],
-                }),
+                    surfaces,
+                },
             });
             expect(
-                previewRows().filter((row) => row.startsWith('Needs')),
+                container.querySelectorAll('.ez-guide-findings__reported li'),
             ).toHaveLength(1);
         });
 
@@ -2300,30 +2559,6 @@ describe('GuideFindings', () => {
             ]);
         });
 
-        it('lists a citation when the shown surface states only a longer reference of its guide', async () => {
-            await openPreview(
-                {
-                    accepted: compiled({
-                        surfaces: [
-                            standing(
-                                'record',
-                                'Record of authority',
-                                'Derived from: Operations Guide, item 1.10',
-                            ),
-                        ],
-                        basis: [
-                            {
-                                citation: 'Operations Guide, item 1.1',
-                                rule: ruleRef('dates'),
-                            },
-                        ],
-                    }),
-                },
-                [nomination({ reference: '1.1' })],
-            );
-            expect(listedBasis()).toEqual(['Operations Guide, item 1.1']);
-        });
-
         describe('the basis when a surface groups the items of one guide', () => {
             const items = (): GuideNomination[] => [
                 nomination({
@@ -2337,14 +2572,16 @@ describe('GuideFindings', () => {
                     rule: ruleRef('second'),
                 }),
             ];
-            const basis = [
+            const basis = (first: string[], second: string[]) => [
                 {
                     citation: 'Operations Guide, item 1.1',
                     rule: ruleRef('first'),
+                    statedOn: first,
                 },
                 {
                     citation: 'Operations Guide, item 4.2',
                     rule: ruleRef('second'),
+                    statedOn: second,
                 },
             ];
 
@@ -2359,7 +2596,7 @@ describe('GuideFindings', () => {
                                     'Derived from: Operations Guide, items 1.1, 4.2\nEnds: 2036',
                                 ),
                             ],
-                            basis,
+                            basis: basis(['record'], ['record']),
                         }),
                     },
                     items(),
@@ -2380,7 +2617,7 @@ describe('GuideFindings', () => {
                                         'Derived from: Operations Guide, items 1.1, 4.2',
                                 },
                             ],
-                            basis,
+                            basis: basis(['record'], ['record']),
                         }),
                     },
                     items(),
@@ -2402,7 +2639,7 @@ describe('GuideFindings', () => {
                                     'Derived from: Operations Guide, item 1.1.',
                                 ),
                             ],
-                            basis,
+                            basis: basis(['record'], []),
                         }),
                     },
                     items(),
@@ -2452,8 +2689,9 @@ describe('GuideFindings', () => {
 
             it('says the whole needs review when the runtime could not settle it', async () => {
                 await confirm({
-                    accepted: compiled({
-                        valid: false,
+                    proposedWhole: {
+                        status: 'needs-review',
+                        rendered: '',
                         errors: [
                             {
                                 constraintId: 'one-value',
@@ -2461,11 +2699,26 @@ describe('GuideFindings', () => {
                             },
                         ],
                         surfaces: [],
-                    }),
+                    },
                 });
                 expect(panel()!.textContent).toContain('The message');
                 expect(panel()!.textContent).toContain(
                     'Only one value is allowed.',
+                );
+            });
+
+            it('says the whole could not be combined with the marking as written, and writes nothing', async () => {
+                await confirm({
+                    proposedWhole: {
+                        status: 'not-combined',
+                        rendered: '',
+                        errors: [],
+                        surfaces: [],
+                    },
+                });
+                expect(panel()!.textContent).toContain('The message');
+                expect(panel()!.textContent).toContain(
+                    'Not added until it is settled.',
                 );
             });
 
@@ -2485,7 +2738,7 @@ describe('GuideFindings', () => {
                 return seen;
             };
             const surfacesOf = (report: DocumentAuditReport | null) =>
-                report!.guideAssessment!.determinedRequiredWhole!.surfaces;
+                report!.guideAssessment!.proposedWhole!.surfaces;
 
             it('carries each surface with its own validity and reasons, so a host writes only the ones that stand', async () => {
                 const seen = listen();
@@ -2564,71 +2817,80 @@ describe('GuideFindings', () => {
     });
 
     describe('what a short marking is told', () => {
-        it('says a part below the guidance does not cover it while the whole does', async () => {
+        const unit = (
+            scopeId: string,
+            required: string,
+            proposed: ProposedMarking | null,
+        ): GuideUnitEvaluation => ({
+            scopeId,
+            start: PASSAGE_START,
+            end: PASSAGE_END,
+            offsetEncoding: 'utf-8-bytes',
+            determined: compiled({ rendered: required }),
+            projected: null,
+            proposed,
+        });
+        const lines = (): (string | null)[] =>
+            [...container.querySelectorAll('.ez-guide-findings__change')].map(
+                (line) => line.textContent,
+            );
+
+        it('says a part below the guidance is raised while the whole already covers it', async () => {
             await mount(
-                runtime([nomination()], {
+                runtime([nomination({ scopeId: 'part-1' })], {
                     whole: 'MARKING-HIGH',
-                    parts: [
-                        {
-                            marking: '(L)',
-                            start: PASSAGE_START,
-                            end: PASSAGE_END,
-                            offsetEncoding: 'utf-8-bytes',
-                            scopeId: 'part-1',
-                            validation: {
-                                assertions: [],
-                                recognition: {} as never,
-                                valid: true,
-                                inputWasValid: true,
-                                errors: [],
-                                proposedFixes: [],
-                                appliedFixes: [],
-                                rendered: 'L',
-                            },
-                        },
-                    ],
                     units: [
-                        {
-                            scopeId: 'part-1',
-                            determined: { rendered: 'MARKING-HIGH' },
-                        } as unknown as GuideUnitEvaluation,
+                        unit(
+                            'part-1',
+                            'MARKING-HIGH',
+                            proposal('raised', '(MARKING-HIGH)'),
+                        ),
                     ],
-                    wholeCovered: true,
-                    partCovered: false,
+                    proposedWhole: { ...raised(''), status: 'unchanged' },
                 }),
             );
             button('applies').click();
             await settle();
-            const lines = [
-                ...container.querySelectorAll('.ez-guide-findings__change'),
-            ].map((line) => line.textContent);
-            expect(lines).toContain(
-                'This partmust cover MARKING-HIGHYour marking does not cover it yet: (L)',
+            expect(lines()).toContain(
+                'This partRequires at least MARKING-HIGHBecomes (MARKING-HIGH)',
             );
-            expect(lines).toContain(
-                'The messagemust cover MARKING-HIGHYour marking already covers it: MARKING-HIGH',
+            expect(lines()).toContain(
+                'The messageRequires at least MARKING-HIGHAlready covers it. Nothing is written.',
             );
         });
 
-        it('says no marking is set for an unmarked document, whatever the runtime lists as missing', async () => {
+        it('says an unmarked passage becomes the minimum alone', async () => {
             await mount(
-                runtime([nomination()], {
-                    whole: null,
-                    wholeCovered: false,
-                    wholeMissing: ['FIRST', 'SECOND'],
+                runtime([nomination({ scopeId: 'unmarked-1' })], {
+                    whole: 'MARKING-HIGH',
+                    units: [
+                        unit(
+                            'unmarked-1',
+                            'MARKING-HIGH',
+                            proposal('raised', '(MARKING-HIGH)'),
+                        ),
+                    ],
+                    proposedWhole: { ...raised(''), status: 'unchanged' },
                 }),
             );
             button('applies').click();
             await settle();
-            const whole = [
-                ...container.querySelectorAll('.ez-guide-findings__change'),
-            ]
-                .map((line) => line.textContent ?? '')
-                .find((line) => line.startsWith('The message'))!;
-            expect(whole).toBe(
-                'The messagemust cover MARKING-HIGHNo marking is set yet.',
+            expect(lines()[0]).toBe(
+                'This partRequires at least MARKING-HIGHBecomes (MARKING-HIGH)',
             );
-            expect(text('.ez-guide-findings__preview')).not.toContain('FIRST');
+        });
+
+        it('shows only the whole for a scheme without parts', async () => {
+            await mount(runtime([nomination()], {}));
+            button('applies').click();
+            await settle();
+            expect(
+                [
+                    ...container.querySelectorAll(
+                        '.ez-guide-findings__change dt',
+                    ),
+                ].map((dt) => dt.textContent),
+            ).toEqual(['The message', 'Added: Record of authority']);
         });
     });
 
@@ -2689,10 +2951,12 @@ describe('GuideFindings', () => {
                         {
                             citation: 'Operations Guide, item 2.1',
                             rule: ruleRef('mission'),
+                            statedOn: [],
                         },
                         {
                             citation: 'Operations Guide, item 2.7',
                             rule: ruleRef('both'),
+                            statedOn: [],
                         },
                     ],
                 }),
@@ -2825,6 +3089,441 @@ describe('GuideFindings', () => {
             expect(panel.textContent).toContain(
                 'No document date was given, so no duration was recorded.',
             );
+        });
+    });
+
+    describe('where the guide check stands', () => {
+        const lead = () => text('.ez-guide-findings__summary-lead');
+
+        it('says no guide applies when the audit has no guide assessment', async () => {
+            await mount(runtime([], { guideAssessment: false }));
+            expect(lead()).toBe('No guide applies to this text.');
+        });
+
+        it('says the guidance could not be compared when the runtime did not evaluate it, and still lists the matches', async () => {
+            await mount(runtime([nomination()], { status: 'not-evaluated' }));
+            expect(lead()).toBe(
+                'The guidance could not be compared with the markings. Check them by hand.',
+            );
+            expect(card()).not.toBeNull();
+            expect(container.textContent).not.toContain(
+                'No guide match was found',
+            );
+        });
+
+        it('says not every match is shown when the audit carries fewer matches than it counted', async () => {
+            await mount(runtime([nomination()], { nominationCount: 3 }));
+            expect(lead()).toBe('Not every match is shown here.');
+        });
+
+        it('says not every match is shown when the audit carries no evaluation', async () => {
+            const rt = runtime();
+            rt.audit.mockImplementation(async () => {
+                const report = auditReport({ nominations: [nomination()] });
+                delete report.guideAssessment!.evaluation;
+                return envelope(report);
+            });
+            await mount(rt);
+            expect(lead()).toBe('Not every match is shown here.');
+        });
+
+        it('says no match was found only when the runtime reports no findings', async () => {
+            await mount(runtime([]));
+            expect(lead()).toBe('No guide match was found in this text.');
+        });
+
+        it('counts the matches the runtime still asks about when it reports matches', async () => {
+            await mount(runtime([nomination()]));
+            expect(lead()).toBe('1 match not answered yet');
+        });
+
+        it('takes each wording from the page locale', async () => {
+            setLocale({ 'findings.noGuide': 'Aucun guide ne s’applique.' });
+            await mount(runtime([], { guideAssessment: false }));
+            expect(lead()).toBe('Aucun guide ne s’applique.');
+        });
+
+        it('composes the rule reference and the basis line from the page locale', async () => {
+            setLocale({ 'findings.ruleRef': '{reference} ({term})' });
+            await mount(runtime());
+            expect(text('.ez-guide-findings__heading')).toBe(
+                'Operations Guide, 4.2 (item) may apply',
+            );
+        });
+    });
+
+    describe('matches the marking already covers', () => {
+        const coveredMatch = (): GuideNomination =>
+            nomination({
+                findingId: 'finding-covered',
+                reference: '3.1',
+                covered: true,
+                scopeId: 'part-1',
+            });
+        const asked = (): GuideNomination =>
+            nomination({ findingId: 'finding-asked', reference: '5.5' });
+        const list = (): HTMLDetailsElement | null =>
+            container.querySelector<HTMLDetailsElement>(
+                'details.ez-guide-findings__covered',
+            );
+
+        it('lists them in their own collapsed list after the matches that are asked, with no prompts', async () => {
+            await mount(runtime([coveredMatch(), asked()]));
+            const cards = [
+                ...container.querySelectorAll<HTMLElement>(
+                    '.ez-guide-findings__card',
+                ),
+            ].map((el) => el.dataset.findingId);
+            expect(cards).toEqual(['finding-asked', 'finding-covered']);
+            const covered = list()!;
+            expect(covered.open).toBe(false);
+            expect(covered.querySelector('summary')!.textContent).toBe(
+                '1 match your marking already covers',
+            );
+            expect(covered.querySelector('[data-focus="applies"]')).toBeNull();
+            expect(
+                covered.querySelector('[data-focus="does-not-apply"]'),
+            ).toBeNull();
+            expect(
+                covered.querySelector('.ez-guide-findings__covered-by')!
+                    .textContent,
+            ).toBe('Already covered by this part.');
+            expect(
+                container.querySelectorAll('[data-focus="applies"]'),
+            ).toHaveLength(1);
+        });
+
+        it('names the whole when the match writes to the whole', async () => {
+            await mount(runtime([{ ...coveredMatch(), scopeId: 'document' }]));
+            expect(text('.ez-guide-findings__covered-by')).toBe(
+                'Already covered by this message.',
+            );
+        });
+
+        it('never counts them as needing an answer', async () => {
+            await mount(runtime([coveredMatch(), asked()]));
+            expect(text('.ez-guide-findings__summary-lead')).toBe(
+                '1 match not answered yet',
+            );
+        });
+
+        it('says every match is answered or covered when only covered matches remain', async () => {
+            await mount(runtime([coveredMatch()]));
+            expect(text('.ez-guide-findings__summary-lead')).toBe(
+                'Every match is answered or already covered.',
+            );
+        });
+
+        it('cites the guide as a source with one action that sends an accepted answer', async () => {
+            const rt = runtime([coveredMatch()]);
+            await mount(rt);
+            const cite = button('cite');
+            expect(cite.textContent).toBe('Cite as source');
+            cite.click();
+            await settle();
+            expect(rt.decide).toHaveBeenCalledTimes(1);
+            expect(rt.decide.mock.calls[0][0].determination).toEqual({
+                findingId: 'finding-covered',
+                decision: 'accepted',
+            });
+            expect(
+                text('.ez-guide-findings__covered .ez-guide-findings__status'),
+            ).toBe('Cited as a source.');
+            expect(container.querySelector('[data-focus="cite"]')).toBeNull();
+        });
+
+        it('keeps a cited match quiet and out of the count, and lets the author change the answer', async () => {
+            await mount(runtime([coveredMatch()]));
+            button('cite').click();
+            await settle();
+            expect(list()).not.toBeNull();
+            expect(text('.ez-guide-findings__summary-lead')).toBe(
+                'Every match is answered or already covered.',
+            );
+            button('change').click();
+            await settle();
+            expect(list()).toBeNull();
+            expect(card().dataset.state).toBe('question');
+            expect(text('.ez-guide-findings__summary-lead')).toBe(
+                '1 match not answered yet',
+            );
+        });
+
+        it('asks again about a covered match the author answered does not apply', async () => {
+            await mount(runtime([coveredMatch()]), {
+                decisions: [
+                    { findingId: 'finding-covered', decision: 'rejected' },
+                ],
+            });
+            expect(list()).toBeNull();
+            expect(card().dataset.state).toBe('answered');
+        });
+
+        it('counts what the runtime lists as unresolved, not the answers held here', async () => {
+            const rt = runtime([asked()]);
+            // The runtime never takes the answer into account.
+            rt.audit.mockImplementation(async () =>
+                envelope(auditReport({ nominations: [asked()] })),
+            );
+            const decide = rt.decide.getMockImplementation()!;
+            rt.decide.mockImplementation(async (input) => ({
+                ...(await decide(input)),
+                result: {
+                    ...(await decide(input)).result,
+                    report: auditReport({ nominations: [asked()] }),
+                },
+            }));
+            await mount(rt);
+            button('does-not-apply').click();
+            await settle();
+            expect(findings.getDecisions()).toHaveLength(1);
+            expect(text('.ez-guide-findings__summary-lead')).toBe(
+                '1 match not answered yet',
+            );
+        });
+    });
+
+    describe('answer()', () => {
+        it('answers a finding through the same path as the buttons: recorded, shown and reported', async () => {
+            const rt = runtime();
+            const onDecision = vi.fn();
+            const onDecisions = vi.fn();
+            container.addEventListener('ezclassify:guide-decision', (e) =>
+                onDecision((e as CustomEvent).detail),
+            );
+            container.addEventListener('ezclassify:guide-decisions', (e) =>
+                onDecisions((e as CustomEvent).detail),
+            );
+            await mount(rt);
+            const result = await findings.answer(
+                'finding-dates',
+                'accepted',
+                '  agreed on the page  ',
+            );
+            expect(result).toBe('done');
+            expect(rt.decide.mock.calls[0][0].determination).toEqual({
+                findingId: 'finding-dates',
+                decision: 'accepted',
+                reason: 'agreed on the page',
+            });
+            expect(rt.decide.mock.calls[0][0].actor.name).toBe(
+                'J. Rivera, Program Analyst',
+            );
+            expect(onDecision).toHaveBeenCalledTimes(1);
+            expect(onDecisions).toHaveBeenCalledTimes(1);
+            expect(card().dataset.state).toBe('answered');
+            expect(text('.ez-guide-findings__answered-note')).toBe(
+                'Note: agreed on the page',
+            );
+        });
+
+        it('answers without a note', async () => {
+            const rt = runtime();
+            await mount(rt);
+            expect(await findings.answer('finding-dates', 'rejected')).toBe(
+                'done',
+            );
+            expect(rt.decide.mock.calls[0][0].determination).toEqual({
+                findingId: 'finding-dates',
+                decision: 'rejected',
+            });
+        });
+
+        it('says unknown-finding for a finding the audit does not hold, and asks nothing of the runtime', async () => {
+            const rt = runtime();
+            await mount(rt);
+            expect(await findings.answer('finding-gone', 'accepted')).toBe(
+                'unknown-finding',
+            );
+            expect(rt.decide).not.toHaveBeenCalled();
+        });
+
+        it('refuses a note over the limit and an answer that is neither accepted nor rejected', async () => {
+            const rt = runtime();
+            await mount(rt);
+            expect(
+                await findings.answer(
+                    'finding-dates',
+                    'accepted',
+                    'x'.repeat(1001),
+                ),
+            ).toBe('refused');
+            expect(
+                await findings.answer('finding-dates', 'maybe' as never),
+            ).toBe('refused');
+            expect(rt.decide).not.toHaveBeenCalled();
+        });
+
+        it('says busy while another answer is on the wire', async () => {
+            const rt = runtime([
+                nomination(),
+                nomination({ findingId: 'finding-site' }),
+            ]);
+            const gate = deferred<void>();
+            const decide = rt.decide.getMockImplementation()!;
+            rt.decide.mockImplementationOnce(async (input) => {
+                await gate.promise;
+                return decide(input);
+            });
+            await mount(rt);
+            const first = findings.answer('finding-dates', 'accepted');
+            await settle();
+            expect(await findings.answer('finding-site', 'accepted')).toBe(
+                'busy',
+            );
+            gate.resolve();
+            expect(await first).toBe('done');
+        });
+
+        it('says unavailable before any audit has landed and after destroy', async () => {
+            const gate =
+                deferred<ContextOperationResult<DocumentAuditReport>>();
+            const rt = runtime();
+            rt.audit.mockImplementationOnce(() => gate.promise);
+            await mount(rt);
+            expect(await findings.answer('finding-dates', 'accepted')).toBe(
+                'unavailable',
+            );
+            gate.resolve(envelope(auditReport()));
+            await settle();
+            findings.destroy();
+            expect(await findings.answer('finding-dates', 'accepted')).toBe(
+                'unavailable',
+            );
+        });
+
+        it('waits no longer than any other request and keeps the answer when the runtime does not answer', async () => {
+            vi.useFakeTimers();
+            const rt = runtime();
+            rt.decide.mockImplementation(() => new Promise(() => {}));
+            await findings.init(container, contextOf(rt), {
+                text: 'body',
+                actorId: 'jrivera@agency.example',
+                actorName: 'J. Rivera, Program Analyst',
+            });
+            await vi.advanceTimersByTimeAsync(50);
+            const pending = findings.answer('finding-dates', 'accepted');
+            await vi.advanceTimersByTimeAsync(10_001);
+            expect(await pending).toBe('done');
+            expectLogged(/the answer was not recorded/);
+            expect(findings.getStoredDecisions()[0].recorded).toBeNull();
+        });
+
+        it('reports unknown-finding when the runtime holds no such finding any more', async () => {
+            const rt = runtime();
+            rt.decide.mockRejectedValueOnce(
+                Object.assign(new Error('gone'), {
+                    status: 404,
+                    detail: 'unknown-finding',
+                }),
+            );
+            await mount(rt);
+            expect(await findings.answer('finding-dates', 'accepted')).toBe(
+                'unknown-finding',
+            );
+            expectLogged(/the answer was not recorded/);
+            expect(findings.getDecisions()).toEqual([]);
+        });
+    });
+
+    describe('what the answer event carries', () => {
+        const heard = () => {
+            const seen: Array<Record<string, unknown>> = [];
+            container.addEventListener('ezclassify:guide-decision', (e) =>
+                seen.push((e as CustomEvent).detail),
+            );
+            return seen;
+        };
+
+        it('carries the unit scope id, the runtime proposal for that unit and the proposed whole with its surfaces', async () => {
+            const seen = heard();
+            const unitProposal = proposal('raised', '(MARKING-HIGH)');
+            await mount(
+                runtime([nomination({ scopeId: 'part-1' })], {
+                    units: [
+                        {
+                            scopeId: 'part-1',
+                            start: PASSAGE_START,
+                            end: PASSAGE_END,
+                            offsetEncoding: 'utf-8-bytes',
+                            determined: compiled(),
+                            projected: null,
+                            proposed: unitProposal,
+                        },
+                    ],
+                }),
+            );
+            await findings.answer('finding-dates', 'accepted');
+            expect(seen).toHaveLength(1);
+            expect(seen[0].scopeId).toBe('part-1');
+            expect(seen[0].proposal).toEqual(unitProposal);
+            const whole = seen[0].proposedWhole as ProposedWholeMarking;
+            expect(whole.status).toBe('raised');
+            expect(whole.rendered).toBe('MARKING-HIGH');
+            expect(whole.surfaces.map((surface) => surface.scopeId)).toEqual([
+                'record',
+            ]);
+        });
+
+        it('carries no proposal when the runtime proposed none for the unit', async () => {
+            const seen = heard();
+            await mount(runtime([nomination()], { proposedWhole: null }));
+            await findings.answer('finding-dates', 'rejected');
+            expect(seen[0].scopeId).toBe('document');
+            expect(seen[0].proposal).toBeNull();
+            expect(seen[0].proposedWhole).toBeNull();
+        });
+    });
+
+    describe('what the answered card says was written', () => {
+        const confirmed = async (
+            report: Parameters<typeof runtime>[1],
+            match: GuideNomination = nomination(),
+        ) => {
+            await mount(runtime([match], report));
+            button('applies').click();
+            await settle();
+            button('confirm').click();
+            await settle();
+        };
+        const outcome = () => text('.ez-guide-findings__outcome');
+
+        it('states the proposal for the whole after the answer', async () => {
+            await confirmed({});
+            expect(outcome()).toBe(
+                'The messageRequires at least MARKING-HIGHBecomes MARKING-HIGH',
+            );
+        });
+
+        it('states the proposal for the part the answer writes to', async () => {
+            await confirmed(
+                {
+                    units: [
+                        {
+                            scopeId: 'part-1',
+                            start: PASSAGE_START,
+                            end: PASSAGE_END,
+                            offsetEncoding: 'utf-8-bytes',
+                            determined: compiled(),
+                            projected: null,
+                            proposed: proposal('not-combined'),
+                        },
+                    ],
+                },
+                nomination({ scopeId: 'part-1' }),
+            );
+            expect(outcome()).toContain(
+                'Could not be combined with the marking as written. Mark it by hand.',
+            );
+        });
+
+        it('says nothing of a marking for a rejected answer', async () => {
+            await mount(runtime());
+            button('does-not-apply').click();
+            await settle();
+            expect(
+                container.querySelector('.ez-guide-findings__outcome'),
+            ).toBeNull();
         });
     });
 

@@ -21,6 +21,7 @@ import { describe, it, expect } from 'vitest';
 import * as ui from './index';
 import type {
     GuideCompilationEventDetail,
+    GuideAnswerResult,
     GuideDecisionEventDetail,
     GuideDecisionsEventDetail,
     ControlActionResult,
@@ -91,10 +92,17 @@ describe('@ezclassify/ui public surface', () => {
             computedRules: [],
             report: null,
         };
-        const decision: Pick<GuideDecisionEventDetail, 'recorded'> = {
+        const decision: Pick<
+            GuideDecisionEventDetail,
+            'recorded' | 'scopeId' | 'proposal' | 'proposedWhole'
+        > = {
             recorded: null,
+            scopeId: 'document',
+            proposal: null,
+            proposedWhole: null,
         };
-        expect([decisions, compilation, decision]).toHaveLength(3);
+        const answered: GuideAnswerResult = 'done';
+        expect([decisions, compilation, decision, answered]).toHaveLength(4);
     });
 
     // A host draws the status mark from the entry alone, typing its
@@ -212,6 +220,7 @@ describe('EzClassifyUI published declaration', () => {
         'openHelper',
         'closeHelper',
         'focusControl',
+        'answerFinding',
         'destroy',
     ];
 

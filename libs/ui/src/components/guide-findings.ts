@@ -9,13 +9,17 @@
  *
  * "It applies" first previews everything that would change (the part, the
  * whole, each other surface the scheme records, and the basis the marking rests
- * on) and waits for Confirm. "It does not apply" is recorded in one click.
- * Rules a guide computes from the rules the author confirmed are applied
- * automatically and shown, with what each adds. They are never asked.
+ * on) and waits for Confirm. "It does not apply" is recorded in one click. Only
+ * the matches the runtime reports as not covered are asked. A match the
+ * author's marking already covers is listed quietly, with one optional action
+ * to cite the guide as a source. Rules a guide computes from the rules the
+ * author confirmed are applied automatically and shown, with what each adds.
+ * They are never asked.
  *
  * The component holds no marking logic and no guide vocabulary. Every marking,
- * label, rule term and citation it shows is the runtime's answer, rendered as
- * text. It is a decision aid and never in the author's way: an unreachable
+ * label, rule term, citation and proposal it shows is the runtime's answer,
+ * rendered as text. It never combines, compares or infers anything about a
+ * marking. It is a decision aid and never in the author's way: an unreachable
  * runtime is shown as "Not checked" (the last matches stay on screen, marked as
  * not current, with a way to check again). An answer the runtime refused is
  * shown as "Not recorded". An answer the runtime never acknowledged is "Not
@@ -39,9 +43,12 @@ import {
     type DocumentDecisionInput,
     type ContentEvidenceSpan,
     type GuideActor,
-    type GuideCompiledResult,
     type GuideComputedRule,
     type GuideDecisionRecord,
+    type GuideUnitEvaluation,
+    type DocumentGuideAssessment,
+    type ProposedMarking,
+    type ProposedWholeMarking,
     type GuideDuration,
     type GuideFindingDetermination,
     type GuideNomination,
@@ -78,6 +85,9 @@ const NOTE_MAX_LENGTH = 1000;
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/;
 
 const ROOT_CLASS = 'ez-guide-findings';
+
+/** The scope id the runtime gives the unit of the whole document. */
+const WHOLE_SCOPE = 'document';
 
 /** What the card says of an answer's record, by what is known of it. */
 const RECORDING_LEAD = {
@@ -149,14 +159,57 @@ export interface GuideDecisionEventDetail {
     /** The runtime's record of the answer, when it made one. */
     record?: GuideDecisionRecord;
     /**
-     * The audit with the answer applied, for the host to read and not to write
-     * from: write only from `ezclassify:guide-compilation`. Null when the
-     * runtime gave none (it did not answer the decision and no preview had
-     * audited the answer) and when the text changed while the decision was in
-     * flight, so a result computed for older text is never handed over.
+     * The scope id of the unit the answered match writes to: `document`, or the
+     * part or unmarked span holding the match. Scope ids are the runtime's
+     * names for the units of this one audit. They are not stable across audits,
+     * so find the unit's place in your own document now and keep your own
+     * record of what you wrote there.
+     */
+    scopeId: string;
+    /**
+     * The runtime's proposal for that unit with the answer applied. Write its
+     * `rendered` when `status` is `raised`, and nothing otherwise. Null when
+     * the runtime proposed none, and when `report` is null.
+     */
+    proposal: ProposedMarking | null;
+    /**
+     * The runtime's proposal for the whole, with every other surface it writes,
+     * with the answer applied. Written as `proposal` is. Null when the runtime
+     * proposed none, and when `report` is null.
+     */
+    proposedWhole: ProposedWholeMarking | null;
+    /**
+     * The audit with the answer applied. Null when the runtime gave none (it
+     * did not answer the decision and no preview had audited the answer) and
+     * when the text changed while the decision was in flight, so a result
+     * computed for older text is never handed over.
      */
     report: DocumentAuditReport | null;
 }
+
+/**
+ * What {@link GuideFindings.answer} and `EzClassifyUI.answerFinding` report.
+ *
+ * - `done`: the answer was given and is held here, whether or not the runtime
+ *   recorded it (`ezclassify:guide-decision` says which).
+ * - `unknown-finding`: the finding is not among the current matches, or the
+ *   runtime holds no such finding any more because the text changed. Nothing
+ *   was kept.
+ * - `refused`: the answer is not one this panel accepts, such as a note over the
+ *   length limit.
+ * - `busy`: another answer is on the wire. Try again once it lands.
+ * - `unavailable`: the panel has no current audit to answer against, or has been
+ *   destroyed.
+ * - `not-mounted`: only `EzClassifyUI.answerFinding` reports it: the element is
+ *   not a guide panel this runtime mounted.
+ */
+export type GuideAnswerResult =
+    | 'done'
+    | 'unknown-finding'
+    | 'refused'
+    | 'busy'
+    | 'unavailable'
+    | 'not-mounted';
 
 /** What `ezclassify:guide-decisions` carries. */
 export interface GuideDecisionsEventDetail {
@@ -174,27 +227,38 @@ export interface GuideDecisionsEventDetail {
 }
 
 /**
- * What `ezclassify:guide-compilation` carries. It fires whenever the result the
- * host should have written changes, from any cause: an answer given, changed or
- * dropped because its passage was edited away, computed rules changing, the
- * text changing, or nothing being determined any more. It does not repeat an
+ * What `ezclassify:guide-compilation` carries. It fires whenever what the host
+ * should write changes, from any cause: an answer given, changed or dropped
+ * because its passage was edited away, computed rules changing, the text
+ * changing, or nothing being determined any more. It does not repeat an
  * unchanged result.
+ *
+ * The host writes what the runtime proposes and computes nothing. In `report`:
+ *
+ * - `guideAssessment.proposedWhole` is the proposal for the whole. Write its
+ *   `rendered` when its `status` is `raised`. Write each of its `surfaces`
+ *   whose `valid` is true from its `assertions` when its `status` is `raised`
+ *   or `unchanged`.
+ * - Each `guideAssessment.evaluation.units[].proposed` is the proposal for one
+ *   unit, found by `scopeId` in `parts` and `unmarkedSpans`. Write its
+ *   `rendered` when its `status` is `raised`.
+ * - Write nothing for a proposal with any other status. `needs-review` and
+ *   `not-combined` ask the author to settle the marking, and the runtime's
+ *   `errors` say why.
+ *
+ * Track what you wrote by your own units, such as the paragraph or field you
+ * wrote into, and never by scope id: writing a mark into an unmarked span makes
+ * it a part and renumbers the parts after it, so the next audit names the same
+ * unit differently. When a proposal goes away, take back only what you wrote
+ * there yourself, and only where it still holds what you wrote.
  */
 export interface GuideCompilationEventDetail {
     /** The computed rules the confirmed answers activate now. */
     computedRules: GuideComputedRule[];
     /**
-     * The audit that carries the guidance to write. Its determined `rendered`
-     * markings are the minimum the guidance requires, not a replacement:
-     * combine each with the marking the document already carries through the
-     * runtime's aggregate, and never write it over a stricter marking. An empty
-     * `rendered` requires nothing of the marking. `surfaces` are written
-     * separately from the marking, and only those with `valid` true: a surface
-     * with `valid` false could not be settled, carries its reasons in `errors`,
-     * and is never written. One written earlier that is no longer valid is
-     * taken back. Null when nothing is determined: the host takes back what it
-     * wrote from this component, only where the field still holds it.
-     * `computedRules` is then empty.
+     * The audit that carries the proposals to write. Null when nothing is
+     * determined: the host takes back what it wrote from this component, as
+     * above. `computedRules` is then empty.
      */
     report: DocumentAuditReport | null;
 }
@@ -225,9 +289,16 @@ interface FindingsMarkup {
     decisions: GuideStoredDecision[];
 }
 
+/** What the runtime proposes for one marking, with its errors as text. */
+interface ProposalView {
+    status: ProposedMarking['status'];
+    rendered: string;
+    messages: string[];
+}
+
 /**
- * What the accepted guidance requires of one marking: a minimum the marking
- * must cover, never a replacement for it.
+ * What the accepted guidance requires of one marking, and what the runtime
+ * proposes to write there.
  */
 interface PreviewRequirement {
     label: string;
@@ -239,18 +310,15 @@ interface PreviewRequirement {
     required?: string;
     /** What the row says when `required` is empty. */
     nothing?: string;
-    /** The marking the document carries now; absent when none is set. */
-    current?: string;
-    /**
-     * Whether `current` covers `required`, as the accepted audit's own coverage
-     * reports it; absent when the runtime reported none.
-     */
-    covered?: boolean;
+    /** The runtime's proposal; absent when it made none. */
+    proposal?: ProposalView;
+    /** What the row says in place of a proposal the runtime did not make. */
+    absent?: string;
 }
 
 /**
- * What a preview shows: what the guidance requires of the whole and the part,
- * then the other facts that would be written.
+ * What a preview shows: what the guidance requires of the part and the whole
+ * and what would be written there, then the other facts that would be written.
  */
 interface PreviewModel {
     changes: PreviewRequirement[];
@@ -263,8 +331,6 @@ interface PreviewModel {
     }[];
     basis: string[];
     limits: string[];
-    /** What the runtime reported about the whole that no surface repeats. */
-    problems: string[];
 }
 
 /** One card's own state; the answer itself lives in the decisions. */
@@ -436,62 +502,6 @@ function sameRule(a: RuleReference, b: RuleReference): boolean {
     );
 }
 
-/** Whether `char` can be part of a reference such as `4.2` or `A-1`. */
-const isWordChar = (char: string | undefined): boolean =>
-    char !== undefined && /[\p{L}\p{N}_]/u.test(char);
-
-/**
- * Whether `line` holds `needle` as a whole token: not inside a longer word or a
- * longer dotted or dashed reference (`1.1` is not in `1.10` or `1.1.2`, and is
- * in `1.1, 4.2` and in `item 1.1.`).
- */
-function holdsToken(line: string, needle: string): boolean {
-    for (let at = line.indexOf(needle); at >= 0;) {
-        const before = line[at - 1];
-        const beforeBefore = line[at - 2];
-        const after = line[at + needle.length];
-        const afterAfter = line[at + needle.length + 1];
-        const joinedBefore =
-            isWordChar(before) ||
-            ((before === '.' || before === '-') && isWordChar(beforeBefore));
-        const joinedAfter =
-            isWordChar(after) ||
-            ((after === '.' || after === '-') && isWordChar(afterAfter));
-        if (!joinedBefore && !joinedAfter) return true;
-        at = line.indexOf(needle, at + 1);
-    }
-    return false;
-}
-
-/**
- * Whether the text a marking's surfaces show already states a basis citation. A
- * citation ends in its rule's reference, and a surface that groups the items of
- * one guide states the guide once with every reference after it, so a citation
- * is stated when its guide part is on a line that also carries its reference. A
- * rule with no reference is stated when its whole citation is.
- */
-function citationStated(
-    citation: string,
-    reference: string | undefined,
-    shown: readonly string[],
-): boolean {
-    const lines = shown.flatMap((text) => text.split('\n'));
-    if (lines.some((line) => holdsToken(line, citation))) return true;
-    if (!reference || !citation.endsWith(reference)) return false;
-    // What precedes the reference is the guide's citation and its word for a
-    // rule: drop the word and the separator before it.
-    const head = citation
-        .slice(0, citation.length - reference.length)
-        .trimEnd()
-        .replace(/\s*\S+$/u, '')
-        .replace(/[\s,;:]+$/u, '');
-    if (head === '') return false;
-    return lines.some((line) => {
-        const at = line.indexOf(head);
-        return at >= 0 && holdsToken(line.slice(at + head.length), reference);
-    });
-}
-
 /** The key a computed rule and the rules that activated it are tracked under. */
 function compilationKey(entry: GuideComputedRule): string {
     const activators = entry.activatedBy.map((rule) => rule.ruleId).sort();
@@ -499,26 +509,67 @@ function compilationKey(entry: GuideComputedRule): string {
 }
 
 /**
- * What a host would write from a determined result: the whole, the surfaces
- * with the scope each belongs to and whether each stands, the basis and the
- * computed rules. Two results with the same key ask the host to write the same
- * thing, so a surface that stops standing is reported like one that changes.
+ * What a host would write from an audit: each proposal's status and text, the
+ * surfaces of the whole with their facts and whether each stands, and the
+ * computed rules. Two audits with the same key ask the host to write the same
+ * thing, so a proposal that changes status is reported like one that changes
+ * text.
  */
-function determinedKey(determined: GuideCompiledResult | null): string {
-    if (!determined) return '';
+function proposalKey(assessment: DocumentGuideAssessment | null): string {
+    if (!assessment?.determinedRequiredWhole) return '';
+    const proposal = (p: ProposedMarking | null) =>
+        p ? [p.status, p.rendered, p.errors.map((e) => e.message)] : null;
+    const whole = assessment.proposedWhole;
     return JSON.stringify([
-        determined.rendered,
-        determined.valid,
-        determined.surfaces.map((surface) => [
-            surface.scopeId,
-            surface.rendered,
-            surface.valid,
-            surface.errors.map((error) => error.message),
+        whole
+            ? [
+                  proposal(whole),
+                  whole.surfaces.map((surface) => [
+                      surface.scopeId,
+                      surface.rendered,
+                      surface.valid,
+                      surface.assertions,
+                      surface.errors.map((error) => error.message),
+                  ]),
+              ]
+            : null,
+        (assessment.evaluation?.units ?? []).map((unit) => [
+            unit.scopeId,
+            proposal(unit.proposed),
         ]),
-        determined.basis.map((item) => item.citation),
-        determined.computedRules.map(compilationKey),
+        assessment.determinedRequiredWhole.computedRules.map(compilationKey),
     ]);
 }
+
+/** Where a guide audit stands, as the runtime's status and counts say. */
+type GuideStanding =
+    'no-guide' | 'not-evaluated' | 'incomplete' | 'no-findings' | 'matches';
+
+/**
+ * Read where the guide dimension of an audit stands, in the order the runtime
+ * states it: no guide bound, not evaluated, incomplete (the audit carries fewer
+ * matches than it counted), no findings, else matches.
+ */
+function standingOf(
+    assessment: DocumentGuideAssessment | null | undefined,
+): GuideStanding {
+    if (!assessment) return 'no-guide';
+    if (assessment.status === 'not-evaluated') return 'not-evaluated';
+    if (
+        !assessment.evaluation ||
+        assessment.nominationCount !== assessment.evaluation.nominations.length
+    )
+        return 'incomplete';
+    if (assessment.status === 'no-findings') return 'no-findings';
+    return 'matches';
+}
+
+const STANDING_TEXT: Record<Exclude<GuideStanding, 'matches'>, string> = {
+    'no-guide': 'findings.noGuide',
+    'not-evaluated': 'findings.notEvaluated',
+    'incomplete': 'findings.incomplete',
+    'no-findings': 'findings.none',
+};
 
 /**
  * The character ranges of a passage the evidence points at. Evidence offsets
@@ -619,6 +670,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private ruleViewsRequested = false;
     private lastSummary = '';
     private pendingFocus: { key: string; finding: string } | null = null;
+    /** Whether the list of covered matches is open. */
+    private coveredOpen = false;
     /** Rules whose answer was refused because the text had changed. */
     private changedRules: RuleReference[] = [];
 
@@ -995,19 +1048,67 @@ export class GuideFindings extends ReadOnlyComponentBase {
      * of the author.
      */
     private reportCompilation(): void {
-        const determined =
-            this.report?.guideAssessment?.determinedRequiredWhole ?? null;
-        const key = determinedKey(determined);
+        const assessment = this.report?.guideAssessment ?? null;
+        const key = proposalKey(assessment);
         if (key === this.reportedCompilation) return;
         this.reportedCompilation = key;
         this.emit<GuideCompilationEventDetail>('ezclassify:guide-compilation', {
             computedRules: this.computedRules(),
-            report: determined ? this.report : null,
+            report: assessment?.determinedRequiredWhole ? this.report : null,
         });
     }
 
     private nominations(): GuideNomination[] {
         return this.report?.guideAssessment?.evaluation?.nominations ?? [];
+    }
+
+    /**
+     * The matches the author is asked about: those the runtime reports as not
+     * covered and not answered, and any answered match the author reopened.
+     */
+    private outstandingIds(): Set<string> {
+        const ids = new Set(
+            this.report?.guideAssessment?.evaluation?.unresolvedFindingIds ??
+                [],
+        );
+        for (const nomination of this.nominations())
+            if (this.cards.get(nomination.findingId)?.reopened)
+                ids.add(nomination.findingId);
+        return ids;
+    }
+
+    /**
+     * Whether a match is listed quietly: the runtime reports the author's
+     * marking as already covering it, and the author has not answered that it
+     * does not apply or asked to answer again.
+     */
+    private quiet(nomination: GuideNomination): boolean {
+        return (
+            nomination.covered &&
+            this.decisions.get(nomination.findingId)?.decision !== 'rejected' &&
+            this.cards.get(nomination.findingId)?.reopened !== true
+        );
+    }
+
+    /** The unit a match writes to, in the report that holds the match. */
+    private unitOf(
+        nomination: GuideNomination,
+        report: DocumentAuditReport,
+    ): GuideUnitEvaluation | undefined {
+        return report.guideAssessment?.evaluation?.units.find(
+            (unit) => unit.scopeId === nomination.scopeId,
+        );
+    }
+
+    /** The scheme's word for the role of the unit a match writes to. */
+    private unitNoun(
+        nomination: GuideNomination,
+        report: DocumentAuditReport,
+    ): string {
+        return roleNoun(
+            report.vocabulary,
+            nomination.scopeId === WHOLE_SCOPE ? 'whole' : 'part',
+        );
     }
 
     // ── Rendering ─────────────────────────────────────────────────────────
@@ -1042,20 +1143,14 @@ export class GuideFindings extends ReadOnlyComponentBase {
         return card;
     }
 
-    private unansweredCount(): number {
-        return this.nominations().filter(
-            (n) =>
-                !this.decisions.has(n.findingId) ||
-                this.cards.get(n.findingId)?.reopened === true,
-        ).length;
-    }
-
     /** The one line that says where the panel stands. */
     private summaryText(): string {
         if (this.phase === 'not-checked') return t('findings.notChecked');
         if (this.phase === 'checking') return t('findings.checking');
-        if (this.nominations().length === 0) return t('findings.none');
-        const open = this.unansweredCount();
+        if (!this.report) return t('findings.noText');
+        const standing = standingOf(this.report.guideAssessment);
+        if (standing !== 'matches') return t(STANDING_TEXT[standing]);
+        const open = this.outstandingIds().size;
         if (open === 0) return t('findings.allAnswered');
         return fill(
             t(
@@ -1107,7 +1202,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
             line.className = `${ROOT_CLASS}__guides`;
             const label = document.createElement('span');
             label.className = `${ROOT_CLASS}__guides-label`;
-            label.textContent = `${t('findings.guidesSearched')}: `;
+            label.textContent = t('findings.guidesSearched');
             line.appendChild(label);
             line.append(
                 guides
@@ -1132,7 +1227,12 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private renderList(): void {
         const held = this.heldNoteCard();
         const wanted: HTMLElement[] = [];
+        const covered: GuideNomination[] = [];
         for (const nomination of this.nominations()) {
+            if (this.quiet(nomination)) {
+                covered.push(nomination);
+                continue;
+            }
             const fresh = this.renderCard(nomination);
             wanted.push(
                 held?.dataset.findingId === nomination.findingId
@@ -1140,6 +1240,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
                     : fresh,
             );
         }
+        if (covered.length > 0) wanted.push(this.renderCovered(covered));
         const computed = this.computedRules();
         if (computed.length > 0) wanted.push(this.renderCompilation(computed));
         const review = this.reviewItems();
@@ -1157,6 +1258,94 @@ export class GuideFindings extends ReadOnlyComponentBase {
         });
         while (this.listEl.children.length > wanted.length)
             this.listEl.lastElementChild?.remove();
+    }
+
+    /**
+     * The matches the author's marking already covers: collapsed, never asked
+     * and never counted as needing an answer. Each carries one optional action,
+     * to cite the guide as a source.
+     */
+    private renderCovered(covered: readonly GuideNomination[]): HTMLElement {
+        const el = document.createElement('details');
+        el.className = `${ROOT_CLASS}__covered`;
+        el.open = this.coveredOpen;
+        el.addEventListener('toggle', () => {
+            this.coveredOpen = el.open;
+        });
+        const summary = document.createElement('summary');
+        summary.className = `${ROOT_CLASS}__covered-summary`;
+        summary.dataset.focus = 'covered-toggle';
+        summary.textContent = fill(
+            t(
+                covered.length === 1
+                    ? 'findings.covered.one'
+                    : 'findings.covered.other',
+            ),
+            { count: String(covered.length) },
+        );
+        el.appendChild(summary);
+        for (const nomination of covered)
+            el.appendChild(this.renderCoveredItem(nomination));
+        return el;
+    }
+
+    private renderCoveredItem(nomination: GuideNomination): HTMLElement {
+        const finding = nomination.findingId;
+        const card = this.card(finding);
+        const decision = this.decisions.get(finding);
+        const el = document.createElement('section');
+        el.className = `${ROOT_CLASS}__card ${ROOT_CLASS}__card--covered`;
+        el.dataset.findingId = finding;
+        el.dataset.state = 'covered';
+        const headingId = `${ROOT_CLASS}-${this.uid}-${domToken(finding)}`;
+        el.setAttribute('role', 'group');
+        el.setAttribute('aria-labelledby', headingId);
+
+        const heading = document.createElement('h3');
+        heading.id = headingId;
+        heading.className = `${ROOT_CLASS}__heading`;
+        heading.tabIndex = -1;
+        heading.dataset.focus = 'heading';
+        heading.textContent = this.headingText(nomination, true);
+        el.appendChild(heading);
+
+        const text = nomination.description ?? nomination.ruleName;
+        const rule = document.createElement('p');
+        rule.className = `${ROOT_CLASS}__rule-text`;
+        rule.textContent = text;
+        el.appendChild(rule);
+        const by = document.createElement('p');
+        by.className = `${ROOT_CLASS}__covered-by`;
+        by.textContent = fill(t('findings.coveredBy'), {
+            unit: this.unitNoun(nomination, this.report!),
+        });
+        el.appendChild(by);
+
+        if (decision) {
+            const status = document.createElement('p');
+            status.className = `${ROOT_CLASS}__status`;
+            status.textContent = t('findings.cited');
+            el.appendChild(status);
+            el.appendChild(this.renderChange(finding, card));
+        } else {
+            const row = document.createElement('div');
+            row.className = `${ROOT_CLASS}__actions`;
+            const cite = document.createElement('button');
+            cite.type = 'button';
+            cite.className = `${ROOT_CLASS}__button`;
+            cite.dataset.focus = 'cite';
+            cite.textContent = t('findings.cite');
+            if (this.answering !== null)
+                cite.setAttribute('aria-disabled', 'true');
+            cite.addEventListener('click', () => {
+                if (cite.getAttribute('aria-disabled') === 'true') return;
+                this.pendingFocus = { key: 'cite', finding };
+                void this.submit(nomination, 'accepted');
+            });
+            row.appendChild(cite);
+            el.appendChild(row);
+        }
+        return el;
     }
 
     /** The card whose note field has focus, which must not be rebuilt. */
@@ -1198,27 +1387,36 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * What the confirmed answers determine that the runtime could not settle:
-     * each surface and the whole that is not valid, with its reasons.
+     * What the confirmed answers determine that the runtime did not propose to
+     * write: the whole when it needs review or could not be combined with the
+     * marking as written, and each of its surfaces that needs review, with the
+     * runtime's reasons.
      */
     private reviewItems(): { label: string; reasons: string[] }[] {
-        const determined =
-            this.report?.guideAssessment?.determinedRequiredWhole;
-        if (!determined) return [];
-        const items = determined.surfaces
+        const assessment = this.report?.guideAssessment;
+        const proposed = assessment?.proposedWhole;
+        if (!assessment?.determinedRequiredWhole || !proposed) return [];
+        const items = proposed.surfaces
             .filter((surface) => !surface.valid)
             .map((surface) => ({
                 label: surface.label,
                 reasons: surface.errors.map((error) => error.message),
             }));
-        if (!determined.valid)
+        if (
+            proposed.status === 'needs-review' ||
+            proposed.status === 'not-combined'
+        )
             items.unshift({
-                label: fill(t('findings.previewWhole'), {
-                    whole: roleNoun(this.report!.vocabulary, 'whole'),
-                }),
-                reasons: determined.errors.map((error) => error.message),
+                label: this.wholeLabel(),
+                reasons: proposed.errors.map((error) => error.message),
             });
         return items;
+    }
+
+    private wholeLabel(): string {
+        return fill(t('findings.previewWhole'), {
+            whole: roleNoun(this.report!.vocabulary, 'whole'),
+        });
     }
 
     /**
@@ -1307,7 +1505,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
             {
                 guide: guide?.name ?? nomination.rule.artifact.id,
                 rule: nomination.reference
-                    ? `${term} ${nomination.reference}`
+                    ? fill(t('findings.ruleRef'), {
+                          term,
+                          reference: nomination.reference,
+                      })
                     : nomination.ruleName,
             },
         );
@@ -1343,7 +1544,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         el.appendChild(heading);
 
         if (state === 'answered' && decision) {
-            el.appendChild(this.renderAnswered(finding, decision, card));
+            el.appendChild(this.renderAnswered(nomination, decision, card));
             return el;
         }
 
@@ -1560,10 +1761,11 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     private renderAnswered(
-        finding: string,
+        nomination: GuideNomination,
         decision: GuideFindingDetermination,
         card: CardState,
     ): HTMLElement {
+        const finding = nomination.findingId;
         const body = document.createElement('div');
         body.className = `${ROOT_CLASS}__answered`;
         const status = document.createElement('p');
@@ -1594,6 +1796,21 @@ export class GuideFindings extends ReadOnlyComponentBase {
             if (detail) record.append(` ${t(detail)}`);
             body.appendChild(record);
         }
+        if (decision.decision === 'accepted') {
+            const outcome = this.outcomeOf(nomination);
+            if (outcome && outcome.changes.length > 0) {
+                const wrap = document.createElement('div');
+                wrap.className = `${ROOT_CLASS}__outcome`;
+                wrap.appendChild(this.changesNode(outcome));
+                body.appendChild(wrap);
+            }
+        }
+        body.appendChild(this.renderChange(finding, card));
+        return body;
+    }
+
+    /** The control that reopens an answered match to be answered again. */
+    private renderChange(finding: string, card: CardState): HTMLElement {
         const change = document.createElement('button');
         change.type = 'button';
         change.className = `${ROOT_CLASS}__link`;
@@ -1604,8 +1821,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
             this.pendingFocus = { key: 'applies', finding };
             this.render();
         });
-        body.appendChild(change);
-        return body;
+        return change;
     }
 
     // ── Preview ───────────────────────────────────────────────────────────
@@ -1631,44 +1847,16 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * What accepting `nomination` requires: the minimum the part it sits in and
-     * the whole must cover, from the audit with the finding accepted, and
-     * whether the marking the document carries now covers it, then the other
-     * surfaces and the basis the accepted audit carries.
+     * What accepting `nomination` would write, as the audit with the finding
+     * accepted proposes it: for the unit the match writes to and for the whole,
+     * the minimum the guidance requires and the runtime's proposal, then the
+     * other surfaces and the basis the proposal carries.
      */
     private previewOf(
         nomination: GuideNomination,
         accepted: DocumentAuditReport,
     ): PreviewModel {
-        const current = this.report!;
-        const model = this.modelOf(accepted, current.whole);
-        const part = current.parts.find(
-            (p) =>
-                p.start <= nomination.passage.start &&
-                nomination.passage.end <= p.end,
-        );
-        const partLabel = fill(t('findings.previewPart'), {
-            part: roleNoun(current.vocabulary, 'part'),
-        });
-        if (part) {
-            const unit = accepted.guideAssessment?.evaluation?.units.find(
-                (u) => u.scopeId === part.scopeId,
-            );
-            const coverage = accepted.guideAssessment?.unitCoverage.find(
-                (u) => u.scopeId === part.scopeId,
-            )?.determinedCoverage;
-            model.changes.unshift({
-                label: partLabel,
-                required: unit?.determined?.rendered,
-                nothing: fill(t('findings.requiresNothingPart'), {
-                    part: roleNoun(current.vocabulary, 'part'),
-                }),
-                current: part.marking || undefined,
-                covered: coverage?.covered,
-            });
-        } else if (current.markingRequirements.part) {
-            model.changes.unshift({ label: partLabel });
-        }
+        const model = this.modelOf(accepted, nomination);
         // A limit the panel already states for the current audit is not
         // repeated inside the preview.
         const stated = new Set(this.guideLimits());
@@ -1677,14 +1865,33 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * The whole, surfaces, basis and limits an audit's determined result
-     * carries.
+     * What an answer wrote, shown on its card once given: the same rows the
+     * preview showed, for the one marking the answer writes to, from the audit
+     * the answer led to.
+     */
+    private outcomeOf(nomination: GuideNomination): PreviewModel | null {
+        const report = this.report;
+        if (!report?.guideAssessment?.determinedRequiredWhole) return null;
+        const model = this.modelOf(report, nomination);
+        model.surfaces = [];
+        model.basis = [];
+        model.limits = [];
+        return model;
+    }
+
+    /**
+     * The rows, surfaces, basis and limits an audit carries for a match. The
+     * rows are the unit the match writes to (when it is not the whole) and the
+     * whole. Nothing here compares or combines markings: every text is a field
+     * of the audit.
      */
     private modelOf(
         audit: DocumentAuditReport,
-        wholeNow: string | null,
+        nomination: GuideNomination,
     ): PreviewModel {
-        const determined = audit.guideAssessment?.determinedRequiredWhole;
+        const assessment = audit.guideAssessment ?? null;
+        const determined = assessment?.determinedRequiredWhole ?? null;
+        const proposedWhole = assessment?.proposedWhole ?? null;
         const model: PreviewModel = {
             changes: [],
             surfaces: [],
@@ -1694,20 +1901,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
                     (limit: AssessmentLimitation) => limit.scope === 'guide',
                 )
                 .map((limit) => limit.reason),
-            problems: [],
         };
-        if (!determined) return model;
-        const whole = roleNoun(audit.vocabulary, 'whole');
-        model.changes.push({
-            label: fill(t('findings.previewWhole'), { whole }),
-            required: determined.rendered,
-            nothing: fill(t('findings.requiresNothingWhole'), { whole }),
-            current: wholeNow || undefined,
-            covered: audit.guideAssessment?.determinedWholeCoverage?.covered,
-        });
-        // A message the card already carries is stated once, wherever it
-        // comes first: the runtime reports the same constraint on the whole
-        // and on each surface it reaches.
+        // A message already on the card is stated once, wherever it comes
+        // first: the runtime reports the same constraint on the whole and on
+        // each surface it reaches.
         const stated = new Set<string>();
         const unstated = (errors: RenderedSurface['errors']): string[] =>
             errors
@@ -1718,30 +1915,60 @@ export class GuideFindings extends ReadOnlyComponentBase {
                     return true;
                 })
                 .map((error) => error.message);
-        model.surfaces = determined.surfaces.map(
-            (surface: RenderedSurface) => ({
-                label: surface.label,
-                rendered: surface.rendered,
-                review: !surface.valid,
-                problems: surface.valid ? [] : unstated(surface.errors),
-            }),
+        const view = (proposal: ProposedMarking | null) =>
+            proposal
+                ? {
+                      status: proposal.status,
+                      rendered: proposal.rendered,
+                      messages: unstated(proposal.errors),
+                  }
+                : undefined;
+        const absent = (noun: string): string => {
+            const standing = standingOf(assessment);
+            return standing === 'matches' || standing === 'no-findings'
+                ? fill(t('findings.noProposal'), { unit: noun })
+                : t(STANDING_TEXT[standing]);
+        };
+
+        const unit =
+            nomination.scopeId === WHOLE_SCOPE
+                ? undefined
+                : this.unitOf(nomination, audit);
+        if (nomination.scopeId !== WHOLE_SCOPE) {
+            const part = roleNoun(audit.vocabulary, 'part');
+            model.changes.push({
+                label: fill(t('findings.previewPart'), { part }),
+                required: unit?.determined?.rendered,
+                nothing: fill(t('findings.requiresNothingPart'), { part }),
+                proposal: view(unit?.proposed ?? null),
+                absent: absent(part),
+            });
+        }
+        if (nomination.scopeId === WHOLE_SCOPE || determined || proposedWhole) {
+            const whole = roleNoun(audit.vocabulary, 'whole');
+            model.changes.push({
+                label: fill(t('findings.previewWhole'), { whole }),
+                required: determined?.rendered,
+                nothing: fill(t('findings.requiresNothingWhole'), { whole }),
+                proposal: view(proposedWhole),
+                absent: absent(whole),
+            });
+        }
+        // The surfaces the whole's proposal writes. One that stands states
+        // the citations it carries (`statedOn`), so the basis lists only the
+        // citations no standing surface states.
+        const surfaces = proposedWhole?.surfaces ?? determined?.surfaces ?? [];
+        model.surfaces = surfaces.map((surface: RenderedSurface) => ({
+            label: surface.label,
+            rendered: surface.rendered,
+            review: !surface.valid,
+            problems: surface.valid ? [] : unstated(surface.errors),
+        }));
+        const standing = new Set(
+            surfaces.filter((s) => s.valid).map((s) => s.scopeId),
         );
-        model.problems = determined.valid ? [] : unstated(determined.errors);
-        // A surface that stands states the citations it carries; one that
-        // needs review shows no text, so it states none. The list names only
-        // the citations no standing surface carries.
-        const shown = determined.surfaces
-            .filter((surface) => surface.valid)
-            .map((surface) => surface.rendered);
-        model.basis = determined.basis
-            .filter(
-                (basis) =>
-                    !citationStated(
-                        basis.citation,
-                        this.referenceOf(basis.rule),
-                        shown,
-                    ),
-            )
+        model.basis = (determined?.basis ?? [])
+            .filter((basis) => !basis.statedOn.some((id) => standing.has(id)))
             .map((basis) => basis.citation);
         return model;
     }
@@ -1753,7 +1980,12 @@ export class GuideFindings extends ReadOnlyComponentBase {
         title.className = `${ROOT_CLASS}__preview-heading`;
         title.textContent = heading;
         wrap.appendChild(title);
+        wrap.appendChild(this.changesNode(model));
+        return wrap;
+    }
 
+    /** The rows of a model as a description list. */
+    private changesNode(model: PreviewModel): HTMLElement {
         const list = document.createElement('dl');
         list.className = `${ROOT_CLASS}__changes`;
         const row = (label: string): HTMLElement => {
@@ -1775,20 +2007,20 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
         for (const change of model.changes) {
             const detail = row(change.label);
-            if (change.required === undefined) {
-                detail.append(t('findings.notComputed'));
-                continue;
+            if (change.required !== undefined) {
+                const line = document.createElement('div');
+                line.className = `${ROOT_CLASS}__requires`;
+                if (change.required === '') {
+                    line.append(change.nothing ?? '');
+                } else {
+                    line.append(
+                        `${t('findings.requiresAtLeast')} `,
+                        marking(change.required, 'required'),
+                    );
+                }
+                detail.appendChild(line);
             }
-            if (change.required === '') {
-                detail.append(change.nothing ?? '');
-                continue;
-            }
-            detail.append(
-                `${t('findings.mustCover')} `,
-                marking(change.required, 'required'),
-            );
-            const state = this.coverageNode(change, marking);
-            if (state) detail.appendChild(state);
+            this.appendProposal(detail, change, marking);
         }
         for (const surface of model.surfaces) {
             if (surface.review) continue;
@@ -1806,17 +2038,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 `${ROOT_CLASS}__change--review`,
             );
             this.appendReasons(detail, surface.problems);
-        }
-        if (model.problems.length > 0) {
-            const detail = row(t('findings.reviewHeading'));
-            detail.parentElement?.classList.add(
-                `${ROOT_CLASS}__change--review`,
-            );
-            this.appendCheckReport(
-                detail,
-                t('findings.checkFlagged'),
-                model.problems,
-            );
         }
         if (model.basis.length > 0) {
             const detail = row(t('findings.basis'));
@@ -1840,36 +2061,56 @@ export class GuideFindings extends ReadOnlyComponentBase {
             }
             detail.appendChild(items);
         }
-        wrap.appendChild(list);
-        return wrap;
+        return list;
     }
 
     /**
-     * Whether the marking the document carries covers the requirement, in the
-     * runtime's own words. Nothing is said when the runtime reported no
-     * coverage for a marking that is set.
+     * Say what the runtime proposes for one marking, by its status: what will
+     * be written, that nothing changes, or why nothing is written.
      */
-    private coverageNode(
+    private appendProposal(
+        detail: HTMLElement,
         change: PreviewRequirement,
         marking: (text: string, className: string) => HTMLElement,
-    ): HTMLElement | null {
-        const state = document.createElement('span');
-        state.className = `${ROOT_CLASS}__coverage`;
-        if (change.current === undefined) {
-            state.textContent = t('findings.coverNone');
-        } else if (change.covered === undefined) {
-            return null;
-        } else {
-            state.append(
-                `${t(
-                    change.covered
-                        ? 'findings.coverSufficient'
-                        : 'findings.coverInsufficient',
-                )} `,
-                marking(change.current, 'current'),
-            );
+    ): void {
+        const line = document.createElement('div');
+        line.className = `${ROOT_CLASS}__proposal`;
+        const proposal = change.proposal;
+        if (!proposal) {
+            line.dataset.status = 'absent';
+            line.textContent = change.absent ?? '';
+            detail.appendChild(line);
+            return;
         }
-        return state;
+        line.dataset.status = proposal.status;
+        switch (proposal.status) {
+            case 'raised':
+                line.append(
+                    `${t('findings.becomes')} `,
+                    marking(proposal.rendered, 'proposed'),
+                );
+                break;
+            case 'unchanged':
+                line.textContent = t('findings.alreadyCovers');
+                break;
+            case 'needs-review':
+                detail.parentElement?.classList.add(
+                    `${ROOT_CLASS}__change--review`,
+                );
+                this.appendCheckReport(
+                    line,
+                    t('findings.proposalReview'),
+                    proposal.messages,
+                );
+                break;
+            case 'not-combined':
+                detail.parentElement?.classList.add(
+                    `${ROOT_CLASS}__change--review`,
+                );
+                line.textContent = t('findings.notCombined');
+                break;
+        }
+        detail.appendChild(line);
     }
 
     /**
@@ -2016,7 +2257,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         nomination: GuideNomination,
         decision: 'accepted' | 'rejected',
         preview?: { report: DocumentAuditReport; text: string },
-    ): Promise<void> {
+    ): Promise<GuideAnswerResult> {
         const finding = nomination.findingId;
         const card = this.card(finding);
         const determination = this.determination(finding, decision, card);
@@ -2045,7 +2286,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
                     determination,
                 };
                 const answer = await bounded(() => this.context!.decide(input));
-                if (token !== this.answerToken || this._destroyed) return;
+                if (token !== this.answerToken || this._destroyed)
+                    return 'unavailable';
                 recording =
                     answer.result.recorded === true
                         ? 'recorded'
@@ -2053,7 +2295,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 record = answer.result.record;
                 report = answer.result.report;
             } catch (error) {
-                if (token !== this.answerToken || this._destroyed) return;
+                if (token !== this.answerToken || this._destroyed)
+                    return 'unavailable';
                 console.error(
                     '[GuideFindings] the answer was not recorded:',
                     error,
@@ -2061,7 +2304,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 const refusal = refusalOf(error);
                 if (refusal.detail === 'unknown-finding') {
                     this.reopenAsChanged(nomination, card);
-                    return;
+                    return 'unknown-finding';
                 }
                 // A refusal is an answer: the runtime kept nothing. Anything
                 // else leaves it unknown.
@@ -2113,6 +2356,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         // A result computed for text the author has since edited is not the
         // document's result.
         if (report && this.readText() !== text) report = null;
+        const assessment = report?.guideAssessment ?? null;
         this.emit<GuideDecisionEventDetail>('ezclassify:guide-decision', {
             determination,
             recorded:
@@ -2122,8 +2366,54 @@ export class GuideFindings extends ReadOnlyComponentBase {
                       ? false
                       : null,
             ...(record ? { record } : {}),
+            scopeId: nomination.scopeId,
+            proposal:
+                assessment?.evaluation?.units.find(
+                    (unit) => unit.scopeId === nomination.scopeId,
+                )?.proposed ?? null,
+            proposedWhole: assessment?.proposedWhole ?? null,
             report,
         });
+        return 'done';
+    }
+
+    /**
+     * Give the answer for a match from outside the panel, such as a host's own
+     * control beside the text the match was found in. It takes the same path as
+     * the card's buttons: the runtime records it, the panel shows it, and
+     * `ezclassify:guide-decision`, `ezclassify:guide-decisions` and
+     * `ezclassify:guide-compilation` report it. The answer is final here; the
+     * preview and Confirm are the card's own way of showing the author what an
+     * answer writes, and a host that answers shows that itself.
+     *
+     * Never throws and waits at most as long as any other request to the
+     * runtime: the result says what happened.
+     *
+     * A host reaches it through `EzClassifyUI.answerFinding`.
+     *
+     * @param findingId - The finding to answer, from the audit the panel shows
+     * @param decision - `accepted` when the rule applies, `rejected` when not
+     * @param note - Why, kept with the answer (at most 1000 characters)
+     * @returns See {@link GuideAnswerResult}
+     */
+    async answer(
+        findingId: string,
+        decision: 'accepted' | 'rejected',
+        note?: string,
+    ): Promise<GuideAnswerResult> {
+        if (this._destroyed || !this.rootEl || !this.report)
+            return 'unavailable';
+        if (decision !== 'accepted' && decision !== 'rejected')
+            return 'refused';
+        const reason = note?.trim() ?? '';
+        if (reason.length > NOTE_MAX_LENGTH) return 'refused';
+        const nomination = this.nominations().find(
+            (n) => n.findingId === findingId,
+        );
+        if (!nomination) return 'unknown-finding';
+        if (this.answering !== null) return 'busy';
+        if (note !== undefined) this.card(findingId).note = reason;
+        return this.submit(nomination, decision);
     }
 
     /**
@@ -2191,7 +2481,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         ).rule.singular;
         return {
             label: reference
-                ? `${term} ${reference}`
+                ? fill(t('findings.ruleRef'), { term, reference })
                 : (nominated?.ruleName ?? view?.name ?? ref.ruleId),
             text: nominated?.description ?? view?.description,
             outcome:
@@ -2297,7 +2587,9 @@ export class GuideFindings extends ReadOnlyComponentBase {
             if (citations.length > 0) {
                 const line = document.createElement('p');
                 line.className = `${ROOT_CLASS}__basis-line`;
-                line.textContent = `${t('findings.basis')}: ${citations.join(t('findings.listJoin'))}`;
+                line.textContent = fill(t('findings.basisLine'), {
+                    citations: citations.join(t('findings.listJoin')),
+                });
                 added.appendChild(line);
             }
         }
@@ -2335,9 +2627,14 @@ export class GuideFindings extends ReadOnlyComponentBase {
         if (!target) return;
         this.pendingFocus = null;
         if (target.finding === '') {
-            this.summaryEl
-                .querySelector<HTMLElement>(`[data-focus="${target.key}"]`)
-                ?.focus();
+            (
+                this.summaryEl.querySelector<HTMLElement>(
+                    `[data-focus="${target.key}"]`,
+                ) ??
+                this.listEl.querySelector<HTMLElement>(
+                    `[data-focus="${target.key}"]:not(.${ROOT_CLASS}__card *)`,
+                )
+            )?.focus();
             return;
         }
         const scope = [

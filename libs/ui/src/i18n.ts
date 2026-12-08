@@ -115,26 +115,43 @@ export const defaultLocale = {
         'Not checked: what this would change could not be read just now. Your text is unchanged.',
     'findings.textChanged':
         'The text changed, so this match was checked again and nothing was kept. Answer again.',
+    // Where the guide dimension of the check stands. Each reads one status
+    // the runtime reports; only `none` says that nothing matched.
+    'findings.noGuide': 'No guide applies to this text.',
+    'findings.notEvaluated':
+        'The guidance could not be compared with the markings. Check them by hand.',
+    'findings.incomplete': 'Not every match is shown here.',
     'findings.none': 'No guide match was found in this text.',
+    'findings.noText': 'There is no text to check yet.',
     'findings.unanswered.one': '{count} match not answered yet',
     'findings.unanswered.other': '{count} matches not answered yet',
-    'findings.allAnswered': 'Every match is answered',
-    'findings.guidesSearched': 'Guides searched',
+    'findings.allAnswered': 'Every match is answered or already covered.',
+    'findings.covered.one': '{count} match your marking already covers',
+    'findings.covered.other': '{count} matches your marking already covers',
+    'findings.coveredBy': 'Already covered by this {unit}.',
+    'findings.cite': 'Cite as source',
+    'findings.cited': 'Cited as a source.',
+    'findings.ruleRef': '{term} {reference}',
+    'findings.basisLine': 'Basis: {citations}',
+    'findings.guidesSearched': 'Guides searched: ',
     'findings.guideIssued': '{name} ({issued})',
     'findings.standingNote':
         'A match is a prompt to look, not a decision. No match does not mean nothing needs marking. You remain the one making the marking.',
     'findings.previewHeading': 'If you confirm',
     'findings.previewPart': 'This {part}',
     'findings.previewWhole': 'The {whole}',
-    'findings.mustCover': 'must cover',
+    'findings.requiresAtLeast': 'Requires at least',
+    'findings.becomes': 'Becomes',
+    'findings.alreadyCovers': 'Already covers it. Nothing is written.',
+    'findings.proposalReview':
+        'Needs your review. Nothing is written until you settle it.',
+    'findings.notCombined':
+        'Could not be combined with the marking as written. Mark it by hand.',
+    'findings.noProposal': 'The runtime proposed no marking for this {unit}.',
     'findings.requiresNothingWhole':
         'This guidance requires nothing of the {whole} marking.',
     'findings.requiresNothingPart':
         'This guidance requires nothing of this {part} marking.',
-    'findings.coverSufficient': 'Your marking already covers it:',
-    'findings.coverInsufficient': 'Your marking does not cover it yet:',
-    'findings.coverNone': 'No marking is set yet.',
-    'findings.notComputed': 'No marking was computed.',
     'findings.added': 'Added: {label}',
     'findings.basis': 'Basis',
     'findings.limits': 'Not completed',
@@ -144,8 +161,6 @@ export const defaultLocale = {
     'findings.setYourself':
         'Your answers did not settle this. Set it yourself.',
     'findings.checkReported': 'What the check reported',
-    'findings.checkFlagged':
-        'The check found a problem with these answers taken together. Review them yourself.',
     'findings.compilation':
         'Because you confirmed {confirmed}, {applying} applies.',
     'findings.compilationApplied':
@@ -157,6 +172,8 @@ export const defaultLocale = {
     'findings.announceDecided': '{heading}: {answer}',
     'findings.unavailableSetup':
         'Guide matches are unavailable. This panel is set up incorrectly, so nothing was checked.',
+    'decisionFlow.onePerLine': 'One per line',
+    'decisionFlow.placeholderOnePerLine': '{placeholder} (one per line)',
     'flow.label': 'Decision flow',
     'flow.steps': 'Steps',
     'flow.selectAll': 'Select all that apply.',

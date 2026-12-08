@@ -422,4 +422,39 @@ describe('host actions on a marking control', () => {
         expect(ui.closeHelper(banner)).toBe('unavailable');
         expect(ui.focusControl(banner)).toBe('unavailable');
     });
+    it('hands a guide answer to the control mounted on the element and returns its result', async () => {
+        const ui = await mountField();
+        const panel = root.querySelector<HTMLElement>('#open')!;
+        const answer = vi.fn(async () => 'busy' as const);
+        (ui as unknown as { mounted: Map<HTMLElement, unknown> }).mounted.set(
+            panel,
+            { answer },
+        );
+
+        expect(await ui.answerFinding(panel, 'f-1', 'accepted', 'why')).toBe(
+            'busy',
+        );
+        expect(answer).toHaveBeenCalledWith('f-1', 'accepted', 'why');
+    });
+
+    it('says not-mounted for an answer to an element no control is mounted on, and after destroy', async () => {
+        const ui = await mountField();
+        const button = root.querySelector<HTMLElement>('#open')!;
+
+        expect(await ui.answerFinding(button, 'f-1', 'accepted')).toBe(
+            'not-mounted',
+        );
+        ui.destroy();
+        expect(await ui.answerFinding(el('title'), 'f-1', 'accepted')).toBe(
+            'not-mounted',
+        );
+    });
+
+    it('says unavailable for an answer to a control that takes none', async () => {
+        const ui = await mountField();
+
+        expect(await ui.answerFinding(el('title'), 'f-1', 'accepted')).toBe(
+            'unavailable',
+        );
+    });
 });

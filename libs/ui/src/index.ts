@@ -66,6 +66,7 @@ export type {
     GuideDecisionsEventDetail,
     GuideStoredDecision,
     GuideCompilationEventDetail,
+    GuideAnswerResult,
 } from './components';
 export type {
     FavoriteEntry,

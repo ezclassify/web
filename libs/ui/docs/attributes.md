@@ -537,50 +537,95 @@ The guide checklist shows them only when you set `show-rationale`.
 
 Guide text, rule text and the passage are rendered as text, never as markup.
 
+Only the matches the runtime reports as not covered are asked, and only those
+count as unanswered. A match the author's marking already covers is shown in its
+own collapsed list, with one action, "Cite as source", that sends an accepted
+answer. The panel's status line follows what the runtime reports: no guide
+applies, the guidance could not be compared, not every match is shown, no match
+was found, or the count of matches still to answer.
+
 Events, on the host, bubbling and composed:
 
 | Event                          | `detail`                                                                                                      |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `ezclassify:guide-decision`    | `{ determination, recorded, record?, report }` for every answer given; read it, never write from it           |
+| `ezclassify:guide-decision`    | `{ determination, recorded, record?, scopeId, proposal, proposedWhole, report }` for every answer given       |
 | `ezclassify:guide-decisions`   | `{ decisions, stored }`, every answer so far; send `decisions` to the runtime, keep `stored` and pass it back |
-| `ezclassify:guide-compilation` | `{ computedRules, report }` whenever the result the guidance determines changes; write from this event only   |
+| `ezclassify:guide-compilation` | `{ computedRules, report }` whenever the proposals the guidance leads to change                               |
 
 `recorded` is true when the runtime wrote and synced its record of the answer,
 false when it answered that it kept none, and null when it did not answer and
 the record may or may not exist. `report` on `ezclassify:guide-decision` is
 null when the runtime gave no audit for the answer and no preview had produced
-one, and when the text changed while the answer was in flight.
+one, and when the text changed while the answer was in flight. `proposal` and
+`proposedWhole` are then null as well.
 
-Write the marking and the surfaces from `ezclassify:guide-compilation` only. It
-fires whenever the result the host should have written changes, whatever
+### What to write
+
+The runtime proposes and the host writes. Nothing here asks the host to combine,
+compare or judge a marking.
+
+- `report.guideAssessment.proposedWhole` is the proposal for the whole. When
+  its `status` is `raised`, write its `rendered`. It also holds every other
+  surface the guidance writes in `surfaces`: write each one whose `valid` is
+  true from its `assertions` when the whole's `status` is `raised` or
+  `unchanged`. A surface with `valid: false` could not be settled, carries its
+  reasons in `errors` and is never written.
+- Each `report.guideAssessment.evaluation.units[].proposed` is the proposal for
+  one unit. Find the unit in `report.parts` or `report.unmarkedSpans` by its
+  `scopeId`, and write `rendered` into it when `status` is `raised`. A match
+  whose evidence spans more than one unit belongs to the unit `document`, and
+  only the whole is raised for it.
+- Write nothing for any other status. `unchanged` means the marking already
+  covers the guidance. `needs-review` means the runtime computed a marking that
+  does not stand, does not cover the guidance or leaves out something the author
+  wrote, and its `errors` say why. `not-combined` means the marking as written
+  could not be read in full, so nothing was combined: the minimum is the unit's
+  `determined.rendered`, and the author marks it by hand.
+- Track what you wrote by your own units, such as the paragraph or field you
+  wrote into, never by `part-<n>` or `unmarked-<n>`. Writing a mark into an
+  unmarked span makes it a part and renumbers the parts after it, so the next
+  audit names the same unit differently. When a proposal goes away, take back
+  only what you wrote there yourself, and only where it still holds what you
+  wrote.
+
+`ezclassify:guide-compilation` fires whenever any proposal changes, whatever
 changed it: an answer confirmed, changed or dropped because its passage was
 edited away, computed rules changing, or the text changing. It never fires
 twice for an unchanged result, and it does not fire on mount when nothing is
 determined. `report` is null, with an empty `computedRules`, when nothing is
-determined any more: take back what you wrote from this component, only where
-the field still holds it.
+determined any more. `ezclassify:guide-decision` carries the same proposals for
+the answer just given, with the `scopeId` of the unit the match writes to.
 
-The `rendered` marking on `report.guideAssessment.determinedRequiredWhole` is
-the minimum the guidance requires, not the marking to write. Combine it with the
-marking the document already carries through the runtime's aggregate before you
-write anything, and never write it over a stricter marking.
-`determinedWholeCoverage.covered` says whether the document's marking already
-covers it. An empty `rendered` means the guidance requires nothing of the
-marking: leave the marking as it is and never write an empty one. `rendered`
-holds only what the marking's own surface carries. The `surfaces` in the same
-result are written separately from the marking, each to its own place.
+`determinedRequiredWhole.rendered` is the minimum the guidance requires, which
+the panel shows as "Requires at least". It is not the marking to write. The
+`basis` entries of the result each list in `statedOn` the surfaces that state
+them, and the preview lists a basis entry only when no valid surface states it.
 
-Write a surface only when its `valid` is true. The runtime marks a surface
-`valid: false`, with its `errors`, when it could not settle what the surface
-holds, for example two durations it cannot combine. Its `rendered` text is not
-written and the author sees the surface as needing review. The event reports a
-surface turning invalid like any other change: when a surface you wrote is no
-longer valid, take back what you wrote for it. `basis` has one entry per
-accepted rule, so a guide cited for several items appears once per item. The
-preview lists a basis entry only when no valid surface already states it.
+### Answering from your own control
+
+`ui.answerFinding(panel, findingId, decision, note?)` gives an answer from
+outside the panel mounted on `panel`, for example from an inline control beside
+the text a match was found in. It takes the same path as the card's buttons: the
+runtime records the answer, the panel shows it, and the three events report it.
+It has no attribute, waits as long as any other request to the runtime and never
+throws. It resolves to:
+
+| Result            | Meaning                                                                         |
+| ----------------- | ------------------------------------------------------------------------------- |
+| `done`            | the answer was given and is held here, whether or not the runtime recorded it   |
+| `unknown-finding` | the finding is not among the current matches, or the runtime no longer holds it |
+| `refused`         | the answer is not accepted, such as a note over 1000 characters                 |
+| `busy`            | another answer is on the wire; try again once it lands                          |
+| `unavailable`     | the panel has no current audit to answer against, or was destroyed              |
+| `not-mounted`     | the element is not a guide panel this runtime mounted                           |
+
+```ts
+const result = await ui.answerFinding(panel, finding.findingId, 'accepted');
+```
 
 Type each `detail` with `GuideDecisionEventDetail`, `GuideDecisionsEventDetail`
-and `GuideCompilationEventDetail`, exported from `@ezclassify/ui`:
+and `GuideCompilationEventDetail`, and the result of `answer()` with
+`GuideAnswerResult`, all exported from `@ezclassify/ui`:
 
 ```ts
 import type { GuideDecisionsEventDetail } from '@ezclassify/ui';

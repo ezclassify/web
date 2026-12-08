@@ -294,26 +294,34 @@ reported in `ezclassify:guide-decision`. Keep the `stored` answers from
 `decisions` to the runtime. The options and events
 are in [docs/attributes.md](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#declaring-guide-findings).
 
-Write from `ezclassify:guide-compilation` only. It fires whenever the result
-the guidance determines changes, and its `report` is null when nothing is
-determined any more: take back what you wrote from this component, only where
-the field still holds it. `ezclassify:guide-decision` reports the answer and
-whether it was recorded, and its `report` is null when the text changed while
-the answer was in flight; read it, never write from it.
+The runtime proposes what to write and the panel computes nothing. A match the
+author's marking already covers is listed quietly and never asked, with one
+optional action to cite the guide as a source.
 
-The `rendered` marking on `guideAssessment.determinedRequiredWhole` is the
-minimum the guidance requires. Combine it with the marking the document already
-carries through the runtime's aggregate before you write it, and never write it
-over a stricter marking. An empty `rendered` means the guidance requires nothing
-of the marking, so leave the marking as it is. `rendered` never contains the
-`surfaces` of the same result; write those separately from the marking.
+The proposals are in the audit the events carry, under
+`guideAssessment`. `proposedWhole` is the proposal for the whole, with every
+other surface the guidance writes, and each unit in
+`evaluation.units` has its own `proposed`. Write the `rendered` marking of a
+proposal whose `status` is `raised`, and write nothing for any other status:
+`unchanged` means the marking already covers the guidance, and `needs-review`
+and `not-combined` ask the author to settle the marking. Write each surface of
+`proposedWhole` whose `valid` is true from its `assertions`. Find a unit's place
+in your document from its `scopeId` in `parts` and `unmarkedSpans`, and keep
+your own record of what you wrote in each of your own units: writing a mark into
+an unmarked span renumbers the parts after it, so a scope id does not name the
+same unit in the next audit.
 
-Write a surface only when its `valid` is true. A surface with `valid: false`
-could not be settled, for example because two durations cannot be combined. Its
-`errors` give the reason, its `rendered` text is not to be written, and the
-author sees it as needing review. When a surface you wrote stops being valid,
-the event fires again with that surface marked `valid: false`: take back what
-you wrote for it.
+Write from `ezclassify:guide-compilation`. It fires whenever the proposals
+change, and its `report` is null when nothing is determined any more: take back
+what you wrote from this component, only where the field still holds it.
+`ezclassify:guide-decision` reports each answer with the `scopeId` of the unit
+it writes to, the runtime's `proposal` for that unit and `proposedWhole`, so a
+host that answers from its own control can write the result at once.
+
+To answer from your own control, call
+`ui.answerFinding(panel, findingId, decision, note?)`. It follows the same path
+as the card's buttons and resolves to `done`, `unknown-finding`, `refused`,
+`busy`, `unavailable` or `not-mounted`.
 
 ## Favorites
 
@@ -715,6 +723,7 @@ turns it off.
 | `buildCategoryColorMap`                             | Map each scheme category id to its color         |
 | `StatusMark`                                        | Draw the status mark in your own chrome          |
 | `ui.openHelper` / `closeHelper` / `focusControl`    | Act on a marking control from your own UI        |
+| `ui.answerFinding`                                  | Answer a guide finding from your own UI          |
 
 ## Show the status mark in your own chrome
 

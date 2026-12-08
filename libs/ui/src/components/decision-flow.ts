@@ -119,7 +119,7 @@ import {
 import type { ShownForm } from '../written-facts';
 import { renderViewRefused } from '../render-refusal';
 import { writtenValue } from '../value-spelling';
-import { t } from '../i18n';
+import { fill, t } from '../i18n';
 import { statusMarkOwnsNode } from './status-mark';
 import { derivedAssertion } from '../assertion-identity';
 import { locateTokenSpans } from '../token-tree/token-tree';
@@ -2530,8 +2530,10 @@ export class DecisionFlow extends ComponentBase {
         hint.className = 'ez-decision-flow__text-hint';
         hint.id = `${fieldId}-hint`;
         hint.textContent = ti.placeholder
-            ? `${ti.placeholder} (one per line)`
-            : 'One per line';
+            ? fill(t('decisionFlow.placeholderOnePerLine'), {
+                  placeholder: ti.placeholder,
+              })
+            : t('decisionFlow.onePerLine');
         const errorEl = document.createElement('div');
         errorEl.className = 'ez-decision-flow__value-error';
         errorEl.id = `${fieldId}-error`;

@@ -10,6 +10,7 @@
 
 import { whenLoaded } from '../context-recovery';
 import type { ControlActionResult } from '../control-actions';
+import type { GuideAnswerResult } from './guide-findings';
 import { FieldComponentBase } from './field-component-base';
 import {
     type ContextAdapter,
@@ -167,6 +168,12 @@ export interface ComponentInstance {
     closeHelper?(): ControlActionResult;
     /** Focus the control's editable part; false when it has none. */
     focusControl?(): boolean;
+    /** Answer a guide finding (see `EzClassifyUI.answerFinding`). */
+    answer?(
+        findingId: string,
+        decision: 'accepted' | 'rejected',
+        note?: string,
+    ): Promise<GuideAnswerResult>;
     /** Get the current assertions */
     getAssertions(): Assertion[];
     /** Set assertions (replaces current state) */

@@ -186,13 +186,48 @@
     font-size: 0.95em;
 }
 
-.ez-guide-findings__marking--current {
-    font-weight: 400;
+.ez-guide-findings__requires {
+    color: var(--ez-color-muted);
 }
 
-.ez-guide-findings__coverage {
-    display: block;
+.ez-guide-findings__proposal {
     margin-top: 0.125rem;
+}
+
+.ez-guide-findings__proposal[data-status='unchanged'] {
+    color: var(--ez-color-muted);
+}
+
+.ez-guide-findings__outcome {
+    width: 100%;
+}
+
+/* Matches the author's marking already covers: quiet, collapsed, never asked. */
+.ez-guide-findings__covered {
+    font-size: calc(1em * 0.875);
+}
+
+.ez-guide-findings__covered-summary {
+    width: fit-content;
+    color: var(--ez-color-muted);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ez-guide-findings__covered-summary:focus-visible {
+    outline: 2px solid var(--ez-color-primary, var(--_ez-default-color-primary));
+    outline-offset: 2px;
+}
+
+.ez-guide-findings__covered[open] > .ez-guide-findings__covered-summary {
+    margin-bottom: 0.5rem;
+}
+
+.ez-guide-findings__covered > .ez-guide-findings__card {
+    margin-top: 0.5rem;
+}
+
+.ez-guide-findings__covered-by {
     color: var(--ez-color-muted);
 }
 

@@ -46,6 +46,7 @@ export {
     type GuideDecisionsEventDetail,
     type GuideStoredDecision,
     type GuideCompilationEventDetail,
+    type GuideAnswerResult,
 } from './guide-findings';
 export { DecisionFlow } from './decision-flow';
 export { HiddenAssertionField } from './hidden-assertion-field';
