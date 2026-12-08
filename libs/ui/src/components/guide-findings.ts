@@ -5,20 +5,20 @@
  * element on the page against the Context's guides and shows each match as a
  * card: the guide, the rule's own words and the passage the match was found in.
  * The author answers whether the rule applies to that text. Both answers are
- * equal choices and neither is preselected.
+ * equal choices and neither is preselected, and each is recorded in one click.
  *
- * "It applies" first previews what the guidance requires of the part and the
- * whole and what the runtime would write, scope by scope, and waits for
- * Confirm. "It does not apply" is recorded in one click. Only the matches the
- * runtime reports as not covered are asked. A match the author's marking
- * already covers is listed quietly, with one optional action to cite the guide
- * as a source. Rules a guide computes from the rules the author confirmed are
- * applied automatically and shown, with what each adds. They are never asked.
+ * Only the matches the runtime reports as not covered are asked. A match the
+ * author's marking already covers is listed as covered, with one optional
+ * action to cite the guide as a source. Once the author says a rule applies,
+ * its card states what the accepted guidance calls for on that part or on the
+ * whole and whether the marking there meets it. Rules a guide computes from the
+ * rules the author confirmed are shown with what they call for. They are never
+ * asked.
  *
- * The component holds no marking logic and no guide vocabulary, and it writes
- * nothing into the document: the host applies what the runtime's write set
- * says. Every marking, label, rule term, citation and edit it shows is the
- * runtime's answer, shown as text. It never combines, compares or infers
+ * The panel audits and never edits: the author changes the marking, and the
+ * next audit reports on the marking as changed. It holds no marking logic and
+ * no guide vocabulary. Every marking, label, rule term and citation it shows is
+ * the runtime's answer, rendered as text. It never combines, compares or infers
  * anything about a marking. It is a decision aid and never in the author's way:
  * an unreachable runtime is shown as "Not checked" (the last matches stay on
  * screen, marked as not current, with a way to check again). An answer the
@@ -41,22 +41,21 @@ import {
     type DocumentAuditReport,
     type DocumentPassage,
     type DocumentDecisionInput,
-    type DocumentHeldScope,
     type ContentEvidenceSpan,
     type GuideActor,
     type GuideComputedRule,
     type GuideDecisionRecord,
     type GuideUnitEvaluation,
     type DocumentGuideAssessment,
+    type CoverageReport,
+    type GuideCompiledResult,
     type GuideDuration,
     type GuideFindingDetermination,
     type GuideNomination,
     type GuideStructuralView,
     type GuideSummary,
-    type GuideWriteSet,
     type MaybePromise,
     type RuleReference,
-    type ValidationError,
 } from '@ezclassify/types';
 import {
     ReadOnlyComponentBase,
@@ -85,9 +84,6 @@ const NOTE_MAX_LENGTH = 1000;
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/;
 
 const ROOT_CLASS = 'ez-guide-findings';
-
-/** The attribute a declared panel's held scopes are read from. */
-const HELD_ATTR = 'data-ezclassify-guide-findings-held';
 
 /** The scope id the runtime gives the unit of the whole document. */
 const WHOLE_SCOPE = 'document';
@@ -132,15 +128,6 @@ export interface GuideFindingsOptions extends ComponentOptions {
      * `ezclassify:guide-decisions` and hands them back here.
      */
     decisions?: string | readonly GuideStoredDecision[];
-    /**
-     * The scopes the host keeps outside the text, such as a field holding the
-     * whole or a record kept as fields: a JSON array of `{ scopeId, text }`, or
-     * the array itself, with each scope once. Each is sent with every audit and
-     * decision, and the runtime reads it as it would in the text. The document
-     * is audited again, after a pause, whenever the host changes the
-     * `data-ezclassify-guide-findings-held` attribute.
-     */
-    held?: string | readonly DocumentHeldScope[];
     /** Show each rule's remarks on its card (default: true). */
     showRationale?: boolean;
 }
@@ -171,21 +158,14 @@ export interface GuideDecisionEventDetail {
     /** The runtime's record of the answer, when it made one. */
     record?: GuideDecisionRecord;
     /**
-     * The scope id of the unit the answered match belongs to: `document`, or
-     * the part or unmarked span holding the match. Scope ids are the runtime's
-     * names for the units of this one audit and are not stable across audits.
+     * The scope id of the unit the answered match is about: `document`, or the
+     * part or unmarked span holding all of its evidence. Scope ids are the
+     * runtime's names for the units of this one audit and are not stable across
+     * audits.
      */
     scopeId: string;
     /**
-     * What to write with the answer applied: `report.guideAssessment.writes`.
-     * Apply every edit when `writable` is true and none when it is false; see
-     * {@link GuideCompilationEventDetail}. Null when no finding is accepted, and
-     * when `report` is null.
-     */
-    writes: GuideWriteSet | null;
-    /**
-     * The audit with the answer applied. Null when the runtime gave none (it
-     * did not answer the decision and no preview had audited the answer) and
+     * The audit with the answer applied. Null when the runtime gave none and
      * when the text changed while the decision was in flight, so a result
      * computed for older text is never handed over.
      */
@@ -232,39 +212,24 @@ export interface GuideDecisionsEventDetail {
 }
 
 /**
- * What `ezclassify:guide-compilation` carries. It fires once for each audit
- * whose write set or computed rules differ from the last ones reported, or that
- * was taken of a different document, whatever changed it: an answer given,
- * changed or dropped because its passage was edited away, computed rules
- * changing, the text changing, or nothing being determined any more.
+ * What `ezclassify:guide-compilation` carries. It fires whenever what the
+ * accepted guidance calls for, or whether the markings meet it, changes, from
+ * any cause: an answer given, changed or dropped because its passage was edited
+ * away, computed rules changing, the text or its markings changing, or nothing
+ * being called for any more. It does not repeat an unchanged result.
  *
- * The host applies what the runtime's write set says and computes nothing:
- *
- * - When `writes.writable` is true, apply every edit. Before applying, check that
- *   the document still holds each edit's `replaces` at its `target`; if it does
- *   not, the set is stale: write nothing and wait for the next one. An edit
- *   with a null `target` writes a scope the host keeps outside the text.
- *   `applyGuideWrites` does this for a document held as one string.
- * - When `writes.writable` is false, apply no edit. `writes.refused` says, by
- *   scope, what could not be written safely and why.
- *
- * Keep a record of each edit you applied against your own handle for the place
- * you wrote, such as the paragraph or field, never against a scope id or an
- * offset: what it held before and what you wrote. When a later set no longer
- * writes a place you wrote, restore what it held before, and only where it
- * still holds exactly what you wrote. Never touch the author's own edits.
+ * In `report`, `guideAssessment.determinedRequiredWhole` and each
+ * `guideAssessment.evaluation.units[].determined` state what the guidance calls
+ * for, and `guideAssessment.determinedWholeCoverage` and
+ * `guideAssessment.unitCoverage` whether the authored markings meet it. The
+ * event reports; changing a marking is the author's.
  */
 export interface GuideCompilationEventDetail {
     /** The computed rules the confirmed answers activate now. */
     computedRules: GuideComputedRule[];
     /**
-     * What to write: `report.guideAssessment.writes`. Null when no finding is
-     * accepted: take back what you wrote, as above.
-     */
-    writes: GuideWriteSet | null;
-    /**
-     * The audit the write set came from. Null when nothing is determined.
-     * `computedRules` is then empty.
+     * The audit that states what the accepted guidance calls for. Null when it
+     * calls for nothing any more. `computedRules` is then empty.
      */
     report: DocumentAuditReport | null;
 }
@@ -277,8 +242,7 @@ class RefusedMarkup extends Error {
             | 'guide-context-missing'
             | 'guide-decisions-refused'
             | 'guide-actor-refused'
-            | 'guide-date-refused'
-            | 'guide-held-refused',
+            | 'guide-date-refused',
         message: string,
     ) {
         super(message);
@@ -294,80 +258,31 @@ interface FindingsMarkup {
     actor: GuideActor;
     documentDate?: string;
     decisions: GuideStoredDecision[];
-    held: DocumentHeldScope[];
 }
 
 /**
- * The document as one request sends it: the text, and the scopes the host keeps
- * outside it.
+ * What the accepted guidance calls for on one unit and how the authored marking
+ * there compares, both as the audit states them.
  */
-interface DocumentState {
-    text: string;
-    held: DocumentHeldScope[];
-}
-
-/** Whether two states are the same document. */
-function sameState(a: DocumentState, b: DocumentState): boolean {
-    return (
-        a.text === b.text && JSON.stringify(a.held) === JSON.stringify(b.held)
-    );
-}
-
-/**
- * One scope as a preview or an answered card shows it: what the accepted
- * guidance requires of it, what the write set writes there, or why it could not
- * be written.
- */
-interface ScopeRow {
-    scopeId: string;
-    label: string;
+interface UnitStanding {
     /**
-     * The minimum the runtime determined; absent when the row is not about a
-     * requirement. An empty string is a requirement of its own: the guidance
-     * states nothing on this marking's own text.
+     * What the guidance calls for, written as a marking. An empty string means
+     * the guidance calls for nothing on the marking's own text.
      */
-    required?: string;
-    /** What the row says when `required` is empty. */
-    nothing?: string;
-    /** The texts the write set writes to this scope, each as given. */
-    written: string[];
-    /** The runtime's reasons, when the write set refused this scope. */
-    refused?: string[];
-}
-
-/**
- * What the write set does, as one statement: writes its edits, changes nothing,
- * adds to the record and changes no marking, or writes nothing because a scope
- * was refused. `none` when the audit carries no write set.
- */
-type WriteState = 'written' | 'unchanged' | 'record-only' | 'refused' | 'none';
-
-/** What a preview or an answered card shows. */
-interface PreviewModel {
-    rows: ScopeRow[];
-    state: WriteState;
-    /** What a `none` state says, from where the guide check stands. */
-    none?: string;
-    limits: string[];
+    required: string;
+    /** The audit's comparison of the authored marking; null when it made none. */
+    coverage: CoverageReport | null;
 }
 
 /** One card's own state; the answer itself lives in the decisions. */
 interface CardState {
-    /** The author is looking at what an answer would change. */
-    previewing: boolean;
-    /** The preview's audit is on the wire. */
-    previewLoading: boolean;
-    /** The audit with the finding accepted, and the text it was run over. */
-    preview: { report: DocumentAuditReport; state: DocumentState } | null;
     /** The author asked to answer again after answering. */
     reopened: boolean;
     note: string;
     noteOpen: boolean;
     /** What is known of the last answer's record, or null when none was asked. */
     recording: 'recorded' | 'not-recorded' | 'not-confirmed' | null;
-    notice: 'not-checked' | 'text-changed' | null;
-    /** Ticket of the preview audit in flight. */
-    previewTicket: number;
+    notice: 'text-changed' | null;
 }
 
 /** A finding id as a token an element id can carry. */
@@ -460,36 +375,6 @@ function parseDecisions(
     return decisions;
 }
 
-/**
- * Read a `held` value, or return null when it is not a list of scopes, each
- * named once with its text.
- */
-function parseHeld(
-    value: string | readonly unknown[],
-): DocumentHeldScope[] | null {
-    let parsed: unknown = value;
-    if (typeof value === 'string') {
-        try {
-            parsed = JSON.parse(value);
-        } catch {
-            return null;
-        }
-    }
-    if (!Array.isArray(parsed)) return null;
-    const seen = new Set<string>();
-    const held: DocumentHeldScope[] = [];
-    for (const entry of parsed as unknown[]) {
-        if (!isRecord(entry)) return null;
-        const { scopeId, text } = entry;
-        if (typeof scopeId !== 'string' || scopeId === '') return null;
-        if (typeof text !== 'string') return null;
-        if (seen.has(scopeId)) return null;
-        seen.add(scopeId);
-        held.push({ scopeId, text });
-    }
-    return held;
-}
-
 /** What a stored answer says of its record, as the card states it. */
 function storedRecording(
     stored: GuideStoredDecision | undefined,
@@ -557,60 +442,29 @@ function compilationKey(entry: GuideComputedRule): string {
 }
 
 /**
- * What a host is asked to write from an audit: the document the audit was taken
- * of, its write set and its computed rules. The write set's targets are offsets
- * into that document, so the same set for different text is a different
- * request. Empty when there is nothing to write or take back.
+ * What an audit says the accepted guidance calls for and whether the markings
+ * meet it: the whole's and each unit's compiled text with its coverage, and the
+ * computed rules. Two audits with the same key report the same thing.
  */
-function writeKey(report: DocumentAuditReport | null): string {
-    const assessment = report?.guideAssessment;
-    if (
-        !report ||
-        (!assessment?.determinedRequiredWhole && !assessment?.writes)
-    )
-        return '';
+function guidanceKey(assessment: DocumentGuideAssessment | null): string {
+    if (!assessment?.determinedRequiredWhole) return '';
+    const compiled = (result: GuideCompiledResult | null) =>
+        result ? [result.rendered, result.valid] : null;
+    const coverage = (report: CoverageReport | null) =>
+        report ? [report.covered, report.missingLabels] : null;
     return JSON.stringify([
-        report.documentDigest,
-        assessment.writes ?? null,
-        (assessment.determinedRequiredWhole?.computedRules ?? []).map(
-            compilationKey,
-        ),
+        compiled(assessment.determinedRequiredWhole),
+        coverage(assessment.determinedWholeCoverage),
+        (assessment.evaluation?.units ?? []).map((unit) => [
+            unit.scopeId,
+            compiled(unit.determined),
+        ]),
+        assessment.unitCoverage.map((unit) => [
+            unit.scopeId,
+            coverage(unit.determinedCoverage),
+        ]),
+        assessment.determinedRequiredWhole.computedRules.map(compilationKey),
     ]);
-}
-
-/**
- * The scope ids an audit gives for record surfaces: the other outputs of the
- * whole and of each unit.
- */
-function surfaceScopes(report: DocumentAuditReport): Map<string, string> {
-    const assessment = report.guideAssessment;
-    const surfaces = new Map<string, string>();
-    const results = [
-        assessment?.determinedRequiredWhole,
-        ...(assessment?.evaluation?.units ?? []).map((unit) => unit.determined),
-    ];
-    for (const result of results)
-        for (const surface of result?.surfaces ?? [])
-            if (!surfaces.has(surface.scopeId))
-                surfaces.set(surface.scopeId, surface.label);
-    return surfaces;
-}
-
-/**
- * What a write set does, read from the set and the scope ids the audit gives: a
- * writable set whose edits all write record surfaces adds to the record and
- * changes no marking.
- */
-function writeStateOf(
-    writes: GuideWriteSet | null,
-    surfaces: ReadonlyMap<string, string>,
-): WriteState {
-    if (!writes) return 'none';
-    if (!writes.writable) return 'refused';
-    if (writes.edits.length === 0) return 'unchanged';
-    return writes.edits.every((edit) => surfaces.has(edit.scopeId))
-        ? 'record-only'
-        : 'written';
 }
 
 /** Where a guide audit stands, as the runtime's status and counts say. */
@@ -717,8 +571,8 @@ const GUIDE_FINDINGS_CSS: string = guideFindingsCss;
 
 /**
  * Review of the guide matches in a document: the author answers whether each
- * rule applies, sees what an answer would write before it is written, and the
- * answer is recorded by the runtime.
+ * rule applies, the runtime records the answer, and the panel states what the
+ * accepted guidance calls for and whether the marking meets it.
  */
 export class GuideFindings extends ReadOnlyComponentBase {
     private rootEl!: HTMLElement;
@@ -746,27 +600,15 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private coveredOpen = false;
     /** Rules whose answer was refused because the text had changed. */
     private changedRules: RuleReference[] = [];
-    /**
-     * The finding answered last. Its card says what the write set does; the
-     * other answered cards say only how they were answered.
-     */
-    private outcomeFinding: string | null = null;
 
     /**
      * Monotonic ticket for the audit in flight. Two audits can answer out of
      * order; only the one holding the current ticket is allowed to land.
      */
     private auditToken = 0;
-    private previewToken = 0;
     private answerToken = 0;
     private auditTimer: ReturnType<typeof setTimeout> | null = null;
     private textListener: (() => void) | null = null;
-    private heldObserver: MutationObserver | null = null;
-    /**
-     * The host's `held` attribute holds a value that cannot be read. Nothing is
-     * audited until it holds one that can.
-     */
-    private heldRefused = false;
     private uid = Math.random().toString(36).slice(2, 8);
     /** Set by {@link destroy}; guards every late answer against a teardown. */
     private _destroyed = false;
@@ -815,14 +657,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
         this.summaryEl.tabIndex = -1;
         this.listEl = document.createElement('div');
         this.listEl.className = `${ROOT_CLASS}__list`;
-        this.listEl.addEventListener('keydown', (event) => {
-            if (event.key !== 'Escape') return;
-            const open = (event.target as HTMLElement).closest<HTMLElement>(
-                `.${ROOT_CLASS}__card[data-state="preview"]`,
-            );
-            if (open?.dataset.findingId)
-                this.cancelPreview(open.dataset.findingId);
-        });
         this.footerEl = document.createElement('div');
         this.footerEl.className = `${ROOT_CLASS}__footer`;
         this.announcer = createAnnouncer();
@@ -832,7 +666,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
         this.textListener = () => this.scheduleAudit();
         this.markup.textElement.addEventListener('input', this.textListener);
-        this.watchHeld();
 
         this.render();
         void this.refresh();
@@ -847,7 +680,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
         // reference to this instance and lands whenever the runtime answers.
         this._destroyed = true;
         this.auditToken = Number.MAX_SAFE_INTEGER;
-        this.previewToken = Number.MAX_SAFE_INTEGER;
         this.answerToken = Number.MAX_SAFE_INTEGER;
         if (this.auditTimer !== null) clearTimeout(this.auditTimer);
         this.auditTimer = null;
@@ -857,8 +689,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 this.textListener,
             );
         this.textListener = null;
-        this.heldObserver?.disconnect();
-        this.heldObserver = null;
         this.report = null;
         this.cards.clear();
         this.decisions.clear();
@@ -889,17 +719,12 @@ export class GuideFindings extends ReadOnlyComponentBase {
      * host why, in the shape every other refused host reports.
      */
     private refuseMarkup(refusal: RefusedMarkup): void {
+        console.error(refusal.message);
         const failed = document.createElement('div');
         failed.className = `${ROOT_CLASS}__unavailable`;
         failed.setAttribute('role', 'alert');
         failed.textContent = t('findings.unavailableSetup');
         this.container.appendChild(failed);
-        this.reportHostError(refusal);
-    }
-
-    /** Tell the host what it declared that the component cannot honor. */
-    private reportHostError(refusal: RefusedMarkup): void {
-        console.error(refusal.message);
         (getMountHost(this.container) ?? this.container).dispatchEvent(
             new CustomEvent('ezclassify:host-error', {
                 bubbles: true,
@@ -969,64 +794,12 @@ export class GuideFindings extends ReadOnlyComponentBase {
             );
         }
 
-        const held = opts.held === undefined ? [] : parseHeld(opts.held);
-        if (!held) {
-            throw new RefusedMarkup(
-                'guide-held-refused',
-                `[GuideFindings] "held" must be a JSON array of { scopeId, text } with each scope once, got: ${String(opts.held)}`,
-            );
-        }
-
         return {
             textElement: found,
             actor: { id, name },
             documentDate: opts.documentDate,
             decisions,
-            held,
         };
-    }
-
-    /**
-     * Follow the host's `held` attribute. A new value is audited after the same
-     * pause as typing. A value the component cannot read is reported as an
-     * `ezclassify:host-error` and the panel says it is not checked: the last
-     * result no longer describes what the host holds.
-     */
-    private watchHeld(): void {
-        const host = getMountHost(this.container) ?? this.container;
-        if (typeof MutationObserver === 'undefined') return;
-        this.heldObserver = new MutationObserver(() => {
-            const value = host.getAttribute(HELD_ATTR);
-            const held = value === null ? [] : parseHeld(value);
-            if (!held) {
-                this.reportHostError(
-                    new RefusedMarkup(
-                        'guide-held-refused',
-                        `[GuideFindings] "held" must be a JSON array of { scopeId, text } with each scope once, got: ${value}`,
-                    ),
-                );
-                this.heldRefused = true;
-                // Drop any audit asked for with what the host held before.
-                if (this.auditTimer !== null) clearTimeout(this.auditTimer);
-                this.auditTimer = null;
-                this.auditToken++;
-                this.markNotChecked();
-                return;
-            }
-            const recovered = this.heldRefused;
-            this.heldRefused = false;
-            if (
-                !recovered &&
-                JSON.stringify(held) === JSON.stringify(this.markup.held)
-            )
-                return;
-            this.markup.held = held;
-            this.scheduleAudit();
-        });
-        this.heldObserver.observe(host, {
-            attributes: true,
-            attributeFilter: [HELD_ATTR],
-        });
     }
 
     /** The document's text as it stands now. */
@@ -1037,21 +810,15 @@ export class GuideFindings extends ReadOnlyComponentBase {
             : (el.textContent ?? '');
     }
 
-    /** The document as it stands now: its text and the scopes the host holds. */
-    private readState(): DocumentState {
-        return { text: this.readText(), held: this.markup.held };
-    }
-
     // ── Talking to the runtime ────────────────────────────────────────────
 
-    /** The audit request for the document `state` with `decisions` applied. */
+    /** The audit request for `text` with `decisions` applied. */
     private auditInput(
-        state: DocumentState,
+        text: string,
         decisions: readonly GuideFindingDetermination[],
     ): DocumentAssessmentInput {
         return {
-            text: state.text,
-            ...(state.held.length > 0 ? { held: state.held } : {}),
+            text,
             guideDeterminations: {
                 findings: decisions.map(determinationOf),
                 manualSelections: [],
@@ -1089,13 +856,9 @@ export class GuideFindings extends ReadOnlyComponentBase {
      */
     private async refresh(): Promise<void> {
         if (this._destroyed) return;
-        if (this.heldRefused) {
-            this.markNotChecked();
-            return;
-        }
-        const state = this.readState();
+        const text = this.readText();
         const token = ++this.auditToken;
-        if (state.text.trim() === '') {
+        if (text.trim() === '') {
             this.adopt(null);
             return;
         }
@@ -1106,7 +869,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         try {
             const answer = await bounded(() =>
                 this.context!.audit(
-                    this.auditInput(state, [...this.decisions.values()]),
+                    this.auditInput(text, [...this.decisions.values()]),
                 ),
             );
             if (token !== this.auditToken || this._destroyed) return;
@@ -1129,11 +892,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         this.render();
     }
 
-    /**
-     * Take an audit as the current one. A preview open on a card was computed
-     * from an earlier audit, so it closes when the audit changes: Confirm only
-     * ever writes what the author was shown.
-     */
+    /** Take an audit as the current one. */
     private adopt(report: DocumentAuditReport | null): void {
         const json = report ? JSON.stringify(report) : '';
         if (this.phase === 'checked' && json === this.reportJson) return;
@@ -1142,15 +901,8 @@ export class GuideFindings extends ReadOnlyComponentBase {
         this.reportJson = json;
 
         const live = new Set(this.nominations().map((n) => n.findingId));
-        for (const [finding, card] of this.cards) {
+        for (const finding of [...this.cards.keys()])
             if (!live.has(finding)) this.cards.delete(finding);
-            else if (card.previewing) {
-                card.previewing = false;
-                card.previewLoading = false;
-                card.preview = null;
-                card.notice = 'text-changed';
-            }
-        }
         this.carryChangedText();
         const pruned = this.pruneDecisions(live);
         this.render();
@@ -1194,22 +946,19 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * Tell the host what to write whenever the write set, the computed rules or
-     * the document they were computed for change, whatever changed them, so it
-     * applies the set or takes back what it wrote when nothing is accepted any
-     * more. An unchanged result for the same document is not repeated, and
-     * nothing is reported before anything was determined. Nothing is asked of
-     * the author.
+     * Tell the host what the accepted guidance calls for, and whether the
+     * markings meet it, whenever that changes, whatever changed it. An
+     * unchanged result is not repeated, and nothing is reported before the
+     * guidance called for anything.
      */
     private reportCompilation(): void {
         const assessment = this.report?.guideAssessment ?? null;
-        const key = writeKey(this.report);
+        const key = guidanceKey(assessment);
         if (key === this.reportedCompilation) return;
         this.reportedCompilation = key;
         this.emit<GuideCompilationEventDetail>('ezclassify:guide-compilation', {
             computedRules: this.computedRules(),
-            writes: assessment?.writes ?? null,
-            report: key === '' ? null : this.report,
+            report: assessment?.determinedRequiredWhole ? this.report : null,
         });
     }
 
@@ -1243,17 +992,38 @@ export class GuideFindings extends ReadOnlyComponentBase {
         return nomination.covered && !this.decisions.has(nomination.findingId);
     }
 
-    /** The unit a match writes to, in the report that holds the match. */
-    private unitOf(
-        nomination: GuideNomination,
-        report: DocumentAuditReport,
-    ): GuideUnitEvaluation | undefined {
-        return report.guideAssessment?.evaluation?.units.find(
-            (unit) => unit.scopeId === nomination.scopeId,
-        );
+    /**
+     * What the accepted guidance calls for on the unit a match is about, and
+     * how the authored marking there compares. Null when the audit compiled
+     * nothing for it.
+     */
+    private standingOfUnit(nomination: GuideNomination): UnitStanding | null {
+        const assessment = this.report?.guideAssessment;
+        if (!assessment) return null;
+        if (nomination.scopeId === WHOLE_SCOPE) {
+            const whole = assessment.determinedRequiredWhole;
+            return whole
+                ? {
+                      required: whole.rendered,
+                      coverage: assessment.determinedWholeCoverage,
+                  }
+                : null;
+        }
+        const unit: GuideUnitEvaluation | undefined =
+            assessment.evaluation?.units.find(
+                (u) => u.scopeId === nomination.scopeId,
+            );
+        if (!unit?.determined) return null;
+        return {
+            required: unit.determined.rendered,
+            coverage:
+                assessment.unitCoverage.find(
+                    (u) => u.scopeId === nomination.scopeId,
+                )?.determinedCoverage ?? null,
+        };
     }
 
-    /** The scheme's word for the role of the unit a match writes to. */
+    /** The scheme's word for the role of the unit a match is about. */
     private unitNoun(
         nomination: GuideNomination,
         report: DocumentAuditReport,
@@ -1281,15 +1051,11 @@ export class GuideFindings extends ReadOnlyComponentBase {
         let card = this.cards.get(finding);
         if (!card) {
             card = {
-                previewing: false,
-                previewLoading: false,
-                preview: null,
                 reopened: false,
                 note: this.decisions.get(finding)?.reason ?? '',
                 noteOpen: false,
                 recording: storedRecording(this.decisions.get(finding)),
                 notice: null,
-                previewTicket: 0,
             };
             this.cards.set(finding, card);
         }
@@ -1304,7 +1070,13 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const standing = standingOf(this.report.guideAssessment);
         if (standing !== 'matches') return t(STANDING_TEXT[standing]);
         const open = this.outstandingIds().size;
-        if (open === 0) return t('findings.allAnswered');
+        if (open === 0)
+            return t(
+                this.report.guideAssessment?.status ===
+                    'determined-insufficient'
+                    ? 'findings.allAnsweredNotMet'
+                    : 'findings.allAnswered',
+            );
         return fill(
             t(
                 open === 1
@@ -1396,8 +1168,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
         if (covered.length > 0) wanted.push(this.renderCovered(covered));
         const computed = this.computedRules();
         if (computed.length > 0) wanted.push(this.renderCompilation(computed));
-        const review = this.reviewItems();
-        if (review.length > 0) wanted.push(this.renderReview(review));
         const limits = this.guideLimits();
         if (limits.length > 0) wanted.push(this.renderLimits(limits));
         this.listEl.dataset.stale = String(this.phase === 'not-checked');
@@ -1529,91 +1299,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
         return held;
     }
 
-    /**
-     * The scopes the write set refused, with the runtime's reasons, when no
-     * answered card already says so: a set that is not writable writes nothing,
-     * and the author settles each of these.
-     */
-    private reviewItems(): { label: string; reasons: string[] }[] {
-        const report = this.report;
-        const writes = report?.guideAssessment?.writes;
-        if (!report || !writes || writes.writable) return [];
-        if (this.outcomeShown()) return [];
-        return writes.refused.map((refusal) => ({
-            label: this.scopeLabel(report, refusal.scopeId, null),
-            reasons: refusal.errors.map((error) => error.message),
-        }));
-    }
-
-    /** Whether an answered card on screen says what the write set does. */
-    private outcomeShown(): boolean {
-        const finding = this.outcomeFinding;
-        if (finding === null || !this.decisions.has(finding)) return false;
-        if (this.cards.get(finding)?.reopened) return false;
-        return this.nominations().some(
-            (n) => n.findingId === finding && !this.quiet(n),
-        );
-    }
-
-    /**
-     * The name a scope is shown under, from what the audit says of the scope
-     * id: the whole, the part the match is in, another part, or a record
-     * surface by its label.
-     */
-    private scopeLabel(
-        report: DocumentAuditReport,
-        scopeId: string,
-        nomination: GuideNomination | null,
-    ): string {
-        if (scopeId === WHOLE_SCOPE)
-            return fill(t('findings.previewWhole'), {
-                whole: roleNoun(report.vocabulary, 'whole'),
-            });
-        const part = roleNoun(report.vocabulary, 'part');
-        if (nomination && scopeId === nomination.scopeId)
-            return fill(t('findings.previewPart'), { part });
-        const surface = surfaceScopes(report).get(scopeId);
-        if (surface !== undefined) return surface;
-        const units = [
-            ...(report.guideAssessment?.evaluation?.units ?? []),
-            ...report.parts,
-            ...report.unmarkedSpans,
-        ];
-        if (units.some((unit) => unit.scopeId === scopeId))
-            return fill(t('findings.otherPart'), { part });
-        return t('findings.otherScope');
-    }
-
-    /**
-     * What was determined but is not added: the author settles it, and the
-     * runtime's reasons are stated as written.
-     */
-    private renderReview(
-        items: readonly { label: string; reasons: string[] }[],
-    ): HTMLElement {
-        const el = document.createElement('section');
-        el.className = `${ROOT_CLASS}__review-panel`;
-        el.setAttribute('role', 'group');
-        const headingId = `${ROOT_CLASS}-${this.uid}-review`;
-        el.setAttribute('aria-labelledby', headingId);
-        const heading = document.createElement('h3');
-        heading.id = headingId;
-        heading.className = `${ROOT_CLASS}__heading`;
-        heading.textContent = t('findings.reviewHeading');
-        el.appendChild(heading);
-        for (const item of items) {
-            const entry = document.createElement('div');
-            entry.className = `${ROOT_CLASS}__review-item`;
-            const label = document.createElement('p');
-            label.className = `${ROOT_CLASS}__review-label`;
-            label.textContent = item.label;
-            entry.appendChild(label);
-            this.appendRefusal(entry, item.reasons);
-            el.appendChild(entry);
-        }
-        return el;
-    }
-
     /** What the audit could not complete for the guides, in the runtime's words. */
     private guideLimits(): string[] {
         return (this.report?.limitations ?? [])
@@ -1684,11 +1369,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         const card = this.card(finding);
         const decision = this.decisions.get(finding);
         const answered = decision !== undefined && !card.reopened;
-        const state = card.previewing
-            ? 'preview'
-            : answered
-              ? 'answered'
-              : 'question';
+        const state = answered ? 'answered' : 'question';
         const opts = this.options as GuideFindingsOptions;
 
         const el = document.createElement('section');
@@ -1728,28 +1409,18 @@ export class GuideFindings extends ReadOnlyComponentBase {
             ),
         );
 
-        if (state === 'preview') {
-            el.appendChild(this.renderPreviewSlot(nomination, card));
-        }
         if (card.notice) {
             const notice = document.createElement('p');
             notice.className = `${ROOT_CLASS}__notice`;
-            notice.textContent =
-                card.notice === 'not-checked'
-                    ? t('findings.previewNotChecked')
-                    : t('findings.textChanged');
+            notice.textContent = t('findings.textChanged');
             el.appendChild(notice);
         }
 
-        if (state === 'question') {
-            const question = document.createElement('p');
-            question.className = `${ROOT_CLASS}__question`;
-            question.textContent = t('findings.question');
-            el.appendChild(question);
-        }
-        el.appendChild(
-            this.renderActions(nomination, card, state === 'preview'),
-        );
+        const question = document.createElement('p');
+        question.className = `${ROOT_CLASS}__question`;
+        question.textContent = t('findings.question');
+        el.appendChild(question);
+        el.appendChild(this.renderActions(nomination));
         el.appendChild(this.renderNote(finding, card));
         return el;
     }
@@ -1827,12 +1498,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         return p;
     }
 
-    private renderActions(
-        nomination: GuideNomination,
-        card: CardState,
-        previewing: boolean,
-    ): HTMLElement {
-        const finding = nomination.findingId;
+    private renderActions(nomination: GuideNomination): HTMLElement {
         const answering = this.answering !== null;
         const row = document.createElement('div');
         row.className = `${ROOT_CLASS}__actions`;
@@ -1858,27 +1524,18 @@ export class GuideFindings extends ReadOnlyComponentBase {
             row.appendChild(b);
         };
 
-        if (previewing) {
-            button(
-                t('findings.confirm'),
-                'confirm',
-                answering || card.previewLoading,
-                () => this.confirmPreview(nomination),
-            );
-            button(t('findings.cancel'), 'cancel', answering, () =>
-                this.cancelPreview(finding),
-            );
-        } else {
-            button(t('findings.applies'), 'applies', answering, () =>
-                this.openPreview(nomination),
-            );
-            button(
-                t('findings.doesNotApply'),
-                'does-not-apply',
-                answering,
-                () => void this.submit(nomination, 'rejected'),
-            );
-        }
+        button(
+            t('findings.applies'),
+            'applies',
+            answering,
+            () => void this.submit(nomination, 'accepted'),
+        );
+        button(
+            t('findings.doesNotApply'),
+            'does-not-apply',
+            answering,
+            () => void this.submit(nomination, 'rejected'),
+        );
         return row;
     }
 
@@ -1961,17 +1618,62 @@ export class GuideFindings extends ReadOnlyComponentBase {
             if (detail) record.append(` ${t(detail)}`);
             body.appendChild(record);
         }
-        if (finding === this.outcomeFinding) {
-            const outcome = this.outcomeOf(nomination);
-            if (outcome) {
-                const wrap = document.createElement('div');
-                wrap.className = `${ROOT_CLASS}__outcome`;
-                wrap.appendChild(this.changesNode(outcome));
-                body.appendChild(wrap);
-            }
+        if (decision.decision === 'accepted') {
+            const outcome = this.outcomeNode(nomination);
+            if (outcome) body.appendChild(outcome);
         }
         body.appendChild(this.renderChange(finding, card));
         return body;
+    }
+
+    /**
+     * What the accepted guidance calls for on the unit the match is about, and
+     * whether the marking there meets it, as the audit states both. It advises
+     * only: the author changes the marking, and the next audit says how it
+     * compares.
+     */
+    private outcomeNode(nomination: GuideNomination): HTMLElement | null {
+        const standing = this.standingOfUnit(nomination);
+        if (!standing) return null;
+        const unit = this.unitNoun(nomination, this.report!);
+        const wrap = document.createElement('div');
+        wrap.className = `${ROOT_CLASS}__outcome`;
+
+        const calls = document.createElement('p');
+        calls.className = `${ROOT_CLASS}__calls-for`;
+        if (standing.required === '') {
+            calls.textContent = fill(t('findings.callsForNothing'), { unit });
+        } else {
+            const [lead, tail = ''] = fill(t('findings.callsFor'), {
+                unit,
+            }).split('{rendered}');
+            const marking = document.createElement('span');
+            marking.className = `${ROOT_CLASS}__marking`;
+            setMarkingText(marking, standing.required);
+            calls.append(lead, marking, tail);
+        }
+        wrap.appendChild(calls);
+
+        const coverage = standing.coverage;
+        if (coverage && standing.required !== '') {
+            const meets = document.createElement('p');
+            meets.className = `${ROOT_CLASS}__meets`;
+            meets.dataset.meets = String(coverage.covered);
+            if (coverage.covered) {
+                meets.textContent = fill(t('findings.meets'), { unit });
+            } else {
+                meets.textContent =
+                    coverage.missingLabels.length > 0
+                        ? fill(t('findings.doesNotShow'), {
+                              unit,
+                              labels: joinWords(coverage.missingLabels),
+                          })
+                        : fill(t('findings.doesNotMeet'), { unit });
+                meets.append(` ${t('findings.yourMarking')}`);
+            }
+            wrap.appendChild(meets);
+        }
+        return wrap;
     }
 
     /** The control that reopens an answered match to be answered again. */
@@ -1987,364 +1689,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
             this.render();
         });
         return change;
-    }
-
-    // ── Preview ───────────────────────────────────────────────────────────
-
-    private renderPreviewSlot(
-        nomination: GuideNomination,
-        card: CardState,
-    ): HTMLElement {
-        const slot = document.createElement('div');
-        slot.className = `${ROOT_CLASS}__preview`;
-        if (card.previewLoading || !card.preview) {
-            slot.setAttribute('aria-busy', 'true');
-            slot.textContent = t('findings.previewChecking');
-            return slot;
-        }
-        slot.appendChild(
-            this.previewNode(
-                this.previewOf(nomination, card.preview.report),
-                t('findings.previewHeading'),
-            ),
-        );
-        return slot;
-    }
-
-    /**
-     * What accepting `nomination` would write, from the audit with the finding
-     * accepted: what the guidance requires of the unit the match is in and of
-     * the whole, then what the write set does there and anywhere else.
-     */
-    private previewOf(
-        nomination: GuideNomination,
-        accepted: DocumentAuditReport,
-    ): PreviewModel {
-        const model = this.modelOf(accepted, nomination, true);
-        // A limit the panel already states for the current audit is not
-        // repeated inside the preview.
-        const stated = new Set(this.guideLimits());
-        model.limits = model.limits.filter((reason) => !stated.has(reason));
-        return model;
-    }
-
-    /**
-     * What the write set of the current audit does, shown on the card answered
-     * last: the write set alone, scope by scope. Null when the audit carries no
-     * write set, as when no finding is accepted.
-     */
-    private outcomeOf(nomination: GuideNomination): PreviewModel | null {
-        const report = this.report;
-        if (!report?.guideAssessment?.writes) return null;
-        const model = this.modelOf(report, nomination, false);
-        model.limits = [];
-        return model;
-    }
-
-    /**
-     * The rows, write state and limits an audit carries for a match. With
-     * `requirements`, the rows open with the minimum the guidance requires of
-     * the unit the match is in (when it is not the whole) and of the whole. The
-     * write set's edits and refusals then go on the row of their scope. Nothing
-     * here reads, compares or combines markings: every text is a field of the
-     * audit, shown as given.
-     */
-    private modelOf(
-        audit: DocumentAuditReport,
-        nomination: GuideNomination,
-        requirements: boolean,
-    ): PreviewModel {
-        const assessment = audit.guideAssessment ?? null;
-        const writes = assessment?.writes ?? null;
-        const state = writeStateOf(writes, surfaceScopes(audit));
-        const model: PreviewModel = {
-            rows: [],
-            state,
-            limits: audit.limitations
-                .filter(
-                    (limit: AssessmentLimitation) => limit.scope === 'guide',
-                )
-                .map((limit) => limit.reason),
-        };
-        if (state === 'none') {
-            const standing = standingOf(assessment);
-            model.none =
-                standing === 'matches' || standing === 'no-findings'
-                    ? t('findings.noWrites')
-                    : t(STANDING_TEXT[standing]);
-        }
-        const rowFor = (scopeId: string): ScopeRow => {
-            let row = model.rows.find((r) => r.scopeId === scopeId);
-            if (!row) {
-                row = {
-                    scopeId,
-                    label: this.scopeLabel(audit, scopeId, nomination),
-                    written: [],
-                };
-                model.rows.push(row);
-            }
-            return row;
-        };
-
-        if (requirements) {
-            if (nomination.scopeId !== WHOLE_SCOPE) {
-                const required = this.unitOf(nomination, audit)?.determined
-                    ?.rendered;
-                if (required !== undefined) {
-                    const row = rowFor(nomination.scopeId);
-                    row.required = required;
-                    row.nothing = fill(t('findings.requiresNothingPart'), {
-                        part: roleNoun(audit.vocabulary, 'part'),
-                    });
-                }
-            }
-            const whole = assessment?.determinedRequiredWhole?.rendered;
-            if (whole !== undefined) {
-                const row = rowFor(WHOLE_SCOPE);
-                row.required = whole;
-                row.nothing = fill(t('findings.requiresNothingWhole'), {
-                    whole: roleNoun(audit.vocabulary, 'whole'),
-                });
-            }
-        }
-
-        // A message already on the card is stated once, wherever it comes
-        // first: the runtime can report one constraint against several scopes.
-        const stated = new Set<string>();
-        const unstated = (errors: readonly ValidationError[]): string[] =>
-            errors
-                .filter((error) => {
-                    const key = `${error.constraintId}\u0000${error.message}`;
-                    if (stated.has(key)) return false;
-                    stated.add(key);
-                    return true;
-                })
-                .map((error) => error.message);
-        if (writes?.writable) {
-            for (const edit of writes.edits) {
-                const row = rowFor(edit.scopeId);
-                // One text for each place it stands, such as each occurrence
-                // of the whole, is shown once.
-                if (!row.written.includes(edit.text))
-                    row.written.push(edit.text);
-            }
-        } else if (writes) {
-            for (const refusal of writes.refused) {
-                const row = rowFor(refusal.scopeId);
-                row.refused = [
-                    ...(row.refused ?? []),
-                    ...unstated(refusal.errors),
-                ];
-            }
-        }
-        return model;
-    }
-
-    private previewNode(model: PreviewModel, heading: string): HTMLElement {
-        const wrap = document.createElement('div');
-        wrap.className = `${ROOT_CLASS}__preview-body`;
-        const title = document.createElement('p');
-        title.className = `${ROOT_CLASS}__preview-heading`;
-        title.textContent = heading;
-        wrap.appendChild(title);
-        wrap.appendChild(this.changesNode(model));
-        return wrap;
-    }
-
-    /**
-     * A model as description lists: the scopes in order, or, when the write set
-     * needs a statement of its own, the scopes the guidance only sets a minimum
-     * for, then the statement, then the scopes it writes or refused. The limits
-     * come last.
-     */
-    private changesNode(model: PreviewModel): HTMLElement {
-        const wrap = document.createElement('div');
-        wrap.className = `${ROOT_CLASS}__writes-body`;
-        wrap.dataset.state = model.state;
-        const list = (): HTMLDListElement => {
-            const dl = document.createElement('dl');
-            dl.className = `${ROOT_CLASS}__changes`;
-            return dl;
-        };
-        const row = (into: HTMLElement, label: string): HTMLElement => {
-            const entry = document.createElement('div');
-            entry.className = `${ROOT_CLASS}__change`;
-            const term = document.createElement('dt');
-            term.textContent = label;
-            const detail = document.createElement('dd');
-            entry.append(term, detail);
-            into.appendChild(entry);
-            return detail;
-        };
-        const fillRow = (detail: HTMLElement, scope: ScopeRow): void => {
-            if (scope.required !== undefined) {
-                const line = document.createElement('div');
-                line.className = `${ROOT_CLASS}__requires`;
-                if (scope.required === '') {
-                    line.append(scope.nothing ?? '');
-                } else {
-                    const marking = document.createElement('span');
-                    marking.className = `${ROOT_CLASS}__marking ${ROOT_CLASS}__marking--required`;
-                    setMarkingText(marking, scope.required);
-                    line.append(`${t('findings.requiresAtLeast')} `, marking);
-                }
-                detail.appendChild(line);
-            }
-            for (const text of scope.written) {
-                const line = document.createElement('div');
-                line.className = `${ROOT_CLASS}__write`;
-                const written = document.createElement('span');
-                written.className = `${ROOT_CLASS}__marking ${ROOT_CLASS}__marking--written`;
-                // The edit's text exactly as the runtime gave it.
-                written.textContent = text;
-                line.append(`${t('findings.willRead')} `, written);
-                detail.appendChild(line);
-            }
-            if (scope.refused) {
-                detail.parentElement?.classList.add(
-                    `${ROOT_CLASS}__change--review`,
-                );
-                this.appendRefusal(detail, scope.refused);
-            }
-        };
-        const lead = {
-            'written': null,
-            'unchanged': t('findings.writesNothing'),
-            'record-only': t('findings.writesRecordOnly'),
-            'refused': t('findings.writesRefused'),
-            'none': model.none ?? null,
-        }[model.state];
-        // With a statement, the scopes the guidance only sets a minimum for
-        // read before it and the scopes it is about after it.
-        const writes = (scope: ScopeRow) =>
-            lead === null ||
-            scope.written.length > 0 ||
-            scope.refused !== undefined;
-
-        const head = list();
-        for (const scope of model.rows.filter((r) => !writes(r)))
-            fillRow(row(head, scope.label), scope);
-        if (head.children.length > 0) wrap.appendChild(head);
-
-        if (lead !== null) {
-            const line = document.createElement('p');
-            line.className = `${ROOT_CLASS}__writes`;
-            line.dataset.state = model.state;
-            line.textContent = lead;
-            wrap.appendChild(line);
-        }
-
-        const body = list();
-        for (const scope of model.rows.filter(writes))
-            fillRow(row(body, scope.label), scope);
-        if (model.limits.length > 0) {
-            const items = document.createElement('ul');
-            items.className = `${ROOT_CLASS}__limits`;
-            for (const reason of model.limits) {
-                const item = document.createElement('li');
-                item.textContent = reason;
-                items.appendChild(item);
-            }
-            row(body, t('findings.limits')).appendChild(items);
-        }
-        if (body.children.length > 0) wrap.appendChild(body);
-        return wrap;
-    }
-
-    /**
-     * Say that a scope could not be written safely, followed by the runtime's
-     * reasons as it gave them. The reasons are what the author or the
-     * integrator acts on, such as a scope the document has no place for, so
-     * they are shown, not folded away.
-     */
-    private appendRefusal(parent: HTMLElement, reasons: string[]): void {
-        const wrap = document.createElement('div');
-        wrap.className = `${ROOT_CLASS}__reasons`;
-        const guidance = document.createElement('span');
-        guidance.className = `${ROOT_CLASS}__reasons-guidance`;
-        guidance.textContent = t('findings.writeRefused');
-        wrap.appendChild(guidance);
-        if (reasons.length > 0) {
-            const items = document.createElement('ul');
-            items.className = `${ROOT_CLASS}__refusal-reasons`;
-            for (const reason of reasons) {
-                const item = document.createElement('li');
-                item.textContent = reason;
-                items.appendChild(item);
-            }
-            wrap.appendChild(items);
-        }
-        parent.appendChild(wrap);
-    }
-
-    private openPreview(nomination: GuideNomination): void {
-        const finding = nomination.findingId;
-        const card = this.card(finding);
-        if (this.heldRefused) {
-            card.notice = 'not-checked';
-            this.render();
-            return;
-        }
-        const state = this.readState();
-        const token = ++this.previewToken;
-        card.previewing = true;
-        card.previewLoading = true;
-        card.preview = null;
-        card.notice = null;
-        card.previewTicket = token;
-        this.render();
-        void (async () => {
-            const accepted = this.determination(finding, 'accepted', card);
-            try {
-                const answer = await bounded(() =>
-                    this.context!.audit(
-                        this.auditInput(state, this.decisionsWith(accepted)),
-                    ),
-                );
-                if (card.previewTicket !== token || this._destroyed) return;
-                card.previewLoading = false;
-                card.preview = { report: answer.result, state };
-                this.pendingFocus = { key: 'confirm', finding };
-            } catch (error) {
-                if (card.previewTicket !== token || this._destroyed) return;
-                console.error(
-                    '[GuideFindings] the preview was not answered:',
-                    error,
-                );
-                card.previewing = false;
-                card.previewLoading = false;
-                card.notice = 'not-checked';
-                this.pendingFocus = { key: 'applies', finding };
-                announce(this.announcer, t('findings.previewNotChecked'));
-            }
-            this.render();
-        })();
-    }
-
-    private cancelPreview(finding: string): void {
-        const card = this.card(finding);
-        card.previewing = false;
-        card.previewLoading = false;
-        card.preview = null;
-        card.previewTicket = ++this.previewToken;
-        this.pendingFocus = { key: 'applies', finding };
-        this.render();
-    }
-
-    private confirmPreview(nomination: GuideNomination): void {
-        const finding = nomination.findingId;
-        const card = this.card(finding);
-        if (!card.preview) return;
-        if (!sameState(this.readState(), card.preview.state)) {
-            card.previewing = false;
-            card.preview = null;
-            card.notice = 'text-changed';
-            this.pendingFocus = { key: 'applies', finding };
-            this.render();
-            void this.refresh();
-            return;
-        }
-        void this.submit(nomination, 'accepted', card.preview);
     }
 
     // ── Answering ─────────────────────────────────────────────────────────
@@ -2370,31 +1714,25 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private async submit(
         nomination: GuideNomination,
         decision: 'accepted' | 'rejected',
-        preview?: { report: DocumentAuditReport; state: DocumentState },
     ): Promise<GuideAnswerResult> {
         const finding = nomination.findingId;
         const card = this.card(finding);
-        // Nothing is sent with scopes the host holds but the panel cannot read.
-        if (this.heldRefused) return 'unavailable';
         const determination = this.determination(finding, decision, card);
-        const state = preview?.state ?? this.readState();
+        const text = this.readText();
         const token = ++this.answerToken;
         this.answering = finding;
         this.render();
 
         let recording: NonNullable<CardState['recording']> = 'not-confirmed';
         let record: GuideDecisionRecord | undefined;
-        let report: DocumentAuditReport | null = preview?.report ?? null;
+        let report: DocumentAuditReport | null = null;
         if (typeof this.context?.decide !== 'function') {
             // The request never left, so the runtime certainly kept nothing.
             recording = 'not-recorded';
         } else {
             try {
                 const input: DocumentDecisionInput = {
-                    ...this.auditInput(
-                        state,
-                        this.decisionsWith(determination),
-                    ),
+                    ...this.auditInput(text, this.decisionsWith(determination)),
                     actor: this.markup.actor,
                     guideDeterminations: {
                         findings: [...this.decisions.values()]
@@ -2441,15 +1779,11 @@ export class GuideFindings extends ReadOnlyComponentBase {
                       ? false
                       : null,
         });
-        card.previewing = false;
-        card.previewLoading = false;
-        card.preview = null;
         card.reopened = false;
         card.notice = null;
         card.recording = recording;
-        this.outcomeFinding = finding;
 
-        if (report && sameState(this.readState(), state)) {
+        if (report && this.readText() === text) {
             this.adopt(report);
         } else {
             void this.refresh();
@@ -2473,10 +1807,9 @@ export class GuideFindings extends ReadOnlyComponentBase {
         );
 
         this.emitDecisions();
-        // A result computed for a document the author or host has since
-        // changed is not the document's result.
-        if (report && !sameState(this.readState(), state)) report = null;
-        const assessment = report?.guideAssessment ?? null;
+        // A result computed for text the author has since edited is not the
+        // document's result.
+        if (report && this.readText() !== text) report = null;
         this.emit<GuideDecisionEventDetail>('ezclassify:guide-decision', {
             determination,
             recorded:
@@ -2487,7 +1820,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
                       : null,
             ...(record ? { record } : {}),
             scopeId: nomination.scopeId,
-            writes: assessment?.writes ?? null,
             report,
         });
         return 'done';
@@ -2498,9 +1830,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
      * control beside the text the match was found in. It takes the same path as
      * the card's buttons: the runtime records it, the panel shows it, and
      * `ezclassify:guide-decision`, `ezclassify:guide-decisions` and
-     * `ezclassify:guide-compilation` report it. The answer is final here; the
-     * preview and Confirm are the card's own way of showing the author what an
-     * answer writes, and a host that answers shows that itself.
+     * `ezclassify:guide-compilation` report it.
      *
      * Never throws and waits at most as long as any other request to the
      * runtime: the result says what happened.
@@ -2543,9 +1873,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
     ): void {
         const finding = nomination.findingId;
         this.answering = null;
-        card.previewing = false;
-        card.previewLoading = false;
-        card.preview = null;
         card.notice = 'text-changed';
         this.changedRules.push(nomination.rule);
         this.pendingFocus = { key: 'applies', finding };
@@ -2645,14 +1972,14 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * Computed rules are applied for the author: the card says why, quotes the
-     * rule and shows what it adds. It holds no controls.
+     * Computed rules follow from the author's answers: the card says why,
+     * quotes the rule and shows what it calls for. It holds no controls.
      */
     private renderCompilation(computed: GuideComputedRule[]): HTMLElement {
         this.loadRuleViews();
         const el = document.createElement('section');
         el.className = `${ROOT_CLASS}__card ${ROOT_CLASS}__card--compilation`;
-        el.dataset.state = 'applied';
+        el.dataset.state = 'follows';
         el.setAttribute('role', 'group');
         const headingId = `${ROOT_CLASS}-${this.uid}-compilation`;
         el.setAttribute('aria-labelledby', headingId);
@@ -2678,15 +2005,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
         added.className = `${ROOT_CLASS}__added`;
         const label = document.createElement('div');
         label.className = `${ROOT_CLASS}__label`;
-        const determined =
-            this.report?.guideAssessment?.determinedRequiredWhole;
-        label.textContent = t(
-            determined?.rendered === ''
-                ? 'findings.appliedHeadingNoMarking'
-                : 'findings.appliedHeading',
-        );
+        label.textContent = t('findings.alsoCallsFor');
         added.appendChild(label);
-        const basis = determined?.basis;
+        const basis =
+            this.report?.guideAssessment?.determinedRequiredWhole?.basis;
         for (const entry of computed) {
             const words = this.ruleWords(entry.rule);
             if (words.text) {
@@ -2713,7 +2035,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
         const status = document.createElement('p');
         status.className = `${ROOT_CLASS}__status`;
-        status.textContent = t('findings.compilationApplied');
+        status.textContent = t('findings.compilationFollows');
         el.appendChild(status);
         return el;
     }

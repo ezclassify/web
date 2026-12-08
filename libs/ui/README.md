@@ -288,41 +288,28 @@ person answering:
     data-ezclassify-guide-findings-actor-name="J. Smith"></div>
 ```
 
-Each answer is confirmed after a preview of what the guidance requires and what
-the runtime would write, and is reported in `ezclassify:guide-decision`. Keep the `stored` answers from
+Each answer is recorded in one click and reported in
+`ezclassify:guide-decision`. Keep the `stored` answers from
 `ezclassify:guide-decisions` to reopen the same answers, and send its
 `decisions` to the runtime. The options and events
 are in [docs/attributes.md](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#declaring-guide-findings).
 
-The panel computes nothing and writes nothing into the document. A match the
-author's marking already covers is listed quietly and never asked, with one
-optional action to cite the guide as a source.
+The panel is a check, not an editor. Only the matches the author's marking does
+not already cover are asked. A covered match is listed as covered, with one
+optional action to cite the guide as a source. Once the author says a rule
+applies, the card states what the accepted guidance calls for on that part or on
+the whole and whether the marking there meets it. The author changes the
+marking; the next audit reports on it as changed. Every marking and label it
+shows is the runtime's.
 
-The runtime decides what can be written safely and the host applies it. Both
-events carry `writes`, the audit's write set for every accepted answer. When
-`writes.writable` is true, apply every edit: each names the byte range of the
-submitted text it replaces (`target`), what is there now (`replaces`) and the
-text to put in its place exactly as given (`text`). When it is false, apply
-none; `writes.refused` says which scopes could not be written and why. Before
-applying, check that the document still holds `replaces` at each `target`, and
-write nothing if it does not. `applyGuideWrites(text, writes, held?)` does this
-for a document held as one string, and checks the scopes you hold outside it
-when you pass them.
-
-Scopes you keep outside the text, such as a field holding the whole or a record
-kept as fields, go in `data-ezclassify-guide-findings-held` as a JSON array of
-`{ scopeId, text }`. The panel sends them with every audit and decision and
-audits again when you change the attribute. An edit for a held scope has no
-`target`: write its `text` to the place you hold that scope.
-
-Write from `ezclassify:guide-compilation`. It fires for each new write set and
-for each new document a set was computed for, and its `writes` is null when no
-finding is accepted any more. Keep a record of what you wrote against your own
-handle for each place, such as the paragraph or field, and restore what it held
-before only where it still holds exactly what you wrote. `ezclassify:guide-decision`
-reports each answer with the `scopeId` of the unit the match is in and the
-write set of the audit it led to, so a host that answers from its own control
-can write the result at once.
+`ezclassify:guide-decision` reports each answer with the `scopeId` of the unit
+the match is about and the audit with the answer applied.
+`ezclassify:guide-compilation` fires whenever what the accepted guidance calls
+for, or whether the markings meet it, changes. Its `report` holds the
+guidance's requirement in `guideAssessment.determinedRequiredWhole` and
+`evaluation.units[].determined`, with the comparisons in
+`determinedWholeCoverage` and `unitCoverage`, and is null when the guidance calls
+for nothing.
 
 To answer from your own control, call
 `ui.answerFinding(panel, findingId, decision, note?)`. It follows the same path

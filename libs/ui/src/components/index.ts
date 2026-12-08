@@ -48,7 +48,6 @@ export {
     type GuideCompilationEventDetail,
     type GuideAnswerResult,
 } from './guide-findings';
-export { applyGuideWrites, type GuideWriteApplication } from './guide-writes';
 export { DecisionFlow } from './decision-flow';
 export { HiddenAssertionField } from './hidden-assertion-field';
 export { EzClassifyText, type EzClassifyTextOptions } from './ezclassify-text';

@@ -88,8 +88,6 @@ export const defaultLocale = {
     'findings.question': 'Does it apply to this text?',
     'findings.applies': 'It applies',
     'findings.doesNotApply': 'It does not apply',
-    'findings.confirm': 'Confirm',
-    'findings.cancel': 'Cancel',
     'findings.addNote': 'Add a note',
     'findings.noteLabel': 'Note (optional)',
     'findings.changeAnswer': 'Change answer',
@@ -107,12 +105,9 @@ export const defaultLocale = {
     'findings.notChecked': 'Not checked',
     'findings.notCheckedDetail':
         'Your text was not checked against the guides just now. Nothing is held back, and you can keep working.',
-    'findings.previewChecking': 'Checking what would change\u2026',
     'findings.notCurrent':
         'The matches below are from the last check and may not match your text now.',
     'findings.checkAgain': 'Check again',
-    'findings.previewNotChecked':
-        'Not checked: what this would change could not be read just now. Your text is unchanged.',
     'findings.textChanged':
         'The text changed, so this match was checked again and nothing was kept. Answer again.',
     // Where the guide dimension of the check stands. Each reads one status
@@ -126,6 +121,8 @@ export const defaultLocale = {
     'findings.unanswered.one': '{count} match not answered yet',
     'findings.unanswered.other': '{count} matches not answered yet',
     'findings.allAnswered': 'Every match is answered or already covered.',
+    'findings.allAnsweredNotMet':
+        'Every match is answered. A marking does not meet the guidance yet.',
     'findings.covered.one': '{count} match your marking already covers',
     'findings.covered.other': '{count} matches your marking already covers',
     'findings.coveredBy': 'Already covered by this {unit}.',
@@ -136,33 +133,22 @@ export const defaultLocale = {
     'findings.guideIssued': '{name} ({issued})',
     'findings.standingNote':
         'A match is a prompt to look, not a decision. No match does not mean nothing needs marking. You remain the one making the marking.',
-    'findings.previewHeading': 'If you confirm',
-    'findings.previewPart': 'This {part}',
-    'findings.previewWhole': 'The {whole}',
-    'findings.requiresAtLeast': 'Requires at least',
-    'findings.requiresNothingWhole':
-        'This guidance requires nothing of the {whole} marking.',
-    'findings.requiresNothingPart':
-        'This guidance requires nothing of this {part} marking.',
-    'findings.otherPart': 'Another {part}',
-    'findings.otherScope': 'Elsewhere in the document',
-    'findings.willRead': 'Will read',
-    'findings.writesNothing':
-        'Nothing changes. The document already states what the guidance requires.',
-    'findings.writesRecordOnly':
-        'The source is added to the record. No marking changes.',
-    'findings.writesRefused':
-        'Nothing is written. These could not be written safely:',
-    'findings.writeRefused': 'Could not be written safely:',
-    'findings.noWrites': 'The runtime gave nothing to write.',
     'findings.limits': 'Not completed',
-    'findings.reviewHeading': 'Needs your review',
+    // What the accepted guidance calls for on the unit a confirmed match is
+    // about, and how the author's marking there compares. Advice only.
+    'findings.callsFor':
+        'For this {unit}, the guidance calls for at least {rendered}',
+    'findings.callsForNothing':
+        'For this {unit}, the guidance calls for nothing in the marking.',
+    'findings.meets': 'The {unit} marking meets it.',
+    'findings.doesNotShow': 'The {unit} marking does not show {labels} yet.',
+    'findings.doesNotMeet': 'The {unit} marking does not meet it yet.',
+    'findings.yourMarking': 'Change the marking yourself if you agree.',
+    'findings.alsoCallsFor': 'The guidance also calls for',
+    'findings.compilationFollows':
+        'This follows from your answers. There is nothing to answer.',
     'findings.compilation':
         'Because you confirmed {confirmed}, {applying} applies.',
-    'findings.compilationApplied':
-        'Applied for you. There is nothing to answer.',
-    'findings.appliedHeading': 'Added to the marking',
-    'findings.appliedHeadingNoMarking': 'Added by the guidance',
     'findings.listJoin': ', ',
     'findings.listLast': ' and ',
     'findings.announceDecided': '{heading}: {answer}',

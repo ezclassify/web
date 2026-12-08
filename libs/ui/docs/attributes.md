@@ -192,9 +192,8 @@ renamed. The cases:
 - a `guide-findings` with no resolvable Context (`guide-context-missing`), a
   `text` naming no element (`guide-target-missing`), an `actor-id` or
   `actor-name` that is missing or too long (`guide-actor-refused`), a
-  `document-date` that is not a calendar date (`guide-date-refused`),
-  `decisions` that are not a list of answers (`guide-decisions-refused`), or a
-  `held` that is not a list of scopes (`guide-held-refused`). See
+  `document-date` that is not a calendar date (`guide-date-refused`), or
+  `decisions` that are not a list of answers (`guide-decisions-refused`). See
   [Declaring guide findings](#declaring-guide-findings).
 
 ### Rollup outputs and buckets
@@ -421,7 +420,6 @@ verbatim and have no effect unless the controller reads them.
 | `data-ezclassify-guide-findings-actor-name`       | `guide-findings`     | author   | the person's name, and position where you have it; recorded with each answer                                                      | (required)                         |
 | `data-ezclassify-guide-findings-document-date`    | `guide-findings`     | author   | the document's date, `YYYY-MM-DD`, which a duration in years counts from                                                          | none sent                          |
 | `data-ezclassify-guide-findings-decisions`        | `guide-findings`     | author   | JSON array of the answers to open with: the `stored` answers reported by `ezclassify:guide-decisions`                             | none answered                      |
-| `data-ezclassify-guide-findings-held`             | `guide-findings`     | author   | JSON array of `{ scopeId, text }`, the scopes you keep outside the text, each once; sent with every audit and decision            | none held                          |
 | `data-ezclassify-guide-findings-show-rationale`   | `guide-findings`     | author   | `"false"` hides each rule's remarks on its card                                                                                   | shown                              |
 
 > Shared options harvested off the host (not under the controller prefix):
@@ -478,34 +476,17 @@ never changes your document.
     data-ezclassify-guide-findings-actor-name="J. Smith"></div>
 ```
 
-Each match is a card with two equal answers, "It applies" and "It does not apply".
-Neither is chosen for the author. "It applies" shows a preview from the audit
-with the answer applied, and nothing is kept until the author confirms it. The
-preview states what the guidance requires of the part the match is in and of
-the whole, as "Requires at least" a marking. When the guidance states nothing on
-a marking's own text, the preview says it requires nothing of that marking.
-Then it says what the runtime's write set does, scope by scope:
-
-- When the set is writable and has edits, each scope it writes is listed with
-  its label and "Will read" the edit's text, shown exactly as the runtime gave
-  it.
-- When the set is writable and has no edits, the preview says nothing changes.
-- When every edit writes a record surface the audit lists, the preview says the
-  source is added to the record and no marking changes, then lists those
-  surfaces. This is what citing a covered match does.
-- When the set is not writable, the preview says nothing is written and lists
-  each refused scope with the runtime's reasons, shown as it gives them, such
-  as a scope the document has no place for. A message already shown for one
-  scope is not printed again.
-
-A scope is labeled from the scope ids the audit gives: the whole, the part the
-match is in, another part, a record surface by its own label, or elsewhere in
-the document. The card answered last says the same of the current audit's
-write set once the answer is given. When a set is not writable and no answered
-card says so, the panel lists the refused scopes under "Needs your review". An
-optional note travels with the answer. When the guide computes a rule from the
-answers the author confirmed, the rule is applied for them and shown with what
-it adds. It asks nothing.
+Each match is a card with two equal answers, "It applies" and "It does not
+apply". Neither is chosen for the author, and each is recorded in one click. An
+optional note travels with the answer. Once the author says a rule applies, the
+card states what the accepted guidance calls for on the unit the match is about,
+the part or the whole, and whether the marking there meets it: it meets it, it
+does not show some labels yet, or it does not meet it yet. When the guidance
+calls for nothing in that marking's own text, the card says so and makes no
+comparison. The panel never changes the marking. The author changes it, and the
+next audit reports on the marking as changed. When the guide computes a rule
+from the answers the author confirmed, the rule is shown with what it calls
+for. It asks nothing.
 
 The component says what was checked. It reports how many matches are
 unanswered and states plainly what it does not know:
@@ -537,16 +518,6 @@ answer. Never send `stored` to the runtime, which rejects the unknown field.
 `recorded` that is not `true`, `false` or `null` refuses the `decisions`
 option; an answer without one shows no line.
 
-`held` names the scopes you keep outside the text, such as a field holding the
-whole or a record kept as fields: `scopeId` is the scope (`document` for the
-whole, or a surface's scope id) and `text` is what it holds now, empty when it
-holds nothing. The panel sends them as `held` with every audit and decision, and
-the runtime reads each as it would in the text. Set the attribute again whenever
-one changes: the panel audits again after the same pause as typing, and a
-preview made before the change is not confirmed. A value it cannot read is
-reported as `guide-held-refused`, and the panel says "Not checked" and sends
-nothing until the attribute holds one it can read.
-
 `actor-id` and `actor-name` may not be blank or hold control characters; the
 component refuses them with `guide-actor-refused`. A note holds at most 1000
 characters, a limit of this component.
@@ -566,63 +537,45 @@ was found, or the count of matches still to answer.
 
 Events, on the host, bubbling and composed:
 
-| Event                          | `detail`                                                                                                      |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `ezclassify:guide-decision`    | `{ determination, recorded, record?, scopeId, writes, report }` for every answer given                        |
-| `ezclassify:guide-decisions`   | `{ decisions, stored }`, every answer so far; send `decisions` to the runtime, keep `stored` and pass it back |
-| `ezclassify:guide-compilation` | `{ computedRules, writes, report }` whenever what to write changes                                            |
+| Event                          | `detail`                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `ezclassify:guide-decision`    | `{ determination, recorded, record?, scopeId, report }` for every answer given                                      |
+| `ezclassify:guide-decisions`   | `{ decisions, stored }`, every answer so far; send `decisions` to the runtime, keep `stored` and pass it back       |
+| `ezclassify:guide-compilation` | `{ computedRules, report }` whenever what the accepted guidance calls for, or whether the markings meet it, changes |
 
 `recorded` is true when the runtime wrote and synced its record of the answer,
 false when it answered that it kept none, and null when it did not answer and
-the record may or may not exist. `report` on `ezclassify:guide-decision` is
-null when the runtime gave no audit for the answer and no preview had produced
-one, and when the text changed while the answer was in flight. `writes` is then
-null as well.
+the record may or may not exist. `scopeId` names the unit the match is about:
+the part or unmarked span holding all of its evidence, else `document`. Scope
+ids are the runtime's names for the units of one audit. `report` on
+`ezclassify:guide-decision` is the audit with the answer applied, and is null
+when the runtime gave none and when the text changed while the answer was in
+flight.
 
-### What to write
+### What the guidance calls for
 
-The runtime decides what can be written safely and the host applies it. The
-component writes nothing into the document, and nothing here asks the host to
-read, combine, compare or judge a marking.
+The runtime compares and reports; the host shows it. Nothing here asks the host
+to combine, compare or judge a marking.
 
-`writes` is `report.guideAssessment.writes`, the write set for every accepted
-answer together. It is null when no finding is accepted.
+- `report.guideAssessment.determinedRequiredWhole.rendered` is what the
+  accepted guidance calls for on the whole, and
+  `report.guideAssessment.determinedWholeCoverage` says whether the authored
+  whole marking meets it: `covered`, and `missingLabels` for what it does not
+  show.
+- Each `report.guideAssessment.evaluation.units[].determined` is what the
+  guidance calls for on one unit, and the entry of
+  `report.guideAssessment.unitCoverage` with the same `scopeId` compares the
+  unit's authored marking with it. Find the unit in `report.parts` or
+  `report.unmarkedSpans` by its `scopeId`.
+- An empty `rendered` means the guidance calls for nothing in that marking's
+  own text.
 
-- When `writes.writable` is true, apply every edit in `writes.edits`. An edit
-  names the `scopeId` it writes, the `target` byte range of the submitted text
-  it replaces (UTF-8 bytes; `start` equal to `end` inserts), the `replaces` text
-  found there, and the `text` to put in its place exactly as given. A `target`
-  of null writes a scope you submitted in `held`: its `replaces` is the text
-  you held, and its `assertions` are the facts `text` states, for a host that
-  keeps the scope as fields. A writable set with no edits needs nothing written.
-- When `writes.writable` is false, apply no edit. `writes.refused` lists each
-  scope that could not be written safely with the runtime's `errors`.
-- Before applying, check that the document still holds each edit's `replaces`
-  at its `target`. If it does not, the set is stale: write nothing and apply the
-  next set instead. `applyGuideWrites(text, writes, held?)`, exported from
-  `@ezclassify/ui`, does this for a document held as one string: it returns the
-  new text and, in `elsewhere`, the edits for held scopes, or says the set is
-  `stale` or `not-writable`. Given the scopes you hold now as `held`, it also
-  reports `stale` when you no longer hold a held edit's scope or hold other
-  text there than its `replaces`.
-- Keep a record of each edit you applied against your own handle for the place
-  you wrote, such as the paragraph or field, never against a scope id or an
-  offset: what it held before and what you wrote. When a later set no longer
-  writes a place you wrote, restore what it held before, and only where it
-  still holds exactly what you wrote. Never touch the author's own edits.
-
-`ezclassify:guide-compilation` fires once for each audit whose write set or
-computed rules differ from the last ones reported, or that was taken of a
-different document, whatever changed it: an answer confirmed, changed or
-dropped because its passage was edited away, computed rules changing, or the
-text changing. Apply each one it delivers; a set is tied to the document it was
-computed for. It does not fire on mount when nothing is determined. `writes` and
-`report` are null, with an empty `computedRules`, when nothing is determined any
-more. `ezclassify:guide-decision` carries the write set of the audit the answer
-led to, with the `scopeId` of the unit the match is in.
-
-`determinedRequiredWhole.rendered` is the minimum the guidance requires, which
-the panel shows as "Requires at least". It is not the text to write.
+`ezclassify:guide-compilation` fires whenever any of this changes, whatever
+changed it: an answer confirmed, changed or dropped because its passage was
+edited away, computed rules changing, or the text or its markings changing. It
+never fires twice for an unchanged result, and it does not fire on mount when
+the guidance calls for nothing. `report` is null, with an empty
+`computedRules`, when the guidance calls for nothing any more.
 
 ### Answering from your own control
 

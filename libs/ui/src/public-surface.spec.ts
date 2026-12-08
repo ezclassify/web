@@ -24,7 +24,6 @@ import type {
     GuideAnswerResult,
     GuideDecisionEventDetail,
     GuideDecisionsEventDetail,
-    GuideWriteApplication,
     ControlActionResult,
     StatusMarkProps,
     StatusMarkState,
@@ -91,42 +90,18 @@ describe('@ezclassify/ui public surface', () => {
         };
         const compilation: GuideCompilationEventDetail = {
             computedRules: [],
-            writes: null,
             report: null,
         };
         const decision: Pick<
             GuideDecisionEventDetail,
-            'recorded' | 'scopeId' | 'writes'
+            'recorded' | 'scopeId' | 'report'
         > = {
             recorded: null,
             scopeId: 'document',
-            writes: null,
+            report: null,
         };
         const answered: GuideAnswerResult = 'done';
         expect([decisions, compilation, decision, answered]).toHaveLength(4);
-    });
-
-    // A host whose document is one string applies a write set with the
-    // entry's own helper.
-    it('exports the write set helper', () => {
-        const applied: GuideWriteApplication = ui.applyGuideWrites('ab', {
-            writable: true,
-            edits: [
-                {
-                    scopeId: 'document',
-                    target: { start: 1, end: 2 },
-                    replaces: 'b',
-                    text: 'c',
-                    assertions: [],
-                },
-            ],
-            refused: [],
-        });
-        expect(applied).toEqual({
-            status: 'applied',
-            text: 'ac',
-            elsewhere: [],
-        });
     });
 
     // A host draws the status mark from the entry alone, typing its

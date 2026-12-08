@@ -133,39 +133,6 @@
     font-style: italic;
 }
 
-.ez-guide-findings__preview {
-    padding: 0.5rem 0.625rem;
-    border: 1px dashed var(--ez-color-border, var(--_ez-default-color-border));
-    border-radius: 0.25rem;
-    font-size: calc(1em * 0.875);
-}
-
-.ez-guide-findings__preview[aria-busy='true'] {
-    color: var(--ez-color-muted);
-}
-
-.ez-guide-findings__preview-heading {
-    margin-bottom: 0.375rem;
-    font-weight: 600;
-}
-
-.ez-guide-findings__changes {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    margin: 0;
-}
-
-.ez-guide-findings__change dt {
-    font-size: calc(1em * 0.75);
-    font-weight: 600;
-    color: var(--ez-color-muted);
-}
-
-.ez-guide-findings__change dd {
-    margin: 0;
-}
-
 .ez-guide-findings__marking {
     overflow-wrap: anywhere;
     font-family:
@@ -186,25 +153,16 @@
     font-size: 0.95em;
 }
 
-.ez-guide-findings__requires {
-    color: var(--ez-color-muted);
-}
-
-.ez-guide-findings__write {
-    margin-top: 0.125rem;
-}
-
-.ez-guide-findings__writes {
-    margin: 0.375rem 0;
-}
-
-.ez-guide-findings__writes[data-state='unchanged'],
-.ez-guide-findings__writes[data-state='none'] {
-    color: var(--ez-color-muted);
-}
-
 .ez-guide-findings__outcome {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
     width: 100%;
+    font-size: calc(1em * 0.875);
+}
+
+.ez-guide-findings__meets[data-meets='false'] {
+    color: var(--ez-color-warning-text, var(--ez-color-warning, #b45309));
 }
 
 /* Matches the author's marking already covers: quiet, collapsed, never asked. */
@@ -236,36 +194,12 @@
     color: var(--ez-color-muted);
 }
 
-/* An edit's text is shown exactly as given, its spacing and lines included. */
-.ez-guide-findings__marking--written {
-    white-space: pre-wrap;
-}
-
 .ez-guide-findings__limits {
     margin: 0;
     padding-left: 1.125rem;
 }
 
-.ez-guide-findings__reasons {
-    margin-top: 0.125rem;
-    font-size: calc(1em * 0.8125);
-}
-
-.ez-guide-findings__reasons-guidance {
-    display: block;
-}
-
-.ez-guide-findings__refusal-reasons {
-    margin: 0.25rem 0 0;
-    padding-left: 1.125rem;
-}
-
-.ez-guide-findings__change--review dt {
-    color: var(--ez-color-warning-text, var(--ez-color-warning, #b45309));
-}
-
 /* Limits of the audit, stated as plainly as a failed check. */
-.ez-guide-findings__review-panel,
 .ez-guide-findings__limits-panel {
     display: flex;
     flex-direction: column;
@@ -441,14 +375,4 @@
         background: Mark;
         color: MarkText;
     }
-}
-
-.ez-guide-findings__review-item {
-    display: flex;
-    flex-direction: column;
-}
-
-.ez-guide-findings__review-label {
-    margin: 0;
-    font-weight: 600;
 }

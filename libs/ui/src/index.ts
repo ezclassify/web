@@ -67,9 +67,7 @@ export type {
     GuideStoredDecision,
     GuideCompilationEventDetail,
     GuideAnswerResult,
-    GuideWriteApplication,
 } from './components';
-export { applyGuideWrites } from './components';
 export type {
     FavoriteEntry,
     FavoritesConfig,
