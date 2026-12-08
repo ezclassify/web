@@ -174,6 +174,26 @@ describe('one path for every way in', () => {
         expect(document.activeElement).toBe(mark);
     });
 
+    it('returns focus to the mark when a press on it opened the tools, whatever held focus before', () => {
+        // A press keeps focus where it was (the mark's mousedown is prevented),
+        // so focus outside the field at that moment is not an asker.
+        invoker.focus();
+        mark.click();
+        expect(popover().contains(document.activeElement)).toBe(true);
+        popover().dispatchEvent(
+            new KeyboardEvent('keydown', {
+                key: 'Escape',
+                bubbles: true,
+                cancelable: true,
+            }),
+        );
+        expect(mark.getAttribute('aria-expanded')).toBe('false');
+        expect(document.activeElement).toBe(mark);
+        mark.click();
+        mark.click();
+        expect(document.activeElement).toBe(mark);
+    });
+
     it('leaves a host action open the way a press does', () => {
         statusMarkTools(wrap)!.open();
         mark.click();

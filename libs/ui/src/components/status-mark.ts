@@ -1208,7 +1208,9 @@ export function ensureStatusMark(
     mark.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (!actions.close()) actions.open();
+        // A press is the mark asking: it leaves focus where it was, which is
+        // not an element that asked from outside, so focus returns to the mark.
+        if (!actions.close()) actions.open(mark);
     });
     mark.addEventListener('keydown', (e) => {
         if (
