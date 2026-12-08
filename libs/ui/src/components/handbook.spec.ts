@@ -6,6 +6,9 @@
  * expand/collapse, deprecated concept display, and accessibility.
  */
 
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type { ConceptView, Assertion } from '@ezclassify/types';
 // The fixtures are authored schemes (concept documentation blocks), an
@@ -1065,6 +1068,68 @@ describe('Handbook', () => {
                     expect(tab.id).toMatch(/^ez-handbook-tab-/);
                 }
             });
+        });
+    });
+
+    describe('text sizes', () => {
+        /**
+         * The size a class declares in handbook.css, as a multiple of its
+         * parent's.
+         */
+        function declaredScale(css: string, cls: string): number {
+            const rule = new RegExp(
+                `\\.${cls}\\s*\\{[^}]*?font-size:\\s*([^;]+);`,
+            ).exec(css);
+            if (!rule) return 1;
+            const terms = rule[1]
+                .replace(/^calc\((.*)\)$/, '$1')
+                .replace(/1em/g, '1')
+                .split(/\s*([*/])\s*/);
+            let scale = Number(terms[0]);
+            for (let i = 1; i < terms.length; i += 2) {
+                const operand = Number(terms[i + 1]);
+                scale = terms[i] === '*' ? scale * operand : scale / operand;
+            }
+            return scale;
+        }
+
+        it('sizes nested text once from the host, not as a product of nested multiples', async () => {
+            const css = readFileSync(
+                join(dirname(fileURLToPath(import.meta.url)), 'handbook.css'),
+                'utf8',
+            );
+            await handbook.init(container, toCtx(createEngine()), {
+                expandAll: true,
+            });
+            const hostMultiple = (selector: string): number => {
+                let scale = 1;
+                let el = container.querySelector(selector);
+                expect(el).toBeTruthy();
+                for (; el && el !== container; el = el.parentElement) {
+                    const cls = [...el.classList].find(
+                        (c) => c.startsWith('ez-handbook') && !c.includes('--'),
+                    );
+                    if (cls) scale *= declaredScale(css, cls);
+                }
+                return scale;
+            };
+
+            // The multiples of the host's font size the design sets.
+            expect(hostMultiple('.ez-handbook__overview-name')).toBeCloseTo(1);
+            expect(hostMultiple('.ez-handbook__search-input')).toBeCloseTo(
+                0.8125,
+            );
+            expect(hostMultiple('.ez-handbook__category-header')).toBeCloseTo(
+                0.75,
+            );
+            expect(hostMultiple('.ez-handbook__category-arrow')).toBeCloseTo(
+                0.8125,
+            );
+            expect(hostMultiple('.ez-handbook__category-count')).toBeCloseTo(
+                0.6875,
+            );
+            expect(hostMultiple('.ez-handbook__entry-name')).toBeCloseTo(0.875);
+            expect(hostMultiple('.ez-handbook__notice')).toBeCloseTo(0.75);
         });
     });
 
