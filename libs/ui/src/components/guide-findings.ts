@@ -48,7 +48,6 @@ import {
     type GuideUnitEvaluation,
     type DocumentGuideAssessment,
     type CoverageReport,
-    type GuideCompiledResult,
     type GuideDuration,
     type GuideFindingDetermination,
     type GuideNomination,
@@ -435,35 +434,29 @@ function sameRule(a: RuleReference, b: RuleReference): boolean {
     );
 }
 
-/** The key a computed rule and the rules that activated it are tracked under. */
-function compilationKey(entry: GuideComputedRule): string {
-    const activators = entry.activatedBy.map((rule) => rule.ruleId).sort();
-    return `${entry.rule.artifact.id}@${entry.rule.artifact.version}#${entry.rule.ruleId}<${activators.join(',')}>`;
-}
-
 /**
  * What an audit says the accepted guidance calls for and whether the markings
- * meet it: the whole's and each unit's compiled text with its coverage, and the
- * computed rules. Two audits with the same key report the same thing.
+ * meet it, as `ezclassify:guide-compilation` reports it: for the whole and for
+ * each unit, the compiled result in full (its text, validity, errors, surfaces,
+ * basis and rules, computed rules included) and the coverage report in full
+ * (covered, missing and excess with their labels, refusals). The objects are
+ * taken whole so a field the runtime adds to them is compared too. Nothing that
+ * changes on every audit, such as the document digest, is part of them. Two
+ * audits with the same key report the same thing.
  */
 function guidanceKey(assessment: DocumentGuideAssessment | null): string {
     if (!assessment?.determinedRequiredWhole) return '';
-    const compiled = (result: GuideCompiledResult | null) =>
-        result ? [result.rendered, result.valid] : null;
-    const coverage = (report: CoverageReport | null) =>
-        report ? [report.covered, report.missingLabels] : null;
     return JSON.stringify([
-        compiled(assessment.determinedRequiredWhole),
-        coverage(assessment.determinedWholeCoverage),
+        assessment.determinedRequiredWhole,
+        assessment.determinedWholeCoverage,
         (assessment.evaluation?.units ?? []).map((unit) => [
             unit.scopeId,
-            compiled(unit.determined),
+            unit.determined,
         ]),
         assessment.unitCoverage.map((unit) => [
             unit.scopeId,
-            coverage(unit.determinedCoverage),
+            unit.determinedCoverage,
         ]),
-        assessment.determinedRequiredWhole.computedRules.map(compilationKey),
     ]);
 }
 

@@ -1809,6 +1809,87 @@ describe('GuideFindings', () => {
             ]);
         });
 
+        describe('when only part of what the host reads changes', () => {
+            /**
+             * The guidance as the runtime reports it after f-1 is accepted,
+             * with the record surface's text and the whole's excess as given.
+             */
+            const reported = (
+                record: string,
+                excess: string[],
+                digest = 'sha256:document',
+            ): DocumentAuditReport => {
+                const report = auditReport({
+                    nominations: [first()],
+                    decisions: [{ findingId: 'f-1', decision: 'accepted' }],
+                    accepted: compiled({
+                        rendered: 'f-1',
+                        surfaces: [
+                            {
+                                scopeId: 'record',
+                                label: 'Record of authority',
+                                rendered: record,
+                                valid: true,
+                                errors: [],
+                            },
+                        ],
+                    }),
+                    wholeCovered: false,
+                    wholeMissing: ['HIGH'],
+                });
+                const coverage =
+                    report.guideAssessment!.determinedWholeCoverage!;
+                coverage.excess = excess.map((conceptId) => ({
+                    conceptId,
+                    categoryId: 'category',
+                    confidence: 'certain',
+                    source: 'authored',
+                }));
+                coverage.excessLabels = excess;
+                report.documentDigest = digest;
+                report.guideAssessment!.evaluation!.documentDigest = digest;
+                return report;
+            };
+
+            /** Mount on one report, then audit an edit that returns `next`. */
+            async function reaudit(next: DocumentAuditReport) {
+                const seen = listen();
+                const rt = runtime([first()]);
+                rt.audit.mockResolvedValue(
+                    envelope(reported('Applied by: J. Rivera', [])),
+                );
+                await mount(rt);
+                expect(seen.compilations).toHaveLength(1);
+                rt.audit.mockResolvedValue(envelope(next));
+                source.value = `${DOCUMENT} More.`;
+                source.dispatchEvent(new Event('input'));
+                await new Promise((resolve) => setTimeout(resolve, 450));
+                await settle();
+                return seen.compilations;
+            }
+
+            it('reports again when only what the whole marking carries in excess changes', async () => {
+                const next = reported('Applied by: J. Rivera', ['EXTRA']);
+                const compilations = await reaudit(next);
+                expect(compilations).toHaveLength(2);
+                expect(compilations[1].report).toEqual(next);
+            });
+
+            it('reports again when only the text of a record surface changes', async () => {
+                const next = reported('Applied by: A. Chen', []);
+                const compilations = await reaudit(next);
+                expect(compilations).toHaveLength(2);
+                expect(compilations[1].report).toEqual(next);
+            });
+
+            it('does not report again when the guidance and the comparison are unchanged, though the document is a new revision', async () => {
+                const compilations = await reaudit(
+                    reported('Applied by: J. Rivera', [], 'sha256:revised'),
+                );
+                expect(compilations).toHaveLength(1);
+            });
+        });
+
         it('hands the host no report for a decision whose text changed in flight', async () => {
             const seen = listen();
             const rt = byAnswers([first()]);

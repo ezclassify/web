@@ -570,11 +570,17 @@ to combine, compare or judge a marking.
 - An empty `rendered` means the guidance calls for nothing in that marking's
   own text.
 
-`ezclassify:guide-compilation` fires whenever any of this changes, whatever
-changed it: an answer confirmed, changed or dropped because its passage was
-edited away, computed rules changing, or the text or its markings changing. It
-never fires twice for an unchanged result, and it does not fire on mount when
-the guidance calls for nothing. `report` is null, with an empty
+`ezclassify:guide-compilation` fires whenever any part of these results
+changes: for the whole and for each unit, the compiled result in full (its
+`rendered`, `valid`, `errors`, each of its `surfaces` with its own `rendered`
+and `valid`, its `basis` and its rules, computed rules included) and the
+coverage report in full (`covered`, `missing` and `missingLabels`, `excess` and
+`excessLabels`, `refusals`). Whatever changed it counts: an answer confirmed,
+changed or dropped because its passage was edited away, computed rules
+changing, or the text or its markings changing. It never fires twice for an
+unchanged result, so a new revision of the document that leaves all of this as
+it was does not fire it, and it does not fire on mount when the guidance calls
+for nothing. `report` is null, with an empty
 `computedRules`, when the guidance calls for nothing any more.
 
 ### Answering from your own control
