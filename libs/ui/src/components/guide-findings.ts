@@ -7,25 +7,25 @@
  * The author answers whether the rule applies to that text. Both answers are
  * equal choices and neither is preselected.
  *
- * "It applies" first previews everything that would change (the part, the
- * whole, each other surface the scheme records, and the basis the marking rests
- * on) and waits for Confirm. "It does not apply" is recorded in one click. Only
- * the matches the runtime reports as not covered are asked. A match the
- * author's marking already covers is listed quietly, with one optional action
- * to cite the guide as a source. Rules a guide computes from the rules the
- * author confirmed are applied automatically and shown, with what each adds.
- * They are never asked.
+ * "It applies" first previews what the guidance requires of the part and the
+ * whole and what the runtime would write, scope by scope, and waits for
+ * Confirm. "It does not apply" is recorded in one click. Only the matches the
+ * runtime reports as not covered are asked. A match the author's marking
+ * already covers is listed quietly, with one optional action to cite the guide
+ * as a source. Rules a guide computes from the rules the author confirmed are
+ * applied automatically and shown, with what each adds. They are never asked.
  *
- * The component holds no marking logic and no guide vocabulary. Every marking,
- * label, rule term, citation and proposal it shows is the runtime's answer,
- * rendered as text. It never combines, compares or infers anything about a
- * marking. It is a decision aid and never in the author's way: an unreachable
- * runtime is shown as "Not checked" (the last matches stay on screen, marked as
- * not current, with a way to check again). An answer the runtime refused is
- * shown as "Not recorded". An answer the runtime never acknowledged is "Not
- * confirmed": it stands here, and it may or may not have been recorded. The
- * host keeps working in every case. Every wait is bounded, and an answer that
- * arrives after a newer request is dropped.
+ * The component holds no marking logic and no guide vocabulary, and it writes
+ * nothing into the document: the host applies what the runtime's write set
+ * says. Every marking, label, rule term, citation and edit it shows is the
+ * runtime's answer, shown as text. It never combines, compares or infers
+ * anything about a marking. It is a decision aid and never in the author's way:
+ * an unreachable runtime is shown as "Not checked" (the last matches stay on
+ * screen, marked as not current, with a way to check again). An answer the
+ * runtime refused is shown as "Not recorded". An answer the runtime never
+ * acknowledged is "Not confirmed": it stands here, and it may or may not have
+ * been recorded. The host keeps working in every case. Every wait is bounded,
+ * and an answer that arrives after a newer request is dropped.
  *
  * Markup declares the rest. `text` names the element holding the document,
  * `actorId` and `actorName` the person the host identified, `documentDate` the
@@ -47,16 +47,15 @@ import {
     type GuideDecisionRecord,
     type GuideUnitEvaluation,
     type DocumentGuideAssessment,
-    type ProposedMarking,
-    type ProposedWholeMarking,
     type GuideDuration,
     type GuideFindingDetermination,
     type GuideNomination,
     type GuideStructuralView,
     type GuideSummary,
+    type GuideWriteSet,
     type MaybePromise,
-    type RenderedSurface,
     type RuleReference,
+    type ValidationError,
 } from '@ezclassify/types';
 import {
     ReadOnlyComponentBase,
@@ -159,25 +158,18 @@ export interface GuideDecisionEventDetail {
     /** The runtime's record of the answer, when it made one. */
     record?: GuideDecisionRecord;
     /**
-     * The scope id of the unit the answered match writes to: `document`, or the
-     * part or unmarked span holding the match. Scope ids are the runtime's
-     * names for the units of this one audit. They are not stable across audits,
-     * so find the unit's place in your own document now and keep your own
-     * record of what you wrote there.
+     * The scope id of the unit the answered match belongs to: `document`, or
+     * the part or unmarked span holding the match. Scope ids are the runtime's
+     * names for the units of this one audit and are not stable across audits.
      */
     scopeId: string;
     /**
-     * The runtime's proposal for that unit with the answer applied. Write its
-     * `rendered` when `status` is `raised`, and nothing otherwise. Null when
-     * the runtime proposed none, and when `report` is null.
+     * What to write with the answer applied: `report.guideAssessment.writes`.
+     * Apply every edit when `writable` is true and none when it is false; see
+     * {@link GuideCompilationEventDetail}. Null when no finding is accepted, and
+     * when `report` is null.
      */
-    proposal: ProposedMarking | null;
-    /**
-     * The runtime's proposal for the whole, with every other surface it writes,
-     * with the answer applied. Written as `proposal` is. Null when the runtime
-     * proposed none, and when `report` is null.
-     */
-    proposedWhole: ProposedWholeMarking | null;
+    writes: GuideWriteSet | null;
     /**
      * The audit with the answer applied. Null when the runtime gave none (it
      * did not answer the decision and no preview had audited the answer) and
@@ -227,38 +219,39 @@ export interface GuideDecisionsEventDetail {
 }
 
 /**
- * What `ezclassify:guide-compilation` carries. It fires whenever what the host
- * should write changes, from any cause: an answer given, changed or dropped
- * because its passage was edited away, computed rules changing, the text
- * changing, or nothing being determined any more. It does not repeat an
- * unchanged result.
+ * What `ezclassify:guide-compilation` carries. It fires once for each audit
+ * whose write set or computed rules differ from the last ones reported, or that
+ * was taken of a different document, whatever changed it: an answer given,
+ * changed or dropped because its passage was edited away, computed rules
+ * changing, the text changing, or nothing being determined any more.
  *
- * The host writes what the runtime proposes and computes nothing. In `report`:
+ * The host applies what the runtime's write set says and computes nothing:
  *
- * - `guideAssessment.proposedWhole` is the proposal for the whole. Write its
- *   `rendered` when its `status` is `raised`. Write each of its `surfaces`
- *   whose `valid` is true from its `assertions` when its `status` is `raised`
- *   or `unchanged`.
- * - Each `guideAssessment.evaluation.units[].proposed` is the proposal for one
- *   unit, found by `scopeId` in `parts` and `unmarkedSpans`. Write its
- *   `rendered` when its `status` is `raised`.
- * - Write nothing for a proposal with any other status. `needs-review` and
- *   `not-combined` ask the author to settle the marking, and the runtime's
- *   `errors` say why.
+ * - When `writes.writable` is true, apply every edit. Before applying, check that
+ *   the document still holds each edit's `replaces` at its `target`; if it does
+ *   not, the set is stale: write nothing and wait for the next one. An edit
+ *   with a null `target` writes a scope the host keeps outside the text.
+ *   `applyGuideWrites` does this for a document held as one string.
+ * - When `writes.writable` is false, apply no edit. `writes.refused` says, by
+ *   scope, what could not be written safely and why.
  *
- * Track what you wrote by your own units, such as the paragraph or field you
- * wrote into, and never by scope id: writing a mark into an unmarked span makes
- * it a part and renumbers the parts after it, so the next audit names the same
- * unit differently. When a proposal goes away, take back only what you wrote
- * there yourself, and only where it still holds what you wrote.
+ * Keep a record of each edit you applied against your own handle for the place
+ * you wrote, such as the paragraph or field, never against a scope id or an
+ * offset: what it held before and what you wrote. When a later set no longer
+ * writes a place you wrote, restore what it held before, and only where it
+ * still holds exactly what you wrote. Never touch the author's own edits.
  */
 export interface GuideCompilationEventDetail {
     /** The computed rules the confirmed answers activate now. */
     computedRules: GuideComputedRule[];
     /**
-     * The audit that carries the proposals to write. Null when nothing is
-     * determined: the host takes back what it wrote from this component, as
-     * above. `computedRules` is then empty.
+     * What to write: `report.guideAssessment.writes`. Null when no finding is
+     * accepted: take back what you wrote, as above.
+     */
+    writes: GuideWriteSet | null;
+    /**
+     * The audit the write set came from. Null when nothing is determined.
+     * `computedRules` is then empty.
      */
     report: DocumentAuditReport | null;
 }
@@ -289,47 +282,41 @@ interface FindingsMarkup {
     decisions: GuideStoredDecision[];
 }
 
-/** What the runtime proposes for one marking, with its errors as text. */
-interface ProposalView {
-    status: ProposedMarking['status'];
-    rendered: string;
-    messages: string[];
-}
-
 /**
- * What the accepted guidance requires of one marking, and what the runtime
- * proposes to write there.
+ * One scope as a preview or an answered card shows it: what the accepted
+ * guidance requires of it, what the write set writes there, or why it could not
+ * be written.
  */
-interface PreviewRequirement {
+interface ScopeRow {
+    scopeId: string;
     label: string;
     /**
-     * The minimum the runtime determined; absent when it computed none. An
-     * empty string is a requirement of its own: the guidance states nothing on
-     * this marking's surface and nothing is required of the marking.
+     * The minimum the runtime determined; absent when the row is not about a
+     * requirement. An empty string is a requirement of its own: the guidance
+     * states nothing on this marking's own text.
      */
     required?: string;
     /** What the row says when `required` is empty. */
     nothing?: string;
-    /** The runtime's proposal; absent when it made none. */
-    proposal?: ProposalView;
-    /** What the row says in place of a proposal the runtime did not make. */
-    absent?: string;
+    /** The texts the write set writes to this scope, each as given. */
+    written: string[];
+    /** The runtime's reasons, when the write set refused this scope. */
+    refused?: string[];
 }
 
 /**
- * What a preview shows: what the guidance requires of the part and the whole
- * and what would be written there, then the other facts that would be written.
+ * What the write set does, as one statement: writes its edits, changes nothing,
+ * adds to the record and changes no marking, or writes nothing because a scope
+ * was refused. `none` when the audit carries no write set.
  */
+type WriteState = 'written' | 'unchanged' | 'record-only' | 'refused' | 'none';
+
+/** What a preview or an answered card shows. */
 interface PreviewModel {
-    changes: PreviewRequirement[];
-    surfaces: {
-        label: string;
-        rendered: string;
-        /** The runtime could not settle the surface: it is not written. */
-        review: boolean;
-        problems: string[];
-    }[];
-    basis: string[];
+    rows: ScopeRow[];
+    state: WriteState;
+    /** What a `none` state says, from where the guide check stands. */
+    none?: string;
     limits: string[];
 }
 
@@ -509,36 +496,60 @@ function compilationKey(entry: GuideComputedRule): string {
 }
 
 /**
- * What a host would write from an audit: each proposal's status and text, the
- * surfaces of the whole with their facts and whether each stands, and the
- * computed rules. Two audits with the same key ask the host to write the same
- * thing, so a proposal that changes status is reported like one that changes
- * text.
+ * What a host is asked to write from an audit: the document the audit was taken
+ * of, its write set and its computed rules. The write set's targets are offsets
+ * into that document, so the same set for different text is a different
+ * request. Empty when there is nothing to write or take back.
  */
-function proposalKey(assessment: DocumentGuideAssessment | null): string {
-    if (!assessment?.determinedRequiredWhole) return '';
-    const proposal = (p: ProposedMarking | null) =>
-        p ? [p.status, p.rendered, p.errors.map((e) => e.message)] : null;
-    const whole = assessment.proposedWhole;
+function writeKey(report: DocumentAuditReport | null): string {
+    const assessment = report?.guideAssessment;
+    if (
+        !report ||
+        (!assessment?.determinedRequiredWhole && !assessment?.writes)
+    )
+        return '';
     return JSON.stringify([
-        whole
-            ? [
-                  proposal(whole),
-                  whole.surfaces.map((surface) => [
-                      surface.scopeId,
-                      surface.rendered,
-                      surface.valid,
-                      surface.assertions,
-                      surface.errors.map((error) => error.message),
-                  ]),
-              ]
-            : null,
-        (assessment.evaluation?.units ?? []).map((unit) => [
-            unit.scopeId,
-            proposal(unit.proposed),
-        ]),
-        assessment.determinedRequiredWhole.computedRules.map(compilationKey),
+        report.documentDigest,
+        assessment.writes ?? null,
+        (assessment.determinedRequiredWhole?.computedRules ?? []).map(
+            compilationKey,
+        ),
     ]);
+}
+
+/**
+ * The scope ids an audit gives for record surfaces: the other outputs of the
+ * whole and of each unit.
+ */
+function surfaceScopes(report: DocumentAuditReport): Map<string, string> {
+    const assessment = report.guideAssessment;
+    const surfaces = new Map<string, string>();
+    const results = [
+        assessment?.determinedRequiredWhole,
+        ...(assessment?.evaluation?.units ?? []).map((unit) => unit.determined),
+    ];
+    for (const result of results)
+        for (const surface of result?.surfaces ?? [])
+            if (!surfaces.has(surface.scopeId))
+                surfaces.set(surface.scopeId, surface.label);
+    return surfaces;
+}
+
+/**
+ * What a write set does, read from the set and the scope ids the audit gives: a
+ * writable set whose edits all write record surfaces adds to the record and
+ * changes no marking.
+ */
+function writeStateOf(
+    writes: GuideWriteSet | null,
+    surfaces: ReadonlyMap<string, string>,
+): WriteState {
+    if (!writes) return 'none';
+    if (!writes.writable) return 'refused';
+    if (writes.edits.length === 0) return 'unchanged';
+    return writes.edits.every((edit) => surfaces.has(edit.scopeId))
+        ? 'record-only'
+        : 'written';
 }
 
 /** Where a guide audit stands, as the runtime's status and counts say. */
@@ -674,6 +685,11 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private coveredOpen = false;
     /** Rules whose answer was refused because the text had changed. */
     private changedRules: RuleReference[] = [];
+    /**
+     * The finding answered last. Its card says what the write set does; the
+     * other answered cards say only how they were answered.
+     */
+    private outcomeFinding: string | null = null;
 
     /**
      * Monotonic ticket for the audit in flight. Two audits can answer out of
@@ -1041,20 +1057,22 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * Tell the host what the guidance determines whenever that result changes,
-     * whatever changed it, so it writes the result or takes back what it wrote
-     * when nothing is determined any more. An unchanged result is not repeated,
-     * and nothing is reported before anything was determined. Nothing is asked
-     * of the author.
+     * Tell the host what to write whenever the write set, the computed rules or
+     * the document they were computed for change, whatever changed them, so it
+     * applies the set or takes back what it wrote when nothing is accepted any
+     * more. An unchanged result for the same document is not repeated, and
+     * nothing is reported before anything was determined. Nothing is asked of
+     * the author.
      */
     private reportCompilation(): void {
         const assessment = this.report?.guideAssessment ?? null;
-        const key = proposalKey(assessment);
+        const key = writeKey(this.report);
         if (key === this.reportedCompilation) return;
         this.reportedCompilation = key;
         this.emit<GuideCompilationEventDetail>('ezclassify:guide-compilation', {
             computedRules: this.computedRules(),
-            report: assessment?.determinedRequiredWhole ? this.report : null,
+            writes: assessment?.writes ?? null,
+            report: key === '' ? null : this.report,
         });
     }
 
@@ -1375,36 +1393,58 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * What the confirmed answers determine that the runtime did not propose to
-     * write: the whole when it needs review or could not be combined with the
-     * marking as written, and each of its surfaces that needs review, with the
-     * runtime's reasons.
+     * The scopes the write set refused, with the runtime's reasons, when no
+     * answered card already says so: a set that is not writable writes nothing,
+     * and the author settles each of these.
      */
     private reviewItems(): { label: string; reasons: string[] }[] {
-        const assessment = this.report?.guideAssessment;
-        const proposed = assessment?.proposedWhole;
-        if (!assessment?.determinedRequiredWhole || !proposed) return [];
-        const items = proposed.surfaces
-            .filter((surface) => !surface.valid)
-            .map((surface) => ({
-                label: surface.label,
-                reasons: surface.errors.map((error) => error.message),
-            }));
-        if (
-            proposed.status === 'needs-review' ||
-            proposed.status === 'not-combined'
-        )
-            items.unshift({
-                label: this.wholeLabel(),
-                reasons: proposed.errors.map((error) => error.message),
-            });
-        return items;
+        const report = this.report;
+        const writes = report?.guideAssessment?.writes;
+        if (!report || !writes || writes.writable) return [];
+        if (this.outcomeShown()) return [];
+        return writes.refused.map((refusal) => ({
+            label: this.scopeLabel(report, refusal.scopeId, null),
+            reasons: refusal.errors.map((error) => error.message),
+        }));
     }
 
-    private wholeLabel(): string {
-        return fill(t('findings.previewWhole'), {
-            whole: roleNoun(this.report!.vocabulary, 'whole'),
-        });
+    /** Whether an answered card on screen says what the write set does. */
+    private outcomeShown(): boolean {
+        const finding = this.outcomeFinding;
+        if (finding === null || !this.decisions.has(finding)) return false;
+        if (this.cards.get(finding)?.reopened) return false;
+        return this.nominations().some(
+            (n) => n.findingId === finding && !this.quiet(n),
+        );
+    }
+
+    /**
+     * The name a scope is shown under, from what the audit says of the scope
+     * id: the whole, the part the match is in, another part, or a record
+     * surface by its label.
+     */
+    private scopeLabel(
+        report: DocumentAuditReport,
+        scopeId: string,
+        nomination: GuideNomination | null,
+    ): string {
+        if (scopeId === WHOLE_SCOPE)
+            return fill(t('findings.previewWhole'), {
+                whole: roleNoun(report.vocabulary, 'whole'),
+            });
+        const part = roleNoun(report.vocabulary, 'part');
+        if (nomination && scopeId === nomination.scopeId)
+            return fill(t('findings.previewPart'), { part });
+        const surface = surfaceScopes(report).get(scopeId);
+        if (surface !== undefined) return surface;
+        const units = [
+            ...(report.guideAssessment?.evaluation?.units ?? []),
+            ...report.parts,
+            ...report.unmarkedSpans,
+        ];
+        if (units.some((unit) => unit.scopeId === scopeId))
+            return fill(t('findings.otherPart'), { part });
+        return t('findings.otherScope');
     }
 
     /**
@@ -1431,7 +1471,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
             label.className = `${ROOT_CLASS}__review-label`;
             label.textContent = item.label;
             entry.appendChild(label);
-            this.appendReasons(entry, item.reasons);
+            this.appendRefusal(entry, item.reasons);
             el.appendChild(entry);
         }
         return el;
@@ -1784,9 +1824,9 @@ export class GuideFindings extends ReadOnlyComponentBase {
             if (detail) record.append(` ${t(detail)}`);
             body.appendChild(record);
         }
-        if (decision.decision === 'accepted') {
+        if (finding === this.outcomeFinding) {
             const outcome = this.outcomeOf(nomination);
-            if (outcome && outcome.changes.length > 0) {
+            if (outcome) {
                 const wrap = document.createElement('div');
                 wrap.className = `${ROOT_CLASS}__outcome`;
                 wrap.appendChild(this.changesNode(outcome));
@@ -1835,16 +1875,15 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * What accepting `nomination` would write, as the audit with the finding
-     * accepted proposes it: for the unit the match writes to and for the whole,
-     * the minimum the guidance requires and the runtime's proposal, then the
-     * other surfaces and the basis the proposal carries.
+     * What accepting `nomination` would write, from the audit with the finding
+     * accepted: what the guidance requires of the unit the match is in and of
+     * the whole, then what the write set does there and anywhere else.
      */
     private previewOf(
         nomination: GuideNomination,
         accepted: DocumentAuditReport,
     ): PreviewModel {
-        const model = this.modelOf(accepted, nomination);
+        const model = this.modelOf(accepted, nomination, true);
         // A limit the panel already states for the current audit is not
         // repeated inside the preview.
         const stated = new Set(this.guideLimits());
@@ -1853,48 +1892,89 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * What an answer wrote, shown on its card once given: the same rows the
-     * preview showed, for the one marking the answer writes to, from the audit
-     * the answer led to.
+     * What the write set of the current audit does, shown on the card answered
+     * last: the write set alone, scope by scope. Null when the audit carries no
+     * write set, as when no finding is accepted.
      */
     private outcomeOf(nomination: GuideNomination): PreviewModel | null {
         const report = this.report;
-        if (!report?.guideAssessment?.determinedRequiredWhole) return null;
-        const model = this.modelOf(report, nomination);
-        model.surfaces = [];
-        model.basis = [];
+        if (!report?.guideAssessment?.writes) return null;
+        const model = this.modelOf(report, nomination, false);
         model.limits = [];
         return model;
     }
 
     /**
-     * The rows, surfaces, basis and limits an audit carries for a match. The
-     * rows are the unit the match writes to (when it is not the whole) and the
-     * whole. Nothing here compares or combines markings: every text is a field
-     * of the audit.
+     * The rows, write state and limits an audit carries for a match. With
+     * `requirements`, the rows open with the minimum the guidance requires of
+     * the unit the match is in (when it is not the whole) and of the whole. The
+     * write set's edits and refusals then go on the row of their scope. Nothing
+     * here reads, compares or combines markings: every text is a field of the
+     * audit, shown as given.
      */
     private modelOf(
         audit: DocumentAuditReport,
         nomination: GuideNomination,
+        requirements: boolean,
     ): PreviewModel {
         const assessment = audit.guideAssessment ?? null;
-        const determined = assessment?.determinedRequiredWhole ?? null;
-        const proposedWhole = assessment?.proposedWhole ?? null;
+        const writes = assessment?.writes ?? null;
+        const state = writeStateOf(writes, surfaceScopes(audit));
         const model: PreviewModel = {
-            changes: [],
-            surfaces: [],
-            basis: [],
+            rows: [],
+            state,
             limits: audit.limitations
                 .filter(
                     (limit: AssessmentLimitation) => limit.scope === 'guide',
                 )
                 .map((limit) => limit.reason),
         };
+        if (state === 'none') {
+            const standing = standingOf(assessment);
+            model.none =
+                standing === 'matches' || standing === 'no-findings'
+                    ? t('findings.noWrites')
+                    : t(STANDING_TEXT[standing]);
+        }
+        const rowFor = (scopeId: string): ScopeRow => {
+            let row = model.rows.find((r) => r.scopeId === scopeId);
+            if (!row) {
+                row = {
+                    scopeId,
+                    label: this.scopeLabel(audit, scopeId, nomination),
+                    written: [],
+                };
+                model.rows.push(row);
+            }
+            return row;
+        };
+
+        if (requirements) {
+            if (nomination.scopeId !== WHOLE_SCOPE) {
+                const required = this.unitOf(nomination, audit)?.determined
+                    ?.rendered;
+                if (required !== undefined) {
+                    const row = rowFor(nomination.scopeId);
+                    row.required = required;
+                    row.nothing = fill(t('findings.requiresNothingPart'), {
+                        part: roleNoun(audit.vocabulary, 'part'),
+                    });
+                }
+            }
+            const whole = assessment?.determinedRequiredWhole?.rendered;
+            if (whole !== undefined) {
+                const row = rowFor(WHOLE_SCOPE);
+                row.required = whole;
+                row.nothing = fill(t('findings.requiresNothingWhole'), {
+                    whole: roleNoun(audit.vocabulary, 'whole'),
+                });
+            }
+        }
+
         // A message already on the card is stated once, wherever it comes
-        // first: the runtime reports the same constraint on the whole and on
-        // each surface it reaches.
+        // first: the runtime can report one constraint against several scopes.
         const stated = new Set<string>();
-        const unstated = (errors: RenderedSurface['errors']): string[] =>
+        const unstated = (errors: readonly ValidationError[]): string[] =>
             errors
                 .filter((error) => {
                     const key = `${error.constraintId}\u0000${error.message}`;
@@ -1903,61 +1983,23 @@ export class GuideFindings extends ReadOnlyComponentBase {
                     return true;
                 })
                 .map((error) => error.message);
-        const view = (proposal: ProposedMarking | null) =>
-            proposal
-                ? {
-                      status: proposal.status,
-                      rendered: proposal.rendered,
-                      messages: unstated(proposal.errors),
-                  }
-                : undefined;
-        const absent = (noun: string): string => {
-            const standing = standingOf(assessment);
-            return standing === 'matches' || standing === 'no-findings'
-                ? fill(t('findings.noProposal'), { unit: noun })
-                : t(STANDING_TEXT[standing]);
-        };
-
-        const unit =
-            nomination.scopeId === WHOLE_SCOPE
-                ? undefined
-                : this.unitOf(nomination, audit);
-        if (nomination.scopeId !== WHOLE_SCOPE) {
-            const part = roleNoun(audit.vocabulary, 'part');
-            model.changes.push({
-                label: fill(t('findings.previewPart'), { part }),
-                required: unit?.determined?.rendered,
-                nothing: fill(t('findings.requiresNothingPart'), { part }),
-                proposal: view(unit?.proposed ?? null),
-                absent: absent(part),
-            });
+        if (writes?.writable) {
+            for (const edit of writes.edits) {
+                const row = rowFor(edit.scopeId);
+                // One text for each place it stands, such as each occurrence
+                // of the whole, is shown once.
+                if (!row.written.includes(edit.text))
+                    row.written.push(edit.text);
+            }
+        } else if (writes) {
+            for (const refusal of writes.refused) {
+                const row = rowFor(refusal.scopeId);
+                row.refused = [
+                    ...(row.refused ?? []),
+                    ...unstated(refusal.errors),
+                ];
+            }
         }
-        if (nomination.scopeId === WHOLE_SCOPE || determined || proposedWhole) {
-            const whole = roleNoun(audit.vocabulary, 'whole');
-            model.changes.push({
-                label: fill(t('findings.previewWhole'), { whole }),
-                required: determined?.rendered,
-                nothing: fill(t('findings.requiresNothingWhole'), { whole }),
-                proposal: view(proposedWhole),
-                absent: absent(whole),
-            });
-        }
-        // The surfaces the whole's proposal writes. One that stands states
-        // the citations it carries (`statedOn`), so the basis lists only the
-        // citations no standing surface states.
-        const surfaces = proposedWhole?.surfaces ?? determined?.surfaces ?? [];
-        model.surfaces = surfaces.map((surface: RenderedSurface) => ({
-            label: surface.label,
-            rendered: surface.rendered,
-            review: !surface.valid,
-            problems: surface.valid ? [] : unstated(surface.errors),
-        }));
-        const standing = new Set(
-            surfaces.filter((s) => s.valid).map((s) => s.scopeId),
-        );
-        model.basis = (determined?.basis ?? [])
-            .filter((basis) => !basis.statedOn.some((id) => standing.has(id)))
-            .map((basis) => basis.citation);
         return model;
     }
 
@@ -1972,74 +2014,93 @@ export class GuideFindings extends ReadOnlyComponentBase {
         return wrap;
     }
 
-    /** The rows of a model as a description list. */
+    /**
+     * A model as description lists: the scopes in order, or, when the write set
+     * needs a statement of its own, the scopes the guidance only sets a minimum
+     * for, then the statement, then the scopes it writes or refused. The limits
+     * come last.
+     */
     private changesNode(model: PreviewModel): HTMLElement {
-        const list = document.createElement('dl');
-        list.className = `${ROOT_CLASS}__changes`;
-        const row = (label: string): HTMLElement => {
+        const wrap = document.createElement('div');
+        wrap.className = `${ROOT_CLASS}__writes-body`;
+        wrap.dataset.state = model.state;
+        const list = (): HTMLDListElement => {
+            const dl = document.createElement('dl');
+            dl.className = `${ROOT_CLASS}__changes`;
+            return dl;
+        };
+        const row = (into: HTMLElement, label: string): HTMLElement => {
             const entry = document.createElement('div');
             entry.className = `${ROOT_CLASS}__change`;
             const term = document.createElement('dt');
             term.textContent = label;
             const detail = document.createElement('dd');
             entry.append(term, detail);
-            list.appendChild(entry);
+            into.appendChild(entry);
             return detail;
         };
-        const marking = (text: string, className: string) => {
-            const span = document.createElement('span');
-            span.className = `${ROOT_CLASS}__marking ${ROOT_CLASS}__marking--${className}`;
-            setMarkingText(span, text);
-            return span;
-        };
-
-        for (const change of model.changes) {
-            const detail = row(change.label);
-            if (change.required !== undefined) {
+        const fillRow = (detail: HTMLElement, scope: ScopeRow): void => {
+            if (scope.required !== undefined) {
                 const line = document.createElement('div');
                 line.className = `${ROOT_CLASS}__requires`;
-                if (change.required === '') {
-                    line.append(change.nothing ?? '');
+                if (scope.required === '') {
+                    line.append(scope.nothing ?? '');
                 } else {
-                    line.append(
-                        `${t('findings.requiresAtLeast')} `,
-                        marking(change.required, 'required'),
-                    );
+                    const marking = document.createElement('span');
+                    marking.className = `${ROOT_CLASS}__marking ${ROOT_CLASS}__marking--required`;
+                    setMarkingText(marking, scope.required);
+                    line.append(`${t('findings.requiresAtLeast')} `, marking);
                 }
                 detail.appendChild(line);
             }
-            this.appendProposal(detail, change, marking);
-        }
-        for (const surface of model.surfaces) {
-            if (surface.review) continue;
-            const detail = row(
-                fill(t('findings.added'), { label: surface.label }),
-            );
-            detail.appendChild(marking(surface.rendered, 'surface'));
-        }
-        for (const surface of model.surfaces) {
-            if (!surface.review) continue;
-            const detail = row(
-                fill(t('findings.review'), { label: surface.label }),
-            );
-            detail.parentElement?.classList.add(
-                `${ROOT_CLASS}__change--review`,
-            );
-            this.appendReasons(detail, surface.problems);
-        }
-        if (model.basis.length > 0) {
-            const detail = row(t('findings.basis'));
-            const items = document.createElement('ul');
-            items.className = `${ROOT_CLASS}__basis`;
-            for (const citation of model.basis) {
-                const item = document.createElement('li');
-                item.textContent = citation;
-                items.appendChild(item);
+            for (const text of scope.written) {
+                const line = document.createElement('div');
+                line.className = `${ROOT_CLASS}__write`;
+                const written = document.createElement('span');
+                written.className = `${ROOT_CLASS}__marking ${ROOT_CLASS}__marking--written`;
+                // The edit's text exactly as the runtime gave it.
+                written.textContent = text;
+                line.append(`${t('findings.willRead')} `, written);
+                detail.appendChild(line);
             }
-            detail.appendChild(items);
+            if (scope.refused) {
+                detail.parentElement?.classList.add(
+                    `${ROOT_CLASS}__change--review`,
+                );
+                this.appendRefusal(detail, scope.refused);
+            }
+        };
+        const lead = {
+            'written': null,
+            'unchanged': t('findings.writesNothing'),
+            'record-only': t('findings.writesRecordOnly'),
+            'refused': t('findings.writesRefused'),
+            'none': model.none ?? null,
+        }[model.state];
+        // With a statement, the scopes the guidance only sets a minimum for
+        // read before it and the scopes it is about after it.
+        const writes = (scope: ScopeRow) =>
+            lead === null ||
+            scope.written.length > 0 ||
+            scope.refused !== undefined;
+
+        const head = list();
+        for (const scope of model.rows.filter((r) => !writes(r)))
+            fillRow(row(head, scope.label), scope);
+        if (head.children.length > 0) wrap.appendChild(head);
+
+        if (lead !== null) {
+            const line = document.createElement('p');
+            line.className = `${ROOT_CLASS}__writes`;
+            line.dataset.state = model.state;
+            line.textContent = lead;
+            wrap.appendChild(line);
         }
+
+        const body = list();
+        for (const scope of model.rows.filter(writes))
+            fillRow(row(body, scope.label), scope);
         if (model.limits.length > 0) {
-            const detail = row(t('findings.limits'));
             const items = document.createElement('ul');
             items.className = `${ROOT_CLASS}__limits`;
             for (const reason of model.limits) {
@@ -2047,88 +2108,20 @@ export class GuideFindings extends ReadOnlyComponentBase {
                 item.textContent = reason;
                 items.appendChild(item);
             }
-            detail.appendChild(items);
+            row(body, t('findings.limits')).appendChild(items);
         }
-        return list;
+        if (body.children.length > 0) wrap.appendChild(body);
+        return wrap;
     }
 
     /**
-     * Say what the runtime proposes for one marking, by its status: what will
-     * be written, that nothing changes, or why nothing is written.
+     * Say that a scope could not be written safely and that the author settles
+     * it. The runtime's reasons follow in a collapsed disclosure, as written.
      */
-    private appendProposal(
-        detail: HTMLElement,
-        change: PreviewRequirement,
-        marking: (text: string, className: string) => HTMLElement,
-    ): void {
-        const line = document.createElement('div');
-        line.className = `${ROOT_CLASS}__proposal`;
-        const proposal = change.proposal;
-        if (!proposal) {
-            line.dataset.status = 'absent';
-            line.textContent = change.absent ?? '';
-            detail.appendChild(line);
-            return;
-        }
-        line.dataset.status = proposal.status;
-        switch (proposal.status) {
-            case 'raised':
-                line.append(
-                    `${t('findings.becomes')} `,
-                    marking(proposal.rendered, 'proposed'),
-                );
-                break;
-            case 'unchanged':
-                line.textContent = t('findings.alreadyCovers');
-                break;
-            case 'needs-review':
-                detail.parentElement?.classList.add(
-                    `${ROOT_CLASS}__change--review`,
-                );
-                this.appendCheckReport(
-                    line,
-                    t('findings.proposalReview'),
-                    proposal.messages,
-                );
-                break;
-            case 'not-combined':
-                detail.parentElement?.classList.add(
-                    `${ROOT_CLASS}__change--review`,
-                );
-                line.textContent = t('findings.notCombined');
-                break;
-        }
-        detail.appendChild(line);
-    }
-
-    /**
-     * Say that a result is not added and that the author sets it. The runtime's
-     * reasons are engine diagnostics: they sit in a collapsed disclosure,
-     * stated as written. Nothing of the result itself is shown, so it cannot be
-     * read as written.
-     */
-    private appendReasons(parent: HTMLElement, reasons: string[]): void {
+    private appendRefusal(parent: HTMLElement, reasons: string[]): void {
         const wrap = document.createElement('div');
         wrap.className = `${ROOT_CLASS}__reasons`;
-        const lead = document.createElement('span');
-        lead.textContent = t('findings.notAdded');
-        wrap.appendChild(lead);
-        this.appendReport(wrap, t('findings.setYourself'), reasons);
-        parent.appendChild(wrap);
-    }
-
-    /**
-     * Say plainly that the check found something the author settles. The
-     * runtime's messages follow in a collapsed disclosure, as written.
-     */
-    private appendCheckReport(
-        parent: HTMLElement,
-        sentence: string,
-        messages: string[],
-    ): void {
-        const wrap = document.createElement('div');
-        wrap.className = `${ROOT_CLASS}__reasons`;
-        this.appendReport(wrap, sentence, messages);
+        this.appendReport(wrap, t('findings.writeRefused'), reasons);
         parent.appendChild(wrap);
     }
 
@@ -2316,6 +2309,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
         card.reopened = false;
         card.notice = null;
         card.recording = recording;
+        this.outcomeFinding = finding;
 
         if (report && this.readText() === text) {
             this.adopt(report);
@@ -2355,11 +2349,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
                       : null,
             ...(record ? { record } : {}),
             scopeId: nomination.scopeId,
-            proposal:
-                assessment?.evaluation?.units.find(
-                    (unit) => unit.scopeId === nomination.scopeId,
-                )?.proposed ?? null,
-            proposedWhole: assessment?.proposedWhole ?? null,
+            writes: assessment?.writes ?? null,
             report,
         });
         return 'done';

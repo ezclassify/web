@@ -190,11 +190,16 @@
     color: var(--ez-color-muted);
 }
 
-.ez-guide-findings__proposal {
+.ez-guide-findings__write {
     margin-top: 0.125rem;
 }
 
-.ez-guide-findings__proposal[data-status='unchanged'] {
+.ez-guide-findings__writes {
+    margin: 0.375rem 0;
+}
+
+.ez-guide-findings__writes[data-state='unchanged'],
+.ez-guide-findings__writes[data-state='none'] {
     color: var(--ez-color-muted);
 }
 
@@ -231,15 +236,12 @@
     color: var(--ez-color-muted);
 }
 
-.ez-guide-findings__marking--surface {
-    display: block;
+/* An edit's text is shown exactly as given, its spacing and lines included. */
+.ez-guide-findings__marking--written {
     white-space: pre-wrap;
-    font-weight: 400;
 }
 
-.ez-guide-findings__basis,
-.ez-guide-findings__limits,
-.ez-guide-findings__problems ul {
+.ez-guide-findings__limits {
     margin: 0;
     padding-left: 1.125rem;
 }
@@ -275,12 +277,6 @@
 
 .ez-guide-findings__change--review dt {
     color: var(--ez-color-warning-text, var(--ez-color-warning, #b45309));
-}
-
-.ez-guide-findings__problems {
-    margin-top: 0.25rem;
-    color: var(--ez-color-error-text, var(--ez-color-error, #b91c1c));
-    font-size: calc(1em * 0.8125);
 }
 
 /* Limits of the audit, stated as plainly as a failed check. */

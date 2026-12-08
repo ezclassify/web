@@ -288,35 +288,34 @@ person answering:
     data-ezclassify-guide-findings-actor-name="J. Smith"></div>
 ```
 
-Each answer is confirmed after a preview of what the guidance requires, and is
-reported in `ezclassify:guide-decision`. Keep the `stored` answers from
+Each answer is confirmed after a preview of what the guidance requires and what
+the runtime would write, and is reported in `ezclassify:guide-decision`. Keep the `stored` answers from
 `ezclassify:guide-decisions` to reopen the same answers, and send its
 `decisions` to the runtime. The options and events
 are in [docs/attributes.md](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#declaring-guide-findings).
 
-The runtime proposes what to write and the panel computes nothing. A match the
+The panel computes nothing and writes nothing into the document. A match the
 author's marking already covers is listed quietly and never asked, with one
 optional action to cite the guide as a source.
 
-The proposals are in the audit the events carry, under
-`guideAssessment`. `proposedWhole` is the proposal for the whole, with every
-other surface the guidance writes, and each unit in
-`evaluation.units` has its own `proposed`. Write the `rendered` marking of a
-proposal whose `status` is `raised`, and write nothing for any other status:
-`unchanged` means the marking already covers the guidance, and `needs-review`
-and `not-combined` ask the author to settle the marking. Write each surface of
-`proposedWhole` whose `valid` is true from its `assertions`. Find a unit's place
-in your document from its `scopeId` in `parts` and `unmarkedSpans`, and keep
-your own record of what you wrote in each of your own units: writing a mark into
-an unmarked span renumbers the parts after it, so a scope id does not name the
-same unit in the next audit.
+The runtime decides what can be written safely and the host applies it. Both
+events carry `writes`, the audit's write set for every accepted answer. When
+`writes.writable` is true, apply every edit: each names the byte range of the
+submitted text it replaces (`target`), what is there now (`replaces`) and the
+text to put in its place exactly as given (`text`). When it is false, apply
+none; `writes.refused` says which scopes could not be written and why. Before
+applying, check that the document still holds `replaces` at each `target`, and
+write nothing if it does not. `applyGuideWrites(text, writes)` does this for a
+document held as one string.
 
-Write from `ezclassify:guide-compilation`. It fires whenever the proposals
-change, and its `report` is null when nothing is determined any more: take back
-what you wrote from this component, only where the field still holds it.
-`ezclassify:guide-decision` reports each answer with the `scopeId` of the unit
-it writes to, the runtime's `proposal` for that unit and `proposedWhole`, so a
-host that answers from its own control can write the result at once.
+Write from `ezclassify:guide-compilation`. It fires for each new write set and
+for each new document a set was computed for, and its `writes` is null when no
+finding is accepted any more. Keep a record of what you wrote against your own
+handle for each place, such as the paragraph or field, and restore what it held
+before only where it still holds exactly what you wrote. `ezclassify:guide-decision`
+reports each answer with the `scopeId` of the unit the match is in and the
+write set of the audit it led to, so a host that answers from its own control
+can write the result at once.
 
 To answer from your own control, call
 `ui.answerFinding(panel, findingId, decision, note?)`. It follows the same path

@@ -140,25 +140,23 @@ export const defaultLocale = {
     'findings.previewPart': 'This {part}',
     'findings.previewWhole': 'The {whole}',
     'findings.requiresAtLeast': 'Requires at least',
-    'findings.becomes': 'Becomes',
-    'findings.alreadyCovers': 'Already covers it. Nothing is written.',
-    'findings.proposalReview':
-        'Needs your review. Nothing is written until you settle it.',
-    'findings.notCombined':
-        'Could not be combined with the marking as written. Mark it by hand.',
-    'findings.noProposal': 'The runtime proposed no marking for this {unit}.',
     'findings.requiresNothingWhole':
         'This guidance requires nothing of the {whole} marking.',
     'findings.requiresNothingPart':
         'This guidance requires nothing of this {part} marking.',
-    'findings.added': 'Added: {label}',
-    'findings.basis': 'Basis',
+    'findings.otherPart': 'Another {part}',
+    'findings.otherScope': 'Elsewhere in the document',
+    'findings.willRead': 'Will read',
+    'findings.writesNothing':
+        'Nothing changes. The document already states what the guidance requires.',
+    'findings.writesRecordOnly':
+        'The source is added to the record. No marking changes.',
+    'findings.writesRefused':
+        'Nothing is written. These could not be written safely:',
+    'findings.writeRefused': 'Could not be written safely. Settle it yourself.',
+    'findings.noWrites': 'The runtime gave nothing to write.',
     'findings.limits': 'Not completed',
-    'findings.review': 'Needs your review: {label}',
     'findings.reviewHeading': 'Needs your review',
-    'findings.notAdded': 'Not added until it is settled.',
-    'findings.setYourself':
-        'Your answers did not settle this. Set it yourself.',
     'findings.checkReported': 'What the check reported',
     'findings.compilation':
         'Because you confirmed {confirmed}, {applying} applies.',
