@@ -130,7 +130,6 @@ export const defaultLocale = {
     'findings.covered.other': '{count} matches your marking already covers',
     'findings.coveredBy': 'Already covered by this {unit}.',
     'findings.cite': 'Cite as source',
-    'findings.cited': 'Cited as a source.',
     'findings.ruleRef': '{term} {reference}',
     'findings.basisLine': 'Basis: {citations}',
     'findings.guidesSearched': 'Guides searched: ',

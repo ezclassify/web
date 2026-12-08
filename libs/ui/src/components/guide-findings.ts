@@ -1079,15 +1079,13 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
     /**
      * Whether a match is listed quietly: the runtime reports the author's
-     * marking as already covering it, and the author has not answered that it
-     * does not apply or asked to answer again.
+     * marking as already covering it and the author has not answered it. An
+     * answered match, accepted or rejected, is shown where it was answered
+     * whatever the runtime says of coverage, so its answer can always be
+     * changed to either choice.
      */
     private quiet(nomination: GuideNomination): boolean {
-        return (
-            nomination.covered &&
-            this.decisions.get(nomination.findingId)?.decision !== 'rejected' &&
-            this.cards.get(nomination.findingId)?.reopened !== true
-        );
+        return nomination.covered && !this.decisions.has(nomination.findingId);
     }
 
     /** The unit a match writes to, in the report that holds the match. */
@@ -1261,9 +1259,10 @@ export class GuideFindings extends ReadOnlyComponentBase {
     }
 
     /**
-     * The matches the author's marking already covers: collapsed, never asked
-     * and never counted as needing an answer. Each carries one optional action,
-     * to cite the guide as a source.
+     * The matches the author's marking already covers and the author has not
+     * answered: collapsed, never asked and never counted as needing an answer.
+     * Each carries one optional action, to cite the guide as a source. Once
+     * cited, a match is an answered one like any other.
      */
     private renderCovered(covered: readonly GuideNomination[]): HTMLElement {
         const el = document.createElement('details');
@@ -1291,8 +1290,6 @@ export class GuideFindings extends ReadOnlyComponentBase {
 
     private renderCoveredItem(nomination: GuideNomination): HTMLElement {
         const finding = nomination.findingId;
-        const card = this.card(finding);
-        const decision = this.decisions.get(finding);
         const el = document.createElement('section');
         el.className = `${ROOT_CLASS}__card ${ROOT_CLASS}__card--covered`;
         el.dataset.findingId = finding;
@@ -1321,30 +1318,21 @@ export class GuideFindings extends ReadOnlyComponentBase {
         });
         el.appendChild(by);
 
-        if (decision) {
-            const status = document.createElement('p');
-            status.className = `${ROOT_CLASS}__status`;
-            status.textContent = t('findings.cited');
-            el.appendChild(status);
-            el.appendChild(this.renderChange(finding, card));
-        } else {
-            const row = document.createElement('div');
-            row.className = `${ROOT_CLASS}__actions`;
-            const cite = document.createElement('button');
-            cite.type = 'button';
-            cite.className = `${ROOT_CLASS}__button`;
-            cite.dataset.focus = 'cite';
-            cite.textContent = t('findings.cite');
-            if (this.answering !== null)
-                cite.setAttribute('aria-disabled', 'true');
-            cite.addEventListener('click', () => {
-                if (cite.getAttribute('aria-disabled') === 'true') return;
-                this.pendingFocus = { key: 'cite', finding };
-                void this.submit(nomination, 'accepted');
-            });
-            row.appendChild(cite);
-            el.appendChild(row);
-        }
+        const row = document.createElement('div');
+        row.className = `${ROOT_CLASS}__actions`;
+        const cite = document.createElement('button');
+        cite.type = 'button';
+        cite.className = `${ROOT_CLASS}__button`;
+        cite.dataset.focus = 'cite';
+        cite.textContent = t('findings.cite');
+        if (this.answering !== null) cite.setAttribute('aria-disabled', 'true');
+        cite.addEventListener('click', () => {
+            if (cite.getAttribute('aria-disabled') === 'true') return;
+            this.pendingFocus = { key: 'cite', finding };
+            void this.submit(nomination, 'accepted');
+        });
+        row.appendChild(cite);
+        el.appendChild(row);
         return el;
     }
 

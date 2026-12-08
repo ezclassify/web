@@ -3226,26 +3226,91 @@ describe('GuideFindings', () => {
                 findingId: 'finding-covered',
                 decision: 'accepted',
             });
-            expect(
-                text('.ez-guide-findings__covered .ez-guide-findings__status'),
-            ).toBe('Cited as a source.');
             expect(container.querySelector('[data-focus="cite"]')).toBeNull();
         });
 
-        it('keeps a cited match quiet and out of the count, and lets the author change the answer', async () => {
+        it('shows a cited match as an answered one, outside the covered list and out of the count', async () => {
             await mount(runtime([coveredMatch()]));
             button('cite').click();
             await settle();
-            expect(list()).not.toBeNull();
+            expect(list()).toBeNull();
+            expect(card().dataset.state).toBe('answered');
+            expect(card().dataset.decision).toBe('accepted');
             expect(text('.ez-guide-findings__summary-lead')).toBe(
                 'Every match is answered or already covered.',
             );
+        });
+
+        it('lets the author withdraw a citation with the full choice on reopening', async () => {
+            const rt = runtime([coveredMatch()]);
+            await mount(rt);
+            button('cite').click();
+            await settle();
             button('change').click();
             await settle();
             expect(list()).toBeNull();
             expect(card().dataset.state).toBe('question');
+            expect(button('applies')).toBeTruthy();
+            expect(button('does-not-apply')).toBeTruthy();
             expect(text('.ez-guide-findings__summary-lead')).toBe(
                 '1 match not answered yet',
+            );
+            button('does-not-apply').click();
+            await settle();
+            expect(rt.decide.mock.calls.at(-1)![0].determination).toEqual({
+                findingId: 'finding-covered',
+                decision: 'rejected',
+            });
+            expect(card().dataset.decision).toBe('rejected');
+        });
+
+        it('keeps an accepted match answered, with both choices on reopening, when the report then says it is covered', async () => {
+            const rt = runtime([asked()]);
+            const decide = rt.decide.getMockImplementation()!;
+            rt.decide.mockImplementation(async (input) => {
+                const answered = await decide(input);
+                return {
+                    ...answered,
+                    result: {
+                        ...answered.result,
+                        report: auditReport({
+                            nominations: [{ ...asked(), covered: true }],
+                            decisions: [input.determination],
+                        }),
+                    },
+                };
+            });
+            await mount(rt);
+            button('applies').click();
+            await settle();
+            button('confirm').click();
+            await settle();
+            expect(list()).toBeNull();
+            expect(card().dataset.state).toBe('answered');
+            expect(card().dataset.decision).toBe('accepted');
+            button('change').click();
+            await settle();
+            expect(card().dataset.state).toBe('question');
+            expect(button('applies')).toBeTruthy();
+            expect(button('does-not-apply')).toBeTruthy();
+        });
+
+        it('counts only the undecided covered matches in the covered list', async () => {
+            const second = {
+                ...coveredMatch(),
+                findingId: 'finding-covered-2',
+                reference: '3.2',
+            };
+            await mount(runtime([coveredMatch(), second]), {
+                decisions: [
+                    { findingId: 'finding-covered', decision: 'accepted' },
+                ],
+            });
+            expect(list()!.querySelector('summary')!.textContent).toBe(
+                '1 match your marking already covers',
+            );
+            expect(list()!.querySelectorAll('[data-finding-id]')).toHaveLength(
+                1,
             );
         });
 
