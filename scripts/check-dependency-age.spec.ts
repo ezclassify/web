@@ -21,12 +21,13 @@ const guard = resolve(repositoryRoot, 'scripts/check-dependency-age.mjs');
 const DAY_MS = 86_400_000;
 const publishTimes: Record<string, Record<string, string>> = {};
 
-/** Advisories the stand-in OSV answers with, keyed `name@version`. */
-const advisories: Record<
-    string,
-    Array<{ id: string; withdrawn?: string }>
-> = {};
+/** Records the stand-in OSV answers a version query with, keyed `name@version`. */
+const advisories: Record<string, Array<Record<string, unknown>>> = {};
+/** Full records served by `GET /v1/vulns/{id}`. */
+const details: Record<string, unknown> = {};
 let advisoryMode: 'ok' | 'down' | 'malformed' = 'ok';
+/** When set, answers every query with this body instead of the table. */
+let queryOverride: ((pageToken?: string) => unknown) | null = null;
 
 let server: Server;
 let registry: string;
@@ -54,6 +55,11 @@ beforeAll(async () => {
                     package: { name: string; ecosystem: string };
                     page_token?: string;
                 };
+                if (queryOverride !== null) {
+                    res.writeHead(200, { 'content-type': 'application/json' });
+                    res.end(JSON.stringify(queryOverride(query.page_token)));
+                    return;
+                }
                 const all =
                     query.package.ecosystem === 'npm'
                         ? (advisories[
@@ -73,6 +79,16 @@ beforeAll(async () => {
                     }),
                 );
             });
+            return;
+        }
+        if (req.method === 'GET' && req.url?.startsWith('/v1/vulns/')) {
+            const id = decodeURIComponent(req.url.slice('/v1/vulns/'.length));
+            if (advisoryMode === 'down' || !(id in details)) {
+                res.writeHead(advisoryMode === 'down' ? 503 : 404).end('{}');
+                return;
+            }
+            res.writeHead(200, { 'content-type': 'application/json' });
+            res.end(JSON.stringify(details[id]));
             return;
         }
         const name = decodeURIComponent((req.url ?? '/').slice(1));
@@ -400,77 +416,100 @@ describe('third-party dependency quarantine guard', () => {
     });
 
     describe('admission of a young version through the base lockfile', () => {
-        const oldIntegrity = 'sha512-old';
-        const newIntegrity = 'sha512-new';
+        const OLD = 'sha512-old';
+        const NEW = 'sha512-new';
+        type Event = { introduced: string } | { fixed: string };
+        type Lock = Record<string, unknown>;
 
         function entryFor(
             name: string,
             version: string,
             integrity: string,
-        ): Record<string, unknown> {
+            origin: string = registry,
+        ): Lock {
             return {
                 version,
                 integrity,
-                resolved: `${registry}/${name}/-/${name}-${version}.tgz`,
+                resolved: `${origin}/${name}/-/${name}-${version}.tgz`,
             };
         }
 
+        /** An OSV affected entry for `name` on npm with one SEMVER range. */
+        function affected(
+            name: string,
+            events: Event[],
+            extra: Record<string, unknown> = {},
+        ): Record<string, unknown> {
+            return {
+                package: { name, ecosystem: 'npm' },
+                ranges: [{ type: 'SEMVER', events }],
+                ...extra,
+            };
+        }
+
+        function advisory(
+            id: string,
+            entries: Array<Record<string, unknown>>,
+            extra: Record<string, unknown> = {},
+        ): Record<string, unknown> {
+            return { id, affected: entries, ...extra };
+        }
+
+        const git = (dir: string, ...args: string[]) =>
+            execFileSync(
+                'git',
+                [
+                    '-C',
+                    dir,
+                    '-c',
+                    'user.name=Test',
+                    '-c',
+                    'user.email=test@example.test',
+                    '-c',
+                    'commit.gpgsign=false',
+                    ...args,
+                ],
+                { encoding: 'utf8' },
+            ).trim();
+
+        const writeLock = (dir: string, entries: Lock | null) =>
+            writeFileSync(
+                resolve(dir, 'package-lock.json'),
+                JSON.stringify({
+                    name: 'fixture',
+                    lockfileVersion: 3,
+                    packages: {
+                        '': { name: 'fixture', version: '1.0.0' },
+                        ...(entries ?? {}),
+                    },
+                }),
+            );
+
         /**
          * A throwaway repository whose first commit holds `baseEntries` and
-         * whose second holds `headEntries`; the guard is told the first is the
-         * base. With `baseEntries` null, no lockfile exists at the base.
+         * whose second holds `headEntries`. With `baseEntries` null, the base
+         * has no lockfile at all.
          */
         function repository(
-            baseEntries: Record<string, unknown> | null,
-            headEntries: Record<string, unknown>,
-        ): { lockfile: string; base: string } {
+            baseEntries: Lock | null,
+            headEntries: Lock,
+        ): { dir: string; lockfile: string; base: string } {
             const dir = mkdtempSync(
                 resolve(tmpdir(), 'ezclassify-dependency-age-repo-'),
             );
-            mkdirSync(dir, { recursive: true });
-            const git = (...args: string[]) =>
-                execFileSync(
-                    'git',
-                    [
-                        '-C',
-                        dir,
-                        '-c',
-                        'user.name=Test',
-                        '-c',
-                        'user.email=test@example.test',
-                        '-c',
-                        'commit.gpgsign=false',
-                        ...args,
-                    ],
-                    { encoding: 'utf8' },
-                ).trim();
-            const lockfile = resolve(dir, 'package-lock.json');
-            const write = (entries: Record<string, unknown>) =>
-                writeFileSync(
-                    lockfile,
-                    JSON.stringify({
-                        name: 'fixture',
-                        lockfileVersion: 3,
-                        packages: {
-                            '': { name: 'fixture', version: '1.0.0' },
-                            ...entries,
-                        },
-                    }),
-                );
-            git('init', '-q');
+            git(dir, 'init', '-q');
             if (baseEntries === null) {
                 writeFileSync(resolve(dir, 'README'), 'base');
-                git('add', '.');
             } else {
-                write(baseEntries);
-                git('add', 'package-lock.json');
+                writeLock(dir, baseEntries);
             }
-            git('commit', '-q', '-m', 'base');
-            const base = git('rev-parse', 'HEAD');
-            write(headEntries);
-            git('add', '.');
-            git('commit', '-q', '-m', 'head', '--allow-empty');
-            return { lockfile, base };
+            git(dir, 'add', '.');
+            git(dir, 'commit', '-q', '-m', 'base');
+            const base = git(dir, 'rev-parse', 'HEAD');
+            writeLock(dir, headEntries);
+            git(dir, 'add', '.');
+            git(dir, 'commit', '-q', '--allow-empty', '-m', 'head');
+            return { dir, lockfile: resolve(dir, 'package-lock.json'), base };
         }
 
         function runAgainst(
@@ -486,6 +525,7 @@ describe('third-party dependency quarantine guard', () => {
 
         function reset(name: string): void {
             advisoryMode = 'ok';
+            queryOverride = null;
             for (const key of Object.keys(advisories))
                 if (key.startsWith(`${name}@`)) delete advisories[key];
             publishTimes[name] = {
@@ -494,185 +534,255 @@ describe('third-party dependency quarantine guard', () => {
             };
         }
 
-        it('admits a young version that replaces an affected one and is itself clean, reading every advisory page', async () => {
+        /** The ordinary replacement: 1.0.0 on the base, 1.0.1 at the head. */
+        function upgrade(name: string) {
+            return repository(
+                { [`node_modules/${name}`]: entryFor(name, '1.0.0', OLD) },
+                { [`node_modules/${name}`]: entryFor(name, '1.0.1', NEW) },
+            );
+        }
+
+        async function refused(name: string, plain = true) {
+            const result = await runAgainst(upgrade(name));
+            expect(result.status).toBe(1);
+            expect(result.output).toContain(`${name}@1.0.1`);
+            if (plain) {
+                expect(result.output).toContain(
+                    'published less than 7 day(s) ago',
+                );
+                expect(result.output).not.toContain('could not confirm');
+            }
+            return result;
+        }
+
+        const zeroTo = (fixed: string): Event[] => [
+            { introduced: '0' },
+            { fixed },
+        ];
+
+        it('admits a fix, completing a record without affected from its detail and reading every page', async () => {
             reset('fixed-lib');
             advisories['fixed-lib@1.0.0'] = [
-                { id: 'GHSA-aaaa' },
-                { id: 'GHSA-bbbb' },
+                advisory('GHSA-aaaa', [affected('fixed-lib', zeroTo('1.0.1'))]),
+                advisory('GHSA-bbbb', [affected('fixed-lib', zeroTo('1.0.1'))]),
                 { id: 'GHSA-cccc' },
             ];
-            const result = await runAgainst(
-                repository(
-                    {
-                        'node_modules/fixed-lib': entryFor(
-                            'fixed-lib',
-                            '1.0.0',
-                            oldIntegrity,
-                        ),
-                    },
-                    {
-                        'node_modules/fixed-lib': entryFor(
-                            'fixed-lib',
-                            '1.0.1',
-                            newIntegrity,
-                        ),
-                    },
-                ),
-            );
+            details['GHSA-cccc'] = advisory('GHSA-cccc', [
+                affected('fixed-lib', zeroTo('1.0.1')),
+            ]);
+            const result = await runAgainst(upgrade('fixed-lib'));
             expect(result.output).toContain(
-                'security fix: fixed-lib@1.0.1 replaces 1.0.0 and clears GHSA-aaaa, GHSA-bbbb, GHSA-cccc',
+                'security fix: fixed-lib@1.0.1 replaces 1.0.0; GHSA-aaaa fixed in 1.0.1, GHSA-bbbb fixed in 1.0.1, GHSA-cccc fixed in 1.0.1.',
             );
             expect(result.output).toContain('Admitted 1 security fix(es)');
             expect(result.status).toBe(0);
         });
 
-        it('refuses a young version whose predecessor has no advisory', async () => {
+        it('refuses a predecessor with no advisory', async () => {
             reset('quiet-lib');
-            const result = await runAgainst(
-                repository(
-                    {
-                        'node_modules/quiet-lib': entryFor(
-                            'quiet-lib',
-                            '1.0.0',
-                            oldIntegrity,
-                        ),
-                    },
-                    {
-                        'node_modules/quiet-lib': entryFor(
-                            'quiet-lib',
-                            '1.0.1',
-                            newIntegrity,
-                        ),
-                    },
-                ),
-            );
-            expect(result.status).toBe(1);
-            expect(result.output).toContain('quiet-lib@1.0.1');
-            expect(result.output).toContain('published less than 7 day(s) ago');
+            await refused('quiet-lib');
         });
 
-        it('refuses a young version that is still affected', async () => {
+        it('refuses a candidate that has an advisory of its own', async () => {
             reset('still-lib');
-            advisories['still-lib@1.0.0'] = [{ id: 'GHSA-old' }];
-            advisories['still-lib@1.0.1'] = [{ id: 'GHSA-still' }];
-            const result = await runAgainst(
-                repository(
-                    {
-                        'node_modules/still-lib': entryFor(
-                            'still-lib',
-                            '1.0.0',
-                            oldIntegrity,
-                        ),
-                    },
-                    {
-                        'node_modules/still-lib': entryFor(
-                            'still-lib',
-                            '1.0.1',
-                            newIntegrity,
-                        ),
-                    },
-                ),
-            );
-            expect(result.status).toBe(1);
-            expect(result.output).toContain('still-lib@1.0.1');
+            advisories['still-lib@1.0.0'] = [
+                advisory('GHSA-old', [affected('still-lib', zeroTo('1.0.1'))]),
+            ];
+            advisories['still-lib@1.0.1'] = [
+                advisory('GHSA-new', [affected('still-lib', zeroTo('2.0.0'))]),
+            ];
+            await refused('still-lib');
         });
 
-        it('refuses a young package the base does not hold', async () => {
-            reset('brand-new-lib');
-            advisories['brand-new-lib@1.0.0'] = [{ id: 'GHSA-any' }];
-            const result = await runAgainst(
-                repository(
-                    {},
-                    {
-                        'node_modules/brand-new-lib': entryFor(
-                            'brand-new-lib',
-                            '1.0.1',
-                            newIntegrity,
-                        ),
-                    },
-                ),
-            );
-            expect(result.status).toBe(1);
-            expect(result.output).toContain('brand-new-lib@1.0.1');
+        it('credits only the fix that closes the interval holding the replaced version', async () => {
+            reset('twice-lib');
+            // 1.0.0 sits in the second interval, closed at 1.0.5 which is above
+            // the candidate; the first interval's earlier fix is a different one.
+            advisories['twice-lib@1.0.0'] = [
+                advisory('GHSA-two', [
+                    affected('twice-lib', [
+                        { introduced: '0' },
+                        { fixed: '0.9.0' },
+                        { introduced: '1.0.0' },
+                        { fixed: '1.0.5' },
+                    ]),
+                ]),
+            ];
+            await refused('twice-lib');
+
+            reset('twice-lib');
+            advisories['twice-lib@1.0.0'] = [
+                advisory('GHSA-two', [
+                    affected('twice-lib', [
+                        { introduced: '0' },
+                        { fixed: '0.9.0' },
+                        { introduced: '1.0.0' },
+                        { fixed: '1.0.1' },
+                    ]),
+                ]),
+            ];
+            const ok = await runAgainst(upgrade('twice-lib'));
+            expect(ok.status).toBe(0);
+            expect(ok.output).toContain('GHSA-two fixed in 1.0.1');
         });
 
-        it('refuses when the base lockfile cannot be read or no base ref is given', async () => {
-            reset('nobase-lib');
-            advisories['nobase-lib@1.0.0'] = [{ id: 'GHSA-old' }];
-            const head = {
-                'node_modules/nobase-lib': entryFor(
-                    'nobase-lib',
-                    '1.0.1',
-                    newIntegrity,
-                ),
-            };
-            const unreadable = await runAgainst(repository(null, head));
-            expect(unreadable.status).toBe(1);
-            expect(unreadable.output).toContain('nobase-lib@1.0.1');
-
-            const noRef = await runAgainst(
-                repository(
-                    {
-                        'node_modules/nobase-lib': entryFor(
-                            'nobase-lib',
-                            '1.0.0',
-                            oldIntegrity,
-                        ),
-                    },
-                    head,
-                ),
-                { EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: '', BASE_SHA: '' },
-            );
-            expect(noRef.status).toBe(1);
-            expect(noRef.output).toContain('nobase-lib@1.0.1');
+        it('refuses when the candidate is inside another entry of the advisory', async () => {
+            reset('wide-lib');
+            advisories['wide-lib@1.0.0'] = [
+                advisory('GHSA-wide', [
+                    affected('wide-lib', zeroTo('1.0.1')),
+                    affected('wide-lib', [{ introduced: '1.0.1' }]),
+                ]),
+            ];
+            await refused('wide-lib');
         });
 
-        it('ignores withdrawn advisories on the predecessor', async () => {
+        it('refuses when the candidate is listed in the versions of an entry', async () => {
+            reset('listed-lib');
+            advisories['listed-lib@1.0.0'] = [
+                advisory('GHSA-listed', [
+                    affected('listed-lib', zeroTo('1.0.1'), {
+                        versions: ['1.0.0', '1.0.1'],
+                    }),
+                ]),
+            ];
+            await refused('listed-lib');
+        });
+
+        it('refuses an advisory with a range it cannot evaluate', async () => {
+            reset('odd-lib');
+            advisories['odd-lib@1.0.0'] = [
+                advisory('GHSA-odd', [
+                    affected('odd-lib', [
+                        { introduced: 'not-a-version' },
+                        { fixed: '1.0.1' },
+                    ]),
+                ]),
+            ];
+            await refused('odd-lib');
+        });
+
+        it('refuses a fix given only by last_affected, an open interval, or a versions list', async () => {
+            for (const [name, entry] of [
+                [
+                    'lastaff-lib',
+                    {
+                        package: { name: 'lastaff-lib', ecosystem: 'npm' },
+                        ranges: [
+                            {
+                                type: 'SEMVER',
+                                events: [
+                                    { introduced: '0' },
+                                    { last_affected: '1.0.0' },
+                                ],
+                            },
+                        ],
+                    },
+                ],
+                ['open-lib', affected('open-lib', [{ introduced: '0' }])],
+                [
+                    'vers-lib',
+                    {
+                        package: { name: 'vers-lib', ecosystem: 'npm' },
+                        versions: ['1.0.0'],
+                    },
+                ],
+            ] as const) {
+                reset(name);
+                advisories[`${name}@1.0.0`] = [advisory('GHSA-x', [entry])];
+                await refused(name);
+            }
+        });
+
+        it('ignores an advisory that names another package or does not contain the replaced version, but needs one that does', async () => {
+            reset('other-lib');
+            advisories['other-lib@1.0.0'] = [
+                advisory('GHSA-elsewhere', [
+                    affected('someone-else', zeroTo('9.0.0')),
+                ]),
+                advisory('GHSA-later', [
+                    affected('other-lib', [
+                        { introduced: '5.0.0' },
+                        { fixed: '6.0.0' },
+                    ]),
+                ]),
+            ];
+            await refused('other-lib');
+        });
+
+        it('drops withdrawn records, on the query and on the detail', async () => {
             reset('withdrawn-lib');
             advisories['withdrawn-lib@1.0.0'] = [
-                { id: 'GHSA-gone', withdrawn: '2026-01-01T00:00:00Z' },
-            ];
-            const result = await runAgainst(
-                repository(
-                    {
-                        'node_modules/withdrawn-lib': entryFor(
-                            'withdrawn-lib',
-                            '1.0.0',
-                            oldIntegrity,
-                        ),
-                    },
-                    {
-                        'node_modules/withdrawn-lib': entryFor(
-                            'withdrawn-lib',
-                            '1.0.1',
-                            newIntegrity,
-                        ),
-                    },
+                advisory(
+                    'GHSA-gone',
+                    [affected('withdrawn-lib', zeroTo('1.0.1'))],
+                    { withdrawn: '2026-01-01T00:00:00Z' },
                 ),
+                { id: 'GHSA-detail-gone' },
+            ];
+            details['GHSA-detail-gone'] = advisory(
+                'GHSA-detail-gone',
+                [affected('withdrawn-lib', zeroTo('1.0.1'))],
+                { withdrawn: '2026-01-01T00:00:00Z' },
             );
-            expect(result.status).toBe(1);
-            expect(result.output).toContain('withdrawn-lib@1.0.1');
+            await refused('withdrawn-lib');
         });
 
-        it('refuses and names the package when the advisory source is down or malformed', async () => {
-            reset('blind-lib');
-            advisories['blind-lib@1.0.0'] = [{ id: 'GHSA-old' }];
-            const repo = repository(
-                {
-                    'node_modules/blind-lib': entryFor(
-                        'blind-lib',
-                        '1.0.0',
-                        oldIntegrity,
-                    ),
-                },
-                {
-                    'node_modules/blind-lib': entryFor(
-                        'blind-lib',
-                        '1.0.1',
-                        newIntegrity,
-                    ),
-                },
+        it('refuses a detail whose id differs or whose affected list is malformed', async () => {
+            reset('detail-lib');
+            advisories['detail-lib@1.0.0'] = [{ id: 'GHSA-detail' }];
+            details['GHSA-detail'] = advisory('GHSA-other', [
+                affected('detail-lib', zeroTo('1.0.1')),
+            ]);
+            const mismatched = await refused('detail-lib', false);
+            expect(mismatched.output).toContain(
+                'could not confirm a security fix',
             );
+
+            details['GHSA-detail'] = { id: 'GHSA-detail', affected: 'nope' };
+            const malformed = await refused('detail-lib', false);
+            expect(malformed.output).toContain(
+                'could not confirm a security fix',
+            );
+        });
+
+        it('refuses on a malformed envelope, records, withdrawn time, token or page count, naming the package', async () => {
+            const bad: Array<(token?: string) => unknown> = [
+                () => [],
+                () => ({ vulns: 'x' }),
+                () => ({ vulns: [{ summary: 'no id' }] }),
+                () => ({
+                    vulns: [
+                        {
+                            ...advisory('GHSA-w', []),
+                            withdrawn: 7,
+                        },
+                    ],
+                }),
+                () => ({ vulns: [], next_page_token: 5 }),
+                (token) => ({
+                    vulns: [],
+                    next_page_token: `${Number(token ?? 0) + 1}`,
+                }),
+            ];
+            for (const override of bad) {
+                reset('envelope-lib');
+                queryOverride = override;
+                const result = await runAgainst(upgrade('envelope-lib'));
+                queryOverride = null;
+                expect(result.status).toBe(1);
+                expect(result.output).toContain(
+                    'envelope-lib@1.0.1 is inside the window and the advisory source could not confirm a security fix',
+                );
+            }
+        });
+
+        it('refuses and names the package when the advisory source is down, malformed or unreachable', async () => {
+            reset('blind-lib');
+            advisories['blind-lib@1.0.0'] = [
+                advisory('GHSA-old', [affected('blind-lib', zeroTo('1.0.1'))]),
+            ];
+            const repo = upgrade('blind-lib');
             for (const mode of ['down', 'malformed'] as const) {
                 advisoryMode = mode;
                 const result = await runAgainst(repo);
@@ -681,23 +791,100 @@ describe('third-party dependency quarantine guard', () => {
                     'blind-lib@1.0.1 is inside the window and the advisory source could not confirm a security fix',
                 );
             }
+            advisoryMode = 'ok';
             const unreachable = await runAgainst(repo, {
                 EZCLASSIFY_DEPENDENCY_AGE_ADVISORY_API: 'http://127.0.0.1:1',
             });
             expect(unreachable.status).toBe(1);
             expect(unreachable.output).toContain('could not confirm');
-            advisoryMode = 'ok';
+        });
+
+        it('refuses a new package, and a base that is unreadable or not given', async () => {
+            reset('brand-new-lib');
+            advisories['brand-new-lib@1.0.0'] = [
+                advisory('GHSA-any', [
+                    affected('brand-new-lib', zeroTo('1.0.1')),
+                ]),
+            ];
+            const head = {
+                'node_modules/brand-new-lib': entryFor(
+                    'brand-new-lib',
+                    '1.0.1',
+                    NEW,
+                ),
+            };
+            for (const repo of [repository({}, head), repository(null, head)]) {
+                const result = await runAgainst(repo);
+                expect(result.status).toBe(1);
+                expect(result.output).toContain('brand-new-lib@1.0.1');
+            }
+            const noRef = await runAgainst(upgrade('brand-new-lib'), {
+                EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: '',
+                BASE_SHA: '',
+            });
+            expect(noRef.status).toBe(1);
+            expect(noRef.output).toContain('no base commit could be read');
+        });
+
+        it('compares only versions the same registry origin held on the base', async () => {
+            reset('origin-lib');
+            advisories['origin-lib@1.0.0'] = [
+                advisory('GHSA-o', [affected('origin-lib', zeroTo('1.0.1'))]),
+            ];
+            const result = await runAgainst(
+                repository(
+                    {
+                        'node_modules/origin-lib': entryFor(
+                            'origin-lib',
+                            '1.0.0',
+                            OLD,
+                            'https://elsewhere.example.test',
+                        ),
+                    },
+                    {
+                        'node_modules/origin-lib': entryFor(
+                            'origin-lib',
+                            '1.0.1',
+                            NEW,
+                        ),
+                    },
+                ),
+            );
+            expect(result.status).toBe(1);
+            expect(result.output).toContain('origin-lib@1.0.1');
+        });
+
+        it('requires the candidate to carry an integrity', async () => {
+            reset('bare-lib');
+            advisories['bare-lib@1.0.0'] = [
+                advisory('GHSA-b', [affected('bare-lib', zeroTo('1.0.1'))]),
+            ];
+            const result = await runAgainst(
+                repository(
+                    {
+                        'node_modules/bare-lib': entryFor(
+                            'bare-lib',
+                            '1.0.0',
+                            OLD,
+                        ),
+                    },
+                    {
+                        'node_modules/bare-lib': {
+                            version: '1.0.1',
+                            resolved: `${registry}/bare-lib/-/bare-lib-1.0.1.tgz`,
+                        },
+                    },
+                ),
+            );
+            expect(result.status).toBe(1);
+            expect(result.output).toContain('bare-lib@1.0.1');
         });
 
         it('admits a young version the base already holds with the same integrity, without an advisory query', async () => {
             reset('held-lib');
             advisoryMode = 'down';
             const same = {
-                'node_modules/held-lib': entryFor(
-                    'held-lib',
-                    '1.0.1',
-                    newIntegrity,
-                ),
+                'node_modules/held-lib': entryFor('held-lib', '1.0.1', NEW),
             };
             const result = await runAgainst(repository(same, same));
             advisoryMode = 'ok';
@@ -705,28 +892,166 @@ describe('third-party dependency quarantine guard', () => {
             expect(result.output).toContain('1 package(s) already locked');
         });
 
-        it('refuses a young version the base holds with different integrity', async () => {
+        it('treats the same name and version with another integrity or origin as a different artifact', async () => {
             reset('swapped-lib');
+            for (const changed of [
+                entryFor('swapped-lib', '1.0.1', 'sha512-other'),
+                entryFor(
+                    'swapped-lib',
+                    '1.0.1',
+                    OLD,
+                    'https://elsewhere.example.test',
+                ),
+            ]) {
+                const result = await runAgainst(
+                    repository(
+                        {
+                            'node_modules/swapped-lib': entryFor(
+                                'swapped-lib',
+                                '1.0.1',
+                                OLD,
+                                registry,
+                            ),
+                        },
+                        { 'node_modules/swapped-lib': changed },
+                    ),
+                );
+                expect(result.status).toBe(1);
+            }
+        });
+
+        it('checks every artifact of one name and version, not just the first', async () => {
+            reset('twin-lib');
             const result = await runAgainst(
                 repository(
                     {
-                        'node_modules/swapped-lib': entryFor(
-                            'swapped-lib',
+                        'node_modules/twin-lib': entryFor(
+                            'twin-lib',
                             '1.0.1',
-                            oldIntegrity,
+                            OLD,
                         ),
                     },
                     {
-                        'node_modules/swapped-lib': entryFor(
-                            'swapped-lib',
+                        'node_modules/twin-lib': entryFor(
+                            'twin-lib',
                             '1.0.1',
-                            newIntegrity,
+                            OLD,
+                        ),
+                        'node_modules/a/node_modules/twin-lib': entryFor(
+                            'twin-lib',
+                            '1.0.1',
+                            'sha512-different',
                         ),
                     },
                 ),
             );
             expect(result.status).toBe(1);
-            expect(result.output).toContain('swapped-lib@1.0.1');
+            expect(result.output).toContain('twin-lib@1.0.1');
+        });
+
+        describe('base from the CI event', () => {
+            function eventFile(body: unknown): string {
+                const dir = mkdtempSync(resolve(tmpdir(), 'ezclassify-event-'));
+                const file = resolve(dir, 'event.json');
+                writeFileSync(file, JSON.stringify(body));
+                return file;
+            }
+
+            function fixable(name: string) {
+                reset(name);
+                advisories[`${name}@1.0.0`] = [
+                    advisory('GHSA-ev', [affected(name, zeroTo('1.0.1'))]),
+                ];
+            }
+
+            const noRef = {
+                EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: '',
+                BASE_SHA: '',
+            };
+
+            /**
+             * An origin whose lockfile moved on after the base commit (the base
+             * branch advanced to hold the candidate) and a shallow clone of the
+             * head that lacks the base commit.
+             */
+            function withAdvancedBase(name: string) {
+                fixable(name);
+                const origin = upgrade(name);
+                const headSha = git(origin.dir, 'rev-parse', 'HEAD');
+                git(
+                    origin.dir,
+                    'checkout',
+                    '-q',
+                    '-b',
+                    'advanced',
+                    origin.base,
+                );
+                writeLock(origin.dir, {
+                    [`node_modules/${name}`]: entryFor(name, '1.0.1', NEW),
+                });
+                git(origin.dir, 'commit', '-q', '-am', 'advance');
+                git(origin.dir, 'checkout', '-q', headSha);
+                const clone = mkdtempSync(
+                    resolve(tmpdir(), 'ezclassify-dependency-age-clone-'),
+                );
+                execFileSync(
+                    'git',
+                    ['clone', '-q', '--depth=1', `file://${origin.dir}`, clone],
+                    { encoding: 'utf8' },
+                );
+                return {
+                    origin,
+                    clone: resolve(clone, 'package-lock.json'),
+                    baseSha: origin.base,
+                };
+            }
+
+            it('compares against the pull request event commit, fetched by hash, after the base branch advanced', async () => {
+                const { clone, baseSha } = withAdvancedBase('event-lib');
+                const event = eventFile({
+                    pull_request: { base: { sha: baseSha } },
+                });
+                const result = await run(clone, {
+                    ...noRef,
+                    EZCLASSIFY_DEPENDENCY_AGE_ADVISORY_API: registry,
+                    GITHUB_EVENT_PATH: event,
+                    GITHUB_BASE_REF: 'advanced',
+                });
+                expect(result.output).toContain('GHSA-ev fixed in 1.0.1');
+                expect(result.status).toBe(0);
+            });
+
+            it('uses the exact event commit where the checkout already has it, never the base branch tip', async () => {
+                const { origin, baseSha } = withAdvancedBase('tip-lib');
+                const result = await run(origin.lockfile, {
+                    ...noRef,
+                    EZCLASSIFY_DEPENDENCY_AGE_ADVISORY_API: registry,
+                    GITHUB_EVENT_PATH: eventFile({ before: baseSha }),
+                    GITHUB_BASE_REF: 'advanced',
+                });
+                expect(result.output).toContain('GHSA-ev fixed in 1.0.1');
+                expect(result.status).toBe(0);
+            });
+
+            it('admits nothing for an all-zero, malformed or unfetchable event commit', async () => {
+                const { clone } = withAdvancedBase('gone-lib');
+                for (const body of [
+                    { before: '0'.repeat(40) },
+                    { before: 'not-a-sha' },
+                    { pull_request: { base: { sha: 'a'.repeat(40) } } },
+                ]) {
+                    const result = await run(clone, {
+                        ...noRef,
+                        EZCLASSIFY_DEPENDENCY_AGE_ADVISORY_API: registry,
+                        GITHUB_EVENT_PATH: eventFile(body),
+                    });
+                    expect(result.status).toBe(1);
+                    expect(result.output).toContain(
+                        'no base commit could be read',
+                    );
+                    expect(result.output).toContain('gone-lib@1.0.1');
+                }
+            });
         });
     });
 });
