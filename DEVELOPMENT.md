@@ -23,6 +23,16 @@ npm run lint    # lint all packages
 Repository tooling lives at the root; each workspace declares the dependencies
 needed to build and run it on its own.
 
+Third-party packages resolve only from versions published at least seven days
+ago. Right after that bounded resolve, `scripts/select-security-fixes.mjs` asks
+OSV which resolved versions have advisories and moves each one to the lowest
+newer version the age gate admits as a fix for it, keeping the result only when
+the gate passes. The bounded lockfile is kept as
+`node_modules/.cutoff-package-lock.json`, the base the gate judges a fix
+against. When OSV cannot be read, the bounded resolve stands. The standalone
+`libs/ui-tools` install does the same through `npm run deps:install` in that
+directory.
+
 The Angular library uses an Angular 20 toolchain and TypeScript 5.9 so its partial-Ivy
 output links in Angular 21 and 22 applications. Ordinary strict workspace installs
 keep these compiler peers separate from root tools and the Angular 22 sample.

@@ -1062,6 +1062,60 @@ describe('third-party dependency quarantine guard', () => {
             expect(result.output).not.toContain('could not confirm');
         });
 
+        describe('base lockfile from a file', () => {
+            function baseFile(entries: Lock): string {
+                const dir = mkdtempSync(resolve(tmpdir(), 'ezclassify-base-'));
+                writeLock(dir, entries);
+                return resolve(dir, 'package-lock.json');
+            }
+            const head = (name: string) => ({
+                [`node_modules/${name}`]: entryFor(name, '1.0.1', NEW),
+            });
+
+            it('judges a fix against the replaced version the file holds', async () => {
+                reset('file-lib');
+                advisories['file-lib@1.0.0'] = [
+                    advisory('GHSA-file', [
+                        affected('file-lib', zeroTo('1.0.1')),
+                    ]),
+                ];
+                const repo = repository(null, head('file-lib'));
+                const result = await runAgainst(repo, {
+                    EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: '',
+                    EZCLASSIFY_DEPENDENCY_AGE_BASE_LOCKFILE: baseFile({
+                        'node_modules/file-lib': entryFor(
+                            'file-lib',
+                            '1.0.0',
+                            OLD,
+                        ),
+                    }),
+                });
+                expect(result.output).toContain('GHSA-file fixed in 1.0.1');
+                expect(result.status).toBe(0);
+            });
+
+            it('admits nothing merely because the file holds the same artifact, and nothing from an unreadable file', async () => {
+                reset('same-file-lib');
+                const repo = repository(null, head('same-file-lib'));
+                const same = await runAgainst(repo, {
+                    EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: '',
+                    EZCLASSIFY_DEPENDENCY_AGE_BASE_LOCKFILE: baseFile(
+                        head('same-file-lib'),
+                    ),
+                });
+                expect(same.status).toBe(1);
+                expect(same.output).toContain('same-file-lib@1.0.1');
+
+                const missing = await runAgainst(repo, {
+                    EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: '',
+                    EZCLASSIFY_DEPENDENCY_AGE_BASE_LOCKFILE:
+                        '/nonexistent/package-lock.json',
+                });
+                expect(missing.status).toBe(1);
+                expect(missing.output).toContain('could not be read');
+            });
+        });
+
         describe('base from the CI event', () => {
             function eventFile(body: unknown): string {
                 const dir = mkdtempSync(resolve(tmpdir(), 'ezclassify-event-'));
