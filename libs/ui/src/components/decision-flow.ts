@@ -33,6 +33,10 @@ import { focusTextCaretNeighbor } from './text-caret-edge';
  * selections; on a touch screen the first tap previews and a second tap on the
  * same dot jumps.
  *
+ * The arrows move one step at a time and pass a step whether or not it is
+ * answered, as a dot does. A required step passed without an answer reads as
+ * missing and appears in the report under the value.
+ *
  * Useful for any scheme with ordered single-select categories, multi-tier
  * access levels, incident severity ratings, risk triage workflows, etc.
  *
@@ -1479,18 +1483,6 @@ export class DecisionFlow extends ComponentBase {
         );
     }
 
-    /**
-     * True when the user can advance past the current step without a selection.
-     * Required categories must have a selection; optional ones may be skipped.
-     */
-    private isStepPassable(stepIndex: number): boolean {
-        const step = this.steps[stepIndex];
-        if (!step) return false;
-        if (this.assertions.some((a) => a.categoryId === step.categoryId))
-            return true;
-        return !step.required;
-    }
-
     /** The concept view the step's scope output writes its category in. */
     private viewOf(step: StepDef): string | undefined {
         return viewForCategory(
@@ -2885,8 +2877,9 @@ export class DecisionFlow extends ComponentBase {
 
     /**
      * The previous or next step arrow, at the open step's inside edge. Both
-     * stay; each is disabled at its end, and Next waits for an answer the step
-     * requires.
+     * stay; each is disabled at its end. Next advances from any step that has a
+     * following one, answered or not; a required step passed without an answer
+     * reads as missing, as it does when a dot jumps past it.
      */
     private renderNavigation(side: 'start' | 'end'): void {
         const button = document.createElement('button');
@@ -2903,10 +2896,7 @@ export class DecisionFlow extends ComponentBase {
             });
         } else {
             button.setAttribute('aria-label', t('flow.next'));
-            // An optional step (required: false) can be passed unanswered.
-            button.disabled =
-                this.currentStep >= this.steps.length - 1 ||
-                !this.isStepPassable(this.currentStep);
+            button.disabled = this.currentStep >= this.steps.length - 1;
             button.addEventListener('click', () => {
                 if (this.currentStep < this.steps.length - 1)
                     this.goToStep(this.currentStep + 1);
