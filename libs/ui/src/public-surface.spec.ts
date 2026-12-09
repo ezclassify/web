@@ -19,6 +19,15 @@ import * as path from 'node:path';
 import ts from 'typescript';
 import { describe, it, expect } from 'vitest';
 import * as ui from './index';
+import type {
+    GuideCompilationEventDetail,
+    GuideAnswerResult,
+    GuideDecisionEventDetail,
+    GuideDecisionsEventDetail,
+    ControlActionResult,
+    StatusMarkProps,
+    StatusMarkState,
+} from './index';
 
 describe('@ezclassify/ui public surface', () => {
     const intendedPublicComponents = [
@@ -27,6 +36,7 @@ describe('@ezclassify/ui public surface', () => {
         'ContextReference',
         'MarkedTextArea',
         'MarkedInput',
+        'StatusMark',
     ] as const;
 
     // Every other control mounts through its data-ezclassify-controller
@@ -39,6 +49,7 @@ describe('@ezclassify/ui public surface', () => {
         'StatusBanner',
         'Guidebook',
         'GuideChecklist',
+        'GuideFindings',
         'DecisionFlow',
         'HiddenAssertionField',
         'EzClassifyText',
@@ -65,7 +76,58 @@ describe('@ezclassify/ui public surface', () => {
         'COMPONENT_CSS',
         'getComponentStyles',
         'CATEGORY_COLORS',
+        'ensureStatusMark',
+        'setStatusMarkError',
+        'buildMarkSvg',
     ];
+
+    // A host types the `detail` of the guide-findings events from the entry,
+    // so the three detail types are importable without a deep path.
+    it('exports the guide-findings event detail types', () => {
+        const decisions: GuideDecisionsEventDetail = {
+            decisions: [],
+            stored: [],
+        };
+        const compilation: GuideCompilationEventDetail = {
+            computedRules: [],
+            report: null,
+        };
+        const decision: Pick<
+            GuideDecisionEventDetail,
+            'recorded' | 'scopeId' | 'report'
+        > = {
+            recorded: null,
+            scopeId: 'document',
+            report: null,
+        };
+        const answered: GuideAnswerResult = 'done';
+        expect([decisions, compilation, decision, answered]).toHaveLength(4);
+    });
+
+    // A host draws the status mark from the entry alone, typing its
+    // description with the exported types.
+    it('draws the status mark from the entry', () => {
+        const state: StatusMarkState = 'live';
+        const props: StatusMarkProps = { state, count: 1, label: 'Findings' };
+        const host = document.createElement('div');
+        const mark = new ui.StatusMark();
+        mark.init(host, props);
+        expect(
+            host.querySelector('.ez-status-mark')?.getAttribute('aria-label'),
+        ).toBe('Findings, 1');
+        mark.destroy();
+    });
+
+    // A host reads the result of a control action from the entry's own type.
+    it('exports the control action result type', () => {
+        const results: ControlActionResult[] = [
+            'done',
+            'not-mounted',
+            'disabled',
+            'unavailable',
+        ];
+        expect(results).toHaveLength(4);
+    });
 
     it.each(internalSymbols)('does not expose internal symbol %s', (name) => {
         expect((ui as Record<string, unknown>)[name]).toBeUndefined();
@@ -154,6 +216,10 @@ describe('EzClassifyUI published declaration', () => {
         'remove',
         'getAllAssertions',
         'copyMarkingToClipboard',
+        'openHelper',
+        'closeHelper',
+        'focusControl',
+        'answerFinding',
         'destroy',
     ];
 

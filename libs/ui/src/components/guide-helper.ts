@@ -34,6 +34,7 @@ import {
     type GuideRuleView,
     type MaybePromise,
 } from '@ezclassify/types';
+import { setMarkingText } from './marking-text';
 import type { ComponentEngineSource } from './component-base-readonly';
 import {
     isComponentContextAdapter,
@@ -873,6 +874,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
     private buildRuleCheckboxes(container: HTMLElement): void {
         const opts = this.options as GuideChecklistOptions;
         const showOutcomes = opts.showOutcomes !== false;
+        const showRationale = opts.showRationale === true;
         const multiGuide = this.views.length > 1;
 
         for (const [viewIndex, view] of this.views.entries()) {
@@ -913,6 +915,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
                             viewIndex,
                             rule,
                             showOutcomes,
+                            showRationale,
                         ),
                     );
                 }
@@ -927,6 +930,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
                         viewIndex,
                         rule,
                         showOutcomes,
+                        showRationale,
                     ),
                 );
             }
@@ -975,6 +979,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
         viewIndex: number,
         rule: GuideRuleView,
         showOutcomes: boolean,
+        showRationale: boolean,
     ): HTMLDivElement {
         const key = selectionKey(guideId, rule.id);
         // The guide's position, not its id, keeps the detail id a valid,
@@ -1036,6 +1041,13 @@ export class GuideChecklist extends ReadOnlyComponentBase {
             detailWrap.className = 'ezc-guide-rule-detail';
             detailWrap.textContent = rule.description;
             row.appendChild(detailWrap);
+        }
+
+        if (showRationale && rule.rationale) {
+            const rationaleEl = document.createElement('div');
+            rationaleEl.className = 'ezc-guide-rule-rationale';
+            rationaleEl.textContent = rule.rationale;
+            row.appendChild(rationaleEl);
         }
 
         return row;
@@ -1433,7 +1445,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
         const value = document.createElement('span');
         value.className = 'ezc-guide-marking-value';
         this.markingValue = value;
-        value.textContent = target.getCurrent().rendered || EMPTY_VALUE;
+        setMarkingText(value, target.getCurrent().rendered || EMPTY_VALUE);
         row.append(label, value);
         root.appendChild(row);
         this.markingTools = this.mountFieldTools(

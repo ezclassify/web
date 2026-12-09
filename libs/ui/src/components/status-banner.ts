@@ -77,6 +77,7 @@ import { getMountHost } from '../mount-host-registry';
 import { EMPTY_VALUE } from '../text-utils';
 import { t } from '../i18n';
 import statusBannerCss from './status-banner.css?inline';
+import { setMarkingText } from './marking-text';
 
 const STATUS_BANNER_CSS: string = statusBannerCss;
 
@@ -383,7 +384,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
             const text = bucket.rendered.trim()
                 ? bucket.rendered
                 : t('banner.bucketNotRead');
-            marking.textContent = text;
+            setMarkingText(marking, text);
             row.append(name, marking);
             this.bannerEl.appendChild(row);
             lines.push(`${bucket.label}: ${text}`);
@@ -506,7 +507,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
         }
         const label = document.createElement('div');
         label.className = 'status-banner-label';
-        label.textContent = rendered;
+        setMarkingText(label, rendered);
         this.bannerEl.appendChild(label);
 
         this.appendSubtitle(rendered);
@@ -602,7 +603,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
         if (text.boundary) {
             const boundaryEl = document.createElement('span');
             boundaryEl.className = 'status-banner-boundary';
-            boundaryEl.textContent = text.boundary;
+            setMarkingText(boundaryEl, text.boundary);
             this.bannerEl.appendChild(boundaryEl);
         }
 
@@ -619,7 +620,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
         if (text.current) {
             const dataEl = document.createElement('span');
             dataEl.className = 'status-banner-current';
-            dataEl.textContent = text.current;
+            setMarkingText(dataEl, text.current);
             this.bannerEl.appendChild(dataEl);
         }
 

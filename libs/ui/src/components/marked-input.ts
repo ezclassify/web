@@ -691,6 +691,11 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         return this.rendered;
     }
 
+    override focusControl(): boolean {
+        this.input.focus();
+        return true;
+    }
+
     destroy(): void {
         this.destroyAfterDraft(() => this.teardown());
     }

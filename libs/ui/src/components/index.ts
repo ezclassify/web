@@ -39,6 +39,15 @@ export {
     type GuideChecklistOptions,
     type GuideRuleSelection,
 } from './guide-helper';
+export {
+    GuideFindings,
+    type GuideFindingsOptions,
+    type GuideDecisionEventDetail,
+    type GuideDecisionsEventDetail,
+    type GuideStoredDecision,
+    type GuideCompilationEventDetail,
+    type GuideAnswerResult,
+} from './guide-findings';
 export { DecisionFlow } from './decision-flow';
 export { HiddenAssertionField } from './hidden-assertion-field';
 export { EzClassifyText, type EzClassifyTextOptions } from './ezclassify-text';
@@ -56,3 +65,8 @@ export {
     type FavoritesConfig,
     type FavoritesContext,
 } from './favorites-panel';
+export {
+    StatusMark,
+    type StatusMarkProps,
+    type StatusMarkState,
+} from './status-mark-display';

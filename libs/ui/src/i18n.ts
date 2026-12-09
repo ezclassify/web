@@ -13,6 +13,8 @@ export const defaultLocale = {
     'mark.rule': 'Rule: {rule}',
     'mark.changesOne': '1 change made by a marking rule',
     'mark.changesMany': '{count} changes made by marking rules',
+    'mark.standaloneLabel': 'EzClassify',
+    'mark.standaloneCount': '{label}, {count}',
     'mark.notReviewed': ', not yet reviewed',
     'mark.undoLastEdit': 'Undo last edit',
     'mark.undoLastEditDescription':
@@ -68,6 +70,92 @@ export const defaultLocale = {
     'guide.copied': 'Marking copied to clipboard',
     'guide.copyFailed': 'Failed to copy marking',
     'guide.currentLabel': 'Current marking:',
+    // Guide matches (GuideFindings). {rule} is the guide's own word for a rule
+    // and the rule's reference, or the rule's name when it has none.
+    'findings.region': 'Guide matches',
+    'findings.heading': '{guide}, {rule} may apply',
+    'findings.headingAnswered': '{guide}, {rule}',
+    'findings.yourText': 'Your text',
+    'findings.inTheGuide': 'In the guide',
+    'findings.marksAs': 'The guide marks this: {rendered}',
+    'findings.remarks': 'Remarks: {remarks}',
+    'findings.durationYears.one': 'Lasts {count} year from the document date',
+    'findings.durationYears.other':
+        'Lasts {count} years from the document date',
+    'findings.durationUntil': 'Lasts until {date}',
+    'findings.durationEvent': 'Lasts until {event}',
+    'findings.contact': 'Questions about this guide: {contact}',
+    'findings.question': 'Does it apply to this text?',
+    'findings.applies': 'It applies',
+    'findings.doesNotApply': 'It does not apply',
+    'findings.addNote': 'Add a note',
+    'findings.noteLabel': 'Note (optional)',
+    'findings.changeAnswer': 'Change answer',
+    'findings.answeredApplies': 'You confirmed that it applies.',
+    'findings.answeredDoesNotApply': 'You answered that it does not apply.',
+    'findings.noteShown': 'Note: {note}',
+    'findings.recorded': 'Recorded',
+    'findings.notRecorded': 'Not recorded',
+    'findings.notRecordedDetail':
+        'The runtime answered that it kept no record of this answer. It still stands here.',
+    'findings.notConfirmed': 'Not confirmed',
+    'findings.notConfirmedDetail':
+        'The runtime did not answer, so this answer stands here and may or may not have been recorded.',
+    'findings.checking': 'Checking the guides\u2026',
+    'findings.notChecked': 'Not checked',
+    'findings.notCheckedDetail':
+        'Your text was not checked against the guides just now. Nothing is held back, and you can keep working.',
+    'findings.notCurrent':
+        'The matches below are from the last check and may not match your text now.',
+    'findings.checkAgain': 'Check again',
+    'findings.textChanged':
+        'The text changed, so this match was checked again and nothing was kept. Answer again.',
+    // Where the guide dimension of the check stands. Each reads one status
+    // the runtime reports; only `none` says that nothing matched.
+    'findings.noGuide': 'No guide applies to this text.',
+    'findings.notEvaluated':
+        'The guidance could not be compared with the markings. Check them by hand.',
+    'findings.incomplete': 'Not every match is shown here.',
+    'findings.none': 'No guide match was found in this text.',
+    'findings.noText': 'There is no text to check yet.',
+    'findings.unanswered.one': '{count} match not answered yet',
+    'findings.unanswered.other': '{count} matches not answered yet',
+    'findings.allAnswered': 'Every match is answered or already covered.',
+    'findings.allAnsweredNotMet':
+        'Every match is answered. A marking does not meet the guidance yet.',
+    'findings.covered.one': '{count} match your marking already covers',
+    'findings.covered.other': '{count} matches your marking already covers',
+    'findings.coveredBy': 'Already covered by this {unit}.',
+    'findings.cite': 'Cite as source',
+    'findings.ruleRef': '{term} {reference}',
+    'findings.basisLine': 'Basis: {citations}',
+    'findings.guidesSearched': 'Guides searched: ',
+    'findings.guideIssued': '{name} ({issued})',
+    'findings.standingNote':
+        'A match is a prompt to look, not a decision. No match does not mean nothing needs marking. You remain the one making the marking.',
+    'findings.limits': 'Not completed',
+    // What the accepted guidance calls for on the unit a confirmed match is
+    // about, and how the author's marking there compares. Advice only.
+    'findings.callsFor':
+        'For this {unit}, the guidance calls for at least {rendered}',
+    'findings.callsForNothing':
+        'For this {unit}, the guidance calls for nothing in the marking.',
+    'findings.meets': 'The {unit} marking meets it.',
+    'findings.doesNotShow': 'The {unit} marking does not show {labels} yet.',
+    'findings.doesNotMeet': 'The {unit} marking does not meet it yet.',
+    'findings.yourMarking': 'Change the marking yourself if you agree.',
+    'findings.alsoCallsFor': 'The guidance also calls for',
+    'findings.compilationFollows':
+        'This follows from your answers. There is nothing to answer.',
+    'findings.compilation':
+        'Because you confirmed {confirmed}, {applying} applies.',
+    'findings.listJoin': ', ',
+    'findings.listLast': ' and ',
+    'findings.announceDecided': '{heading}: {answer}',
+    'findings.unavailableSetup':
+        'Guide matches are unavailable. This panel is set up incorrectly, so nothing was checked.',
+    'decisionFlow.onePerLine': 'One per line',
+    'decisionFlow.placeholderOnePerLine': '{placeholder} (one per line)',
     'flow.label': 'Decision flow',
     'flow.steps': 'Steps',
     'flow.selectAll': 'Select all that apply.',

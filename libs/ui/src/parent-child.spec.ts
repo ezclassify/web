@@ -361,7 +361,7 @@ function createMockCtx(overrides: Partial<FormsContext> = {}): FormsContext {
 }
 
 // The coverage reports below have the shape the engine returns for these ISM
-// markings (runtime 01668834, us-gov-capco@20161231.0.0), so each direction's
+// markings (runtime 01668834, ezclassify-capco@20161231.0.0), so each direction's
 // wording is checked against what a real check produces.
 const bannerScheme = {
     vocabulary: {

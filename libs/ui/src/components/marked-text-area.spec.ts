@@ -10,6 +10,7 @@ import type { LocalContextSchemeEngineAdapter } from '@ezclassify/types';
 import { openContext } from '../../test-fixtures/context-doubles';
 import { EzClassifyUI } from '../ezclassify-ui';
 import { MarkedTextArea } from './marked-text-area';
+import { tearingDownRuntime } from './teardown-write';
 import { HiddenAssertionField } from './hidden-assertion-field';
 import { createAsyncMockEngine } from './async-engine-mock';
 import { connectDemoContext } from '../../../../test-support/demo-runtime';
@@ -327,6 +328,10 @@ async function createTestContext() {
 
 let root: HTMLDivElement;
 const activeForms: EzClassifyUI[] = [];
+// Fields mounted straight through `mountDirect`. A field listens on the
+// document for as long as it lives, and one left holding an open editor takes
+// Escape from every later test, so each is destroyed with its test.
+const activeFields: MarkedTextArea[] = [];
 
 beforeEach(() => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -342,6 +347,12 @@ beforeEach(() => {
 afterEach(() => {
     vi.restoreAllMocks();
     while (activeForms.length > 0) activeForms.pop()!.destroy();
+    // Torn down at once with no write: what a test left in an open editor was
+    // never the test's subject, and a commit would ask the runtime for answers
+    // the recordings do not hold.
+    tearingDownRuntime(() => {
+        for (const field of activeFields.splice(0)) field.destroy();
+    });
     document.body.innerHTML = '';
 });
 
@@ -1234,6 +1245,7 @@ describe('MarkedTextArea favorites', () => {
         ta.value = initialValue;
         container.appendChild(ta);
         const field = new MarkedTextArea();
+        activeFields.push(field);
         await field.init(container, await createTestContext(), options);
         await wait(80);
         return { ta, field };
@@ -1805,6 +1817,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
         ta.value = initialValue;
         container.appendChild(ta);
         const field = new MarkedTextArea();
+        activeFields.push(field);
         await field.init(container, await createTestContext(), options);
         await wait(80);
         return { ta, field };

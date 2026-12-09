@@ -76,9 +76,12 @@ import {
 } from './rule-errors';
 import {
     bindMarkingToolsShortcut,
+    registerMarkingTools,
+    markingToolsOf,
     buildMarkingTools,
     focusMarkingTools,
     observeMarkingToolsTabs,
+    type MarkingToolsActions,
     type MarkingToolsTargets,
     updateMarkingToolsCounts,
 } from './marking-tools';
@@ -637,7 +640,7 @@ function injectStyles(root: HTMLElement | undefined): void {
  * sparkle overhangs the slot and shares the color and status treatment of the
  * brackets and bars.
  */
-function buildMarkSvg(): string {
+export function buildMarkSvg(): string {
     return (
         '<svg viewBox="11 11 42 42" aria-hidden="true" focusable="false">' +
         '<path d="M20 14 H14 V50 H20" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="square" stroke-linejoin="miter"/>' +
@@ -783,6 +786,32 @@ function linesOf(
 const markRoot = new WeakMap<HTMLElement, HTMLElement | undefined>();
 /** Marks whose popover the user pressed open, as opposed to hovered. */
 const markPinned = new WeakSet<HTMLElement>();
+
+/** Where focus goes when the mark's tools close, when it is not the mark. */
+const markReturnFocus = new WeakMap<HTMLElement, HTMLElement>();
+
+/**
+ * The focused element outside the mark's field, if any: the one that asked for
+ * the tools from the host's own UI. Focus in the field, in the mark, or on
+ * nothing yields undefined.
+ */
+function outsideFocus(mark: HTMLElement): HTMLElement | undefined {
+    const active = mark.ownerDocument.activeElement;
+    if (!(active instanceof HTMLElement) || active === mark.ownerDocument.body)
+        return undefined;
+    if (
+        mark.contains(active) ||
+        fieldOf(mark).contains(active) ||
+        markKeyboardRoot.get(mark)?.contains(active)
+    )
+        return undefined;
+    return active;
+}
+/**
+ * The complete control a mark's tools belong to, such as a guide helper with
+ * its own search: focus anywhere in it is the field's own, not an asker.
+ */
+const markKeyboardRoot = new WeakMap<HTMLElement, HTMLElement>();
 /** Removes the listeners that dismiss a mark's open popover. */
 const markDismissers = new WeakMap<HTMLElement, () => void>();
 /** Retain outgoing chrome ownership until its focusout has settled. */
@@ -1139,29 +1168,58 @@ export function ensureStatusMark(
     // Keep the pointer press from blurring the field before its tools can
     // suspend the composer and move focus into the selected tab.
     mark.addEventListener('mousedown', (e) => e.preventDefault());
+    // Where focus returns when the list closes: the element that asked for it
+    // from outside the field, else the mark.
+    const returnFocus = (): HTMLElement => {
+        const to = markReturnFocus.get(mark);
+        return to?.isConnected ? to : mark;
+    };
+    const actions: MarkingToolsActions = {
+        open: (invoker) => {
+            if (markPinned.has(mark) && popoverOpen(mark)) {
+                if (opts.tools) focusMarkingTools(mark);
+                return true;
+            }
+            const from = invoker ?? outsideFocus(mark);
+            if (from) markReturnFocus.set(mark, from);
+            else markReturnFocus.delete(mark);
+            // The sheet owns the editing focus and can keep its draft open
+            // while its borrowed tools button presents the dialog.
+            if (opts.tools && !mark.closest('.ez-composer__sheet-tools'))
+                opts.onToolsOpen?.();
+            const text = opts.tools || mayShow() ? content() : undefined;
+            if (!text) return false;
+            showTooltip(
+                mark,
+                text,
+                opts.root,
+                popoverPlacement(mark),
+                () => collapse(mark),
+                returnFocus,
+            );
+            expand(mark);
+            shown();
+            if (opts.tools && popoverOpen(mark)) focusMarkingTools(mark);
+            return popoverOpen(mark);
+        },
+        close: () => {
+            if (!(markPinned.has(mark) && popoverOpen(mark))) return false;
+            const to = returnFocus();
+            dismissStatusMarkPopover(mark);
+            if (opts.tools) to.focus();
+            return true;
+        },
+    };
+    if (opts.tools) registerMarkingTools(mark, actions);
     // A press (tap, click, Enter, Space) opens the list, or closes the one
     // it opened. It must not submit a form or reach the field's own click
     // handling (focus-the-filter, open the editor).
     mark.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (markPinned.has(mark) && popoverOpen(mark)) {
-            dismissStatusMarkPopover(mark);
-            if (opts.tools) mark.focus();
-            return;
-        }
-        // The sheet owns the editing focus and can keep its draft open
-        // while its borrowed tools button presents the dialog.
-        if (opts.tools && !mark.closest('.ez-composer__sheet-tools'))
-            opts.onToolsOpen?.();
-        const text = opts.tools || mayShow() ? content() : undefined;
-        if (!text) return;
-        showTooltip(mark, text, opts.root, popoverPlacement(mark), () =>
-            collapse(mark),
-        );
-        expand(mark);
-        shown();
-        if (opts.tools && popoverOpen(mark)) focusMarkingTools(mark);
+        // A press is the mark asking: it leaves focus where it was, which is
+        // not an element that asked from outside, so focus returns to the mark.
+        if (!actions.close()) actions.open(mark);
     });
     mark.addEventListener('keydown', (e) => {
         if (
@@ -1222,9 +1280,23 @@ export function ensureStatusMark(
 
     wrap.appendChild(mark);
     statusMarks.set(wrap, mark);
+    if (opts.keyboardRoot) markKeyboardRoot.set(mark, opts.keyboardRoot);
     if (opts.tools)
         bindMarkingToolsShortcut(opts.keyboardRoot ?? fieldOf(mark));
     return mark;
+}
+
+/**
+ * The actions of the tools the mark in `wrap` opens, or undefined when the wrap
+ * holds no mark with tools.
+ *
+ * @param wrap - The wrapper the mark was mounted on via {@link ensureStatusMark}
+ */
+export function statusMarkTools(
+    wrap: HTMLElement,
+): MarkingToolsActions | undefined {
+    const mark = statusMarkOf(wrap);
+    return mark ? markingToolsOf(mark) : undefined;
 }
 
 /**

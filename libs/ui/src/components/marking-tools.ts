@@ -6,6 +6,39 @@ import { t } from '../i18n';
 
 const shortcutRoots = new WeakSet<HTMLElement>();
 
+/**
+ * What a field's branding mark does with its tools. The mark's press, the
+ * keyboard shortcut and a host's call all run these, so opening and closing
+ * have one path.
+ */
+export interface MarkingToolsActions {
+    /**
+     * Open the tools and move focus into them. `returnFocus` is where focus
+     * goes when they close; without one it is the mark. Returns whether they
+     * are open.
+     */
+    open(returnFocus?: HTMLElement | null): boolean;
+    /** Close the tools and return focus. Returns whether they were open. */
+    close(): boolean;
+}
+
+const toolsActions = new WeakMap<HTMLElement, MarkingToolsActions>();
+
+/** Record the actions of the tools `mark` opens. */
+export function registerMarkingTools(
+    mark: HTMLElement,
+    actions: MarkingToolsActions,
+): void {
+    toolsActions.set(mark, actions);
+}
+
+/** The actions of the tools `mark` opens, or undefined for a mark with none. */
+export function markingToolsOf(
+    mark: HTMLElement,
+): MarkingToolsActions | undefined {
+    return toolsActions.get(mark);
+}
+
 /** Bind the field's tools shortcut without retaining a component instance. */
 export function bindMarkingToolsShortcut(root: HTMLElement): void {
     if (shortcutRoots.has(root)) return;
@@ -34,8 +67,7 @@ export function bindMarkingToolsShortcut(root: HTMLElement): void {
             if (!mark || mark.disabled) return;
             event.preventDefault();
             event.stopPropagation();
-            if (mark.getAttribute('aria-expanded') !== 'true') mark.click();
-            focusMarkingTools(mark);
+            markingToolsOf(mark)?.open();
         },
         true,
     );

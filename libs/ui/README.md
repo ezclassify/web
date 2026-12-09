@@ -273,6 +273,49 @@ const client = await connectContext({
 
 The markup and the rest of `main.ts` stay as they are.
 
+## Guide findings
+
+`guide-findings` lists where a guide's rules may apply in a document and asks
+the author about each one. Point it at the element holding the text and name the
+person answering:
+
+```html
+<textarea id="notes"></textarea>
+<div
+    data-ezclassify-controller="guide-findings"
+    data-ezclassify-guide-findings-text="notes"
+    data-ezclassify-guide-findings-actor-id="jsmith"
+    data-ezclassify-guide-findings-actor-name="J. Smith"></div>
+```
+
+Each answer is recorded in one click and reported in
+`ezclassify:guide-decision`. Keep the `stored` answers from
+`ezclassify:guide-decisions` to reopen the same answers, and send its
+`decisions` to the runtime. The options and events
+are in [docs/attributes.md](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#declaring-guide-findings).
+
+The panel is a check, not an editor. Only the matches the author's marking does
+not already cover are asked. A covered match is listed as covered, with one
+optional action to cite the guide as a source. Once the author says a rule
+applies, the card states what the accepted guidance calls for on that part or on
+the whole and whether the marking there meets it. The author changes the
+marking; the next audit reports on it as changed. Every marking and label it
+shows is the runtime's.
+
+`ezclassify:guide-decision` reports each answer with the `scopeId` of the unit
+the match is about and the audit with the answer applied.
+`ezclassify:guide-compilation` fires whenever what the accepted guidance calls
+for, or whether the markings meet it, changes. Its `report` holds the
+guidance's requirement in `guideAssessment.determinedRequiredWhole` and
+`evaluation.units[].determined`, with the comparisons in
+`determinedWholeCoverage` and `unitCoverage`, and is null when the guidance calls
+for nothing.
+
+To answer from your own control, call
+`ui.answerFinding(panel, findingId, decision, note?)`. It follows the same path
+as the card's buttons and resolves to `done`, `unknown-finding`, `refused`,
+`busy`, `unavailable` or `not-mounted`.
+
 ## Favorites
 
 Editable marking controls put Favorites in the EzClassify branding button's
@@ -671,6 +714,56 @@ turns it off.
 | `THEMES` / `applyTheme`                             | Built-in visual themes                           |
 | `defaultLocale` / `setLocale` / `resetLocale` / `t` | i18n support                                     |
 | `buildCategoryColorMap`                             | Map each scheme category id to its color         |
+| `StatusMark`                                        | Draw the status mark in your own chrome          |
+| `ui.openHelper` / `closeHelper` / `focusControl`    | Act on a marking control from your own UI        |
+| `ui.answerFinding`                                  | Answer a guide finding from your own UI          |
+
+## Show the status mark in your own chrome
+
+Every enhanced field carries the EzClassify status mark. `StatusMark` draws the
+same glyph anywhere else on the page, such as an add-in pane header. It needs no
+Context and no marking:
+
+```ts
+import { StatusMark } from '@ezclassify/ui';
+
+const mark = new StatusMark();
+mark.init(document.querySelector('#pane-header')!, { state: 'live' });
+
+mark.update({ state: 'error', label: 'Checking stopped' });
+```
+
+`state` is `neutral` (muted), `live` (strong: the text color on a light theme,
+gold on a dark one) or `error`. `count` shows a number beside the glyph and
+`label` is the accessible name. The mark follows your light and dark themes and
+forced colors the way a field's mark does. See
+[`docs/attributes.md`](https://github.com/ezclassify/web/blob/main/libs/ui/docs/attributes.md#status-mark-outside-a-field-programmatic-no-attribute).
+
+## Open a field's helper from your own UI
+
+Each marking control has a helper: the tabbed panel that lists what EzClassify
+fixed and what needs attention. A person opens it with the mark or
+Ctrl+Shift+Enter (Cmd+Shift+Enter on Mac). A host can open it from its own UI
+too, such as a button in a notice that names a field:
+
+```ts
+const ui = new EzClassifyUI(context);
+
+openHelper.addEventListener('click', () => {
+    ui.openHelper(titleInput, { returnFocus: openHelper });
+});
+```
+
+Opening moves focus into the helper. Closing, by `ui.closeHelper(titleInput)`
+or Escape, returns focus to `returnFocus`; without one it returns to the
+element that was focused when the helper opened, or to the field's mark.
+`ui.focusControl(titleInput)` puts focus in the field itself.
+
+Each call returns a `ControlActionResult` and never throws or waits: `done`,
+`not-mounted` (nothing is mounted on that element, or the runtime is
+destroyed), `disabled`, or `unavailable` (the control is still loading or has
+no helper). The React, Vue and Angular roots hand you the same runtime, so the
+same calls work there.
 
 ## Whole-marking fields
 

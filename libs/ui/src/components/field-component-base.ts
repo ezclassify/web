@@ -1,5 +1,6 @@
 import type { Assertion, Fix } from '@ezclassify/types';
 import { t } from '../i18n';
+import type { ControlActionResult } from '../control-actions';
 import { createFieldAction, type ClearActionOptions } from './clear-button';
 import { mountNativeFieldDefaults } from './field-chrome';
 import {
@@ -18,6 +19,7 @@ import {
     setStatusMarkError,
     setStatusMarkFindings,
     setStatusMarkFixes,
+    statusMarkTools,
     type StatusMarkOptions,
     type StatusMarkFinding,
 } from './status-mark';
@@ -36,6 +38,33 @@ export abstract class FieldComponentBase {
         FieldComponentBase['updateFieldReport']
     > | null = null;
     private releaseNativeFieldDefaults: (() => void) | null = null;
+
+    /**
+     * Open the field's helper and move focus into it. Focus returns to
+     * `returnFocus` when the helper closes, else to the element that was
+     * focused outside the field when it opened, else to the field's mark.
+     */
+    openHelper(returnFocus?: HTMLElement): ControlActionResult {
+        const tools = this.feedbackStatus
+            ? statusMarkTools(this.feedbackStatus)
+            : undefined;
+        return tools?.open(returnFocus) ? 'done' : 'unavailable';
+    }
+
+    /** Close the field's helper and return focus. Closed already is done. */
+    closeHelper(): ControlActionResult {
+        const tools = this.feedbackStatus
+            ? statusMarkTools(this.feedbackStatus)
+            : undefined;
+        if (!tools) return 'unavailable';
+        tools.close();
+        return 'done';
+    }
+
+    /** Move focus into the field's editable control. False when it has none. */
+    focusControl(): boolean {
+        return false;
+    }
 
     protected styleNativeField(host: HTMLElement): void {
         this.releaseNativeFieldDefaults?.();

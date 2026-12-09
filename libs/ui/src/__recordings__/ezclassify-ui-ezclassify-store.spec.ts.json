@@ -153,18 +153,24 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "aggregate",
+                            "value": "REFUSE"
                         }
                     ],
                     "displayColor": {
                         "background": "#2e7d32",
                         "text": "#ffffff"
                     },
-                    "errors": [],
+                    "errors": [
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`long` could not write `STUDENTS` (value-lossy): this concept has no codec in this field."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "STUDENTS",
-                    "valid": true,
+                    "rendered": "[unrepresentable:value-lossy]",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -695,18 +701,24 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "aggregate",
+                            "value": "INVALID"
                         }
                     ],
                     "displayColor": {
                         "background": "#2e7d32",
                         "text": "#ffffff"
                     },
-                    "errors": [],
+                    "errors": [
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`long` could not write `STUDENTS` (value-lossy): this concept has no codec in this field."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "STUDENTS",
-                    "valid": true,
+                    "rendered": "[unrepresentable:value-lossy]",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -1978,18 +1990,24 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "aggregate",
+                            "value": "EMPTY DEFAULT"
                         }
                     ],
                     "displayColor": {
                         "background": "#2e7d32",
                         "text": "#ffffff"
                     },
-                    "errors": [],
+                    "errors": [
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`long` could not write `STUDENTS` (value-lossy): this concept has no codec in this field."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "STUDENTS",
-                    "valid": true,
+                    "rendered": "[unrepresentable:value-lossy]",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -7190,7 +7208,8 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "aggregate",
+                            "value": "KEEP"
                         },
                         {
                             "categoryId": "from_school",
@@ -7209,11 +7228,16 @@
                         "background": "#2e7d32",
                         "text": "#ffffff"
                     },
-                    "errors": [],
+                    "errors": [
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`long` could not write `STUDENTS` (value-lossy): this concept has no codec in this field."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "STUDENTS",
-                    "valid": true,
+                    "rendered": "[unrepresentable:value-lossy]",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -8927,18 +8951,24 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "aggregate",
+                            "value": "2030-12-31"
                         }
                     ],
                     "displayColor": {
                         "background": "#2e7d32",
                         "text": "#ffffff"
                     },
-                    "errors": [],
+                    "errors": [
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`long` could not write `STUDENTS` (value-lossy): this concept has no codec in this field."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "STUDENTS",
-                    "valid": true,
+                    "rendered": "[unrepresentable:value-lossy]",
+                    "valid": false,
                     "warnings": []
                 }
             },

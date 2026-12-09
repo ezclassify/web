@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     bindMarkingToolsShortcut,
+    registerMarkingTools,
     buildMarkingTools,
     updateMarkingToolsCounts,
 } from './marking-tools';
@@ -219,7 +220,7 @@ describe('field tools shortcut', () => {
             document.body.append(root);
             const open = vi.fn();
             const commit = vi.fn();
-            mark.addEventListener('click', open);
+            registerMarkingTools(mark, { open, close: vi.fn() });
             input.addEventListener('keydown', commit);
             bindMarkingToolsShortcut(root);
             bindMarkingToolsShortcut(root);
@@ -256,7 +257,10 @@ describe('field tools shortcut', () => {
         const outside = document.createElement('input');
         document.body.append(root, outside);
         const open = vi.fn();
-        root.querySelector('button')!.addEventListener('click', open);
+        registerMarkingTools(root.querySelector('button')!, {
+            open,
+            close: vi.fn(),
+        });
         bindMarkingToolsShortcut(root);
         for (const options of [
             { ctrlKey: true },
@@ -292,8 +296,14 @@ describe('field tools shortcut', () => {
         const inner = outer.querySelector('div')!;
         const outerOpen = vi.fn();
         const innerOpen = vi.fn();
-        outer.querySelector('button')!.addEventListener('click', outerOpen);
-        inner.querySelector('button')!.addEventListener('click', innerOpen);
+        registerMarkingTools(outer.querySelector('button')!, {
+            open: outerOpen,
+            close: vi.fn(),
+        });
+        registerMarkingTools(inner.querySelector('button')!, {
+            open: innerOpen,
+            close: vi.fn(),
+        });
         bindMarkingToolsShortcut(outer);
         bindMarkingToolsShortcut(inner);
         inner.querySelector('input')!.dispatchEvent(

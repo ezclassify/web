@@ -24,6 +24,7 @@
  */
 export { EzClassifyUI } from './ezclassify-ui';
 export type { ControllerName } from './element-scanner';
+export type { ControlActionResult } from './control-actions';
 export { isUnverified, watchUnverified } from './unverified';
 export type { UnverifiedChangeDetail } from './unverified';
 export type { EzClassifyAttributes } from './added-attributes';
@@ -56,8 +57,17 @@ export type {
 } from './components';
 export { MarkedTextArea } from './components';
 export type { MarkedTextAreaOptions, MarkedSegment } from './components';
+export { StatusMark } from './components';
+export type { StatusMarkProps, StatusMarkState } from './components';
 export { MarkedInput } from './components';
 export type { MarkedInputOptions } from './components';
+export type {
+    GuideDecisionEventDetail,
+    GuideDecisionsEventDetail,
+    GuideStoredDecision,
+    GuideCompilationEventDetail,
+    GuideAnswerResult,
+} from './components';
 export type {
     FavoriteEntry,
     FavoritesConfig,

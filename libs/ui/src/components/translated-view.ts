@@ -47,6 +47,7 @@ import { EMPTY_VALUE } from '../text-utils';
 import { t } from '../i18n';
 import { adoptStyles, type AdoptedStyles } from '../styles/adopt';
 import translatedViewCss from './translated-view.css?inline';
+import { setMarkingText } from './marking-text';
 
 /** The host attribute that declares a translated view. */
 export const TRANSLATE_ATTRIBUTE = 'data-ezclassify-translate';
@@ -323,7 +324,8 @@ export class TranslatedView implements ComponentInstance {
         }
 
         this.rendered = result.target.rendered;
-        this.markingEl.textContent = this.rendered || EMPTY_VALUE;
+        if (this.rendered) setMarkingText(this.markingEl, this.rendered);
+        else this.markingEl.textContent = EMPTY_VALUE;
         if (!result.target.valid) {
             this.markingEl.setAttribute('aria-invalid', 'true');
             this.noteEl.textContent = t('translate.targetInvalid');

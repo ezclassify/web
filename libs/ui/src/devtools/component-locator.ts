@@ -909,6 +909,7 @@ export function createComponentLocator(
                 left + gap,
                 Math.min(
                     visibleLeft + rem * 0.6,
+                    visibleRight - labelRect.width,
                     left + width - labelRect.width - gap,
                 ),
             );

@@ -120,7 +120,7 @@
 }
 
 .ez-access-handbook__group-arrow {
-    font-size: calc(1em * 0.8125);
+    font-size: calc(1em * 0.8125 / 0.875);
     width: 1rem;
     text-align: center;
     flex-shrink: 0;
@@ -133,7 +133,7 @@
     font-weight: 400;
     color: var(--ez-color-muted, #777);
     margin-left: auto;
-    font-size: calc(1em * 0.8125);
+    font-size: calc(1em * 0.8125 / 0.875);
 }
 
 .ez-access-handbook__group-body {

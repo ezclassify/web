@@ -21,6 +21,7 @@ import {
     type ReferenceSurfaceLabel,
     type StructuralView,
 } from '@ezclassify/types';
+import { setMarkingText } from './marking-text';
 import { announce, createAnnouncer } from './component-utils';
 import { t } from '../i18n';
 
@@ -314,7 +315,9 @@ export function buildOverallMarking(
     const label = document.createElement('span');
     label.className = 'ez-sr-only';
     label.textContent = t('aria.overallMarkingPrefix');
-    line.append(label, marking);
+    const text = document.createElement('span');
+    setMarkingText(text, marking);
+    line.append(label, text);
     return line;
 }
 

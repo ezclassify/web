@@ -1,5 +1,6 @@
 import { bindTextToolsEdges } from '../text-caret-edge';
 import { bindMarkingToolsShortcut } from '../marking-tools';
+import { setMarkingText } from '../marking-text';
 /**
  * ComposerView: the one row renderer and surface every field's picker paints.
  *
@@ -1548,7 +1549,7 @@ export class ComposerView {
             label.textContent = t(
                 refused ? 'composer.notSaved' : 'composer.savesAs',
             );
-            value.textContent = reading.rendered;
+            setMarkingText(value, reading.rendered);
             const changes = document.createElement('span');
             changes.className = 'ez-composer__changes';
             // A handful of marks reads at a glance; a long list pushes the
@@ -1668,7 +1669,11 @@ export class ComposerView {
             // the row shows that marking (with whatever the text did read
             // folded in) followed by the fragments still unread. The typed
             // text alone would claim the field saves only the fragment.
-            if (reading.rendered) into.append(reading.rendered);
+            if (reading.rendered) {
+                const held = document.createElement('span');
+                setMarkingText(held, reading.rendered);
+                into.append(held);
+            }
             for (const span of spans) {
                 const typing = !s.invalid && isTypingFragment(span, s.token);
                 const mark = document.createElement('mark');

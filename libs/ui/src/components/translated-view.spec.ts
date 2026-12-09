@@ -223,6 +223,13 @@ describe('TranslatedView', () => {
             ],
         });
         expect(view.getRendered()).toBe('RESTRICTED-LABEL');
+        const run = el.querySelector<HTMLElement>(
+            '.ez-translated-view__marking span',
+        )!;
+        expect([run.textContent, run.className]).toEqual([
+            'RESTRICTED-LABEL',
+            'ez-marking-run',
+        ]);
     });
 
     describe('a candidate that lost a selection', () => {

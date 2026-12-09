@@ -198,7 +198,7 @@
     position: relative;
     border: none;
     color: inherit;
-    font-size: calc(1em * 0.8125);
+    font-size: 1em;
     cursor: pointer;
     padding: 0;
     margin-left: 0.0625rem;
@@ -530,4 +530,9 @@
     .ez-clear-button:focus-visible {
         outline-color: Highlight;
     }
+}
+
+/* One token of a marking: a line never ends inside it. */
+.ez-marking-run {
+    white-space: nowrap;
 }

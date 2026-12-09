@@ -295,6 +295,11 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         return this.container;
     }
 
+    override focusControl(): boolean {
+        this.focusField();
+        return true;
+    }
+
     /**
      * Put focus in the field itself: after a keyboard clear, and after an undo.
      * The first control in the field's frame that takes focus, outside its

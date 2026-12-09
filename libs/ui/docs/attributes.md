@@ -44,7 +44,7 @@ The attributes split into five groups:
 
 | Attribute                              | Owner                                             | Audience | Values                                                                                                                                                                                                                                                                                              | Default                       |
 | -------------------------------------- | ------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| `data-ezclassify-controller`           | `element-scanner`                                 | author   | one of: `tags`, `select`, `checklist`, `selector`, `banner`, `handbook`, `guidebook`, `access-handbook`, `crosswalk-handbook`, `guide-checklist`, `decisionflow`, `hidden`, `marked-textarea`, `marked-input`, `marking`, `text`, `equivalency`, `context-reference`                                | (none)                        |
+| `data-ezclassify-controller`           | `element-scanner`                                 | author   | one of: `tags`, `select`, `checklist`, `selector`, `banner`, `handbook`, `guidebook`, `access-handbook`, `crosswalk-handbook`, `guide-checklist`, `guide-findings`, `decisionflow`, `hidden`, `marked-textarea`, `marked-input`, `marking`, `text`, `equivalency`, `context-reference`              | (none)                        |
 | `data-ezclassify-marking`              | `binding-model` / `ezclassify-ui`                 | author   | presence-only; a marking with no controller, whose DOM `id` is the marking id. A visible text input gets the validation helper, a hidden input holds the value as data, and any other element shows the rendered text. A native `<select>` with `facet-of` and `category` binds in place without it | (none)                        |
 | `data-ezclassify-whole`                | `binding-model`                                   | author   | on a container: the marking id of the whole it holds. The host with that DOM id is the whole; every other marking host inside is a part of it                                                                                                                                                       | (none)                        |
 | `data-ezclassify-part-of`              | `binding-model`                                   | author   | whole marking id, on a part that does not sit inside its whole's container. It always names a whole and the host always reads as a part                                                                                                                                                             | (none)                        |
@@ -188,7 +188,13 @@ renamed. The cases:
 - a `guide-checklist` with a `selected` that is not a list of selectable rules
   in its guides (`guide-selection-refused`), or an `editor` or `result` naming
   no such element (`guide-target-missing`). See
-  [Declaring a guide checklist](#declaring-a-guide-checklist).
+  [Declaring a guide checklist](#declaring-a-guide-checklist);
+- a `guide-findings` with no resolvable Context (`guide-context-missing`), a
+  `text` naming no element (`guide-target-missing`), an `actor-id` or
+  `actor-name` that is missing or too long (`guide-actor-refused`), a
+  `document-date` that is not a calendar date (`guide-date-refused`), or
+  `decisions` that are not a list of answers (`guide-decisions-refused`). See
+  [Declaring guide findings](#declaring-guide-findings).
 
 ### Rollup outputs and buckets
 
@@ -293,6 +299,68 @@ glyph's color. `data-ezclassify-no-tooltips` silences passive explanations;
 editable marking tools and error reports remain available. The mark itself is
 state display and cannot be disabled.
 
+### Status mark outside a field (programmatic, no attribute)
+
+A host that shows the mark in its own chrome, such as an add-in pane header,
+draws it with `StatusMark`. It needs no Context and no marking, and it takes no
+`data-ezclassify-*` attribute. The mark is the same glyph and stylesheet a field
+carries, so it follows the same light and dark themes, the same
+`--ez-status-mark-color`, `--ez-status-mark-strong-color` and `--ez-color-error`
+tokens, and the system palette under forced colors.
+
+```ts
+import { StatusMark } from '@ezclassify/ui';
+
+const mark = new StatusMark();
+mark.init(header, { state: 'live', count: 2, label: 'Findings' });
+mark.update({ state: 'error', label: 'Checking stopped' });
+mark.destroy();
+```
+
+| Property | Values                        | Shows                                                                       |
+| -------- | ----------------------------- | --------------------------------------------------------------------------- |
+| `state`  | `neutral` (default)           | The muted glyph, nothing to report                                          |
+|          | `live`                        | The strong glyph: the theme's text color on a light palette, gold on a dark |
+|          | `error`                       | The whole glyph in the error color                                          |
+| `count`  | positive integer              | The number beside the glyph, in any state                                   |
+| `label`  | string (default `EzClassify`) | The accessible name; a count is read after it                               |
+
+`update` replaces the description whole, so a property left out returns to its
+default. The glyph is one cap height tall, so it scales with the font size of
+its host. The mark is an image, not a control: it takes no focus and opens
+nothing. `init` and `update` throw on a state that is not listed or a count that
+is not a non-negative integer.
+
+### Opening a field's helper from the page (programmatic, no attribute)
+
+The helper the mark opens, which holds the auto-fixes, favorites and what needs
+attention, can be opened by a host's own button. There is no attribute for it:
+the host holds the `EzClassifyUI` runtime and names the field's element.
+
+```ts
+openHelper.addEventListener('click', () => {
+    ui.openHelper(titleInput, { returnFocus: openHelper });
+});
+```
+
+| Call                             | Does                                     |
+| -------------------------------- | ---------------------------------------- |
+| `ui.openHelper(field, options?)` | Opens the helper and moves focus into it |
+| `ui.closeHelper(field)`          | Closes it and returns focus              |
+| `ui.focusControl(field)`         | Puts focus in the field's editable part  |
+
+`options.returnFocus` is where focus goes when the helper closes. Without it,
+focus returns to the element that was focused outside the field when the helper
+opened, or to the field's mark. The mark's press and the keyboard shortcut run
+the same open and close, so every way in behaves alike. Escape closes the
+helper and returns focus the same way.
+
+Each call returns `done`, `not-mounted`, `disabled` or `unavailable`, and never
+throws or waits. `done` also answers a call that finds the helper already in the
+state asked for. Accepting a fix and clearing stay inside the helper and the
+field, where the person decides them; a host opens the helper and the person
+chooses.
+
 ### Incomplete readings (runtime elements, not attributes)
 
 When a MarkedTextArea's scan stops before the end of its text, or fails, the
@@ -346,6 +414,13 @@ verbatim and have no effect unless the controller reads them.
 | `data-ezclassify-guide-checklist-selected`        | `guide-checklist`    | author   | JSON array of `{ guideId, ruleId }`; the rules selected when the checklist opens                                                  | none selected                      |
 | `data-ezclassify-guide-checklist-editor`          | `guide-checklist`    | author   | empty or `"true"` for a built-in textarea; else the id of a `<textarea>` on the page; `"false"` for none                          | no text analysis                   |
 | `data-ezclassify-guide-checklist-result`          | `guide-checklist`    | author   | id of the element that shows the computed marking and its breakdown                                                               | the checklist panel                |
+| `data-ezclassify-guide-checklist-show-rationale`  | `guide-checklist`    | author   | empty or `"true"` shows each rule's remarks under it; `"false"` hides them                                                        | hidden                             |
+| `data-ezclassify-guide-findings-text`             | `guide-findings`     | author   | id of the element holding the document; a form control's value or any other element's text. Audited again after typing pauses     | (required)                         |
+| `data-ezclassify-guide-findings-actor-id`         | `guide-findings`     | author   | the identifier your application knows the person applying guidance by; recorded with each answer                                  | (required)                         |
+| `data-ezclassify-guide-findings-actor-name`       | `guide-findings`     | author   | the person's name, and position where you have it; recorded with each answer                                                      | (required)                         |
+| `data-ezclassify-guide-findings-document-date`    | `guide-findings`     | author   | the document's date, `YYYY-MM-DD`, which a duration in years counts from                                                          | none sent                          |
+| `data-ezclassify-guide-findings-decisions`        | `guide-findings`     | author   | JSON array of the answers to open with: the `stored` answers reported by `ezclassify:guide-decisions`                             | none answered                      |
+| `data-ezclassify-guide-findings-show-rationale`   | `guide-findings`     | author   | `"false"` hides each rule's remarks on its card                                                                                   | shown                              |
 
 > Shared options harvested off the host (not under the controller prefix):
 > `data-ezclassify-format`, `data-ezclassify-scope`, `data-ezclassify-scheme`
@@ -365,7 +440,7 @@ page, with no code:
     data-ezclassify-controller="guide-checklist"
     data-ezclassify-guide-checklist-editor="notes"
     data-ezclassify-guide-checklist-result="marking"
-    data-ezclassify-guide-checklist-selected='[{"guideId":"data-guide","ruleId":"ip_addr"}]'></div>
+    data-ezclassify-guide-checklist-selected='[{"guideId":"data-guide","ruleId":"ip-address"}]'></div>
 
 <div id="marking"></div>
 ```
@@ -383,6 +458,169 @@ the evaluation, so a page showing the marking elsewhere starts out correct.
 These options are read once. Anything the checklist cannot honor refuses the
 whole checklist: it shows that it is unavailable, evaluates nothing, and fires
 `ezclassify:host-error`.
+
+### Declaring guide findings
+
+Guide findings shows each place in a document where a guide's rule may apply,
+with the guide's own text and the rule's words, and asks the author whether it
+applies. It reads the text, asks the Context's runtime for the matches, and
+never changes your document.
+
+```html
+<textarea id="notes">The server at 10.42.0.1 is in Building 7.</textarea>
+
+<div
+    data-ezclassify-controller="guide-findings"
+    data-ezclassify-guide-findings-text="notes"
+    data-ezclassify-guide-findings-actor-id="jsmith"
+    data-ezclassify-guide-findings-actor-name="J. Smith"></div>
+```
+
+Each match is a card with two equal answers, "It applies" and "It does not
+apply". Neither is chosen for the author, and each is recorded in one click. An
+optional note travels with the answer. Once the author says a rule applies, the
+card states what the accepted guidance calls for on the unit the match is about,
+the part or the whole, and whether the marking there meets it: it meets it, it
+does not show some labels yet, or it does not meet it yet. When the guidance
+calls for nothing in that marking's own text, the card says so and makes no
+comparison. The panel never changes the marking. The author changes it, and the
+next audit reports on the marking as changed. When the guide computes a rule
+from the answers the author confirmed, the rule is shown with what it calls
+for. It asks nothing.
+
+The component says what was checked. It reports how many matches are
+unanswered and states plainly what it does not know:
+
+- When the runtime cannot be reached, the panel says "Not checked", keeps the
+  last matches on screen marked as not current, and offers "Check again".
+- When the runtime answers that it kept no record of an answer, the card says
+  "Not recorded".
+- When the runtime does not answer a decision at all (a timeout, a dropped
+  connection or an unreadable reply), the card says "Not confirmed": the answer
+  stands in the panel and may or may not have been recorded.
+- When the runtime reports that the text changed under an answer, nothing is
+  kept, the match is checked again and asked as changed text.
+
+Every request to the runtime is abandoned after 10 seconds and a late reply is
+dropped. An unreachable runtime never blocks the author's work. Answers for
+matches the document no longer holds are dropped after each completed check and
+reported in `ezclassify:guide-decisions`.
+
+`ezclassify:guide-decisions` reports every answer twice. `decisions` holds the
+determinations, exactly what the runtime accepts: send these to the runtime,
+for example as the `guideDeterminations` of a document audit. `stored` holds the
+same answers with `recorded`: `true` when the runtime recorded it, `false` when
+the runtime answered that it kept no record, and `null` when the runtime did
+not answer. Keep `stored` and hand it back in the `decisions` option, so a
+reopened panel shows the same "Not recorded" or "Not confirmed" line under the
+answer. Never send `stored` to the runtime, which rejects the unknown field.
+`getDecisions()` and `getStoredDecisions()` return the same two lists. A
+`recorded` that is not `true`, `false` or `null` refuses the `decisions`
+option; an answer without one shows no line.
+
+`actor-id` and `actor-name` may not be blank or hold control characters; the
+component refuses them with `guide-actor-refused`. A note holds at most 1000
+characters, a limit of this component.
+
+Unlike the checklist, which is a reference list, this panel asks a question, so
+each card shows the rule's remarks unless you set `show-rationale` to `"false"`.
+The guide checklist shows them only when you set `show-rationale`.
+
+Guide text, rule text and the passage are rendered as text, never as markup.
+
+Only the matches the runtime reports as not covered are asked, and only those
+count as unanswered. A match the author's marking already covers is shown in its
+own collapsed list, with one action, "Cite as source", that sends an accepted
+answer. The panel's status line follows what the runtime reports: no guide
+applies, the guidance could not be compared, not every match is shown, no match
+was found, or the count of matches still to answer.
+
+Events, on the host, bubbling and composed:
+
+| Event                          | `detail`                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `ezclassify:guide-decision`    | `{ determination, recorded, record?, scopeId, report }` for every answer given                                      |
+| `ezclassify:guide-decisions`   | `{ decisions, stored }`, every answer so far; send `decisions` to the runtime, keep `stored` and pass it back       |
+| `ezclassify:guide-compilation` | `{ computedRules, report }` whenever what the accepted guidance calls for, or whether the markings meet it, changes |
+
+`recorded` is true when the runtime wrote and synced its record of the answer,
+false when it answered that it kept none, and null when it did not answer and
+the record may or may not exist. `scopeId` names the unit the match is about:
+the part or unmarked span holding all of its evidence, else `document`. Scope
+ids are the runtime's names for the units of one audit. `report` on
+`ezclassify:guide-decision` is the audit with the answer applied, and is null
+when the runtime gave none and when the text changed while the answer was in
+flight.
+
+### What the guidance calls for
+
+The runtime compares and reports; the host shows it. Nothing here asks the host
+to combine, compare or judge a marking.
+
+- `report.guideAssessment.determinedRequiredWhole.rendered` is what the
+  accepted guidance calls for on the whole, and
+  `report.guideAssessment.determinedWholeCoverage` says whether the authored
+  whole marking meets it: `covered`, and `missingLabels` for what it does not
+  show.
+- Each `report.guideAssessment.evaluation.units[].determined` is what the
+  guidance calls for on one unit, and the entry of
+  `report.guideAssessment.unitCoverage` with the same `scopeId` compares the
+  unit's authored marking with it. Find the unit in `report.parts` or
+  `report.unmarkedSpans` by its `scopeId`.
+- An empty `rendered` means the guidance calls for nothing in that marking's
+  own text.
+
+`ezclassify:guide-compilation` fires whenever any part of these results
+changes: for the whole and for each unit, the compiled result in full (its
+`rendered`, `valid`, `errors`, each of its `surfaces` with its own `rendered`
+and `valid`, its `basis` and its rules, computed rules included) and the
+coverage report in full (`covered`, `missing` and `missingLabels`, `excess` and
+`excessLabels`, `refusals`). Whatever changed it counts: an answer confirmed,
+changed or dropped because its passage was edited away, computed rules
+changing, or the text or its markings changing. It never fires twice for an
+unchanged result, so a new revision of the document that leaves all of this as
+it was does not fire it, and it does not fire on mount when the guidance calls
+for nothing. `report` is null, with an empty
+`computedRules`, when the guidance calls for nothing any more.
+
+### Answering from your own control
+
+`ui.answerFinding(panel, findingId, decision, note?)` gives an answer from
+outside the panel mounted on `panel`, for example from an inline control beside
+the text a match was found in. It takes the same path as the card's buttons: the
+runtime records the answer, the panel shows it, and the three events report it.
+It has no attribute, waits as long as any other request to the runtime and never
+throws. It resolves to:
+
+| Result            | Meaning                                                                         |
+| ----------------- | ------------------------------------------------------------------------------- |
+| `done`            | the answer was given and is held here, whether or not the runtime recorded it   |
+| `unknown-finding` | the finding is not among the current matches, or the runtime no longer holds it |
+| `refused`         | the answer is not accepted, such as a note over 1000 characters                 |
+| `busy`            | another answer is on the wire; try again once it lands                          |
+| `unavailable`     | the panel has no current audit to answer against, or was destroyed              |
+| `not-mounted`     | the element is not a guide panel this runtime mounted                           |
+
+```ts
+const result = await ui.answerFinding(panel, finding.findingId, 'accepted');
+```
+
+Type each `detail` with `GuideDecisionEventDetail`, `GuideDecisionsEventDetail`
+and `GuideCompilationEventDetail`, and the result of `answer()` with
+`GuideAnswerResult`, all exported from `@ezclassify/ui`:
+
+```ts
+import type { GuideDecisionsEventDetail } from '@ezclassify/ui';
+
+host.addEventListener('ezclassify:guide-decisions', (event) => {
+    const { decisions, stored } = (
+        event as CustomEvent<GuideDecisionsEventDetail>
+    ).detail;
+    save(stored); // reopen with these as the `decisions` option
+    // `decisions` is what the runtime takes as guideDeterminations.findings
+    sendToRuntime(decisions);
+});
+```
 
 ## Context reference drawer
 

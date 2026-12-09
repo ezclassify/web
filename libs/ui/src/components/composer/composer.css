@@ -326,6 +326,8 @@
 }
 .ez-composer__problems > .ez-composer__result-rule {
     display: block;
+    /* The fold already sets the report size; keep the rule at that size. */
+    font-size: 1em;
     margin-block-start: 0.25rem;
 }
 

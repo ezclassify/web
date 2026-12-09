@@ -313,3 +313,148 @@ describe('attributes a script sets after initialization', () => {
         expect(field.nextElementSibling).toBeNull();
     });
 });
+
+describe('host actions on a marking control', () => {
+    function markOf(field: HTMLElement): HTMLElement {
+        return field
+            .closest('.marking-field-wrap')!
+            .querySelector<HTMLElement>('.ez-status-mark')!;
+    }
+
+    async function mountField() {
+        root.innerHTML = `
+            <button id="open" type="button">Open the helper</button>
+            <input id="title" value="HIGH">`;
+        const ui = await mount();
+        await ready(ui);
+        ui.add(el('title'), 'marking');
+        return ui;
+    }
+
+    it('opens the helper from a host button and returns focus to it on close', async () => {
+        const ui = await mountField();
+        const button = root.querySelector<HTMLElement>('#open')!;
+        button.focus();
+
+        expect(ui.openHelper(el('title'))).toBe('done');
+        const mark = markOf(el('title'));
+        expect(mark.getAttribute('aria-expanded')).toBe('true');
+        const tip = document.getElementById(
+            mark.getAttribute('aria-describedby')!,
+        )!;
+        expect(tip.contains(document.activeElement)).toBe(true);
+
+        expect(ui.closeHelper(el('title'))).toBe('done');
+        expect(mark.getAttribute('aria-expanded')).toBe('false');
+        expect(document.activeElement).toBe(button);
+    });
+
+    it('returns focus to the element the host names', async () => {
+        const ui = await mountField();
+        const button = root.querySelector<HTMLElement>('#open')!;
+
+        ui.openHelper(el('title'), { returnFocus: button });
+        ui.closeHelper(el('title'));
+
+        expect(document.activeElement).toBe(button);
+    });
+
+    it('answers done when the helper is already in the state asked for', async () => {
+        const ui = await mountField();
+
+        expect(ui.closeHelper(el('title'))).toBe('done');
+        expect(ui.openHelper(el('title'))).toBe('done');
+        expect(ui.openHelper(el('title'))).toBe('done');
+    });
+
+    it('moves focus into the control', async () => {
+        const ui = await mountField();
+        root.querySelector<HTMLElement>('#open')!.focus();
+
+        expect(ui.focusControl(el('title'))).toBe('done');
+        expect(
+            el('title')
+                .closest('.marking-field-wrap')!
+                .contains(document.activeElement),
+        ).toBe(true);
+    });
+
+    it('says not-mounted for an element no control is mounted on', async () => {
+        const ui = await mountField();
+        const button = root.querySelector<HTMLElement>('#open')!;
+
+        expect(ui.openHelper(button)).toBe('not-mounted');
+        expect(ui.closeHelper(button)).toBe('not-mounted');
+        expect(ui.focusControl(button)).toBe('not-mounted');
+    });
+
+    it('says not-mounted after the runtime is destroyed', async () => {
+        const ui = await mountField();
+        ui.destroy();
+
+        expect(ui.openHelper(el('title'))).toBe('not-mounted');
+        expect(ui.closeHelper(el('title'))).toBe('not-mounted');
+        expect(ui.focusControl(el('title'))).toBe('not-mounted');
+    });
+
+    it('says disabled for a disabled control and leaves its helper closed', async () => {
+        const ui = await mountField();
+        const mark = markOf(el('title'));
+        el('title').disabled = true;
+
+        expect(ui.openHelper(el('title'))).toBe('disabled');
+        expect(ui.closeHelper(el('title'))).toBe('disabled');
+        expect(ui.focusControl(el('title'))).toBe('disabled');
+        expect(mark.getAttribute('aria-expanded')).not.toBe('true');
+    });
+
+    it('says unavailable for a control that has no helper', async () => {
+        root.innerHTML = `<input id="view" type="hidden" data-ezclassify-aggregate>`;
+        const ui = await mount();
+        await ready(ui);
+        root.insertAdjacentHTML('beforeend', '<div id="banner"></div>');
+        ui.add(root.querySelector<HTMLElement>('#banner')!, 'banner', {
+            aggregate: true,
+        });
+
+        const banner = root.querySelector<HTMLElement>('#banner')!;
+        expect(ui.openHelper(banner)).toBe('unavailable');
+        expect(ui.closeHelper(banner)).toBe('unavailable');
+        expect(ui.focusControl(banner)).toBe('unavailable');
+    });
+    it('hands a guide answer to the control mounted on the element and returns its result', async () => {
+        const ui = await mountField();
+        const panel = root.querySelector<HTMLElement>('#open')!;
+        const answer = vi.fn(async () => 'busy' as const);
+        (ui as unknown as { mounted: Map<HTMLElement, unknown> }).mounted.set(
+            panel,
+            { answer },
+        );
+
+        expect(await ui.answerFinding(panel, 'f-1', 'accepted', 'why')).toBe(
+            'busy',
+        );
+        expect(answer).toHaveBeenCalledWith('f-1', 'accepted', 'why');
+    });
+
+    it('says not-mounted for an answer to an element no control is mounted on, and after destroy', async () => {
+        const ui = await mountField();
+        const button = root.querySelector<HTMLElement>('#open')!;
+
+        expect(await ui.answerFinding(button, 'f-1', 'accepted')).toBe(
+            'not-mounted',
+        );
+        ui.destroy();
+        expect(await ui.answerFinding(el('title'), 'f-1', 'accepted')).toBe(
+            'not-mounted',
+        );
+    });
+
+    it('says unavailable for an answer to a control that takes none', async () => {
+        const ui = await mountField();
+
+        expect(await ui.answerFinding(el('title'), 'f-1', 'accepted')).toBe(
+            'unavailable',
+        );
+    });
+});

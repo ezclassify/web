@@ -48,6 +48,7 @@ export function schemeOnlyContext(scheme: unknown): ContextAdapter {
         describeSchemes: unavailable('describe its schemes'),
         describeCrosswalks: () => [],
         audit: unavailable('audit a document'),
+        decide: unavailable('record a decision'),
         checkContextAccess: unavailable('check access'),
         accessRequirements: unavailable('describe access requirements'),
         translate: unavailable('translate a marking'),

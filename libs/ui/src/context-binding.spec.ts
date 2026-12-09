@@ -54,6 +54,7 @@ function contextHolding(
             typeof schemes === 'function' ? schemes : () => schemes,
         describeCrosswalks: unavailable,
         audit: unavailable,
+        decide: unavailable,
         checkContextAccess: unavailable,
         accessRequirements: unavailable,
         translate: unavailable,

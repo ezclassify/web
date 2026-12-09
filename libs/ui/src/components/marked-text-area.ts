@@ -1270,6 +1270,12 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         }));
     }
 
+    override focusControl(): boolean {
+        if (this.picker) this.picker.focus();
+        else this.textarea.focus();
+        return true;
+    }
+
     destroy(): void {
         this.destroyAfterDraft(() => this.teardown());
     }
