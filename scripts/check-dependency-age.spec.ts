@@ -6,8 +6,9 @@
  * name a local http server standing in for a registry, so no test reaches the
  * network.
  */
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { createServer, type Server } from 'node:http';
+import { mkdirSync } from 'node:fs';
 import { chmodSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
@@ -20,6 +21,13 @@ const guard = resolve(repositoryRoot, 'scripts/check-dependency-age.mjs');
 const DAY_MS = 86_400_000;
 const publishTimes: Record<string, Record<string, string>> = {};
 
+/** Advisories the stand-in OSV answers with, keyed `name@version`. */
+const advisories: Record<
+    string,
+    Array<{ id: string; withdrawn?: string }>
+> = {};
+let advisoryMode: 'ok' | 'down' | 'malformed' = 'ok';
+
 let server: Server;
 let registry: string;
 
@@ -29,6 +37,44 @@ function isoDaysAgo(days: number): string {
 
 beforeAll(async () => {
     server = createServer((req, res) => {
+        if (req.method === 'POST' && req.url === '/v1/query') {
+            let raw = '';
+            req.on('data', (chunk) => (raw += chunk));
+            req.on('end', () => {
+                if (advisoryMode === 'down') {
+                    res.writeHead(503).end('{}');
+                    return;
+                }
+                if (advisoryMode === 'malformed') {
+                    res.writeHead(200).end('not json');
+                    return;
+                }
+                const query = JSON.parse(raw) as {
+                    version: string;
+                    package: { name: string; ecosystem: string };
+                    page_token?: string;
+                };
+                const all =
+                    query.package.ecosystem === 'npm'
+                        ? (advisories[
+                              `${query.package.name}@${query.version}`
+                          ] ?? [])
+                        : [];
+                // Two per page, so a fix whose advisories span pages is read whole.
+                const start = Number(query.page_token ?? 0);
+                const vulns = all.slice(start, start + 2);
+                res.writeHead(200, { 'content-type': 'application/json' });
+                res.end(
+                    JSON.stringify({
+                        ...(vulns.length > 0 ? { vulns } : {}),
+                        ...(start + 2 < all.length
+                            ? { next_page_token: String(start + 2) }
+                            : {}),
+                    }),
+                );
+            });
+            return;
+        }
         const name = decodeURIComponent((req.url ?? '/').slice(1));
         const times = publishTimes[name];
         if (!times) {
@@ -351,5 +397,336 @@ describe('third-party dependency quarantine guard', () => {
         expect(result.output).toContain('Could not reach http://127.0.0.1:1');
         expect(result.output).toContain('fresh-lib@9.9.9');
         expect(result.output).toContain('published less than 7 day(s) ago');
+    });
+
+    describe('admission of a young version through the base lockfile', () => {
+        const oldIntegrity = 'sha512-old';
+        const newIntegrity = 'sha512-new';
+
+        function entryFor(
+            name: string,
+            version: string,
+            integrity: string,
+        ): Record<string, unknown> {
+            return {
+                version,
+                integrity,
+                resolved: `${registry}/${name}/-/${name}-${version}.tgz`,
+            };
+        }
+
+        /**
+         * A throwaway repository whose first commit holds `baseEntries` and
+         * whose second holds `headEntries`; the guard is told the first is the
+         * base. With `baseEntries` null, no lockfile exists at the base.
+         */
+        function repository(
+            baseEntries: Record<string, unknown> | null,
+            headEntries: Record<string, unknown>,
+        ): { lockfile: string; base: string } {
+            const dir = mkdtempSync(
+                resolve(tmpdir(), 'ezclassify-dependency-age-repo-'),
+            );
+            mkdirSync(dir, { recursive: true });
+            const git = (...args: string[]) =>
+                execFileSync(
+                    'git',
+                    [
+                        '-C',
+                        dir,
+                        '-c',
+                        'user.name=Test',
+                        '-c',
+                        'user.email=test@example.test',
+                        '-c',
+                        'commit.gpgsign=false',
+                        ...args,
+                    ],
+                    { encoding: 'utf8' },
+                ).trim();
+            const lockfile = resolve(dir, 'package-lock.json');
+            const write = (entries: Record<string, unknown>) =>
+                writeFileSync(
+                    lockfile,
+                    JSON.stringify({
+                        name: 'fixture',
+                        lockfileVersion: 3,
+                        packages: {
+                            '': { name: 'fixture', version: '1.0.0' },
+                            ...entries,
+                        },
+                    }),
+                );
+            git('init', '-q');
+            if (baseEntries === null) {
+                writeFileSync(resolve(dir, 'README'), 'base');
+                git('add', '.');
+            } else {
+                write(baseEntries);
+                git('add', 'package-lock.json');
+            }
+            git('commit', '-q', '-m', 'base');
+            const base = git('rev-parse', 'HEAD');
+            write(headEntries);
+            git('add', '.');
+            git('commit', '-q', '-m', 'head', '--allow-empty');
+            return { lockfile, base };
+        }
+
+        function runAgainst(
+            repo: { lockfile: string; base: string },
+            env: Record<string, string> = {},
+        ) {
+            return run(repo.lockfile, {
+                EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: repo.base,
+                EZCLASSIFY_DEPENDENCY_AGE_ADVISORY_API: registry,
+                ...env,
+            });
+        }
+
+        function reset(name: string): void {
+            advisoryMode = 'ok';
+            for (const key of Object.keys(advisories))
+                if (key.startsWith(`${name}@`)) delete advisories[key];
+            publishTimes[name] = {
+                '1.0.0': isoDaysAgo(60),
+                '1.0.1': isoDaysAgo(1),
+            };
+        }
+
+        it('admits a young version that replaces an affected one and is itself clean, reading every advisory page', async () => {
+            reset('fixed-lib');
+            advisories['fixed-lib@1.0.0'] = [
+                { id: 'GHSA-aaaa' },
+                { id: 'GHSA-bbbb' },
+                { id: 'GHSA-cccc' },
+            ];
+            const result = await runAgainst(
+                repository(
+                    {
+                        'node_modules/fixed-lib': entryFor(
+                            'fixed-lib',
+                            '1.0.0',
+                            oldIntegrity,
+                        ),
+                    },
+                    {
+                        'node_modules/fixed-lib': entryFor(
+                            'fixed-lib',
+                            '1.0.1',
+                            newIntegrity,
+                        ),
+                    },
+                ),
+            );
+            expect(result.output).toContain(
+                'security fix: fixed-lib@1.0.1 replaces 1.0.0 and clears GHSA-aaaa, GHSA-bbbb, GHSA-cccc',
+            );
+            expect(result.output).toContain('Admitted 1 security fix(es)');
+            expect(result.status).toBe(0);
+        });
+
+        it('refuses a young version whose predecessor has no advisory', async () => {
+            reset('quiet-lib');
+            const result = await runAgainst(
+                repository(
+                    {
+                        'node_modules/quiet-lib': entryFor(
+                            'quiet-lib',
+                            '1.0.0',
+                            oldIntegrity,
+                        ),
+                    },
+                    {
+                        'node_modules/quiet-lib': entryFor(
+                            'quiet-lib',
+                            '1.0.1',
+                            newIntegrity,
+                        ),
+                    },
+                ),
+            );
+            expect(result.status).toBe(1);
+            expect(result.output).toContain('quiet-lib@1.0.1');
+            expect(result.output).toContain('published less than 7 day(s) ago');
+        });
+
+        it('refuses a young version that is still affected', async () => {
+            reset('still-lib');
+            advisories['still-lib@1.0.0'] = [{ id: 'GHSA-old' }];
+            advisories['still-lib@1.0.1'] = [{ id: 'GHSA-still' }];
+            const result = await runAgainst(
+                repository(
+                    {
+                        'node_modules/still-lib': entryFor(
+                            'still-lib',
+                            '1.0.0',
+                            oldIntegrity,
+                        ),
+                    },
+                    {
+                        'node_modules/still-lib': entryFor(
+                            'still-lib',
+                            '1.0.1',
+                            newIntegrity,
+                        ),
+                    },
+                ),
+            );
+            expect(result.status).toBe(1);
+            expect(result.output).toContain('still-lib@1.0.1');
+        });
+
+        it('refuses a young package the base does not hold', async () => {
+            reset('brand-new-lib');
+            advisories['brand-new-lib@1.0.0'] = [{ id: 'GHSA-any' }];
+            const result = await runAgainst(
+                repository(
+                    {},
+                    {
+                        'node_modules/brand-new-lib': entryFor(
+                            'brand-new-lib',
+                            '1.0.1',
+                            newIntegrity,
+                        ),
+                    },
+                ),
+            );
+            expect(result.status).toBe(1);
+            expect(result.output).toContain('brand-new-lib@1.0.1');
+        });
+
+        it('refuses when the base lockfile cannot be read or no base ref is given', async () => {
+            reset('nobase-lib');
+            advisories['nobase-lib@1.0.0'] = [{ id: 'GHSA-old' }];
+            const head = {
+                'node_modules/nobase-lib': entryFor(
+                    'nobase-lib',
+                    '1.0.1',
+                    newIntegrity,
+                ),
+            };
+            const unreadable = await runAgainst(repository(null, head));
+            expect(unreadable.status).toBe(1);
+            expect(unreadable.output).toContain('nobase-lib@1.0.1');
+
+            const noRef = await runAgainst(
+                repository(
+                    {
+                        'node_modules/nobase-lib': entryFor(
+                            'nobase-lib',
+                            '1.0.0',
+                            oldIntegrity,
+                        ),
+                    },
+                    head,
+                ),
+                { EZCLASSIFY_DEPENDENCY_AGE_BASE_REF: '', BASE_SHA: '' },
+            );
+            expect(noRef.status).toBe(1);
+            expect(noRef.output).toContain('nobase-lib@1.0.1');
+        });
+
+        it('ignores withdrawn advisories on the predecessor', async () => {
+            reset('withdrawn-lib');
+            advisories['withdrawn-lib@1.0.0'] = [
+                { id: 'GHSA-gone', withdrawn: '2026-01-01T00:00:00Z' },
+            ];
+            const result = await runAgainst(
+                repository(
+                    {
+                        'node_modules/withdrawn-lib': entryFor(
+                            'withdrawn-lib',
+                            '1.0.0',
+                            oldIntegrity,
+                        ),
+                    },
+                    {
+                        'node_modules/withdrawn-lib': entryFor(
+                            'withdrawn-lib',
+                            '1.0.1',
+                            newIntegrity,
+                        ),
+                    },
+                ),
+            );
+            expect(result.status).toBe(1);
+            expect(result.output).toContain('withdrawn-lib@1.0.1');
+        });
+
+        it('refuses and names the package when the advisory source is down or malformed', async () => {
+            reset('blind-lib');
+            advisories['blind-lib@1.0.0'] = [{ id: 'GHSA-old' }];
+            const repo = repository(
+                {
+                    'node_modules/blind-lib': entryFor(
+                        'blind-lib',
+                        '1.0.0',
+                        oldIntegrity,
+                    ),
+                },
+                {
+                    'node_modules/blind-lib': entryFor(
+                        'blind-lib',
+                        '1.0.1',
+                        newIntegrity,
+                    ),
+                },
+            );
+            for (const mode of ['down', 'malformed'] as const) {
+                advisoryMode = mode;
+                const result = await runAgainst(repo);
+                expect(result.status).toBe(1);
+                expect(result.output).toContain(
+                    'blind-lib@1.0.1 is inside the window and the advisory source could not confirm a security fix',
+                );
+            }
+            const unreachable = await runAgainst(repo, {
+                EZCLASSIFY_DEPENDENCY_AGE_ADVISORY_API: 'http://127.0.0.1:1',
+            });
+            expect(unreachable.status).toBe(1);
+            expect(unreachable.output).toContain('could not confirm');
+            advisoryMode = 'ok';
+        });
+
+        it('admits a young version the base already holds with the same integrity, without an advisory query', async () => {
+            reset('held-lib');
+            advisoryMode = 'down';
+            const same = {
+                'node_modules/held-lib': entryFor(
+                    'held-lib',
+                    '1.0.1',
+                    newIntegrity,
+                ),
+            };
+            const result = await runAgainst(repository(same, same));
+            advisoryMode = 'ok';
+            expect(result.status).toBe(0);
+            expect(result.output).toContain('1 package(s) already locked');
+        });
+
+        it('refuses a young version the base holds with different integrity', async () => {
+            reset('swapped-lib');
+            const result = await runAgainst(
+                repository(
+                    {
+                        'node_modules/swapped-lib': entryFor(
+                            'swapped-lib',
+                            '1.0.1',
+                            oldIntegrity,
+                        ),
+                    },
+                    {
+                        'node_modules/swapped-lib': entryFor(
+                            'swapped-lib',
+                            '1.0.1',
+                            newIntegrity,
+                        ),
+                    },
+                ),
+            );
+            expect(result.status).toBe(1);
+            expect(result.output).toContain('swapped-lib@1.0.1');
+        });
     });
 });
