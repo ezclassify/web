@@ -1034,11 +1034,13 @@ describe('third-party dependency quarantine guard', () => {
             });
 
             it('admits nothing for an all-zero, malformed or unfetchable event commit', async () => {
-                const { clone } = withAdvancedBase('gone-lib');
+                const { clone, baseSha } = withAdvancedBase('gone-lib');
                 for (const body of [
                     { before: '0'.repeat(40) },
                     { before: 'not-a-sha' },
                     { pull_request: { base: { sha: 'a'.repeat(40) } } },
+                    // A pull request event's `before` is the previous head, never its base.
+                    { pull_request: { number: 1 }, before: baseSha },
                 ]) {
                     const result = await run(clone, {
                         ...noRef,

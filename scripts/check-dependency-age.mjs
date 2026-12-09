@@ -670,16 +670,21 @@ function git(directory, ...args) {
 
 /**
  * The commit the pull request or push event names as its base, read from the
- * file at `GITHUB_EVENT_PATH` and nowhere else: `pull_request.base.sha`, or
- * `before` for a push. The moving tip of the base branch is never consulted. A
- * missing file, a malformed event or an all-zero `before` names no commit.
+ * file at `GITHUB_EVENT_PATH` and nowhere else: `pull_request.base.sha` for a
+ * pull request event, `before` for a push. The moving tip of the base branch is
+ * never consulted. A missing file, a malformed event or an all-zero `before`
+ * names no commit.
  */
 function eventBaseCommit() {
     const eventPath = process.env['GITHUB_EVENT_PATH'];
     if (!eventPath) return null;
     try {
         const event = JSON.parse(readFileSync(eventPath, 'utf8'));
-        const sha = event?.pull_request?.base?.sha ?? event?.before;
+        const sha =
+            typeof event?.pull_request === 'object' &&
+            event.pull_request !== null
+                ? event.pull_request.base?.sha
+                : event?.before;
         if (
             typeof sha !== 'string' ||
             !/^[0-9a-f]{40}([0-9a-f]{24})?$/.test(sha)
