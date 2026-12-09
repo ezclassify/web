@@ -949,6 +949,119 @@ describe('third-party dependency quarantine guard', () => {
             expect(result.output).toContain('twin-lib@1.0.1');
         });
 
+        const gitOnly = (
+            name: string,
+            extra: Record<string, unknown> = {},
+        ) => ({
+            package: { name, ecosystem: 'npm' },
+            ranges: [
+                {
+                    type: 'GIT',
+                    repo: 'https://example.test/repo.git',
+                    events: [{ introduced: '0' }, { fixed: 'abcdef0' }],
+                },
+            ],
+            ...extra,
+        });
+
+        it('keeps the window for an entry with only GIT evidence, even beside an advisory that proves a fix', async () => {
+            reset('gitonly-lib');
+            advisories['gitonly-lib@1.0.0'] = [
+                advisory('GHSA-proven', [
+                    affected('gitonly-lib', zeroTo('1.0.1')),
+                ]),
+                advisory('GHSA-git', [gitOnly('gitonly-lib')]),
+            ];
+            await refused('gitonly-lib');
+        });
+
+        it('lets a package-less, other-package or GIT-range supplemental entry sit beside explicit fix evidence', async () => {
+            reset('beside-lib');
+            advisories['beside-lib@1.0.0'] = [
+                advisory('GHSA-beside', [
+                    {
+                        ranges: [
+                            { type: 'GIT', events: [{ introduced: '0' }] },
+                        ],
+                    },
+                    gitOnly('another-lib'),
+                    {
+                        ...affected('beside-lib', zeroTo('1.0.1')),
+                        ranges: [
+                            {
+                                type: 'GIT',
+                                events: [{ introduced: '0' }, { fixed: 'abc' }],
+                            },
+                            { type: 'SEMVER', events: zeroTo('1.0.1') },
+                        ],
+                    },
+                ]),
+            ];
+            const result = await runAgainst(upgrade('beside-lib'));
+            expect(result.output).toContain('GHSA-beside fixed in 1.0.1');
+            expect(result.status).toBe(0);
+        });
+
+        it('settles a GIT-only entry by its versions list', async () => {
+            reset('listed-git-lib');
+            advisories['listed-git-lib@1.0.0'] = [
+                advisory('GHSA-proven', [
+                    affected('listed-git-lib', zeroTo('1.0.1')),
+                ]),
+                advisory('GHSA-elsewhere', [
+                    gitOnly('listed-git-lib', { versions: ['0.1.0'] }),
+                ]),
+            ];
+            const notApplying = await runAgainst(upgrade('listed-git-lib'));
+            expect(notApplying.status).toBe(0);
+
+            advisories['listed-git-lib@1.0.0'] = [
+                advisory('GHSA-listed', [
+                    gitOnly('listed-git-lib', { versions: ['1.0.0'] }),
+                ]),
+            ];
+            await refused('listed-git-lib');
+        });
+
+        it('compares versions lists as semantic versions and refuses one it cannot read', async () => {
+            reset('equal-lib');
+            advisories['equal-lib@1.0.0'] = [
+                advisory('GHSA-eq', [
+                    affected('equal-lib', zeroTo('1.0.1'), {
+                        versions: ['1.0.1+build.7'],
+                    }),
+                ]),
+            ];
+            await refused('equal-lib');
+
+            reset('garbage-lib');
+            advisories['garbage-lib@1.0.0'] = [
+                advisory('GHSA-garbage', [
+                    affected('garbage-lib', zeroTo('1.0.1'), {
+                        versions: ['not-a-version'],
+                    }),
+                ]),
+            ];
+            await refused('garbage-lib');
+        });
+
+        it('keeps the window for a package from another origin and does not ask the advisory source', async () => {
+            reset('mirror-lib');
+            advisories['mirror-lib@1.0.0'] = [
+                advisory('GHSA-m', [affected('mirror-lib', zeroTo('1.0.1'))]),
+            ];
+            advisoryMode = 'down';
+            // The public origin is somewhere else, so this registry is a mirror.
+            const result = await runAgainst(upgrade('mirror-lib'), {
+                EZCLASSIFY_DEPENDENCY_AGE_REGISTRY: 'http://127.0.0.1:2',
+            });
+            advisoryMode = 'ok';
+            expect(result.status).toBe(1);
+            expect(result.output).toContain('mirror-lib@1.0.1');
+            expect(result.output).toContain('published less than 7 day(s) ago');
+            expect(result.output).not.toContain('could not confirm');
+        });
+
         describe('base from the CI event', () => {
             function eventFile(body: unknown): string {
                 const dir = mkdtempSync(resolve(tmpdir(), 'ezclassify-event-'));
