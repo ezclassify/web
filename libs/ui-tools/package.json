@@ -43,6 +43,7 @@
         "build": "npm run build:lib",
         "build:lib": "node build-lib.mjs",
         "build:watch": "node build-lib.mjs --watch",
+        "deps:install": "node ../../scripts/relock.mjs --clean --root=. && npm install --include=optional --ignore-scripts --no-audit --no-fund --before=\"$(node -e 'console.log(new Date(Date.now()-7*864e5).toISOString())')\" && node ../../scripts/check-dependency-age.mjs --lockfile=package-lock.json",
         "lint": "npx eslint src/",
         "prepublishOnly": "npm run build",
         "test": "vitest run",
