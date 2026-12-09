@@ -38,6 +38,8 @@ interface Published {
 let packages: Record<string, Record<string, Published>> = {};
 /** OSV stand-in: `name@version` to the advisory records that affect it. */
 let advisories: Record<string, Array<Record<string, unknown>>> = {};
+/** Dist-tags beyond `latest`, per package. */
+let distTags: Record<string, Record<string, string>> = {};
 let advisoryDown = false;
 let advisoryRequests: string[] = [];
 /** The moment publication ages count back from, fixed per test. */
@@ -90,7 +92,12 @@ function packument(name: string) {
         time[version] = new Date(now - published.age * DAY_MS).toISOString();
     }
     const latest = Object.keys(versions).at(-1) ?? '0.0.0';
-    return { name, 'dist-tags': { latest }, versions, time };
+    return {
+        name,
+        'dist-tags': { latest, ...(distTags[name] ?? {}) },
+        versions,
+        time,
+    };
 }
 
 function readBody(request: import('node:http').IncomingMessage) {
@@ -173,6 +180,7 @@ beforeEach(() => {
     packages = {};
     advisories = {};
     advisoryDown = false;
+    distTags = {};
     advisoryRequests = [];
     now = Date.now();
 });
@@ -289,6 +297,7 @@ const UI_TOOLS_ENTRY: EntryPoint = {
 function relock(
     dir: string,
     entry: EntryPoint = ROOT_ENTRY,
+    extraEnv: Record<string, string> = {},
 ): Promise<{ status: number; output: string }> {
     const env: Record<string, string> = {};
     for (const [key, value] of Object.entries(process.env)) {
@@ -312,6 +321,7 @@ function relock(
         EZCLASSIFY_DEPENDENCY_AGE_OVERALL_TIMEOUT_MS: '60000',
         BASE_SHA: '',
         GITHUB_EVENT_PATH: '',
+        ...extraEnv,
     });
     return new Promise((settle) => {
         execFile(
@@ -494,3 +504,37 @@ describe.each([ROOT_ENTRY, UI_TOOLS_ENTRY])(
         }, 120_000);
     },
 );
+
+describe('libs/ui-tools deps:install first-party pass', () => {
+    it('resolves third-party packages under the cutoff and default tag, then adds first-party ones under dev', async () => {
+        packages = {
+            'leaf': { '1.0.0': { age: OLD }, '1.0.1': { age: YOUNG } },
+            '@ezclassify/first': {
+                '1.0.0': { age: OLD },
+                '1.0.1': { age: 0 },
+            },
+        };
+        distTags = { '@ezclassify/first': { latest: '1.0.0', dev: '1.0.1' } };
+        const dir = project({
+            'leaf': '^1.0.0',
+            '@ezclassify/first': '^1.0.0',
+        });
+        const manifest = readFileSync(
+            resolve(dir, UI_TOOLS, 'package.json'),
+            'utf8',
+        );
+
+        const result = await relock(dir, UI_TOOLS_ENTRY, {
+            EZCLASSIFY_DEPENDENCY_AGE_FIRST_PARTY_REGISTRIES: origin,
+        });
+
+        expect(result.status, result.output).toBe(0);
+        expect(locked(dir, UI_TOOLS_ENTRY)).toEqual({
+            'leaf': ['1.0.0'],
+            '@ezclassify/first': ['1.0.1'],
+        });
+        expect(
+            readFileSync(resolve(dir, UI_TOOLS, 'package.json'), 'utf8'),
+        ).toBe(manifest);
+    }, 120_000);
+});
