@@ -1126,6 +1126,7 @@ export class ComposerView {
      */
     private place(mayScroll = true): void {
         if (!this.controller.isOpen) return;
+        this.arrange(this.sheet && keyboardUp());
         if (this.sheet) {
             copyOverlayTheme(
                 this.opts.anchor,
@@ -1194,11 +1195,10 @@ export class ComposerView {
         this.compact = compact;
         if (compact) {
             this.surface.dataset.compact = 'true';
-            this.scroller.prepend(this.result);
             this.scroller.appendChild(this.needs);
         } else {
             delete this.surface.dataset.compact;
-            this.scroller.prepend(this.result, this.needs);
+            this.result.after(this.needs);
             this.scroller.style.maxHeight = '';
         }
     }
@@ -1388,7 +1388,6 @@ export class ComposerView {
                 setStatusMarkDraft(tools, s.dirty ? fixes : undefined);
             }
         }
-        this.arrange(this.sheet && keyboardUp());
         this.sheetField.hidden = !this.sheet;
         // Done cannot store a draft that does not read completely. It stays
         // pressable, so a press still shows why.
