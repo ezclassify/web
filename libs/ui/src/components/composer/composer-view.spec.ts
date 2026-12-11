@@ -1572,41 +1572,40 @@ describe('the sheet bar', () => {
         }
     });
 
-    it('keeps the result in the scrolling body when the keyboard goes down', async () => {
+    it('resizes the open sheet with the keyboard while keeping the draft and focus', async () => {
         asPhone();
-        const height = window.innerHeight;
-        Object.defineProperty(window, 'innerHeight', {
-            configurable: true,
-            value: 330,
+        const viewport = Object.assign(new EventTarget(), {
+            height: 800,
+            width: 390,
+            offsetTop: 0,
+            offsetLeft: 0,
         });
+        vi.stubGlobal('visualViewport', viewport);
         try {
             mount();
             await openSheetAndType('SECRET');
-            expect(
-                openSurface()!.querySelector(
-                    '.ez-composer__scroll > .ez-composer__result',
-                ),
-            ).not.toBeNull();
-            Object.defineProperty(window, 'innerHeight', {
-                configurable: true,
-                value: 800,
-            });
-            typeText(sheetInput(), 'SECRET NOFORN');
-            await wait();
-            await controller.settle();
-            await wait(10);
             const surface = openSurface()!;
+            const editor = sheetInput();
+            expect(surface.dataset.compact).toBeUndefined();
+
+            viewport.height = 330;
+            viewport.dispatchEvent(new Event('resize'));
+            expect(surface.dataset.compact).toBe('true');
+            expect(surface.style.height).toBe('326px');
+            expect(document.activeElement).toBe(editor);
+            expect(editor.value).toBe('SECRET');
+
+            viewport.height = 800;
+            viewport.dispatchEvent(new Event('resize'));
             expect(surface.dataset.compact).toBeUndefined();
             expect(
                 surface.querySelector(
                     '.ez-composer__scroll > .ez-composer__result',
                 ),
             ).not.toBeNull();
+            expect(document.activeElement).toBe(editor);
         } finally {
-            Object.defineProperty(window, 'innerHeight', {
-                configurable: true,
-                value: height,
-            });
+            vi.unstubAllGlobals();
         }
     });
 
