@@ -5845,7 +5845,11 @@ export class EzClassifyUI {
                             // The store kept the entry's previous value: the
                             // next change publishes this part in full.
                             unshared.add(entryId);
-                            this.reportFailedPublish('portion', entryId, error);
+                            this.reportFailedPublish(
+                                'body entry',
+                                entryId,
+                                error,
+                            );
                         },
                         {
                             holds: () => {
@@ -5963,7 +5967,7 @@ export class EzClassifyUI {
                               )
                               .catch((error: unknown) =>
                                   this.reportFailedPublish(
-                                      'portion',
+                                      'body entry',
                                       ids[0]!,
                                       error,
                                   ),
