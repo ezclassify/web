@@ -400,11 +400,11 @@ const REQUIRED_CAPABILITIES: ReadonlyArray<{
     },
     {
         name: 'getSchemeMeta',
-        why: 'scope routing needs the scheme default scope; without it every assertion routes through the lossy banner round-trip',
+        why: 'scope routing needs the scheme default scope to avoid losing assertions when rendering and rereading a marking',
     },
     {
         name: 'listCategories',
-        why: 'scope routing needs each category’s scopes; without it every assertion routes through the lossy banner round-trip',
+        why: 'scope routing needs each category’s scopes to avoid losing assertions when rendering and rereading a marking',
     },
 ];
 

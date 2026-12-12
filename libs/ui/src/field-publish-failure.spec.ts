@@ -239,6 +239,11 @@ describe('a MarkedTextArea part whose publish failed', () => {
         const page = await mountBound('marked-textarea');
         await enter(page, 'secret');
         expect(page.events).toEqual([true]);
+        expect(page.reports()).toEqual(
+            expect.arrayContaining([
+                expect.stringContaining('body entry: publishing marking'),
+            ]),
+        );
 
         page.store.refuse = false;
         page.host.value = '';
