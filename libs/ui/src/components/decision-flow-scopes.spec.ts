@@ -379,6 +379,36 @@ describe('DecisionFlow across scopes', () => {
         expect(question(host)).toBe('3 of 4 \u00b7 Reason');
     });
 
+    it('shows a whole requirement once under its own scope', async () => {
+        const ctx = await context();
+        const process = ctx.scheme.process.bind(ctx.scheme);
+        const message = 'Decided By is required.';
+        vi.spyOn(ctx.scheme, 'process').mockImplementation(async (...args) => {
+            const result = await process(...args);
+            const error = {
+                categoryId: 'decided_by',
+                constraintId: '_required:decided_by',
+                message,
+            };
+            return {
+                ...result,
+                valid: false,
+                errors: [...result.errors, error],
+            };
+        });
+        const { host } = await mountFlow({ scope: 'label origin' }, ctx);
+        await enter(host);
+        await choose(host, 'HIGH');
+        const reports = [...host.querySelectorAll('.ez-decision-flow__scope')]
+            .filter((el) => el.textContent?.includes(message))
+            .map(
+                (el) =>
+                    el.querySelector('.ez-decision-flow__scope-name')
+                        ?.textContent,
+            );
+        expect(reports).toEqual(['Origin Block']);
+    });
+
     it('judges the marking on each scope it walks, the same way every time', async () => {
         const ctx = await context();
         const process = vi.spyOn(ctx.scheme, 'process');
@@ -425,6 +455,31 @@ describe('DecisionFlow across scopes', () => {
             'The marking could not be written just now. Change a choice to try again.',
         );
         expect(host.textContent).not.toContain('runtime.example');
+    });
+
+    it('clears just the entered name and keeps the level and decision', async () => {
+        const { host } = await mountFlow({ scope: 'label origin' });
+        await enter(host);
+        await choose(host, 'HIGH');
+        await choose(host, 'Copied');
+        const field = () =>
+            host.querySelector<HTMLInputElement>(
+                '.ez-decision-flow__text-field',
+            )!;
+        const clear = () =>
+            host.querySelector<HTMLButtonElement>('.ez-text-clear')!;
+        expect(clear().hidden).toBe(true);
+        await type(field(), 'J. Doe, Editor');
+        expect(clear().hidden).toBe(false);
+        const before = flow!.getAssertions();
+        expect(before.some((a) => a.categoryId === 'decided_by')).toBe(true);
+        clear().click();
+        await demoRuntimeSettled();
+        expect(field().value).toBe('');
+        expect(clear().hidden).toBe(true);
+        expect(flow!.getAssertions()).toEqual(
+            before.filter((a) => a.categoryId !== 'decided_by'),
+        );
     });
 
     it('shows each scope written in its own output on its line', async () => {

@@ -172,3 +172,35 @@ function createClearAction(options: ClearActionOptions): ClearButton {
         },
     };
 }
+
+/**
+ * Clear just the value being edited. Use the same write path as deleting its
+ * text.
+ */
+export function addTextClear(
+    input: HTMLInputElement | HTMLTextAreaElement,
+): void {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ez-text-clear';
+    const name = input.getAttribute('aria-label');
+    button.title = [t('aria.clearText'), name].filter(Boolean).join(' · ');
+    button.setAttribute('aria-label', button.title);
+    button.innerHTML = CLEAR_ICON;
+    const update = () => {
+        button.hidden = !input.value || input.readOnly || input.disabled;
+    };
+    button.addEventListener('mousedown', (e) => e.preventDefault());
+    button.addEventListener('keydown', (e) => e.stopPropagation());
+    button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!input.value || input.matches(':disabled, [readonly]')) return;
+        input.focus({ preventScroll: true });
+        input.value = '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    input.addEventListener('input', update);
+    input.parentElement!.classList.add('ez-text-control');
+    input.after(button);
+    update();
+}

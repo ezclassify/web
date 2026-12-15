@@ -1,3 +1,4 @@
+import { addTextClear } from './clear-button';
 import { isNativeSingleSelect } from '../native-control-host';
 import { bindTextToolsEdges } from './text-caret-edge';
 /**
@@ -1000,7 +1001,11 @@ export class SingleSelect extends ComponentBase {
             }
         });
         textField.addEventListener('blur', validateField);
+        textField.readOnly = !!this.enhancedInput?.matches(
+            ':disabled, [readonly]',
+        );
         inputWrap.append(textField, errorEl);
+        addTextClear(textField);
         if (
             existingAssertion?.value ||
             this.pendingText?.conceptId === entry.conceptId

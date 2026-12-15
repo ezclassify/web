@@ -96,6 +96,7 @@ import {
  * a missing-capability fallback.
  */
 interface ScopeIndex {
+    judgeTogether: boolean;
     defaultScope: string | undefined;
     byCategory: Map<string, string>;
 }
@@ -457,6 +458,8 @@ interface TextLayer {
     text: string;
     /** The reading, including source completeness, before category edits. */
     read?: EzClassifyState;
+    /** Facts actually read from secondary surfaces in this text. */
+    embedded?: Assertion[];
 }
 
 /** A layer stated as assertions. */
@@ -949,6 +952,20 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return this.afterContextLoad(id, () => {
             this.materializeAggregateEdit(id);
             const { edits } = this.layersOf(id);
+            // A new banner replaces the text layer. Keep the other surfaces
+            // the engine read from it, except where a later edit owns them.
+            const embedded = edits.rendered?.embedded;
+            if (rendered && embedded?.length) {
+                for (const category of new Set(
+                    embedded.map((a) => a.categoryId),
+                )) {
+                    if (!edits.categories.has(category))
+                        edits.categories.set(
+                            category,
+                            embedded.filter((a) => a.categoryId === category),
+                        );
+                }
+            }
             edits.rendered = { text: rendered };
             for (const categoryId of edits.categories.keys()) {
                 if (this.isDefaultScope(id, categoryId))
@@ -1330,6 +1347,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 if (answer === abortedComposition) return;
                 state = read.settle(answer);
                 if (this.isNewest(id, publish.sequence)) {
+                    if (
+                        !scoped.length &&
+                        state.recognition?.status === 'complete' &&
+                        this.resolveScopeIndex(id).judgeTogether
+                    ) {
+                        layer.embedded = state.assertions.filter(
+                            (a) => !this.isDefaultScope(id, a.categoryId),
+                        );
+                    }
                     layer.read = {
                         ...state,
                         assertions: state.assertions.filter((a) =>
@@ -1470,8 +1496,14 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                       (a) => !this.isDefaultScope(id, a.categoryId),
                   )
                 : [];
+        const embedded =
+            stated && 'text' in stated ? stated.embedded : undefined;
+        const prior =
+            baseline && 'text' in baseline && edits.rendered?.text
+                ? baseline.embedded
+                : undefined;
         const scoped = withCategoriesFrom(
-            baselineScoped,
+            embedded?.length ? embedded : (prior ?? baselineScoped),
             editedAssertions,
             editedIn(false),
         );
@@ -1485,7 +1517,8 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 this.isDefaultScope(id, a.categoryId),
             );
         } else if (stated?.text) {
-            if (!editsDefaultScope)
+            // Re-reading joined source text would restore a field just cleared.
+            if (!editsDefaultScope && !embedded?.length)
                 return { kind: 'text', layer: stated, scoped };
             if (stated.read === undefined)
                 return { kind: 'unread', layer: stated };
@@ -1543,10 +1576,8 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     }
 
     /**
-     * Start the engine read of a rendered value. Settling keeps the reading's
-     * default scope and adds `scoped`, the marking's alternate scope from its
-     * layers: a rendered string cannot express it, so process() cannot have
-     * produced it, and dropping it would re-introduce the scope loss.
+     * Judge text together with retained surfaces for a cross-surface scheme.
+     * Otherwise carry the alternate facts around the default-scope read.
      */
     private readRendered(
         id: string,
@@ -1556,8 +1587,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     ): MarkingRead {
         const whole = this.wholeContextOf(id);
         const { engine } = this.bucketOf(id);
+        const together = this.resolveScopeIndex(id).judgeTogether;
         const processText = (text: string) =>
             engine.process(text, {
+                ...(together && scoped.length ? { assertions: scoped } : {}),
                 outputFormat: this.formatFor(id),
                 ...this.outputsFor(id),
                 ...(whole ? { context: whole } : {}),
@@ -1599,6 +1632,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                         defaultScope,
                     );
                 }
+                if (together) return read;
                 if (
                     defaultScope.length !== read.assertions.length ||
                     scoped.length > 0
@@ -1622,19 +1656,19 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * semantic equivalence of the string vs assertion-array input in its
      * lossless-transport tests.
      *
-     * Alternate-scope assertions bypass the engine entirely: a banner-shaped
-     * format excludes their categories, so passing them through would render ""
-     * and drop them. Settling carries them straight into the state, untouched.
+     * When the scheme judges categories across surfaces, send all held facts.
+     * Otherwise preserve alternate fields outside the banner round trip.
      */
     private readAssertions(
         id: string,
         intended: Assertion[],
         publish: PublishTicket,
     ): MarkingRead {
-        const { defaultScopeAssertions, scopedAssertions } = partitionByScope(
-            intended,
-            this.resolveScopeIndex(id),
-        );
+        const index = this.resolveScopeIndex(id);
+        const { defaultScopeAssertions: submitted, scopedAssertions } =
+            index.judgeTogether
+                ? { defaultScopeAssertions: intended, scopedAssertions: [] }
+                : partitionByScope(intended, index);
         // A part's values taken from its whole are not sent back: the engine
         // takes them again from the whole as it stands now.
         const whole = this.wholeContextOf(id);
@@ -1650,8 +1684,8 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             // A repair the engine made is the marking now, and the marking is
             // judged as it stands (see judgedAsHeld).
             answer: judgedAsHeld(
-                defaultScopeAssertions,
-                processFacts(defaultScopeAssertions),
+                submitted,
+                processFacts(submitted),
                 (settled) =>
                     publish.signal.aborted
                         ? settled
@@ -1664,7 +1698,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                         id,
                         whole?.partOf !== undefined,
                         state.assertions,
-                        defaultScopeAssertions,
+                        submitted,
                     );
                 }
                 return scopedAssertions.length > 0
@@ -2265,7 +2299,11 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             // exact non-default scope id is retained so consumers can read it.
             byCategory.set(c.id, c.scopes[0]);
         }
-        bucket.scopeIndex = { defaultScope, byCategory };
+        const judgeTogether =
+            byCategory.size > 0 &&
+            !!bucket.engine.getScheme?.()?.markingRequirements?.wholeCategories
+                ?.length;
+        bucket.scopeIndex = { defaultScope, byCategory, judgeTogether };
         return bucket.scopeIndex;
     }
 

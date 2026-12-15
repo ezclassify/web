@@ -876,6 +876,27 @@ describe('SingleSelect', () => {
         expect(supplement.querySelector('.select-card-text-field')).toBeNull();
         component.destroy();
     });
+    it('clears a typed value through the field edit path', async () => {
+        await component.init(container, toCtx(await makeEngine(true, true)));
+        component.setAssertions([
+            {
+                conceptId: 'level-3',
+                categoryId: 'level',
+                value: '20350930',
+                source: 'user',
+                confidence: 'certain',
+            },
+        ]);
+        await demoRuntimeSettled();
+        const clear =
+            container.querySelector<HTMLButtonElement>('.ez-text-clear')!;
+        expect(clear.hidden).toBe(false);
+        clear.click();
+        await demoRuntimeSettled();
+        expect(component.getAssertions()).toEqual([]);
+        component.destroy();
+    });
+
     it('keeps a real canonical calendar choice across a second edit and clear', async () => {
         const calendar = await makeEngine(true, true);
         const raw: Assertion = {
