@@ -761,6 +761,88 @@ const asKeys = (list: Assertion[]): string[] =>
     list.map((a) => `${a.categoryId}:${a.conceptId}`).sort();
 
 describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
+    it('clears one field from a joined text seed without restoring it on a later read', async () => {
+        const engine = scopedEngine();
+        engine.getScheme = () => ({
+            markingRequirements: {
+                wholeCategories: [{ categories: ['classified_by'] }],
+            },
+        });
+        const process = engine.process.bind(engine);
+        engine.process = async (input, options) => {
+            const result = await process(input, options);
+            return {
+                ...result,
+                assertions: [
+                    ...result.assertions,
+                    ...(options?.assertions ?? []),
+                ],
+                recognition: {
+                    status: 'complete',
+                    unmatched: [],
+                    corrections: [],
+                },
+            };
+        };
+        const store = new TestStore(engine);
+        await store.publishRendered(
+            'doc',
+            'banner:HIGH authority_type:TYPE classified_by:NAME',
+        );
+        expect(store.get('doc').assertions).toHaveLength(3);
+        await store.publishAssertions('doc', [], undefined, {
+            categories: ['classified_by'],
+        });
+        expect(asKeys(store.get('doc').assertions)).toEqual([
+            'authority_type:TYPE',
+            'banner:HIGH',
+        ]);
+        await store.publishRendered('doc', 'banner:HIGHER');
+        expect(asKeys(store.get('doc').assertions)).toEqual([
+            'authority_type:TYPE',
+            'banner:HIGHER',
+        ]);
+    });
+
+    it('judges the whole with its record on both fact and banner edits', async () => {
+        const engine = scopedEngine();
+        engine.getScheme = () => ({
+            markingRequirements: {
+                wholeCategories: [{ categories: ['classified_by'] }],
+            },
+        });
+        const process = engine.process.bind(engine);
+        engine.process = async (input, options) => {
+            const result = await process(input, options);
+            const assertions = [
+                ...result.assertions,
+                ...(options?.assertions ?? []),
+            ];
+            return {
+                ...result,
+                assertions,
+                valid: assertions.some((a) => a.categoryId === 'classified_by'),
+            };
+        };
+        const store = new TestStore(engine);
+        const banner = { categoryId: 'banner', conceptId: 'HIGH' } as Assertion;
+        const record = {
+            categoryId: 'classified_by',
+            conceptId: 'NAME',
+            value: 'J. Rivera',
+        } as Assertion;
+        await store.publishAssertions('doc', [banner]);
+        expect(store.get('doc').valid).toBe(false);
+        await store.publishAssertions('doc', [banner, record]);
+        expect(store.get('doc').valid).toBe(true);
+        await store.publishRendered('doc', 'banner:HIGHER');
+        expect(store.get('doc').valid).toBe(true);
+        expect(asKeys(store.get('doc').assertions)).toEqual([
+            'banner:HIGHER',
+            'classified_by:NAME',
+        ]);
+    });
+
     it('commits both default-scope and authority-scope assertions', async () => {
         const store = new TestStore(scopedEngine());
         await store.publishAssertions('doc', [

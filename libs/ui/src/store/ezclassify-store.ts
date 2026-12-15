@@ -94,10 +94,17 @@ export interface EzClassifyStoreEngine {
      * which the engine reads as wholes. An engine without this method is asked
      * in the part role.
      */
-    getScheme?(): { readonly hasParts?: boolean };
+    getScheme?(): {
+        readonly hasParts?: boolean;
+        readonly markingRequirements?: {
+            readonly wholeCategories?: readonly unknown[];
+        };
+    };
     process(
         input: string | Assertion[],
         options?: {
+            /** Facts held beside the edited text when judging a complete whole. */
+            assertions?: Assertion[];
             outputFormat?: string;
             /**
              * The outputs to write into `renders`. The store names only the

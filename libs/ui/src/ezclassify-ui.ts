@@ -2311,6 +2311,26 @@ export class EzClassifyUI {
         return committed.rendered.trim();
     }
 
+    /** @internal Facts a rendered banner alone cannot convey to its parts. */
+    committedWholeFacts(
+        el: HTMLElement,
+        rendered: string,
+    ): EngineAssertion[] | undefined {
+        if (!el.id || !this.validMarkingIds.has(el.id) || this.holdsDraft(el))
+            return;
+        const state = this.store.get(el.id);
+        if (
+            !state.valid ||
+            state.rendered.trim() !== rendered ||
+            (state.recognition && state.recognition.status !== 'complete') ||
+            !state.assertions.length ||
+            !schemeEngineOf(this.resolveContext(el), el).getScheme()
+                .markingRequirements?.wholeCategories?.length
+        )
+            return;
+        return [...state.assertions];
+    }
+
     /** Whether the field on `el` holds text it has not committed. */
     private holdsDraft(el: HTMLElement): boolean {
         const component: ComponentInstance | undefined =
@@ -4130,9 +4150,12 @@ export class EzClassifyUI {
         // Under a scheme with no parts every marking reads as a whole: a
         // field in a part's place keeps the place, which says which marking
         // has to cover it, and takes no part role.
-        const readsParts =
-            !resolved ||
-            schemeHasParts(schemeEngineOf(resolved, el).getScheme());
+        const fieldScheme = resolved
+            ? schemeEngineOf(resolved, el).getScheme()
+            : undefined;
+        const readsParts = !fieldScheme || schemeHasParts(fieldScheme);
+        const crossSurface =
+            !!fieldScheme?.markingRequirements?.wholeCategories?.length;
         if (readsParts && holdsPart(el)) componentOpts.holdsPart = true;
 
         // A field that holds a whole marking judges it against the parts that
@@ -4164,13 +4187,22 @@ export class EzClassifyUI {
         const wholeId = facetOfId ? undefined : storeMarkingId;
         if (wholeId && storeEligible) {
             componentOpts.resolveParts = () => this.partMarkingsOf(wholeId);
+            if (crossSurface && !holdsPart(el)) {
+                componentOpts.resolveOtherScopes = (own) =>
+                    this.factsOfOtherScopes(
+                        el,
+                        this.store.get(wholeId).assertions,
+                        own,
+                    );
+            }
         }
 
         // Part-of fields resolve their context dynamically (reads the whole's current value)
+        let initialWholeFacts: string | undefined;
         if (readsParts && partOfId) {
             componentOpts.resolveContext = (): {
                 role: 'part';
-                partOf?: { rendered: string };
+                partOf?: { rendered: string; assertions?: EngineAssertion[] };
             } => {
                 const host = this.wholeHostText(partOfId);
                 // A part refreshed by a store commit of its whole reads that
@@ -4183,9 +4215,28 @@ export class EzClassifyUI {
                         ? committed.rendered.trim()
                         : host;
                 if (wholeRendered) {
+                    const state = this.validMarkingIds.has(partOfId)
+                        ? this.store.get(partOfId)
+                        : undefined;
+                    const facts =
+                        state?.valid &&
+                        state.rendered.trim() === wholeRendered &&
+                        (!state.recognition ||
+                            state.recognition.status === 'complete') &&
+                        crossSurface
+                            ? state.assertions
+                            : undefined;
+                    initialWholeFacts = facts?.length
+                        ? signAssertions(facts)
+                        : undefined;
                     return {
                         role: 'part',
-                        partOf: { rendered: wholeRendered },
+                        partOf: {
+                            rendered: wholeRendered,
+                            ...(facts?.length
+                                ? { assertions: [...facts] }
+                                : {}),
+                        },
                     };
                 }
                 return { role: 'part' };
@@ -4487,7 +4538,7 @@ export class EzClassifyUI {
             // A part reads in its whole's context, so a change to the whole
             // changes what the part shows about it: a part that could not be
             // compared with an invalid whole is compared again once the whole
-            // is valid. Only a new value or validity counts; the part's own
+            // is valid. A changed block can keep the same banner; the part's own
             // publishes reach this marking's listeners too.
             const wireWholeRefresh = () => {
                 if (this._destroyed || !component.refreshWhole) return;
@@ -4502,7 +4553,17 @@ export class EzClassifyUI {
                             !runWhenStoreIdle(this.store, resume),
                     );
                 const seen = this.store.get(partOfId);
-                let key = `${seen.valid}\u001f${seen.rendered}`;
+                // The whole may have settled while the part was mounting.
+                if (
+                    seen.valid &&
+                    seen.assertions.length &&
+                    crossSurface &&
+                    initialWholeFacts !== signAssertions(seen.assertions)
+                )
+                    component.refreshWhole();
+                const wholeKey = (state: typeof seen) =>
+                    `${state.valid}\u001f${state.rendered}\u001f${crossSurface ? signAssertions(state.assertions) : ''}`;
+                let key = wholeKey(seen);
                 this.wholeUnsubscribers.set(
                     el,
                     this.store.subscribe(partOfId, (state) => {
@@ -4510,7 +4571,7 @@ export class EzClassifyUI {
                             rendered: state.rendered,
                             host: this.wholeHostText(partOfId),
                         });
-                        const next = `${state.valid}\u001f${state.rendered}`;
+                        const next = wholeKey(state);
                         if (next === key) return;
                         key = next;
                         // After this publish's other listeners, which write

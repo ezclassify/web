@@ -214,6 +214,11 @@ export interface FormsComponentState {
      * non-instance contexts (tests) can omit it.
      */
     committedRendering?(el: HTMLElement): string | undefined;
+    /** Canonical whole facts when the displayed surface is incomplete. */
+    committedWholeFacts?(
+        el: HTMLElement,
+        rendered: string,
+    ): Assertion[] | undefined;
     /**
      * Run `run` once the marking store has no read on the wire, so a rollup
      * pass reads every committed value from the same settled state. Returns

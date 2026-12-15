@@ -177,8 +177,17 @@ export async function processRollupMarking(
     ctx: Pick<FormsContext, 'defaultFormat'>,
     scheme: BucketScheme,
     rendered: string,
-    context: { role: 'whole' | 'part'; partOf?: { rendered: string } },
+    context: {
+        role: 'whole' | 'part';
+        partOf?: { rendered: string; assertions?: Assertion[] };
+    },
 ): Promise<ProcessResult> {
+    // The text cache cannot distinguish different blocks under one banner.
+    if (context.partOf?.assertions?.length)
+        return scheme.process(rendered, {
+            outputFormat: ctx.defaultFormat,
+            context,
+        });
     const key = cacheKey({
         bucket: scheme.bucket,
         rendered,
@@ -861,6 +870,7 @@ async function runPartitionCoverage(
         parentId: string;
         scheme: BucketScheme;
         parentRendered: string;
+        parentFacts?: Assertion[];
         childEls: HTMLElement[];
         childRendereds: string[];
     };
@@ -876,11 +886,13 @@ async function runPartitionCoverage(
         const childEls = partEls.filter(
             (el) => schemeFor(ctx, el)?.bucket === scheme.bucket,
         );
+        const parentRendered = getElementRendered(ctx, parentEl).rendered;
         buckets.push({
             parentEl,
             parentId,
             scheme,
-            parentRendered: getElementRendered(ctx, parentEl).rendered,
+            parentRendered,
+            parentFacts: ctx.committedWholeFacts?.(parentEl, parentRendered),
             childEls,
             childRendereds: childEls.map(
                 (el) => getElementRendered(ctx, el).rendered,
@@ -897,7 +909,7 @@ async function runPartitionCoverage(
     const parentValid = new Map<HTMLElement, boolean>();
     await Promise.all(
         buckets.map(async (bucket) => {
-            if (!bucket.parentRendered) {
+            if (!bucket.parentRendered || bucket.parentFacts?.length) {
                 parentValid.set(bucket.parentEl, true);
                 return;
             }
@@ -1189,6 +1201,7 @@ async function validateChildrenAgainstParents(
         parentId: string;
         scheme: BucketScheme;
         parentRendered: string;
+        parentFacts?: Assertion[];
         childEls: HTMLElement[];
         childRendereds: string[];
     }>,
@@ -1214,7 +1227,12 @@ async function validateChildrenAgainstParents(
                     : bucket.parentRendered
                       ? {
                             role: 'part' as const,
-                            partOf: { rendered: bucket.parentRendered },
+                            partOf: {
+                                rendered: bucket.parentRendered,
+                                ...(bucket.parentFacts?.length
+                                    ? { assertions: bucket.parentFacts }
+                                    : {}),
+                            },
                         }
                       : { role: 'part' as const };
                 let processed: ProcessResult;

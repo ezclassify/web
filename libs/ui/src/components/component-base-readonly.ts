@@ -400,6 +400,8 @@ export interface ComponentOptions {
      * category on its own.
      */
     resolveFacetSiblings?: () => readonly Assertion[];
+    /** Other surfaces needed to judge this whole while editing one view. */
+    resolveOtherScopes?: (own: readonly Assertion[]) => readonly Assertion[];
     /**
      * Host-fed Favorites in the branding button's tabbed tools. The tab is
      * available when this provider or scoped scheme presets are present.
@@ -970,13 +972,41 @@ export abstract class ReadOnlyComponentBase
     ) {
         // Values taken from a whole are never sent back: the engine takes
         // them again from the whole this call supplies.
-        const stated = withStatedAssertions(options);
+        const own =
+            typeof input === 'string' ? (options?.assertions ?? []) : input;
+        const extra = this.options.resolveOtherScopes?.(own);
+        const stated = withStatedAssertions(
+            typeof input === 'string' && extra?.length
+                ? { ...options, assertions: [...own, ...extra] }
+                : options,
+        );
         const withParts = includeParts
             ? partsOption(this._resolveParts, stated)
             : stated;
         const read =
-            typeof input === 'string' ? input : withoutTakenFromWhole(input);
-        return this.engine.process(read, withParts);
+            typeof input === 'string'
+                ? input
+                : withoutTakenFromWhole(
+                      extra?.length ? [...input, ...extra] : input,
+                  );
+        const result = this.engine.process(read, withParts);
+        if (!extra?.length || !withParts?.parts?.length) return result;
+        // A single surface cannot prove a correction that must retain other
+        // surfaces. Ask the engine to prove it in its complete whole output.
+        return Promise.resolve(result).then(async (field) => {
+            if (
+                !field.errors.length ||
+                field.proposedFixes?.length ||
+                (field.recognition && field.recognition.status !== 'complete')
+            )
+                return field;
+            const whole = await this.engine.process('', {
+                assertions: field.assertions,
+                context: withParts.context,
+                parts: withParts.parts,
+            });
+            return { ...field, proposedFixes: whole.proposedFixes };
+        });
     }
 
     /**
