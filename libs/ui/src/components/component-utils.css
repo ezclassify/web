@@ -536,3 +536,55 @@
 .ez-marking-run {
     white-space: nowrap;
 }
+
+/* A field and its local clear share a row. Labels, hints and errors retain
+   their own rows even when the value is a resizable multiline input. */
+.ez-text-control:has(> .ez-text-clear) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+.ez-text-control > :is(input, textarea),
+.ez-text-control > button.ez-text-clear {
+    grid-area: 1 / 1;
+}
+.ez-text-control > :is(input, textarea):not(:first-child),
+.ez-text-control
+    > :is(input, textarea):not(:first-child)
+    + button.ez-text-clear {
+    grid-row: 2;
+}
+.ez-text-control > :is(input, textarea):has(+ .ez-text-clear:not([hidden])) {
+    padding-inline-end: 2rem;
+}
+.ez-text-control > button.ez-text-clear {
+    align-self: center;
+    justify-self: end;
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline-end: 0.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ez-color-text, inherit);
+    cursor: pointer;
+}
+.ez-text-control > textarea + button.ez-text-clear {
+    align-self: start;
+    margin-block-start: 0.25rem;
+}
+.ez-text-clear > svg {
+    display: block;
+    margin: auto;
+}
+.ez-text-clear:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ez-text-clear:focus-visible {
+    outline: 2px solid currentColor;
+}
+.ez-text-clear[hidden],
+.ez-text-control > :is(:disabled, [readonly]) + .ez-text-clear {
+    display: none;
+}

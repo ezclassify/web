@@ -1,3 +1,4 @@
+import { addTextClear } from './clear-button';
 import { ChoiceExplanation } from './choice-explanation';
 import { focusTextCaretNeighbor } from './text-caret-edge';
 /**
@@ -995,13 +996,34 @@ export class DecisionFlow extends ComponentBase {
                 this.errorsByCategory.set(categoryId, list);
             }
         }
-        // An error the engine reports on several scopes belongs to the first
-        // of them, in the scheme's declaration order, so it is counted once.
+        // Whole requirements can be reported on every surface. Prefer the
+        // category's own scope when it reported the finding, even for text
+        // fields without a step. Otherwise keep the first reporting scope.
+        const owner = new Map<string, string>();
+        if (byScope && byScope.size > 1) {
+            const listed = [...byScope.keys()];
+            for (const category of this.scheme.categories) {
+                const scope = this.stepScopeOf(category, listed);
+                if (scope) owner.set(category.id, scope);
+            }
+        }
         const counted = new Set<string>();
         this.errorsByScope = new Map(
             [...(byScope ?? [])].map(([scope, list]) => [
                 scope,
                 list
+                    .filter((error) => {
+                        const preferred = error.categoryId
+                            ? owner.get(error.categoryId)
+                            : undefined;
+                        return (
+                            !preferred ||
+                            preferred === scope ||
+                            !byScope
+                                ?.get(preferred)
+                                ?.some((e) => e.message === error.message)
+                        );
+                    })
                     .map((error) => error.message)
                     .filter((message) => {
                         if (counted.has(message)) return false;
@@ -2348,6 +2370,7 @@ export class DecisionFlow extends ComponentBase {
             } else {
                 wrap.append(input, ...after);
             }
+            addTextClear(input);
             optionsEl.appendChild(wrap);
         }
     }
@@ -2369,6 +2392,7 @@ export class DecisionFlow extends ComponentBase {
         btn.classList.add('ez-decision-flow__value-name');
         const { input, after } = this.valueField(step, concept, true);
         box.append(btn, input);
+        addTextClear(input);
         option.append(box, ...after);
         return option;
     }

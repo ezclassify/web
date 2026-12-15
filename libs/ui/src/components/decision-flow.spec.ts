@@ -1648,6 +1648,18 @@ describe('DecisionFlow: a multi-valued text step', () => {
         ).toBe('Name or initials (one per line)');
     });
 
+    it('clears all lines and the unfinished draft in this field', () => {
+        type('Smith\nJones\nbad, line');
+        const clear =
+            container.querySelector<HTMLButtonElement>('.ez-text-clear')!;
+        expect(clear.hidden).toBe(false);
+        clear.click();
+        expect(labels()).toEqual([]);
+        expect(lines().value).toBe('');
+        expect(lines().hasAttribute('aria-invalid')).toBe(false);
+        expect(clear.hidden).toBe(true);
+    });
+
     it('states each complete line as its own value, in the order typed', () => {
         type('Smith\nJones\n\nLee');
         expect(labels()).toEqual(['Smith', 'Jones', 'Lee']);
