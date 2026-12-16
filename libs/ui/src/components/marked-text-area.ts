@@ -1161,6 +1161,19 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         const states = new Map(
             entries.map((entry) => [entry.entryId, entry.state]),
         );
+        // Projecting stored facts cannot resolve text the engine didn't read.
+        // Keep that source judgment with its span, even when other entries move it.
+        const moveSource = (
+            source: MarkedSegment,
+            start: number,
+            end: number,
+        ) => {
+            const moved = { ...source, start, end };
+            const proposals = this.proposedFixesBySegment.get(source);
+            if (scanAtProjection === this.scanSeq && proposals?.length)
+                this.proposedFixesBySegment.set(moved, proposals);
+            return moved;
+        };
         const preserved = this.segments
             .filter((segment) => !segment.entryId)
             .flatMap((segment) => {
@@ -1172,11 +1185,11 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 if (!mapping) return [];
                 const delta = mapping.projectedStart - mapping.start;
                 return [
-                    {
-                        ...segment,
-                        start: segment.start + delta,
-                        end: segment.end + delta,
-                    },
+                    moveSource(
+                        segment,
+                        segment.start + delta,
+                        segment.end + delta,
+                    ),
                 ];
             });
         this.entryOrder = entries.map((entry) => entry.entryId);
@@ -1190,6 +1203,15 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 .map((span): MarkedSegment => {
                     const state = states.get(span.entryId)!;
                     const previous = existing.get(span.entryId);
+                    const marking = projected.text.slice(span.start, span.end);
+                    if (
+                        previous?.sourceUnresolved &&
+                        !previous.readFailure &&
+                        previous.marking === marking &&
+                        state.valid &&
+                        !state.stale
+                    )
+                        return moveSource(previous, span.start, span.end);
                     const read = successfulReads.get(span.entryId);
                     const readFailure = read
                         ? undefined
@@ -1200,7 +1222,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                     if (readFailure) errors.push(readFailure);
                     const segment: MarkedSegment = {
                         ...span,
-                        marking: projected.text.slice(span.start, span.end),
+                        marking,
                         assertions: state.assertions.map((a) => ({ ...a })),
                         rendered: state.rendered,
                         assessment: state.assessment,

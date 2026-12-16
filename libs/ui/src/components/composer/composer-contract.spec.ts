@@ -1,3 +1,4 @@
+import { openFieldTools } from '../../../test-fixtures/marking-tools';
 import { textareaEditor } from '../../../test-fixtures/textarea-editor';
 /**
  * The cross-component contract: TagInput, MarkingField, MarkedInput and
@@ -785,13 +786,16 @@ function edit(
     );
 }
 
-it.each(['SECRT', 'SECRT//NOFORN'])(
+it.each([
+    ['SECRT', 'SECRET'],
+    ['SECRT//NOFORN', 'SECRET//NOFORN'],
+    ['SECRETNOFORN', 'SECRET//NOFORN'],
+])(
     'corrects the complete marking pasted into a field and lets the author undo %s',
-    async (text) => {
+    async (text, corrected) => {
         const field = await mountField('marking');
         const input = field.input();
         edit(input, text, 'insertFromPaste', text);
-        const corrected = text.replace('SECRT', 'SECRET');
         await vi.waitFor(() => expect(input.value).toBe(corrected));
         expect(field.host.value).toBe(corrected);
         expect(field.stored()).toEqual([]);
@@ -812,6 +816,37 @@ it.each(['SECRT', 'SECRT//NOFORN'])(
         );
     },
 );
+
+it('keeps a partially read marking unresolved until its proposed repair is accepted', async () => {
+    const source = '(SECRET//NOFORNORCON) Example.';
+    root.innerHTML = `<textarea id="f" data-ezclassify-controller="marked-textarea">${source}</textarea>`;
+    forms = new EzClassifyUI(asContext((await createContext()) as never), {
+        root,
+    });
+    const host = root.querySelector<HTMLTextAreaElement>('#f')!;
+    await vi.waitFor(() => expect(forms?.components.has(host)).toBe(true));
+    const field = forms.components.get(host) as MarkedTextArea;
+    await vi.waitFor(() =>
+        expect(field.getSegments()[0]?.entryId).toBeTruthy(),
+    );
+    await wait();
+    expect(host.value).toBe(source);
+    expect(field.getSegments()[0].valid).toBe(false);
+    const fix = openFieldTools(root)?.querySelector<HTMLButtonElement>(
+        '.ez-validation-errors__fix',
+    );
+    expect(fix?.textContent).toContain('NOFORN/ORCON');
+    fix!.click();
+    await vi.waitFor(() => {
+        expect(host.value).toBe('(SECRET//NOFORN/ORCON) Example.');
+        expect(field.getSegments()[0].valid).toBe(true);
+        expect(ids(field.getSegments()[0].assertions)).toEqual([
+            'NF',
+            'OC',
+            'S',
+        ]);
+    });
+});
 
 it('does not correct midway through typing or a paste within a word', async () => {
     const field = await mountField('marking');

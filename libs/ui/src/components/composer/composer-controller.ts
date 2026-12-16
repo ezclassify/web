@@ -120,11 +120,18 @@ function spellingFix(reading: ComposerReading): Fix | undefined {
     )
         return;
     const [fix] = reading.proposedFixes;
-    if (fix.removes.length || fix.adds.length !== 1 || !fix.rendered) return;
-    const hint = reading.errors.find(
+    if (fix.removes.length || !fix.adds.length || !fix.rendered) return;
+    const unmatched = reading.errors.find(
         (e) => e.constraintId === '_unmatched_token',
-    )?.didYouMean;
-    return hint?.length === 1 && hint[0] === fix.adds[0].conceptId
+    );
+    if (!unmatched) return;
+    // A verified split has no single-word hint. The engine proves the
+    // complete replacement, and the field rechecks it before changing text.
+    const hint = unmatched.didYouMean;
+    if (!hint) return fix.adds.length === 2 ? fix : undefined;
+    return fix.adds.length === 1 &&
+        hint.length === 1 &&
+        hint[0] === fix.adds[0].conceptId
         ? fix
         : undefined;
 }
