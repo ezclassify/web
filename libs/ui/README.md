@@ -928,24 +928,38 @@ back to both native fields and the hidden whole.
 ```html
 <input id="whole" type="hidden" name="marking" data-ezclassify-marking />
 
-<label for="classification">Classification marking</label>
+<label for="sensitivity">Sensitivity level</label>
 <input
-    id="classification"
-    name="classification"
+    id="sensitivity"
+    name="sensitivity"
     data-ezclassify-controller="decisionflow"
     data-ezclassify-decisionflow-combine
-    data-ezclassify-scope="classification"
+    data-ezclassify-scope="sensitivity"
     data-ezclassify-bound-to="whole" />
 
-<label for="authority">Classification authority block</label>
+<label for="handling">Handling instructions</label>
 <textarea
-    id="authority"
-    name="authority"
+    id="handling"
+    name="handling"
     data-ezclassify-controller="decisionflow"
     data-ezclassify-decisionflow-combine
-    data-ezclassify-scope="authority"
+    data-ezclassify-scope="handling"
+    data-ezclassify-required-when="when-restricted"
     data-ezclassify-bound-to="whole"></textarea>
 ```
+
+Use `data-ezclassify-required-when` to name a condition defined by the
+scheme. Each name has one definition across the scheme. A scope selects
+which facts a field edits. The condition reads the entire bound marking.
+
+For example, suppose `when-restricted` checks whether the sensitivity level
+is `RESTRICTED`. Selecting that level makes the handling textarea required.
+Switching to `PUBLIC` makes it optional. Only the textarea gains the native
+`required` attribute.
+
+Omit `data-ezclassify-required-when` for ordinary marking validation. Use
+HTML `required` for a field that is always mandatory. Pending, unknown and
+unresolved conditions block native form validation.
 
 Use the scope IDs from your marking language. A named hidden input can also
 host a standalone flow when the form only needs the rendered marking.
