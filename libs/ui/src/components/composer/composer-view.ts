@@ -145,6 +145,8 @@ export interface ComposerViewOptions {
     readonly textToolsEdges?: () => boolean;
     /** An owned chip preceding the filter, retaining its unfinished draft. */
     readonly textStartNeighbor?: () => HTMLElement | null;
+    /** The input itself is a complete marking, including when initially empty. */
+    readonly correctPastedMarking?: boolean;
     /** The draft text changed; the field mirrors it (height, width, paint). */
     readonly onDraft?: (text: string) => void;
     /**
@@ -680,6 +682,14 @@ export class ComposerView {
             input.selectionEnd === input.value.length;
         this.on(input, 'beforeinput', (e) => {
             const event = e as InputEvent;
+            if (
+                event.inputType === 'historyUndo' &&
+                event.cancelable &&
+                this.controller.undoSpelling()
+            ) {
+                event.preventDefault();
+                return;
+            }
             replacesAll =
                 !event.isComposing &&
                 /^(insert|delete)/.test(event.inputType) &&
@@ -702,20 +712,28 @@ export class ComposerView {
         });
         this.on(input, 'input', (e) => {
             const kind = (e as InputEvent).inputType ?? '';
-            const edit = replacesAll
-                ? 'replace-all'
-                : kind === 'historyUndo'
-                  ? 'undo'
-                  : kind === 'historyRedo'
-                    ? 'redo'
-                    : undefined;
+            const paste =
+                this.opts.correctPastedMarking &&
+                kind === 'insertFromPaste' &&
+                !(e as InputEvent).isComposing &&
+                (replacesAll || !this.controller.draftText);
+            const edit = paste
+                ? 'paste'
+                : replacesAll
+                  ? 'replace-all'
+                  : kind === 'historyUndo'
+                    ? 'undo'
+                    : kind === 'historyRedo'
+                      ? 'redo'
+                      : undefined;
             replacesAll = false;
             if (this.destroyed || this.muted > 0) return;
             // The same text pasted over itself changes nothing on screen, but
             // the value was stated again.
             if (
                 input.value === this.controller.draftText &&
-                edit !== 'replace-all'
+                edit !== 'replace-all' &&
+                edit !== 'paste'
             )
                 return;
             this.pointerRowAnchor = null;
@@ -846,6 +864,16 @@ export class ComposerView {
     private onKeydown(e: KeyboardEvent): void {
         if (this.destroyed) return;
         if (e.isComposing || e.keyCode === 229) return;
+        if (
+            (e.metaKey || e.ctrlKey) &&
+            !e.shiftKey &&
+            !e.altKey &&
+            e.key.toLowerCase() === 'z' &&
+            this.controller.undoSpelling()
+        ) {
+            e.preventDefault();
+            return;
+        }
         this.pointerRowAnchor = null;
         const open = this.controller.isOpen;
         const vertical = e.key === 'ArrowDown' || e.key === 'ArrowUp';

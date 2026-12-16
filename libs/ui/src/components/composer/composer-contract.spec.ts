@@ -785,6 +785,45 @@ function edit(
     );
 }
 
+it.each(['SECRT', 'SECRT//NOFORN'])(
+    'corrects the complete marking pasted into a field and lets the author undo %s',
+    async (text) => {
+        const field = await mountField('marking');
+        const input = field.input();
+        edit(input, text, 'insertFromPaste', text);
+        const corrected = text.replace('SECRT', 'SECRET');
+        await vi.waitFor(() => expect(input.value).toBe(corrected));
+        expect(field.host.value).toBe(corrected);
+        expect(field.stored()).toEqual([]);
+        expect(press(input, 'z', { metaKey: true }).defaultPrevented).toBe(
+            true,
+        );
+        await vi.waitFor(() => expect(input.value).toBe(text));
+        expect(field.host.value).toBe(text);
+        expect(field.stored()).toEqual([]);
+        input.select();
+        edit(input, text, 'insertFromPaste', text);
+        await vi.waitFor(() => expect(input.value).toBe(corrected));
+        await key(field, 'Enter');
+        await vi.waitFor(() =>
+            expect(field.stored()).toEqual(
+                text === 'SECRT' ? ['S'] : ['NF', 'S'],
+            ),
+        );
+    },
+);
+
+it('does not correct midway through typing or a paste within a word', async () => {
+    const field = await mountField('marking');
+    await type(field, 'SECRT');
+    expect(field.input().value).toBe('SECRT');
+    await type(field, 'SE');
+    edit(field.input(), 'SECRT', 'insertFromPaste', 'CRT');
+    await wait();
+    expect(field.input().value).toBe('SECRT');
+    expect(field.stored()).toEqual([]);
+});
+
 describe.each(['marking', 'marked-input', 'marked-textarea'] as const)(
     'the stored marking entered again in %s',
     (kind) => {

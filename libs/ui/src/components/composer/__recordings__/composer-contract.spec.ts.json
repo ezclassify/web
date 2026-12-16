@@ -828,7 +828,17 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "keeps": [],
+                            "message": "Replace \"SECRETX\" with \"SECRET\".",
+                            "removes": [],
+                            "rendered": "SECRET"
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "status": "unrecognized",
@@ -1333,7 +1343,19 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "caveat", "conceptId": "NF" }
+                            ],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "message": "Replace \"NOFORNX\" with \"NOFORN\".",
+                            "removes": [],
+                            "rendered": "SECRET//NOFORN"
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
@@ -4522,6 +4544,44 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6ec80bfc00861886a01af9f68c8b5bea817f6fb86fda29cb3a28c7fb294b4c21": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Secret",
+                            "group": "Level",
+                            "label": "SECRET",
+                            "name": "Secret",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "SECRET" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "6f6d39d3b3e4cc4cd0ad33c03288a875079ec70050bd9b96a2b6afc51f58238c": {
             "body": {
                 "resolution": {
@@ -5800,7 +5860,19 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "caveat", "conceptId": "NF" }
+                            ],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "message": "Replace \"NOFORNx\" with \"NOFORN\".",
+                            "removes": [],
+                            "rendered": "SECRET//NOFORN"
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
@@ -8472,6 +8544,61 @@
             "method": "POST",
             "statusCode": 200
         },
+        "cf00073786f1238c824e84968430e5a93e48f2aff4d6d234d49642f68988b6d1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "constraintId": "_recognition_incomplete",
+                            "message": "The input does not read as a marking."
+                        },
+                        {
+                            "constraintId": "_unmatched_token",
+                            "message": "\"SE\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "unrecognized",
+                        "unmatched": [{ "end": 2, "start": 0, "text": "SE" }]
+                    },
+                    "rendered": "SE",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "d03a7a190f33d8d9fe2d7082f638c81d929c0cd626a80ed33a054648a1404673": {
             "body": {
                 "resolution": {
@@ -9140,6 +9267,124 @@
             "method": "POST",
             "statusCode": 200
         },
+        "e1c06d85d6c7c85a614e0bbbc11f51b6ad455954ec4c6de2754274c8acbf7ac8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NF",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "caveat", "conceptId": "NF" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["NF"],
+                            "constraintId": "_recognition_incomplete",
+                            "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
+                        },
+                        {
+                            "constraintId": "_unmatched_token",
+                            "didYouMean": ["S"],
+                            "message": "\"SECRT\" was not recognized: it matched no known concept and will be kept visible in the rendered marking. Did you mean \"SECRET\"?"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "keeps": [
+                                { "categoryId": "caveat", "conceptId": "NF" }
+                            ],
+                            "message": "Replace \"SECRT\" with \"SECRET\".",
+                            "removes": [],
+                            "rendered": "SECRET//NOFORN"
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "partial",
+                        "surface": "marking",
+                        "unmatched": [{ "end": 5, "start": 0, "text": "SECRT" }]
+                    },
+                    "rendered": "NOFORN//SECRT",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e27ab925baf28fb52aaad7eb18927b9e672eeee9ec1a4e28e61fff5f631acdcd": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Secret",
+                            "group": "Level",
+                            "label": "SECRET",
+                            "name": "Secret",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "SECRET" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "e360644fbb070cdcaa030eae3d121a0e270e1fbf06f49a119196cbb0c7ba310e": {
             "body": {
                 "resolution": {
@@ -9534,6 +9779,72 @@
                             "views": { "default": "UNCLASSIFIED" }
                         }
                     ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "eeeb2cc0dc71e8eacafb0ab650df5dfc9289211a90e884ab366cca0e729e93f0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "constraintId": "_recognition_incomplete",
+                            "message": "The input does not read as a marking."
+                        },
+                        {
+                            "constraintId": "_unmatched_token",
+                            "didYouMean": ["S"],
+                            "message": "\"SECRT\" was not recognized: it matched no known concept and will be kept visible in the rendered marking. Did you mean \"SECRET\"?"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "keeps": [],
+                            "message": "Replace \"SECRT\" with \"SECRET\".",
+                            "removes": [],
+                            "rendered": "SECRET"
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "unrecognized",
+                        "unmatched": [{ "end": 5, "start": 0, "text": "SECRT" }]
+                    },
+                    "rendered": "SECRT",
+                    "renders": {},
+                    "valid": false,
                     "warnings": []
                 }
             },

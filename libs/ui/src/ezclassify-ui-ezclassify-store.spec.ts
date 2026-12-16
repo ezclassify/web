@@ -160,6 +160,9 @@ describe('EzClassifyUI store wireup', () => {
         await vi.waitFor(() =>
             expect(forms!.store.getWholeRollup('whole').rendered).toBe(high),
         );
+        // Finish the pending coverage check for the original pair before
+        // editing a part. Otherwise the debounce races the next publication.
+        await forms.recalculate();
         const changes: string[] = [];
         const unsubscribe = forms.store.subscribe('part', (state) =>
             changes.push(state.rendered),
@@ -170,6 +173,7 @@ describe('EzClassifyUI store wireup', () => {
         expect(root.querySelector('#mirror')!.textContent).toBe('ST');
         expect(forms.store.get('bound').rendered).toBe('');
         expect(forms.store.get('facet').rendered).toBe('');
+        await forms.recalculate();
         unsubscribe();
         root.querySelector('#part')!.remove();
         await new Promise((resolve) => setTimeout(resolve, 50));

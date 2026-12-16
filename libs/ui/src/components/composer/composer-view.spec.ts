@@ -393,6 +393,87 @@ describe('corrections', () => {
         expect(resultValue()).toBe('SECRET//NOFORN');
     });
 
+    it('keeps a newer edit when a pasted spelling is still being checked', async () => {
+        const read = port.read.bind(port);
+        let resume!: () => void;
+        const gate = new Promise<void>((resolve) => {
+            resume = resolve;
+        });
+        port.read = async (text, base) => {
+            const result = await read(text, base);
+            if (text === 'SECRET') await gate;
+            if (text !== 'SECRT') return result;
+            return {
+                ...result,
+                errors: [
+                    {
+                        constraintId: '_unmatched_token',
+                        message: 'Unknown.',
+                        didYouMean: ['S'],
+                    },
+                ],
+                proposedFixes: [
+                    {
+                        message: 'Correct spelling.',
+                        rendered: 'SECRET',
+                        adds: [{ conceptId: 'S', categoryId: 'level' }],
+                        keeps: [],
+                        removes: [],
+                    },
+                ],
+            };
+        };
+        mount('whole', { correctPastedMarking: true });
+        input.focus();
+        input.value = 'SECRT';
+        input.dispatchEvent(
+            new InputEvent('input', {
+                bubbles: true,
+                inputType: 'insertFromPaste',
+            }),
+        );
+        await wait();
+        typeText(input, 'NOFORN');
+        resume();
+        await controller.settle();
+        expect(input.value).toBe('NOFORN');
+        expect(controller.undoSpelling()).toBe(false);
+        expect(port.stored).toHaveLength(0);
+    });
+
+    it('offers one proven spelling fix and applies it only on selection', async () => {
+        port.fixedErrors = [
+            {
+                constraintId: '_unmatched_token',
+                message: 'Unrecognized fragment.',
+                didYouMean: ['S'],
+            },
+        ];
+        port.fixes = [
+            {
+                message: 'Correct the spelling.',
+                rendered: 'SECRET//NOFORN',
+                keeps: [{ conceptId: 'NF', categoryId: 'caveat' }],
+                adds: [{ conceptId: 'S', categoryId: 'level' }],
+                removes: [],
+            },
+        ];
+        mount();
+        input.focus();
+        await type('SECRT//NOFORN');
+        const edits = rows().filter((r) =>
+            ['correction', 'fix'].includes(r.dataset.kind ?? ''),
+        );
+        expect(edits.map((r) => r.dataset.kind)).toEqual(['fix']);
+        expect(port.commits).toHaveLength(0);
+        edits[0].click();
+        await wait();
+        await controller.settle();
+        expect(input.value).toBe('SECRET//NOFORN');
+        expect(port.commits).toHaveLength(1);
+        expect(port.stored[0].rendered).toBe('SECRET//NOFORN');
+    });
+
     it('offers a proposed rule fix as a row', async () => {
         port.fixes = [
             {

@@ -108,6 +108,27 @@ export interface ComposerReading {
     readonly appliedFixes: readonly Change[];
 }
 
+/**
+ * Only the engine can prove the replacement. A rule fix or a local guess must
+ * never authorize an automatic edit.
+ */
+function spellingFix(reading: ComposerReading): Fix | undefined {
+    if (
+        reading.complete ||
+        reading.unmatched.length !== 1 ||
+        reading.proposedFixes.length !== 1
+    )
+        return;
+    const [fix] = reading.proposedFixes;
+    if (fix.removes.length || fix.adds.length !== 1 || !fix.rendered) return;
+    const hint = reading.errors.find(
+        (e) => e.constraintId === '_unmatched_token',
+    )?.didYouMean;
+    return hint?.length === 1 && hint[0] === fix.adds[0].conceptId
+        ? fix
+        : undefined;
+}
+
 /** What writing an assertion set gave: its text, or why there is none. */
 export type ComposerWrite = Pick<ComposerReading, 'rendered' | 'refusal'>;
 
@@ -221,7 +242,7 @@ export interface ComposerPort {
 export type ComposerDraftShape = 'whole' | 'additive';
 
 /** How an input changed the draft's text, as the view saw it. */
-export type ComposerTextEdit = 'replace-all' | 'undo' | 'redo';
+export type ComposerTextEdit = 'paste' | 'replace-all' | 'undo' | 'redo';
 
 /** What an accepted concept row does to the draft. */
 export type ComposerRowAction = 'add' | 'remove' | 'replace' | 'confirm';
@@ -694,6 +715,8 @@ export class ComposerController {
             this.emit();
         }
         await this.loadCatalog();
+        // Opening on the paste must not supersede the paste's pending read.
+        if (this.inFlight?.key === this.readKey()) await this.pendingRead;
         if (this.readingKey !== this.readKey() || !this.reading) {
             await this.read();
         } else {
@@ -812,6 +835,7 @@ export class ComposerController {
         this.structural = false;
         this.reentered = false;
         this.undoneReentry = false;
+        this.pasteUndo = undefined;
         this.actionFailed = false;
         // Any read still in flight was for the draft being thrown away.
         this.readSeq++;
@@ -854,9 +878,10 @@ export class ComposerController {
      * token.
      *
      * @param edit - How the input changed the text, when the view knows:
-     *   'replace-all' for one input that replaced a selection covering all of
-     *   the text (typing or pasting over it, the same text included), 'undo'
-     *   and 'redo' for the platform's undo and redo
+     *   'paste' for a whole marking pasted into its field, 'replace-all' for
+     *   one input that replaced a selection covering all of the text (typing or
+     *   pasting over it, the same text included), 'undo' and 'redo' for the
+     *   platform's undo and redo
      */
     input(text: string, caret: number, edit?: ComposerTextEdit): Promise<void> {
         ({ text, caret } = this.attachSeparator(text, caret));
@@ -864,7 +889,11 @@ export class ComposerController {
         const caretMoved = caret !== this.caret;
         if (this.shape === 'whole') {
             const onBaseline = text.trim() === this.baselineText.trim();
-            if (edit === 'replace-all' || (textChanged && !text.trim())) {
+            if (
+                edit === 'paste' ||
+                edit === 'replace-all' ||
+                (textChanged && !text.trim())
+            ) {
                 this.reentered = true;
                 this.undoneReentry = false;
             } else if (edit === 'undo' && onBaseline && this.reentered) {
@@ -880,7 +909,10 @@ export class ComposerController {
                 this.undoneReentry = false;
             }
         }
-        if (textChanged) this.actionSeq++;
+        if (textChanged) {
+            this.actionSeq++;
+            this.pasteUndo = undefined;
+        }
         const previousQuery =
             !textChanged && caretMoved ? this.currentToken().query : '';
         this.text = text;
@@ -888,7 +920,7 @@ export class ComposerController {
         // Only typing ends browsing: a click or caret move into a finished
         // word is not a request to complete it.
         if (textChanged) this.browsing = false;
-        if (!textChanged) {
+        if (!textChanged && edit !== 'paste') {
             if (caretMoved) {
                 // A new caret position completes a different token, so the
                 // old active row no longer means anything.
@@ -912,7 +944,7 @@ export class ComposerController {
             this.problem = null;
         }
         // The read starts first so the snapshot already says it is in flight.
-        const run = this.read();
+        const run = this.read(edit === 'paste');
         this.emit();
         return run;
     }
@@ -986,18 +1018,49 @@ export class ComposerController {
         return `${this.committedVersion}\u0000${this.contextVersion}\u0000${base}\u0000${this.text}`;
     }
 
-    private async read(): Promise<void> {
+    private pasteUndo?: { original: string; key: string };
+
+    /** Undo the last automatic edit while its draft is still current. */
+    undoSpelling(): boolean {
+        if (this.pasteUndo?.key !== this.readKey()) return false;
+        const { original } = this.pasteUndo;
+        void this.input(original, original.length, 'undo');
+        return true;
+    }
+
+    private async read(paste = false): Promise<void> {
         // Reading the text again replaces a structural edit's reading.
         this.structural = false;
         const text = this.text;
-        const key = this.readKey();
+        let key = this.readKey();
         const base = this.currentBase();
         const seq = ++this.readSeq;
         this.inFlight = { seq, key };
         const run = (async () => {
             let reading: ComposerReading;
+            let correction: string | undefined;
             try {
                 reading = await this.port.read(text, base);
+                const fix = paste && spellingFix(reading);
+                if (fix && seq === this.readSeq && key === this.readKey()) {
+                    // Resolve this exact draft before displaying or storing it.
+                    // Another keystroke or a change of context cancels the edit.
+                    const next = await this.port.read(fix.rendered, base);
+                    if (seq !== this.readSeq || key !== this.readKey()) return;
+                    if (
+                        next.complete &&
+                        next.valid &&
+                        next.rendered === fix.rendered &&
+                        !next.refusal
+                    ) {
+                        this.text = fix.rendered;
+                        this.caret = this.text.length;
+                        key = this.readKey();
+                        this.pasteUndo = { original: text, key };
+                        reading = next;
+                        correction = fix.message;
+                    }
+                }
             } catch {
                 // A transient failure (network, abort) keeps the last reading
                 // rather than blanking the result row for one keystroke, and
@@ -1026,7 +1089,8 @@ export class ComposerController {
             this.refreshGated();
             this.arm();
             this.emit();
-            this.announceReading();
+            if (correction) this.announceText(correction);
+            else this.announceReading();
             void this.refreshOffered();
         })();
         this.pendingRead = run;
@@ -1199,7 +1263,11 @@ export class ComposerController {
         const reading = this.reading;
         if (!reading || this.readingKey !== this.readKey()) return [];
         const rows: ComposerRow[] = [];
-        for (const fragment of reading.unmatched) {
+        const { fixes } = ruleErrorsFrom(reading.errors, reading.proposedFixes);
+        const provenSpelling = spellingFix(reading);
+        if (provenSpelling && isTypingFragment(reading.unmatched[0], token))
+            return [];
+        for (const fragment of provenSpelling ? [] : reading.unmatched) {
             // The token under the caret is still being typed; the list
             // completes it, so it is not a mistake yet.
             if (isTypingFragment(fragment, token)) continue;
@@ -1218,9 +1286,6 @@ export class ComposerController {
                 });
             }
         }
-        // The ways to fix the engine's errors, each resulting marking
-        // once, exactly as the field's error area offers them.
-        const { fixes } = ruleErrorsFrom(reading.errors, reading.proposedFixes);
         fixes.forEach(({ fix, label }, i) => {
             rows.push({ kind: 'fix', id: `fix-${i}`, fix, label });
         });

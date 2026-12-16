@@ -667,7 +667,17 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "keeps": [],
+                            "message": "Replace \"SECREX\" with \"S\".",
+                            "removes": [],
+                            "rendered": "S"
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "status": "unrecognized",
