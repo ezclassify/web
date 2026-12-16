@@ -348,6 +348,7 @@ const DERIVING_ATTRS: readonly string[] = [
     ...VIEW_ATTRS,
     'data-ezclassify-category',
     'data-ezclassify-scope',
+    'data-ezclassify-required-when',
     'data-ezclassify-decisionflow-combine',
     'data-ezclassify-format',
     'data-ezclassify-banner-label',

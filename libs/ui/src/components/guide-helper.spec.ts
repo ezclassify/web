@@ -702,6 +702,29 @@ describe('GuideChecklist', () => {
         ).toBe(false);
     });
 
+    it('discards a remote scan after an edit, even without a new scan', async () => {
+        await init({ editor: '' });
+        const pending = deferred<unknown[]>();
+        const scan = vi.fn(() => pending.promise);
+        (
+            checklist as unknown as { guideAdapter: { scan: typeof scan } }
+        ).guideAdapter = { scan };
+        const editor = container.querySelector('textarea')!;
+        const status = container.querySelector('.ezc-guide-nomination-status')!;
+        const prompt = status.textContent;
+        editor.value = 'alpha';
+        const request = checklist.analyzeText(editor.value);
+        editor.value = 'bravo';
+        editor.dispatchEvent(new Event('input', { bubbles: true }));
+        pending.resolve([
+            { rule: { id: 'rule-a' }, guideId: TEST_GUIDE_VIEW.id },
+        ]);
+        expect(await request).toEqual([]);
+        expect(scan).toHaveBeenCalledTimes(1);
+        expect(container.querySelector('[data-nominated="true"]')).toBeNull();
+        expect(status.textContent).toBe(prompt);
+    });
+
     it('keeps the latest text scan when remote scans finish out of order', async () => {
         await init();
         const oldScan = deferred<unknown[]>();
@@ -1433,7 +1456,7 @@ describe('GuideChecklist', () => {
             const guide = {
                 buildGuideViews: () => [guides],
                 evaluateMany: vi.fn(() => makeEvaluation('MARK-1')),
-                scan: vi.fn(() => []),
+                scan: vi.fn((): unknown[] => []),
             };
             const errors: { code: string; message: string }[] = [];
             host.addEventListener('ezclassify:host-error', (event) =>
@@ -1560,6 +1583,38 @@ describe('GuideChecklist', () => {
             ).not.toBeNull();
             (textarea.nextElementSibling as HTMLButtonElement).click();
             expect(guide.scan).toHaveBeenCalledWith('text from the markup');
+        });
+
+        it('clears old suggestions on page edits without changing manual selections', async () => {
+            const editor = onPage('textarea', 'page-text');
+            const { guide, changes } = await mountFromMarkup({
+                editor: 'page-text',
+            });
+            checklist.setSelections(inTestGuide('rule-c'));
+            const original = checklist.getEvaluation();
+            const status = container.querySelector(
+                '.ezc-guide-nomination-status',
+            )!;
+            const prompt = status.textContent;
+            const hit = { guideId: TEST_GUIDE_VIEW.id, rule: { id: 'rule-a' } };
+            guide.scan.mockReturnValue([hit]);
+            editor.value = 'alpha';
+            await checklist.analyzeText(editor.value);
+            expect(status.textContent).toContain('1 rule nominated');
+            expect(
+                container.querySelector('[data-nominated="true"]'),
+            ).not.toBeNull();
+            editor.value = 'bravo';
+            editor.dispatchEvent(new Event('input', { bubbles: true }));
+            expect(
+                container.querySelector('[data-nominated="true"]'),
+            ).toBeNull();
+            expect(status.textContent).toBe(prompt);
+            expect(checklist.getSelections()).toEqual(inTestGuide('rule-c'));
+            expect(checklist.getEvaluation()).toBe(original);
+            expect(guide.evaluateMany).toHaveBeenCalledTimes(1);
+            expect(guide.scan).toHaveBeenCalledTimes(1);
+            expect(changes).toHaveLength(0);
         });
 
         it('takes its analyze button back and leaves the page textarea', async () => {

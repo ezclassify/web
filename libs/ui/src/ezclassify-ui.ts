@@ -28,6 +28,7 @@ import {
     isNativeTextField,
     type NativeTextField,
 } from './decision-flow-form';
+import { bindRequiredWhen, REQUIRED_WHEN } from './required-when';
 import { acceptedValue, judgedAsHeld } from './loaded-value';
 import { assertionFactKey, assertionOriginKey } from './assertion-identity';
 import { fixAssertions } from './components/rule-errors';
@@ -507,6 +508,7 @@ export class EzClassifyUI {
     /** Per-view subscription cleanup handles, keyed by the host element. */
     private storeUnsubscribers = new Map<HTMLElement, () => void>();
     /** Per whole field: the subscription that re-reads it when a part changes. */
+    private requiredWhenCleanups = new Map<HTMLElement, () => void>();
     private partUnsubscribers = new Map<HTMLElement, () => void>();
     /**
      * Per store marking: the undo every field bound to it shares, fed the
@@ -2402,6 +2404,8 @@ export class EzClassifyUI {
         ).forEach((desc) => {
             if (desc !== host) this.teardownElement(desc);
         });
+        this.requiredWhenCleanups.get(host)?.();
+        this.requiredWhenCleanups.delete(host);
         const epoch = this.hostEpochs.get(host);
 
         const input = host as HTMLInputElement;
@@ -4464,6 +4468,41 @@ export class EzClassifyUI {
             this.wireDirectDecisionFlow(el, component, container);
         }
 
+        if (storeBinding && resolved) {
+            const cleanups: Array<() => void> = [];
+            for (const field of flowForm?.natives ?? [el]) {
+                if (
+                    field.hasAttribute(REQUIRED_WHEN) &&
+                    (isNativeTextField(field) || isNativeSingleSelect(field))
+                ) {
+                    cleanups.push(
+                        bindRequiredWhen(
+                            field,
+                            storeBinding.markingId,
+                            this.store,
+                            schemeEngineOf(resolved, field),
+                            {
+                                ...(partOfId &&
+                                    this.validMarkingIds.has(partOfId) && {
+                                        parent: partOfId,
+                                    }),
+                                ...(componentOpts.resolveContext && {
+                                    context: componentOpts.resolveContext,
+                                }),
+                                ...(componentOpts.resolveParts && {
+                                    parts: componentOpts.resolveParts,
+                                }),
+                            },
+                        ),
+                    );
+                }
+            }
+            if (cleanups.length)
+                this.requiredWhenCleanups.set(el, () =>
+                    cleanups.forEach((stop) => stop()),
+                );
+        }
+
         const initPromise =
             choiceGroup && category && mounted instanceof Promise
                 ? mounted.then(async () => {
@@ -6481,6 +6520,8 @@ export class EzClassifyUI {
      * store is left alone: it can outlive the runtime.
      */
     destroy(): void {
+        this.requiredWhenCleanups.forEach((stop) => stop());
+        this.requiredWhenCleanups.clear();
         this._destroyed = true;
         this.contexts.close();
         // Stop hearing the store first. Releasing this instance's markings

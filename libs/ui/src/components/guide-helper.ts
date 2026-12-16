@@ -186,6 +186,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
     private resultOutput!: HTMLOutputElement;
     private copyBtn!: HTMLButtonElement;
     private announcer!: HTMLDivElement;
+    private editor?: HTMLTextAreaElement;
     private nominationStatus?: HTMLDivElement;
     private matchCountEl!: HTMLSpanElement;
     private evaluationErrorEl!: HTMLDivElement;
@@ -538,16 +539,11 @@ export class GuideChecklist extends ReadOnlyComponentBase {
         this.markingTools = null;
         this.markingValue = null;
         this.removeRuleErrors();
+        this.editor?.removeEventListener('input', this.invalidateScan);
+        this.editor = undefined;
         for (const node of this.placedNodes) node.remove();
         this.placedNodes = [];
-        // Retire the evaluation ticket first. Every listener this component
-        // owns is on a node inside the container, so emptying it releases
-        // them, but an evaluation already on the wire holds a reference to
-        // this instance and lands whenever the runtime answers. Without this
-        // the late answer repaints a container the host has taken back and
-        // fires `ezclassify:guide-change` at a listener that let this
-        // checklist go. `settleEvaluation` compares against the current
-        // ticket, so parking it out of reach retires every outstanding one.
+        // Retire pending work before the host takes back the container.
         this._destroyed = true;
         this.evaluationToken = Number.MAX_SAFE_INTEGER;
         this.scanToken = Number.MAX_SAFE_INTEGER;
@@ -607,8 +603,11 @@ export class GuideChecklist extends ReadOnlyComponentBase {
      * guide engine answers immediately, a guide engine behind a runtime answers
      * over the wire, and the component has no business knowing which it holds.
      *
+     * An input event from the built-in or page editor retires any pending scan
+     * and clears its suggestions. Manual selections remain in effect.
+     *
      * @param text - The document text to scan.
-     * @returns The scan hits, after the nominations have been rendered.
+     * @returns The current scan hits, or an empty list if superseded or failed.
      */
     async analyzeText(text: string): Promise<GuideScanResult[]> {
         if (!this.guideAdapter || this._destroyed) return [];
@@ -670,11 +669,28 @@ export class GuideChecklist extends ReadOnlyComponentBase {
         }
     }
 
+    private invalidateScan = (): void => {
+        this.scanToken++;
+        this.lastScanResults = null;
+        this.pendingScanStatus = null;
+        if (this.nominatedRules.size) {
+            this.nominatedRules.clear();
+            this.renderCheckboxes();
+        }
+        const prompt = t('guide.analyzePrompt');
+        if (
+            this.nominationStatus &&
+            this.nominationStatus.textContent !== prompt
+        )
+            this.nominationStatus.textContent = prompt;
+    };
+
     private paintScanStatus(): void {
         if (!this.pendingScanStatus || !this.panelBuilt) return;
         if (this.nominationStatus)
             this.nominationStatus.textContent = this.pendingScanStatus.status;
-        announce(this.announcer, this.pendingScanStatus.announcement);
+        // The editor's visible status is already a live region.
+        else announce(this.announcer, this.pendingScanStatus.announcement);
         this.pendingScanStatus = null;
     }
 
@@ -784,6 +800,8 @@ export class GuideChecklist extends ReadOnlyComponentBase {
     private renderAnalyzeButton(
         textarea: HTMLTextAreaElement,
     ): HTMLButtonElement {
+        this.editor = textarea;
+        textarea.addEventListener('input', this.invalidateScan);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ezc-guide-analyze-btn';

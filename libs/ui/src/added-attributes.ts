@@ -88,6 +88,8 @@ export function resolveAddedAttributes(
             throw new TypeError(
                 `[ezclassify] add() takes a string, or true for a presence-only attribute, for "${key}".`,
             );
+        if (key === 'requiredWhen' && (value === true || !value.trim()))
+            throw new TypeError('requiredWhen needs a named condition.');
         resolved.set(attributeName(key), value === true ? '' : value);
     }
     return resolved;
