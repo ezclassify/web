@@ -15,6 +15,7 @@
  * as a control.
  */
 
+import { openFieldTools } from '../test-fixtures/marking-tools';
 import { textareaEditor } from '../test-fixtures/textarea-editor';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -687,7 +688,7 @@ describe('MarkedTextArea uses the scan’s evidence for wrapped text', () => {
         expect(ta.value).toContain('(continued) second line.');
     });
 
-    it('MarkedTextArea: flags an indented misspelling identified by the reader', async () => {
+    it('MarkedTextArea: offers a scan fix for an unread mark and preserves its surroundings', async () => {
         const engine = await createMarkedEngine();
         root.innerHTML = `<textarea id="indent-ta" data-ezclassify-controller="marked-textarea">(U) one.\n  (DRAXT) indented.</textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
@@ -706,6 +707,17 @@ describe('MarkedTextArea uses the scan’s evidence for wrapped text', () => {
         expect(
             root.querySelector('.marked-textarea-chip--invalid')?.textContent,
         ).toBe('(DRAXT)');
+        const tools = openFieldTools(root)!;
+        const fix = [
+            ...tools.querySelectorAll<HTMLButtonElement>('button'),
+        ].find((button) => button.textContent?.includes('DRAXT'));
+        expect(fix).toBeDefined();
+        expect(ta.value).toBe('(U) one.\n  (DRAXT) indented.');
+        fix!.click();
+        await vi.waitFor(() => {
+            expect(ta.value).toBe('(U) one.\n  (DRAFT) indented.');
+            expect(comp.getSegments()[1]?.valid).toBe(true);
+        });
     });
 
     it('MarkedTextArea: leaves a parenthetical reference inside a line as prose', async () => {

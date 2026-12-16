@@ -3524,6 +3524,20 @@
                             "end": 20,
                             "inner": "SECREX",
                             "leading": true,
+                            "proposedFixes": [
+                                {
+                                    "adds": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "S"
+                                        }
+                                    ],
+                                    "keeps": [],
+                                    "message": "Replace \"SECREX\" with \"S\".",
+                                    "removes": [],
+                                    "rendered": "S"
+                                }
+                            ],
                             "start": 12,
                             "text": "(SECREX)"
                         }

@@ -597,12 +597,13 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never));
         activeForms.push(forms);
-        await wait(50);
+        await waitFor(() => forms.isReady, 2000);
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea | undefined;
         expect(comp).toBeInstanceOf(MarkedTextArea);
 
+        await waitFor(() => comp!.getSegments().length === 2, 2000);
         const segments = comp!.getSegments();
         expect(segments).toHaveLength(2);
         expect(segments[0].marking).toBe('(U)');

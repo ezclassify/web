@@ -50,7 +50,7 @@ import { getMountHost } from '../mount-host-registry';
 import { wholeSettled } from '../whole-read-gate';
 import { revealClearOfPinned } from './composer/composer-placement';
 import { AppliedFixHistory } from './applied-fix-history';
-import { NO_RULE_ERRORS, placeUnderField, ruleErrorsFrom } from './rule-errors';
+import { NO_RULE_ERRORS, placeUnderField, ruleFixesFrom } from './rule-errors';
 import {
     statusMarkOwnsNode,
     statusMarkFavoriteApplyOwner,
@@ -124,9 +124,8 @@ export interface MarkedSegment {
     /** The literal marking string including delimiters (e.g. "(U)"). */
     marking: string;
     /**
-     * The text inside the wrapper as the engine's scan read it
-     * (`ScanResult.inner`). Absent for text the scan did not read, such as an
-     * unrecognized wrapper or a mark still being inserted.
+     * The text inside the wrapper as the engine's scan read it (including an
+     * unread capture). Absent during insertion.
      *
      * @internal
      */
@@ -171,22 +170,42 @@ export interface MarkedSegment {
  * shown wherever they occur.
  *
  * @param unread - The scan's `unread` list, in document order
+ * @param proposals - Omitted when the scan lacks the field's whole context
  */
-function unreadSegments(unread: readonly UnreadMark[]): MarkedSegment[] {
+function unreadSegments(
+    unread: readonly UnreadMark[],
+    proposals?: WeakMap<MarkedSegment, readonly Fix[]>,
+): MarkedSegment[] {
     return unread
         .filter((mark) => mark.leading)
-        .map((mark) => ({
-            start: mark.start,
-            end: mark.end,
-            marking: mark.text,
-            assertions: [],
-            rendered: '',
-            text: '',
-            valid: false,
-            errors: ['Unrecognized marking: not matched to any known concept'],
-            validationErrors: [],
-            repaired: false,
-        }));
+        .map((mark) => {
+            const segment: MarkedSegment = {
+                start: mark.start,
+                end: mark.end,
+                marking: mark.text,
+                inner: mark.inner,
+                assertions: [],
+                rendered: '',
+                text: '',
+                valid: false,
+                errors: [
+                    'Unrecognized marking: not matched to any known concept',
+                ],
+                validationErrors: [],
+                repaired: false,
+            };
+            // Replace only the captured text. If the same text also occurs
+            // in the wrapper, its range cannot be inferred safely.
+            if (
+                mark.proposedFixes?.length &&
+                mark.inner &&
+                mark.text.indexOf(mark.inner) >= 0 &&
+                mark.text.indexOf(mark.inner) ===
+                    mark.text.lastIndexOf(mark.inner)
+            )
+                proposals?.set(segment, mark.proposedFixes);
+            return segment;
+        });
 }
 
 /** Caller-facing options for MarkedTextArea. */
@@ -1686,21 +1705,22 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 sourceUnresolved,
                 preserveSource: failure !== undefined || sourceUnresolved,
             };
-            if (!failure && processed?.proposedFixes?.length)
-                this.proposedFixesBySegment.set(
-                    segment,
-                    processed.proposedFixes,
-                );
+            const proposals = processed
+                ? processed.proposedFixes
+                : ctx?.partOf
+                  ? undefined
+                  : r.proposedFixes;
+            if (!failure && proposals?.length)
+                this.proposedFixesBySegment.set(segment, proposals);
             return segment;
         });
 
-        // Wrapped marks the scan could not read, such as "(junkxyz)", read like
-        // a marking and carry none. Shown as plain prose they would be
-        // invisible to validation and rollup, so each one that leads its
-        // paragraph is shown as an invalid, assertion-free segment the picker
-        // can open on for correction. The scan lists nothing past where it
-        // stopped; the field-level error covers that text.
-        const unrecognized = unreadSegments(scanOutcome.unread);
+        // A standalone scan cannot prove that a proposed part fits a
+        // supplied whole. Keep the finding available for contextual editing.
+        const unrecognized = unreadSegments(
+            scanOutcome.unread,
+            ctx?.partOf ? undefined : this.proposedFixesBySegment,
+        );
         if (unrecognized.length > 0) {
             this.segments = [...this.segments, ...unrecognized].sort(
                 (a, b) => a.start - b.start,
@@ -1969,10 +1989,9 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                     this.scanComplete && !segment.readFailure
                         ? (this.proposedFixesBySegment.get(segment) ?? [])
                         : [];
-                const fixes = ruleErrorsFrom(
-                    segment.validationErrors,
-                    proposals,
-                ).fixes;
+                const fixes = segment.errors.length
+                    ? ruleFixesFrom(proposals)
+                    : [];
                 return [
                     {
                         id: this.favoriteTargetKey(segment),
@@ -2035,17 +2054,23 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         )
             return;
 
-        const marking = this.wrapRendered(fix.rendered).trimEnd();
+        const marking =
+            !segment.entryId && segment.inner
+                ? segment.marking.replace(segment.inner, () => fix.rendered)
+                : this.wrapRendered(fix.rendered).trimEnd();
         this.setHostValue(
             text.slice(0, segment.start) + marking + text.slice(segment.end),
         );
         this.lastScannedText = '';
-        this.stageMarkReading(
-            segment.start,
-            marking,
-            this.fixedAssertions(fix, segment.assertions),
-            [],
-        );
+        // An unread capture has no stored facts. Read the replacement
+        // from the corrected source before committing any assertions.
+        if (segment.entryId)
+            this.stageMarkReading(
+                segment.start,
+                marking,
+                this.fixedAssertions(fix, segment.assertions),
+                [],
+            );
         this.focusAt(segment.start + marking.length);
         void this.settleClosedEditor().then(() => this.revealCaret());
     }

@@ -76,6 +76,18 @@ export function fixButtonLabel(fix: Fix): string {
     return fix.message.trim().replace(/\.$/, '');
 }
 
+/** Label verified proposals once per distinct replacement. */
+export function ruleFixesFrom(proposedFixes: readonly Fix[]): RuleErrorFix[] {
+    const seen = new Set<string>();
+    const fixes: RuleErrorFix[] = [];
+    for (const fix of proposedFixes) {
+        if (seen.has(fix.rendered)) continue;
+        seen.add(fix.rendered);
+        fixes.push({ fix, label: fixButtonLabel(fix) });
+    }
+    return fixes;
+}
+
 /**
  * The field's report: the engine errors, the warnings, then the ways to fix the
  * marking, each resulting marking once.
@@ -93,13 +105,7 @@ export function ruleErrorsFrom(
     const warned = [...new Set(warnings.map((warning) => warning.message))];
     if (errors.length === 0 && warned.length === 0) return NO_RULE_ERRORS;
     // Fixes answer errors; with none listed there is nothing to fix.
-    const seen = new Set<string>();
-    const fixes: RuleErrorFix[] = [];
-    for (const fix of errors.length > 0 ? proposedFixes : []) {
-        if (seen.has(fix.rendered)) continue;
-        seen.add(fix.rendered);
-        fixes.push({ fix, label: fixButtonLabel(fix) });
-    }
+    const fixes = errors.length ? ruleFixesFrom(proposedFixes) : [];
     return {
         messages: errors.map((error) => error.message),
         ...(errors.length ? { errors } : {}),
