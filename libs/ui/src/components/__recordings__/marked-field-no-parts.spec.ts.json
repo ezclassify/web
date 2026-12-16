@@ -4,53 +4,16 @@
     "responses": {
         "17d2a7c55dc1c60abb5c9a34a7e9cf041b67cc6dc5674ae9f7def25f6143809d": {
             "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "no-parts-scheme",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "no-parts-scheme",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "U" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "U",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
+                "code": "INVALID_INPUT",
+                "detail": "parts",
+                "error": "invalid_input"
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "e88b5e25e5891a5671e77c25d6a94e76c0267f7e997ccaee3412e6446a628ed5",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
+            "statusCode": 400
         },
         "30579ee549091fa912ea09d2767daf946dd5563ae88ffb664dba1af880319150": {
             "body": {
@@ -77,6 +40,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["U"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "U",
@@ -116,6 +87,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["U"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "U",
@@ -254,6 +233,14 @@
                         "unrepresentable": []
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["U"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
@@ -295,6 +282,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["U"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "U",
@@ -352,6 +347,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["U"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "U",
@@ -441,6 +444,14 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["U"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "U"
@@ -579,6 +590,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["U"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "U",
@@ -957,6 +976,14 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["U"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "U"
@@ -1107,6 +1134,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["U"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "U",

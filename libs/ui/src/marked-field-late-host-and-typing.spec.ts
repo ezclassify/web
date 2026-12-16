@@ -68,6 +68,13 @@ async function createMarkedContext() {
                                 position: 2,
                                 rank: 2,
                             },
+                            {
+                                id: 'draft',
+                                name: 'Draft',
+                                views: { default: 'DRAFT' },
+                                categories: ['level'],
+                                rank: 3,
+                            },
                         ],
                         categories: [
                             {
@@ -82,6 +89,7 @@ async function createMarkedContext() {
                     },
                     rules: [],
                     part: {
+                        read_in: ['portion'],
                         embedded: [
                             {
                                 pattern: '\\(([^)]+)\\)',
@@ -637,46 +645,33 @@ describe('Escape cancels the marking picker instead of committing junk', () => {
     });
 });
 
-describe('Unrecognized wrapped text is flagged, never silently unmarked', () => {
-    it('MarkedTextArea: line-leading junk parens get the invalid-chip treatment', async () => {
+describe('MarkedTextArea uses the scan’s evidence for wrapped text', () => {
+    it('MarkedTextArea: a leading aside stays ordinary text', async () => {
         const engine = await createMarkedEngine();
-        root.innerHTML = `<textarea id="junk-ta" data-ezclassify-controller="marked-textarea"></textarea>`;
+        root.innerHTML = `<textarea id="aside-ta" data-ezclassify-controller="marked-textarea"></textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
         await wait(200);
 
-        const ta = document.getElementById('junk-ta') as HTMLTextAreaElement;
+        const ta = document.getElementById('aside-ta') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea;
 
-        // Junk that matches the wrapper pattern but parses to nothing: the
-        // engine scan drops it entirely, and it must not render as ordinary
-        // unmarked prose while READING like a marking.
-        ta.value = '(junkxyz) sensitive-looking paragraph.';
+        const prose = '(continued) Information for the next meeting.';
+        ta.value = prose;
         ta.dispatchEvent(new Event('input', { bubbles: true }));
         await wait(500);
 
-        const segments = comp.getSegments();
-        expect(segments).toHaveLength(1);
-        expect(segments[0].valid).toBe(false);
-        expect(segments[0].marking).toBe('(junkxyz)');
-        expect(segments[0].errors[0]).toContain('Unrecognized marking');
-
-        // The display gives it the invalid-chip treatment.
-        const invalidChip = root.querySelector(
-            '.marked-textarea-chip--invalid',
-        );
-        expect(invalidChip).toBeTruthy();
-        expect(invalidChip!.textContent).toBe('(junkxyz)');
-
-        // No hidden part field is registered for the junk span.
+        expect(comp.getSegments()).toEqual([]);
+        expect(ta.value).toBe(prose);
+        expect(root.querySelector('.marked-textarea-chip--invalid')).toBeNull();
         expect(
             root.ownerDocument.querySelectorAll('[data-marked-textarea-field]'),
         ).toHaveLength(0);
     });
 
-    it('MarkedTextArea: recognized markings are not affected by the junk flagging', async () => {
+    it('MarkedTextArea: a leading aside does not create a second marking', async () => {
         const engine = await createMarkedEngine();
-        root.innerHTML = `<textarea id="mix-ta" data-ezclassify-controller="marked-textarea">(U) first line.\n(junkxyz) second line.</textarea>`;
+        root.innerHTML = `<textarea id="mix-ta" data-ezclassify-controller="marked-textarea">(U) first line.\n(continued) second line.</textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
         await wait(400);
@@ -684,18 +679,17 @@ describe('Unrecognized wrapped text is flagged, never silently unmarked', () => 
         const ta = document.getElementById('mix-ta') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea;
         const segments = comp.getSegments();
-        expect(segments).toHaveLength(2);
+        expect(segments).toHaveLength(1);
         expect(segments[0].valid).toBe(true);
         expect(segments[0].assertions.some((a) => a.conceptId === 'U')).toBe(
             true,
         );
-        expect(segments[1].valid).toBe(false);
-        expect(segments[1].marking).toBe('(junkxyz)');
+        expect(ta.value).toContain('(continued) second line.');
     });
 
-    it('MarkedTextArea: flags an indented mark the scan could not read', async () => {
+    it('MarkedTextArea: flags an indented misspelling identified by the reader', async () => {
         const engine = await createMarkedEngine();
-        root.innerHTML = `<textarea id="indent-ta" data-ezclassify-controller="marked-textarea">(U) one.\n  (zzz) indented.</textarea>`;
+        root.innerHTML = `<textarea id="indent-ta" data-ezclassify-controller="marked-textarea">(U) one.\n  (DRAXT) indented.</textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
         await wait(400);
@@ -703,14 +697,18 @@ describe('Unrecognized wrapped text is flagged, never silently unmarked', () => 
         const ta = document.getElementById('indent-ta') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea;
         const segments = comp.getSegments();
-        // The scan reports "(zzz)" as unread and leading its paragraph.
         expect(segments.map((s) => [s.marking, s.start, s.valid])).toEqual([
             ['(U)', 0, true],
-            ['(zzz)', 11, false],
+            ['(DRAXT)', 11, false],
         ]);
+        expect(segments[1].entryId).toBeUndefined();
+        expect(segments[1].errors[0]).toContain('Unrecognized marking');
+        expect(
+            root.querySelector('.marked-textarea-chip--invalid')?.textContent,
+        ).toBe('(DRAXT)');
     });
 
-    it('MarkedTextArea: leaves an unread wrapped token inside a line as prose', async () => {
+    it('MarkedTextArea: leaves a parenthetical reference inside a line as prose', async () => {
         const engine = await createMarkedEngine();
         root.innerHTML = `<textarea id="cite-ta" data-ezclassify-controller="marked-textarea">(S) see section (a) below.</textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
@@ -728,7 +726,7 @@ describe('Unrecognized wrapped text is flagged, never silently unmarked', () => 
         ).toHaveLength(0);
     });
 
-    it('MarkedTextArea: an unread mark after another mark on its line stays prose', async () => {
+    it('MarkedTextArea: unrelated parentheses after a marking stay prose', async () => {
         const engine = await createMarkedEngine();
         root.innerHTML = `<textarea id="after-ta" data-ezclassify-controller="marked-textarea">(S)(QQ) first.\n(S) (QQ) second.</textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
@@ -738,8 +736,6 @@ describe('Unrecognized wrapped text is flagged, never silently unmarked', () => 
         const ta = document.getElementById('after-ta') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea;
         const segments = comp.getSegments();
-        // The scan reports both "(QQ)" marks as unread and not leading: only
-        // the "(S)" before each one stands where a part mark goes.
         expect(segments.map((s) => [s.marking, s.start, s.valid])).toEqual([
             ['(S)', 0, true],
             ['(S)', 15, true],

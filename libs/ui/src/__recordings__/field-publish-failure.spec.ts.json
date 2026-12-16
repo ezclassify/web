@@ -264,6 +264,14 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "SECRET"
@@ -409,6 +417,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",
@@ -702,6 +718,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",
@@ -741,6 +765,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",
@@ -859,6 +891,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",
@@ -1129,6 +1169,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",
@@ -1725,6 +1773,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",
@@ -1824,6 +1880,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",
@@ -1946,6 +2010,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "caveat",
+                            "concepts": ["NF"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "NOFORN",
@@ -2196,6 +2268,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",

@@ -991,6 +991,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "origin_type",
+                            "concepts": ["COPIED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH",
@@ -7551,6 +7565,26 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "origin_type",
+                            "concepts": ["COPIED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "release_type",
+                            "concepts": ["NEVER"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH\nRelease: Never",
@@ -8366,6 +8400,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH",

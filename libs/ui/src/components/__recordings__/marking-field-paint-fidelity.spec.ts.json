@@ -489,6 +489,32 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "cui_designator",
+                            "concepts": ["CUI"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "specified_category",
+                            "concepts": ["EXPT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "basic_category",
+                            "concepts": ["PROPIN"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "dissem",
+                            "concepts": ["FED-ONLY", "NOFORN"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CUI//SP-EXPT/PROPIN//FED ONLY/NOFORN",
@@ -850,6 +876,26 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["SECRET"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "sci",
+                            "concepts": ["SI", "TK"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "dissem",
+                            "concepts": ["NOFORN"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET//SI/TK//NOFORN",
@@ -1843,6 +1889,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "cui_designator",
+                            "concepts": ["CUI"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "dissem",
+                            "concepts": ["FED-ONLY", "NOFORN", "ONSITE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CUI//FED ONLY/NOFORN/ON",

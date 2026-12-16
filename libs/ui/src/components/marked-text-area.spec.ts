@@ -269,7 +269,7 @@ async function createTestContext() {
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],
-                                    aliases: [],
+                                    aliases: ['Unclassified'],
                                     position: 1,
                                     rank: 1,
                                 },
@@ -279,7 +279,7 @@ async function createTestContext() {
                                     views: { default: 'S' },
                                     categories: ['level'],
                                     parents: [],
-                                    aliases: [],
+                                    aliases: ['SECRET'],
                                     position: 2,
                                     rank: 2,
                                 },
@@ -297,6 +297,7 @@ async function createTestContext() {
                         },
                         rules: [],
                         part: {
+                            read_in: ['portion'],
                             embedded: [
                                 {
                                     pattern: '\\(([^)]+)\\)',
@@ -1945,7 +1946,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
 
     it('keeps a still-present unrecognized caret target when leaving a recognized entry', async () => {
         const { ta, field } = await mountDirect(
-            '(U) First.\n\n(junkxyz) Second.',
+            '(U) First.\n\n(SECREX) Second.',
         );
         try {
             const segments = field.getSegments();
@@ -1962,7 +1963,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
             expect(
                 root.querySelector<HTMLInputElement>('.inline-editor-input')
                     ?.value,
-            ).toBe('junkxyz');
+            ).toBe('SECREX');
             expect(field.getEntryIds()).toEqual(ids);
         } finally {
             field.destroy();

@@ -700,6 +700,44 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "permitted_schools",
+                            "operation": "pipeline",
+                            "pipelineId": "school-scope-intersection",
+                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule.",
+                            "step": 1
+                        },
+                        {
+                            "category": "permitted_schools",
+                            "intersection": ["OAKWOOD", "PINECREST"],
+                            "operation": "intersect",
+                            "pipelineId": "school-scope-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["INTERNAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "INTERNAL//OAKWOOD/PINECREST"
@@ -1172,6 +1210,44 @@
                         }
                     ],
                     "excessLabels": ["RIVERSIDE"],
+                    "explanations": [
+                        {
+                            "category": "permitted_schools",
+                            "operation": "pipeline",
+                            "pipelineId": "school-scope-intersection",
+                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule.",
+                            "step": 1
+                        },
+                        {
+                            "category": "permitted_schools",
+                            "intersection": ["OAKWOOD", "PINECREST"],
+                            "operation": "intersect",
+                            "pipelineId": "school-scope-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["INTERNAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "INTERNAL//OAKWOOD/PINECREST"
@@ -1217,6 +1293,44 @@
                     "covered": false,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "permitted_schools",
+                            "operation": "pipeline",
+                            "pipelineId": "school-scope-intersection",
+                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule.",
+                            "step": 1
+                        },
+                        {
+                            "category": "permitted_schools",
+                            "intersection": ["OAKWOOD", "PINECREST"],
+                            "operation": "intersect",
+                            "pipelineId": "school-scope-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [
                         {
                             "categoryId": "level",
@@ -1331,6 +1445,44 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "permitted_schools",
+                            "operation": "pipeline",
+                            "pipelineId": "school-scope-intersection",
+                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule.",
+                            "step": 1
+                        },
+                        {
+                            "category": "permitted_schools",
+                            "intersection": ["OAKWOOD", "PINECREST"],
+                            "operation": "intersect",
+                            "pipelineId": "school-scope-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["INTERNAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "INTERNAL//OAKWOOD/PINECREST"

@@ -35,6 +35,29 @@
                     "covered": false,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [
                         {
                             "categoryId": "level",
@@ -87,6 +110,29 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "CONFIDENTIAL"
@@ -149,6 +195,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL",
@@ -507,6 +576,29 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "RESTRICTED"
@@ -756,6 +848,29 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "CONFIDENTIAL"
@@ -1462,6 +1577,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -1547,6 +1685,29 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "RESTRICTED"
@@ -1709,6 +1870,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL",
@@ -2138,6 +2322,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL",
@@ -2381,6 +2588,35 @@
                             "message": "Contributor 1: Financial information is confidential at minimum."
                         }
                     ],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "sensitive_content",
+                            "concepts": ["FINANCIAL_INFORMATION"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED//FINANCIAL INFORMATION",
@@ -2445,6 +2681,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -2666,6 +2925,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL",
@@ -3229,6 +3511,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -3390,6 +3695,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -5107,6 +5435,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -5530,6 +5881,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -5594,6 +5968,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -5752,6 +6149,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -5917,6 +6337,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -5981,6 +6424,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -6139,6 +6605,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "RESTRICTED",
@@ -6186,6 +6675,29 @@
                     "covered": false,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["RESTRICTED"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [
                         {
                             "categoryId": "level",

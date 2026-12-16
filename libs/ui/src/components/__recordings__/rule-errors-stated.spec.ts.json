@@ -194,6 +194,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["A"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//A",
@@ -294,6 +308,26 @@
                             "affectedConcepts": ["HIGH"],
                             "constraintId": "c-requires-high",
                             "message": "Contributor 1: C requires HIGH."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["A", "B", "C"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["B"],
+                            "operation": "repair",
+                            "reason": "Rule \"a-over-b\": removed \"B\" from category \"caveat\""
                         }
                     ],
                     "notices": [],
@@ -516,6 +550,26 @@
                             "affectedConcepts": ["A", "B"],
                             "constraintId": "a-over-b",
                             "message": "Contributor 1: A and B cannot appear together."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["A", "B"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["B"],
+                            "operation": "repair",
+                            "reason": "Rule \"a-over-b\": removed \"B\" from category \"caveat\""
                         }
                     ],
                     "notices": [],
@@ -1126,6 +1180,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW",
@@ -1235,6 +1297,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["B"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//B",
@@ -1647,6 +1723,20 @@
                             "message": "Contributor 1: C requires HIGH."
                         }
                     ],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["C"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//C",
@@ -1884,6 +1974,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["A"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//A",
@@ -2043,6 +2147,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["A"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//A",
@@ -2103,6 +2221,20 @@
                             "affectedConcepts": ["HIGH"],
                             "constraintId": "c-requires-high",
                             "message": "Contributor 1: C requires HIGH."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["A", "C"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
@@ -2431,6 +2563,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "caveat",
+                            "concepts": ["B", "C"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//B/C",

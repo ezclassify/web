@@ -166,9 +166,9 @@ export interface MarkedSegment {
  * The wrapped marks a scan could not read that this field shows, as invalid
  * segments with no assertions.
  *
- * A part mark leads its paragraph, so the field shows the unread marks the
- * engine says lead theirs. A wrapped token later in a line, such as the "(a)"
- * of "see section (a) below", stays prose.
+ * This text area highlights failed attempts at paragraph starts. The scan
+ * supplies both the reader evidence and the position. Recognized marks are
+ * shown wherever they occur.
  *
  * @param unread - The scan's `unread` list, in document order
  */
