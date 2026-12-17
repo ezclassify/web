@@ -213,7 +213,7 @@ describe.each(['marking', 'tags', 'marked-input', 'marked-textarea'] as const)(
             expect(notSharedNotice()).toBeNull();
         });
 
-        it('is shared again once the page holds the same value, whoever put it there', async () => {
+        it('requires a fresh aggregate publish even if a scalar field writes the same facts', async () => {
             const page = await mountBound(kind);
             await enter(page, 'secret');
             expect(page.events).toEqual([true]);
@@ -221,6 +221,13 @@ describe.each(['marking', 'tags', 'marked-input', 'marked-textarea'] as const)(
             page.store.refuse = false;
             await forms!.store.publishRendered('doc', 'SECRET');
             await wait(400);
+            if (kind === 'marked-textarea') {
+                expect(
+                    page.host.hasAttribute('data-ezclassify-unverified'),
+                ).toBe(true);
+                await page.open();
+                await page.commit();
+            }
 
             expect(
                 forms!.store.get('doc').assertions.map((a) => a.conceptId),
@@ -235,6 +242,21 @@ describe.each(['marking', 'tags', 'marked-input', 'marked-textarea'] as const)(
 );
 
 describe('a MarkedTextArea part whose publish failed', () => {
+    it('keeps submission blocked when a superseded aggregate resolves without a verdict', async () => {
+        const page = await mountBound('marked-textarea');
+        page.store.refuse = false;
+        vi.mocked(forms!.store.publishAggregate!).mockResolvedValueOnce(
+            undefined,
+        );
+        await enter(page, 'secret');
+        expect(page.host.hasAttribute('data-ezclassify-unverified')).toBe(true);
+        expect(page.host.checkValidity()).toBe(false);
+        await page.open();
+        await page.commit();
+        expect(page.host.checkValidity()).toBe(true);
+        expect(forms!.store.get('doc').rendered).toBe('SECRET');
+    });
+
     it('leaves nothing unshared once it is deleted from the text', async () => {
         const page = await mountBound('marked-textarea');
         await enter(page, 'secret');

@@ -235,7 +235,7 @@ afterEach(() => {
 const context = () => schemeOnlyContext(engine() as never);
 
 describe('a field explains only what its scopes write or it changed', () => {
-    it('MarkedTextArea lists the change its text writes, not a filled-in fact, an unwritten one or another scope', async () => {
+    it('MarkedTextArea preserves typed text and reports no committed edits from a scan', async () => {
         const textarea = document.createElement('textarea');
         textarea.value = '(LOW) Paragraph.';
         container.appendChild(textarea);
@@ -243,16 +243,12 @@ describe('a field explains only what its scopes write or it changed', () => {
         mounted = field;
         await field.init(container, context());
         await wait();
-        // A loaded marking's fixes are flagged, not made; editing the marking
-        // makes them.
         textarea.value = '(LOW/) Paragraph.';
         textarea.dispatchEvent(new Event('input', { bubbles: true }));
         await wait(800);
-
-        expect(await markLines(container)).toEqual([
-            '1 change made by a marking rule',
-            'Added STD to handling.',
-        ]);
+        expect(textarea.value).toBe('(LOW/) Paragraph.');
+        expect(field.getSegments()[0]?.assertions).toEqual(HOLDS);
+        expect(await markLines(container)).toEqual([]);
     });
 
     it('MarkedInput lists the same for its leading mark', async () => {

@@ -62,9 +62,7 @@ async function adapter() {
         }),
     );
     const engine = context.scheme as RemoteContextSchemeEngineAdapter;
-    const process = engine.process.bind(engine);
-    vi.spyOn(engine, 'process').mockImplementation(async (input, options) => ({
-        ...(await process(input, options)),
+    const failure = {
         valid: false,
         errors: [
             { constraintId: 'check-overall', message: 'First engine error.' },
@@ -73,18 +71,22 @@ async function adapter() {
                 message: 'Second engine error.',
             },
         ],
+    };
+    const scan = engine.scan.bind(engine);
+    vi.spyOn(engine, 'scan').mockImplementation(async (...args) => {
+        const answer = await scan(...args);
+        for (const mark of answer.results) Object.assign(mark.result, failure);
+        return answer;
+    });
+    const process = engine.process.bind(engine);
+    vi.spyOn(engine, 'process').mockImplementation(async (...args) => ({
+        ...(await process(...args)),
+        ...failure,
     }));
     const validate = engine.validate.bind(engine);
-    vi.spyOn(engine, 'validate').mockImplementation(async (input, options) => ({
-        ...(await validate(input, options)),
-        valid: false,
-        errors: [
-            { constraintId: 'check-overall', message: 'First engine error.' },
-            {
-                constraintId: 'requires-fdr-check',
-                message: 'Second engine error.',
-            },
-        ],
+    vi.spyOn(engine, 'validate').mockImplementation(async (...args) => ({
+        ...(await validate(...args)),
+        ...failure,
     }));
     return context;
 }

@@ -238,10 +238,8 @@ describe('MarkedTextArea repair rendering', () => {
                 new MouseEvent('mousedown', { bubbles: true }),
             );
             await wait();
-            expect(engine.process).toHaveBeenCalledWith(
-                '',
-                expect.objectContaining({ assertions: result.assertions }),
-            );
+            expect(engine.process).not.toHaveBeenCalled();
+            expect(container.querySelector('.inline-editor-input')).toBeNull();
             expect(textarea.value).toBe('(S) Review the draft.');
             expect(mta.getSegments()[0].valid).toBe(false);
             expect(textarea.checkValidity()).toBe(true);
@@ -311,7 +309,7 @@ describe('MarkedTextArea repair rendering', () => {
         expect(mta.getSegments()[0]?.errors).toEqual([]);
     });
 
-    it('preserves segment positions after engine repair', async () => {
+    it('preserves typed source and segment positions on rescan', async () => {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         let repairApplied = false;
         const engine = createMockEngine({
@@ -356,7 +354,7 @@ describe('MarkedTextArea repair rendering', () => {
                 while ((m = re.exec(text)) !== null) {
                     const marking = m[0];
                     const inner = m[1];
-                    const repaired = inner === 'TSX' ? 'TS' : inner;
+                    const repaired = inner.trim() === 'TSX' ? 'TS' : inner;
                     if (repaired !== inner) repairApplied = true;
                     results.push({
                         start: m.index,
@@ -375,6 +373,8 @@ describe('MarkedTextArea repair rendering', () => {
                             ],
                             rendered: repaired,
                             valid: true,
+                            inputWasValid: inner === repaired,
+                            recognition: { status: 'complete', unmatched: [] },
                             errors: [],
                             appliedFixes:
                                 inner !== repaired
@@ -404,47 +404,23 @@ describe('MarkedTextArea repair rendering', () => {
         await mta.init(container, toCtx(engine));
         await wait();
 
-        // Loading is validation-only: keep the source value, mark it invalid,
-        // and show the unresolved finding.
         expect(textarea.value).toBe('(TSX) Some text.');
-        expect(mta.getSegments()[0]?.valid).toBe(false);
-        let marks = container.querySelectorAll('.ez-status-mark');
-        expect(marks).toHaveLength(1);
-        expect(marks[0].classList.contains('ez-status-mark--error')).toBe(true);
+        expect(mta.getSegments()[0]?.valid).toBe(true);
+        expect(mta.getSegments()[0]?.warnings?.length).toBeGreaterThan(0);
+        expect(mta.getSegments()[0]?.errors).toEqual([]);
 
-        // Once the user edits this marking, the safe repair may commit.
         textarea.value = '(TSX ) Some text.';
         textarea.dispatchEvent(new Event('input', { bubbles: true }));
         await wait();
-        expect(textarea.value).toBe('(TS) Some text.');
-
-        // After repair, segments should be aligned with the new text.
-        const segments = mta.getSegments();
-        if (segments.length > 0) {
-            const seg = segments[0];
-            const textValue = textarea.value;
-            const chipText = textValue.slice(seg.start, seg.end);
-            // The chip text should be a valid substring of the textarea
-            expect(chipText.length).toBeGreaterThan(0);
-            // Segment positions must not exceed the textarea length
-            expect(seg.end).toBeLessThanOrEqual(textValue.length);
-        }
-
-        // The repair marks the field's SINGLE status mark unseen (never one
-        // indicator per repaired segment, and no stars inline in the text
-        // flow); the user hasn't hovered or focused it yet.
-        marks = container.querySelectorAll('.ez-status-mark');
-        expect(marks).toHaveLength(1);
-        expect(marks[0].classList.contains('ez-status-mark--unseen')).toBe(
-            true,
-        );
-        expect(
-            container.querySelector('.marked-textarea-autofix-star'),
-        ).toBeNull();
+        expect(textarea.value).toBe('(TSX ) Some text.');
+        const [segment] = mta.getSegments();
+        expect(textarea.value.slice(segment.start, segment.end)).toBe('(TSX )');
+        expect(segment.valid).toBe(true);
+        expect(segment.warnings?.length).toBeGreaterThan(0);
     });
 
     it.each([true, false])(
-        'accepts an initial engine repair only for a valid, fully read mark (valid=%s)',
+        'preserves loaded source even for an engine repair (valid=%s)',
         async (valid) => {
             const fix = {
                 ruleId: 'si-g-requires-orcon',
@@ -456,6 +432,7 @@ describe('MarkedTextArea repair rendering', () => {
                 assertions: [],
                 rendered: inner === 'TS//SI-G' ? 'TS//SI-G//OC' : inner,
                 valid: inner !== 'TS//SI-G' || valid,
+                inputWasValid: inner !== 'TS//SI-G',
                 errors: [],
                 warnings: [],
                 appliedFixes: inner === 'TS//SI-G' ? [fix] : [],
@@ -483,7 +460,7 @@ describe('MarkedTextArea repair rendering', () => {
             const mta = new MarkedTextArea();
             try {
                 await mta.init(container, toCtx(engine));
-                const expected = valid ? '(TS//SI-G//OC)' : '(TS//SI-G)';
+                const expected = '(TS//SI-G)';
                 expect(textarea.value).toBe(
                     expected + ' Reviewed the case.\n(U) Meeting notes.',
                 );
@@ -496,7 +473,7 @@ describe('MarkedTextArea repair rendering', () => {
         },
     );
 
-    it('applies a safe loaded-marking repair after opening and leaving the editor', async () => {
+    it('leaves a loaded marking untouched when the author only navigates through it', async () => {
         const fix = {
             ruleId: 'repair-tsx',
             description: 'Repair TSX',
@@ -545,6 +522,8 @@ describe('MarkedTextArea repair rendering', () => {
                             valid: true,
                             errors: [],
                             appliedFixes: repairNeeded ? [fix] : [],
+                            inputWasValid: !repairNeeded,
+                            recognition: { status: 'complete', unmatched: [] },
                             notices: [],
                             assessment: NO_LOSS,
                         },
@@ -562,7 +541,7 @@ describe('MarkedTextArea repair rendering', () => {
         expect(textarea.value).toBe('(TSX) Some text.');
 
         const chip = container.querySelector<HTMLElement>(
-            '.marked-textarea-chip--invalid',
+            '.marked-textarea-chip',
         );
         chip!.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
         await wait();
@@ -572,15 +551,8 @@ describe('MarkedTextArea repair rendering', () => {
         );
         await wait();
 
-        expect(textarea.value).toBe('(TS) Some text.');
-        expect(mta.getSegments().flatMap((segment) => segment.errors)).toEqual(
-            [],
-        );
-        expect(
-            container
-                .querySelector('.ez-status-mark')
-                ?.classList.contains('ez-status-mark--unseen'),
-        ).toBe(true);
+        expect(textarea.value).toBe('(TSX) Some text.');
+        expect(mta.getSegments()[0]?.warnings).toContain(fix.message);
     });
 
     it('preserves paragraph fixes across prose edits and withdraws them for a changed whole', async () => {
@@ -644,7 +616,10 @@ describe('MarkedTextArea repair rendering', () => {
         const field = new MarkedTextArea();
         try {
             await field.init(container, toCtx(engine), {
-                resolveContext: () => undefined,
+                resolveContext: () => ({
+                    role: 'part',
+                    partOf: { rendered: 'TS' },
+                }),
             });
             textarea.value = '(S) Edited prose.';
             textarea.dispatchEvent(new Event('input', { bubbles: true }));
@@ -759,7 +734,7 @@ describe('MarkedTextArea repair rendering', () => {
         );
         await wait();
 
-        expect(textarea.value).toBe('(S) Some text.');
+        expect(textarea.value).toBe('(S ) Some text.');
         expect(textarea.value).not.toContain('RELIDO');
         expect(mta.getSegments()[0]?.valid).toBe(false);
     });
@@ -996,7 +971,7 @@ describe('MarkedTextArea repair rendering', () => {
             );
             await wait();
             expect(textarea.value).toBe(
-                '(INTERNAL) Planning notes.\n(C) Published background, revised.',
+                '(INTERNAL) Planning notes.\n(CONFIDENTIAL) Published background, revised.',
             );
         });
 
@@ -1009,7 +984,7 @@ describe('MarkedTextArea repair rendering', () => {
             );
         });
 
-        it('writes the edited mark in the part format', async () => {
+        it('leaves typed long forms intact', async () => {
             const textarea = await mount(
                 '(INTERNAL) Planning notes.\n(PUBLIC) Published background.',
             );
@@ -1019,7 +994,7 @@ describe('MarkedTextArea repair rendering', () => {
             );
             await wait();
             expect(textarea.value).toBe(
-                '(I) Planning notes.\n(PUBLIC) Published background.',
+                '(INTERNAL ) Planning notes.\n(PUBLIC) Published background.',
             );
         });
     });

@@ -230,7 +230,7 @@ async function write(text: string): Promise<void> {
 
 describe("a MarkedTextArea's status mark", () => {
     it('lists the changes of each marking under that marking, in the order of the text', async () => {
-        await write('(HIGH) First paragraph.\n(LOW) Second paragraph.');
+        await commitMarks('(HIGH) First paragraph.\n(LOW) Second paragraph.');
 
         const marks = [...textarea.value.matchAll(/\([^)]+\)/g)].map(
             (m) => m[0],
@@ -253,7 +253,7 @@ describe("a MarkedTextArea's status mark", () => {
     });
 
     it('keeps independent corrections for identical markings', async () => {
-        await write('(LOW) First paragraph.\n(LOW) Second paragraph.');
+        await commitMarks('(LOW) First paragraph.\n(LOW) Second paragraph.');
         expect(
             container.querySelector('.ez-status-mark__count')?.textContent,
         ).toBe('2');
@@ -268,7 +268,7 @@ describe("a MarkedTextArea's status mark", () => {
     });
 
     it('keeps a surviving paragraph’s corrections when a peer is removed', async () => {
-        await write('(LOW) First paragraph.\n(HIGH) Second paragraph.');
+        await commitMarks('(LOW) First paragraph.\n(HIGH) Second paragraph.');
         await write(textarea.value.split('\n')[1]);
         expect(await markList(container)).toEqual([
             '2 changes made by marking rules',
@@ -278,7 +278,7 @@ describe("a MarkedTextArea's status mark", () => {
     });
 
     it('keeps both surviving histories when a middle paragraph has the same marking', async () => {
-        await write(
+        await commitMarks(
             '(LOW) First paragraph.\n(LOW) Middle paragraph.\n(LOW) Last paragraph.',
         );
         const [first, , last] = textarea.value.split('\n');
@@ -299,6 +299,20 @@ describe("a MarkedTextArea's status mark", () => {
             'Added STD to handling.',
         ]);
     });
+
+    // An explicit marking edit creates a repair history. Typing prose does not.
+    async function commitMarks(text: string) {
+        for (const line of text.split('\n')) {
+            const [, mark, body] = /^\(([^)]+)\) (.*)$/.exec(line)!;
+            submit(await draftAtEnd(mark));
+            await vi.waitFor(() =>
+                expect(
+                    container.querySelector('.inline-editor-input'),
+                ).toBeNull(),
+            );
+            await write(textarea.value.trimEnd() + ' ' + body);
+        }
+    }
 
     async function draftAtEnd(value: string): Promise<HTMLInputElement> {
         textarea.focus();
@@ -426,7 +440,7 @@ describe("a MarkedTextArea's status mark", () => {
     });
 
     it('names no marking when only one has changes', async () => {
-        await write('(LOW) Only paragraph.');
+        await commitMarks('(LOW) Only paragraph.');
 
         expect(await markList(container)).toEqual([
             '1 change made by a marking rule',

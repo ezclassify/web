@@ -452,7 +452,11 @@ interface MarkingEntry {
     cell: ReactiveCell<EzClassifyState>;
     listeners: Set<MarkingListener>;
     /** A verdict can be restored only for the latest requested contributors. */
-    aggregate?: { contributors: Assertion[][]; verdict?: EzClassifyState };
+    aggregate?: {
+        request: Assertion[][];
+        contributors: Assertion[][];
+        verdict?: EzClassifyState;
+    };
 }
 
 /** A layer stated as text, with its reading once the engine has read it. */
@@ -1039,6 +1043,17 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         });
     }
 
+    /**
+     * The textarea supplies a fresh array for each request. Even an empty
+     * result must belong to that request before it can be used.
+     *
+     * @internal
+     */
+    hasAggregateVerdict(id: string, request: Assertion[][]): boolean {
+        const current = this.markings.get(id)?.aggregate;
+        return current?.request === request && !!current.verdict;
+    }
+
     /** Publish separate contributors through the engine's aggregate operation. */
     publishAggregate(
         id: string,
@@ -1051,7 +1066,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         // A replacement supersedes the previous verdict even if the Context
         // must reload and that load fails before composition starts.
         const contributors = assertionSets.map((set) => [...set]);
-        this.ensureEntry(id).aggregate = { contributors };
+        this.ensureEntry(id).aggregate = {
+            request: assertionSets,
+            contributors,
+        };
         return this.afterContextLoad(id, () => {
             const { edits } = this.layersOf(id);
             edits.aggregate = contributors;

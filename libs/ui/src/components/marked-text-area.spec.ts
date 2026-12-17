@@ -451,12 +451,11 @@ describe('HiddenAssertionField', () => {
                 source: 'user',
             },
         ]);
-        // Wait long enough for async render + rollup debounce (30ms) to settle.
-        await wait(100);
-        expect(comp!.getRendered()).toBe('U');
-
         const rollupEl = document.getElementById('rollup') as HTMLInputElement;
-        expect(rollupEl.value).toContain('U');
+        await vi.waitFor(() => {
+            expect(comp!.getRendered()).toBe('U');
+            expect(rollupEl.value).toContain('U');
+        });
     });
 });
 
@@ -1112,11 +1111,11 @@ describe('MarkedTextArea reads the text the scan found inside a wrapper', () => 
         return { field, process };
     }
 
-    it("reads the marking from the scan result's inner text", async () => {
+    it('reuses the scan verdict without another read', async () => {
         const { field, process } = await mountWithScan(() => ({
             marking: '<S>',
         }));
-        expect(process.mock.calls.map(([input]) => input)).toContain('S');
+        expect(process).not.toHaveBeenCalled();
         const [segment] = field.getSegments();
         expect(segment.marking).toBe('<S>');
         expect(segment.inner).toBe('S');
@@ -2293,7 +2292,12 @@ describe('MarkedTextArea when its text could not be checked', () => {
         // Called directly: no mount host is registered, so the field reports
         // on the textarea it enhances.
         const field = new MarkedTextArea();
-        await field.init(container, ctx, {});
+        await field.init(container, ctx, {
+            resolveContext: () =>
+                down.process
+                    ? { role: 'part', partOf: { rendered: 'S' } }
+                    : undefined,
+        });
         return { field, ta, container };
     }
 

@@ -58,6 +58,15 @@ async function engineContext() {
     const scheme = ctx.scheme as unknown as {
         process: (...args: unknown[]) => unknown;
     };
+    const scan = ctx.scheme.scan.bind(ctx.scheme);
+    vi.spyOn(ctx.scheme, 'scan').mockImplementation(async (...args) => {
+        const result = await scan(...args);
+        for (const mark of result.results) {
+            if (mark.result.valid && mark.result.rendered === 'C')
+                mark.result.warnings.push(WARNING);
+        }
+        return result;
+    });
     const real = scheme.process.bind(scheme);
     scheme.process = (...args: unknown[]) => {
         const warned = (result: ProcessResult): ProcessResult =>

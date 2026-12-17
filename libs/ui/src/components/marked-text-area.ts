@@ -83,8 +83,6 @@ import {
 import {
     extractInner as extractInnerLogic,
     applyRepairs as applyRepairsLogic,
-    editedMarkingIndices,
-    fixesNeedingCorrection,
     paragraphNumber,
 } from './marked-text-area-logic';
 
@@ -171,11 +169,6 @@ export interface MarkedSegment {
     validationErrors: ValidationError[];
     /** True if the engine applied repair rules to this marking. */
     repaired: boolean;
-    /**
-     * Safe engine fixes detected on load but deliberately deferred until the
-     * author opens and commits this marking.
-     */
-    pendingFixes?: Change[];
 }
 
 /**
@@ -327,7 +320,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         lastSegmentedText: string;
         lastScannedText: string;
         lastMarkingStrings: string[];
-        userEditPending: boolean;
         scanComplete: boolean;
         scanFailed: boolean;
     } | null = null;
@@ -431,11 +423,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
     /** Set once the field is torn down; a late whole change reads nothing. */
     private tornDown = false;
     private readonly textareaEvents = new AbortController();
-    /**
-     * True when the next scan follows a user edit. Externally supplied
-     * replacements are read without rewriting them.
-     */
-    private userEditPending = false;
     /**
      * The textarea value the current `this.segments` positions were computed
      * from. `this.segments` is refreshed by a DEBOUNCED scan, so while the user
@@ -857,7 +844,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         }
         document.fonts?.ready.then(() => this.renderDisplay());
 
-        await this.syncFromTextarea(true);
+        await this.syncFromTextarea();
     }
 
     /** Create the editor alongside the original form textarea. */
@@ -959,7 +946,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
     }
 
     setValue(value: string): void {
-        this.userEditPending = false;
         this.setHostValue(value, false);
         void this.syncFromTextarea();
     }
@@ -1410,7 +1396,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         // Keep the editor's facts only while this exact mark remains. Body
         // text may change during the scan that settles an earlier mark edit.
         this.retainPendingMarks(this.textarea.value);
-        this.userEditPending = true;
         this.renderDisplay();
         this.emitTextChange();
         this.scheduleSync();
@@ -1432,10 +1417,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         settled: Promise<void>;
     };
 
-    private syncFromTextarea(
-        initializing = false,
-        joinPendingScan = false,
-    ): Promise<void> {
+    private syncFromTextarea(joinPendingScan = false): Promise<void> {
         const text = this.textarea.value;
         if (
             joinPendingScan &&
@@ -1446,7 +1428,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         )
             return this.scanInFlight.settled;
         const previousScan = this.scanSeq;
-        const settled = this.scanTextarea(initializing, joinPendingScan);
+        const settled = this.scanTextarea(joinPendingScan);
         if (this.scanSeq !== previousScan + 1) return settled;
         this.scanInFlight = { text, seq: this.scanSeq, settled };
         const clear = () => {
@@ -1457,10 +1439,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         return settled;
     }
 
-    private async scanTextarea(
-        initializing: boolean,
-        retryUnsegmented: boolean,
-    ): Promise<void> {
+    private async scanTextarea(retryUnsegmented: boolean): Promise<void> {
         // While the inline picker is open, the empty "()" template won't be
         // recognized by the engine scan, so the scan would clear the segment list
         // and call renderDisplay(), which tears down and re-mounts the pickerMount
@@ -1474,8 +1453,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             (!retryUnsegmented || text === this.lastSegmentedText)
         )
             return;
-        const userInitiated = this.userEditPending;
-        this.userEditPending = false;
         const previousScannedText = this.lastScannedText;
         const previousSegments = this.segments;
         const previousHeld = this.heldParts;
@@ -1583,22 +1560,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 changedIndices.push(i);
             }
         }
-        // The marks this user edit wrote. Only they may take the engine's safe
-        // repairs: a fix rewrites the part that was edited and no other, so
-        // typing in one paragraph never rewrites the mark of another. The
-        // initial scan also accepts safe, settled repairs to loaded marks.
-        const edited = new Set(
-            userInitiated
-                ? editedMarkingIndices(
-                      prevMarkings,
-                      embedded.map((r) => r.marking),
-                  )
-                : [],
-        );
-        for (const index of changedIndices) {
-            if (readingFor(embedded[index])) edited.add(index);
-        }
-
         // Seed the editor's own span with the committed assertions. Another
         // paragraph with the same printed marking can hold different facts.
         const readMarking = (found: {
@@ -1636,9 +1597,21 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         // One such marking keeps what the scan found and shows why; it never
         // stops the rest of the field from reading, or the field from mounting.
         const readFailures = new Map<number, string>();
-        if (changedIndices.length > 0) {
+        // Scan already validated each part. Only fresh editor facts, a
+        // whole to compare against or an invalid read needing rule proposals
+        // justify a second request.
+        const needsProcess = changedIndices.filter((idx) => {
+            const found = embedded[idx];
+            return (
+                found.inner === undefined ||
+                ctx?.partOf ||
+                readingFor(found) ||
+                !found.result.valid
+            );
+        });
+        if (needsProcess.length) {
             const results = await Promise.all(
-                changedIndices.map(async (idx) => {
+                needsProcess.map(async (idx) => {
                     try {
                         const result = await readMarking(embedded[idx]);
                         return { idx, result };
@@ -1676,38 +1649,13 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 .replace(/^\s+|\s+$/g, '');
             const processed = processedResults.get(i);
             const res = processed ?? r.result;
-            // Only corrections that would change the field flag it; once one
-            // does, every applied fix travels with the repair it records. A
-            // mark this edit did not write keeps the flag it loaded with.
-            const isEdited = edited.has(i);
-            const corrections = isEdited
-                ? []
-                : fixesNeedingCorrection(
-                      res.appliedFixes,
-                      this.omittedFromFieldFormat(res),
-                  );
-            const initialRepair =
-                initializing &&
-                complete &&
-                !!processed &&
-                corrections.length > 0 &&
-                res.valid &&
-                res.recognition?.status === 'complete' &&
-                !!res.rendered &&
-                !renderViewRefused(res) &&
-                this.canRepairAtCaret(r.start, r.end);
-            const unappliedFixes = !initialRepair && corrections.length > 0;
-            if (isEdited || initialRepair)
-                editsByStart.set(r.start, res.appliedFixes);
+            // Runtime decides whether the source was valid as written, including
+            // tolerated spellings and facts its reader leaves implicit.
+            const isEdited = !!readingFor(r);
+            const unappliedFixes =
+                !isEdited && res.valid && res.inputWasValid === false;
+            if (isEdited) editsByStart.set(r.start, res.appliedFixes);
             const errors = res.errors.map((e) => e.message);
-            if (unappliedFixes) {
-                errors.push(
-                    ...corrections.map(
-                        (fix) =>
-                            `Loaded marking needs correction: ${fix.message}`,
-                    ),
-                );
-            }
             const failure =
                 readFailures.get(i) ??
                 (!changedIndices.includes(i)
@@ -1715,12 +1663,19 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                     : undefined);
             if (failure !== undefined) errors.push(failure);
             const warnings = [
-                ...new Set((res.warnings ?? []).map((w) => w.message)),
+                ...new Set([
+                    ...(res.warnings ?? []).map((w) => w.message),
+                    ...(unappliedFixes
+                        ? res.appliedFixes.map((fix) => fix.message)
+                        : []),
+                ]),
             ];
-            const sourceUnresolved =
-                !res.valid ||
-                res.recognition?.status !== 'complete' ||
-                unappliedFixes;
+            // Processing saved facts does not read text. The scan still
+            // supplies the recognition verdict for this exact span.
+            const recognitionComplete =
+                (readingFor(r)?.assertions.length ? r.result : res).recognition
+                    ?.status === 'complete';
+            const sourceUnresolved = !res.valid || !recognitionComplete;
             const segment: MarkedSegment = {
                 start: r.start,
                 end: r.end,
@@ -1730,20 +1685,18 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 rendered: res.rendered,
                 assessment: res.assessment,
                 text: bodyText,
-                valid: errors.length === 0,
+                valid: res.valid && errors.length === 0,
                 errors,
                 warnings,
                 validationErrors: res.errors,
                 repaired:
-                    initialRepair || (isEdited && res.appliedFixes.length > 0),
-                pendingFixes: unappliedFixes ? res.appliedFixes : [],
+                    isEdited &&
+                    res.valid &&
+                    res.appliedFixes.length > 0 &&
+                    !renderViewRefused(res),
                 readFailure: failure,
                 sourceUnresolved,
-                // Processing saved facts does not read text. The scan still
-                // supplies the recognition verdict for this exact span.
-                recognitionComplete:
-                    (readingFor(r)?.assertions.length ? r.result : res)
-                        .recognition?.status === 'complete',
+                recognitionComplete,
                 preserveSource: failure !== undefined || sourceUnresolved,
             };
             const proposals = processed
@@ -1824,7 +1777,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 segment.warnings = previous.warnings;
                 segment.validationErrors = previous.validationErrors;
                 segment.valid = previous.valid;
-                segment.pendingFixes = previous.pendingFixes;
                 segment.readFailure = previous.readFailure;
                 segment.sourceUnresolved = previous.sourceUnresolved;
                 segment.recognitionComplete = previous.recognitionComplete;
@@ -1899,12 +1851,9 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         // auto-open can tell whether they still match the live value.
         this.lastSegmentedText = text;
 
-        // Apply autofixes: patch textarea if the repaired rendered differs from what was typed.
-        // If repairs were applied, a follow-up scan runs and will call renderDisplay; skip
-        // rendering here to avoid displaying stale segment positions against the patched text.
-        const repaired =
-            (initializing || userInitiated) && (await this.applyRepairs());
-        if (repaired) return;
+        // Only an explicit marking edit authorizes a source change. A scan of
+        // loaded or typed text never rewrites a discovery.
+        if (editsByStart.size && (await this.applyRepairs())) return;
 
         // If no markings changed and the count is the same as before, only the
         // body text between markings changed. Re-render the display and emit a
@@ -2321,17 +2270,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
      */
     private extractInner(marking: string): string {
         return extractInnerLogic(marking, this.embeddedPatterns);
-    }
-
-    /**
-     * Concepts in a result that the field's own format leaves out of its
-     * rendering, so no text in this field can ever carry them. Every read here
-     * writes `rendered` in that format, so the result's own assessment says.
-     */
-    private omittedFromFieldFormat(result: {
-        assessment: { omitted: Array<{ conceptId: string }> };
-    }): Set<string> {
-        return new Set(result.assessment.omitted.map((o) => o.conceptId));
     }
 
     private canRepairAtCaret(
@@ -2921,7 +2859,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                     ? this.lastScannedText
                     : '',
             lastMarkingStrings: [...this.lastMarkingStrings],
-            userEditPending: this.userEditPending,
             scanComplete: this.scanComplete,
             scanFailed: this.scanFailed,
         };
@@ -3137,7 +3074,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         if (!this.picker || !this.activeRange) {
             return;
         }
-        this.userEditPending = true;
         const rendered = this.picker.getRendered().trim();
         const { start, end } = this.activeRange;
         const v = this.textarea.value;
@@ -3198,6 +3134,29 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         }
         this._explicitClose = false;
 
+        // Moving the caret can open an existing mark. Navigation alone
+        // must never rewrite it or turn a suggestion into an edit.
+        if (
+            this.picker &&
+            this.activeRange &&
+            !skipRender &&
+            !this.picker.isDirty() &&
+            !this.picker.reentered() &&
+            !this.valueNotShared &&
+            this._pickerCancelSnapshot?.value === this.textarea.value &&
+            this.segments.some(
+                (s) =>
+                    s.start === this.activeRange!.start &&
+                    s.inner !== undefined,
+            )
+        ) {
+            this.activeRange = null;
+            this.activeSegmentIndex = -1;
+            this.finishClose();
+            this.renderDisplay();
+            return;
+        }
+
         // Leaving the editor is a commit boundary, through the composer's one
         // commit function: a draft that does not read completely stays open
         // and marked invalid rather than being dropped or written raw.
@@ -3205,7 +3164,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             if (!(await this.commitPicker())) return;
         }
 
-        let changes = this.picker?.getAppliedFixes() ?? [];
+        const changes = this.picker?.getAppliedFixes() ?? [];
         const reading =
             this.picker && this.activeRange
                 ? this.pickerReading(this.picker)
@@ -3242,36 +3201,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 const newLen = this.textarea.value.length;
                 this.segments = this.segments.filter((s) => s.end <= newLen);
             }
-
-            // Merely opening and leaving a loaded repairable marking is the
-            // user's commit boundary. If its content was not otherwise
-            // changed, apply the exact safe repair the engine returned during
-            // the load scan. Genuine validation errors have no pending fixes
-            // and remain highlighted.
-            const loadedSegment = this.segments.find(
-                (segment) =>
-                    segment.start === start && segment.pendingFixes?.length,
-            );
-            if (
-                loadedSegment?.inner !== undefined &&
-                editorContent === loadedSegment.inner.trim()
-            ) {
-                const repaired = applyRepairsLogic(
-                    [{ ...loadedSegment, repaired: true }],
-                    this._pickerCancelSnapshot?.value ?? this.textarea.value,
-                    this.template,
-                    this.embeddedStyle?.pattern,
-                );
-                if (repaired.patched) {
-                    this.writePhoneMarkingValue(repaired.value);
-                    changes = [...changes, ...loadedSegment.pendingFixes!];
-                    if (reading)
-                        reading.marking = this.wrapRendered(
-                            loadedSegment.rendered,
-                        ).trimEnd();
-                    this.lastScannedText = '';
-                }
-            }
         }
         // A marking the user entered again starts its record of fixes over.
         const range = this.activeRange;
@@ -3289,11 +3218,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 changes,
             );
         if (this.picker && !skipRender) {
-            // Opening a marking and leaving its editor is an edit transaction,
-            // even when the author did not type. Preserve loaded text at rest,
-            // but on commit re-run the engine from the editor assertions so
-            // safe fixes are applied consistently on click-out/blur.
-            this.userEditPending = true;
+            // Recheck the committed assertions even when the spelling is unchanged.
             this.lastScannedText = '';
         }
         this.activeRange = null;
@@ -3533,7 +3458,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         this._editorAssertions = null;
         this.activeRange = null;
         this.activeSegmentIndex = -1;
-        this.userEditPending = true;
         this.setHostValue(removeMarkingText(source, mark));
         this.leaveCaretAt(mark.start);
         void this.settleClosedEditor();
@@ -3576,7 +3500,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         if (!target) return false;
         return this.openFromPhoneEdit(event, async () => {
             if (text !== this.lastSegmentedText)
-                await this.syncFromTextarea(false, true);
+                await this.syncFromTextarea(true);
             if (!this.canChangeMarking(text) || text !== this.lastSegmentedText)
                 return;
             const index = this.segments.findIndex(
@@ -3915,7 +3839,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             this.lastSegmentedText = state.lastSegmentedText;
             this.lastScannedText = state.lastScannedText;
             this.lastMarkingStrings = state.lastMarkingStrings;
-            this.userEditPending = state.userEditPending;
             this.scanComplete = state.scanComplete;
             this.scanFailed = state.scanFailed;
         }

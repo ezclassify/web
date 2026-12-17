@@ -216,7 +216,10 @@ describe('BaseEzClassifyStore', () => {
         });
         const process = vi.spyOn(engine, 'process');
         const store = new TestStore(engine);
-        await store.publishAggregate('doc', [[assertion]]);
+        const request = [[assertion]];
+        await store.publishAggregate('doc', request);
+        expect(store.hasAggregateVerdict('doc', request)).toBe(true);
+        expect(store.hasAggregateVerdict('doc', [[assertion]])).toBe(false);
         expect(store.get('doc')).toMatchObject({
             rendered: 'HIGH',
             valid: false,

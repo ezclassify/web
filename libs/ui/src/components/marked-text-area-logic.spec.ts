@@ -4,11 +4,9 @@ import {
     markAttention,
     extractInner,
     applyRepairs,
-    editedMarkingIndices,
     matchLeadingMark,
     templateDelimiters,
     wrapPartMark,
-    fixesNeedingCorrection,
     paragraphNumber,
 } from './marked-text-area-logic';
 import type { RepairSegment } from './marked-text-area-logic';
@@ -67,42 +65,6 @@ describe('marked-text-area-logic', () => {
         });
     });
 
-    describe('editedMarkingIndices', () => {
-        it('names only the mark the edit changed', () => {
-            expect(
-                editedMarkingIndices(
-                    ['(INTERNAL)', '(PUBLIC)', '(INTERNAL)'],
-                    ['(INTERNAL)', '(CONFIDENTIAL)', '(INTERNAL)'],
-                ),
-            ).toEqual([1]);
-        });
-
-        it('names an inserted mark and not the marks it pushed down', () => {
-            expect(
-                editedMarkingIndices(
-                    ['(INTERNAL)', '(PUBLIC)'],
-                    ['(PUBLIC)', '(INTERNAL)', '(PUBLIC)'],
-                ),
-            ).toEqual([0]);
-        });
-
-        it('names nothing when the edit only removed a mark or left them all alone', () => {
-            expect(
-                editedMarkingIndices(
-                    ['(INTERNAL)', '(PUBLIC)', '(INTERNAL)'],
-                    ['(INTERNAL)', '(INTERNAL)'],
-                ),
-            ).toEqual([]);
-            expect(
-                editedMarkingIndices(['(INTERNAL)'], ['(INTERNAL)']),
-            ).toEqual([]);
-        });
-
-        it('names every mark of a field that had none', () => {
-            expect(editedMarkingIndices([], ['(I)', '(P)'])).toEqual([0, 1]);
-        });
-    });
-
     describe('wrapPartMark', () => {
         const template = '({marking}) ';
         const patterns = '\\(([^)]+)\\)';
@@ -141,75 +103,6 @@ describe('marked-text-area-logic', () => {
 
         it('returns an empty string for an empty rendering', () => {
             expect(wrapPartMark('', template, patterns)).toBe('');
-        });
-    });
-
-    describe('fixesNeedingCorrection', () => {
-        const add = (...conceptIds: string[]) => ({
-            ruleId: 'derive',
-            action: 'add',
-            add: conceptIds.map((conceptId) => ({
-                conceptId,
-                categoryId: 'c',
-            })),
-            message: `added ${conceptIds.join(', ')}`,
-        });
-
-        it('keeps an added concept the field format writes', () => {
-            const fixes = [add('VISIBLE')];
-            expect(fixesNeedingCorrection(fixes, new Set())).toEqual(fixes);
-        });
-
-        it('drops an added concept the field format never writes', () => {
-            expect(
-                fixesNeedingCorrection(
-                    [add('IMPLICIT')],
-                    new Set(['IMPLICIT']),
-                ),
-            ).toEqual([]);
-        });
-
-        it('keeps an add that also puts in a concept the format writes', () => {
-            const fixes = [add('IMPLICIT', 'VISIBLE')];
-            expect(
-                fixesNeedingCorrection(fixes, new Set(['IMPLICIT'])),
-            ).toEqual(fixes);
-        });
-
-        it('drops tolerant recognition, which changes no fact', () => {
-            const reorder = {
-                ruleId: 'recognition',
-                action: 'reorder',
-                message: 'Read `gluten` as `(gluten)` (alias).',
-            };
-            expect(fixesNeedingCorrection([reorder], new Set())).toEqual([]);
-        });
-
-        it('keeps removals and replacements of what the author wrote', () => {
-            const remove = {
-                ruleId: 'r',
-                action: 'remove',
-                remove: [{ conceptId: 'IMPLICIT', categoryId: 'c' }],
-                message: 'removed',
-            };
-            const replace = {
-                ruleId: 'p',
-                action: 'replace',
-                remove: [{ conceptId: 'IMPLICIT', categoryId: 'c' }],
-                add: [{ conceptId: 'OTHER', categoryId: 'c' }],
-                message: 'replaced',
-            };
-            expect(
-                fixesNeedingCorrection(
-                    [remove, replace],
-                    new Set(['IMPLICIT']),
-                ),
-            ).toEqual([remove, replace]);
-        });
-
-        it('keeps a fix that states no action', () => {
-            const bare = { ruleId: 'legacy', message: 'Removed the suffix' };
-            expect(fixesNeedingCorrection([bare], new Set())).toEqual([bare]);
         });
     });
 

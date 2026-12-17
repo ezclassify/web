@@ -1654,64 +1654,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "9859a3fe96b444a2e654b18ef89f0651a0c06bf0a399db3ff1b24389fda2201c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "INTERNAL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "INTERNAL" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "sensitivity/full",
-                        "role": "whole",
-                        "status": "complete",
-                        "surface": "sensitivity",
-                        "unmatched": []
-                    },
-                    "rendered": "INT",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35627d95047f361ef816f6d08e085a7acd9d3ddccf1c500a3b267a7245cf817b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "9d5e87e42d5045e7c9279557d4563aff92b3dcc6790830ccfce1f2ac719c55ed": {
             "body": {
                 "resolution": {

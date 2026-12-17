@@ -5744,10 +5744,9 @@ export class EzClassifyUI {
         const unshared = new Set<string>();
         const entrySubscriptions = new Map<string, () => void>();
         /**
-         * Entries this textarea added to its collection whose state the store
-         * has not committed yet. Until it does, `store.get` answers the empty
-         * marking for them, and reflecting that would render an empty token
-         * over a part mark the body still carries.
+         * Keep a new or edited part until its store commit arrives. Reflecting
+         * an empty entry or the previous revision would overwrite the local
+         * edit while its publication is in flight.
          */
         const awaitingCommit = new Set<string>();
         const awaitNew = (ids: readonly string[]) => {
@@ -5770,7 +5769,7 @@ export class EzClassifyUI {
             const ids = collections.get(binding.markingId) ?? [];
             try {
                 const revision = reflectRevision;
-                // An entry still awaiting its first commit keeps the part
+                // An entry still awaiting its commit keeps the part
                 // the body holds; the commit that settles it reflects again.
                 const segments = component.getCommittedParts();
                 const stateOf = (entryId: string): EzClassifyState => {
@@ -5886,17 +5885,28 @@ export class EzClassifyUI {
             const signature = JSON.stringify(sets.map(signAssertions));
             if (signature === lastPublishedSig) return;
             lastPublishedSig = signature;
+            const store = this.store;
+            const publish = store.publishAggregate!(
+                binding.markingId,
+                sets,
+                binding.token,
+            );
+            // The result can differ from every input even for a single
+            // contributor. Confirm only that this publication landed.
+            const holds = () =>
+                store instanceof BaseEzClassifyStore
+                    ? store.hasAggregateVerdict(binding.markingId, sets)
+                    : undefined;
+            const retry = () => {
+                if (signature === lastPublishedSig)
+                    lastPublishedSig = undefined;
+            };
             this.trackShare(
                 binding.token,
                 'aggregate',
-                this.store.publishAggregate!(
-                    binding.markingId,
-                    sets,
-                    binding.token,
-                ),
+                publish,
                 (error) => {
-                    if (signature === lastPublishedSig)
-                        lastPublishedSig = undefined;
+                    retry();
                     this.reportFailedPublish(
                         'aggregate',
                         binding.markingId,
@@ -5904,21 +5914,14 @@ export class EzClassifyUI {
                     );
                 },
                 {
-                    // One part rolls up to itself; the rollup of several
-                    // is the engine's to compute, so the page holding it can
-                    // only be told by this textarea's own publish landing.
-                    holds: () => {
-                        const parts = component.getCommittedParts();
-                        return parts.length === 1
-                            ? sameFacts(
-                                  this.store.get(binding.markingId).assertions,
-                                  parts[0]!.assertions,
-                              )
-                            : undefined;
-                    },
+                    holds,
                     watch: binding.markingId,
+                    onLand: () => {
+                        if (holds() === false) retry();
+                    },
                 },
             );
+            return publish;
         };
         /**
          * Publish each part's change against what this textarea last told the
@@ -5975,6 +5978,7 @@ export class EzClassifyUI {
                 if (categories.length || !told || source !== prior) {
                     const entryId = segment.entryId;
                     const sent = segment.assertions;
+                    awaitingCommit.add(entryId);
                     this.trackShare(
                         binding.token,
                         `entry:${entryId}`,
@@ -6085,6 +6089,23 @@ export class EzClassifyUI {
             }
         }
         snapshotLocal();
+        // The initial scan precedes the change listener. Populate an empty
+        // bound host on reload without replacing an authored parent value.
+        const parent = this.markingHosts.get(binding.markingId);
+        if (
+            publishParent &&
+            parent instanceof HTMLInputElement &&
+            !parent.value &&
+            component.getCommittedParts().length
+        ) {
+            const seed = async () => {
+                if (parent.value || lastPublishedSig !== undefined || stopped)
+                    return;
+                await publishAggregate(component.getCommittedParts());
+            };
+            if (this.initializing) this.initialSeeds.push(seed);
+            else void seed().catch(() => {});
+        }
         const unsubscribeParent =
             collections && publishParent
                 ? this.store.subscribe(
