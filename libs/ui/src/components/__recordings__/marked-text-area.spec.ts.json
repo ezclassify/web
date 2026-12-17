@@ -1109,77 +1109,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "41b57ffb9d3269f8141564f20f00896887670980e8d64f5609fd0adc21b9a72d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mta-fav-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mta-fav-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "reorder",
-                            "message": "Read `SECRET` as `S` (alias).",
-                            "ruleId": "_recognition_alias"
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [
-                            {
-                                "end": 6,
-                                "original": "SECRET",
-                                "reason": "alias",
-                                "replacement": "S",
-                                "start": 0
-                            }
-                        ],
-                        "inputFormat": "portion",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "S",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "412efe592a9846998ad82458e3f4e979726337aee2f350fbdd3374d0479e3853",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "44c090270ca8ff29a12c570adaf14318f86e287007f894484698345b97865d32": {
             "body": {
                 "resolution": {
@@ -2482,6 +2411,53 @@
             "method": "POST",
             "statusCode": 200
         },
+        "7249bc8454e4fbe0fd95a7a771a89d9be3a7cdba226cb7744ea47f5423a05133": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "marked-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "marked-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "S",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c1093e68b5d0ec8488e44188bbf14dc219c0df8f073b0a12a14459445d2bed9",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "75c0b90645a63afe1585463864e79f6bd1e505b884ee0a09d9ac7ca7d49230ac": {
             "body": {
                 "resolution": {
@@ -2692,77 +2668,6 @@
                         }
                     ],
                     "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "412efe592a9846998ad82458e3f4e979726337aee2f350fbdd3374d0479e3853",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "79f2e803084fe650980204e5b4357fb5eeb1d8427e5c087f385f8bdd1bdf1830": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mta-fav-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mta-fav-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "reorder",
-                            "message": "Read `Unclassified` as `U` (alias).",
-                            "ruleId": "_recognition_alias"
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "U" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [
-                            {
-                                "end": 12,
-                                "original": "Unclassified",
-                                "reason": "alias",
-                                "replacement": "U",
-                                "start": 0
-                            }
-                        ],
-                        "inputFormat": "portion",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "U",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
                 }
             },
             "headers": {
@@ -4352,6 +4257,53 @@
             "method": "POST",
             "statusCode": 200
         },
+        "c3a3b809dea1351ffd34787ba21b195be1f3c0d5febd7ae38cc8169943c52056": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "marked-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "marked-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "S",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c1093e68b5d0ec8488e44188bbf14dc219c0df8f073b0a12a14459445d2bed9",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "c5695cdff18c3e68eaa39853c5df1ce6167767363b19a6695c5cb9b120dadc4d": {
             "body": {
                 "resolution": {
@@ -4735,6 +4687,53 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "d96e3d3fdb75c833d87c080cbe47f7bc3c17487fe43fdb6728ba2ac1f75f4d2b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "marked-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "marked-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["S"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "S",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c1093e68b5d0ec8488e44188bbf14dc219c0df8f073b0a12a14459445d2bed9",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "dd421477f73aa812930c09392cb87a4140c0a28ee609ed11a6944a22c236540b": {

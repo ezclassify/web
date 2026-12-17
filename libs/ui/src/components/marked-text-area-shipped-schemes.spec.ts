@@ -143,6 +143,54 @@ async function mountTextarea(
     return { ta, comp };
 }
 
+describe('bound form submission', () => {
+    it.each([
+        ['(C//ALL) Review', 'CONFIDENTIAL//ALL'],
+        [
+            '(internal//oakwood, pinecrest) Bus plan.',
+            'INTERNAL//OAKWOOD/PINECREST',
+        ],
+    ])(
+        'submits the runtime rollup for %s on reload and rescan',
+        async (source, expected) => {
+            root.innerHTML =
+                '<form><input type="hidden" name="summary" id="doc" data-ezclassify-marking><textarea name="body" data-ezclassify-controller="marked-textarea" data-ezclassify-bound-to="doc"></textarea></form>';
+            const host = root.querySelector('textarea')!;
+            host.value = source;
+            const ready = new Promise((resolve) =>
+                root.addEventListener('ezclassify:ready', resolve, {
+                    once: true,
+                }),
+            );
+            const client = await connectDemoContext({
+                contextId: 'cedar-valley',
+            });
+            const ui = new EzClassifyUI(client, { root });
+            activeForms.push(ui);
+            await ready;
+            const form = root.querySelector('form')!;
+            const submitted: FormData[] = [];
+            form.onsubmit = (event) => {
+                event.preventDefault();
+                submitted.push(new FormData(form));
+            };
+            for (const suffix of ['', ' Update.']) {
+                if (suffix) {
+                    host.value += suffix;
+                    host.dispatchEvent(new Event('input', { bubbles: true }));
+                    await wait(600);
+                }
+                expect(host.value).toBe(source + suffix);
+                expect(form.checkValidity()).toBe(true);
+                form.requestSubmit();
+                const data = submitted.pop()!;
+                expect(data.get('body')).toBe(source + suffix);
+                expect(data.get('summary')).toBe(expected);
+            }
+        },
+    );
+});
+
 describe('MarkedTextArea: loaded markings are flagged only for corrections that change the field', () => {
     it('accepts a nonpublic Cedar Valley mark whose derived recipient no format writes', async () => {
         const value =
@@ -229,7 +277,7 @@ describe('MarkedTextArea: a repair writes one wrapper', () => {
         expect(segment.valid).toBe(true);
     });
 
-    it('still normalizes a typed Cedar Valley mark into the field format', async () => {
+    it('leaves a typed Cedar Valley mark intact on discovery', async () => {
         const { ta } = await mountTextarea(
             (await connectDemoContext({ contextId: 'cedar-valley' })).scheme,
             '',
@@ -239,11 +287,6 @@ describe('MarkedTextArea: a repair writes one wrapper', () => {
         ta.dispatchEvent(new Event('input', { bubbles: true }));
         await wait(600);
 
-        // Repair still rewrites what the author typed into the scheme's part
-        // view, wrapped once.
-        expect(ta.value).toMatch(/^\([^()]+\) Notes\.$/);
-        expect(ta.value).not.toBe(
-            '(confidential//financial information) Notes.',
-        );
+        expect(ta.value).toBe('(confidential//financial information) Notes.');
     });
 });

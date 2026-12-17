@@ -944,21 +944,15 @@ describe('MarkedTextArea two-way entry bindings', () => {
         const { textarea, component, store } = await mount(
             '(SA) Raw body.\n(DC) Known body.',
             (engine) => {
-                const original = engine.process.bind(engine);
-                vi.spyOn(engine, 'process').mockImplementation((async (
-                    ...args: Parameters<typeof original>
-                ) => {
-                    const result = await original(...args);
-                    if (typeof args[0] === 'string' && args[0].includes('SA'))
-                        return {
-                            ...result,
-                            recognition: {
-                                ...result.recognition,
-                                status: 'partial',
-                            },
-                        };
+                const scan = engine.scan.bind(engine);
+                vi.spyOn(engine, 'scan').mockImplementation(async (...args) => {
+                    const result = await scan(...args);
+                    for (const mark of result.results) {
+                        if (mark.inner === 'SA' && mark.result.recognition)
+                            mark.result.recognition.status = 'partial';
+                    }
                     return result;
-                }) as typeof original);
+                });
             },
         );
         const ids = store.getEntryIds!('document')!;

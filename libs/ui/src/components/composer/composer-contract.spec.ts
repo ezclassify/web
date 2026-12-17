@@ -704,12 +704,18 @@ describe.each(['marked-input', 'marked-textarea'] as const)(
             expect(await markedFixes()).toEqual([]);
         });
 
-        it('a marking typed over the mark lists its own fixes, not the old ones', async () => {
+        it('replacing a marking lists only fixes written to the field', async () => {
             const field = await typedNofornSecret();
 
-            await rewrite(field, '(unclassified) quarterly report');
+            const source = '(unclassified) quarterly report';
+            await rewrite(field, source);
 
             expect(field.stored()).toEqual(['U']);
+            if (kind === 'marked-textarea') {
+                expect(field.host.value).toBe(source);
+                expect(await markedFixes()).toEqual([]);
+                return;
+            }
             expect(await markedFixes()).toEqual([
                 '1 change made by a marking rule',
                 'Read `unclassified` as `UNCLASSIFIED` (case).',
