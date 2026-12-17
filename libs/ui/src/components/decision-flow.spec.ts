@@ -1171,7 +1171,7 @@ describe('DecisionFlow', () => {
         );
         document.body.appendChild(seedContainer);
 
-        await flow.init(seedContainer, toCtx(seededEngine), {
+        await flow.init(seedContainer, toCtx(withSuggestFor(seededEngine)), {
             initialValue: 'S:F',
         });
         await enterFlow(seedContainer);
@@ -2564,6 +2564,70 @@ async function enterFlow(host: HTMLElement): Promise<void> {
 }
 
 describe('DecisionFlow options at rest', () => {
+    it.each(['closed', 'unanswered', 'offline'])(
+        'keeps a carried step unless its current answer closes it (%s)',
+        async (reply) => {
+            const host = document.createElement('div');
+            document.body.appendChild(host);
+            const engine = createScopedEngine();
+            const process = vi.mocked(engine.process).getMockImplementation()!;
+            const flow = new DecisionFlow();
+            try {
+                await flow.init(host, toCtx(engine), {
+                    scope: 'marking admin',
+                });
+                flow.setAssertions([
+                    {
+                        categoryId: 'admin_cat',
+                        conceptId: 'ADM_X',
+                        source: 'user',
+                        confidence: 'certain',
+                    },
+                ]);
+                await settle();
+                const step = () =>
+                    host.querySelector(
+                        '.ez-decision-flow__step-dot[data-category-id="admin_cat"]',
+                    );
+                expect(step()).not.toBeNull();
+                vi.spyOn(engine, 'process').mockImplementation(
+                    async (input, opts) => {
+                        const result = await process(input, opts);
+                        if (result.suggestionsFor?.admin_cat) {
+                            if (reply === 'offline') throw new Error('offline');
+                            if (reply === 'unanswered')
+                                delete result.suggestionsFor.admin_cat;
+                            else
+                                result.suggestionsFor.admin_cat.suggestions =
+                                    [];
+                        }
+                        return result;
+                    },
+                );
+                await enterFlow(host);
+                host.querySelector<HTMLButtonElement>(
+                    '.ez-decision-flow__option[data-concept-id="LEVEL_A"]',
+                )!.click();
+                await settle();
+                expect(
+                    flow.getAssertions().some((a) => a.conceptId === 'LEVEL_A'),
+                ).toBe(true);
+                expect(
+                    flow.getAssertions().some((a) => a.conceptId === 'ADM_X'),
+                ).toBe(reply !== 'closed');
+                expect(!!step()).toBe(reply !== 'closed');
+                expect(
+                    !!host.querySelector(
+                        '.ez-decision-flow__scope[data-scope="admin"]',
+                    ),
+                ).toBe(reply !== 'closed');
+            } finally {
+                flow.destroy();
+                host.remove();
+            }
+        },
+    );
+
     it('asks the engine for its options at mount and after a change from elsewhere, not on a repaint', async () => {
         const host = document.createElement('div');
         document.body.appendChild(host);
@@ -5418,7 +5482,9 @@ describe('DecisionFlow: compact layout', () => {
         );
         const host = document.createElement('div');
         document.body.appendChild(host);
-        await flow.init(host, toCtx(engine), { scope: 'marking admin' });
+        await flow.init(host, toCtx(withSuggestFor(engine)), {
+            scope: 'marking admin',
+        });
         await enterFlow(host);
         const option = (id: string) =>
             host.querySelector<HTMLButtonElement>(
@@ -5755,7 +5821,9 @@ describe('DecisionFlow: compact layout', () => {
         );
         const scoped = document.createElement('div');
         document.body.appendChild(scoped);
-        await flow.init(scoped, toCtx(engine), { scope: 'marking admin' });
+        await flow.init(scoped, toCtx(withSuggestFor(engine)), {
+            scope: 'marking admin',
+        });
         await enterFlow(scoped);
         scoped
             .querySelectorAll<HTMLButtonElement>('.ez-decision-flow__option')[0]

@@ -537,15 +537,19 @@ export class DecisionFlow extends ComponentBase {
             }),
         );
         if (this._destroyed || sequence !== this.optionsSequence) return;
+        const offered = new Set<string>();
+        for (const catalog of this.catalogs.values()) {
+            const rows = catalog.currentRows();
+            if (!rows) {
+                this.editedCategory = '';
+                return;
+            }
+            for (const row of rows) {
+                if (!row.gated) offered.add(row.categoryId);
+            }
+        }
         this.catalogReady = true;
-        this.offeredCategories = new Set(
-            [...this.catalogs.values()].flatMap((catalog) =>
-                catalog
-                    .rows()
-                    .filter((s) => !s.gated)
-                    .map((s) => s.categoryId),
-            ),
-        );
+        this.offeredCategories = offered;
         if (this.openingBeforeOptions) {
             const previousCategory = this._currentCategoryId;
             this.chooseOpeningStep(this.steps);
@@ -780,7 +784,7 @@ export class DecisionFlow extends ComponentBase {
             this.catalogs.set(
                 '',
                 new SuggestionCatalog(
-                    (live) => this.pickerPort.suggestions(live),
+                    (live) => this.composerSuggestions(live, true),
                     () => undefined,
                 ),
             );
@@ -873,6 +877,7 @@ export class DecisionFlow extends ComponentBase {
                     ? [{ id: step.categoryId, single: step.single }]
                     : [];
             }),
+            true,
         );
         return this.disambiguateSuggestions(
             suggestions.filter((s) => !s.conceptId.startsWith('preset:')),
@@ -2940,16 +2945,25 @@ export class DecisionFlow extends ComponentBase {
         this.valuesEl.replaceChildren();
         if (!this.multiScope) {
             this.valuesEl.appendChild(
-                this.valueOf(undefined, this._lastRendered),
+                this.valueOf(this._lastRendered, this.problemsOf(undefined)),
             );
             return;
         }
         const key = this.factsKey();
         const texts = this.result?.key === key ? this.result.texts : null;
-        const current = this.open
-            ? this.steps[this.currentStep]?.scope
-            : undefined;
+        const steps = this.steps;
+        const current = this.open ? steps[this.currentStep]?.scope : undefined;
         for (const scope of this.stepScopes) {
+            const text = texts?.get(scope) ?? '';
+            const problems = this.problemsOf(scope);
+            // A closed path has no value to enter. Keep any supplied text
+            // and any report visible even when there is no step to edit.
+            if (
+                !text &&
+                !problems &&
+                !steps.some((step) => step.scope === scope)
+            )
+                continue;
             const block = document.createElement('div');
             block.className = 'ez-decision-flow__scope';
             block.dataset.scope = scope;
@@ -2963,7 +2977,7 @@ export class DecisionFlow extends ComponentBase {
                 caption.dataset.current = '';
                 caption.setAttribute('aria-current', 'step');
             }
-            block.append(caption, this.valueOf(scope, texts?.get(scope) ?? ''));
+            block.append(caption, this.valueOf(text, problems));
             this.valuesEl.appendChild(block);
         }
         if (this.result?.key === key && this.result.failed) {
@@ -3182,7 +3196,7 @@ export class DecisionFlow extends ComponentBase {
      * A value, whole, breaking only at spaces, its own line ends and its
      * separators, then what is wrong with it, if anything.
      */
-    private valueOf(scope: string | undefined, text: string): HTMLElement {
+    private valueOf(text: string, problems: HTMLElement | null): HTMLElement {
         const wrap = document.createElement('div');
         wrap.className = 'ez-decision-flow__value-wrap';
         const line = document.createElement('div');
@@ -3196,7 +3210,6 @@ export class DecisionFlow extends ComponentBase {
         }
         line.appendChild(shown);
         wrap.appendChild(line);
-        const problems = this.problemsOf(scope);
         if (problems) {
             line.dataset.invalid = '';
             wrap.appendChild(problems);

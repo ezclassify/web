@@ -37,6 +37,15 @@ export class SuggestionCatalog {
         private readonly changed: () => void,
     ) {}
 
+    /**
+     * Steps follow the current answer alone. An empty answer closes a path. A
+     * failed request gives no answer and cannot authorize clearing a value.
+     */
+    currentRows(): readonly Suggestion[] | null {
+        if (this.liveKey === null) return null;
+        return this.offered ?? (this.pending ? this.base : null);
+    }
+
     /** A live hierarchy replaces its category's initial choices as a unit. */
     rows(): Suggestion[] {
         if (this.offered === null) return [...this.base];
