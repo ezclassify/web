@@ -189,6 +189,67 @@ afterEach(() => {
 const toCtx = (eng: unknown) => schemeOnlyContext(eng as never);
 
 describe('MarkedTextArea repair rendering', () => {
+    it('keeps a complete rule failure on the mark without a native scan error', async () => {
+        const engine = createMockEngine();
+        const recognition = { status: 'complete', unmatched: [] };
+        const result = {
+            ...engine.process('S'),
+            valid: false,
+            errors: [{ constraintId: 'missing', message: 'Select a level.' }],
+        };
+        engine.process = vi.fn(
+            (_input: string, opts?: { assertions?: unknown[] }) =>
+                opts?.assertions?.length ? result : { ...result, recognition },
+        );
+        engine.scan = () =>
+            scanned([
+                {
+                    start: 0,
+                    end: 3,
+                    marking: '(S)',
+                    wrapped: true,
+                    inner: 'S',
+                    result: { ...result, recognition },
+                },
+            ]);
+        const textarea = document.createElement('textarea');
+        textarea.value = '(S) Review the draft.';
+        container.appendChild(textarea);
+        const mta = new MarkedTextArea();
+        const onScanCompleteness = vi.fn();
+        await mta.init(container, toCtx(engine), { onScanCompleteness });
+        try {
+            expect(mta.getSegments()[0]).toMatchObject({
+                valid: false,
+                errors: ['Select a level.'],
+            });
+            expect(onScanCompleteness).toHaveBeenLastCalledWith(false);
+            expect(textarea.checkValidity()).toBe(true);
+            const chip = container.querySelector<HTMLElement>(
+                '.marked-textarea-chip--invalid',
+            );
+            chip!.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+            await wait();
+            expect(
+                container.querySelector('.inline-editor-input'),
+            ).not.toBeNull();
+            engine.process.mockClear();
+            document.body.dispatchEvent(
+                new MouseEvent('mousedown', { bubbles: true }),
+            );
+            await wait();
+            expect(engine.process).toHaveBeenCalledWith(
+                '',
+                expect.objectContaining({ assertions: result.assertions }),
+            );
+            expect(textarea.value).toBe('(S) Review the draft.');
+            expect(mta.getSegments()[0].valid).toBe(false);
+            expect(textarea.checkValidity()).toBe(true);
+        } finally {
+            mta.destroy();
+        }
+    });
+
     it('maintains chip rendering after syncFromTextarea completes', async () => {
         const engine = createMockEngine();
         const textarea = document.createElement('textarea');

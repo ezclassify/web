@@ -129,6 +129,8 @@ export interface MarkedSegment {
      * contextual read.
      */
     sourceUnresolved?: boolean;
+    /** The runtime read all of this source, even if a rule failed. @internal */
+    recognitionComplete?: boolean;
     /**
      * Character offset of the marking's opening delimiter in the textarea
      * value.
@@ -1246,6 +1248,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                         validationErrors: read?.errors ?? state.errors,
                         readFailure,
                         sourceUnresolved: previous?.sourceUnresolved,
+                        recognitionComplete: previous?.recognitionComplete,
                         warnings: previous?.warnings,
                         repaired: false,
                         preserveSource: read
@@ -1736,6 +1739,11 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 pendingFixes: unappliedFixes ? res.appliedFixes : [],
                 readFailure: failure,
                 sourceUnresolved,
+                // Processing saved facts does not read text. The scan still
+                // supplies the recognition verdict for this exact span.
+                recognitionComplete:
+                    (readingFor(r)?.assertions.length ? r.result : res)
+                        .recognition?.status === 'complete',
                 preserveSource: failure !== undefined || sourceUnresolved,
             };
             const proposals = processed
@@ -1819,6 +1827,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 segment.pendingFixes = previous.pendingFixes;
                 segment.readFailure = previous.readFailure;
                 segment.sourceUnresolved = previous.sourceUnresolved;
+                segment.recognitionComplete = previous.recognitionComplete;
                 segment.preserveSource = previous.preserveSource;
                 const proposals = this.proposedFixesBySegment.get(previous);
                 if (!segment.readFailure && proposals)
@@ -2170,11 +2179,17 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             checkFailed ? t('composer.unverified') : null,
             this.valueNotShared ? this.notSharedNotice() : null,
         ].filter(Boolean);
+        // A rule error still belongs on the mark and holds its rollup.
+        // Only an incomplete read adds a native scan error to the prose.
         const message = said.length
             ? said.join(' ')
             : this.scanComplete
-              ? (this.segments.find((s) => s.sourceUnresolved && !s.valid)
-                    ?.errors[0] ?? null)
+              ? (this.segments.find(
+                    (s) =>
+                        s.sourceUnresolved &&
+                        !s.recognitionComplete &&
+                        !s.valid,
+                )?.errors[0] ?? null)
               : t('mark.scanIncomplete');
         if (message === this.scanValidity) return;
         this.showScanNotice(message);
