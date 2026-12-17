@@ -244,6 +244,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "keep",
+                            "concepts": ["KEEP_7Y"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
@@ -319,6 +333,26 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "sharing",
+                            "concepts": ["PARTNERS"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        },
+                        {
+                            "category": "keep",
+                            "concepts": ["KEEP_7Y"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL // PARTNERS\nKEEP 7 YEARS",
@@ -1244,6 +1278,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "sharing",
+                            "concepts": ["PARTNERS"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL // PARTNERS",
@@ -1631,6 +1679,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "sharing",
+                            "concepts": ["PARTNERS"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL // PARTNERS",
@@ -1915,6 +1977,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "sharing",
+                            "concepts": ["PARTNERS"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL // PARTNERS",
@@ -2111,6 +2187,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "sharing",
+                            "concepts": ["PARTNERS"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL // PARTNERS",

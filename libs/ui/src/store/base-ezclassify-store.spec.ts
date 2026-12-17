@@ -227,6 +227,73 @@ describe('BaseEzClassifyStore', () => {
         store.destroy();
     });
 
+    it.each([true, false])(
+        'never restores the old aggregate across a replacement (success %s)',
+        async (success) => {
+            const first = mockAssertion({
+                conceptId: 'FIRST',
+                categoryId: 'level',
+            });
+            const more = mockAssertion({
+                conceptId: 'MORE',
+                categoryId: 'extra',
+            });
+            let release!: () => void;
+            const gate = new Promise<void>((resolve) => {
+                release = resolve;
+            });
+            const store = new TestStore(
+                passThroughEngine({
+                    aggregateAssertions: async (sets) => {
+                        if (
+                            sets
+                                .flat()
+                                .some(
+                                    (fact) => fact.conceptId === more.conceptId,
+                                )
+                        ) {
+                            await gate;
+                            if (!success) throw new Error('unavailable');
+                        }
+                        return {
+                            rendered: 'result',
+                            assertions: sets.flat(),
+                            valid: true,
+                            errors: [],
+                        };
+                    },
+                }),
+            );
+            await store.publishAggregate('doc', [[first]]);
+            store.setIncompleteContributor('body', 'doc', true);
+            expect(store.get('doc')).toMatchObject({
+                stale: true,
+                valid: false,
+            });
+            const replacement = store.publishAggregate('doc', [[first, more]]);
+            store.setIncompleteContributor('body', 'doc', false);
+            expect(store.get('doc')).toMatchObject({
+                stale: true,
+                valid: false,
+            });
+            release();
+            if (success) {
+                await replacement;
+                expect(store.get('doc').stale).toBeUndefined();
+                expect(store.get('doc').assertions).toEqual([first, more]);
+            } else {
+                await expect(replacement).rejects.toThrow('unavailable');
+                store.setIncompleteContributor('sibling', 'doc', true);
+                store.setIncompleteContributor('sibling', 'doc', false);
+                expect(store.get('doc')).toMatchObject({
+                    stale: true,
+                    valid: false,
+                });
+            }
+            store.destroy();
+        },
+    );
+
     it('overlays a category edit on a pending aggregate without losing new untouched categories', async () => {
         const pending = mockAssertion({
             categoryId: 'section',

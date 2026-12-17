@@ -276,6 +276,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH",
@@ -452,6 +460,20 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "share",
+                            "intersection": ["ALPHA"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//ALPHA",
@@ -609,6 +631,14 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH",

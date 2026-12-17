@@ -50,7 +50,7 @@ import { getMountHost } from '../mount-host-registry';
 import { wholeSettled } from '../whole-read-gate';
 import { revealClearOfPinned } from './composer/composer-placement';
 import { AppliedFixHistory } from './applied-fix-history';
-import { NO_RULE_ERRORS, placeUnderField, ruleErrorsFrom } from './rule-errors';
+import { NO_RULE_ERRORS, placeUnderField, ruleFixesFrom } from './rule-errors';
 import {
     statusMarkOwnsNode,
     statusMarkFavoriteApplyOwner,
@@ -88,6 +88,21 @@ import {
     paragraphNumber,
 } from './marked-text-area-logic';
 
+/**
+ * Only a unique capture identifies the inner range without guessing the
+ * wrapper.
+ */
+function hasCapture(
+    segment: MarkedSegment,
+): segment is MarkedSegment & { inner: string } {
+    const { marking, inner } = segment;
+    return (
+        !!inner &&
+        marking.includes(inner) &&
+        marking.indexOf(inner) === marking.lastIndexOf(inner)
+    );
+}
+
 interface PendingMarkReading {
     start: number;
     marking: string;
@@ -114,6 +129,8 @@ export interface MarkedSegment {
      * contextual read.
      */
     sourceUnresolved?: boolean;
+    /** The runtime read all of this source, even if a rule failed. @internal */
+    recognitionComplete?: boolean;
     /**
      * Character offset of the marking's opening delimiter in the textarea
      * value.
@@ -124,9 +141,8 @@ export interface MarkedSegment {
     /** The literal marking string including delimiters (e.g. "(U)"). */
     marking: string;
     /**
-     * The text inside the wrapper as the engine's scan read it
-     * (`ScanResult.inner`). Absent for text the scan did not read, such as an
-     * unrecognized wrapper or a mark still being inserted.
+     * The text inside the wrapper as the engine's scan read it (including an
+     * unread capture). Absent during insertion.
      *
      * @internal
      */
@@ -166,27 +182,40 @@ export interface MarkedSegment {
  * The wrapped marks a scan could not read that this field shows, as invalid
  * segments with no assertions.
  *
- * A part mark leads its paragraph, so the field shows the unread marks the
- * engine says lead theirs. A wrapped token later in a line, such as the "(a)"
- * of "see section (a) below", stays prose.
+ * This text area highlights failed attempts at paragraph starts. The scan
+ * supplies both the reader evidence and the position. Recognized marks are
+ * shown wherever they occur.
  *
  * @param unread - The scan's `unread` list, in document order
+ * @param proposals - Omitted when the scan lacks the field's whole context
  */
-function unreadSegments(unread: readonly UnreadMark[]): MarkedSegment[] {
+function unreadSegments(
+    unread: readonly UnreadMark[],
+    proposals?: WeakMap<MarkedSegment, readonly Fix[]>,
+): MarkedSegment[] {
     return unread
         .filter((mark) => mark.leading)
-        .map((mark) => ({
-            start: mark.start,
-            end: mark.end,
-            marking: mark.text,
-            assertions: [],
-            rendered: '',
-            text: '',
-            valid: false,
-            errors: ['Unrecognized marking: not matched to any known concept'],
-            validationErrors: [],
-            repaired: false,
-        }));
+        .map((mark) => {
+            const segment: MarkedSegment = {
+                start: mark.start,
+                end: mark.end,
+                marking: mark.text,
+                inner: mark.inner,
+                sourceUnresolved: true,
+                assertions: [],
+                rendered: '',
+                text: '',
+                valid: false,
+                errors: [
+                    'Unrecognized marking: not matched to any known concept',
+                ],
+                validationErrors: [],
+                repaired: false,
+            };
+            if (mark.proposedFixes?.length)
+                proposals?.set(segment, mark.proposedFixes);
+            return segment;
+        });
 }
 
 /** Caller-facing options for MarkedTextArea. */
@@ -1142,6 +1171,19 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         const states = new Map(
             entries.map((entry) => [entry.entryId, entry.state]),
         );
+        // Projecting stored facts cannot resolve text the engine didn't read.
+        // Keep that source judgment with its span, even when other entries move it.
+        const moveSource = (
+            source: MarkedSegment,
+            start: number,
+            end: number,
+        ) => {
+            const moved = { ...source, start, end };
+            const proposals = this.proposedFixesBySegment.get(source);
+            if (scanAtProjection === this.scanSeq && proposals?.length)
+                this.proposedFixesBySegment.set(moved, proposals);
+            return moved;
+        };
         const preserved = this.segments
             .filter((segment) => !segment.entryId)
             .flatMap((segment) => {
@@ -1153,11 +1195,11 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 if (!mapping) return [];
                 const delta = mapping.projectedStart - mapping.start;
                 return [
-                    {
-                        ...segment,
-                        start: segment.start + delta,
-                        end: segment.end + delta,
-                    },
+                    moveSource(
+                        segment,
+                        segment.start + delta,
+                        segment.end + delta,
+                    ),
                 ];
             });
         this.entryOrder = entries.map((entry) => entry.entryId);
@@ -1171,6 +1213,14 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 .map((span): MarkedSegment => {
                     const state = states.get(span.entryId)!;
                     const previous = existing.get(span.entryId);
+                    const marking = projected.text.slice(span.start, span.end);
+                    if (
+                        previous?.sourceUnresolved &&
+                        !previous.readFailure &&
+                        previous.marking === marking &&
+                        !state.stale
+                    )
+                        return moveSource(previous, span.start, span.end);
                     const read = successfulReads.get(span.entryId);
                     const readFailure = read
                         ? undefined
@@ -1181,7 +1231,11 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                     if (readFailure) errors.push(readFailure);
                     const segment: MarkedSegment = {
                         ...span,
-                        marking: projected.text.slice(span.start, span.end),
+                        marking,
+                        inner:
+                            previous?.marking === marking
+                                ? previous.inner
+                                : undefined,
                         assertions: state.assertions.map((a) => ({ ...a })),
                         rendered: state.rendered,
                         assessment: state.assessment,
@@ -1194,6 +1248,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                         validationErrors: read?.errors ?? state.errors,
                         readFailure,
                         sourceUnresolved: previous?.sourceUnresolved,
+                        recognitionComplete: previous?.recognitionComplete,
                         warnings: previous?.warnings,
                         repaired: false,
                         preserveSource: read
@@ -1684,23 +1739,29 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 pendingFixes: unappliedFixes ? res.appliedFixes : [],
                 readFailure: failure,
                 sourceUnresolved,
+                // Processing saved facts does not read text. The scan still
+                // supplies the recognition verdict for this exact span.
+                recognitionComplete:
+                    (readingFor(r)?.assertions.length ? r.result : res)
+                        .recognition?.status === 'complete',
                 preserveSource: failure !== undefined || sourceUnresolved,
             };
-            if (!failure && processed?.proposedFixes?.length)
-                this.proposedFixesBySegment.set(
-                    segment,
-                    processed.proposedFixes,
-                );
+            const proposals = processed
+                ? processed.proposedFixes
+                : ctx?.partOf
+                  ? undefined
+                  : r.proposedFixes;
+            if (!failure && proposals?.length)
+                this.proposedFixesBySegment.set(segment, proposals);
             return segment;
         });
 
-        // Wrapped marks the scan could not read, such as "(junkxyz)", read like
-        // a marking and carry none. Shown as plain prose they would be
-        // invisible to validation and rollup, so each one that leads its
-        // paragraph is shown as an invalid, assertion-free segment the picker
-        // can open on for correction. The scan lists nothing past where it
-        // stopped; the field-level error covers that text.
-        const unrecognized = unreadSegments(scanOutcome.unread);
+        // A standalone scan cannot prove that a proposed part fits a
+        // supplied whole. Keep the finding available for contextual editing.
+        const unrecognized = unreadSegments(
+            scanOutcome.unread,
+            ctx?.partOf ? undefined : this.proposedFixesBySegment,
+        );
         if (unrecognized.length > 0) {
             this.segments = [...this.segments, ...unrecognized].sort(
                 (a, b) => a.start - b.start,
@@ -1766,6 +1827,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 segment.pendingFixes = previous.pendingFixes;
                 segment.readFailure = previous.readFailure;
                 segment.sourceUnresolved = previous.sourceUnresolved;
+                segment.recognitionComplete = previous.recognitionComplete;
                 segment.preserveSource = previous.preserveSource;
                 const proposals = this.proposedFixesBySegment.get(previous);
                 if (!segment.readFailure && proposals)
@@ -1966,13 +2028,14 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 if (!segment.errors.length && !segment.warnings?.length)
                     return [];
                 const proposals =
-                    this.scanComplete && !segment.readFailure
+                    this.scanComplete &&
+                    !segment.readFailure &&
+                    hasCapture(segment)
                         ? (this.proposedFixesBySegment.get(segment) ?? [])
                         : [];
-                const fixes = ruleErrorsFrom(
-                    segment.validationErrors,
-                    proposals,
-                ).fixes;
+                const fixes = segment.errors.length
+                    ? ruleFixesFrom(proposals)
+                    : [];
                 return [
                     {
                         id: this.favoriteTargetKey(segment),
@@ -2028,6 +2091,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             this.nativeTextarea.readOnly ||
             text !== this.lastSegmentedText ||
             !this.segments.includes(segment) ||
+            !hasCapture(segment) ||
             !this.proposedFixesBySegment.get(segment)?.includes(fix) ||
             text.slice(segment.start, segment.end) !== segment.marking ||
             !fix.rendered.trim() ||
@@ -2035,17 +2099,23 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         )
             return;
 
-        const marking = this.wrapRendered(fix.rendered).trimEnd();
+        const marking = segment.marking.replace(
+            segment.inner,
+            () => fix.rendered,
+        );
         this.setHostValue(
             text.slice(0, segment.start) + marking + text.slice(segment.end),
         );
         this.lastScannedText = '';
-        this.stageMarkReading(
-            segment.start,
-            marking,
-            this.fixedAssertions(fix, segment.assertions),
-            [],
-        );
+        // An unread capture has no stored facts. Read the replacement
+        // from the corrected source before committing any assertions.
+        if (segment.entryId)
+            this.stageMarkReading(
+                segment.start,
+                marking,
+                this.fixedAssertions(fix, segment.assertions),
+                [],
+            );
         this.focusAt(segment.start + marking.length);
         void this.settleClosedEditor().then(() => this.revealCaret());
     }
@@ -2073,9 +2143,17 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
      */
     private reportScanCompleteness(): void {
         this.updateUnverifiedState();
-        if (this.scanComplete === this.reportedScanComplete) return;
-        this.reportedScanComplete = this.scanComplete;
-        this.options.onScanCompleteness?.(this.scanComplete);
+        // A complete traversal can still leave part of a marking unread.
+        // Rollups of the recognized assertions must then remain provisional.
+        const complete =
+            this.tornDown ||
+            (this.scanComplete &&
+                !this.segments.some(
+                    (part) => part.sourceUnresolved && !part.valid,
+                ));
+        if (complete === this.reportedScanComplete) return;
+        this.reportedScanComplete = complete;
+        this.options.onScanCompleteness?.(complete);
     }
 
     /** The not-shared cause changed: derive the field's check state again. */
@@ -2101,10 +2179,17 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             checkFailed ? t('composer.unverified') : null,
             this.valueNotShared ? this.notSharedNotice() : null,
         ].filter(Boolean);
+        // A rule error still belongs on the mark and holds its rollup.
+        // Only an incomplete read adds a native scan error to the prose.
         const message = said.length
             ? said.join(' ')
             : this.scanComplete
-              ? null
+              ? (this.segments.find(
+                    (s) =>
+                        s.sourceUnresolved &&
+                        !s.recognitionComplete &&
+                        !s.valid,
+                )?.errors[0] ?? null)
               : t('mark.scanIncomplete');
         if (message === this.scanValidity) return;
         this.showScanNotice(message);

@@ -50,6 +50,41 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -105,6 +140,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -168,6 +232,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -200,6 +293,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "STATE ASSESSMENT STAFF"
@@ -230,6 +352,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "STUDENTS"
@@ -260,6 +411,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "DISTRICT COORDINATORS"
@@ -356,6 +536,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -396,6 +605,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "DISTRICT COORDINATORS"
@@ -502,6 +740,41 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -565,6 +838,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "STUDENTS",
@@ -597,6 +899,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "DISTRICT COORDINATORS"
@@ -974,6 +1305,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -1115,6 +1475,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -1380,6 +1769,41 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -1609,6 +2033,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -1671,6 +2124,41 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -1755,6 +2243,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "inputWasValid": true,
                     "notices": [
                         {
@@ -2041,6 +2558,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "inputWasValid": true,
                     "notices": [
                         {
@@ -2265,6 +2811,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -2473,6 +3048,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -2971,6 +3575,41 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -3026,6 +3665,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "STUDENTS",
@@ -3151,41 +3819,38 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "STATE ASSESSMENT STAFF"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3ed45ad3e82d48018f674b7060e43ac5f1c6da29bb7050031cb306d6805a5035": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "valid": true,
-                    "warnings": []
                 }
             },
             "headers": {
@@ -3418,6 +4083,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -3480,6 +4174,41 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -3698,6 +4427,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -3845,6 +4603,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -3983,6 +4770,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -4046,6 +4862,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -4101,6 +4946,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -4156,6 +5030,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -4805,6 +5708,41 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -4868,6 +5806,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -5480,6 +6447,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -5809,6 +6805,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "STATE ASSESSMENT STAFF"
@@ -6874,6 +7899,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -6999,6 +8053,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "STATE ASSESSMENT STAFF"
@@ -7233,6 +8316,41 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -7319,6 +8437,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -7382,6 +8529,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -7445,6 +8621,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "STUDENTS",
@@ -7500,6 +8705,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -7555,6 +8789,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -7618,6 +8881,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -7845,6 +9137,41 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -8112,6 +9439,41 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -8643,6 +10005,41 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -9223,6 +10620,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -9263,6 +10689,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "STATE ASSESSMENT STAFF"
@@ -9316,6 +10771,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -9720,6 +11204,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -9775,6 +11288,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "STUDENTS",
@@ -9830,6 +11372,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -9862,6 +11433,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "DISTRICT COORDINATORS"
@@ -10020,6 +11620,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -10150,6 +11779,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -10379,6 +12037,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -10661,6 +12348,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -10693,6 +12409,35 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "DISTRICT COORDINATORS"
@@ -10746,6 +12491,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -10972,6 +12746,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -11372,15 +13175,7 @@
                             "wrapped": true
                         }
                     ],
-                    "unread": [
-                        {
-                            "end": 26,
-                            "inner": "not a recognized marking",
-                            "leading": true,
-                            "start": 0,
-                            "text": "(not a recognized marking)"
-                        }
-                    ]
+                    "unread": []
                 }
             },
             "headers": {
@@ -11506,6 +13301,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -11867,6 +13691,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -12357,6 +14210,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -12494,6 +14376,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -12645,6 +14556,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "inputWasValid": true,
                     "notices": [
                         {
@@ -12792,6 +14732,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -12854,6 +14823,41 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -12917,6 +14921,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -12980,6 +15013,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -13035,6 +15097,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -13191,6 +15282,41 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "DISTRICT COORDINATORS",
@@ -13246,6 +15372,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "STUDENTS",
@@ -13475,6 +15630,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -13538,6 +15722,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -13686,6 +15899,35 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -13842,6 +16084,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "STUDENTS",
@@ -13982,6 +16253,41 @@
                         "text": "#000000"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -14124,6 +16430,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "STUDENTS",
@@ -14179,6 +16514,35 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "STUDENTS",

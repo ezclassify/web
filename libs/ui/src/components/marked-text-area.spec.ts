@@ -269,7 +269,7 @@ async function createTestContext() {
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],
-                                    aliases: [],
+                                    aliases: ['Unclassified'],
                                     position: 1,
                                     rank: 1,
                                 },
@@ -279,7 +279,7 @@ async function createTestContext() {
                                     views: { default: 'S' },
                                     categories: ['level'],
                                     parents: [],
-                                    aliases: [],
+                                    aliases: ['SECRET'],
                                     position: 2,
                                     rank: 2,
                                 },
@@ -297,6 +297,7 @@ async function createTestContext() {
                         },
                         rules: [],
                         part: {
+                            read_in: ['portion'],
                             embedded: [
                                 {
                                     pattern: '\\(([^)]+)\\)',
@@ -596,12 +597,13 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never));
         activeForms.push(forms);
-        await wait(50);
+        await waitFor(() => forms.isReady, 2000);
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea | undefined;
         expect(comp).toBeInstanceOf(MarkedTextArea);
 
+        await waitFor(() => comp!.getSegments().length === 2, 2000);
         const segments = comp!.getSegments();
         expect(segments).toHaveLength(2);
         expect(segments[0].marking).toBe('(U)');
@@ -789,7 +791,13 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never));
         activeForms.push(forms);
-        await wait(30);
+        await waitFor(
+            () =>
+                (
+                    forms.components.get(document.getElementById('body')!) as
+                        MarkedTextArea | undefined
+                )?.getSegments().length === 1,
+        );
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea;
@@ -1945,7 +1953,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
 
     it('keeps a still-present unrecognized caret target when leaving a recognized entry', async () => {
         const { ta, field } = await mountDirect(
-            '(U) First.\n\n(junkxyz) Second.',
+            '(U) First.\n\n(SECREX) Second.',
         );
         try {
             const segments = field.getSegments();
@@ -1962,7 +1970,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
             expect(
                 root.querySelector<HTMLInputElement>('.inline-editor-input')
                     ?.value,
-            ).toBe('junkxyz');
+            ).toBe('SECREX');
             expect(field.getEntryIds()).toEqual(ids);
         } finally {
             field.destroy();

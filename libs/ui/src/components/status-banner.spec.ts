@@ -1208,14 +1208,24 @@ describe('StatusBanner: boundary judged by the engine', () => {
         const component = new StatusBanner();
         await component.init(container, toCtx(engine), { boundary });
         const { assertions } = await Promise.resolve(engine.process(data));
-        component.setAssertions(assertions);
-        await new Promise((r) => setTimeout(r, 20));
-        const banner = container.querySelector('.status-banner')!;
-        const over = banner.classList.contains('status-banner--over-boundary');
-        expect(banner.getAttribute('role')).toBe(over ? 'alert' : 'status');
-        component.destroy();
-        container.remove();
-        return over;
+        const check = vi.spyOn(engine, 'checkCoverage');
+        try {
+            component.setAssertions(assertions);
+            // A pending request also looks like an in-bounds result.
+            await vi.waitFor(() => {
+                expect(check.mock.settledResults[0]?.type).toBe('fulfilled');
+            });
+            const banner = container.querySelector('.status-banner')!;
+            const over = banner.classList.contains(
+                'status-banner--over-boundary',
+            );
+            expect(banner.getAttribute('role')).toBe(over ? 'alert' : 'status');
+            return over;
+        } finally {
+            check.mockRestore();
+            component.destroy();
+            container.remove();
+        }
     }
 
     it('is over a boundary that is open to a school the data does not permit', async () => {

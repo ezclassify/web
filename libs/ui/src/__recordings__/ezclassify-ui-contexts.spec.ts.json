@@ -1106,6 +1106,29 @@
                         "text": "#ffffff"
                     },
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "allow_sharing_with",
+                            "operation": "pipeline",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
+                            "step": 1
+                        },
+                        {
+                            "category": "allow_sharing_with",
+                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
+                            "operation": "intersect",
+                            "pipelineId": "external-sharing-intersection",
+                            "reason": "Found the concepts shared by every contributor with a participating list.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "CONFIDENTIAL",

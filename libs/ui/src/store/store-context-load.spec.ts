@@ -204,6 +204,28 @@ describe('a store over a Context nothing has loaded', () => {
 });
 
 describe('a store over a Context that moves or fails to load', () => {
+    it('keeps an incomplete aggregate stale when a replacement cannot load', async () => {
+        const source = await controlled();
+        const store = storeOver(source.context);
+        await store.publishRendered('document', 'INTERNAL');
+        const facts = store.get('document').assertions;
+        await store.publishAggregate('document', [facts]);
+        expect(store.get('document').valid).toBe(true);
+        store.setIncompleteContributor('body', 'document', true);
+        source.move();
+        const failure = new Error('runtime unavailable');
+        source.failNext(failure);
+        const replacement = store.publishAggregate('document', [facts, facts]);
+        store.setIncompleteContributor('body', 'document', false);
+        await expect(replacement).rejects.toBe(failure);
+        store.setIncompleteContributor('sibling', 'document', true);
+        store.setIncompleteContributor('sibling', 'document', false);
+        expect(store.get('document')).toMatchObject({
+            stale: true,
+            valid: false,
+        });
+    });
+
     it('loads it again once after a move, and publishes from the new load', async () => {
         const source = await controlled();
         const store = storeOver(source.context);

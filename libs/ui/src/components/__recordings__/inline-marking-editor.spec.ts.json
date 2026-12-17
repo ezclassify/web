@@ -5397,7 +5397,17 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "keeps": [],
+                            "message": "Replace \"secrte\" with \"S\".",
+                            "removes": [],
+                            "rendered": "S"
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "status": "unrecognized",

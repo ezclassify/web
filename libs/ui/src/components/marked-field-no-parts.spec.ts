@@ -7,7 +7,10 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
-import { connectDemoContext } from '../../../../test-support/demo-runtime';
+import {
+    connectDemoContext,
+    demoRuntimeSettled,
+} from '../../../../test-support/demo-runtime';
 import { EzClassifyUI } from '../ezclassify-ui';
 import { t } from '../i18n';
 
@@ -184,12 +187,23 @@ function partField(): HTMLElement | null {
     return root.querySelector<HTMLElement>('.marking-field-wrap #p');
 }
 
+async function mountPart(markup: string, hasParts: boolean) {
+    const context = await createContext(hasParts);
+    root.innerHTML = markup;
+    const ready = new Promise((resolve) =>
+        root.addEventListener('ezclassify:ready', resolve, { once: true }),
+    );
+    const ui = new EzClassifyUI(asContext(context as never), { root });
+    mounted.push(ui);
+    await ready;
+    await demoRuntimeSettled();
+    await ui.recalculate();
+    await demoRuntimeSettled();
+}
+
 describe.each(DECLARED_PARTS)('a part declared with %s', (_name, markup) => {
     it('mounts and reads as a whole when the scheme has no parts', async () => {
-        const context = await createContext(false);
-        root.innerHTML = markup;
-        mounted.push(new EzClassifyUI(asContext(context as never), { root }));
-        await wait(150);
+        await mountPart(markup, false);
         expect(partField()).not.toBeNull();
         expect(
             partField()!.closest('.marking-field-wrap')!.textContent,
@@ -197,10 +211,7 @@ describe.each(DECLARED_PARTS)('a part declared with %s', (_name, markup) => {
     });
 
     it('mounts and reads as a part when the scheme has parts', async () => {
-        const context = await createContext(true);
-        root.innerHTML = markup;
-        mounted.push(new EzClassifyUI(asContext(context as never), { root }));
-        await wait(150);
+        await mountPart(markup, true);
         expect(partField()).not.toBeNull();
         expect(
             partField()!.closest('.marking-field-wrap')!.textContent,

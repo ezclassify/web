@@ -45,6 +45,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "CHARLIE"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE WITH ALPHA, CHARLIE",
@@ -77,6 +112,29 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "LOW"
@@ -594,6 +652,56 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -1180,6 +1288,41 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "LOW//SHARE WITH ALPHA, BRAVO"
@@ -1245,6 +1388,35 @@
                             "message": "Name the partners in this part or in its whole."
                         }
                     ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//SHARE",
@@ -1277,6 +1449,62 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO"
@@ -1344,6 +1572,56 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -2216,6 +2494,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
@@ -2396,6 +2709,29 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW",
@@ -2879,6 +3215,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "CHARLIE"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//SHARE WITH ALPHA, CHARLIE",
@@ -3068,6 +3439,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "CHARLIE"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//SHARE WITH ALPHA, CHARLIE",
@@ -3107,6 +3513,29 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW",
@@ -3139,6 +3568,62 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO"
@@ -3217,6 +3702,41 @@
                             "categoryId": "partners",
                             "constraintId": "share-names-partners",
                             "message": "Name the partners in this part or in its whole."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
@@ -3305,6 +3825,41 @@
                             "categoryId": "partners",
                             "constraintId": "share-names-partners",
                             "message": "Name the partners in this part or in its whole."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
@@ -3790,6 +4345,41 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO"
@@ -3845,6 +4435,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//SHARE WITH ALPHA, BRAVO",
@@ -4033,6 +4658,35 @@
                             "message": "Contributor 2: Say how the whole is handled."
                         }
                     ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["CLOSED"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//CLOSED",
@@ -4115,6 +4769,62 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO"
@@ -4475,6 +5185,29 @@
                         }
                     ],
                     "excessLabels": ["ALPHA", "BRAVO"],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "LOW"
@@ -5185,6 +5918,56 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -5254,6 +6037,62 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -5590,6 +6429,56 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -5724,6 +6613,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
@@ -5859,6 +6783,41 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "CHARLIE"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "LOW//SHARE WITH ALPHA, CHARLIE"
@@ -5993,6 +6952,56 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": [],
+                            "operation": "intersection",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
@@ -6062,6 +7071,56 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -6540,6 +7599,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//SHARE WITH ALPHA, BRAVO",
@@ -6980,6 +8074,35 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["CLOSED", "SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE/CLOSED",
@@ -7863,6 +8986,50 @@
                             "message": "Contributor 1: Say how the whole is handled."
                         }
                     ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
@@ -8035,6 +9202,56 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -8137,6 +9354,62 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": [],
+                            "operation": "intersection",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH NORTH//SHARE",
@@ -8209,6 +9482,47 @@
                             "categoryId": "owners",
                             "constraintId": "joint-names-owners",
                             "message": "Contributor 1: Name the joint owners in this part or in its whole."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
                         }
                     ],
                     "notices": [],
@@ -8388,6 +9702,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
@@ -8537,6 +9886,62 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -9021,6 +10426,35 @@
                             "message": "Name the partners in this part or in its whole."
                         }
                     ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//SHARE",
@@ -9235,6 +10669,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
@@ -9972,6 +11441,56 @@
                             "message": "Contributor 2: Say how the whole is handled."
                         }
                     ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": [],
+                            "operation": "intersection",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
@@ -10111,6 +11630,41 @@
                             "message": "Name the partners in this part or in its whole."
                         }
                     ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE",
@@ -10228,6 +11782,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": [],
+                            "operation": "intersection",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE",
@@ -11213,6 +12802,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["CLOSED", "SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": [],
+                            "operation": "intersection",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE/CLOSED",
@@ -11378,6 +13002,62 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -11774,6 +13454,56 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -12743,6 +14473,29 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW",
@@ -13138,6 +14891,29 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW",
@@ -13774,6 +15550,56 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -14321,6 +16147,29 @@
                             "message": "Say how the whole is handled."
                         }
                     ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW",
@@ -14366,6 +16215,29 @@
                         }
                     ],
                     "excessLabels": ["ALPHA", "BRAVO"],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "LOW"
@@ -14646,6 +16518,62 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
@@ -14976,6 +16904,62 @@
                     "covered": true,
                     "excess": [],
                     "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "operation": "union",
+                            "pipelineId": "owners",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_shorthand",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "union",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO"
@@ -15031,6 +17015,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA", "BRAVO"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
@@ -15322,10 +17341,171 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//SHARE",
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "eec6eb869d86414612848ad7e2083118e90df68e3936d17e8fdb6fce0812d779": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owner_shorthand",
+                            "conceptId": "JOINT-AS-WHOLE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" },
+                            { "categoryId": "handling", "conceptId": "SHARE" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_shorthand",
+                                "conceptId": "JOINT-AS-WHOLE"
+                            }
+                        ],
+                        "unrepresentable": [
+                            {
+                                "conceptId": "HIGH",
+                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                "reason": "ambiguous-identity"
+                            },
+                            {
+                                "conceptId": "SHARE",
+                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                "reason": "ambiguous-identity"
+                            }
+                        ]
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "partners",
+                            "constraintId": "share-names-partners",
+                            "message": "Name the partners in this part or in its whole."
+                        },
+                        {
+                            "categoryId": "owners",
+                            "constraintId": "joint-names-owners",
+                            "message": "Name the joint owners in this part or in its whole."
+                        },
+                        {
+                            "affectedConcepts": ["SHARE"],
+                            "categoryId": "handling",
+                            "constraintId": "_stand_in_requires_whole",
+                            "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "affectedConcepts": ["JOINT-AS-WHOLE"],
+                            "categoryId": "owner_shorthand",
+                            "constraintId": "_stand_in_requires_whole",
+                            "message": "JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`banner` could not write `HIGH` (ambiguous-identity): this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "HIGH" }
+                            ],
+                            "message": "Remove SHARE and remove JOINT.",
+                            "removes": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "rendered": "HIGH"
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion_joint",
+                        "status": "complete",
+                        "surface": "classification",
+                        "unmatched": []
+                    },
+                    "rendered": "[unrepresentable:ambiguous-identity]",
+                    "renders": {},
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -15373,6 +17553,41 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": ["ALPHA"],
+                            "operation": "intersection",
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE WITH ALPHA",
@@ -16042,6 +18257,35 @@
                         }
                     ],
                     "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH//SHARE",
@@ -16351,6 +18595,41 @@
                             "categoryId": "handling",
                             "constraintId": "whole-says-how-it-is-handled",
                             "message": "Contributor 2: Say how the whole is handled."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "owners",
+                            "operation": "pipeline",
+                            "pipelineId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word.",
+                            "step": 1
+                        },
+                        {
+                            "category": "owners",
+                            "concepts": ["JOINT-AS-WHOLE"],
+                            "operation": "remove",
+                            "pipelineId": "owners",
+                            "reason": "The step excludes these concepts from every category at the end of the rollup.",
+                            "step": 1
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "handling",
+                            "concepts": ["SHARE"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "partners",
+                            "intersection": [],
+                            "operation": "intersection",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
                         }
                     ],
                     "notices": [],

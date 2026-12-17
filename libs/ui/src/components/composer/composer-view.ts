@@ -145,8 +145,10 @@ export interface ComposerViewOptions {
     readonly textToolsEdges?: () => boolean;
     /** An owned chip preceding the filter, retaining its unfinished draft. */
     readonly textStartNeighbor?: () => HTMLElement | null;
+    /** The input itself is a complete marking, including when initially empty. */
+    readonly correctPastedMarking?: boolean;
     /** The draft text changed; the field mirrors it (height, width, paint). */
-    readonly onDraft?: (text: string) => void;
+    readonly onDraft?: (text: string, spellingEdit: boolean) => void;
     /**
      * Whether a node focus moves to is the field's own chrome (its favorites
      * button, say). Focus there keeps the edit open until it leaves the chrome,
@@ -450,7 +452,9 @@ export class ComposerView {
         this.wireInput(this.sheetInput);
         this.wireSurface();
         this.applyComboboxAttrs(options.input);
-        this.unsubscribe = this.controller.subscribe((s) => this.paint(s));
+        this.unsubscribe = this.controller.subscribe((s, spellingEdit) =>
+            this.paint(s, spellingEdit),
+        );
         this.paint(this.controller.snapshot());
     }
 
@@ -680,6 +684,14 @@ export class ComposerView {
             input.selectionEnd === input.value.length;
         this.on(input, 'beforeinput', (e) => {
             const event = e as InputEvent;
+            if (
+                event.inputType === 'historyUndo' &&
+                event.cancelable &&
+                this.controller.undoSpelling()
+            ) {
+                event.preventDefault();
+                return;
+            }
             replacesAll =
                 !event.isComposing &&
                 /^(insert|delete)/.test(event.inputType) &&
@@ -702,20 +714,28 @@ export class ComposerView {
         });
         this.on(input, 'input', (e) => {
             const kind = (e as InputEvent).inputType ?? '';
-            const edit = replacesAll
-                ? 'replace-all'
-                : kind === 'historyUndo'
-                  ? 'undo'
-                  : kind === 'historyRedo'
-                    ? 'redo'
-                    : undefined;
+            const paste =
+                this.opts.correctPastedMarking &&
+                kind === 'insertFromPaste' &&
+                !(e as InputEvent).isComposing &&
+                (replacesAll || !this.controller.draftText);
+            const edit = paste
+                ? 'paste'
+                : replacesAll
+                  ? 'replace-all'
+                  : kind === 'historyUndo'
+                    ? 'undo'
+                    : kind === 'historyRedo'
+                      ? 'redo'
+                      : undefined;
             replacesAll = false;
             if (this.destroyed || this.muted > 0) return;
             // The same text pasted over itself changes nothing on screen, but
             // the value was stated again.
             if (
                 input.value === this.controller.draftText &&
-                edit !== 'replace-all'
+                edit !== 'replace-all' &&
+                edit !== 'paste'
             )
                 return;
             this.pointerRowAnchor = null;
@@ -846,6 +866,16 @@ export class ComposerView {
     private onKeydown(e: KeyboardEvent): void {
         if (this.destroyed) return;
         if (e.isComposing || e.keyCode === 229) return;
+        if (
+            (e.metaKey || e.ctrlKey) &&
+            !e.shiftKey &&
+            !e.altKey &&
+            e.key.toLowerCase() === 'z' &&
+            this.controller.undoSpelling()
+        ) {
+            e.preventDefault();
+            return;
+        }
         this.pointerRowAnchor = null;
         const open = this.controller.isOpen;
         const vertical = e.key === 'ArrowDown' || e.key === 'ArrowUp';
@@ -1274,7 +1304,7 @@ export class ComposerView {
         input.setAttribute('aria-keyshortcuts', 'Alt+ArrowUp Alt+ArrowDown');
     }
 
-    private paint(s: ComposerSnapshot): void {
+    private paint(s: ComposerSnapshot, spellingEdit = false): void {
         if (this.destroyed) return;
         const input = this.opts.input;
         // Mirror the draft into whichever input is not being typed in.
@@ -1288,7 +1318,7 @@ export class ComposerView {
             active.value = s.text;
             active.setSelectionRange(s.caret, s.caret);
         }
-        this.opts.onDraft?.(s.text);
+        this.opts.onDraft?.(s.text, spellingEdit);
 
         const label = this.opts.label();
         this.sheetTitle = label.text;

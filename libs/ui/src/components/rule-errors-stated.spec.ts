@@ -138,10 +138,13 @@ afterEach(() => {
 
 async function mount(markup: string): Promise<void> {
     root.innerHTML = markup;
+    const ready = new Promise((resolve) =>
+        root.addEventListener('ezclassify:ready', resolve, { once: true }),
+    );
     forms = new EzClassifyUI(asContext((await createEngine()) as never), {
         root,
     });
-    await wait(120);
+    await ready;
 }
 
 function fixButton(label: string): HTMLButtonElement {
