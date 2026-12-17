@@ -667,7 +667,7 @@
         },
         "result": {
             "$ref": "#/definitions/ValidateResult",
-            "description": "What validate answers for this marking, read where it was found and in the role `role` names. A single value occupying the entire input can be reported as an invalid whole when it has a verified correction. A line within a longer document needs independent evidence of a marking."
+            "description": "What validate answers for this marking, read where it was found and in the role `role` names. A single value occupying the entire input can be reported as an invalid whole when it has a verified correction. A line within a longer document needs independent evidence of a marking. Automatic discovery distinguishes a part from an ordered list label, a match confined to an unrelated surface, or an optional word with no evidence of the required opening field."
         },
         "role": {
             "$ref": "#/definitions/ProcessingRole",
