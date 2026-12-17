@@ -1406,6 +1406,27 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (!this.isNewest(id, publish.sequence)) return;
             const restart = this.restartChangedNativeSeed(id, trigger, publish);
             if (restart) return restart;
+            if (
+                trigger.source &&
+                !state.valid &&
+                (composition.kind === 'text' ||
+                    composition.kind === 'assertions') &&
+                this.resolveScopeIndex(id).judgeTogether
+            ) {
+                const cleared = await awaitRead(
+                    this.clearClosedFields(id, composition, state, publish),
+                );
+                if (
+                    cleared === abortedComposition ||
+                    !this.isNewest(id, publish.sequence)
+                )
+                    return;
+                if (cleared) {
+                    for (const field of cleared.fields)
+                        this.layersOf(id).edits.categories.set(field, []);
+                    state = cleared.state;
+                }
+            }
             this.keepRepairs(id, state);
             // Settled before its commit asks for the rollups it contributes to.
             this.endPublish(id, publish);
@@ -1474,6 +1495,88 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         this.endPublish(id, publish);
         layers.baseline = { text };
         return this.recompose(id, { readNative });
+    }
+
+    /**
+     * An editor can carry fields over from a previous value. Clear only
+     * unchanged fields the engine rejects and explicitly offers no choices for.
+     * Ask it to verify the edit before publishing anything. A seed, unread
+     * text, a newly supplied field or an incomplete answer stays intact.
+     */
+    private async clearClosedFields(
+        id: string,
+        composition: Extract<Composition, { kind: 'text' | 'assertions' }>,
+        state: EzClassifyState,
+        publish: PublishTicket,
+    ) {
+        if (
+            composition.kind === 'text' &&
+            state.recognition?.status !== 'complete'
+        )
+            return;
+        const previous = this.get(id).assertions;
+        const changed = changedCategories(previous, state.assertions);
+        if (![...changed].some((c) => this.isDefaultScope(id, c))) return;
+        const rejected = new Set(
+            state.errors.flatMap((e) => e.affectedConcepts ?? []),
+        );
+        const fields = new Set(
+            state.assertions
+                .filter(
+                    (a) =>
+                        rejected.has(a.conceptId) &&
+                        !changed.has(a.categoryId) &&
+                        !this.isDefaultScope(id, a.categoryId) &&
+                        !takenFromWhole(a),
+                )
+                .map((a) => a.categoryId),
+        );
+        if (!fields.size) return;
+        if (
+            state.assertions.some(
+                (a) =>
+                    fields.has(a.categoryId) &&
+                    (!rejected.has(a.conceptId) || takenFromWhole(a)),
+            )
+        )
+            return;
+        const answers = await this.suggestForFacets(
+            id,
+            [...fields],
+            state,
+            publish.signal,
+        );
+        if (
+            publish.signal.aborted ||
+            answers.some((rows) => rows?.length !== 0)
+        )
+            return;
+        const keep = (a: Assertion) => !fields.has(a.categoryId);
+        const read =
+            composition.kind === 'text'
+                ? this.readRendered(
+                      id,
+                      composition.layer.text,
+                      publish,
+                      composition.scoped.filter(keep),
+                  )
+                : this.readAssertions(
+                      id,
+                      composition.assertions.filter(keep),
+                      publish,
+                  );
+        const answer = await read.answer;
+        if (publish.signal.aborted) return;
+        const checked = read.settle(answer);
+        if (
+            checked.valid &&
+            assertionSetsEqual(
+                checked.assertions,
+                state.assertions.filter(keep),
+            )
+        )
+            return { fields, state: checked };
+        return undefined;
     }
 
     /**

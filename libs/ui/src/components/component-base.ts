@@ -1528,6 +1528,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      */
     protected async composerSuggestions(
         live?: readonly Assertion[],
+        requireComplete = false,
     ): Promise<Suggestion[]> {
         const categories = this.engine.getScheme().categories.map((c) => ({
             id: c.id,
@@ -1535,7 +1536,12 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         }));
         const asked = await Promise.all(
             this.suggestionSurfaces().map((options) =>
-                this.offeredBeside(live ?? [], options, categories),
+                this.offeredBeside(
+                    live ?? [],
+                    options,
+                    categories,
+                    requireComplete,
+                ),
             ),
         );
         const suggestions = asked.flat();
@@ -1564,6 +1570,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         live: readonly Assertion[],
         options: SuggestionSurface,
         categories: readonly { id: string; single: boolean }[],
+        requireComplete = false,
     ): Promise<Suggestion[]> {
         const context = this.getProcessingContext();
         const part = context?.role === 'part' || !!context?.partOf;
@@ -1582,6 +1589,13 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                 ...(alone.length > 0 ? { suggestFor: alone } : {}),
             }),
         );
+        // A missing answer is a failed refresh. Treating it as an empty
+        // list could clear an author's choice on a partial response.
+        if (
+            requireComplete &&
+            alone.some((id) => !settled.suggestionsFor?.[id]?.suggestions)
+        )
+            throw new Error('Incomplete category suggestions');
         const replacing = Object.values(settled.suggestionsFor ?? {}).flatMap(
             (answer) => answer.suggestions,
         );

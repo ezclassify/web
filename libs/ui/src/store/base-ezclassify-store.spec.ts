@@ -831,6 +831,117 @@ const asKeys = (list: Assertion[]): string[] =>
     list.map((a) => `${a.categoryId}:${a.conceptId}`).sort();
 
 describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
+    it.each(['closed', 'open', 'partial', 'unverified', 'superseded'])(
+        'only clears a carried field after a verified edit (%s)',
+        async (answer) => {
+            const level = (conceptId: string) =>
+                mockAssertion({ categoryId: 'level', conceptId });
+            const note = mockAssertion({
+                categoryId: 'note',
+                conceptId: 'TEXT',
+                value: 'J. Rivera',
+            });
+            const engine = passThroughEngine({
+                getSchemeMeta: () => ({
+                    defaultScope: 'label',
+                    scopes: [
+                        { id: 'label', label: 'Label' },
+                        { id: 'detail', label: 'Detail' },
+                    ],
+                }),
+                getScheme: () => ({
+                    markingRequirements: {
+                        wholeCategories: [{ categories: ['note'] }],
+                    },
+                }),
+                listCategories: () => [
+                    { id: 'level' },
+                    { id: 'note', scopes: ['detail'] },
+                ],
+            });
+            const read = engine.process.bind(engine);
+            engine.process = async (input, opts) => {
+                const result = await read(input, opts);
+                if (
+                    result.assertions.some((a) => a.conceptId === 'SHORT') &&
+                    (answer === 'unverified' ||
+                        result.assertions.includes(note))
+                ) {
+                    result.valid = false;
+                    result.errors = [
+                        {
+                            constraintId: 'closed',
+                            message: 'No note here',
+                            affectedConcepts: ['TEXT'],
+                        },
+                    ];
+                }
+                return result;
+            };
+            let release!: () => void;
+            const pending = new Promise<void>((done) => {
+                release = done;
+            });
+            const options = vi.fn(
+                async (): Promise<
+                    Record<string, { suggestions: Suggestion[] }>
+                > => {
+                    if (answer === 'superseded') await pending;
+                    if (answer === 'partial') return {};
+                    return {
+                        note: {
+                            suggestions:
+                                answer === 'open'
+                                    ? [note as unknown as Suggestion]
+                                    : [],
+                        },
+                    };
+                },
+            );
+            engine.suggestForCategories = options;
+            const store = new TestStore(engine);
+            const source = { token: {} };
+            await store.seedAssertions('doc', [level('SHORT'), note]);
+            expect(store.get('doc').valid).toBe(false);
+            expect(options).not.toHaveBeenCalled();
+            await store.publishAssertions('doc', [level('LONG'), note], source);
+            const edit = store.publishAssertions(
+                'doc',
+                [level('SHORT'), note],
+                source,
+            );
+            if (answer === 'superseded') {
+                await vi.waitFor(() => expect(options).toHaveBeenCalledOnce());
+                await store.publishAssertions(
+                    'doc',
+                    [level('OTHER'), note],
+                    source,
+                );
+                release();
+            }
+            await edit;
+            expect(options).toHaveBeenCalledOnce();
+            expect(store.get('doc').assertions.includes(note)).toBe(
+                answer !== 'closed',
+            );
+            expect(store.get('doc').valid).toBe(
+                answer === 'closed' || answer === 'superseded',
+            );
+            if (answer === 'closed') {
+                await store.publishAssertions('doc', [level('LONG')], source);
+                expect(store.get('doc').assertions).toEqual([level('LONG')]);
+                await store.publishAssertions(
+                    'doc',
+                    [level('SHORT'), note],
+                    source,
+                );
+                expect(store.get('doc').assertions).toContainEqual(note);
+                expect(options).toHaveBeenCalledOnce();
+            }
+            store.destroy();
+        },
+    );
+
     it('clears one field from a joined text seed without restoring it on a later read', async () => {
         const engine = scopedEngine();
         engine.getScheme = () => ({
