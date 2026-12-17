@@ -807,7 +807,28 @@ const SCOPED_SCHEME_CATEGORIES = [
 const DEFAULT_SCOPE_CATEGORIES = new Set(['banner']);
 
 function scopedEngine(): EzClassifyStoreEngine {
+    const read = passThroughEngine().process;
     return passThroughEngine({
+        async process(input, options) {
+            const result = await read(input, options);
+            const assertions = [
+                ...result.assertions,
+                ...(options?.assertions ?? []),
+            ];
+            return {
+                ...result,
+                assertions,
+                rendered: assertions
+                    .filter((a) => DEFAULT_SCOPE_CATEGORIES.has(a.categoryId))
+                    .map((a) => `${a.categoryId}:${a.conceptId}`)
+                    .join(' '),
+                recognition: {
+                    status: 'complete',
+                    unmatched: [],
+                    corrections: [],
+                },
+            };
+        },
         getSchemeMeta: () => ({
             defaultScope: 'marking',
             scopes: [
@@ -848,11 +869,6 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
                         { id: 'label', label: 'Label' },
                         { id: 'detail', label: 'Detail' },
                     ],
-                }),
-                getScheme: () => ({
-                    markingRequirements: {
-                        wholeCategories: [{ categories: ['note'] }],
-                    },
                 }),
                 listCategories: () => [
                     { id: 'level' },
@@ -944,27 +960,6 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
 
     it('clears one field from a joined text seed without restoring it on a later read', async () => {
         const engine = scopedEngine();
-        engine.getScheme = () => ({
-            markingRequirements: {
-                wholeCategories: [{ categories: ['classified_by'] }],
-            },
-        });
-        const process = engine.process.bind(engine);
-        engine.process = async (input, options) => {
-            const result = await process(input, options);
-            return {
-                ...result,
-                assertions: [
-                    ...result.assertions,
-                    ...(options?.assertions ?? []),
-                ],
-                recognition: {
-                    status: 'complete',
-                    unmatched: [],
-                    corrections: [],
-                },
-            };
-        };
         const store = new TestStore(engine);
         await store.publishRendered(
             'doc',
@@ -987,22 +982,14 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
 
     it('judges the whole with its record on both fact and banner edits', async () => {
         const engine = scopedEngine();
-        engine.getScheme = () => ({
-            markingRequirements: {
-                wholeCategories: [{ categories: ['classified_by'] }],
-            },
-        });
         const process = engine.process.bind(engine);
         engine.process = async (input, options) => {
             const result = await process(input, options);
-            const assertions = [
-                ...result.assertions,
-                ...(options?.assertions ?? []),
-            ];
             return {
                 ...result,
-                assertions,
-                valid: assertions.some((a) => a.categoryId === 'classified_by'),
+                valid: result.assertions.some(
+                    (a) => a.categoryId === 'classified_by',
+                ),
             };
         };
         const store = new TestStore(engine);
@@ -1054,8 +1041,8 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
                 conceptId: 'ORIGINAL',
             } as Assertion,
         ]);
-        // The banner render must be byte-identical: authority assertions never
-        // reach the render call.
+        // The banner render must be byte-identical: the output format omits
+        // other scopes even though the engine receives all the facts.
         expect(store2.get('doc').rendered).toBe(bannerOnly);
         expect(store2.get('doc').rendered).toBe('banner:SECRET');
     });

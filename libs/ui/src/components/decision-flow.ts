@@ -267,9 +267,8 @@ export class DecisionFlow extends ComponentBase {
 
     /**
      * Subset of _allSteps that are currently visible: a step shows while the
-     * engine offers it an option or it holds a choice. While the flow is open,
-     * the step the author is on stays while the engine answers; at rest the
-     * author is on no step, so the dots are the engine's answer alone.
+     * engine offers it an option or it holds a choice. Keep the last complete
+     * answer while loading, then let the active step move if its path closed.
      */
     private get steps(): StepDef[] {
         const offered = this.offeredCategories;
@@ -286,9 +285,6 @@ export class DecisionFlow extends ComponentBase {
                 return false;
             if (!offered) return true;
             return (
-                (this.open &&
-                    !this.openingBeforeOptions &&
-                    step.categoryId === this._currentCategoryId) ||
                 offered.has(step.categoryId) ||
                 this.assertions.some((a) => a.categoryId === step.categoryId) ||
                 this.pendingText?.categoryId === step.categoryId
@@ -1861,6 +1857,7 @@ export class DecisionFlow extends ComponentBase {
         if (!step || !dot) {
             this.previewIndex = null;
             this.previewEl.hidden = true;
+            this.previewEl.textContent = '';
             return;
         }
         this.previewIndex = index;

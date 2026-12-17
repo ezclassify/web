@@ -44,13 +44,9 @@ import type { BucketKey } from './store-shared';
  *
  * ## The lossless-transport contract
  *
- * The store's single architectural guarantee is that authored state
- * (alternate-scope categories, capture-value free text) survives every publish,
- * rollup, and capture round-trip byte-identically. That guarantee only holds if
- * the store never flattens an assertion set to a rendered string and re-parses
- * it: a scheme's banner render format writes only the categories its field tree
- * binds, leaving alternate-scope ones out, and emits only concept labels (never
- * `assertion.value`), so a render→process round-trip silently drops both.
+ * The store passes every scope and captured value to the engine as facts. A
+ * rendered output may omit whole fields. Reconstructing a marking from that
+ * output would lose those fields before the engine could judge them.
  *
  * `aggregateAssertions`, `getSchemeMeta`, and `listCategories` are therefore
  * **required**, not optional. They are precisely the members that let the store
@@ -59,9 +55,8 @@ import type { BucketKey } from './store-shared';
  * - `aggregateAssertions`: rollup runs over each contributor's true assertion
  *   set. Without it the store would have to `aggregate(renderedStrings)`, which
  *   re-introduces the drop one layer up.
- * - `getSchemeMeta` + `listCategories`: scope routing, so a `publishAssertions`
- *   partitions default-scope (banner) from alternate-scope categories. Without
- *   them every assertion would route through the lossy banner round-trip.
+ * - `getSchemeMeta` and `listCategories` identify the fields a text edit replaces
+ *   and the scope on which to request each field's choices.
  *
  * A store that cannot be lossless must not run. `BaseEzClassifyStore`'s
  * constructor validates these at construction and throws, naming the missing
@@ -210,10 +205,8 @@ export interface EzClassifyStoreEngine {
      * the scope list to decide which incoming assertions belong to a marking's
      * default (banner) scope versus an alternate scope.
      *
-     * **Required.** Paired with {@link listCategories}, this is how
-     * `publishAssertions` partitions default-scope from alternate-scope
-     * categories. Without it every assertion would route through the lossy
-     * banner round-trip, so the store refuses to construct.
+     * Required alongside {@link listCategories} to retain fields when publishing
+     * a text edit.
      */
     getSchemeMeta(schemeId?: string): EzClassifyStoreSchemeMeta;
     /**
@@ -221,9 +214,7 @@ export interface EzClassifyStoreEngine {
      * to map an assertion's `categoryId` to its scope (assertions carry no
      * scope of their own; scope is scheme metadata keyed by category).
      *
-     * **Required**, paired with {@link getSchemeMeta}: the store partitions by
-     * scope only with both present. Without it every assertion would route
-     * through the lossy banner round-trip, so the store refuses to construct.
+     * Required alongside {@link getSchemeMeta}.
      */
     listCategories(schemeId?: string): EzClassifyStoreCategoryMeta[];
 }
@@ -552,8 +543,8 @@ export interface EzClassifyStore extends Partial<MarkingEntriesStore> {
 
     /**
      * Publish an edit from the rendered side. Triggers `engine.process`
-     * internally. The string restates the marking's whole default scope; its
-     * alternate scope is kept. An empty string clears the marking.
+     * internally. The string replaces the default scope. The engine checks the
+     * retained fields beside it. An empty string clears the marking.
      *
      * Every publish is an edit. It lands in the marking's edit layer, on top of
      * whatever its host was seeded with, before the seed, while it is on the

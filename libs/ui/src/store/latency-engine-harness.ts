@@ -117,9 +117,11 @@ function renderAssertions(assertions: Assertion[]): string {
  */
 function processAnswer(
     input: string | Assertion[],
+    beside: Assertion[] = [],
 ): EzClassifyStoreProcessResult {
     const assertions: Assertion[] = [];
     if (typeof input === 'string') {
+        assertions.push(...beside);
         for (const part of input.split(/\s+/)) {
             const [categoryId, conceptId] = part.split(':');
             if (categoryId && conceptId)
@@ -242,7 +244,7 @@ export function createLatencyEngineHarness(
     const engine: EzClassifyStoreEngine = {
         process(input, opts) {
             return park('process', [input, opts], optionSignal(opts), () =>
-                processAnswer(input),
+                processAnswer(input, opts?.assertions),
             ) as Promise<EzClassifyStoreProcessResult>;
         },
         render(assertions) {

@@ -1606,6 +1606,46 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                 this.callSuggest(settled.assertions ?? [...live], options),
             )
         ).suggestions.filter((s) => !asked.has(s.categoryId));
+        // An additive list echoes selected values, even rejected ones, so
+        // they can be deselected. A flow needs to distinguish those echoes
+        // from a step that still has choices. Ask only on a conflict.
+        if (requireComplete && settled.errors?.length) {
+            const rejected = new Set(
+                settled.errors.flatMap((e) => e.affectedConcepts ?? []),
+            );
+            const check = new Set<string>();
+            for (const row of beside) {
+                if (row.selected && rejected.has(row.conceptId))
+                    check.add(row.categoryId);
+            }
+            for (const row of beside) {
+                if (
+                    !row.gated &&
+                    !(row.selected && rejected.has(row.conceptId))
+                )
+                    check.delete(row.categoryId);
+            }
+            if (check.size) {
+                const answer = await Promise.resolve(
+                    this.callProcess('', {
+                        ...options,
+                        context,
+                        assertions: [...live],
+                        suggestFor: [...check],
+                    }),
+                );
+                for (const id of check) {
+                    const rows = answer.suggestionsFor?.[id]?.suggestions;
+                    if (!rows)
+                        throw new Error('Incomplete category suggestions');
+                    if (rows.length) check.delete(id);
+                }
+                return [
+                    ...beside.filter((s) => !check.has(s.categoryId)),
+                    ...replacing,
+                ];
+            }
+        }
         return [...beside, ...replacing];
     }
 

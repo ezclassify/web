@@ -13,7 +13,7 @@ import type {
 } from '@ezclassify/types';
 import { schemeOnlyContext } from '../../test-fixtures/context-doubles';
 import type { EzClassifyState } from '../store/ezclassify-store';
-import { mockProcessResult } from '../engine-result-mock';
+import { mockAssertion, mockProcessResult } from '../engine-result-mock';
 import { mockRenderFormats } from '../render-format-layout-mock';
 
 /** Concrete subclass for testing the abstract ComponentBase. */
@@ -61,6 +61,14 @@ class TestComponent extends ComponentBase {
     }
     async doGetSuggestions(filter?: string): Promise<Suggestion[]> {
         return this.getSuggestions(filter);
+    }
+    flowChoices(live: Assertion[]) {
+        return this.offeredBeside(
+            live,
+            { outputFormat: 'default' },
+            [{ id: 'cat1', single: false }],
+            true,
+        );
     }
     doFuzzyMatch(q: string, t: string): number {
         return this.fuzzyMatch(q, t);
@@ -225,6 +233,79 @@ describe('ComponentBase', () => {
         component.destroy();
         container.remove();
     });
+
+    it.each(['closed', 'open', 'partial', 'mixed'])(
+        'checks rejected selections before hiding a multiple-choice step (%s)',
+        async (mode) => {
+            const chosen = mockAssertion({
+                categoryId: 'cat1',
+                conceptId: 'c1',
+            });
+            const echo = {
+                conceptId: chosen.conceptId,
+                categoryId: chosen.categoryId,
+                description: '',
+                views: { default: 'C1' },
+                order: 0,
+                label: 'C1',
+                name: 'One',
+                group: 'Test',
+                selected: true,
+            };
+            const other = {
+                ...echo,
+                conceptId: 'c2',
+                label: 'C2',
+                name: 'Two',
+                selected: false,
+            };
+            const suggestions = mode === 'mixed' ? [echo, other] : [echo];
+            vi.mocked(engine.suggest).mockReturnValue({
+                suggestions,
+                warnings: [],
+            });
+            vi.mocked(engine.process)
+                .mockReturnValueOnce(
+                    mockProcessResult({
+                        assertions: [chosen],
+                        valid: false,
+                        errors: [
+                            {
+                                constraintId: 'rule',
+                                message: 'Unavailable',
+                                affectedConcepts: ['c1'],
+                            },
+                        ],
+                    }),
+                )
+                .mockReturnValueOnce(
+                    mockProcessResult({
+                        suggestionsFor:
+                            mode === 'partial'
+                                ? {}
+                                : {
+                                      cat1: {
+                                          warnings: [],
+                                          suggestions:
+                                              mode === 'open' ? [other] : [],
+                                      },
+                                  },
+                    }),
+                );
+            const choices = component.flowChoices([chosen]);
+            if (mode === 'partial')
+                await expect(choices).rejects.toThrow(
+                    'Incomplete category suggestions',
+                );
+            else
+                await expect(choices).resolves.toEqual(
+                    mode === 'closed' ? [] : suggestions,
+                );
+            expect(engine.process).toHaveBeenCalledTimes(
+                mode === 'mixed' ? 1 : 2,
+            );
+        },
+    );
 
     it('shows whole-marking feedback in a facet affected by the runtime remedy', async () => {
         const fix: Fix = {

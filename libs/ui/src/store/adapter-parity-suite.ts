@@ -68,8 +68,10 @@ function createScopedEngine(): EzClassifyStoreEngine {
             .map((a) => `${a.categoryId}:${a.conceptId}`)
             .join(' ');
     return {
-        process(input): EzClassifyStoreProcessResult {
-            const assertions = Array.isArray(input) ? input : parseLabel(input);
+        process(input, options): EzClassifyStoreProcessResult {
+            const assertions = Array.isArray(input)
+                ? input
+                : [...parseLabel(input), ...(options?.assertions ?? [])];
             return {
                 rendered: labelString(assertions),
                 assessment: EMPTY_RENDER_ASSESSMENT,
