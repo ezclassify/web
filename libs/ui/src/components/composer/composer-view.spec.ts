@@ -393,12 +393,8 @@ describe('corrections', () => {
         expect(resultValue()).toBe('SECRET//NOFORN');
     });
 
-    it('keeps a newer edit when a pasted spelling is still being checked', async () => {
+    function mountWithCorrection(gate?: Promise<void>) {
         const read = port.read.bind(port);
-        let resume!: () => void;
-        const gate = new Promise<void>((resolve) => {
-            resume = resolve;
-        });
         port.read = async (text, base) => {
             const result = await read(text, base);
             if (text === 'SECRET') await gate;
@@ -423,7 +419,41 @@ describe('corrections', () => {
                 ],
             };
         };
-        mount('whole', { correctPastedMarking: true });
+        mount('whole', { correctWholeMarking: true });
+    }
+
+    it('previews a typed correction without moving the caret or storing a stale result', async () => {
+        mountWithCorrection();
+        input.focus();
+        const typeDraft = async (text: string) => {
+            input.value = text;
+            input.dispatchEvent(
+                new InputEvent('input', {
+                    bubbles: true,
+                    inputType: 'insertText',
+                }),
+            );
+            await controller.settle();
+        };
+        await typeDraft('SECRT');
+        expect(resultValue()).toBe('SECRET');
+        expect(input.value).toBe('SECRT');
+        expect(input.selectionStart).toBe(5);
+        expect(controller.undoSpelling()).toBe(false);
+        await typeDraft('SECRTZZZ');
+        expect(resultValue()).not.toBe('SECRET');
+        expect(port.stored).toHaveLength(0);
+        await typeDraft('SECRT');
+        await controller.commit();
+        expect(port.stored.map((r) => r.rendered)).toEqual(['SECRET']);
+    });
+
+    it('keeps a newer edit when a pasted spelling is still being checked', async () => {
+        let resume!: () => void;
+        const gate = new Promise<void>((resolve) => {
+            resume = resolve;
+        });
+        mountWithCorrection(gate);
         input.focus();
         input.value = 'SECRT';
         input.dispatchEvent(

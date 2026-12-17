@@ -146,7 +146,7 @@ export interface ComposerViewOptions {
     /** An owned chip preceding the filter, retaining its unfinished draft. */
     readonly textStartNeighbor?: () => HTMLElement | null;
     /** The input itself is a complete marking, including when initially empty. */
-    readonly correctPastedMarking?: boolean;
+    readonly correctWholeMarking?: boolean;
     /** The draft text changed; the field mirrors it (height, width, paint). */
     readonly onDraft?: (text: string, spellingEdit: boolean) => void;
     /**
@@ -686,7 +686,7 @@ export class ComposerView {
         // beforeinput nor inputType. Remember only the selection, for this
         // event turn. A cancelled paste cannot arm a later edit.
         let wholePaste = false;
-        if (this.opts.correctPastedMarking) {
+        if (this.opts.correctWholeMarking) {
             this.on(input, 'paste', (event) => {
                 wholePaste =
                     !event.defaultPrevented && (!input.value || coversAll());
@@ -729,7 +729,7 @@ export class ComposerView {
         this.on(input, 'input', (e) => {
             const kind = (e as InputEvent).inputType ?? '';
             const paste =
-                this.opts.correctPastedMarking &&
+                this.opts.correctWholeMarking &&
                 !(e as InputEvent).isComposing &&
                 ((kind === 'insertFromPaste' &&
                     (wholePaste ||
@@ -761,6 +761,9 @@ export class ComposerView {
                 input.value,
                 input.selectionStart ?? input.value.length,
                 edit,
+                this.opts.correctWholeMarking &&
+                    kind === 'insertText' &&
+                    !(e as InputEvent).isComposing,
             );
             if (!this.controller.isOpen) void this.open('typing');
         });

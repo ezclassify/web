@@ -280,7 +280,7 @@ export class MarkingField extends ComposerFieldBase {
             'whole',
             {
                 input: host,
-                correctPastedMarking: true,
+                correctWholeMarking: true,
                 anchor: this.wrap,
                 bounds:
                     (this.options.root as HTMLElement | undefined) ?? this.wrap,
