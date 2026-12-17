@@ -451,6 +451,8 @@ interface MarkingListener {
 interface MarkingEntry {
     cell: ReactiveCell<EzClassifyState>;
     listeners: Set<MarkingListener>;
+    /** A verdict can be restored only for the latest requested contributors. */
+    aggregate?: { contributors: Assertion[][]; verdict?: EzClassifyState };
 }
 
 /** A layer stated as text, with its reading once the engine has read it. */
@@ -1046,9 +1048,13 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (this.destroyed) return Promise.reject(this.destroyedError());
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
+        // A replacement supersedes the previous verdict even if the Context
+        // must reload and that load fails before composition starts.
+        const contributors = assertionSets.map((set) => [...set]);
+        this.ensureEntry(id).aggregate = { contributors };
         return this.afterContextLoad(id, () => {
             const { edits } = this.layersOf(id);
-            edits.aggregate = assertionSets.map((set) => [...set]);
+            edits.aggregate = contributors;
             delete edits.rendered;
             edits.categories.clear();
             return this.recompose(id, { source });
@@ -1324,7 +1330,13 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                     const answer = await awaitRead(read.answer);
                     if (answer === abortedComposition) return;
                     state = read.settle(answer);
-                } else state = this.fromProcessResult('', result);
+                } else {
+                    state = this.fromProcessResult('', result);
+                    const aggregate = this.markings.get(id)?.aggregate;
+                    if (aggregate?.contributors !== composition.contributors)
+                        return;
+                    aggregate.verdict = state;
+                }
             } else if (composition.kind === 'blocked') {
                 // A category picker cannot correct text the parser did not
                 // account for. Discard the pending category edits and reconcile
@@ -1482,7 +1494,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (!layers) return { kind: 'empty' };
         const { baseline, edits } = layers;
         if (edits.aggregate)
-            return { kind: 'aggregate', contributors: edits.aggregate };
+            return {
+                kind: 'aggregate',
+                contributors: edits.aggregate,
+            };
         const stated = edits.rendered ?? baseline;
         const editedAssertions = [...edits.categories.values()].flat();
         const editedIn =
@@ -1892,6 +1907,12 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         for (const level of this.allLevels()) void this.recomputeLevel(level);
     }
 
+    private hasIncompleteSource(wholeId: string): boolean {
+        for (const parent of this.incompleteContributors.values())
+            if (parent === wholeId) return true;
+        return false;
+    }
+
     /** @internal */
     setIncompleteContributor(
         contributorId: string,
@@ -1915,6 +1936,18 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (whole === null)
                 void this.recomputeLevel(this.levelOfWhole(contributorId));
             else {
+                const current = this.get(whole);
+                if (current.aggregate) {
+                    const missing = this.hasIncompleteSource(whole);
+                    if (missing && !current.stale) this.commit(whole, current);
+                    else if (!missing && current.stale && this.settled(whole)) {
+                        // A changed set loses its old verdict immediately, even
+                        // if the engine later refuses the replacement.
+                        const verdict =
+                            this.markings.get(whole)?.aggregate?.verdict;
+                        if (verdict) this.commit(whole, verdict);
+                    }
+                }
                 void this.recomputeWholeRollup(whole);
                 void this.recomputeLevel(this.levelOfWhole(whole));
             }
@@ -2390,6 +2423,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         reconcileSource = false,
     ): void {
         const entry = this.ensureEntry(id);
+        if (!state.aggregate && !this.loadWaits.has(id)) delete entry.aggregate;
+        if (state.aggregate && this.hasIncompleteSource(id))
+            state = { ...state, valid: false, stale: true };
         const wholeReading = (value: EzClassifyState) =>
             JSON.stringify([
                 value.rendered,
@@ -3411,9 +3447,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (this.partOfByMarking.get(id) === wholeId)
                 return { ...state, stale: true };
         }
-        for (const parent of this.incompleteContributors.values()) {
-            if (parent === wholeId) return { ...state, stale: true };
-        }
+        if (this.hasIncompleteSource(wholeId)) return { ...state, stale: true };
         for (const id of this.noRollupMarkings) {
             if (this.partOfByMarking.get(id) === wholeId)
                 return { ...state, stale: true };

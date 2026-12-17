@@ -179,7 +179,7 @@ export class MarkingField extends ComposerFieldBase {
 
     /** What typing is in progress is the field's draft. */
     protected override hasTypedDraft(): boolean {
-        return this.controller.isDirty();
+        return this.controller.isDirty() || this.controller.canUndoSpelling();
     }
 
     /** The field draws itself around its host, outside its mount. */
@@ -295,9 +295,10 @@ export class MarkingField extends ComposerFieldBase {
                         : COMPONENT_CSS + markingFieldCss,
                 singleLine: true,
                 placeholder: this.options.placeholder ?? host.placeholder,
-                onDraft: (text) => {
+                onDraft: (text, spellingEdit) => {
                     this.nativeEditText = undefined;
                     if (this.editor) this.enhancedInput!.value = text;
+                    if (spellingEdit) this.notifyInput();
                     if (this.hasFocus || this.controller.snapshot().invalid) {
                         this.syncHostHeight();
                     }
@@ -774,11 +775,20 @@ export class MarkingField extends ComposerFieldBase {
             this._lastRendered !== rendered &&
             hostText === this._lastRendered
         ) {
+            this.notifyInput();
+        }
+    }
+
+    private notifyInput(): void {
+        this.forwarding = true;
+        try {
             this.view.muteInput(() =>
                 this.enhancedInput!.dispatchEvent(
                     new Event('input', { bubbles: true }),
                 ),
             );
+        } finally {
+            this.forwarding = false;
         }
     }
 

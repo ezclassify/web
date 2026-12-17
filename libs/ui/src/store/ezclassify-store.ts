@@ -377,12 +377,10 @@ export interface EzClassifyState {
      * is still on display, or a contributor below it failed its first read or
      * read only part of its source.
      *
-     * Only the rolled-up surfaces carry this: each bucket of a level
-     * (`getAggregate`/`subscribeAggregate`) and a whole rollup
-     * (`getWholeRollup`/`subscribeWholeRollup`). A per-marking state from
-     * `get`/`subscribe` is the direct result of a publish, which either commits
-     * or does not, so it is always absent there, as it is on
-     * {@link FacetState}.
+     * This applies to each bucket of a level, a whole rollup and a marking
+     * computed by `publishAggregate`. An incomplete bound aggregate retains the
+     * recognized facts and reports `valid: false` until its sources are
+     * complete. Directly processed markings and facets never carry this flag.
      *
      * Absent means the state is the result of a rollup that actually ran, or
      * that it is not a rollup at all. A remote engine makes the difference

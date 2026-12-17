@@ -115,8 +115,11 @@ async function mount(markup: string, whole = ''): Promise<void> {
         `<input type="hidden" id="doc" data-ezclassify-marking value="${whole}" />`,
         markup,
     ].join('');
+    const ready = new Promise((resolve) =>
+        root.addEventListener('ezclassify:ready', resolve, { once: true }),
+    );
     forms = new EzClassifyUI(asContext(await engineContext()), { root });
-    await wait();
+    await ready;
 }
 
 async function publishWhole(value: string): Promise<void> {
@@ -447,10 +450,10 @@ describe('a part exceeding its whole', () => {
         await mount(MARKUP);
         await forms!.store.publishRendered('p1', 'RESTRICTED');
         await publishWhole('INTERNAL');
-        expect(exceedsNotice()).toMatch(/exceeds/);
+        await vi.waitFor(() => expect(exceedsNotice()).toMatch(/exceeds/));
 
         await publishWhole(INVALID_WHOLE);
-        expect(exceedsNotice()).toBeNull();
+        await vi.waitFor(() => expect(exceedsNotice()).toBeNull());
         // The part still reads on its own.
         expect(forms!.store.get('p1')).toMatchObject({
             rendered: expect.stringMatching(/^R/),
@@ -458,6 +461,6 @@ describe('a part exceeding its whole', () => {
         });
 
         await publishWhole('INTERNAL');
-        expect(exceedsNotice()).toMatch(/exceeds/);
+        await vi.waitFor(() => expect(exceedsNotice()).toMatch(/exceeds/));
     });
 });

@@ -791,7 +791,13 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never));
         activeForms.push(forms);
-        await wait(30);
+        await waitFor(
+            () =>
+                (
+                    forms.components.get(document.getElementById('body')!) as
+                        MarkedTextArea | undefined
+                )?.getSegments().length === 1,
+        );
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea;

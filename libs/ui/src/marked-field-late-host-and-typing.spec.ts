@@ -703,6 +703,7 @@ describe('MarkedTextArea uses the scan’s evidence for wrapped text', () => {
             ['(DRAXT)', 11, false],
         ]);
         expect(segments[1].entryId).toBeUndefined();
+        expect(ta.checkValidity()).toBe(false);
         expect(segments[1].errors[0]).toContain('Unrecognized marking');
         expect(
             root.querySelector('.marked-textarea-chip--invalid')?.textContent,
@@ -716,6 +717,7 @@ describe('MarkedTextArea uses the scan’s evidence for wrapped text', () => {
         fix!.click();
         await vi.waitFor(() => {
             expect(ta.value).toBe('(U) one.\n  (DRAFT) indented.');
+            expect(ta.checkValidity()).toBe(true);
             expect(comp.getSegments()[1]?.valid).toBe(true);
         });
     });

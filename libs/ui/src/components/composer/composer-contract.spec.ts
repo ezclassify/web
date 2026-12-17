@@ -817,6 +817,79 @@ it.each([
     },
 );
 
+it('undoes a paste correction even when it matches the committed marking', async () => {
+    const field = await mountField('marking');
+    await type(field, 'SECRET');
+    await key(field, 'Enter');
+    expect(field.stored()).toEqual(['S']);
+    const input = field.input();
+    input.focus();
+    await key(field, 'ArrowDown');
+    const events: string[] = [];
+    field.host.addEventListener('input', () => events.push(field.host.value));
+    input.select();
+    edit(input, 'SECRT', 'insertFromPaste', 'SECRT');
+    await vi.waitFor(() => expect(input.value).toBe('SECRET'));
+    expect(events).toEqual(['SECRT', 'SECRET']);
+    expect(press(input, 'z', { metaKey: true }).defaultPrevented).toBe(true);
+    await vi.waitFor(() => expect(input.value).toBe('SECRT'));
+    expect(field.host.value).toBe('SECRT');
+    expect(events).toEqual(['SECRT', 'SECRET', 'SECRT']);
+    expect(field.stored()).toEqual(['S']);
+});
+
+it('withdraws a bound aggregate when the same facts leave unread text', async () => {
+    root.innerHTML = `<input type="hidden" id="document" data-ezclassify-marking>
+        <section><textarea id="f" data-ezclassify-controller="marked-textarea" data-ezclassify-bound-to="document"></textarea></section>
+        <textarea id="sibling" data-ezclassify-controller="marked-textarea"></textarea>`;
+    forms = new EzClassifyUI(asContext((await createContext()) as never), {
+        root,
+    });
+    const host = root.querySelector<HTMLTextAreaElement>('#f')!;
+    const output = root.querySelector<HTMLInputElement>('#document')!;
+    const sibling = root.querySelector<HTMLTextAreaElement>('#sibling')!;
+    const parent = () => forms!.store.get('document');
+    const change = (text: string) => {
+        host.value = text;
+        host.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    const complete = () => {
+        expect(parent().aggregate).toBe(true);
+        expect(parent().valid).toBe(true);
+        expect(parent().stale).toBeUndefined();
+        expect(output.value).toBe('SECRET');
+    };
+    await vi.waitFor(() => expect(forms?.components.has(host)).toBe(true));
+    await wait();
+    change('(SECRET) Example.');
+    await vi.waitFor(complete);
+    for (const remove of [false, true]) {
+        change('(SECRET//NOFORNORCON) Example.');
+        await vi.waitFor(() => {
+            expect(host.checkValidity()).toBe(false);
+            expect(ids(parent().assertions)).toEqual(['S']);
+            expect(parent().valid).toBe(false);
+            expect(parent().stale).toBe(true);
+            expect(output.value).toBe('');
+        });
+        if (remove) {
+            root.querySelector('section')!.remove();
+            await vi.waitFor(() =>
+                expect(forms?.components.has(host)).toBe(false),
+            );
+            expect(forms.components.has(sibling)).toBe(true);
+            await vi.waitFor(() =>
+                expect(
+                    forms!.store.getWholeRollup('document').stale,
+                ).toBeUndefined(),
+            );
+        } else {
+            change('(SECRET) Example.');
+            await vi.waitFor(complete);
+        }
+    }
+});
+
 it('keeps a partially read marking unresolved until its proposed repair is accepted', async () => {
     const source = '(SECRET//NOFORNORCON) Example.';
     root.innerHTML = `<textarea id="f" data-ezclassify-controller="marked-textarea">${source}</textarea>`;
@@ -832,6 +905,10 @@ it('keeps a partially read marking unresolved until its proposed repair is accep
     await wait();
     expect(host.value).toBe(source);
     expect(field.getSegments()[0].valid).toBe(false);
+    const entry = field.getSegments()[0].entryId!;
+    expect(forms.store.get(entry).valid).toBe(false);
+    expect(host.checkValidity()).toBe(false);
+    expect(forms.store.getWholeRollup('f').stale).toBe(true);
     const fix = openFieldTools(root)?.querySelector<HTMLButtonElement>(
         '.ez-validation-errors__fix',
     );
@@ -839,6 +916,14 @@ it('keeps a partially read marking unresolved until its proposed repair is accep
     fix!.click();
     await vi.waitFor(() => {
         expect(host.value).toBe('(SECRET//NOFORN/ORCON) Example.');
+        expect(host.checkValidity()).toBe(true);
+        expect(forms!.store.get(entry).valid).toBe(true);
+        expect(forms!.store.getWholeRollup('f').stale).toBeUndefined();
+        expect(ids(forms!.store.get(entry).assertions)).toEqual([
+            'NF',
+            'OC',
+            'S',
+        ]);
         expect(field.getSegments()[0].valid).toBe(true);
         expect(ids(field.getSegments()[0].assertions)).toEqual([
             'NF',

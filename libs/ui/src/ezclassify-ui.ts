@@ -84,7 +84,10 @@ import {
     ensureStatusMark,
 } from './components/component-utils';
 import { HiddenAssertionField } from './components/hidden-assertion-field';
-import type { MarkedTextArea } from './components/marked-text-area';
+import type {
+    MarkedSegment,
+    MarkedTextArea,
+} from './components/marked-text-area';
 import { EMPTY_VALUE } from './text-utils';
 import type {
     BucketScheme,
@@ -1244,6 +1247,7 @@ export class EzClassifyUI {
         host: HTMLElement,
         mounted?: unknown,
         watchNative = false,
+        part?: MarkedSegment,
     ): void {
         if (this.seededMarkings.has(id)) return;
         this.seededMarkings.add(id);
@@ -1262,7 +1266,12 @@ export class EzClassifyUI {
                       (host as HTMLInputElement).value ??
                       ''
                 : undefined;
-            return this.seedMarkingHost(id, host, readNative).catch((error) => {
+            const source = part && this.unresolvedSource(part);
+            const seed =
+                source !== undefined
+                    ? this.store.seedRendered(id, source)
+                    : this.seedMarkingHost(id, host, readNative);
+            return seed.catch((error) => {
                 if (mountedField() === component)
                     component?.showFailedStoreSeed?.();
                 throw error;
@@ -1314,11 +1323,22 @@ export class EzClassifyUI {
                     ? this.markingHosts.get(segment.entryId)
                     : undefined;
                 if (host instanceof HTMLElement)
-                    this.seedOnMount(segment.entryId!, host);
+                    this.seedOnMount(
+                        segment.entryId!,
+                        host,
+                        undefined,
+                        false,
+                        segment,
+                    );
             }
         };
         if (mounted instanceof Promise) void mounted.then(seedParts, () => {});
         else seedParts();
+    }
+
+    /** A partial read's assertions alone would silently discard the unread text. */
+    private unresolvedSource(part: MarkedSegment): string | undefined {
+        return part.sourceUnresolved && !part.valid ? part.inner : undefined;
     }
 
     private async seedMarkingHost(
@@ -1472,7 +1492,8 @@ export class EzClassifyUI {
                     // A refused state's text is the engine's marker. Nobody
                     // reads this host but the form it submits with, so it
                     // holds nothing rather than the last marking, and says so.
-                    const refused = renderViewRefused(state);
+                    const refused =
+                        state.stale === true || renderViewRefused(state);
                     host.toggleAttribute('data-ezclassify-invalid', refused);
                     const next = refused ? '' : state.rendered;
                     if (writableHost.value === next) return;
@@ -5715,7 +5736,10 @@ export class EzClassifyUI {
         let reflectRevision = 0;
         let sourceAmbiguous = false;
         let lastPublishedSig: string | undefined;
-        const local = new Map<string, EngineAssertion[]>();
+        const local = new Map<
+            string,
+            { assertions: EngineAssertion[]; source?: string }
+        >();
         /** Parts whose newest publish the store rejected. */
         const unshared = new Set<string>();
         const entrySubscriptions = new Map<string, () => void>();
@@ -5732,9 +5756,13 @@ export class EzClassifyUI {
                 if (!committed.includes(id)) awaitingCommit.add(id);
         };
         const snapshotLocal = () => {
+            local.clear();
             for (const segment of component.getCommittedParts())
                 if (segment.entryId)
-                    local.set(segment.entryId, segment.assertions);
+                    local.set(segment.entryId, {
+                        assertions: segment.assertions,
+                        source: this.unresolvedSource(segment),
+                    });
         };
         const reflectOnce = async () => {
             if (!collections || stopped || this._destroyed || sourceAmbiguous)
@@ -5907,7 +5935,22 @@ export class EzClassifyUI {
                 const told =
                     local.has(segment.entryId) &&
                     !unshared.has(segment.entryId);
-                const previous = told ? (local.get(segment.entryId) ?? []) : [];
+                const last = told ? local.get(segment.entryId) : undefined;
+                const previous = last?.assertions ?? [];
+                const source = this.unresolvedSource(segment);
+                const prior = last?.source;
+                // A contextual reread can release a held source without the
+                // author editing it. Let a waiting external edit land first.
+                if (
+                    prior !== undefined &&
+                    prior === segment.inner &&
+                    source === undefined &&
+                    !sameFacts(
+                        previous,
+                        this.store.get(segment.entryId).assertions,
+                    )
+                )
+                    continue;
                 const categories = [
                     ...new Set(
                         [...previous, ...segment.assertions].map(
@@ -5929,18 +5972,24 @@ export class EzClassifyUI {
                             ),
                         ),
                 );
-                if (categories.length || !told) {
+                if (categories.length || !told || source !== prior) {
                     const entryId = segment.entryId;
                     const sent = segment.assertions;
                     this.trackShare(
                         binding.token,
                         `entry:${entryId}`,
-                        this.store.publishAssertions(
-                            entryId,
-                            sent,
-                            binding.token,
-                            { categories },
-                        ),
+                        source !== undefined || prior !== undefined
+                            ? this.store.publishRendered(
+                                  entryId,
+                                  source ?? segment.inner ?? segment.rendered,
+                                  binding.token,
+                              )
+                            : this.store.publishAssertions(
+                                  entryId,
+                                  sent,
+                                  binding.token,
+                                  { categories },
+                              ),
                         (error) => {
                             // The store kept the entry's previous value: the
                             // next change publishes this part in full.
@@ -6041,7 +6090,8 @@ export class EzClassifyUI {
                 ? this.store.subscribe(
                       binding.markingId,
                       (state) => {
-                          if (this.initializing) return;
+                          // A rollup verdict is never an edit to an individual part.
+                          if (this.initializing || state.aggregate) return;
                           const ids = collections.get(binding.markingId) ?? [];
                           if (ids.length !== 1) {
                               textarea.setAttribute(

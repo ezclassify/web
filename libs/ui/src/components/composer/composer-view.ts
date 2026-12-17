@@ -148,7 +148,7 @@ export interface ComposerViewOptions {
     /** The input itself is a complete marking, including when initially empty. */
     readonly correctPastedMarking?: boolean;
     /** The draft text changed; the field mirrors it (height, width, paint). */
-    readonly onDraft?: (text: string) => void;
+    readonly onDraft?: (text: string, spellingEdit: boolean) => void;
     /**
      * Whether a node focus moves to is the field's own chrome (its favorites
      * button, say). Focus there keeps the edit open until it leaves the chrome,
@@ -452,7 +452,9 @@ export class ComposerView {
         this.wireInput(this.sheetInput);
         this.wireSurface();
         this.applyComboboxAttrs(options.input);
-        this.unsubscribe = this.controller.subscribe((s) => this.paint(s));
+        this.unsubscribe = this.controller.subscribe((s, spellingEdit) =>
+            this.paint(s, spellingEdit),
+        );
         this.paint(this.controller.snapshot());
     }
 
@@ -1302,7 +1304,7 @@ export class ComposerView {
         input.setAttribute('aria-keyshortcuts', 'Alt+ArrowUp Alt+ArrowDown');
     }
 
-    private paint(s: ComposerSnapshot): void {
+    private paint(s: ComposerSnapshot, spellingEdit = false): void {
         if (this.destroyed) return;
         const input = this.opts.input;
         // Mirror the draft into whichever input is not being typed in.
@@ -1316,7 +1318,7 @@ export class ComposerView {
             active.value = s.text;
             active.setSelectionRange(s.caret, s.caret);
         }
-        this.opts.onDraft?.(s.text);
+        this.opts.onDraft?.(s.text, spellingEdit);
 
         const label = this.opts.label();
         this.sheetTitle = label.text;

@@ -6398,7 +6398,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "c17f284e13e1f75fa415968614bd279f8d05cb22e3ad79f9bec0df0070534b3a": {
+        "c4391b5ab002eaa6169bc44341f6f6688424e3e2a964bcd309816612ecac0815": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -6511,6 +6511,13 @@
                             "rendered": "P"
                         }
                     ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "short",
+                        "status": "complete",
+                        "surface": "marking",
+                        "unmatched": []
+                    },
                     "rendered": "P//FINANCIAL",
                     "renders": {},
                     "valid": false,

@@ -17384,6 +17384,138 @@
             "method": "POST",
             "statusCode": 200
         },
+        "eec6eb869d86414612848ad7e2083118e90df68e3936d17e8fdb6fce0812d779": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owner_shorthand",
+                            "conceptId": "JOINT-AS-WHOLE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" },
+                            { "categoryId": "handling", "conceptId": "SHARE" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_shorthand",
+                                "conceptId": "JOINT-AS-WHOLE"
+                            }
+                        ],
+                        "unrepresentable": [
+                            {
+                                "conceptId": "HIGH",
+                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                "reason": "ambiguous-identity"
+                            },
+                            {
+                                "conceptId": "SHARE",
+                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                "reason": "ambiguous-identity"
+                            }
+                        ]
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "partners",
+                            "constraintId": "share-names-partners",
+                            "message": "Name the partners in this part or in its whole."
+                        },
+                        {
+                            "categoryId": "owners",
+                            "constraintId": "joint-names-owners",
+                            "message": "Name the joint owners in this part or in its whole."
+                        },
+                        {
+                            "affectedConcepts": ["SHARE"],
+                            "categoryId": "handling",
+                            "constraintId": "_stand_in_requires_whole",
+                            "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "affectedConcepts": ["JOINT-AS-WHOLE"],
+                            "categoryId": "owner_shorthand",
+                            "constraintId": "_stand_in_requires_whole",
+                            "message": "JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "constraintId": "_invalid_render",
+                            "message": "`banner` could not write `HIGH` (ambiguous-identity): this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "HIGH" }
+                            ],
+                            "message": "Remove SHARE and remove JOINT.",
+                            "removes": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "rendered": "HIGH"
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion_joint",
+                        "status": "complete",
+                        "surface": "classification",
+                        "unmatched": []
+                    },
+                    "rendered": "[unrepresentable:ambiguous-identity]",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "f119505fcd950cede2f2caf0a710881b7af06524d5b0d492fc93dc8ce1febd03": {
             "body": {
                 "resolution": {

@@ -2578,11 +2578,15 @@ describe('MarkingField', () => {
         typeText(input, 'SECRET//ORCO');
         typeText(input, 'SECRET');
         typeText(input, 'SECRET//NOFORN/');
-        await wait(150);
-
-        expect(rowFor('NOFORN')?.getAttribute('aria-selected')).toBe('true');
-        expect(rowFor('ORCON')?.getAttribute('aria-selected')).toBe('false');
-        expect(resultValue()).toBe('SECRET//NOFORN');
+        await vi.waitFor(() => {
+            expect(rowFor('NOFORN')?.getAttribute('aria-selected')).toBe(
+                'true',
+            );
+            expect(rowFor('ORCON')?.getAttribute('aria-selected')).toBe(
+                'false',
+            );
+            expect(resultValue()).toBe('SECRET//NOFORN');
+        });
         // Still uncommitted: the stored value is the mounted marking.
         expect(
             field
@@ -2838,11 +2842,16 @@ async function mountWithFavorites(
     forms: EzClassifyUI;
 }> {
     root.innerHTML = `<textarea id="mf-fav" data-ezclassify-controller="marking">${initialValue}</textarea>`;
+    const ready = new Promise<void>((resolve) =>
+        root.addEventListener('ezclassify:ready', () => resolve(), {
+            once: true,
+        }),
+    );
     const forms = new EzClassifyUI(asContext(await createTestContext()), {
         root,
         favorites,
     });
-    await wait();
+    await ready;
     const input = document.getElementById('mf-fav') as HTMLTextAreaElement;
     const field = forms.components.get(input) as MarkingField;
     expect(field).toBeInstanceOf(MarkingField);

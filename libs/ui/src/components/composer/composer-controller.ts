@@ -402,7 +402,7 @@ export interface ComposerOptions {
     readonly emptyCommitProblem?: string;
 }
 
-type Listener = (snapshot: ComposerSnapshot) => void;
+type Listener = (snapshot: ComposerSnapshot, spellingEdit: boolean) => void;
 
 interface RowLookup {
     categories: readonly ComposerCategory[];
@@ -677,7 +677,7 @@ export class ComposerController {
         return this.snapshotCache;
     }
 
-    private emit(active?: Suggestion): void {
+    private emit(active?: Suggestion, spellingEdit = false): void {
         this.snapshotCache = null;
         let snap = this.snapshot();
         if (active) {
@@ -690,7 +690,7 @@ export class ComposerController {
             snap = { ...snap, activeIndex: this.activeIndex };
             this.snapshotCache = snap;
         }
-        for (const listener of this.listeners) listener(snap);
+        for (const listener of this.listeners) listener(snap, spellingEdit);
     }
 
     // --- Lifecycle ---------------------------------------------------------
@@ -916,6 +916,7 @@ export class ComposerController {
                 this.undoneReentry = false;
             }
         }
+        const undoingCorrection = edit === 'undo' && this.canUndoSpelling();
         if (textChanged) {
             this.actionSeq++;
             this.pasteUndo = undefined;
@@ -952,7 +953,7 @@ export class ComposerController {
         }
         // The read starts first so the snapshot already says it is in flight.
         const run = this.read(edit === 'paste');
-        this.emit();
+        this.emit(undefined, undoingCorrection);
         return run;
     }
 
@@ -1027,6 +1028,11 @@ export class ComposerController {
 
     private pasteUndo?: { original: string; key: string };
 
+    /** An automatic edit can restore the baseline and still have its own undo. */
+    canUndoSpelling(): boolean {
+        return this.pasteUndo?.key === this.readKey();
+    }
+
     /** Undo the last automatic edit while its draft is still current. */
     undoSpelling(): boolean {
         if (this.pasteUndo?.key !== this.readKey()) return false;
@@ -1095,7 +1101,7 @@ export class ComposerController {
             this.failedKey = null;
             this.refreshGated();
             this.arm();
-            this.emit();
+            this.emit(undefined, correction !== undefined);
             if (correction) this.announceText(correction);
             else this.announceReading();
             void this.refreshOffered();
@@ -2167,6 +2173,7 @@ export class ComposerController {
     private async commitNow(): Promise<CommitOutcome> {
         await this.settle();
         if (!this.isDirty()) {
+            this.pasteUndo = undefined;
             // The user typed or pasted the committed value over itself: the
             // same text, stated anew. Nothing is stored; the field starts its
             // record of how the value came about over.

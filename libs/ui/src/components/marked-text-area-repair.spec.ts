@@ -703,6 +703,63 @@ describe('MarkedTextArea repair rendering', () => {
         expect(mta.getSegments()[0]?.valid).toBe(false);
     });
 
+    it('repairs only the captured text in a nondefault wrapper', async () => {
+        const fix = {
+            message: 'Insert separator.',
+            rendered: 'A/B',
+            keeps: [],
+            removes: [],
+            adds: [{ categoryId: 'type', conceptId: 'B' }],
+        };
+        const read = (inner: string) => ({
+            assertions: [
+                {
+                    categoryId: 'type',
+                    conceptId: 'A',
+                    confidence: 'certain',
+                    source: 'parse',
+                },
+            ],
+            rendered: 'A',
+            valid: false,
+            errors: [{ constraintId: 'missing', message: fix.message }],
+            warnings: [],
+            appliedFixes: [],
+            assessment: NO_LOSS,
+            proposedFixes: [fix],
+            recognition: { status: 'partial', unmatched: [inner] },
+        });
+        const engine = createMockEngine({
+            process: read,
+            scan: (text: string) =>
+                scanned(
+                    Array.from(text.matchAll(/\[([^\]]+)\]/g), (m) => ({
+                        start: m.index,
+                        end: m.index! + m[0].length,
+                        marking: m[0],
+                        wrapped: true,
+                        inner: m[1],
+                        result: read(m[1]),
+                        proposedFixes: [fix],
+                    })),
+                ),
+        });
+        const textarea = document.createElement('textarea');
+        textarea.value = '[AB] Body.';
+        container.appendChild(textarea);
+        const field = new MarkedTextArea();
+        try {
+            await field.init(container, toCtx(engine));
+            const button = openFieldTools(
+                container,
+            )!.querySelector<HTMLButtonElement>('.ez-validation-errors__fix')!;
+            button.click();
+            expect(textarea.value).toBe('[A/B] Body.');
+        } finally {
+            field.destroy();
+        }
+    });
+
     it('shows a full shared tooltip for a genuinely invalid marking', async () => {
         const message =
             'Release list cannot include a country excluded by the display-only list';

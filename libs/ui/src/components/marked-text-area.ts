@@ -88,6 +88,21 @@ import {
     paragraphNumber,
 } from './marked-text-area-logic';
 
+/**
+ * Only a unique capture identifies the inner range without guessing the
+ * wrapper.
+ */
+function hasCapture(
+    segment: MarkedSegment,
+): segment is MarkedSegment & { inner: string } {
+    const { marking, inner } = segment;
+    return (
+        !!inner &&
+        marking.includes(inner) &&
+        marking.indexOf(inner) === marking.lastIndexOf(inner)
+    );
+}
+
 interface PendingMarkReading {
     start: number;
     marking: string;
@@ -184,6 +199,7 @@ function unreadSegments(
                 end: mark.end,
                 marking: mark.text,
                 inner: mark.inner,
+                sourceUnresolved: true,
                 assertions: [],
                 rendered: '',
                 text: '',
@@ -194,15 +210,7 @@ function unreadSegments(
                 validationErrors: [],
                 repaired: false,
             };
-            // Replace only the captured text. If the same text also occurs
-            // in the wrapper, its range cannot be inferred safely.
-            if (
-                mark.proposedFixes?.length &&
-                mark.inner &&
-                mark.text.indexOf(mark.inner) >= 0 &&
-                mark.text.indexOf(mark.inner) ===
-                    mark.text.lastIndexOf(mark.inner)
-            )
+            if (mark.proposedFixes?.length)
                 proposals?.set(segment, mark.proposedFixes);
             return segment;
         });
@@ -1208,7 +1216,6 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                         previous?.sourceUnresolved &&
                         !previous.readFailure &&
                         previous.marking === marking &&
-                        state.valid &&
                         !state.stale
                     )
                         return moveSource(previous, span.start, span.end);
@@ -1223,6 +1230,10 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                     const segment: MarkedSegment = {
                         ...span,
                         marking,
+                        inner:
+                            previous?.marking === marking
+                                ? previous.inner
+                                : undefined,
                         assertions: state.assertions.map((a) => ({ ...a })),
                         rendered: state.rendered,
                         assessment: state.assessment,
@@ -2008,7 +2019,9 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 if (!segment.errors.length && !segment.warnings?.length)
                     return [];
                 const proposals =
-                    this.scanComplete && !segment.readFailure
+                    this.scanComplete &&
+                    !segment.readFailure &&
+                    hasCapture(segment)
                         ? (this.proposedFixesBySegment.get(segment) ?? [])
                         : [];
                 const fixes = segment.errors.length
@@ -2069,6 +2082,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             this.nativeTextarea.readOnly ||
             text !== this.lastSegmentedText ||
             !this.segments.includes(segment) ||
+            !hasCapture(segment) ||
             !this.proposedFixesBySegment.get(segment)?.includes(fix) ||
             text.slice(segment.start, segment.end) !== segment.marking ||
             !fix.rendered.trim() ||
@@ -2076,10 +2090,10 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         )
             return;
 
-        const marking =
-            !segment.entryId && segment.inner
-                ? segment.marking.replace(segment.inner, () => fix.rendered)
-                : this.wrapRendered(fix.rendered).trimEnd();
+        const marking = segment.marking.replace(
+            segment.inner,
+            () => fix.rendered,
+        );
         this.setHostValue(
             text.slice(0, segment.start) + marking + text.slice(segment.end),
         );
@@ -2120,9 +2134,17 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
      */
     private reportScanCompleteness(): void {
         this.updateUnverifiedState();
-        if (this.scanComplete === this.reportedScanComplete) return;
-        this.reportedScanComplete = this.scanComplete;
-        this.options.onScanCompleteness?.(this.scanComplete);
+        // A complete traversal can still leave part of a marking unread.
+        // Rollups of the recognized assertions must then remain provisional.
+        const complete =
+            this.tornDown ||
+            (this.scanComplete &&
+                !this.segments.some(
+                    (part) => part.sourceUnresolved && !part.valid,
+                ));
+        if (complete === this.reportedScanComplete) return;
+        this.reportedScanComplete = complete;
+        this.options.onScanCompleteness?.(complete);
     }
 
     /** The not-shared cause changed: derive the field's check state again. */
@@ -2151,7 +2173,8 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         const message = said.length
             ? said.join(' ')
             : this.scanComplete
-              ? null
+              ? (this.segments.find((s) => s.sourceUnresolved && !s.valid)
+                    ?.errors[0] ?? null)
               : t('mark.scanIncomplete');
         if (message === this.scanValidity) return;
         this.showScanNotice(message);
