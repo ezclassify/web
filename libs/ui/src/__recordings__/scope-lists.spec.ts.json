@@ -221,6 +221,67 @@
             "method": "POST",
             "statusCode": 200
         },
+        "0b4a4e6253a5d18c616f9954726bbba0c4c2097a4e0856f9007e68acd865a9ad": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "keep",
+                            "conceptId": "KEEP_7Y",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [
+                            { "categoryId": "keep", "conceptId": "KEEP_7Y" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CONFIDENTIAL",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "e880248a46af81d6963ddcfd725663b70a1a05120391bbc80e776cae566184a4",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "15d1b7a904b0703a71ffb800477db8eb879ea65b97857795b3e85de22f24e8cf": {
             "body": [
                 { "id": "sensitivity", "label": "Sensitivity" },
@@ -289,6 +350,83 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "c5e12332669cf00bd6d179a1e51c95d7eef7239afe41c83cc54286a95b5af597",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1a1c31a323b7664449e0db2e3b32466fa5f8381536ad00231facae8c951a4c3d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "two-scope-flow",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "two-scope-flow",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "conceptId": "EXEMPT",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            },
+                            {
+                                "categoryId": "release_type",
+                                "conceptId": "EXEMPT"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "exempt_code",
+                            "constraintId": "exempt-needs-code",
+                            "message": "An exemption names its exemption code."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "87ad37151c50113dc2b0b48b2b146f2d66412db3ca670de0a1c886b1dde55801",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -885,56 +1023,6 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "c5e12332669cf00bd6d179a1e51c95d7eef7239afe41c83cc54286a95b5af597",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "5c62837553bc7e494e035d7fa793ef647c62ffbd1304cac58c24bb108bc08423": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "LOW",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "87ad37151c50113dc2b0b48b2b146f2d66412db3ca670de0a1c886b1dde55801",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1753,6 +1841,87 @@
             "method": "GET",
             "statusCode": 200
         },
+        "9d493b7359bdce241ac0e4cd475770d58d3d9ba82a6c54358105f12d572a5470": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "two-scope-flow",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "two-scope-flow",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "source_type",
+                            "conceptId": "MANY_SOURCES",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "conceptId": "NEVER",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            },
+                            {
+                                "categoryId": "source_type",
+                                "conceptId": "MANY_SOURCES"
+                            },
+                            {
+                                "categoryId": "release_type",
+                                "conceptId": "NEVER"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "87ad37151c50113dc2b0b48b2b146f2d66412db3ca670de0a1c886b1dde55801",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "9d5820b3bdf8e99dbb58b94f3c2384d0308d04a2976fa232d48827a1c735ca96": {
             "body": {
                 "resolution": {
@@ -2302,6 +2471,87 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "c5e12332669cf00bd6d179a1e51c95d7eef7239afe41c83cc54286a95b5af597",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "be04847c88b032ba263589acc0e93f3b4b6fdc3d273a6e13e9e6e7500aa2d0c6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "two-scope-flow",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "two-scope-flow",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "source_type",
+                            "conceptId": "MANY_SOURCES",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "conceptId": "NEVER",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            },
+                            {
+                                "categoryId": "source_type",
+                                "conceptId": "MANY_SOURCES"
+                            },
+                            {
+                                "categoryId": "release_type",
+                                "conceptId": "NEVER"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "87ad37151c50113dc2b0b48b2b146f2d66412db3ca670de0a1c886b1dde55801",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3123,17 +3373,17 @@
             "method": "POST",
             "statusCode": 200
         },
-        "fa0f21ca02f7af65f8cffa35845e1ed63f9423fbe907e4997b64228908ccf404": {
+        "fc87b2a57c32080a301454a9e3733dfc1c6f1e0ee60d145c9f9460dbf20c1009": {
             "body": {
                 "resolution": {
                     "artifacts": [
                         {
-                            "id": "surfaces",
+                            "id": "two-scope-flow",
                             "kind": "scheme",
                             "version": "1.0.0"
                         }
                     ],
-                    "contextId": "surfaces",
+                    "contextId": "two-scope-flow",
                     "requestedVersion": "0.0.0",
                     "resolvedVersion": "1.0.0"
                 },
@@ -3142,7 +3392,19 @@
                     "assertions": [
                         {
                             "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "conceptId": "NEVER",
                             "confidence": "certain",
                             "source": "user"
                         }
@@ -3151,26 +3413,32 @@
                         "collapsed": [],
                         "conflicts": [],
                         "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [
                             {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            },
+                            {
+                                "categoryId": "release_type",
+                                "conceptId": "NEVER"
                             }
                         ],
-                        "omitted": [],
                         "unrepresentable": []
                     },
                     "errors": [],
                     "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "CONFIDENTIAL",
+                    "rendered": "HIGH",
                     "renders": {},
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e880248a46af81d6963ddcfd725663b70a1a05120391bbc80e776cae566184a4",
+                "x-ezclassify-resolved-composition": "87ad37151c50113dc2b0b48b2b146f2d66412db3ca670de0a1c886b1dde55801",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

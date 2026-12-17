@@ -96,7 +96,6 @@ import {
  * a missing-capability fallback.
  */
 interface ScopeIndex {
-    judgeTogether: boolean;
     defaultScope: string | undefined;
     byCategory: Map<string, string>;
 }
@@ -179,36 +178,6 @@ function aggregateDigest(aggregate: EzClassifyAggregate): string {
 
 function isEmptyState(state: EzClassifyState): boolean {
     return state.rendered === '' && state.assertions.length === 0;
-}
-
-/**
- * Split assertions into the default-scope set (safe to carry in the banner
- * projection) and the alternate-scope set (carried into committed state
- * untouched).
- *
- * @param assertions - The incoming assertions to route.
- * @param index - Resolved scope routing.
- * @returns The two disjoint assertion lists.
- */
-function partitionByScope(
-    assertions: Assertion[],
-    index: ScopeIndex,
-): { defaultScopeAssertions: Assertion[]; scopedAssertions: Assertion[] } {
-    const defaultScopeAssertions: Assertion[] = [];
-    const scopedAssertions: Assertion[] = [];
-    for (const a of assertions) {
-        const scope = index.byCategory.get(a.categoryId);
-        // A category with no explicit scope, or one whose scope is the default
-        // scope, is default-scope. An unknown category (not in the scheme) is
-        // treated as default-scope so an out-of-scheme assertion still renders
-        // rather than being silently withheld from the banner round-trip.
-        if (scope === undefined || scope === index.defaultScope) {
-            defaultScopeAssertions.push(a);
-        } else {
-            scopedAssertions.push(a);
-        }
-    }
-    return { defaultScopeAssertions, scopedAssertions };
 }
 
 /**
@@ -926,15 +895,8 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     }
 
     /**
-     * Publish an edit from the rendered side. A rendered banner string is, by
-     * definition, **default-scope input**: a banner render format excludes
-     * alternate-scope categories, so a string can only ever express the default
-     * scope. The string therefore replaces the marking's default scope, and
-     * earlier edits to default-scope categories with it; the alternate scope
-     * (an authority block, a decommissioning block, …) is **preserved**.
-     * Without that carry-through, editing the banner text would silently drop
-     * the marking's authority-scope assertions, the same render-as-transport
-     * loss `publishAssertions` guards against.
+     * Replace the default scope with the author's text. Retain other scopes as
+     * structured facts and let the engine judge the complete marking.
      *
      * An empty string clears the marking entirely (default and alternate
      * scope).
@@ -1007,8 +969,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * held assertions; the text must be corrected through a rendered publish
      * first. A fully read text that breaks a rule takes category edits.
      *
-     * Capture values travel on the assertions, and alternate-scope categories
-     * bypass the engine as always (see `readAssertions`).
+     * Capture values and every scope travel on the assertions.
      *
      * @returns Resolves once this publish has settled. A publish superseded by
      *   a newer change to the same marking, or cut short by {@link destroy},
@@ -1379,8 +1340,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 if (this.isNewest(id, publish.sequence)) {
                     if (
                         !scoped.length &&
-                        state.recognition?.status === 'complete' &&
-                        this.resolveScopeIndex(id).judgeTogether
+                        state.recognition?.status === 'complete'
                     ) {
                         layer.embedded = state.assertions.filter(
                             (a) => !this.isDefaultScope(id, a.categoryId),
@@ -1410,8 +1370,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 trigger.source &&
                 !state.valid &&
                 (composition.kind === 'text' ||
-                    composition.kind === 'assertions') &&
-                this.resolveScopeIndex(id).judgeTogether
+                    composition.kind === 'assertions')
             ) {
                 const cleared = await awaitRead(
                     this.clearClosedFields(id, composition, state, publish),
@@ -1516,7 +1475,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             return;
         const previous = this.get(id).assertions;
         const changed = changedCategories(previous, state.assertions);
-        if (![...changed].some((c) => this.isDefaultScope(id, c))) return;
+        if (!changed.size) return;
         const rejected = new Set(
             state.errors.flatMap((e) => e.affectedConcepts ?? []),
         );
@@ -1526,7 +1485,8 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                     (a) =>
                         rejected.has(a.conceptId) &&
                         !changed.has(a.categoryId) &&
-                        !this.isDefaultScope(id, a.categoryId) &&
+                        (composition.kind === 'assertions' ||
+                            !this.isDefaultScope(id, a.categoryId)) &&
                         !takenFromWhole(a),
                 )
                 .map((a) => a.categoryId),
@@ -1579,19 +1539,11 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return undefined;
     }
 
-    /**
-     * Rewrite each edited default-scope category from what the engine committed
-     * for it, so a repair the engine made to an edit (dropping a value the
-     * rules do not allow) is what the next composition sends, not the value it
-     * repaired. Alternate-scope categories never reach the engine, so there is
-     * no repair to keep, and an engine that fills defaults would otherwise add
-     * one more to the edit on every commit.
-     */
+    /** Carry each settled edit forward so a later edit cannot undo a repair. */
     private keepRepairs(id: string, state: EzClassifyState): void {
         const edits = this.layers.get(id)?.edits;
         if (!edits || edits.categories.size === 0) return;
         for (const categoryId of edits.categories.keys()) {
-            if (!this.isDefaultScope(id, categoryId)) continue;
             edits.categories.set(
                 categoryId,
                 state.assertions.filter((a) => a.categoryId === categoryId),
@@ -1711,10 +1663,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return scope === undefined || scope === index.defaultScope;
     }
 
-    /**
-     * Judge text together with retained surfaces for a cross-surface scheme.
-     * Otherwise carry the alternate facts around the default-scope read.
-     */
+    /** Judge text together with the fields retained across the edit. */
     private readRendered(
         id: string,
         rendered: string,
@@ -1723,10 +1672,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     ): MarkingRead {
         const whole = this.wholeContextOf(id);
         const { engine } = this.bucketOf(id);
-        const together = this.resolveScopeIndex(id).judgeTogether;
         const processText = (text: string) =>
             engine.process(text, {
-                ...(together && scoped.length ? { assertions: scoped } : {}),
+                ...(scoped.length ? { assertions: scoped } : {}),
                 outputFormat: this.formatFor(id),
                 ...this.outputsFor(id),
                 ...(whole ? { context: whole } : {}),
@@ -1768,43 +1716,17 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                         defaultScope,
                     );
                 }
-                if (together) return read;
-                if (
-                    defaultScope.length !== read.assertions.length ||
-                    scoped.length > 0
-                )
-                    read.assertions = [...defaultScope, ...scoped];
                 return read;
             },
         };
     }
 
-    /**
-     * Start the engine read of an assertion set.
-     *
-     * The default-scope subset goes to the engine as a STRUCTURED assertion
-     * array; never a rendered string. `engine.process(assertions[])` applies
-     * the same repair and inference a render→process round trip would (and the
-     * result still carries the banner `rendered` string, computed by the
-     * engine), but because nothing ever flattens to a string, capture-value
-     * free text on a default-scope assertion (`value: '20301231'`) survives; a
-     * banner render emits only concept labels and would drop it. Core pins the
-     * semantic equivalence of the string vs assertion-array input in its
-     * lossless-transport tests.
-     *
-     * When the scheme judges categories across surfaces, send all held facts.
-     * Otherwise preserve alternate fields outside the banner round trip.
-     */
+    /** Send every scope as facts so the engine can check their relationships. */
     private readAssertions(
         id: string,
-        intended: Assertion[],
+        submitted: Assertion[],
         publish: PublishTicket,
     ): MarkingRead {
-        const index = this.resolveScopeIndex(id);
-        const { defaultScopeAssertions: submitted, scopedAssertions } =
-            index.judgeTogether
-                ? { defaultScopeAssertions: intended, scopedAssertions: [] }
-                : partitionByScope(intended, index);
         // A part's values taken from its whole are not sent back: the engine
         // takes them again from the whole as it stands now.
         const whole = this.wholeContextOf(id);
@@ -1837,15 +1759,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                         submitted,
                     );
                 }
-                return scopedAssertions.length > 0
-                    ? {
-                          ...state,
-                          assertions: [
-                              ...state.assertions,
-                              ...scopedAssertions,
-                          ],
-                      }
-                    : state;
+                return state;
             },
         };
     }
@@ -2453,11 +2367,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             // exact non-default scope id is retained so consumers can read it.
             byCategory.set(c.id, c.scopes[0]);
         }
-        const judgeTogether =
-            byCategory.size > 0 &&
-            !!bucket.engine.getScheme?.()?.markingRequirements?.wholeCategories
-                ?.length;
-        bucket.scopeIndex = { defaultScope, byCategory, judgeTogether };
+        bucket.scopeIndex = { defaultScope, byCategory };
         return bucket.scopeIndex;
     }
 

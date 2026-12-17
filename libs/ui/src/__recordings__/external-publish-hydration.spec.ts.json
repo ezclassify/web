@@ -2,500 +2,6 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0cbdc6de5d88ebd322a2772401b643662561c6ada4337a72b9afe01ce28daa49": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "artifact",
-                            "conceptId": "ANSWER_KEY",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "artifact",
-                            "conceptId": "TEST",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "marked_by",
-                            "conceptId": "MARKED_BY_TEXT",
-                            "confidence": "certain",
-                            "source": "user",
-                            "value": "M. Chen, Review Board Secretariat"
-                        },
-                        {
-                            "categoryId": "comes_from",
-                            "conceptId": "NEW_ITEM",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#ff8c00",
-                        "text": "#000000"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "from_school",
-                            "operation": "pipeline",
-                            "pipelineId": "school-derivation",
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
-                            "step": 2
-                        },
-                        {
-                            "category": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "operation": "union",
-                            "pipelineId": "school-derivation",
-                            "reason": "Combined the concepts from all contributors before the final exclusions.",
-                            "step": 2
-                        },
-                        {
-                            "category": "level",
-                            "concepts": ["STATE_ASSESSMENT_STAFF"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "category": "artifact",
-                            "concepts": ["ANSWER_KEY", "TEST"],
-                            "operation": "union",
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "category": "marked_by",
-                            "concepts": ["MARKED_BY_TEXT"],
-                            "operation": "union",
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "category": "comes_from",
-                            "concepts": ["NEW_ITEM"],
-                            "operation": "first",
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        },
-                        {
-                            "category": "filing_status",
-                            "concepts": ["FILED"],
-                            "operation": "first",
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [
-                        {
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "conceptName": "State Assessment Staff",
-                            "required": true,
-                            "text": "Record access according to the state assessment program’s procedures.",
-                            "type": "admonition"
-                        }
-                    ],
-                    "proposedFixes": [],
-                    "rendered": "STATE ASSESSMENT STAFF//ANSWER KEY/TEST",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "15633cf25c33e40ee144184d5a64cdc9bd09608a8dd42e090463a571d08c280d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "artifact",
-                            "conceptId": "ANSWER_KEY",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "artifact",
-                            "conceptId": "TEST",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "marked_by",
-                            "conceptId": "MARKED_BY_TEXT",
-                            "confidence": "certain",
-                            "source": "user",
-                            "value": "M. Chen, Review Board Secretariat"
-                        },
-                        {
-                            "categoryId": "comes_from",
-                            "conceptId": "NEW_ITEM",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STATE_ASSESSMENT_STAFF"
-                            },
-                            {
-                                "categoryId": "artifact",
-                                "conceptId": "ANSWER_KEY"
-                            },
-                            { "categoryId": "artifact", "conceptId": "TEST" }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "marked_by",
-                                "conceptId": "MARKED_BY_TEXT",
-                                "value": "M. Chen, Review Board Secretariat"
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "NEW_ITEM"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#ff8c00",
-                        "text": "#000000"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [
-                        {
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "conceptName": "State Assessment Staff",
-                            "required": true,
-                            "text": "Record access according to the state assessment program’s procedures.",
-                            "type": "admonition"
-                        }
-                    ],
-                    "proposedFixes": [],
-                    "rendered": "STATE ASSESSMENT STAFF//ANSWER KEY/TEST",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "comes_from": { "suggestions": [], "warnings": [] },
-                        "filing_status": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "filing_status",
-                                    "conceptId": "FILED",
-                                    "description": "Filed",
-                                    "group": "Filing",
-                                    "label": "FILED",
-                                    "name": "Filed",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "FILED",
-                                        "short": "FILED"
-                                    }
-                                },
-                                {
-                                    "categoryId": "filing_status",
-                                    "conceptId": "NOT_FILED",
-                                    "description": "Not Filed",
-                                    "group": "Filing",
-                                    "label": "NOT FILED",
-                                    "name": "Not Filed",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "NOT FILED",
-                                        "short": "NOT FILED"
-                                    }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "from_school": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "HILLTOP",
-                                    "description": "Hilltop",
-                                    "group": "From School",
-                                    "label": "HILLTOP",
-                                    "name": "Hilltop",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "HILLTOP",
-                                        "long": "HILLTOP",
-                                        "short": "HILL"
-                                    }
-                                },
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "LINCOLN",
-                                    "description": "Lincoln",
-                                    "group": "From School",
-                                    "label": "LINCOLN",
-                                    "name": "Lincoln",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "LINCOLN",
-                                        "long": "LINCOLN",
-                                        "short": "LIN"
-                                    }
-                                },
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "OAKWOOD",
-                                    "description": "Oakwood",
-                                    "group": "From School",
-                                    "label": "OAKWOOD",
-                                    "name": "Oakwood",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "OAKWOOD",
-                                        "long": "OAKWOOD",
-                                        "short": "OAK"
-                                    }
-                                },
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "OUR_SCHOOL",
-                                    "description": "Our School",
-                                    "group": "From School",
-                                    "label": "OUR SCHOOL",
-                                    "name": "Our School",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "OUR SCHOOL",
-                                        "long": "OUR SCHOOL",
-                                        "short": "OURS"
-                                    }
-                                },
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "RIVERSIDE",
-                                    "description": "Riverside",
-                                    "group": "From School",
-                                    "label": "RIVERSIDE",
-                                    "name": "Riverside",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "RIVERSIDE",
-                                        "long": "RIVERSIDE",
-                                        "short": "RIV"
-                                    }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "STUDENTS",
-                                    "description": "Students",
-                                    "group": "Minimum audience level",
-                                    "label": "STUDENTS",
-                                    "name": "Students",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "STUDENTS",
-                                        "long": "STUDENTS",
-                                        "short": "ST"
-                                    }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "SCHOOL_STAFF",
-                                    "description": "School Staff",
-                                    "group": "Minimum audience level",
-                                    "label": "SCHOOL STAFF",
-                                    "name": "School Staff",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "SCHOOL STAFF",
-                                        "long": "SCHOOL STAFF",
-                                        "short": "SS"
-                                    }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "DISTRICT_COORDINATORS",
-                                    "description": "District Coordinators",
-                                    "group": "Minimum audience level",
-                                    "label": "DISTRICT COORDINATORS",
-                                    "name": "District Coordinators",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "DISTRICT COORDINATORS",
-                                        "long": "DISTRICT COORDINATORS",
-                                        "short": "DC"
-                                    }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "STATE_ASSESSMENT_STAFF",
-                                    "description": "State Assessment Staff",
-                                    "group": "Minimum audience level",
-                                    "label": "STATE ASSESSMENT STAFF",
-                                    "name": "State Assessment Staff",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "STATE ASSESSMENT STAFF",
-                                        "long": "STATE ASSESSMENT STAFF",
-                                        "short": "SA"
-                                    }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "marked_by": { "suggestions": [], "warnings": [] },
-                        "open_up": { "suggestions": [], "warnings": [] },
-                        "status": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "status",
-                                    "conceptId": "FINAL",
-                                    "description": "Final",
-                                    "group": "Release Status",
-                                    "label": "FINAL",
-                                    "name": "Final",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "FINAL",
-                                        "long": "FINAL",
-                                        "short": "FINAL"
-                                    }
-                                },
-                                {
-                                    "categoryId": "status",
-                                    "conceptId": "DRAFT",
-                                    "description": "Draft",
-                                    "group": "Release Status",
-                                    "label": "DRAFT",
-                                    "name": "Draft",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "DRAFT",
-                                        "long": "DRAFT",
-                                        "short": "DRAFT"
-                                    }
-                                },
-                                {
-                                    "categoryId": "status",
-                                    "conceptId": "PRE_RELEASE",
-                                    "description": "Pre-release",
-                                    "group": "Release Status",
-                                    "label": "PRE-RELEASE",
-                                    "name": "Pre-release",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "PRE-RELEASE",
-                                        "long": "PRE-RELEASE",
-                                        "short": "PRE"
-                                    }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "then_do": { "suggestions": [], "warnings": [] }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "17cf29512d59d27257022c9986095a8a5f8ccf70a250060885a8e2994aff0537": {
             "body": {
                 "resolution": {
@@ -540,7 +46,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1c84d640a23db5d1a63b603b9d4248fb5f9d212178ec04d49ef8209b3766eb89": {
+        "1d3ff8e3b58ed02f697b0c7683d7b8e6e516f3a87c35b5eb0488cf066e70aa4e": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -554,70 +60,7 @@
                     "requestedVersion": "0.0.0",
                     "resolvedVersion": "1.0.0"
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "comes_from",
-                            "conceptId": "FROM_TEST_BANK",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "constraintId": "_required-category:level",
-                            "message": "Minimum audience level is required."
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "category": "from_school",
-                            "operation": "pipeline",
-                            "pipelineId": "school-derivation",
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
-                            "step": 2
-                        },
-                        {
-                            "category": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "operation": "union",
-                            "pipelineId": "school-derivation",
-                            "reason": "Combined the concepts from all contributors before the final exclusions.",
-                            "step": 2
-                        },
-                        {
-                            "category": "comes_from",
-                            "concepts": ["FROM_TEST_BANK"],
-                            "operation": "first",
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        },
-                        {
-                            "category": "filing_status",
-                            "concepts": ["FILED"],
-                            "operation": "first",
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "valid": false,
-                    "warnings": []
-                }
+                "result": { "artifact": { "suggestions": [], "warnings": [] } }
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
@@ -795,164 +238,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "2d7ceacce8c1c8d1b62cfe92f6cd9d3891f1e0c035d80cf6f60c4ddb4be2600d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "constraintId": "_required-category:level",
-                            "message": "Minimum audience level is required."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3551b5e971d3db406062b7c953f6c6d9c0e1a24ccb32a9251fe4bb207bf3b2d8": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "artifact": {
-                        "suggestions": [
-                            {
-                                "categoryId": "artifact",
-                                "conceptId": "AGGREGATE_RESULTS",
-                                "description": "Aggregate Results",
-                                "group": "What It Is",
-                                "label": "AGGREGATE RESULTS",
-                                "name": "Aggregate Results",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "AGGREGATE RESULTS",
-                                    "long": "AGGREGATE RESULTS",
-                                    "short": "RES-MANY"
-                                }
-                            },
-                            {
-                                "categoryId": "artifact",
-                                "conceptId": "ANSWER_KEY",
-                                "description": "Answer Key",
-                                "group": "What It Is",
-                                "label": "ANSWER KEY",
-                                "name": "Answer Key",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "ANSWER KEY",
-                                    "long": "ANSWER KEY",
-                                    "short": "KEY"
-                                }
-                            },
-                            {
-                                "categoryId": "artifact",
-                                "conceptId": "INDIVIDUAL_RESULTS",
-                                "description": "Individual Results",
-                                "group": "What It Is",
-                                "label": "INDIVIDUAL RESULTS",
-                                "name": "Individual Results",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "INDIVIDUAL RESULTS",
-                                    "long": "INDIVIDUAL RESULTS",
-                                    "short": "RES-ONE"
-                                }
-                            },
-                            {
-                                "categoryId": "artifact",
-                                "conceptId": "TEST",
-                                "description": "Test",
-                                "group": "What It Is",
-                                "label": "TEST",
-                                "name": "Test",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "TEST",
-                                    "long": "TEST",
-                                    "short": "TEST"
-                                }
-                            }
-                        ],
-                        "warnings": []
-                    }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "36cf2a461a7d9628337302f2b9a4f1d59923e0618b35c2ae84cc00a272a3b82d": {
@@ -1350,29 +635,6 @@
                     ],
                     "warnings": []
                 }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3811002b8823bdb8ecd5f3c6b15f944005a9cc505aa925d65610908ec7fd69aa": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": { "artifact": { "suggestions": [], "warnings": [] } }
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
@@ -1791,7 +1053,16 @@
             "method": "POST",
             "statusCode": 200
         },
-        "528c38ee5e0c41035899cf27d8fdf4e5bb169233f2d86e9bccca201524bf141a": {
+        "52d1889776a03fdbba99c4af2d8a130517c1ce61b559facd2a7ad31445721697": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "52f4bbdec73f9419def948015dd5aba5766d2887ad377016f4428e9c06cf3cd7": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1806,36 +1077,99 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "appliedFixes": [
+                    "appliedFixes": [],
+                    "assertions": [
                         {
-                            "action": "remove",
-                            "message": "Handed-in fact \"OUR_SCHOOL\" in category \"from_school\" under source \"default\" was not derived again and was removed.",
-                            "remove": [
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "OUR_SCHOOL"
-                                }
-                            ],
-                            "ruleId": "_not_derived_again"
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
                         },
                         {
-                            "action": "remove",
-                            "message": "Handed-in fact \"FILED\" in category \"filing_status\" under source \"default\" was not derived again and was removed.",
-                            "remove": [
-                                {
-                                    "categoryId": "filing_status",
-                                    "conceptId": "FILED"
-                                }
-                            ],
-                            "ruleId": "_not_derived_again"
+                            "categoryId": "comes_from",
+                            "conceptId": "FROM_TEST_BANK",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
                         }
                     ],
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "constraintId": "_required-category:level",
+                            "message": "Minimum audience level is required."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "comes_from",
+                            "concepts": ["FROM_TEST_BANK"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "56f755a2d4444c3b0f8a33857256ec0023fbdb5e0862f5342fb47eb05ac10091": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
                     "assertions": [
                         {
                             "categoryId": "level",
                             "conceptId": "STATE_ASSESSMENT_STAFF",
                             "confidence": "certain",
-                            "source": "user"
+                            "source": "aggregate"
                         },
                         {
                             "categoryId": "artifact",
@@ -1850,6 +1184,12 @@
                             "source": "user"
                         },
                         {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
                             "categoryId": "marked_by",
                             "conceptId": "MARKED_BY_TEXT",
                             "confidence": "certain",
@@ -1861,41 +1201,66 @@
                             "conceptId": "NEW_ITEM",
                             "confidence": "certain",
                             "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
                         }
                     ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STATE_ASSESSMENT_STAFF"
-                            },
-                            {
-                                "categoryId": "artifact",
-                                "conceptId": "ANSWER_KEY"
-                            },
-                            { "categoryId": "artifact", "conceptId": "TEST" }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "marked_by",
-                                "conceptId": "MARKED_BY_TEXT",
-                                "value": "M. Chen, Review Board Secretariat"
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "NEW_ITEM"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
                     "displayColor": {
                         "background": "#ff8c00",
                         "text": "#000000"
                     },
                     "errors": [],
-                    "inputWasValid": false,
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "artifact",
+                            "concepts": ["ANSWER_KEY", "TEST"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "marked_by",
+                            "concepts": ["MARKED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "comes_from",
+                            "concepts": ["NEW_ITEM"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -1907,133 +1272,8 @@
                     ],
                     "proposedFixes": [],
                     "rendered": "STATE ASSESSMENT STAFF//ANSWER KEY/TEST",
-                    "renders": {},
                     "valid": true,
                     "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "52d1889776a03fdbba99c4af2d8a130517c1ce61b559facd2a7ad31445721697": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "552cbfdd868e7dd65fc450ff983943d88ecc54f0544da6dc71cbb666618e0866": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "comes_from": {
-                        "suggestions": [
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "TEST_RULES",
-                                "description": "Test Rules",
-                                "group": "Comes From",
-                                "label": "TEST RULES",
-                                "name": "Test Rules",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "TEST RULES",
-                                    "short": "RULES"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "NEW_ITEM",
-                                "description": "New Item",
-                                "group": "Comes From",
-                                "label": "NEW ITEM",
-                                "name": "New Item",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "NEW ITEM",
-                                    "short": "NEW"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "FROM_TEST_BANK",
-                                "description": "From Test Bank",
-                                "group": "Comes From",
-                                "label": "FROM TEST BANK",
-                                "name": "From Test Bank",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "FROM TEST BANK",
-                                    "short": "BANK"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "FROM_LAST_YEAR",
-                                "description": "From Last Year",
-                                "group": "Comes From",
-                                "label": "FROM LAST YEAR",
-                                "name": "From Last Year",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "FROM LAST YEAR",
-                                    "short": "LAST YR"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "FROM_STATE_OFFICE",
-                                "description": "From State Office",
-                                "group": "Comes From",
-                                "label": "FROM STATE OFFICE",
-                                "name": "From State Office",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "FROM STATE OFFICE",
-                                    "short": "STATE"
-                                }
-                            }
-                        ],
-                        "warnings": []
-                    },
-                    "marked_by": {
-                        "suggestions": [
-                            {
-                                "categoryId": "marked_by",
-                                "conceptId": "MARKED_BY_TEXT",
-                                "description": "Marked By",
-                                "group": "Marked By",
-                                "label": "Name or initials (e.g., Ruiz, M.)",
-                                "name": "Marked By",
-                                "order": 0,
-                                "selected": false,
-                                "views": { "default": "{value}" }
-                            }
-                        ],
-                        "warnings": []
-                    }
                 }
             },
             "headers": {
@@ -2146,33 +1386,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "59bf34ff5a2fdcaacc5600fc4c3a797754dd26c16894724466f7951c5da7bee6": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "comes_from": { "suggestions": [], "warnings": [] },
-                    "marked_by": { "suggestions": [], "warnings": [] }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7126367565c8c669df88a55e2cb1cce2e00bcb4ffaf3ab6d143387ccb8c37f86": {
+        "5eba0180c6defaaa113a26f93e60e1b993ee6861ac25757fa37260b4b7966942": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2192,6 +1406,18 @@
                         {
                             "categoryId": "level",
                             "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "artifact",
+                            "conceptId": "ANSWER_KEY",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "artifact",
+                            "conceptId": "TEST",
                             "confidence": "certain",
                             "source": "user"
                         },
@@ -2228,7 +1454,12 @@
                             {
                                 "categoryId": "level",
                                 "conceptId": "STATE_ASSESSMENT_STAFF"
-                            }
+                            },
+                            {
+                                "categoryId": "artifact",
+                                "conceptId": "ANSWER_KEY"
+                            },
+                            { "categoryId": "artifact", "conceptId": "TEST" }
                         ],
                         "omitted": [
                             {
@@ -2267,7 +1498,132 @@
                         }
                     ],
                     "proposedFixes": [],
-                    "rendered": "STATE ASSESSMENT STAFF",
+                    "rendered": "STATE ASSESSMENT STAFF//ANSWER KEY/TEST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7bad69b7f95bf2aff80deb9c7b5f67513ccb081f6ea8aa2d891b46e9e51626e1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "artifact",
+                            "conceptId": "ANSWER_KEY",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "artifact",
+                            "conceptId": "TEST",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "marked_by",
+                            "conceptId": "MARKED_BY_TEXT",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "M. Chen, Review Board Secretariat"
+                        },
+                        {
+                            "categoryId": "comes_from",
+                            "conceptId": "NEW_ITEM",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF"
+                            },
+                            {
+                                "categoryId": "artifact",
+                                "conceptId": "ANSWER_KEY"
+                            },
+                            { "categoryId": "artifact", "conceptId": "TEST" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "marked_by",
+                                "conceptId": "MARKED_BY_TEXT",
+                                "value": "M. Chen, Review Board Secretariat"
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "rendered": "STATE ASSESSMENT STAFF//ANSWER KEY/TEST",
                     "renders": {},
                     "suggestionsFor": {
                         "comes_from": { "suggestions": [], "warnings": [] },
@@ -3107,7 +2463,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "940772a25e68293c2f1ba89822ef77d4a559dd2bbaad2c7b903ddcf02e3fa454": {
+        "829ce048487a572f7e3b6ff34fe38596709a5145b63a48482a7f889b8ce8723e": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -3122,7 +2478,30 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "appliedFixes": [],
+                    "appliedFixes": [
+                        {
+                            "action": "remove",
+                            "message": "Handed-in fact \"OUR_SCHOOL\" in category \"from_school\" under source \"default\" was not derived again and was removed.",
+                            "remove": [
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OUR_SCHOOL"
+                                }
+                            ],
+                            "ruleId": "_not_derived_again"
+                        },
+                        {
+                            "action": "remove",
+                            "message": "Handed-in fact \"FILED\" in category \"filing_status\" under source \"default\" was not derived again and was removed.",
+                            "remove": [
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "FILED"
+                                }
+                            ],
+                            "ruleId": "_not_derived_again"
+                        }
+                    ],
                     "assertions": [
                         {
                             "categoryId": "level",
@@ -3143,12 +2522,6 @@
                             "source": "user"
                         },
                         {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
                             "categoryId": "marked_by",
                             "conceptId": "MARKED_BY_TEXT",
                             "confidence": "certain",
@@ -3160,12 +2533,6 @@
                             "conceptId": "NEW_ITEM",
                             "confidence": "certain",
                             "source": "user"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
                         }
                     ],
                     "assessment": {
@@ -3184,10 +2551,6 @@
                         ],
                         "omitted": [
                             {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
                                 "categoryId": "marked_by",
                                 "conceptId": "MARKED_BY_TEXT",
                                 "value": "M. Chen, Review Board Secretariat"
@@ -3195,10 +2558,6 @@
                             {
                                 "categoryId": "comes_from",
                                 "conceptId": "NEW_ITEM"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
                             }
                         ],
                         "unrepresentable": []
@@ -3208,7 +2567,7 @@
                         "text": "#000000"
                     },
                     "errors": [],
-                    "inputWasValid": true,
+                    "inputWasValid": false,
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -3222,6 +2581,85 @@
                     "rendered": "STATE ASSESSMENT STAFF//ANSWER KEY/TEST",
                     "renders": {},
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8d8c00540f07a3712378e14439ecef89f643f300a35cbd811836f23d1a7ef125": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "comes_from",
+                            "conceptId": "FROM_TEST_BANK",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_TEST_BANK"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "constraintId": "_required-category:level",
+                            "message": "Minimum audience level is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -3274,109 +2712,6 @@
                         "unrepresentable": []
                     },
                     "result": "STATE ASSESSMENT STAFF//ANSWER KEY/TEST"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "9ac2586bdc00bc019a9fc8aa45ebafc303a4d32c327a900a8b49291f35d258ae": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "artifact",
-                            "conceptId": "ANSWER_KEY",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "artifact",
-                            "conceptId": "TEST",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STATE_ASSESSMENT_STAFF"
-                            },
-                            {
-                                "categoryId": "artifact",
-                                "conceptId": "ANSWER_KEY"
-                            },
-                            { "categoryId": "artifact", "conceptId": "TEST" }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#ff8c00",
-                        "text": "#000000"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [
-                        {
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "conceptName": "State Assessment Staff",
-                            "required": true,
-                            "text": "Record access according to the state assessment program’s procedures.",
-                            "type": "admonition"
-                        }
-                    ],
-                    "proposedFixes": [],
-                    "rendered": "STATE ASSESSMENT STAFF//ANSWER KEY/TEST",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
                 }
             },
             "headers": {
@@ -3520,7 +2855,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "aa29ddb44b5b920a0ada8b28e65f45281289262781da14f06bde53a9aaa41b53": {
+        "a651da0a5714d4947b3882c1b6afacf2e50e0a02e5117e7438ac08e47bac3c88": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -3535,7 +2870,30 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "appliedFixes": [],
+                    "appliedFixes": [
+                        {
+                            "action": "remove",
+                            "message": "Handed-in fact \"OUR_SCHOOL\" in category \"from_school\" under source \"default\" was not derived again and was removed.",
+                            "remove": [
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OUR_SCHOOL"
+                                }
+                            ],
+                            "ruleId": "_not_derived_again"
+                        },
+                        {
+                            "action": "remove",
+                            "message": "Handed-in fact \"FILED\" in category \"filing_status\" under source \"default\" was not derived again and was removed.",
+                            "remove": [
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "FILED"
+                                }
+                            ],
+                            "ruleId": "_not_derived_again"
+                        }
+                    ],
                     "assertions": [
                         {
                             "categoryId": "level",
@@ -3556,12 +2914,6 @@
                             "source": "user"
                         },
                         {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
                             "categoryId": "marked_by",
                             "conceptId": "MARKED_BY_TEXT",
                             "confidence": "certain",
@@ -3573,12 +2925,6 @@
                             "conceptId": "NEW_ITEM",
                             "confidence": "certain",
                             "source": "user"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
                         }
                     ],
                     "assessment": {
@@ -3597,10 +2943,6 @@
                         ],
                         "omitted": [
                             {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
                                 "categoryId": "marked_by",
                                 "conceptId": "MARKED_BY_TEXT",
                                 "value": "M. Chen, Review Board Secretariat"
@@ -3608,10 +2950,6 @@
                             {
                                 "categoryId": "comes_from",
                                 "conceptId": "NEW_ITEM"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
                             }
                         ],
                         "unrepresentable": []
@@ -3621,7 +2959,7 @@
                         "text": "#000000"
                     },
                     "errors": [],
-                    "inputWasValid": true,
+                    "inputWasValid": false,
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -3636,6 +2974,95 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b85e24ebf41f60725c6620831e9d10dfd3b6ab49b1e30113a09a7df486fc09a2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "artifact": {
+                        "suggestions": [
+                            {
+                                "categoryId": "artifact",
+                                "conceptId": "AGGREGATE_RESULTS",
+                                "description": "Aggregate Results",
+                                "group": "What It Is",
+                                "label": "AGGREGATE RESULTS",
+                                "name": "Aggregate Results",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "AGGREGATE RESULTS",
+                                    "long": "AGGREGATE RESULTS",
+                                    "short": "RES-MANY"
+                                }
+                            },
+                            {
+                                "categoryId": "artifact",
+                                "conceptId": "ANSWER_KEY",
+                                "description": "Answer Key",
+                                "group": "What It Is",
+                                "label": "ANSWER KEY",
+                                "name": "Answer Key",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "ANSWER KEY",
+                                    "long": "ANSWER KEY",
+                                    "short": "KEY"
+                                }
+                            },
+                            {
+                                "categoryId": "artifact",
+                                "conceptId": "INDIVIDUAL_RESULTS",
+                                "description": "Individual Results",
+                                "group": "What It Is",
+                                "label": "INDIVIDUAL RESULTS",
+                                "name": "Individual Results",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "INDIVIDUAL RESULTS",
+                                    "long": "INDIVIDUAL RESULTS",
+                                    "short": "RES-ONE"
+                                }
+                            },
+                            {
+                                "categoryId": "artifact",
+                                "conceptId": "TEST",
+                                "description": "Test",
+                                "group": "What It Is",
+                                "label": "TEST",
+                                "name": "Test",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "TEST",
+                                    "long": "TEST",
+                                    "short": "TEST"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    }
                 }
             },
             "headers": {
@@ -4206,6 +3633,588 @@
             "method": "POST",
             "statusCode": 200
         },
+        "bfc46b0c91698d21cf9c79120e4a8a808ad6c23dac2af47b7da4832b49dc7936": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "artifact",
+                            "conceptId": "ANSWER_KEY",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "artifact",
+                            "conceptId": "TEST",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "marked_by",
+                            "conceptId": "MARKED_BY_TEXT",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "M. Chen, Review Board Secretariat"
+                        },
+                        {
+                            "categoryId": "comes_from",
+                            "conceptId": "NEW_ITEM",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF"
+                            },
+                            {
+                                "categoryId": "artifact",
+                                "conceptId": "ANSWER_KEY"
+                            },
+                            { "categoryId": "artifact", "conceptId": "TEST" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "marked_by",
+                                "conceptId": "MARKED_BY_TEXT",
+                                "value": "M. Chen, Review Board Secretariat"
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "rendered": "STATE ASSESSMENT STAFF//ANSWER KEY/TEST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c67e4fb2c6bc80cfdde3b54a687073cabf1e2e84b36bfd9ecd008828f5af2d30": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "comes_from": {
+                        "suggestions": [
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "TEST_RULES",
+                                "description": "Test Rules",
+                                "group": "Comes From",
+                                "label": "TEST RULES",
+                                "name": "Test Rules",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "TEST RULES",
+                                    "short": "RULES"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM",
+                                "description": "New Item",
+                                "group": "Comes From",
+                                "label": "NEW ITEM",
+                                "name": "New Item",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "NEW ITEM",
+                                    "short": "NEW"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_TEST_BANK",
+                                "description": "From Test Bank",
+                                "group": "Comes From",
+                                "label": "FROM TEST BANK",
+                                "name": "From Test Bank",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM TEST BANK",
+                                    "short": "BANK"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_LAST_YEAR",
+                                "description": "From Last Year",
+                                "group": "Comes From",
+                                "label": "FROM LAST YEAR",
+                                "name": "From Last Year",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM LAST YEAR",
+                                    "short": "LAST YR"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_STATE_OFFICE",
+                                "description": "From State Office",
+                                "group": "Comes From",
+                                "label": "FROM STATE OFFICE",
+                                "name": "From State Office",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM STATE OFFICE",
+                                    "short": "STATE"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    },
+                    "marked_by": {
+                        "suggestions": [
+                            {
+                                "categoryId": "marked_by",
+                                "conceptId": "MARKED_BY_TEXT",
+                                "description": "Marked By",
+                                "group": "Marked By",
+                                "label": "Name or initials (e.g., Ruiz, M.)",
+                                "name": "Marked By",
+                                "order": 0,
+                                "selected": false,
+                                "views": { "default": "{value}" }
+                            }
+                        ],
+                        "warnings": []
+                    }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d44b1bce09d8f2f33ac106e7feeb2128b20241fe0222cd761ef62f9ffa5a4e56": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "marked_by",
+                            "conceptId": "MARKED_BY_TEXT",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "M. Chen, Review Board Secretariat"
+                        },
+                        {
+                            "categoryId": "comes_from",
+                            "conceptId": "NEW_ITEM",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "marked_by",
+                                "conceptId": "MARKED_BY_TEXT",
+                                "value": "M. Chen, Review Board Secretariat"
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "rendered": "STATE ASSESSMENT STAFF",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "comes_from": { "suggestions": [], "warnings": [] },
+                        "filing_status": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "FILED",
+                                    "description": "Filed",
+                                    "group": "Filing",
+                                    "label": "FILED",
+                                    "name": "Filed",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "FILED",
+                                        "short": "FILED"
+                                    }
+                                },
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "NOT_FILED",
+                                    "description": "Not Filed",
+                                    "group": "Filing",
+                                    "label": "NOT FILED",
+                                    "name": "Not Filed",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "NOT FILED",
+                                        "short": "NOT FILED"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "from_school": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "HILLTOP",
+                                    "description": "Hilltop",
+                                    "group": "From School",
+                                    "label": "HILLTOP",
+                                    "name": "Hilltop",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "HILLTOP",
+                                        "long": "HILLTOP",
+                                        "short": "HILL"
+                                    }
+                                },
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "LINCOLN",
+                                    "description": "Lincoln",
+                                    "group": "From School",
+                                    "label": "LINCOLN",
+                                    "name": "Lincoln",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "LINCOLN",
+                                        "long": "LINCOLN",
+                                        "short": "LIN"
+                                    }
+                                },
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OAKWOOD",
+                                    "description": "Oakwood",
+                                    "group": "From School",
+                                    "label": "OAKWOOD",
+                                    "name": "Oakwood",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "OAKWOOD",
+                                        "long": "OAKWOOD",
+                                        "short": "OAK"
+                                    }
+                                },
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OUR_SCHOOL",
+                                    "description": "Our School",
+                                    "group": "From School",
+                                    "label": "OUR SCHOOL",
+                                    "name": "Our School",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "OUR SCHOOL",
+                                        "long": "OUR SCHOOL",
+                                        "short": "OURS"
+                                    }
+                                },
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "RIVERSIDE",
+                                    "description": "Riverside",
+                                    "group": "From School",
+                                    "label": "RIVERSIDE",
+                                    "name": "Riverside",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "RIVERSIDE",
+                                        "long": "RIVERSIDE",
+                                        "short": "RIV"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "STUDENTS",
+                                    "description": "Students",
+                                    "group": "Minimum audience level",
+                                    "label": "STUDENTS",
+                                    "name": "Students",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "STUDENTS",
+                                        "long": "STUDENTS",
+                                        "short": "ST"
+                                    }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "SCHOOL_STAFF",
+                                    "description": "School Staff",
+                                    "group": "Minimum audience level",
+                                    "label": "SCHOOL STAFF",
+                                    "name": "School Staff",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "SCHOOL STAFF",
+                                        "long": "SCHOOL STAFF",
+                                        "short": "SS"
+                                    }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "DISTRICT_COORDINATORS",
+                                    "description": "District Coordinators",
+                                    "group": "Minimum audience level",
+                                    "label": "DISTRICT COORDINATORS",
+                                    "name": "District Coordinators",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "DISTRICT COORDINATORS",
+                                        "long": "DISTRICT COORDINATORS",
+                                        "short": "DC"
+                                    }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "STATE_ASSESSMENT_STAFF",
+                                    "description": "State Assessment Staff",
+                                    "group": "Minimum audience level",
+                                    "label": "STATE ASSESSMENT STAFF",
+                                    "name": "State Assessment Staff",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "STATE ASSESSMENT STAFF",
+                                        "long": "STATE ASSESSMENT STAFF",
+                                        "short": "SA"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "marked_by": { "suggestions": [], "warnings": [] },
+                        "open_up": { "suggestions": [], "warnings": [] },
+                        "status": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "status",
+                                    "conceptId": "FINAL",
+                                    "description": "Final",
+                                    "group": "Release Status",
+                                    "label": "FINAL",
+                                    "name": "Final",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "FINAL",
+                                        "long": "FINAL",
+                                        "short": "FINAL"
+                                    }
+                                },
+                                {
+                                    "categoryId": "status",
+                                    "conceptId": "DRAFT",
+                                    "description": "Draft",
+                                    "group": "Release Status",
+                                    "label": "DRAFT",
+                                    "name": "Draft",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "DRAFT",
+                                        "long": "DRAFT",
+                                        "short": "DRAFT"
+                                    }
+                                },
+                                {
+                                    "categoryId": "status",
+                                    "conceptId": "PRE_RELEASE",
+                                    "description": "Pre-release",
+                                    "group": "Release Status",
+                                    "label": "PRE-RELEASE",
+                                    "name": "Pre-release",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "PRE-RELEASE",
+                                        "long": "PRE-RELEASE",
+                                        "short": "PRE"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "then_do": { "suggestions": [], "warnings": [] }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "d4afb36057fb68d7b70b55193c2205fcce70b01d32966909866e5a64d5bfab58": {
             "body": {
                 "resolution": {
@@ -4362,7 +4371,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "fca22d9e1aee1c4d367682984f9de93d99e8da55ab58ef64b8cd608e71202464": {
+        "ead97c768572dfe18d17c18c052a8d7ac8f2c1f20cdfa120cbe00545af34339c": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -4377,30 +4386,7 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "remove",
-                            "message": "Handed-in fact \"OUR_SCHOOL\" in category \"from_school\" under source \"default\" was not derived again and was removed.",
-                            "remove": [
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "OUR_SCHOOL"
-                                }
-                            ],
-                            "ruleId": "_not_derived_again"
-                        },
-                        {
-                            "action": "remove",
-                            "message": "Handed-in fact \"FILED\" in category \"filing_status\" under source \"default\" was not derived again and was removed.",
-                            "remove": [
-                                {
-                                    "categoryId": "filing_status",
-                                    "conceptId": "FILED"
-                                }
-                            ],
-                            "ruleId": "_not_derived_again"
-                        }
-                    ],
+                    "appliedFixes": [],
                     "assertions": [
                         {
                             "categoryId": "level",
@@ -4421,6 +4407,12 @@
                             "source": "user"
                         },
                         {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
                             "categoryId": "marked_by",
                             "conceptId": "MARKED_BY_TEXT",
                             "confidence": "certain",
@@ -4432,6 +4424,12 @@
                             "conceptId": "NEW_ITEM",
                             "confidence": "certain",
                             "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
                         }
                     ],
                     "assessment": {
@@ -4450,6 +4448,10 @@
                         ],
                         "omitted": [
                             {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
                                 "categoryId": "marked_by",
                                 "conceptId": "MARKED_BY_TEXT",
                                 "value": "M. Chen, Review Board Secretariat"
@@ -4457,6 +4459,10 @@
                             {
                                 "categoryId": "comes_from",
                                 "conceptId": "NEW_ITEM"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
                             }
                         ],
                         "unrepresentable": []
@@ -4466,7 +4472,7 @@
                         "text": "#000000"
                     },
                     "errors": [],
-                    "inputWasValid": false,
+                    "inputWasValid": true,
                     "notices": [
                         {
                             "conceptId": "STATE_ASSESSMENT_STAFF",
@@ -4481,6 +4487,32 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f1d4aa049a4bdf23a3e046c43106d4f3ec408730b6404bd56730ffca952ca6e8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "comes_from": { "suggestions": [], "warnings": [] },
+                    "marked_by": { "suggestions": [], "warnings": [] }
                 }
             },
             "headers": {
