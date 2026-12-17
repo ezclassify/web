@@ -128,7 +128,7 @@ function spellingFix(reading: ComposerReading): Fix | undefined {
     // A verified split has no single-word hint. The engine proves the
     // complete replacement, and the field rechecks it before changing text.
     const hint = unmatched.didYouMean;
-    if (!hint) return fix.adds.length === 2 ? fix : undefined;
+    if (!hint) return fix.adds.length > 1 ? fix : undefined;
     return fix.adds.length === 1 &&
         hint.length === 1 &&
         hint[0] === fix.adds[0].conceptId
@@ -889,8 +889,14 @@ export class ComposerController {
      *   one input that replaced a selection covering all of the text (typing or
      *   pasting over it, the same text included), 'undo' and 'redo' for the
      *   platform's undo and redo
+     * @param preview - Show a verified replacement for typed text until commit
      */
-    input(text: string, caret: number, edit?: ComposerTextEdit): Promise<void> {
+    input(
+        text: string,
+        caret: number,
+        edit?: ComposerTextEdit,
+        preview = false,
+    ): Promise<void> {
         ({ text, caret } = this.attachSeparator(text, caret));
         const textChanged = text !== this.text;
         const caretMoved = caret !== this.caret;
@@ -952,7 +958,9 @@ export class ComposerController {
             this.problem = null;
         }
         // The read starts first so the snapshot already says it is in flight.
-        const run = this.read(edit === 'paste');
+        const run = this.read(
+            edit === 'paste' ? 'paste' : preview ? 'preview' : undefined,
+        );
         this.emit(undefined, undoingCorrection);
         return run;
     }
@@ -1041,7 +1049,7 @@ export class ComposerController {
         return true;
     }
 
-    private async read(paste = false): Promise<void> {
+    private async read(mode?: 'paste' | 'preview'): Promise<void> {
         // Reading the text again replaces a structural edit's reading.
         this.structural = false;
         const text = this.text;
@@ -1054,7 +1062,7 @@ export class ComposerController {
             let correction: string | undefined;
             try {
                 reading = await this.port.read(text, base);
-                const fix = paste && spellingFix(reading);
+                const fix = mode && spellingFix(reading);
                 if (fix && seq === this.readSeq && key === this.readKey()) {
                     // Resolve this exact draft before displaying or storing it.
                     // Another keystroke or a change of context cancels the edit.
@@ -1066,12 +1074,16 @@ export class ComposerController {
                         next.rendered === fix.rendered &&
                         !next.refusal
                     ) {
-                        this.text = fix.rendered;
-                        this.caret = this.text.length;
-                        key = this.readKey();
-                        this.pasteUndo = { original: text, key };
+                        // A typed draft keeps its text and caret. The result
+                        // row and commit both use the verified reading.
                         reading = next;
-                        correction = fix.message;
+                        if (mode === 'paste') {
+                            this.text = fix.rendered;
+                            this.caret = this.text.length;
+                            key = this.readKey();
+                            this.pasteUndo = { original: text, key };
+                            correction = fix.message;
+                        }
                     }
                 }
             } catch {
