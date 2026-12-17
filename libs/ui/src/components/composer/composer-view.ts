@@ -682,6 +682,20 @@ export class ComposerView {
             input.value.length > 0 &&
             input.selectionStart === 0 &&
             input.selectionEnd === input.value.length;
+        // Some hosts send paste followed by a plain input, with neither
+        // beforeinput nor inputType. Remember only the selection, for this
+        // event turn. A cancelled paste cannot arm a later edit.
+        let wholePaste = false;
+        if (this.opts.correctPastedMarking) {
+            this.on(input, 'paste', (event) => {
+                wholePaste =
+                    !event.defaultPrevented && (!input.value || coversAll());
+                if (wholePaste)
+                    setTimeout(() => {
+                        wholePaste = false;
+                    }, 0);
+            });
+        }
         this.on(input, 'beforeinput', (e) => {
             const event = e as InputEvent;
             if (
@@ -716,9 +730,13 @@ export class ComposerView {
             const kind = (e as InputEvent).inputType ?? '';
             const paste =
                 this.opts.correctPastedMarking &&
-                kind === 'insertFromPaste' &&
                 !(e as InputEvent).isComposing &&
-                (replacesAll || !this.controller.draftText);
+                ((kind === 'insertFromPaste' &&
+                    (wholePaste ||
+                        replacesAll ||
+                        !this.controller.draftText)) ||
+                    (!kind && wholePaste));
+            wholePaste = false;
             const edit = paste
                 ? 'paste'
                 : replacesAll

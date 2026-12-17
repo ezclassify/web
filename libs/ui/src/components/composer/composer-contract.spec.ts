@@ -823,6 +823,43 @@ it.each([
     },
 );
 
+it('corrects a whole paste followed by a plain input without beforeinput', async () => {
+    const field = await mountField('marking');
+    const input = field.input();
+    await type(field, 'SECRET');
+    input.select();
+    input.dispatchEvent(new Event('paste', { bubbles: true }));
+    input.value = 'SECRT//NOFORN';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await vi.waitFor(() => expect(input.value).toBe('SECRET//NOFORN'));
+    expect(field.stored()).toEqual([]);
+});
+
+it.each(['partial', 'expired', 'typing', 'cancelled'])(
+    'does not infer a whole paste from an unrelated input (%s)',
+    async (mode) => {
+        const field = await mountField('marking');
+        const input = field.input();
+        await type(field, 'SE');
+        if (mode !== 'partial') input.select();
+        else input.setSelectionRange(2, 2);
+        const paste = new Event('paste', { bubbles: true, cancelable: true });
+        if (mode === 'cancelled') paste.preventDefault();
+        input.dispatchEvent(paste);
+        if (mode === 'expired') await wait();
+        input.value = 'SECRT';
+        input.dispatchEvent(
+            new InputEvent('input', {
+                bubbles: true,
+                inputType: mode === 'typing' ? 'insertText' : '',
+            }),
+        );
+        await wait();
+        expect(input.value).toBe('SECRT');
+        expect(field.stored()).toEqual([]);
+    },
+);
+
 it('undoes a paste correction even when it matches the committed marking', async () => {
     const field = await mountField('marking');
     await type(field, 'SECRET');
