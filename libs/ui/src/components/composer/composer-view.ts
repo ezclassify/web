@@ -761,9 +761,7 @@ export class ComposerView {
                 input.value,
                 input.selectionStart ?? input.value.length,
                 edit,
-                this.opts.correctWholeMarking &&
-                    kind === 'insertText' &&
-                    !(e as InputEvent).isComposing,
+                this.opts.correctWholeMarking && !(e as InputEvent).isComposing,
             );
             if (!this.controller.isOpen) void this.open('typing');
         });
