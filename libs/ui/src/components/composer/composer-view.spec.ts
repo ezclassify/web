@@ -425,13 +425,10 @@ describe('corrections', () => {
     it('previews a typed correction without moving the caret or storing a stale result', async () => {
         mountWithCorrection();
         input.focus();
-        const typeDraft = async (text: string) => {
+        const typeDraft = async (text: string, inputType = 'insertText') => {
             input.value = text;
             input.dispatchEvent(
-                new InputEvent('input', {
-                    bubbles: true,
-                    inputType: 'insertText',
-                }),
+                new InputEvent('input', { bubbles: true, inputType }),
             );
             await controller.settle();
         };
@@ -440,10 +437,14 @@ describe('corrections', () => {
         expect(input.value).toBe('SECRT');
         expect(input.selectionStart).toBe(5);
         expect(controller.undoSpelling()).toBe(false);
-        await typeDraft('SECRTZZZ');
-        expect(resultValue()).not.toBe('SECRET');
-        expect(port.stored).toHaveLength(0);
-        await typeDraft('SECRT');
+        for (const edit of ['deleteContentBackward', 'deleteContentForward']) {
+            await typeDraft('SECRTZZZ');
+            expect(resultValue()).not.toBe('SECRET');
+            expect(port.stored).toHaveLength(0);
+            await typeDraft('SECRT', edit);
+            expect(resultValue()).toBe('SECRET');
+            expect(input.value).toBe('SECRT');
+        }
         await controller.commit();
         expect(port.stored.map((r) => r.rendered)).toEqual(['SECRET']);
     });
