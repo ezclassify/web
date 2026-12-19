@@ -73,6 +73,65 @@ describe('Guidebook', () => {
         }
     });
 
+    it('tags a rule with its matcher labels and finds it by one', async () => {
+        const ctx = openContext(
+            await connectDemoContext({ contextId: 'cedar-valley' }),
+        );
+        const local = ctx.guide!;
+        const views = (await Promise.resolve(
+            local.buildGuideViews(),
+        )) as GuideStructuralView[];
+        const [first] = views[0].categories[0].items;
+        const labelled = views.map((view) => ({
+            ...view,
+            categories: view.categories.map((category) => ({
+                ...category,
+                items: category.items.map((item) =>
+                    item.id === first.id
+                        ? { ...item, matcherLabels: ['Grid reference'] }
+                        : item,
+                ),
+            })),
+        }));
+        const guide = Object.create(local) as typeof ctx.guide &
+            GuideEngineAdapter;
+        guide.buildGuideViews = () => labelled;
+        ctx.guide = guide;
+        await guidebook.init(container, ctx);
+        await demoRuntimeSettled();
+
+        const entry = container.querySelector<HTMLElement>(
+            `.ez-guidebook__entry[data-item-id="${first.id}"]`,
+        )!;
+        expect(
+            [...entry.querySelectorAll('.ez-guidebook__matcher')].map(
+                (tag) => tag.textContent,
+            ),
+        ).toEqual(['Grid reference']);
+
+        const search = container.querySelector<HTMLInputElement>(
+            '.ez-guidebook__search-input',
+        )!;
+        search.value = 'grid ref';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        await vi.waitFor(() =>
+            expect(
+                [
+                    ...container.querySelectorAll<HTMLElement>(
+                        '.ez-guidebook__entry',
+                    ),
+                ]
+                    .filter(
+                        (el) =>
+                            !el.classList.contains(
+                                'ez-guidebook__entry--hidden',
+                            ),
+                    )
+                    .map((el) => el.dataset.itemId),
+            ).toEqual([first.id]),
+        );
+    });
+
     describe('reference-surface vocabulary', () => {
         it('keeps the generic aria-label when the guide declares no vocabulary (byte-identical default)', async () => {
             const ctx = openContext(

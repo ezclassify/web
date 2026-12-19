@@ -59,10 +59,9 @@ export const defaultLocale = {
     'guide.contributing': 'Contributing to marking:',
     'guide.pasteLabel': 'Paste or type your text',
     'guide.analyzeButton': 'Analyze Text',
-    'guide.searchLabel': 'Search rules by keyword',
-    'guide.searchPlaceholder': 'Type keywords to filter rules\u2026',
-    'guide.searchHint':
-        'Type keywords to filter matching rules. Check all that apply.',
+    'guide.searchLabel': 'Search rules',
+    'guide.searchPlaceholder': 'Type to filter rules\u2026',
+    'guide.searchHint': 'Type to filter the rules. Check all that apply.',
     'guide.selectLegend': 'Select all rules that apply',
     'guide.compoundRules': 'Compound Rules',
     'guide.nominatedBadge': 'Nominated',

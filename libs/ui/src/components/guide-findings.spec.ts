@@ -1943,7 +1943,6 @@ describe('GuideFindings', () => {
                         description: 'Mission and location in one document.',
                         outcomeText: 'MARKING-HIGH',
                         isComputed: true,
-                        keywords: [],
                         matcherLabels: [],
                         dependsOn: [],
                         dependsOnNames: [],

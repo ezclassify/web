@@ -464,7 +464,7 @@ describe('GuideChecklist', () => {
             for (const english of [
                 'Computed marking',
                 'Paste or type your text',
-                'Search rules by keyword',
+                'Search rules',
                 'Select all rules that apply',
             ])
                 expect(shown).not.toContain(english);
