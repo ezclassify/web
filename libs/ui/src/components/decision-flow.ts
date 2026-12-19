@@ -124,6 +124,7 @@ import {
 } from '../written-concept';
 import type { ShownForm } from '../written-facts';
 import { renderViewRefused } from '../render-refusal';
+import { comparesWithParts } from '../coverage-findings';
 import { writtenValue } from '../value-spelling';
 import { fill, t } from '../i18n';
 import { statusMarkOwnsNode } from './status-mark';
@@ -978,12 +979,7 @@ export class DecisionFlow extends ComponentBase {
         for (const error of errors) {
             // Coverage compares the whole to its parts. Report the finding
             // as written without turning an optional step into a requirement.
-            if (
-                error.constraintId.startsWith('_part-coverage:') ||
-                error.constraintId.startsWith('_part-excess:') ||
-                error.constraintId === '_exceeds_whole'
-            )
-                continue;
+            if (comparesWithParts(error)) continue;
             const categories = error.categoryId
                 ? [error.categoryId]
                 : new Set(

@@ -210,6 +210,7 @@ import {
 } from './store/base-ezclassify-store';
 import { clearWholeReadGate, setWholeReadGate } from './whole-read-gate';
 import { createEzClassifyFacetBinding } from './facet-binding';
+import { comparesWithParts } from './coverage-findings';
 import { MarkingUndo, valueSignature } from './components/marking-undo';
 import {
     resolveAddedAttributes,
@@ -2428,7 +2429,9 @@ export class EzClassifyUI {
     /**
      * @internal The store's verdict on the whole on `el`, when its committed
      * state is the reading of `rendered`. The text alone may not be all of the
-     * whole: another scope can hold the rest of it.
+     * whole: another scope can hold the rest of it. The store judges a whole
+     * as its document, with its parts; what that comparison finds is the
+     * rollup's own coverage check, so the verdict leaves it out.
      */
     committedWholeVerdict(
         el: HTMLElement,
@@ -2443,7 +2446,10 @@ export class EzClassifyUI {
             (state.recognition && state.recognition.status !== 'complete')
         )
             return;
-        return state.valid;
+        return (
+            state.valid ||
+            (state.errors.length > 0 && state.errors.every(comparesWithParts))
+        );
     }
 
     /** @internal Facts a rendered banner alone cannot convey to its parts. */
