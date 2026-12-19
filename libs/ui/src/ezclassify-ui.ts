@@ -43,6 +43,7 @@ import {
 import { type RenderColorMap } from './render-colors';
 import { TagInput } from './components/tag-input';
 import { DecisionFlow } from './components/decision-flow';
+import { requirementHint } from './components/choice-options';
 import {
     pendingTeardownWrite,
     tearingDownRuntime,
@@ -2996,6 +2997,12 @@ export class EzClassifyUI {
                 const option = new Option(choice.label, choice.conceptId);
                 option.selected = selected.has(choice.conceptId);
                 option.disabled = choice.gated === true;
+                // What choosing it would also need, as its native title,
+                // which is also its accessible description.
+                const hint = selected.has(choice.conceptId)
+                    ? undefined
+                    : requirementHint(choice);
+                if (hint) option.title = hint;
                 fragment.append(option);
             }
 

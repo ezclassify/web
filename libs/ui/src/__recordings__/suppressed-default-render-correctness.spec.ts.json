@@ -2414,6 +2414,97 @@
                             }
                         },
                         {
+                            "categoryId": "status",
+                            "conceptId": "DRAFT",
+                            "description": "Draft",
+                            "group": "Release Status",
+                            "label": "DRAFT",
+                            "name": "Draft",
+                            "order": 0,
+                            "requires": [
+                                "DISTRICT_COORDINATORS",
+                                "STATE_ASSESSMENT_STAFF"
+                            ],
+                            "requiresDisplay": [
+                                "DISTRICT COORDINATORS",
+                                "STATE ASSESSMENT STAFF"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "default": "DRAFT",
+                                "long": "DRAFT",
+                                "short": "DRAFT"
+                            }
+                        },
+                        {
+                            "categoryId": "status",
+                            "conceptId": "PRE_RELEASE",
+                            "description": "Pre-release",
+                            "group": "Release Status",
+                            "label": "PRE-RELEASE",
+                            "name": "Pre-release",
+                            "order": 0,
+                            "requires": ["STATE_ASSESSMENT_STAFF"],
+                            "requiresDisplay": ["STATE ASSESSMENT STAFF"],
+                            "selected": false,
+                            "views": {
+                                "default": "PRE-RELEASE",
+                                "long": "PRE-RELEASE",
+                                "short": "PRE"
+                            }
+                        },
+                        {
+                            "categoryId": "artifact",
+                            "conceptId": "AGGREGATE_RESULTS",
+                            "description": "Aggregate Results",
+                            "group": "What It Is",
+                            "label": "AGGREGATE RESULTS",
+                            "name": "Aggregate Results",
+                            "order": 0,
+                            "requires": ["STATE_ASSESSMENT_STAFF"],
+                            "requiresDisplay": ["STATE ASSESSMENT STAFF"],
+                            "selected": false,
+                            "views": {
+                                "default": "AGGREGATE RESULTS",
+                                "long": "AGGREGATE RESULTS",
+                                "short": "RES-MANY"
+                            }
+                        },
+                        {
+                            "categoryId": "artifact",
+                            "conceptId": "ANSWER_KEY",
+                            "description": "Answer Key",
+                            "group": "What It Is",
+                            "label": "ANSWER KEY",
+                            "name": "Answer Key",
+                            "order": 0,
+                            "requires": ["STATE_ASSESSMENT_STAFF"],
+                            "requiresDisplay": ["STATE ASSESSMENT STAFF"],
+                            "selected": false,
+                            "views": {
+                                "default": "ANSWER KEY",
+                                "long": "ANSWER KEY",
+                                "short": "KEY"
+                            }
+                        },
+                        {
+                            "categoryId": "artifact",
+                            "conceptId": "INDIVIDUAL_RESULTS",
+                            "description": "Individual Results",
+                            "group": "What It Is",
+                            "label": "INDIVIDUAL RESULTS",
+                            "name": "Individual Results",
+                            "order": 0,
+                            "requires": ["STATE_ASSESSMENT_STAFF"],
+                            "requiresDisplay": ["STATE ASSESSMENT STAFF"],
+                            "selected": false,
+                            "views": {
+                                "default": "INDIVIDUAL RESULTS",
+                                "long": "INDIVIDUAL RESULTS",
+                                "short": "RES-ONE"
+                            }
+                        },
+                        {
                             "categoryId": "artifact",
                             "conceptId": "TEST",
                             "description": "Test",
@@ -2426,6 +2517,141 @@
                                 "default": "TEST",
                                 "long": "TEST",
                                 "short": "TEST"
+                            }
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "HILLTOP",
+                            "description": "Hilltop",
+                            "group": "From School",
+                            "label": "HILLTOP",
+                            "name": "Hilltop",
+                            "order": 0,
+                            "requires": [
+                                "STUDENTS",
+                                "SCHOOL_STAFF",
+                                "DISTRICT_COORDINATORS",
+                                "STATE_ASSESSMENT_STAFF"
+                            ],
+                            "requiresDisplay": [
+                                "STUDENTS",
+                                "SCHOOL STAFF",
+                                "DISTRICT COORDINATORS",
+                                "STATE ASSESSMENT STAFF"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "default": "HILLTOP",
+                                "long": "HILLTOP",
+                                "short": "HILL"
+                            }
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "LINCOLN",
+                            "description": "Lincoln",
+                            "group": "From School",
+                            "label": "LINCOLN",
+                            "name": "Lincoln",
+                            "order": 0,
+                            "requires": [
+                                "STUDENTS",
+                                "SCHOOL_STAFF",
+                                "DISTRICT_COORDINATORS",
+                                "STATE_ASSESSMENT_STAFF"
+                            ],
+                            "requiresDisplay": [
+                                "STUDENTS",
+                                "SCHOOL STAFF",
+                                "DISTRICT COORDINATORS",
+                                "STATE ASSESSMENT STAFF"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "default": "LINCOLN",
+                                "long": "LINCOLN",
+                                "short": "LIN"
+                            }
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OAKWOOD",
+                            "description": "Oakwood",
+                            "group": "From School",
+                            "label": "OAKWOOD",
+                            "name": "Oakwood",
+                            "order": 0,
+                            "requires": [
+                                "STUDENTS",
+                                "SCHOOL_STAFF",
+                                "DISTRICT_COORDINATORS",
+                                "STATE_ASSESSMENT_STAFF"
+                            ],
+                            "requiresDisplay": [
+                                "STUDENTS",
+                                "SCHOOL STAFF",
+                                "DISTRICT COORDINATORS",
+                                "STATE ASSESSMENT STAFF"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "default": "OAKWOOD",
+                                "long": "OAKWOOD",
+                                "short": "OAK"
+                            }
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "description": "Our School",
+                            "group": "From School",
+                            "label": "OUR SCHOOL",
+                            "name": "Our School",
+                            "order": 0,
+                            "requires": [
+                                "STUDENTS",
+                                "SCHOOL_STAFF",
+                                "DISTRICT_COORDINATORS",
+                                "STATE_ASSESSMENT_STAFF"
+                            ],
+                            "requiresDisplay": [
+                                "STUDENTS",
+                                "SCHOOL STAFF",
+                                "DISTRICT COORDINATORS",
+                                "STATE ASSESSMENT STAFF"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "default": "OUR SCHOOL",
+                                "long": "OUR SCHOOL",
+                                "short": "OURS"
+                            }
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "RIVERSIDE",
+                            "description": "Riverside",
+                            "group": "From School",
+                            "label": "RIVERSIDE",
+                            "name": "Riverside",
+                            "order": 0,
+                            "requires": [
+                                "STUDENTS",
+                                "SCHOOL_STAFF",
+                                "DISTRICT_COORDINATORS",
+                                "STATE_ASSESSMENT_STAFF"
+                            ],
+                            "requiresDisplay": [
+                                "STUDENTS",
+                                "SCHOOL STAFF",
+                                "DISTRICT COORDINATORS",
+                                "STATE ASSESSMENT STAFF"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "default": "RIVERSIDE",
+                                "long": "RIVERSIDE",
+                                "short": "RIV"
                             }
                         },
                         {

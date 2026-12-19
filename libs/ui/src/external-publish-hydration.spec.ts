@@ -241,9 +241,9 @@ describe('externally published store state reaches bound views', () => {
 
         expect(selectedCardLabel('source-policy-host')).toBeUndefined();
         expect(forms.store.get(MARKING_ID).assertions).toEqual([]);
-        // Nothing is selected, and the checklist offers the one artifact the
-        // rules allow while nothing else on the marking is chosen.
-        expect(counterText('artifact-host')).toBe('0 of 1');
+        // Nothing is selected, and the checklist offers every artifact: one
+        // that would need a level first still says so and stays a choice.
+        expect(counterText('artifact-host')).toBe('0 of 4');
     });
 
     it('does not fight an edit the view itself published', async () => {

@@ -19,6 +19,12 @@ export interface ChoiceButtonOptions {
     readonly blocked?: boolean;
     /** Provenance presentation supplied explicitly by the owning controller. */
     readonly inferred?: boolean;
+    /**
+     * A quiet note under the label that never blocks the choice, such as what
+     * choosing it would also need. It describes the button for assistive
+     * technology rather than naming it.
+     */
+    readonly hint?: string;
     /** Canonical explanation and dismissal, without committing a blocked choice. */
     readonly onExplainBlocked?: () => void;
     /** Dismiss the caller's explanation when pointer or focus leaves. */
@@ -36,6 +42,9 @@ export interface ChoiceButtonOptions {
      */
     readonly onActivate: (event: MouseEvent) => void;
 }
+
+/** Numbers each hint's id, so two buttons never share one. */
+let hintSequence = 0;
 
 /** Create a native choice without owning selection, validation or navigation. */
 export function createChoiceButton(
@@ -65,6 +74,16 @@ export function createChoiceButton(
             'aria-label',
             `${button.textContent ?? ''}${t('aria.inferredSuffix')}`,
         );
+    }
+    if (options.hint) {
+        const hint = document.createElement('span');
+        hint.className = 'ez-choice-button__hint ez-option-note';
+        hint.id = `ez-choice-hint-${++hintSequence}`;
+        hint.textContent = options.hint;
+        // Read once, as the description; the name stays the label.
+        hint.setAttribute('aria-hidden', 'true');
+        button.append(hint);
+        button.setAttribute('aria-describedby', hint.id);
     }
     button.addEventListener('click', (event) => {
         if (options.blocked) options.onExplainBlocked?.();

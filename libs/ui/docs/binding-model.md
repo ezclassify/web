@@ -1234,7 +1234,9 @@ await publishFacetSelection(
 ```
 
 Use `store.subscribeFacet(markingId, categoryId, listener)` when the control
-also needs live `allowableOptions` and `selectedAssertions`, and
+also needs live `allowableOptions` and `selectedAssertions` (every allowable
+option can be chosen; see "What an option tells the control" in
+[third-party-controls.md](third-party-controls.md)), and
 `store.getFacet(markingId, categoryId)` for the synchronous read that pairs
 with it, the same way `get` pairs with `subscribe`. The UI library continues to
 own its DOM, overlay/portal, keyboard handling, and styling; EzClassify owns

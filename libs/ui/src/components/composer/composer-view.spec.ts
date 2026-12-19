@@ -687,7 +687,7 @@ describe('opening', () => {
 });
 
 describe('rows the rules gate and queries that match nothing', () => {
-    it('shows a gated row with what it needs first, outside the arrow path', async () => {
+    it('shows a row a conflict rules out as unavailable, outside the arrow path', async () => {
         port.gatedRows = [
             {
                 conceptId: 'OC',
@@ -700,8 +700,6 @@ describe('rows the rules gate and queries that match nothing', () => {
                 selected: false,
                 order: 0,
                 gated: true,
-                requires: ['S'],
-                requiresDisplay: ['SECRET'],
             },
         ];
         mount();
@@ -710,12 +708,41 @@ describe('rows the rules gate and queries that match nothing', () => {
         await wait(20);
         const gated = openSurface()!.querySelector('.ez-composer__gated')!;
         expect(gated.hasAttribute('hidden')).toBe(false);
-        expect(gated.textContent).toContain('Not yet available');
-        expect(gated.textContent).toContain('ORCON');
-        expect(gated.textContent).toContain('Add SECRET first');
+        expect(gated.textContent).toBe(
+            'Not available with the current markingORCON',
+        );
         // Not an option: arrowing and Enter can never land on it.
         expect(gated.querySelector('[role="option"]')).toBeNull();
         expect(rowLabels()).not.toContain('ORCON');
+    });
+
+    it('offers a row that would bring a requirement, with what it would also need as its description', async () => {
+        const offered = port.suggestions.bind(port);
+        port.suggestions = async (live) =>
+            (await offered(live)).map((row) =>
+                row.conceptId === 'OC'
+                    ? { ...row, requires: ['NF'], requiresDisplay: ['NOFORN'] }
+                    : row,
+            );
+        mount();
+        input.focus();
+        await type('SECRET or');
+        const row = rowFor('ORCON')!;
+        expect(row.getAttribute('role')).toBe('option');
+        expect(row.hasAttribute('aria-disabled')).toBe(false);
+        const note = row.querySelector('.ez-composer__also-needs')!;
+        expect(note.textContent).toBe('Also needs NOFORN');
+        // Read once, as the description, not as part of the option's name.
+        expect(note.getAttribute('aria-hidden')).toBe('true');
+        expect(row.getAttribute('aria-describedby')?.split(' ')).toContain(
+            note.id,
+        );
+        // Choosing it is not blocked: the requirement is left to validation.
+        expect(activeRow(input)).toBe(row);
+        press(input, 'Enter');
+        await controller.settle();
+        await wait();
+        expect(resultValue()).toBe('SECRET//ORCON');
     });
 
     it('says a query matched nothing, outside the listbox', async () => {

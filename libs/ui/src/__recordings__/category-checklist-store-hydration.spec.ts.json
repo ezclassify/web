@@ -915,7 +915,81 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "comes_from": { "suggestions": [], "warnings": [] }
+                    "comes_from": {
+                        "suggestions": [
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "TEST_RULES",
+                                "description": "Test Rules",
+                                "group": "Comes From",
+                                "label": "TEST RULES",
+                                "name": "Test Rules",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "TEST RULES",
+                                    "short": "RULES"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM",
+                                "description": "New Item",
+                                "group": "Comes From",
+                                "label": "NEW ITEM",
+                                "name": "New Item",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "NEW ITEM",
+                                    "short": "NEW"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_TEST_BANK",
+                                "description": "From Test Bank",
+                                "group": "Comes From",
+                                "label": "FROM TEST BANK",
+                                "name": "From Test Bank",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM TEST BANK",
+                                    "short": "BANK"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_LAST_YEAR",
+                                "description": "From Last Year",
+                                "group": "Comes From",
+                                "label": "FROM LAST YEAR",
+                                "name": "From Last Year",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM LAST YEAR",
+                                    "short": "LAST YR"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_STATE_OFFICE",
+                                "description": "From State Office",
+                                "group": "Comes From",
+                                "label": "FROM STATE OFFICE",
+                                "name": "From State Office",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM STATE OFFICE",
+                                    "short": "STATE"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    }
                 }
             },
             "headers": {

@@ -250,9 +250,9 @@ export interface ComponentInstance {
      * undefined.
      *
      * `null`: engine has no suggest; the component should show all concepts.
-     * `[]`: engine ran; all concepts in this category are gated; show only
-     * selected. Non-empty array, the engine-approved addable set for this
-     * category.
+     * `[]`: engine ran; a conflict with the marking rules out every concept in
+     * this category; show only selected. Non-empty array, the engine-approved
+     * addable set for this category.
      */
     applyAllowableOptions?(
         options: import('@ezclassify/types').Suggestion[] | null,

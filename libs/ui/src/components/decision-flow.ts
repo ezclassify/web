@@ -75,11 +75,9 @@ import { focusTextCaretNeighbor } from './text-caret-edge';
  * Which steps show is the engine's answer: a step shows while the engine offers
  * an option for it or it holds a choice. A choice that leaves a step with
  * nothing on offer clears that step's choices, so the marking never keeps a
- * fact for a path the author did not take. While the marking owes a choice the
- * engine names (a rule asks for one of some concepts and the marking holds none
- * of them), the engine holds back every option that does not pay it, so its
- * answer then closes no path: the steps on offer stay and nothing is cleared
- * until the choice is made.
+ * fact for a path the author did not take. A requirement never closes a path:
+ * the engine offers an option that would bring one, with a hint saying what it
+ * would need, and what the marking owes is a validation error with its fix.
  */
 
 import { ComponentBase } from './component-base';
@@ -114,6 +112,7 @@ import {
     orderChoiceOptions,
     choiceBlockReason,
     choiceOrigins,
+    requirementHint,
 } from './choice-options';
 import decisionFlowCss from './decision-flow.css?inline';
 import { getPublicFormatLayout, viewForCategory } from '../format-layout';
@@ -330,11 +329,6 @@ export class DecisionFlow extends ComponentBase {
     private _lastFocusConceptId = '';
     /** One catalog per scope the flow walks; one for a flow of one scope. */
     private catalogs = new Map<string, SuggestionCatalog>();
-    /**
-     * By catalog, the facts of its latest answers (as `liveKeyOf` keys them)
-     * and whether the marking they settled to owed a choice the engine names.
-     */
-    private readonly owedAnswers = new Map<string, Map<string, boolean>>();
     private pickerPort!: ComposerPort;
     private catalogReady = false;
     /** The latest load of the engine's options, settled or not. */
@@ -539,7 +533,6 @@ export class DecisionFlow extends ComponentBase {
         const sequence = ++this.optionsSequence;
         const contextKey = JSON.stringify(this.getProcessingContext()) ?? '';
         const live = statedAssertions(this.assertions);
-        const liveKey = liveKeyOf(live);
         await Promise.all(
             [...this.catalogs.values()].map(async (catalog) => {
                 await catalog.load(contextKey);
@@ -548,8 +541,7 @@ export class DecisionFlow extends ComponentBase {
         );
         if (this._destroyed || sequence !== this.optionsSequence) return;
         const offered = new Set<string>();
-        let owing = false;
-        for (const [key, catalog] of this.catalogs) {
+        for (const catalog of this.catalogs.values()) {
             const rows = catalog.currentRows();
             if (!rows) {
                 this.editedCategory = '';
@@ -558,13 +550,7 @@ export class DecisionFlow extends ComponentBase {
             for (const row of rows) {
                 if (!row.gated) offered.add(row.categoryId);
             }
-            if (this.owedAnswers.get(key)?.get(liveKey)) owing = true;
         }
-        // The engine holds back every option that does not pay what the
-        // marking owes, so a step missing from this answer may still be open:
-        // the steps already on offer stay until the marking is paid.
-        if (owing)
-            for (const id of this.offeredCategories ?? []) offered.add(id);
         this.catalogReady = true;
         this.offeredCategories = offered;
         if (this.openingBeforeOptions) {
@@ -575,8 +561,7 @@ export class DecisionFlow extends ComponentBase {
                 this.render();
         }
         if (!paint) return;
-        if (owing) this.editedCategory = '';
-        else if (this.clearIrrelevantSteps()) return;
+        if (this.clearIrrelevantSteps()) return;
         if (this.pointerActive) this.catalogChangedDuringPress = true;
         else this.render();
     }
@@ -802,12 +787,7 @@ export class DecisionFlow extends ComponentBase {
             this.catalogs.set(
                 '',
                 new SuggestionCatalog(
-                    (live) =>
-                        this.composerSuggestions(
-                            live,
-                            true,
-                            live && this.noteSettled('', live),
-                        ),
+                    (live) => this.composerSuggestions(live, true),
                     () => undefined,
                 ),
             );
@@ -901,42 +881,10 @@ export class DecisionFlow extends ComponentBase {
                     : [];
             }),
             true,
-            live && this.noteSettled(scope, live),
         );
         return this.disambiguateSuggestions(
             suggestions.filter((s) => !s.conceptId.startsWith('preset:')),
         );
-    }
-
-    /**
-     * Remember, for one catalog's answer about `live`, whether the marking it
-     * settled to owes a choice the engine names: an error naming concepts of
-     * which the marking holds none, as an unmet rule prerequisite does. Every
-     * surface's answer for the same facts counts. A few recent answers are
-     * kept, so one that lands late does not displace the current one.
-     */
-    private noteSettled(
-        catalog: string,
-        live: readonly Assertion[],
-    ): (settled: ProcessResult) => void {
-        const key = liveKeyOf(live);
-        return (settled) => {
-            const held = new Set(
-                (settled.assertions ?? []).map((a) => a.conceptId),
-            );
-            const owes = (settled.errors ?? []).some(
-                ({ affectedConcepts }) =>
-                    !!affectedConcepts?.length &&
-                    affectedConcepts.every((id) => !held.has(id)),
-            );
-            const answers = this.owedAnswers.get(catalog) ?? new Map();
-            const before = answers.get(key) ?? false;
-            answers.delete(key);
-            answers.set(key, before || owes);
-            if (answers.size > OWED_ANSWERS_KEPT)
-                answers.delete(answers.keys().next().value!);
-            this.owedAnswers.set(catalog, answers);
-        };
     }
 
     protected override onAssertionsChanged(): void {
@@ -2252,7 +2200,7 @@ export class DecisionFlow extends ComponentBase {
         const options = this.stepOptions(step);
         const first = options.find((o) => !o.blocked)?.concept.id;
 
-        for (const { concept, blocked } of options) {
+        for (const { concept, blocked, hint } of options) {
             // An option the marking holds only by derivation is not pressed:
             // pressing it makes it the author's own choice.
             const pressed =
@@ -2267,6 +2215,7 @@ export class DecisionFlow extends ComponentBase {
                 selected: pressed,
                 disabled: this.locked,
                 blocked,
+                hint,
                 tabIndex:
                     concept.id === selected ||
                     (!selected && concept.id === first)
@@ -2345,9 +2294,7 @@ export class DecisionFlow extends ComponentBase {
      * shows. Roots and siblings keep their position order, with each available
      * descendant immediately following its parent.
      */
-    private stepOptions(
-        step: StepDef,
-    ): { concept: ConceptDef; blocked: boolean }[] {
+    private stepOptions(step: StepDef): StepOption[] {
         const visible = this.visibleConcepts(step);
         const offered = new Set(visible.map((c) => c.id));
         if (!this.catalogReady || !this.catalogFor(step))
@@ -2360,14 +2307,20 @@ export class DecisionFlow extends ComponentBase {
             );
         const held = new Set(this.assertions.map((a) => a.conceptId));
         const origins = choiceOrigins(this.assertions, step.categoryId);
+        const hints = this.optionHints(step);
         return orderChoiceOptions(
-            step.concepts.flatMap<{
-                concept: ConceptDef;
-                blocked: boolean;
-            }>((concept) => {
+            step.concepts.flatMap<StepOption>((concept) => {
                 if (origins.get(concept.id) === 'inherited') return [];
                 if (offered.has(concept.id))
-                    return [{ concept, blocked: false }];
+                    return [
+                        {
+                            concept,
+                            blocked: false,
+                            hint: origins.has(concept.id)
+                                ? undefined
+                                : hints.get(concept.id),
+                        },
+                    ];
                 const view = this.scheme.concepts.find(
                     (c) => c.id === concept.id,
                 );
@@ -2383,6 +2336,23 @@ export class DecisionFlow extends ComponentBase {
             }),
             this.scheme.concepts,
         );
+    }
+
+    /**
+     * What choosing each of a step's offered options would also need, in the
+     * engine's words, by concept id.
+     */
+    private optionHints(step: StepDef): Map<string, string> {
+        const hints = new Map<string, string>();
+        for (const row of this.catalogFor(step)?.rows() ?? []) {
+            if (row.categoryId !== step.categoryId) continue;
+            const hint = requirementHint(row, (id) =>
+                this.pickerPort.conceptName?.(id),
+            );
+            if (hint && !hints.has(row.conceptId))
+                hints.set(row.conceptId, hint);
+        }
+        return hints;
     }
 
     /** Use the shared hint and reference its text for keyboard navigation. */
@@ -2405,7 +2375,12 @@ export class DecisionFlow extends ComponentBase {
         description.id = `df-desc-${step.categoryId}-${concept.id}`;
         description.textContent = hint.description;
         optionsEl.appendChild(description);
-        btn.setAttribute('aria-describedby', description.id);
+        // After any note the button carries, such as what it would also need.
+        const described = btn.getAttribute('aria-describedby');
+        btn.setAttribute(
+            'aria-describedby',
+            described ? `${described} ${description.id}` : description.id,
+        );
     }
 
     /** Show why `concept` is unavailable, under the step's options. */
@@ -2884,7 +2859,7 @@ export class DecisionFlow extends ComponentBase {
             options.find(({ blocked }) => !blocked) ??
             options[0];
 
-        for (const { concept, blocked } of options) {
+        for (const { concept, blocked, hint } of options) {
             // An option the marking holds only by derivation is not checked:
             // pressing it makes it the author's own choice.
             const isChecked =
@@ -2899,6 +2874,7 @@ export class DecisionFlow extends ComponentBase {
                 selected: isChecked,
                 disabled: this.locked,
                 blocked,
+                hint,
                 tabIndex: concept.id === stop?.concept.id ? 0 : -1,
                 className:
                     'ez-decision-flow__option' +
@@ -3589,8 +3565,14 @@ export class DecisionFlow extends ComponentBase {
  */
 const ADVANCE_SETTLE_ROUNDS = 3;
 
-/** How many recent answers per catalog `noteSettled` remembers. */
-const OWED_ANSWERS_KEPT = 4;
+/** One option a step shows. */
+interface StepOption {
+    readonly concept: ConceptDef;
+    /** Ruled out by what the marking holds; drawn with its reason. */
+    readonly blocked: boolean;
+    /** What choosing it would also need; it stays selectable. */
+    readonly hint?: string;
+}
 
 /**
  * The category ids a `data-ezclassify-decisionflow-categories` value lists: a

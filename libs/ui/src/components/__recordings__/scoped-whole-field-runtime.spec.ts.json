@@ -3448,6 +3448,22 @@
                             "views": { "default": "50X", "portion": "50X" }
                         },
                         {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_NA_AEA",
+                            "description": "Not Applicable",
+                            "group": "Declassification Instruction Type",
+                            "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                            "name": "Not Applicable",
+                            "order": 0,
+                            "requires": ["RD", "FRD"],
+                            "requiresDisplay": ["RD", "FRD"],
+                            "selected": false,
+                            "views": {
+                                "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                "ism": "AEA"
+                            }
+                        },
+                        {
                             "categoryId": "source_list",
                             "conceptId": "SOURCE_CITATION",
                             "description": "Source Citation",
@@ -4580,6 +4596,40 @@
                                 "banner": "TALENT KEYHOLE",
                                 "default": "TK",
                                 "ism": "TK"
+                            }
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "RD",
+                            "description": "Restricted Data",
+                            "group": "Atomic Energy Act",
+                            "label": "RD",
+                            "name": "Restricted Data",
+                            "order": -100,
+                            "requires": ["NOFORN"],
+                            "requiresDisplay": ["NOFORN"],
+                            "selected": false,
+                            "views": {
+                                "banner": "RESTRICTED DATA",
+                                "banner_composed": "RD",
+                                "default": "RD"
+                            }
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "FRD",
+                            "description": "Formerly Restricted Data",
+                            "group": "Atomic Energy Act",
+                            "label": "FRD",
+                            "name": "Formerly Restricted Data",
+                            "order": 100,
+                            "requires": ["NOFORN"],
+                            "requiresDisplay": ["NOFORN"],
+                            "selected": false,
+                            "views": {
+                                "banner": "FORMERLY RESTRICTED DATA",
+                                "banner_composed": "FRD",
+                                "default": "FRD"
                             }
                         },
                         {
@@ -6820,6 +6870,242 @@
                             }
                         },
                         {
+                            "categoryId": "sci_controls",
+                            "conceptId": "SI",
+                            "depth": 0,
+                            "description": "Special Intelligence",
+                            "group": "SCI Control System",
+                            "label": "SI",
+                            "name": "Special Intelligence",
+                            "order": 0,
+                            "requires": [
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "requiresDisplay": [
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP SECRET"
+                            ],
+                            "selected": false,
+                            "views": { "default": "SI", "ism": "SI" }
+                        },
+                        {
+                            "categoryId": "sci_controls",
+                            "conceptId": "TK",
+                            "depth": 0,
+                            "description": "Talent Keyhole",
+                            "group": "SCI Control System",
+                            "label": "TK",
+                            "name": "Talent Keyhole",
+                            "order": 0,
+                            "requires": [
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "requiresDisplay": [
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP SECRET"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "banner": "TALENT KEYHOLE",
+                                "default": "TK",
+                                "ism": "TK"
+                            }
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "RD",
+                            "description": "Restricted Data",
+                            "group": "Atomic Energy Act",
+                            "label": "RD",
+                            "name": "Restricted Data",
+                            "order": -100,
+                            "requires": [
+                                "NOFORN",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "requiresDisplay": [
+                                "NOFORN",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP SECRET"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "banner": "RESTRICTED DATA",
+                                "banner_composed": "RD",
+                                "default": "RD"
+                            }
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "FRD",
+                            "description": "Formerly Restricted Data",
+                            "group": "Atomic Energy Act",
+                            "label": "FRD",
+                            "name": "Formerly Restricted Data",
+                            "order": 100,
+                            "requires": [
+                                "NOFORN",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "requiresDisplay": [
+                                "NOFORN",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP SECRET"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "banner": "FORMERLY RESTRICTED DATA",
+                                "banner_composed": "FRD",
+                                "default": "FRD"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "ORCON",
+                            "description": "Originator Controlled",
+                            "group": "Dissemination Control",
+                            "label": "ORCON",
+                            "name": "Originator Controlled",
+                            "order": 200,
+                            "requires": [
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET",
+                                "UNCLASSIFIED"
+                            ],
+                            "requiresDisplay": [
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP SECRET",
+                                "UNCLASSIFIED"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "banner": "ORIGINATOR CONTROLLED",
+                                "banner_abbreviation": "ORCON",
+                                "default": "OC"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "NOFORN",
+                            "description": "Not Releasable to Foreign Nationals",
+                            "group": "Dissemination Control",
+                            "label": "NOFORN",
+                            "name": "Not Releasable to Foreign Nationals",
+                            "order": 500,
+                            "requires": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "requiresDisplay": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP SECRET"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "banner": "NOT RELEASABLE TO FOREIGN NATIONALS",
+                                "banner_abbreviation": "NOFORN",
+                                "default": "NF"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "REL-TO",
+                            "description": "Authorized for Release To",
+                            "group": "Dissemination Control",
+                            "label": "REL TO",
+                            "name": "Authorized for Release To",
+                            "order": 700,
+                            "requires": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "requiresDisplay": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP SECRET"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "banner": "AUTHORIZED FOR RELEASE TO",
+                                "banner_abbreviation": "REL TO",
+                                "default": "REL"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "RELIDO",
+                            "description": "Releasable by Information Disclosure Official",
+                            "group": "Dissemination Control",
+                            "label": "RELIDO",
+                            "name": "Releasable by Information Disclosure Official",
+                            "order": 800,
+                            "requires": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "requiresDisplay": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP SECRET"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "banner": "RELEASABLE BY INFORMATION DISCLOSURE OFFICIAL",
+                                "default": "RELIDO"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "DISPLAY-ONLY",
+                            "description": "Display Only",
+                            "group": "Dissemination Control",
+                            "label": "DISPLAY ONLY",
+                            "name": "Display Only",
+                            "order": 1200,
+                            "requires": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "requiresDisplay": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP SECRET"
+                            ],
+                            "selected": false,
+                            "views": {
+                                "banner": "DISPLAY ONLY",
+                                "default": "DISPLAY ONLY",
+                                "ism": "DISPLAYONLY"
+                            }
+                        },
+                        {
                             "categoryId": "owner_producer",
                             "conceptId": "USA",
                             "description": "United States",
@@ -7657,6 +7943,22 @@
                             "views": { "default": "50X", "portion": "50X" }
                         },
                         {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_NA_AEA",
+                            "description": "Not Applicable",
+                            "group": "Declassification Instruction Type",
+                            "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                            "name": "Not Applicable",
+                            "order": 0,
+                            "requires": ["RD", "FRD"],
+                            "requiresDisplay": ["RD", "FRD"],
+                            "selected": false,
+                            "views": {
+                                "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                "ism": "AEA"
+                            }
+                        },
+                        {
                             "categoryId": "source_list",
                             "conceptId": "SOURCE_CITATION",
                             "description": "Source Citation",
@@ -7755,6 +8057,40 @@
                                 "banner": "TALENT KEYHOLE",
                                 "default": "TK",
                                 "ism": "TK"
+                            }
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "RD",
+                            "description": "Restricted Data",
+                            "group": "Atomic Energy Act",
+                            "label": "RD",
+                            "name": "Restricted Data",
+                            "order": -100,
+                            "requires": ["NOFORN"],
+                            "requiresDisplay": ["NOFORN"],
+                            "selected": false,
+                            "views": {
+                                "banner": "RESTRICTED DATA",
+                                "banner_composed": "RD",
+                                "default": "RD"
+                            }
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "FRD",
+                            "description": "Formerly Restricted Data",
+                            "group": "Atomic Energy Act",
+                            "label": "FRD",
+                            "name": "Formerly Restricted Data",
+                            "order": 100,
+                            "requires": ["NOFORN"],
+                            "requiresDisplay": ["NOFORN"],
+                            "selected": false,
+                            "views": {
+                                "banner": "FORMERLY RESTRICTED DATA",
+                                "banner_composed": "FRD",
+                                "default": "FRD"
                             }
                         },
                         {
@@ -9404,6 +9740,22 @@
                                         "default": "50X",
                                         "portion": "50X"
                                     }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_NA_AEA",
+                                    "description": "Not Applicable",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                    "name": "Not Applicable",
+                                    "order": 0,
+                                    "requires": ["RD", "FRD"],
+                                    "requiresDisplay": ["RD", "FRD"],
+                                    "selected": false,
+                                    "views": {
+                                        "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                        "ism": "AEA"
+                                    }
                                 }
                             ],
                             "warnings": []
@@ -10798,6 +11150,22 @@
                                         "default": "50X",
                                         "portion": "50X"
                                     }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_NA_AEA",
+                                    "description": "Not Applicable",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                    "name": "Not Applicable",
+                                    "order": 0,
+                                    "requires": ["RD", "FRD"],
+                                    "requiresDisplay": ["RD", "FRD"],
+                                    "selected": false,
+                                    "views": {
+                                        "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                        "ism": "AEA"
+                                    }
                                 }
                             ],
                             "warnings": []
@@ -11684,6 +12052,22 @@
                                     "views": {
                                         "default": "50X",
                                         "portion": "50X"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_NA_AEA",
+                                    "description": "Not Applicable",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                    "name": "Not Applicable",
+                                    "order": 0,
+                                    "requires": ["RD", "FRD"],
+                                    "requiresDisplay": ["RD", "FRD"],
+                                    "selected": false,
+                                    "views": {
+                                        "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                        "ism": "AEA"
                                     }
                                 }
                             ],

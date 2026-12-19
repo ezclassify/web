@@ -279,11 +279,13 @@ export interface FacetState {
      * - `null`: the store's engine does not implement `suggest`; the facet picker
      *   should fall back to showing all concepts.
      * - `[]` (empty array): the engine ran and returned no suggestions for this
-     *   category (e.g. all concepts are gated by a sibling selection); the
+     *   category (e.g. a sibling selection conflicts with all of them); the
      *   picker should show only already-selected concepts so the user can
      *   deselect them.
      * - Non-empty array; the set of concepts the engine considers addable or
-     *   already selected.
+     *   already selected. An option that would bring a requirement is still
+     *   addable; its `requires` and `requiresDisplay` say what it would also
+     *   need, for the picker to show as a note.
      */
     allowableOptions: Suggestion[] | null;
     /** The assertions the user has already selected for this category. */

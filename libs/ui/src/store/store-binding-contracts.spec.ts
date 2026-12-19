@@ -15,6 +15,7 @@ import {
 } from './ezclassify-store';
 import type { Assertion, Suggestion } from '@ezclassify/types';
 import { EMPTY_RENDER_ASSESSMENT } from '../engine-result-mock';
+import { facetStateEqual } from './store-shared';
 import { onLevelState } from './page-rollup-harness';
 
 /**
@@ -257,6 +258,22 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
         expect(cb.mock.calls.length).toBe(callsAfterFirst);
 
         store.destroy();
+    });
+
+    it('facetStateEqual tells apart options that differ in a conflict or in what they would also need', () => {
+        const plain = suggestion('level', 'S');
+        const prev = { allowableOptions: [plain], selectedAssertions: [] };
+        expect(facetStateEqual(prev, [{ ...plain }], [])).toBe(true);
+        expect(
+            facetStateEqual(
+                prev,
+                [{ ...plain, requires: ['NF'], requiresDisplay: ['NOFORN'] }],
+                [],
+            ),
+        ).toBe(false);
+        expect(facetStateEqual(prev, [{ ...plain, gated: true }], [])).toBe(
+            false,
+        );
     });
 
     it('facetStateEqual fires when allowableOptions goes from null to non-null', async () => {

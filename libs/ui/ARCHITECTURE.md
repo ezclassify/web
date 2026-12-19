@@ -209,7 +209,9 @@ and list behavior across the four fields.
 - `composer-view.ts` is the one row renderer and surface: the pinned result
   row ("Saves as", with change marks, unread fragments flagged in place), the
   needed strip, a flat ranked list for a query and a grouped browse for an
-  empty one, gated rows, and the live region. A popover anchored to the field
+  empty one, rows a conflict rules out, and the live region. A row that
+  would bring a requirement stays selectable and carries the engine's note
+  of what it would also need. A popover anchored to the field
   on fine pointers; a sheet docked to the top of the keyboard on coarse
   pointers below 768px.
 - `composer-reading.ts` turns a process result into a reading: complete only

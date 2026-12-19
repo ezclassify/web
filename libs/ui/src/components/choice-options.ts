@@ -36,6 +36,30 @@ export interface ChoiceOption<T> {
     origin: ChoiceOrigin | undefined;
     blocked: boolean;
     depth: number | undefined;
+    /** What choosing it would also need (see {@link requirementHint}). */
+    hint: string | undefined;
+}
+
+/**
+ * The note an offered option carries when choosing it would bring a
+ * requirement, in the engine's own words for what it would also need. The
+ * option stays selectable; once chosen, what is missing is an ordinary
+ * validation error with its fix. A row a conflict forbids carries none.
+ *
+ * @param name - Words for a required concept the engine did not spell
+ */
+export function requirementHint(
+    row: Suggestion | undefined,
+    name?: (conceptId: string) => string | undefined,
+): string | undefined {
+    if (!row?.requires?.length || row.gated) return undefined;
+    const { requires } = row;
+    const names = requires.map(
+        (id, i) => row.requiresDisplay?.[i] || name?.(id) || id,
+    );
+    return t('choice.requiresHint').replace('{names}', () =>
+        names.join(t('choice.namesSeparator')),
+    );
 }
 
 type SuggestionsByCategory = ReadonlyMap<
@@ -77,6 +101,7 @@ export class ChoiceAvailability {
                 row.conceptId,
                 suggestionDepth(row),
                 row.gated ?? false,
+                row.requiresDisplay ?? row.requires ?? null,
             ]) ?? null,
         );
         if (signature === this.baselineSignature) return false;
@@ -154,6 +179,7 @@ export class ChoiceAvailability {
                 depth:
                     (liveRow && suggestionDepth(liveRow)) ??
                     (baseRow && suggestionDepth(baseRow)),
+                hint: held ? undefined : requirementHint(liveRow ?? baseRow),
             });
         }
         // A live tier order places newly offered children beside their parent.

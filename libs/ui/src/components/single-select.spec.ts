@@ -7,6 +7,7 @@ import type {
     Assertion,
     LocalContextSchemeEngineAdapter,
     SchemeEngineAdapter,
+    Suggestion,
 } from '@ezclassify/types';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -749,6 +750,65 @@ describe('SingleSelect', () => {
             ).toBeLessThan(0);
         component.destroy();
     });
+
+    it.each(['dropdown', 'cards'] as const)(
+        'offers a %s choice that would bring a requirement, with what it would also need as its description',
+        async (mode) => {
+            await component.init(container, toCtx(engine), { mode });
+            await demoRuntimeSettled();
+            const row = (conceptId: string, hint?: string): Suggestion => ({
+                conceptId,
+                categoryId: 'level',
+                label: conceptId,
+                name: conceptId,
+                description: '',
+                views: {},
+                group: 'level',
+                selected: false,
+                order: 0,
+                ...(hint
+                    ? { requires: ['other'], requiresDisplay: [hint] }
+                    : {}),
+            });
+            component.applyAllowableOptions([
+                row('level-1'),
+                row('level-2', 'Other'),
+            ]);
+            if (mode === 'dropdown') {
+                const options = Array.from(
+                    container.querySelector<HTMLSelectElement>(
+                        '.select-dropdown',
+                    )!.options,
+                ).slice(1);
+                expect(options.map((o) => o.disabled)).toEqual([false, false]);
+                expect(options[1].title).toContain('Also needs Other');
+                expect(options[1].getAttribute('aria-description')).toContain(
+                    'Also needs Other.',
+                );
+                expect(options[0].title).not.toContain('Also needs');
+            } else {
+                const cards = Array.from(
+                    container.querySelectorAll<HTMLElement>('.select-card'),
+                );
+                expect(cards.map((c) => c.dataset.conceptId)).toEqual([
+                    'level-1',
+                    'level-2',
+                ]);
+                const note = cards[1].querySelector('.select-card-hint')!;
+                expect(note.textContent).toBe('Also needs Other');
+                expect(
+                    cards[1].getAttribute('aria-describedby')?.split(' ')[0],
+                ).toBe(note.id);
+                expect(cards[0].querySelector('.select-card-hint')).toBeNull();
+                cards[1].click();
+                await demoRuntimeSettled();
+                expect(component.getAssertions()).toContainEqual(
+                    expect.objectContaining({ conceptId: 'level-2' }),
+                );
+            }
+            component.destroy();
+        },
+    );
 
     it('keeps choices compact and previews help in one shared detail panel', async () => {
         await component.init(container, toCtx(engine), { mode: 'cards' });

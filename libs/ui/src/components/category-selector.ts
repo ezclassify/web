@@ -467,7 +467,8 @@ export class CategorySelector extends ComponentBase {
      * this with the filtered results for this component's category.
      *
      * `null`: engine has no suggest; show all. `[]`: engine ran, nothing
-     * available for this category (gated); show only selected.
+     * available for this category (a conflict rules each out); show only
+     * selected.
      */
     applyAllowableOptions(options: Suggestion[] | null): void {
         if (this.availability.updateBaseline(options)) this.render();
@@ -679,7 +680,7 @@ export class CategorySelector extends ComponentBase {
             current ?? visible.find((option) => !option.blocked) ?? visible[0];
 
         for (let colIdx = 0; colIdx < visible.length; colIdx++) {
-            const { concept, origin, blocked } = visible[colIdx];
+            const { concept, origin, blocked, hint } = visible[colIdx];
             const isSelected = origin === 'stated';
             const isInferred = origin === 'inferred';
 
@@ -700,6 +701,7 @@ export class CategorySelector extends ComponentBase {
                 selected: isSelected,
                 blocked,
                 inferred: isInferred,
+                hint,
                 tabIndex: concept.id === stop?.concept.id ? 0 : -1,
                 className:
                     'category-selector-btn' +
@@ -735,7 +737,7 @@ export class CategorySelector extends ComponentBase {
                     const code = document.createElement('span');
                     code.className = 'category-selector-code';
                     code.textContent = codeView;
-                    btn.appendChild(code);
+                    btn.insertBefore(code, labelSpan.nextSibling);
                 }
             }
 

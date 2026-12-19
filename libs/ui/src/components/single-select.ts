@@ -440,6 +440,10 @@ export class SingleSelect extends ComponentBase {
      * store.
      */
     private get _visibleConcepts() {
+        return this.visibleChoices().map(({ concept }) => concept);
+    }
+
+    private visibleChoices() {
         const categoryId = this.primaryCategory.id;
         return this.availability
             .choices(
@@ -449,8 +453,17 @@ export class SingleSelect extends ComponentBase {
                 choiceOrigins(this.assertions, categoryId),
                 { pending: this.pendingText?.conceptId },
             )
-            .filter((choice) => !choice.blocked)
-            .map(({ concept }) => concept);
+            .filter((choice) => !choice.blocked);
+    }
+
+    /** What each visible choice would also need, by concept id. */
+    private visibleHints(): Map<string, string | undefined> {
+        return new Map(
+            this.visibleChoices().map(({ concept, hint }) => [
+                concept.conceptId,
+                hint,
+            ]),
+        );
     }
 
     /** Receive the Runtime's replacement choices for the category. */
@@ -594,6 +607,7 @@ export class SingleSelect extends ComponentBase {
     private renderDropdown(): void {
         if (!this.dropdownEl) return;
         const visible = this._visibleConcepts;
+        const hints = this.visibleHints();
         const explicit = this.selectedConceptId();
         const inferred = explicit
             ? undefined
@@ -603,10 +617,15 @@ export class SingleSelect extends ComponentBase {
         const existingValues = Array.from(this.dropdownEl.options)
             .slice(1)
             .map((option) => option.value);
+        const existingHints = Array.from(this.dropdownEl.options)
+            .slice(1)
+            .map((option) => option.dataset.hint);
         const needsRebuild =
             existingValues.length !== visible.length ||
             existingValues.some(
-                (value, index) => value !== visible[index].conceptId,
+                (value, index) =>
+                    value !== visible[index].conceptId ||
+                    existingHints[index] !== hints.get(value),
             );
         if (needsRebuild) {
             this.dropdownEl.innerHTML = '';
@@ -618,10 +637,15 @@ export class SingleSelect extends ComponentBase {
                 opt.value = c.conceptId;
                 opt.defaultSelected = c.conceptId === this.nativeDefaultValue;
                 opt.textContent = c.name;
+                // A native option has no room for a note: what it would also
+                // need rides in its title and accessible description.
+                const hint = hints.get(c.conceptId);
+                if (hint) opt.dataset.hint = hint;
                 this.attachConceptTitle(
                     opt,
                     c.conceptId,
                     this.primaryCategory.id,
+                    hint,
                 );
                 this.dropdownEl.appendChild(opt);
             }
@@ -665,6 +689,7 @@ export class SingleSelect extends ComponentBase {
         const inferredConceptId = this.inferredConceptId();
         const categoryColor = this.getCategoryColor(this.primaryCategory.id);
         const visible = this._visibleConcepts;
+        const hints = this.visibleHints();
 
         visible.forEach((entry, i) => {
             const isSelected = entry.conceptId === selectedConceptId;
@@ -744,6 +769,18 @@ export class SingleSelect extends ComponentBase {
                 : entry.name;
             content.appendChild(label);
 
+            // What the choice would also need: shown under the label and
+            // read first in the card's description.
+            const hint = hints.get(entry.conceptId);
+            const hintId = `select-card-hint-${this._labelIdPrefix}-${i}`;
+            if (hint) {
+                const note = document.createElement('div');
+                note.className = 'select-card-hint ez-option-note';
+                note.id = hintId;
+                note.textContent = hint;
+                content.appendChild(note);
+            }
+
             // Keep a per-option accessible description while rendering the
             // prose only once in the shared detail panel.
             const descText = this.getShortDescription(entry);
@@ -755,9 +792,13 @@ export class SingleSelect extends ComponentBase {
                 desc.textContent = descText;
                 content.appendChild(desc);
                 card.setAttribute('aria-labelledby', labelId);
-                card.setAttribute('aria-describedby', descId);
+                card.setAttribute(
+                    'aria-describedby',
+                    hint ? `${hintId} ${descId}` : descId,
+                );
             } else {
                 card.setAttribute('aria-labelledby', labelId);
+                if (hint) card.setAttribute('aria-describedby', hintId);
             }
 
             card.appendChild(content);

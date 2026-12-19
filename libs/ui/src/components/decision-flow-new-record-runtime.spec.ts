@@ -7,11 +7,13 @@
  * combined decision-flow hosts), and banners of the whole. Its Context is the
  * built-in CAPCO demo with the DAP layer, whose rules make a classified whole
  * owe a release choice, so a level chosen first leaves the whole invalid until
- * that choice is made. While it owes one, the engine offers only the options
- * that pay it; the flow keeps every step it walks and every choice the author
- * made, and walks the same steps the plain CAPCO demo Context does. The same
- * holds when the portions are marked first and roll up to more than the level
- * chosen covers: the whole stays what the author chose.
+ * that choice is made. A requirement never hides a choice: every option is
+ * offered from the start, one that would bring a requirement says so as a note,
+ * and once a level is chosen the flow keeps every step it walks and every
+ * choice the author made, walks the same steps the plain CAPCO demo Context
+ * does, and shows what the whole owes as an error naming the step that pays it.
+ * The same holds when the portions are marked first and roll up to more than
+ * the level chosen covers: the whole stays what the author chose.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
@@ -20,6 +22,7 @@ import {
     demoRuntimeSettled,
 } from '../../../../test-support/demo-runtime';
 import { EzClassifyUI } from '../ezclassify-ui';
+import { openFieldTools } from '../../test-fixtures/marking-tools';
 
 const BLOCK =
     'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231';
@@ -50,11 +53,15 @@ const STEPS = [
     'classification',
     'owner_producer',
     'sci_controls',
+    'aem',
     'dissemination',
     'authority_type',
     'declass_type',
     'source_list',
 ];
+
+/** The levels the CAPCO demo offers, in its order. */
+const LEVELS = ['UNCLASSIFIED', 'CONFIDENTIAL', 'SECRET', 'TOP_SECRET'];
 
 let ui: EzClassifyUI | undefined;
 afterEach(() => {
@@ -117,14 +124,25 @@ const steps = (flow: HTMLElement) =>
         flow.querySelectorAll<HTMLElement>('.ez-decision-flow__step-dot'),
     ).map((dot) => dot.dataset.categoryId);
 
-/** Open the flow, go to a step by its dot and press one of its options. */
-async function choose(flow: HTMLElement, category: string, concept: string) {
+/** Open the flow and go to a step by its dot. */
+async function goTo(flow: HTMLElement, category: string) {
     flow.querySelector<HTMLElement>('.ez-decision-flow')!.click();
     await settle();
     flow.querySelector<HTMLElement>(
         `.ez-decision-flow__step-dot[data-category-id="${category}"]`,
     )!.click();
     await settle();
+}
+
+/** The options the open step shows. */
+const options = (flow: HTMLElement) =>
+    Array.from(
+        flow.querySelectorAll<HTMLButtonElement>('.ez-decision-flow__option'),
+    );
+
+/** Open the flow, go to a step by its dot and press one of its options. */
+async function choose(flow: HTMLElement, category: string, concept: string) {
+    await goTo(flow, category);
     flow.querySelector<HTMLElement>(
         `.ez-decision-flow__option[data-concept-id="${concept}"]`,
     )!.click();
@@ -216,6 +234,59 @@ describe(
             },
         );
 
+        it('offers every choice on an empty marking, notes what a choice would also need, and shows what the chosen level owes as an error with the way to its step', async () => {
+            const form = await mount('capco-demo-dap');
+            await goTo(form.flow, 'classification');
+            const levels = options(form.flow);
+            expect(levels.map((o) => o.dataset.conceptId)).toEqual(LEVELS);
+            expect(
+                levels.filter((o) => o.dataset.blocked !== undefined),
+            ).toEqual([]);
+            // A control that needs a level is offered before one is chosen,
+            // with what it would also need as a note.
+            await goTo(form.flow, 'sci_controls');
+            const controls = options(form.flow);
+            expect(
+                controls.filter((o) => o.dataset.blocked !== undefined),
+            ).toEqual([]);
+            const si = controls.find((o) => o.dataset.conceptId === 'SI')!;
+            const note = si.querySelector('.ez-choice-button__hint')!;
+            expect(note.textContent).toBe(
+                'Also needs CONFIDENTIAL / SECRET / TOP SECRET',
+            );
+            // The note describes the option; it is not part of its name.
+            expect(note.getAttribute('aria-hidden')).toBe('true');
+            expect(si.getAttribute('aria-describedby')?.split(' ')).toContain(
+                note.id,
+            );
+
+            await choose(form.flow, 'classification', 'TOP_SECRET');
+            expect(form.doc.value).toBe('TOP SECRET');
+            expect(steps(form.flow)).toEqual(STEPS);
+            await rest();
+            expect(findings(form.flow)['Classification Marking']).toBe(
+                'Missing: Dissemination Control',
+            );
+            // The way to pay it is the step it names, a press away.
+            expect(
+                Array.from(
+                    form.flow.querySelectorAll<HTMLElement>(
+                        '.ez-decision-flow__missing-step',
+                    ),
+                    (link) => link.textContent,
+                ),
+            ).toContain('Dissemination Control');
+            const problems = Array.from(
+                openFieldTools(form.flow)?.querySelectorAll(
+                    '.ez-validation-errors__message',
+                ) ?? [],
+                (message) => message.textContent,
+            );
+            expect(problems).toContain(
+                'Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY',
+            );
+        });
+
         it('keeps the level when the next choice still leaves the whole owing a release choice', async () => {
             const form = await mount('capco-demo-dap');
             await choose(form.flow, 'classification', 'TOP_SECRET');
@@ -241,12 +312,8 @@ describe(
             await rest();
             expect(form.doc.value).toBe('TOP SECRET//NOFORN');
             expect(findings(form.flow)['Classification Marking']).toBe('');
-            // Paid, the marking opens a step the engine held back until then.
-            expect(steps(form.flow)).toEqual([
-                ...STEPS.slice(0, 3),
-                'aem',
-                ...STEPS.slice(3),
-            ]);
+            // Paying the requirement opens and closes no step.
+            expect(steps(form.flow)).toEqual(STEPS);
         });
 
         it('loses nothing switching between fields and the guided flow, half filled', async () => {

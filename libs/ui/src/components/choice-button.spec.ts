@@ -44,6 +44,20 @@ describe('shared native choice button', () => {
             expect(button.getAttribute(state)).toBe('true');
         },
     );
+    it('shows a hint under the label as its description, never its name, and still activates', () => {
+        const activate = vi.fn();
+        const button = choice({ hint: 'Also needs X', onActivate: activate });
+        const hint = button.querySelector('.ez-choice-button__hint')!;
+        expect(hint.textContent).toBe('Also needs X');
+        expect(hint.getAttribute('aria-hidden')).toBe('true');
+        expect(button.getAttribute('aria-describedby')).toBe(hint.id);
+        expect(button.hasAttribute('aria-disabled')).toBe(false);
+        button.click();
+        expect(activate).toHaveBeenCalledOnce();
+        const other = choice({ hint: 'Also needs Y' });
+        expect(other.getAttribute('aria-describedby')).not.toBe(hint.id);
+        expect(choice().hasAttribute('aria-describedby')).toBe(false);
+    });
     it('keeps explainable blocks native-enabled but prevents native disabled activation', () => {
         const activate = vi.fn();
         const explain = vi.fn();

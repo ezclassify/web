@@ -1193,6 +1193,49 @@ describe('CategorySelector', () => {
         expect(option().dataset.colIndex).toBe('0');
     });
 
+    it('offers an option that would bring a requirement, with what it would also need as its description', async () => {
+        await init({ categoryId: 'f2', showCodes: true });
+        const row = (conceptId: string, label: string) => ({
+            conceptId,
+            categoryId: 'f2',
+            label,
+            name: label,
+            description: '',
+            views: { default: label },
+            selected: false,
+            order: 0,
+            group: 'f2',
+        });
+        selector.applyAllowableOptions([
+            row('c4', 'Option X'),
+            {
+                ...row('c5', 'Option Y'),
+                requires: ['c1'],
+                requiresDisplay: ['A'],
+            },
+        ]);
+        const option = (id: string) =>
+            container.querySelector<HTMLButtonElement>(
+                `[data-concept-id="${id}"]`,
+            )!;
+        const note = option('c5').querySelector('.ez-choice-button__hint')!;
+        expect(note.textContent).toBe('Also needs A');
+        expect(note.getAttribute('aria-hidden')).toBe('true');
+        expect(option('c5').getAttribute('aria-describedby')).toBe(note.id);
+        // The note follows the label and any code beside it.
+        expect(option('c5').lastElementChild).toBe(note);
+        expect(option('c5').hasAttribute('aria-disabled')).toBe(false);
+        expect(
+            option('c4').querySelector('.ez-choice-button__hint'),
+        ).toBeNull();
+        activateChoice(option('c5'), 'Enter');
+        await vi.waitFor(() =>
+            expect(selector.getAssertions()).toContainEqual(
+                expect.objectContaining({ conceptId: 'c5' }),
+            ),
+        );
+    });
+
     it('offers multi-choice options beside existing choices and refuses an unavailable addition', async () => {
         const suggest = vi.mocked(engine.suggest!).getMockImplementation()!;
         vi.mocked(engine.suggest!).mockImplementation((input, options) => {

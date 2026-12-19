@@ -3,6 +3,7 @@ import type {
     SchemeEngineAdapter,
     Assertion,
     ValidationError,
+    SuggestResult,
 } from '@ezclassify/types';
 import type { SchemePublicView } from '@ezclassify/types';
 import { mockAssertion, mockProcessResult } from './engine-result-mock';
@@ -932,6 +933,49 @@ describe('Declarative attribute system (EzClassifyUI)', () => {
                 forms.store.get('document-marking').assertions,
             ).toMatchObject([{ conceptId: 'B', categoryId: 'level' }]);
             expect(select.value).toBe('B');
+
+            forms.destroy();
+        });
+
+        it('says in a native option title what choosing it would also need, and keeps it enabled', async () => {
+            const offered = vi.mocked(engine.suggest!).getMockImplementation()!;
+            vi.mocked(engine.suggest!).mockImplementation((...args) => {
+                const answer = offered(...args) as SuggestResult;
+                return {
+                    ...answer,
+                    suggestions: answer.suggestions.map((row) =>
+                        row.conceptId === 'C'
+                            ? {
+                                  ...row,
+                                  requires: ['A'],
+                                  requiresDisplay: ['A'],
+                              }
+                            : row,
+                    ),
+                };
+            });
+            const marking = document.createElement('input');
+            marking.type = 'hidden';
+            marking.id = 'document-marking';
+            marking.value = 'A';
+            marking.setAttribute('data-ezclassify-marking', '');
+            const select = document.createElement('select');
+            select.setAttribute('data-ezclassify-facet-of', 'document-marking');
+            select.setAttribute('data-ezclassify-category', 'level');
+            document.body.append(marking, select);
+
+            const forms = await createForms();
+            await vi.waitFor(() => expect(select.options.length).toBe(4));
+            const option = Array.from(select.options).find(
+                (o) => o.value === 'C',
+            )!;
+            expect(option.disabled).toBe(false);
+            expect(option.title).toBe('Also needs A');
+            expect(
+                Array.from(select.options)
+                    .filter((o) => o !== option)
+                    .map((o) => o.title),
+            ).toEqual(['', '', '']);
 
             forms.destroy();
         });

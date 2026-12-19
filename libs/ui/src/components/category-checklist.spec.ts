@@ -330,6 +330,40 @@ describe('CategoryChecklist', () => {
         checklist.applyAllowableOptions(suggestions(ids));
     const visibleChoices = () => boxes().map((box) => box.dataset.conceptId);
 
+    it('offers an item that would bring a requirement, with what it would also need as its description', async () => {
+        await init();
+        checklist.applyAllowableOptions(
+            suggestions(['item-a', 'item-b']).map((row) =>
+                row.conceptId === 'item-b'
+                    ? {
+                          ...row,
+                          requires: ['item-c'],
+                          requiresDisplay: ['Item C'],
+                      }
+                    : row,
+            ),
+        );
+        expect(visibleChoices()).toEqual(['item-a', 'item-b']);
+        const box = boxes()[1];
+        expect(box.disabled).toBe(false);
+        const note = box
+            .closest('.category-checklist-item')!
+            .querySelector('.category-checklist-hint')!;
+        expect(note.textContent).toBe('Also needs Item C');
+        expect(note.getAttribute('aria-hidden')).toBe('true');
+        expect(box.getAttribute('aria-describedby')).toBe(note.id);
+        expect(
+            boxes()[0]
+                .closest('.category-checklist-item')!
+                .querySelector('.category-checklist-hint'),
+        ).toBeNull();
+        // The note never blocks the choice.
+        box.click();
+        expect(checklist.getAssertions().map((a) => a.conceptId)).toContain(
+            'item-b',
+        );
+    });
+
     it('offers an item the Runtime adds beside a checked choice and removes it when unchecked', async () => {
         vi.mocked(engine.suggest).mockImplementation((input) => ({
             warnings: [],

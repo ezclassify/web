@@ -50,6 +50,7 @@ import type {
     Warning,
 } from '@ezclassify/types';
 import { SuggestionCatalog } from './suggestion-catalog';
+import { requirementHint } from '../choice-options';
 import { takenFromWhole } from '../../assertion-identity';
 import { t } from '../../i18n';
 import { fixAssertions, ruleErrorsFrom } from '../rule-errors';
@@ -190,8 +191,8 @@ export interface ComposerPort {
      */
     suggestions(live?: readonly Assertion[]): Promise<Suggestion[]>;
     /**
-     * Suggestions for `query` that the scheme's rules gate right now, with what
-     * each one needs first. Optional; without it no row is shown as gated.
+     * Suggestions for `query` that a conflict with the marking rules out right
+     * now. Optional; without it no row is shown as gated.
      */
     gated?(query: string, live: readonly Assertion[]): Promise<Suggestion[]>;
     /** The value the field currently stores. */
@@ -235,7 +236,10 @@ export interface ComposerPort {
         assertions: readonly Assertion[],
         ref: FixConceptReference,
     ): Assertion[];
-    /** A short name for a concept id, for gated-row reasons and change marks. */
+    /**
+     * A short name for a concept id, for change marks and for what an option
+     * would also need when the engine does not spell it.
+     */
     conceptName?(conceptId: string): string;
     /**
      * A row for an assertion the catalog does not offer (a concept the engine
@@ -267,8 +271,15 @@ export type ComposerRow =
           readonly action: ComposerRowAction;
           /** For a replace, the label of the concept it replaces. */
           readonly replaces?: string;
+          /** A conflict with the marking rules it out; not selectable. */
           readonly gated: boolean;
           readonly gatedReason?: string;
+          /**
+           * What choosing it would also need, in the engine's words. The row
+           * stays selectable; once chosen, what is missing is a validation
+           * error with its fix.
+           */
+          readonly hint?: string;
       }
     | {
           readonly kind: 'correction';
@@ -1270,6 +1281,11 @@ export class ComposerController {
         }
         const gatedRow = this.gatedByKey.get(key);
         const gated = !!(gatedRow ?? suggestion.gated);
+        const hint = checked
+            ? undefined
+            : requirementHint(gatedRow ?? suggestion, (id) =>
+                  this.port.conceptName?.(id),
+              );
         return {
             kind: 'concept',
             id: `c-${idPart(suggestion.categoryId)}-${idPart(suggestion.conceptId)}`,
@@ -1280,23 +1296,9 @@ export class ComposerController {
             action,
             replaces,
             gated,
-            gatedReason: gated
-                ? this.gatedReason(gatedRow ?? suggestion)
-                : undefined,
+            gatedReason: gated ? t('composer.unavailable') : undefined,
+            hint,
         };
-    }
-
-    private gatedReason(s: Suggestion): string {
-        const requires = s.requires ?? [];
-        if (requires.length === 0) return t('composer.unavailable');
-        const names = requires.map(
-            (id, i) =>
-                s.requiresDisplay?.[i] ?? this.port.conceptName?.(id) ?? id,
-        );
-        return t('composer.addFirst').replace(
-            '{names}',
-            names.join(t('composer.namesSeparator')),
-        );
     }
 
     /** Corrections and rule fixes, offered first while anything is wrong. */
