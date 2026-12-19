@@ -23,6 +23,7 @@ import {
 } from '../../../../test-support/demo-runtime';
 import { EzClassifyUI } from '../ezclassify-ui';
 import { openFieldTools } from '../../test-fixtures/marking-tools';
+import { OPTION_HINT_CUE, optionHintOf } from './option-hint';
 
 const BLOCK =
     'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231';
@@ -59,6 +60,9 @@ const STEPS = [
     'declass_type',
     'source_list',
 ];
+
+/** What a classified level would also need under the DAP layer. */
+const RELEASE_NOTE = 'Also needs NOFORN / REL TO / RELIDO / DISPLAY ONLY';
 
 /** The levels the CAPCO demo offers, in its order. */
 const LEVELS = ['UNCLASSIFIED', 'CONFIDENTIAL', 'SECRET', 'TOP_SECRET'];
@@ -242,6 +246,37 @@ describe(
             expect(
                 levels.filter((o) => o.dataset.blocked !== undefined),
             ).toEqual([]);
+            // A classified level would bring the release requirement, and says
+            // so as a note that describes it; UNCLASSIFIED brings none.
+            const levelNotes = Object.fromEntries(
+                levels.map((o) => [o.dataset.conceptId, optionHintOf(o)]),
+            );
+            expect(levelNotes).toEqual({
+                UNCLASSIFIED: undefined,
+                CONFIDENTIAL: RELEASE_NOTE,
+                SECRET: RELEASE_NOTE,
+                TOP_SECRET: RELEASE_NOTE,
+            });
+            const topSecret = levels.find(
+                (o) => o.dataset.conceptId === 'TOP_SECRET',
+            )!;
+            // The note is the option's description and shows in its tooltip
+            // on keyboard focus; the button shows only its label and a cue.
+            const topSecretNote =
+                topSecret.querySelector<HTMLElement>('.ez-option-hint')!;
+            expect(topSecretNote.hidden).toBe(true);
+            expect(
+                topSecret.getAttribute('aria-describedby')?.split(' '),
+            ).toContain(topSecretNote.id);
+            expect(topSecret.classList.contains(OPTION_HINT_CUE)).toBe(true);
+            topSecret.focus();
+            await vi.waitFor(() =>
+                expect(
+                    document.body.querySelector('.ez-tooltip:not([hidden])')
+                        ?.textContent,
+                ).toContain(RELEASE_NOTE),
+            );
+            topSecret.blur();
             // A control that needs a level is offered before one is chosen,
             // with what it would also need as a note.
             await goTo(form.flow, 'sci_controls');
@@ -250,12 +285,10 @@ describe(
                 controls.filter((o) => o.dataset.blocked !== undefined),
             ).toEqual([]);
             const si = controls.find((o) => o.dataset.conceptId === 'SI')!;
-            const note = si.querySelector('.ez-choice-button__hint')!;
-            expect(note.textContent).toBe(
+            expect(optionHintOf(si)).toBe(
                 'Also needs CONFIDENTIAL / SECRET / TOP SECRET',
             );
-            // The note describes the option; it is not part of its name.
-            expect(note.getAttribute('aria-hidden')).toBe('true');
+            const note = si.querySelector('.ez-option-hint')!;
             expect(si.getAttribute('aria-describedby')?.split(' ')).toContain(
                 note.id,
             );

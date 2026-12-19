@@ -258,13 +258,6 @@
     line-height: 1.4;
     flex: 1;
 }
-/* The label with its option note stacked under it. */
-.category-checklist-text {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-width: 0;
-}
 .category-checklist-item--inferred .category-checklist-box {
     border-style: dashed;
 }

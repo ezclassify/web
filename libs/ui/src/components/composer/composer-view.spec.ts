@@ -4,6 +4,7 @@
  * on a plain input over the in-memory port, so what is asserted is the view,
  * not any one field.
  */
+import { OPTION_HINT_CUE } from '../option-hint';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComposerController } from './composer-controller';
 import { registerMarkingTools } from '../marking-tools';
@@ -732,11 +733,18 @@ describe('rows the rules gate and queries that match nothing', () => {
         expect(row.hasAttribute('aria-disabled')).toBe(false);
         const note = row.querySelector('.ez-composer__also-needs')!;
         expect(note.textContent).toBe('Also needs NOFORN');
-        // Read once, as the description, not as part of the option's name.
-        expect(note.getAttribute('aria-hidden')).toBe('true');
+        // Read as the description, shown in the row's help on hover, and
+        // marked by a cue on the label; the row adds no visible line.
+        expect(note.hasAttribute('hidden')).toBe(true);
         expect(row.getAttribute('aria-describedby')?.split(' ')).toContain(
             note.id,
         );
+        expect(row.title).toContain('Also needs NOFORN');
+        expect(
+            row
+                .querySelector('.ez-composer__short')!
+                .classList.contains(OPTION_HINT_CUE),
+        ).toBe(true);
         // Choosing it is not blocked: the requirement is left to validation.
         expect(activeRow(input)).toBe(row);
         press(input, 'Enter');

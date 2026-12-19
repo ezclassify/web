@@ -502,11 +502,6 @@
     white-space: nowrap;
     color: var(--ez-composer-secondary);
 }
-/* The option note shares the row's line and wraps inside it. */
-.ez-composer__also-needs {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
 .ez-composer__action {
     /* What choosing the row does, as a note on the row: lowercase, italic,
        regular weight, so it never reads as a second button inside it. */

@@ -93,16 +93,18 @@ error in `snapshot.marking.errors`, and any fix the engine proposes is in
 - `requires` and `requiresDisplay` say what choosing the option would also
   need. `requires` holds concept ids; `requiresDisplay` holds the same items,
   index for index, as the marking writes them. Show `requiresDisplay` as a
-  quiet note on the option, such as "Also needs NOFORN", and make it part of
-  the option's accessible description. Do not stop the user from choosing it.
-  Both are absent when choosing the option would add nothing.
+  hint on the option, such as "Also needs NOFORN", in its tooltip or help, and
+  make it part of the option's accessible description. Do not stop the user
+  from choosing it. Both are absent when choosing the option would add
+  nothing.
 - `gated: true` marks an option a conflict with the marking rules out. It
   appears only when a picker asks with a filter and `includeGated`, as a typed
   search does to explain why a match is missing. Show it disabled, if at all.
 
-The built-in pickers show the note under the option's label and read it as
-the option's description. The native `<select>` binding puts it in the
-option's `title`.
+The built-in pickers keep the option its usual size, mark its label with a
+dotted underline, show the hint in the option's tooltip on hover and keyboard
+focus, and read it as the option's description. The native `<select>` binding
+puts it in the option's `title`.
 
 ## jQuery / Select2 shape
 

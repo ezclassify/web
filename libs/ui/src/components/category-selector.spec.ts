@@ -1,4 +1,5 @@
 import { openFieldTools } from '../../test-fixtures/marking-tools';
+import { OPTION_HINT_CUE, optionHintOf } from './option-hint';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
     CategorySelector,
@@ -1218,16 +1219,18 @@ describe('CategorySelector', () => {
             container.querySelector<HTMLButtonElement>(
                 `[data-concept-id="${id}"]`,
             )!;
-        const note = option('c5').querySelector('.ez-choice-button__hint')!;
-        expect(note.textContent).toBe('Also needs A');
-        expect(note.getAttribute('aria-hidden')).toBe('true');
-        expect(option('c5').getAttribute('aria-describedby')).toBe(note.id);
-        // The note follows the label and any code beside it.
-        expect(option('c5').lastElementChild).toBe(note);
-        expect(option('c5').hasAttribute('aria-disabled')).toBe(false);
+        // The hint describes the option and marks it with a cue; the option
+        // shows nothing more than its label.
+        expect(optionHintOf(option('c5'))).toBe('Also needs A');
+        const note = option('c5').querySelector('.ez-option-hint')!;
+        expect(note.hasAttribute('hidden')).toBe(true);
         expect(
-            option('c4').querySelector('.ez-choice-button__hint'),
-        ).toBeNull();
+            option('c5').getAttribute('aria-describedby')?.split(' ')[0],
+        ).toBe(note.id);
+        expect(option('c5').classList.contains(OPTION_HINT_CUE)).toBe(true);
+        expect(option('c5').hasAttribute('aria-disabled')).toBe(false);
+        expect(optionHintOf(option('c4'))).toBeUndefined();
+        expect(option('c4').classList.contains(OPTION_HINT_CUE)).toBe(false);
         activateChoice(option('c5'), 'Enter');
         await vi.waitFor(() =>
             expect(selector.getAssertions()).toContainEqual(

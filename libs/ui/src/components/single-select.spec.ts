@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { OPTION_HINT_CUE, optionHintOf } from './option-hint';
 import {
     openContext,
     schemeOnlyContext,
@@ -794,12 +795,18 @@ describe('SingleSelect', () => {
                     'level-1',
                     'level-2',
                 ]);
-                const note = cards[1].querySelector('.select-card-hint')!;
-                expect(note.textContent).toBe('Also needs Other');
+                expect(optionHintOf(cards[1])).toBe('Also needs Other');
+                const note = cards[1].querySelector('.ez-option-hint')!;
+                expect(note.hasAttribute('hidden')).toBe(true);
                 expect(
                     cards[1].getAttribute('aria-describedby')?.split(' ')[0],
                 ).toBe(note.id);
-                expect(cards[0].querySelector('.select-card-hint')).toBeNull();
+                expect(
+                    cards[1]
+                        .querySelector('.select-card-label')!
+                        .classList.contains(OPTION_HINT_CUE),
+                ).toBe(true);
+                expect(optionHintOf(cards[0])).toBeUndefined();
                 cards[1].click();
                 await demoRuntimeSettled();
                 expect(component.getAssertions()).toContainEqual(

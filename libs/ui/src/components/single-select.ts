@@ -49,6 +49,7 @@ import {
     type WritingField,
 } from '../written-concept';
 import { viewOutputOf } from '../format-resolver';
+import { attachOptionHint } from './option-hint';
 
 const SINGLE_SELECT_CSS: string = singleSelectCss;
 
@@ -769,18 +770,6 @@ export class SingleSelect extends ComponentBase {
                 : entry.name;
             content.appendChild(label);
 
-            // What the choice would also need: shown under the label and
-            // read first in the card's description.
-            const hint = hints.get(entry.conceptId);
-            const hintId = `select-card-hint-${this._labelIdPrefix}-${i}`;
-            if (hint) {
-                const note = document.createElement('div');
-                note.className = 'select-card-hint ez-option-note';
-                note.id = hintId;
-                note.textContent = hint;
-                content.appendChild(note);
-            }
-
             // Keep a per-option accessible description while rendering the
             // prose only once in the shared detail panel.
             const descText = this.getShortDescription(entry);
@@ -792,13 +781,9 @@ export class SingleSelect extends ComponentBase {
                 desc.textContent = descText;
                 content.appendChild(desc);
                 card.setAttribute('aria-labelledby', labelId);
-                card.setAttribute(
-                    'aria-describedby',
-                    hint ? `${hintId} ${descId}` : descId,
-                );
+                card.setAttribute('aria-describedby', descId);
             } else {
                 card.setAttribute('aria-labelledby', labelId);
-                if (hint) card.setAttribute('aria-describedby', hintId);
             }
 
             card.appendChild(content);
@@ -809,6 +794,15 @@ export class SingleSelect extends ComponentBase {
             check.setAttribute('aria-hidden', 'true');
             check.textContent = '\u2713';
             card.appendChild(check);
+            const hint = hints.get(entry.conceptId);
+            if (hint)
+                attachOptionHint({
+                    target: card,
+                    hint,
+                    cue: label,
+                    root: this.options.root,
+                    visible: this.shouldShowTooltip(),
+                });
 
             // Events
             card.addEventListener('click', () => this.selectCard(i));

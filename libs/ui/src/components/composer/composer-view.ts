@@ -52,6 +52,7 @@ import {
 import { suggestionDepth } from './suggestion-catalog';
 import { ruleErrorsFrom } from '../rule-errors';
 import { dismissStatusMarkPopover, setStatusMarkDraft } from '../status-mark';
+import { OPTION_HINT_CUE } from '../option-hint';
 import composerCss from './composer.css?inline';
 
 /** More broken rules than this fold under one line in the result row. */
@@ -2124,7 +2125,7 @@ export class ComposerView {
             detail.replace(/\s*\n+\s*/g, ' ').trim(),
         );
         def.hidden = true;
-        el.title = detail;
+        el.title = row.hint ? `${row.hint}\n${detail}` : detail;
         def.id = `${el.id}-def`;
         el.appendChild(def);
         this.describeRow(el);
@@ -2247,7 +2248,8 @@ export class ComposerView {
         }
         const line = document.createElement('span');
         line.className = 'ez-composer__line';
-        line.appendChild(this.span('ez-composer__short', sug.label));
+        const short = this.span('ez-composer__short', sug.label);
+        line.appendChild(short);
         const long =
             sug.name && sug.name.toLowerCase() !== sug.label.toLowerCase()
                 ? sug.name
@@ -2267,14 +2269,14 @@ export class ComposerView {
         const action = this.actionText(row);
         if (action) line.appendChild(this.span('ez-composer__action', action));
         if (row.hint) {
-            // A note that never blocks the row: read as its description.
-            const hint = this.span(
-                'ez-composer__also-needs ez-option-note',
-                row.hint,
-            );
+            // A note that never blocks the row: a cue on its label, the note
+            // in the row's help on hover, and read as its description.
+            const hint = this.span('ez-composer__also-needs', row.hint);
             hint.id = `${el.id}-hint`;
-            hint.setAttribute('aria-hidden', 'true');
+            hint.hidden = true;
             line.appendChild(hint);
+            short.classList.add(OPTION_HINT_CUE);
+            el.title = row.hint;
         }
         if (s.mode === 'ranked' && sug.group) {
             line.appendChild(this.span('ez-composer__category', sug.group));

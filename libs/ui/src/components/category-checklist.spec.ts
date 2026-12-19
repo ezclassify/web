@@ -1,4 +1,5 @@
 import { afterEach, describe, it, expect, beforeEach, vi } from 'vitest';
+import { OPTION_HINT_CUE, optionHintOf } from './option-hint';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -346,17 +347,21 @@ describe('CategoryChecklist', () => {
         expect(visibleChoices()).toEqual(['item-a', 'item-b']);
         const box = boxes()[1];
         expect(box.disabled).toBe(false);
-        const note = box
-            .closest('.category-checklist-item')!
-            .querySelector('.category-checklist-hint')!;
-        expect(note.textContent).toBe('Also needs Item C');
-        expect(note.getAttribute('aria-hidden')).toBe('true');
-        expect(box.getAttribute('aria-describedby')).toBe(note.id);
+        const item = box.closest('.category-checklist-item')!;
+        expect(optionHintOf(item)).toBe('Also needs Item C');
+        const note = item.querySelector('.ez-option-hint')!;
+        expect(note.hasAttribute('hidden')).toBe(true);
+        expect(box.getAttribute('aria-describedby')?.split(' ')[0]).toBe(
+            note.id,
+        );
         expect(
-            boxes()[0]
-                .closest('.category-checklist-item')!
-                .querySelector('.category-checklist-hint'),
-        ).toBeNull();
+            item
+                .querySelector('.category-checklist-label')!
+                .classList.contains(OPTION_HINT_CUE),
+        ).toBe(true);
+        expect(
+            optionHintOf(boxes()[0].closest('.category-checklist-item')!),
+        ).toBeUndefined();
         // The note never blocks the choice.
         box.click();
         expect(checklist.getAssertions().map((a) => a.conceptId)).toContain(

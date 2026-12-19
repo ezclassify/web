@@ -73,16 +73,6 @@
         var(--_ez-default-color-border, #d1d5db)
     );
 }
-/* The option note sits on its own line under the label. */
-.ez-choice-button__hint {
-    display: block;
-    flex-basis: 100%;
-    text-align: start;
-}
-.ez-choice-button:is([aria-checked='true'], [aria-pressed='true'])
-    .ez-choice-button__hint {
-    color: inherit;
-}
 @media (pointer: coarse) {
     .ez-choice-button {
         min-height: 2.75rem;

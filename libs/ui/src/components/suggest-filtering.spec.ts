@@ -29,6 +29,7 @@ import { SingleSelect } from './single-select';
 import { CategorySelector } from './category-selector';
 import { CategoryChecklist } from './category-checklist';
 import { DecisionFlow } from './decision-flow';
+import { optionHintOf } from './option-hint';
 import { schemeOnlyContext } from '../../test-fixtures/context-doubles';
 
 const toCtx = (eng: unknown) => schemeOnlyContext(eng as never);
@@ -418,11 +419,7 @@ describe('store-driven suggest filtering (facet subscription)', () => {
                 .filter((el) =>
                     SCHOOL.test(el.textContent?.toUpperCase() ?? ''),
                 )
-                .map(
-                    (el) =>
-                        el.querySelector('.ez-choice-button__hint')
-                            ?.textContent,
-                );
+                .map((el) => optionHintOf(el));
             expect(notes.length).toBeGreaterThan(0);
             for (const note of notes) expect(note).toMatch(NEEDS_LEVEL);
         });

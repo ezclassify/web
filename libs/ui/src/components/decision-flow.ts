@@ -114,6 +114,7 @@ import {
     choiceOrigins,
     requirementHint,
 } from './choice-options';
+import { attachOptionHint } from './option-hint';
 import decisionFlowCss from './decision-flow.css?inline';
 import { getPublicFormatLayout, viewForCategory } from '../format-layout';
 import { observeNativeLock } from './dom-helpers';
@@ -2215,7 +2216,6 @@ export class DecisionFlow extends ComponentBase {
                 selected: pressed,
                 disabled: this.locked,
                 blocked,
-                hint,
                 tabIndex:
                     concept.id === selected ||
                     (!selected && concept.id === first)
@@ -2277,6 +2277,13 @@ export class DecisionFlow extends ComponentBase {
                 optionsEl,
                 inferred.get(concept.id),
             );
+            if (hint)
+                attachOptionHint({
+                    target: btn,
+                    hint,
+                    root: this.options.root,
+                    visible: this.shouldShowTooltip(),
+                });
 
             optionsEl.appendChild(
                 concept.textInput && chosen.has(concept.id)
@@ -2375,7 +2382,6 @@ export class DecisionFlow extends ComponentBase {
         description.id = `df-desc-${step.categoryId}-${concept.id}`;
         description.textContent = hint.description;
         optionsEl.appendChild(description);
-        // After any note the button carries, such as what it would also need.
         const described = btn.getAttribute('aria-describedby');
         btn.setAttribute(
             'aria-describedby',
@@ -2874,7 +2880,6 @@ export class DecisionFlow extends ComponentBase {
                 selected: isChecked,
                 disabled: this.locked,
                 blocked,
-                hint,
                 tabIndex: concept.id === stop?.concept.id ? 0 : -1,
                 className:
                     'ez-decision-flow__option' +
@@ -2912,6 +2917,13 @@ export class DecisionFlow extends ComponentBase {
                 optionsEl,
                 inferred.get(concept.id),
             );
+            if (hint)
+                attachOptionHint({
+                    target: btn,
+                    hint,
+                    root: this.options.root,
+                    visible: this.shouldShowTooltip(),
+                });
 
             optionsEl.appendChild(
                 concept.textInput && isChecked

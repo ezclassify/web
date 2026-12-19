@@ -58,6 +58,7 @@ import {
 import { ChoiceExplanation } from './choice-explanation';
 import choiceButtonCss from './choice-button.css?inline';
 import categorySelectorCss from './category-selector.css?inline';
+import { attachOptionHint } from './option-hint';
 
 const CATEGORY_SELECTOR_CSS: string = categorySelectorCss;
 
@@ -701,7 +702,6 @@ export class CategorySelector extends ComponentBase {
                 selected: isSelected,
                 blocked,
                 inferred: isInferred,
-                hint,
                 tabIndex: concept.id === stop?.concept.id ? 0 : -1,
                 className:
                     'category-selector-btn' +
@@ -737,12 +737,19 @@ export class CategorySelector extends ComponentBase {
                     const code = document.createElement('span');
                     code.className = 'category-selector-code';
                     code.textContent = codeView;
-                    btn.insertBefore(code, labelSpan.nextSibling);
+                    btn.appendChild(code);
                 }
             }
 
             // Tooltip
             this.attachConceptTitle(btn, concept.id, row.category.id);
+            if (hint)
+                attachOptionHint({
+                    target: btn,
+                    hint,
+                    root: this.options.root,
+                    visible: this.shouldShowTooltip(),
+                });
 
             btn.addEventListener('focus', () => this.rememberOption(btn));
 

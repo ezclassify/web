@@ -34,6 +34,7 @@ import {
 import { t } from '../i18n';
 import { createFieldAction, type ToggleAction } from './clear-button';
 import { chromeReach } from './field-chrome';
+import { attachOptionHint, optionHintOf } from './option-hint';
 
 const CATEGORY_CHECKLIST_CSS: string = categoryChecklistCss;
 
@@ -426,8 +427,7 @@ export class CategoryChecklist extends ComponentBase {
                     box.dataset.conceptId === available[index].concept.id &&
                     box.parentElement?.dataset.depth ===
                         String(available[index].depth ?? 0) &&
-                    box.parentElement.querySelector('.category-checklist-hint')
-                        ?.textContent === available[index].hint,
+                    optionHintOf(box.parentElement) === available[index].hint,
             )
         ) {
             boxes.forEach((box, index) =>
@@ -732,20 +732,16 @@ export class CategoryChecklist extends ComponentBase {
             this.attachConceptTitle(checkbox, concept.id, this.categoryId);
             if (checkbox.title) item.title = checkbox.title;
 
-            if (hint) {
-                // A note under the label that never blocks the choice. The
-                // box is named by its label and described by the note.
-                const text = document.createElement('span');
-                text.className = 'category-checklist-text';
-                const note = document.createElement('span');
-                note.className = 'category-checklist-hint ez-option-note';
-                note.id = `${checkbox.id}-hint`;
-                note.textContent = hint;
-                note.setAttribute('aria-hidden', 'true');
-                checkbox.setAttribute('aria-describedby', note.id);
-                text.append(label, note);
-                item.append(checkbox, box, text);
-            } else item.append(checkbox, box, label);
+            item.append(checkbox, box, label);
+            if (hint)
+                attachOptionHint({
+                    target: item,
+                    hint,
+                    root: this.options.root,
+                    focusables: [checkbox],
+                    cue: label,
+                    visible: this.shouldShowTooltip(),
+                });
             this.updateChoiceState(checkbox, origin);
             column.appendChild(item);
         }
