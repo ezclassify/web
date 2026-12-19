@@ -17,6 +17,14 @@
  *   does.
  * - Under `requireLevel`, a whole must carry a level, even an empty one, as a
  *   scheme with a required category judges a blank marking.
+ * - Under `documentSigner`, a HIGH whole judged as its document (a call that
+ *   names its parts, even none) must carry a signer, as a document's classified
+ *   banner asks for its authority block.
+ *
+ * A call restricted to one surface is judged on what it states: a finding about
+ * a category of another scope, or about a concept of one, is not made on it. A
+ * whole that does not cover a part is offered the fix that raises its level to
+ * the part's.
  *
  * The named condition `when-high` holds while the marking's level is HIGH.
  */
@@ -126,6 +134,7 @@ function judge(
     opts: ProcessOpts | undefined,
     strict: boolean,
     requireLevel = false,
+    documentSigner = false,
 ) {
     const surface =
         opts?.outputFormat === RECORD
@@ -177,6 +186,31 @@ function judge(
                     affectedConcepts: [p.conceptId],
                 });
     }
+    const highest = (opts?.parts ?? [])
+        .flatMap((part) => read(part).facts)
+        .filter((a) => a.categoryId === 'level')
+        .sort((a, b) => RANK[b.conceptId] - RANK[a.conceptId])[0];
+    const held = facts.filter((a) => a.categoryId === 'level');
+    const fixes =
+        highest && RANK[highest.conceptId] > level
+            ? [
+                  {
+                      message: `Replace ${held.map((a) => a.conceptId).join(', ') || 'nothing'} with ${highest.conceptId}`,
+                      rendered: write(
+                          [
+                              ...facts.filter((a) => a.categoryId !== 'level'),
+                              fact(highest.conceptId),
+                          ],
+                          'header',
+                      ),
+                      keeps: facts
+                          .filter((a) => a.categoryId !== 'level')
+                          .map(ref),
+                      adds: [ref(fact(highest.conceptId))],
+                      removes: held.map(ref),
+                  },
+              ]
+            : [];
     if (
         facts.some((a) => SCOPE_OF[a.categoryId] === 'record') &&
         !facts.some((a) => a.categoryId === 'signer')
@@ -207,17 +241,45 @@ function judge(
             message: 'A HIGH header must carry TAG-A.',
             affectedConcepts: ['TAG-A'],
         });
+    if (
+        documentSigner &&
+        opts?.parts !== undefined &&
+        opts?.context?.role !== 'part' &&
+        has('HIGH') &&
+        !facts.some((a) => a.categoryId === 'signer') &&
+        !errors.some((e) => e.constraintId === '_required-category:signer')
+    )
+        errors.push({
+            constraintId: '_required-category:signer',
+            message: 'Signer is required.',
+            categoryId: 'signer',
+        });
+    // A call restricted to a surface is judged on what it states.
+    const restricted = opts?.surface;
+    const findings = restricted
+        ? errors.filter((error) =>
+              error.categoryId !== undefined
+                  ? SCOPE_OF[error.categoryId] === restricted
+                  : !error.affectedConcepts?.some(
+                        (id) => SCOPE_OF[CATEGORY[id]] !== restricted,
+                    ),
+          )
+        : errors;
     const onSurface = facts.filter((a) => SCOPE_OF[a.categoryId] === surface);
     const rendered = write(facts, surface);
     return {
         assertions: facts,
         rendered,
-        valid: errors.length === 0,
-        inputWasValid: errors.length === 0,
-        errors,
+        valid: findings.length === 0,
+        inputWasValid: findings.length === 0,
+        errors: findings,
         warnings: [],
         appliedFixes: [],
-        proposedFixes: [],
+        proposedFixes: findings.some((e) =>
+            e.constraintId.startsWith('_part-coverage'),
+        )
+            ? fixes
+            : [],
         notices: [],
         // The engine writes the outputs a call names; these calls name none.
         renders: {},
@@ -248,12 +310,14 @@ function judge(
  *   does, instead of in the same turn, as the in-process engine does
  * @param options.strict - Apply the whole rule that asks a HIGH whole for TAG-A
  * @param options.requireLevel - Report a whole that carries no level
+ * @param options.documentSigner - Ask a HIGH document for a signer
  */
 export function scopedWholeEngine(
     options: {
         remote?: boolean;
         strict?: boolean;
         requireLevel?: boolean;
+        documentSigner?: boolean;
     } = {},
 ) {
     const calls: EngineCall[] = [];
@@ -264,6 +328,7 @@ export function scopedWholeEngine(
     };
     const strict = !!options.strict;
     const requireLevel = !!options.requireLevel;
+    const documentSigner = !!options.documentSigner;
     const concepts = Object.keys(CATEGORY).map((id, position) => ({
         id,
         name: id,
@@ -321,11 +386,11 @@ export function scopedWholeEngine(
             concepts.filter((c) => c.categories.includes(categoryId)),
         process: (input: string | Assertion[], opts?: ProcessOpts) =>
             answer('process', [input, opts], () =>
-                judge(input, opts, strict, requireLevel),
+                judge(input, opts, strict, requireLevel, documentSigner),
             ),
         validate: (input: string, opts?: ProcessOpts) =>
             answer('validate', [input, opts], () =>
-                judge(input, opts, strict, requireLevel),
+                judge(input, opts, strict, requireLevel, documentSigner),
             ),
         render: (
             assertions: Assertion[],

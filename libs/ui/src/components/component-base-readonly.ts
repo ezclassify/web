@@ -260,6 +260,22 @@ export interface ComponentInstance {
 }
 
 /** Options accepted by component operations. */
+/**
+ * Findings of the store's judgment of a whole that a field shows with its own
+ * (see `ComponentOptions.resolveWholeFindings`).
+ */
+/** A judgment's findings, of a read or of the store's state. */
+interface Findings {
+    errors: ValidationError[];
+    valid: boolean;
+    proposedFixes?: ProcessResult['proposedFixes'];
+}
+
+export interface WholeFindings {
+    errors: ValidationError[];
+    proposedFixes: NonNullable<ProcessResult['proposedFixes']>;
+}
+
 export interface ComponentOptions {
     formatId?: string;
     /**
@@ -442,16 +458,28 @@ export interface ComponentOptions {
      * category on its own.
      */
     resolveFacetSiblings?: () => readonly Assertion[];
-    /** Other surfaces needed to judge this whole while editing one view. */
-    resolveOtherScopes?: (own: readonly Assertion[]) => readonly Assertion[];
+    /**
+     * Returns, at call time, the findings of the store's judgment of the whole
+     * this field writes part of that the field's own call cannot judge, with
+     * the fixes that change them. Set by the runtime for a field bound to a
+     * whole. The field's call states its own scope and the engine judges it on
+     * what it states, so what the document requires of a category the call does
+     * not state is judged on the whole. The field shows them with its own
+     * findings. Undefined when there are none to add, including while the field
+     * holds a value other than the one the store judged.
+     *
+     * @param own - The facts the field's read settled on
+     */
+    resolveWholeFindings?: (
+        own: readonly Assertion[],
+    ) => WholeFindings | undefined;
     /**
      * Whether this field writes a category. Set by the runtime for a field of a
      * whole that holds scopes other than the scheme's default scope, and not
-     * that scope. The engine judges the whole marking, so its findings about
-     * the other scopes, and those that name no category or concept of any
-     * scope, belong to the field that writes the default scope: this field
-     * shows only the findings about the categories it writes, and the words in
-     * its own text the engine could not read.
+     * that scope. Findings about the other scopes, and those that name no
+     * category or concept of any scope, belong to the field that writes the
+     * default scope: this field shows only the findings about the categories it
+     * writes, and the words in its own text the engine could not read.
      */
     writesCategory?: (categoryId: string) => boolean;
     /**
@@ -1058,81 +1086,68 @@ export abstract class ReadOnlyComponentBase
         options?: ProcessOptions,
         includeParts = true,
     ) {
-        // Values taken from a whole are never sent back: the engine takes
-        // them again from the whole this call supplies.
-        const own =
-            typeof input === 'string' ? (options?.assertions ?? []) : input;
-        const extra = this.options.resolveOtherScopes?.(own);
-        const stated = withStatedAssertions(
-            typeof input === 'string' && extra?.length
-                ? { ...options, assertions: [...own, ...extra] }
-                : options,
-        );
+        const stated = withStatedAssertions(options);
         const withParts = includeParts
             ? partsOption(this._resolveParts, stated)
             : stated;
+        // Values taken from a whole are never sent back: the engine takes
+        // them again from the whole this call supplies.
         const read =
-            typeof input === 'string'
-                ? input
-                : withoutTakenFromWhole(
-                      extra?.length ? [...input, ...extra] : input,
-                  );
+            typeof input === 'string' ? input : withoutTakenFromWhole(input);
         const result = this.engine.process(read, withParts);
-        if (!extra?.length || !withParts?.parts?.length)
-            return result instanceof Promise
-                ? result.then((field) => this.ownFindings(field, extra))
-                : this.ownFindings(result, extra);
-        // A single surface cannot prove a correction that must retain other
-        // surfaces. Ask the engine to prove it in its complete whole output.
-        return Promise.resolve(result).then(async (field) => {
-            if (
-                !field.errors.length ||
-                field.proposedFixes?.length ||
-                (field.recognition && field.recognition.status !== 'complete')
-            )
-                return this.ownFindings(field, extra);
-            const whole = await this.engine.process('', {
-                assertions: field.assertions,
-                context: withParts.context,
-                parts: withParts.parts,
-            });
-            return this.ownFindings(
-                { ...field, proposedFixes: whole.proposedFixes },
-                extra,
-            );
-        });
+        return result instanceof Promise
+            ? result.then((field) => this.ownFindings(field))
+            : this.ownFindings(result);
     }
 
     /**
-     * A judgment of the whole marking, as this field holds and shows it: its
-     * own facts without those of the rest of the marking (`lent`), the findings
-     * about the categories it writes (see `ComponentOptions.writesCategory`),
-     * and the fixes that change one of them. A finding names its category, or
+     * A judgment of this field's value as the field shows it: the findings that
+     * are this field's (see {@link findingsWrittenHere}), with those of the
+     * whole the field's own call cannot judge (see
+     * `ComponentOptions.resolveWholeFindings`).
+     */
+    private ownFindings<T extends ProcessResult | ValidateResult>(
+        result: T,
+    ): T {
+        const shown = this.findingsWrittenHere(result);
+        const whole = this.options.resolveWholeFindings?.(shown.assertions);
+        if (!whole?.errors.length) return shown;
+        const sign = (error: ValidationError) =>
+            `${error.constraintId}\u0000${error.categoryId ?? ''}\u0000${error.message}`;
+        const seen = new Set(shown.errors.map(sign));
+        const added = whole.errors.filter((error) => !seen.has(sign(error)));
+        if (!added.length) return shown;
+        const fixes =
+            'proposedFixes' in shown ? shown.proposedFixes : undefined;
+        const known = new Set((fixes ?? []).map((fix) => JSON.stringify(fix)));
+        return {
+            ...shown,
+            errors: [...shown.errors, ...added],
+            valid: false,
+            ...(fixes && {
+                proposedFixes: [
+                    ...fixes,
+                    ...whole.proposedFixes.filter(
+                        (fix) => !known.has(JSON.stringify(fix)),
+                    ),
+                ],
+            }),
+        };
+    }
+
+    /**
+     * The findings of a judgment that this field shows: those about the
+     * categories it writes (see `ComponentOptions.writesCategory`), and the
+     * fixes that change one of them, or for the field that writes the default
+     * scope every finding but those another field shows (see
+     * `ComponentOptions.shownElsewhere`). A finding names its category, or
      * failing that the concepts it is about; one that names neither is the
      * whole's, unless it is a word of this field's own text the engine could
      * not read. The marking is valid for this field when no finding is left.
      */
-    private ownFindings<T extends ProcessResult | ValidateResult>(
-        result: T,
-        lent?: readonly Assertion[],
-    ): T {
+    protected findingsWrittenHere<T extends Findings>(result: T): T {
         const writes = this.options.writesCategory;
         if (!writes) return this.findingsLeftHere(result);
-        // The rest of the marking was lent for the judgment only: the field
-        // holds what its own text and its own facts state, never a copy of
-        // what another field writes.
-        if (lent?.length) {
-            const others = new Set(
-                lent
-                    .filter((a) => !writes(a.categoryId))
-                    .map((a) => `${a.categoryId}\u0000${a.conceptId}`),
-            );
-            const assertions = result.assertions.filter(
-                (a) => !others.has(`${a.categoryId}\u0000${a.conceptId}`),
-            );
-            if (assertions.length !== result.assertions.length)
-                result = { ...result, assertions };
-        }
         if (result.errors.length === 0) return result;
         const conceptWritten = (id: string) =>
             this.scheme.concepts
@@ -1164,9 +1179,7 @@ export abstract class ReadOnlyComponentBase
      * whole shows (see `ComponentOptions.shownElsewhere`), and without the
      * fixes that change only the categories that field writes.
      */
-    private findingsLeftHere<T extends ProcessResult | ValidateResult>(
-        result: T,
-    ): T {
+    private findingsLeftHere<T extends Findings>(result: T): T {
         const elsewhere = this.options.shownElsewhere;
         if (!elsewhere || !result.errors?.length) return result;
         const errors = result.errors.filter(
@@ -1250,20 +1263,6 @@ export abstract class ReadOnlyComponentBase
     /** Whether the parts this field covers have any marking right now. */
     protected get partsMarked(): boolean {
         return (documentParts(this._resolveParts)?.length ?? 0) > 0;
-    }
-
-    /**
-     * Whether this field, though empty, answers for what its document requires
-     * of the categories it writes: it writes a scope other than the default
-     * one, its whole has part fields, and the rest of the marking holds
-     * something to judge.
-     */
-    protected get answersForDocument(): boolean {
-        return (
-            !!this.options.writesCategory &&
-            documentParts(this._resolveParts) !== undefined &&
-            (this.options.resolveOtherScopes?.([]).length ?? 0) > 0
-        );
     }
 
     /** Engine.render in the given format. */

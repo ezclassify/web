@@ -726,12 +726,14 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         this.recordAppliedFixes(state.appliedFixes ?? [], replacesValue);
         if (refused)
             this.showRenderRefusal(state, state.errors, state.proposedFixes);
-        else
+        else {
+            const shown = this.storeFindingsHere(state);
             this.updateValidationErrors(
-                state.errors,
-                state.proposedFixes,
+                shown.errors,
+                shown.proposedFixes,
                 storeWarnings.get(state),
             );
+        }
         this.onAssertionsChanged();
         if (!refused && !state.assessment) this.assessHeldForm();
     }
@@ -752,11 +754,26 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             this.updateValidationErrors([]);
             return;
         }
+        const shown = this.storeFindingsHere(state);
         this.updateValidationErrors(
-            state.errors,
-            state.proposedFixes,
+            shown.errors,
+            shown.proposedFixes,
             storeWarnings.get(state),
         );
+    }
+
+    /**
+     * The store's findings on the marking that this field shows: a field that
+     * writes some scopes of a whole shows those about them, and the field for
+     * the default scope the rest (see `findingsWrittenHere`).
+     */
+    private storeFindingsHere(state: EzClassifyState) {
+        const shown = this.findingsWrittenHere({
+            errors: state.errors,
+            valid: state.valid,
+            proposedFixes: state.proposedFixes ?? [],
+        });
+        return { errors: shown.errors, proposedFixes: shown.proposedFixes };
     }
 
     /** See {@link ComponentInstance.readsWhole}. */
@@ -974,16 +991,17 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         const userAssertions = statedAssertions(this.assertions);
         // An empty whole is judged only once a part is marked: then it is
         // missing everything the parts carry, and the field offers the fix.
-        // An empty field for another scope of a document is judged once the
-        // rest of the marking holds something the document may require it to
-        // add to. No recognized assertions can also mean unread text; keep its
-        // report.
-        if (
-            userAssertions.length === 0 &&
-            !this.partsMarked &&
-            !this.answersForDocument
-        ) {
-            if (!this._lastRendered.trim()) this.updateValidationErrors([]);
+        // An empty field still shows what the store's judgment of its whole
+        // finds of it. No recognized assertions can also mean unread text;
+        // keep its report.
+        if (userAssertions.length === 0 && !this.partsMarked) {
+            if (!this._lastRendered.trim()) {
+                const whole = this.options.resolveWholeFindings?.([]);
+                this.updateValidationErrors(
+                    whole?.errors ?? [],
+                    whole?.proposedFixes,
+                );
+            }
             return;
         }
         this.judgeAgain(userAssertions);
