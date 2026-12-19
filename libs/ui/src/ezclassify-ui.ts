@@ -655,6 +655,8 @@ export class EzClassifyUI {
      * guard so the event is fire-once per instance.
      */
     isReady = false;
+    /** Called once, when the initial sweep has settled (see fireReady). */
+    private readonly readyWaiters = new Set<() => void>();
     /** Style elements injected by this instance, tracked for cleanup */
     private adoptedStyles: AdoptedStyles[] = [];
     /**
@@ -1219,6 +1221,9 @@ export class EzClassifyUI {
     private fireReady(): void {
         if (this.isReady) return;
         this.isReady = true;
+        const waiting = [...this.readyWaiters];
+        this.readyWaiters.clear();
+        waiting.forEach((run) => run());
         this.root.dispatchEvent(
             new CustomEvent('ezclassify:ready', {
                 bubbles: true,
@@ -2518,6 +2523,29 @@ export class EzClassifyUI {
             ...(whole && { whole }),
             ...(parts.length > 0 && { parts }),
         };
+    }
+
+    /**
+     * Resolves once the markings a document holds can be read as one: at once
+     * while the components are first mounting, whose first reads the initial
+     * sweep waits for; otherwise once that sweep has settled and no marking is
+     * being read. A document read halfway through would hold whichever markings
+     * the engine answered first, and a scan carrying it would follow the answer
+     * order rather than the page. A field whose scans carry its document reads
+     * it again only from here. Resolves at once on a torn-down instance.
+     */
+    private documentSettled(): Promise<void> {
+        return new Promise((resolve) => {
+            const attempt = () => {
+                if (this._destroyed || this.initializing) return resolve();
+                if (!this.isReady) {
+                    this.readyWaiters.add(attempt);
+                    return;
+                }
+                if (this.whenStoreIdle(attempt)) resolve();
+            };
+            attempt();
+        });
     }
 
     /**
@@ -4808,9 +4836,19 @@ export class EzClassifyUI {
                         if (next === key) return;
                         key = next;
                         // After this publish's other listeners, which write
-                        // the whole's host that the part's context reads.
+                        // the whole's host that the part's context reads. A
+                        // field whose scans carry the document waits until
+                        // the document can be read as one.
                         queueMicrotask(() => {
-                            if (!this._destroyed) component.refreshWhole?.();
+                            if (this._destroyed) return;
+                            if (!documentOf) {
+                                component.refreshWhole?.();
+                                return;
+                            }
+                            void this.documentSettled().then(() => {
+                                if (!this._destroyed)
+                                    component.refreshWhole?.();
+                            });
                         });
                     }),
                 );
@@ -4830,9 +4868,11 @@ export class EzClassifyUI {
             const wireDocumentRefresh = () => {
                 if (this._destroyed || !component.refreshDocumentMarkings)
                     return;
-                const refresh = () => {
-                    if (!this._destroyed) component.refreshDocumentMarkings?.();
-                };
+                const refresh = () =>
+                    void this.documentSettled().then(() => {
+                        if (!this._destroyed)
+                            component.refreshDocumentMarkings?.();
+                    });
                 const stops = [
                     this.store.subscribeWholeRollup(documentWhole, refresh),
                     ...(withWhole
@@ -6845,6 +6885,10 @@ export class EzClassifyUI {
         this.partUnsubscribers.clear();
         this.documentUnsubscribers.forEach((unsubscribe) => unsubscribe());
         this.documentUnsubscribers.clear();
+        // Waiters see the instance is gone and stop waiting.
+        const readyWaiters = [...this.readyWaiters];
+        this.readyWaiters.clear();
+        readyWaiters.forEach((run) => run());
         this.wholeUnsubscribers.forEach((unsubscribe) => unsubscribe());
         this.wholeUnsubscribers.clear();
         // Zero out this scope's contribution, notify the parent to re-aggregate
