@@ -113,7 +113,6 @@ function remoteCtx(opts: {
                         name: 'Remote Rule',
                         outcomeText: 'apply X',
                         isComputed: false,
-                        keywords: ['alpha'],
                         matcherLabels: [],
                         dependsOn: [],
                         dependsOnNames: [],

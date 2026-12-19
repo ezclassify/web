@@ -30,7 +30,6 @@ function makeRule(
         name,
         outcomeText: `Apply ${name}`,
         isComputed: false,
-        keywords: [name.toLowerCase()],
         matcherLabels: [],
         dependsOn: [],
         dependsOnNames: [],
