@@ -382,6 +382,26 @@ while its level's rollup may be incomplete. A hidden input is barred from
 constraint validation, so it does not block a submit; the textarea's own
 validity does. Both messages are locale keys and follow `setLocale`.
 
+### Text with no required part marking (runtime elements, not attributes)
+
+Some schemes require text in a document to carry a part marking, always or
+only in some documents. There is nothing to configure: a `marked-textarea` or
+`marked-input` asks the engine which of its text no required part marking
+covers, and the engine decides from the scheme and from the markings the rest
+of the document already carries. The field tells it the committed value of the
+whole it belongs to and the part markings in its sibling fields of that whole,
+on the scan it already sends.
+
+Text the engine returns is shown in a `.marked-textarea-unmarked` or
+`.marked-input-unmarked` span, shaded and underlined like an invalid part. The
+field's status mark and inline errors list one finding per range, worded with
+the scheme's own name for a part (`mark.unmarked`), with the add-marking fix
+when the scheme writes part markings into text. The field takes the
+`mark.unmarkedField` message as its custom validity with `aria-invalid="true"`,
+so it blocks a submit, and the rollup of its whole is flagged incomplete until
+the text is marked. A scheme with no parts, or one whose parts are optional,
+never shows any of this.
+
 ## Prefixed controller options
 
 Each controller harvests `data-ezclassify-<controller>-<option>` attributes off

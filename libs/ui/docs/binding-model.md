@@ -446,6 +446,24 @@ The place still says which marking has to cover it:
 Under a scheme with parts nothing here applies. A view without `hasParts`, as
 an older server sends, means the scheme has parts.
 
+### 2.5 Text that has to be marked
+
+A scheme can require part markings on text: always, only once the document has
+a whole marking, only once some part is marked, or from one marking until the
+next. You do not declare any of this. Marked fields bound to a whole send the
+engine what the document already carries, the whole's committed value and the
+part markings in sibling fields, and paint the text the engine says no
+required part marking covers. That text makes the field invalid and leaves the
+whole's rollup incomplete, so the page cannot read the document as cleanly
+marked while it is there.
+
+A marked text area adds no requests for this: its usual scan carries the
+document. A marked input asks once its typing pauses, and only while its text
+carries no marking. Either field scans again when the whole's committed value
+changes or when the set of part markings in its siblings changes, and never
+asks the same question twice. Under a scheme with no parts neither sends
+anything extra.
+
 ## 3. Attribute vocabulary
 
 An element can carry one identity or structure attribute and one view

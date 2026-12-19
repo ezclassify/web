@@ -207,6 +207,22 @@
     text-decoration-skip-ink: none;
 }
 
+/* Text the scan says no part marking governs, where the scheme requires one:
+   the same fill and wavy underline as an invalid part, so it reads as
+   something to fix. It stays click-through so the text edits as usual; the
+   field's report says what is wrong and offers the fix. */
+.marked-textarea-unmarked {
+    background: color-mix(
+        in srgb,
+        var(--ez-color-error, #b91c1c) 12%,
+        transparent
+    );
+    text-decoration: underline wavy var(--ez-color-error, #b91c1c);
+    text-decoration-skip-ink: none;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
 /* A warning leaves the marking valid: an underline in the warning color, no
    fill, so it reads as a note rather than something broken. */
 .marked-textarea-chip--warning {

@@ -13,6 +13,7 @@ import type {
     Change,
     Fix,
     RenderAssessment,
+    ScanUnmarkedSpan,
     ValidationError,
     Warning,
 } from '@ezclassify/types';
@@ -56,6 +57,7 @@ import {
     type MarkedFieldClassNames,
 } from './marked-field-base';
 import markedInputCss from './marked-input.css?inline';
+import { rebaseEntrySpans } from './marked-text-area-entries';
 import type { ShownForm } from '../written-facts';
 
 /** Caller-facing options for MarkedInput. */
@@ -65,6 +67,15 @@ export interface MarkedInputOptions extends ComponentOptions {
      * scheme's part format.
      */
     formatId?: string;
+    /**
+     * Called when whether the field's text carries the part marking the scheme
+     * requires changes, and with `true` when the field goes away having
+     * reported otherwise. The runtime counts a field that holds text no part
+     * marking governs as an incomplete contributor to its rollups.
+     *
+     * @internal
+     */
+    onScanCompleteness?: (complete: boolean) => void;
 }
 
 /**
@@ -144,6 +155,25 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
     /** What writing the mark did, from the read that recorded its fixes. */
     private _fixesAssessment: RenderAssessment | undefined;
     private toolsButton: HTMLElement | null = null;
+    /**
+     * What the engine last said about the field's text while it held no
+     * marking: the spans no part marking governs, for this text and this
+     * `document`. A field with a leading mark asks nothing: its mark governs
+     * its line.
+     */
+    private unmarked: {
+        text: string;
+        document: string;
+        spans: ScanUnmarkedSpan[];
+    } = { text: '', document: '', spans: [] };
+    /** The scan for unmarked text that is on the wire, if any. */
+    private unmarkedAsked: { text: string; document: string } | null = null;
+    private unmarkedSeq = 0;
+    private unmarkedTimer: ReturnType<typeof setTimeout> | null = null;
+    /** The custom validity message this field set, so it clears only its own. */
+    private unmarkedValidity: string | null = null;
+    private reportedComplete = true;
+    private static readonly UNMARKED_DEBOUNCE_MS = 300;
 
     protected override isFieldChrome(node: Node): boolean {
         return !!(
@@ -553,12 +583,15 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
             this.rendered = '';
             this.valid = true;
             this.errors = [];
-            this.showRuleErrors([], []);
             this.setHostValue(freeText, false);
             this.updateMarkEnd();
+            this.showUnmarked();
+            this.scheduleUnmarkedCheck();
             this.renderDisplay();
             return;
         }
+        this.forgetUnmarked();
+        this.showUnmarked();
 
         // Re-derive validity for this assertion set with process('', {assertions}),
         // the same call syncFromInput uses for saved picker assertions. External
@@ -630,6 +663,163 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
     setValue(value: string): void {
         this.setHostValue(value, false);
         void this.syncFromInput();
+    }
+
+    /** See `ComponentInstance.refreshDocumentMarkings`. */
+    refreshDocumentMarkings(): void {
+        if (this.destroyed || this.getMarkString()) return;
+        if (
+            MarkedInput.documentKey(this.documentMarkings()) !==
+            this.unmarked.document
+        )
+            this.scheduleUnmarkedCheck();
+    }
+
+    /** Ask about the field's text once typing pauses. */
+    private scheduleUnmarkedCheck(): void {
+        if (this.unmarkedTimer) clearTimeout(this.unmarkedTimer);
+        this.unmarkedTimer = setTimeout(() => {
+            this.unmarkedTimer = null;
+            void this.checkUnmarked();
+        }, MarkedInput.UNMARKED_DEBOUNCE_MS);
+    }
+
+    /**
+     * Ask the engine whether the field's text needs a part marking it does not
+     * carry, for the document it belongs to. Only text with no leading mark is
+     * asked about, and the same text with the same document is asked once.
+     */
+    private async checkUnmarked(): Promise<void> {
+        if (this.destroyed || this.picker) return;
+        const text = this.input.value;
+        if (!this.partsAvailable || !text.trim() || this.getMarkString()) {
+            this.forgetUnmarked();
+            this.showUnmarked();
+            return;
+        }
+        const documentMarkings = this.documentMarkings();
+        const document = MarkedInput.documentKey(documentMarkings);
+        const asked = (held: { text: string; document: string } | null) =>
+            held?.text === text && held.document === document;
+        if (asked(this.unmarked) || asked(this.unmarkedAsked)) return;
+        const seq = ++this.unmarkedSeq;
+        this.unmarkedAsked = { text, document };
+        let spans: ScanUnmarkedSpan[];
+        try {
+            const outcome = await Promise.resolve(
+                this.engine.scan(text, {
+                    outputFormat: this.scanFormat,
+                    ...(documentMarkings && { document: documentMarkings }),
+                }),
+            );
+            spans = [...(outcome.unmarked ?? [])];
+        } catch (error) {
+            // The question went unanswered. The field keeps what it showed
+            // and asks again on the next edit.
+            if (seq === this.unmarkedSeq) this.unmarkedAsked = null;
+            console.error('[MarkedInput] scan failed:', error);
+            return;
+        }
+        if (seq !== this.unmarkedSeq || this.destroyed) return;
+        this.unmarkedAsked = null;
+        if (this.input.value !== text || this.getMarkString()) return;
+        this.unmarked = { text, document, spans };
+        this.showUnmarked();
+        this.renderDisplay();
+    }
+
+    /** Drop the last answer and any question on the wire. */
+    private forgetUnmarked(): void {
+        ++this.unmarkedSeq;
+        this.unmarkedAsked = null;
+        if (this.unmarkedTimer) clearTimeout(this.unmarkedTimer);
+        this.unmarkedTimer = null;
+        this.unmarked = { text: '', document: '', spans: [] };
+    }
+
+    /**
+     * The spans of the live text the last answer says no part marking governs,
+     * carried across edits made since.
+     */
+    private unmarkedSpans(text = this.input.value): ScanUnmarkedSpan[] {
+        const { text: asked, spans } = this.unmarked;
+        if (spans.length === 0 || !text || this.getMarkString()) return [];
+        if (asked === text) return spans;
+        return rebaseEntrySpans(
+            asked,
+            spans.map((span, index) => ({ ...span, entryId: String(index) })),
+            text,
+        )
+            .filter(({ start, end }) => end > start)
+            .map(({ start, end }) => ({ start, end }));
+    }
+
+    /**
+     * Report unmarked text the way an invalid mark is reported: under the field
+     * and on its status mark, with the add-marking action where the scheme
+     * writes marks into text, as the field's validity, and to the rollups its
+     * part feeds. A field holding a mark reports its mark instead.
+     */
+    private showUnmarked(): void {
+        const flagged = this.unmarkedSpans().length > 0;
+        if (!this.getMarkString()) {
+            if (flagged) {
+                const label = t('hint.addMarking');
+                const editable =
+                    !!this.embeddedStyle &&
+                    !this.input.matches(':disabled') &&
+                    !this.input.readOnly;
+                const add: Fix = {
+                    message: label,
+                    rendered: '',
+                    keeps: [],
+                    adds: [],
+                    removes: [],
+                };
+                this.updateFieldReport(
+                    this.container.ownerDocument,
+                    {
+                        messages: [this.unmarkedMessage('mark.unmarked')],
+                        warnings: [],
+                        fixes: editable ? [{ fix: add, label }] : [],
+                    },
+                    (element) =>
+                        placeUnderField(element, this.input, this.container),
+                    () => this.input.focus({ preventScroll: true }),
+                    editable
+                        ? () => {
+                              if (!this.picker && !this.getMarkString())
+                                  this.triggerAddMarking();
+                          }
+                        : null,
+                );
+            } else {
+                this.showRuleErrors([], []);
+            }
+        }
+        this.settleUnmarked(flagged);
+    }
+
+    /** Carry whether the field holds unmarked text to its validity and rollups. */
+    private settleUnmarked(flagged: boolean): void {
+        const message = flagged
+            ? this.unmarkedMessage('mark.unmarkedField')
+            : null;
+        if (message !== this.unmarkedValidity) {
+            const native = this.nativeInput;
+            if (message !== null) {
+                native.setCustomValidity(message);
+                native.setAttribute('aria-invalid', 'true');
+            } else if (native.validationMessage === this.unmarkedValidity) {
+                native.setCustomValidity('');
+                native.removeAttribute('aria-invalid');
+            }
+            this.unmarkedValidity = message;
+        }
+        if (this.reportedComplete !== !flagged) {
+            this.reportedComplete = !flagged;
+            this.options.onScanCompleteness?.(!flagged);
+        }
     }
 
     /**
@@ -714,6 +904,8 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
     private teardown(): void {
         this.stopTextToolsEdges?.();
         this.stopTextToolsEdges = null;
+        this.forgetUnmarked();
+        this.settleUnmarked(false);
         this.destroyed = true;
         this.releaseUnverified();
         if (!this.host || !this.wrap) return;
@@ -933,7 +1125,8 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
             this.rendered = '';
             this.valid = true;
             this.errors = [];
-            this.showRuleErrors([], []);
+            this.showUnmarked();
+            this.scheduleUnmarkedCheck();
             // No marking left: back to the starless "enhanced" state.
             this.appliedFixHistory.clear();
             this._fixesHeld = [];
@@ -952,6 +1145,9 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
             return;
         }
 
+        // A leading mark governs the field's line: nothing is unmarked.
+        this.forgetUnmarked();
+        this.showUnmarked();
         const mySeq = ++this.scanSeq;
         const contextRevision = this.reportContextRevision;
         const inner = this.extractInner(mark);
@@ -1339,16 +1535,34 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
             } else if (hasSelection) {
                 appendText(v, 0);
             } else {
+                // Text the engine says no part marking governs is painted the
+                // way an invalid mark is; the report under the field says why.
+                const unmarked = this.unmarkedSpans(v);
+                const appendPlain = (from: number, to: number) => {
+                    let at = from;
+                    for (const span of unmarked) {
+                        const start = Math.max(span.start, at);
+                        const end = Math.min(span.end, to);
+                        if (start >= end) continue;
+                        if (start > at)
+                            this.display.appendChild(
+                                document.createTextNode(v.slice(at, start)),
+                            );
+                        const flagged = document.createElement('span');
+                        flagged.className = 'marked-input-unmarked';
+                        flagged.textContent = v.slice(start, end);
+                        this.display.appendChild(flagged);
+                        at = end;
+                    }
+                    if (to > at)
+                        this.display.appendChild(
+                            document.createTextNode(v.slice(at, to)),
+                        );
+                };
                 const caretOffset = selStart >= 0 ? selStart : v.length;
-                if (caretOffset > 0)
-                    this.display.appendChild(
-                        document.createTextNode(v.slice(0, caretOffset)),
-                    );
+                appendPlain(0, caretOffset);
                 if (this.hasFocus) this.display.appendChild(this.makeCaret());
-                if (caretOffset < v.length)
-                    this.display.appendChild(
-                        document.createTextNode(v.slice(caretOffset)),
-                    );
+                appendPlain(caretOffset, v.length);
             }
         }
 

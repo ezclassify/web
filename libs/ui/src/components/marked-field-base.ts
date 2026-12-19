@@ -19,11 +19,13 @@
  */
 
 import { unverifiedHostOf, setUnverified } from '../unverified';
-import type {
-    Assertion,
-    Change,
-    SchemePublicView,
-    EmbeddedMarkingStyle,
+import {
+    roleNoun,
+    type Assertion,
+    type Change,
+    type SchemePublicView,
+    type EmbeddedMarkingStyle,
+    type ScanDocumentMarkings,
 } from '@ezclassify/types';
 import type {
     ComponentInstance,
@@ -40,7 +42,7 @@ import {
 import { isMacPlatform } from './dom-helpers';
 import { takenFromWhole } from '../assertion-identity';
 import { renderViewRefused } from '../render-refusal';
-import { t } from '../i18n';
+import { fill, t } from '../i18n';
 import { schemeHasParts } from '../scheme-parts';
 import {
     markAttention,
@@ -861,6 +863,43 @@ export abstract class MarkedFieldBase<
             this.scheme as unknown as { defaultRenderFormat?: string }
         ).defaultRenderFormat;
         return declaredDefault ?? knownFormatIds[0] ?? '';
+    }
+
+    /**
+     * The markings the document holds outside the field's text, as a scan
+     * carries them in `document`: the whole when there is one, and the set of
+     * other part markings, each once and in a stable order so the same set
+     * always makes the same request. Absent under a scheme with no parts, for a
+     * field placed in no whole, and when the document holds nothing else.
+     */
+    protected documentMarkings(): ScanDocumentMarkings | undefined {
+        if (!this.partsAvailable) return undefined;
+        const held = this.options.resolveDocumentMarkings?.(this.container);
+        const whole = held?.whole?.trim() ?? '';
+        const parts = [
+            ...new Set(
+                (held?.parts ?? []).map((part) => part.trim()).filter(Boolean),
+            ),
+        ].sort();
+        if (!whole && parts.length === 0) return undefined;
+        return { ...(whole && { whole }), ...(parts.length && { parts }) };
+    }
+
+    /** What identifies {@link documentMarkings} in a scan request. */
+    protected static documentKey(
+        document: ScanDocumentMarkings | undefined,
+    ): string {
+        return document ? JSON.stringify(document) : '';
+    }
+
+    /**
+     * The message the field shows for text the scan says no part marking
+     * governs, in the scheme's own word for a part.
+     */
+    protected unmarkedMessage(key: 'mark.unmarked' | 'mark.unmarkedField') {
+        return fill(t(key), {
+            part: roleNoun(this.scheme?.vocabulary, 'part'),
+        });
     }
 
     /** The embedded-marking template, defaulting to "{marking} " when none. */

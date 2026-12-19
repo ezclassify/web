@@ -24,6 +24,7 @@ import type {
     Fix,
     ProcessingContext,
     RenderAssessment,
+    ScanUnmarkedSpan,
     UnreadMark,
     ValidationError,
 } from '@ezclassify/types';
@@ -419,6 +420,22 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
     private syncTimer: ReturnType<typeof setTimeout> | null = null;
     private static readonly SYNC_DEBOUNCE_MS = 300;
     private lastScannedText = '';
+    /**
+     * The `document` the last scan carried (see `documentMarkings`). A scan of
+     * the same text with the same document would ask the same question, so it
+     * is not sent again.
+     */
+    private lastScannedDocument = '';
+    /**
+     * The text the last complete scan says no part marking governs, with the
+     * text its offsets map to. Painted like an invalid part and reported until
+     * a scan says otherwise. Empty when the scheme requires no part marking for
+     * this document.
+     */
+    private unmarked: { text: string; spans: ScanUnmarkedSpan[] } = {
+        text: '',
+        spans: [],
+    };
     private lastMarkingStrings: string[] = [];
     /** Set once the field is torn down; a late whole change reads nothing. */
     private tornDown = false;
@@ -1403,7 +1420,11 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
 
     private scheduleSync(): void {
         if (this.syncTimer) clearTimeout(this.syncTimer);
-        if (this.textarea.value === this.lastScannedText && !this.scanFailed)
+        if (
+            this.textarea.value === this.lastScannedText &&
+            this.currentDocumentKey() === this.lastScannedDocument &&
+            !this.scanFailed
+        )
             return;
         this.syncTimer = setTimeout(() => {
             this.syncTimer = null;
@@ -1413,15 +1434,30 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
 
     private scanInFlight?: {
         text: string;
+        document: string;
         seq: number;
         settled: Promise<void>;
     };
 
+    /** The key of the `document` a scan started now would carry. */
+    private currentDocumentKey(): string {
+        return MarkedTextArea.documentKey(this.documentMarkings());
+    }
+
+    /** See `ComponentInstance.refreshDocumentMarkings`. */
+    refreshDocumentMarkings(): void {
+        if (this.tornDown || !this.textarea.value) return;
+        if (this.currentDocumentKey() === this.lastScannedDocument) return;
+        this.scheduleSync();
+    }
+
     private syncFromTextarea(joinPendingScan = false): Promise<void> {
         const text = this.textarea.value;
+        const document = this.currentDocumentKey();
         if (
             joinPendingScan &&
             this.scanInFlight?.text === text &&
+            this.scanInFlight.document === document &&
             this.scanInFlight.seq === this.scanSeq &&
             this.lastScannedText === text &&
             !this.scanFailed
@@ -1430,7 +1466,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         const previousScan = this.scanSeq;
         const settled = this.scanTextarea(joinPendingScan);
         if (this.scanSeq !== previousScan + 1) return settled;
-        this.scanInFlight = { text, seq: this.scanSeq, settled };
+        this.scanInFlight = { text, document, seq: this.scanSeq, settled };
         const clear = () => {
             if (this.scanInFlight?.settled === settled)
                 this.scanInFlight = undefined;
@@ -1447,17 +1483,22 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         // picker owns its own state; the final sync runs when the picker closes.
         if (this.tornDown || this.picker) return;
         const text = this.textarea.value;
+        const documentMarkings = this.documentMarkings();
+        const documentKey = MarkedTextArea.documentKey(documentMarkings);
         if (
             text === this.lastScannedText &&
+            documentKey === this.lastScannedDocument &&
             !this.scanFailed &&
             (!retryUnsegmented || text === this.lastSegmentedText)
         )
             return;
         const previousScannedText = this.lastScannedText;
+        const previousScannedDocument = this.lastScannedDocument;
         const previousSegments = this.segments;
         const previousHeld = this.heldParts;
         const previousSegmentedText = this.lastSegmentedText;
         this.lastScannedText = text;
+        this.lastScannedDocument = documentKey;
         const mySeq = ++this.scanSeq;
         const pendingAtStart = this.pendingMarkReadings;
         // Empty text has no markings to read. Clear its published children even
@@ -1466,6 +1507,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             this.segments = [];
             this.heldParts = [];
             this.emptyEntries = [];
+            this.unmarked = { text: '', spans: [] };
             this.lastMarkingStrings = [];
             this.lastSegmentedText = '';
             this.appliedFixHistories.clear();
@@ -1492,6 +1534,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             scanOutcome = await Promise.resolve(
                 this.engine.scan(text, {
                     outputFormat: this.scanFormat,
+                    ...(documentMarkings && { document: documentMarkings }),
                 }),
             );
         } catch (error) {
@@ -1502,6 +1545,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             // again on the next edit instead of being treated as done.
             if (isCurrent() && this.lastScannedText === text) {
                 this.lastScannedText = previousScannedText;
+                this.lastScannedDocument = previousScannedDocument;
                 this.scanFailed = true;
                 // Fail closed: a scan that never answered read none of this
                 // text. The parts committed before stay, and the field says
@@ -1872,6 +1916,8 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 .join('\n') ===
                 this.hiddenContainers.map((box) => box.id).join('\n');
         this.scanComplete = complete;
+        // What the engine says no part marking governs, exactly as it says it.
+        this.unmarked = { text, spans: [...(scanOutcome.unmarked ?? [])] };
         this.renderDisplay();
         this.updateStatusMark();
         if (!markingsUnchanged) {
@@ -1965,6 +2011,84 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
     }
 
     /**
+     * The spans of the live text that the last scan says no part marking
+     * governs, carried across edits made since that scan. An edit inside a span
+     * keeps it; one that cuts across its edge drops it until the next scan
+     * answers.
+     */
+    private unmarkedSpans(text = this.textarea.value): ScanUnmarkedSpan[] {
+        const { text: scanned, spans } = this.unmarked;
+        if (spans.length === 0 || !text) return [];
+        if (scanned === text) return spans;
+        return rebaseEntrySpans(
+            scanned,
+            spans.map((span, index) => ({ ...span, entryId: String(index) })),
+            text,
+        )
+            .filter(({ start, end }) => end > start)
+            .map(({ start, end }) => ({ start, end }));
+    }
+
+    /**
+     * One finding per span of unmarked text, under the heading its place in the
+     * text has. Where the scheme writes part markings into text, each offers to
+     * add one at the start of its span.
+     */
+    private unmarkedFindings(
+        text: string,
+    ): { start: number; finding: StatusMarkFinding }[] {
+        if (!this.scanComplete) return [];
+        const message = this.unmarkedMessage('mark.unmarked');
+        const editable =
+            !!this.embeddedStyle &&
+            !this.nativeTextarea.matches(':disabled') &&
+            !this.nativeTextarea.readOnly;
+        return this.unmarkedSpans(text).map((span) => {
+            const label = t('hint.addMarking');
+            const add: Fix = {
+                message: label,
+                rendered: '',
+                keeps: [],
+                adds: [],
+                removes: [],
+            };
+            return {
+                start: span.start,
+                finding: {
+                    id: `unmarked-${span.start}`,
+                    heading: t('tools.paragraph').replace(
+                        '{n}',
+                        String(paragraphNumber(text, span.start)),
+                    ),
+                    report: {
+                        messages: [message],
+                        warnings: [],
+                        fixes: editable ? [{ fix: add, label }] : [],
+                    },
+                    apply: editable
+                        ? () => this.addMarkingInSpan(text, span)
+                        : undefined,
+                },
+            };
+        });
+    }
+
+    /** Open a new part marking at the start of a span of unmarked text. */
+    private addMarkingInSpan(text: string, span: ScanUnmarkedSpan): void {
+        if (
+            this.tornDown ||
+            this.picker ||
+            text !== this.textarea.value ||
+            !this.unmarkedSpans(text).some(
+                (held) => held.start === span.start && held.end === span.end,
+            )
+        )
+            return;
+        this.textarea.focus({ preventScroll: true });
+        this.addMarkingAt(span.start);
+    }
+
+    /**
      * Reflect the applied-fix record, and whether the last scan read the whole
      * text, on the field's single status mark.
      */
@@ -2008,6 +2132,21 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 ];
             },
         );
+        // In the order of the text: a span of unmarked text sits before the
+        // first part marking past its start.
+        const unmarked = this.unmarkedFindings(text);
+        for (const { start, finding } of unmarked) {
+            const at = this.segments.findIndex(
+                (segment) =>
+                    segment.start >= start &&
+                    (segment.errors.length || segment.warnings?.length),
+            );
+            const before = findings.findIndex(
+                ({ id }) =>
+                    at >= 0 && id === this.favoriteTargetKey(this.segments[at]),
+            );
+            findings.splice(before < 0 ? findings.length : before, 0, finding);
+        }
         this.setFieldFindings(findings);
         this.showInlineReport(
             this.container.ownerDocument,
@@ -2094,12 +2233,15 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         this.updateUnverifiedState();
         // A complete traversal can still leave part of a marking unread.
         // Rollups of the recognized assertions must then remain provisional.
+        // Text no part marking governs leaves the marking its parts roll up to
+        // incomplete in the same way: the field holds text nobody marked.
         const complete =
             this.tornDown ||
             (this.scanComplete &&
                 !this.segments.some(
                     (part) => part.sourceUnresolved && !part.valid,
-                ));
+                ) &&
+                this.unmarkedSpans().length === 0);
         if (complete === this.reportedScanComplete) return;
         this.reportedScanComplete = complete;
         this.options.onScanCompleteness?.(complete);
@@ -2130,7 +2272,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         ].filter(Boolean);
         // A rule error still belongs on the mark and holds its rollup.
         // Only an incomplete read adds a native scan error to the prose.
-        const message = said.length
+        const unread = said.length
             ? said.join(' ')
             : this.scanComplete
               ? (this.segments.find(
@@ -2140,8 +2282,19 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                         !s.valid,
                 )?.errors[0] ?? null)
               : t('mark.scanIncomplete');
-        if (message === this.scanValidity) return;
-        this.showScanNotice(message);
+        // Text no part marking governs makes the field invalid too. Its
+        // report under the field already says where, so no notice repeats it.
+        const unmarked =
+            unread === null && this.unmarkedSpans().length > 0
+                ? this.unmarkedMessage('mark.unmarkedField')
+                : null;
+        const message = unread ?? unmarked;
+        if (
+            message === this.scanValidity &&
+            this.scanNotice.hidden === (unread === null)
+        )
+            return;
+        this.showScanNotice(message, unread !== null);
     }
 
     /**
@@ -2149,7 +2302,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
      * validity, `aria-invalid`, the visible notice that describes it, and one
      * polite announcement when the error appears.
      */
-    private showScanNotice(message: string | null): void {
+    private showScanNotice(message: string | null, notice = true): void {
         const describedBy = (
             this.textarea.getAttribute('aria-describedby') ?? ''
         )
@@ -2163,16 +2316,20 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             this.scanValidity = message;
             this.textarea.setCustomValidity(this.scanValidity);
             this.textarea.setAttribute('aria-invalid', 'true');
-            this.scanNotice.lastElementChild!.textContent = this.scanValidity;
-            this.scanNotice.hidden = false;
-            describedBy.push(this.scanNotice.id);
-            // Spoken a frame later so the live region registers the change; an
-            // error that cleared in the meantime is not spoken at all.
+            this.scanNotice.lastElementChild!.textContent = notice
+                ? this.scanValidity
+                : '';
+            this.scanNotice.hidden = !notice;
             this.scanAnnouncer.textContent = '';
-            requestAnimationFrame(() => {
-                if (this.scanValidity === message && !this.tornDown)
-                    this.scanAnnouncer.textContent = message;
-            });
+            if (notice) {
+                describedBy.push(this.scanNotice.id);
+                // Spoken a frame later so the live region registers the
+                // change; an error that cleared in the meantime is not spoken.
+                requestAnimationFrame(() => {
+                    if (this.scanValidity === message && !this.tornDown)
+                        this.scanAnnouncer.textContent = message;
+                });
+            }
         } else {
             if (
                 this.scanValidity !== null &&
@@ -2471,7 +2628,29 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             appendText(str, startOffset);
         };
 
+        // Text the scan says no part marking governs is painted the way an
+        // invalid part is; the words for it are in the field's report.
+        const unmarked = this.unmarkedSpans(text);
         const appendText = (str: string, startOffset: number) => {
+            let at = 0;
+            for (const span of unmarked) {
+                const from = Math.max(span.start - startOffset, at);
+                const to = Math.min(span.end - startOffset, str.length);
+                if (from >= to) continue;
+                appendPlain(str.slice(at, from), startOffset + at);
+                const flagged = document.createElement('span');
+                flagged.className = 'marked-textarea-unmarked';
+                const outer = into;
+                into.appendChild(flagged);
+                into = flagged;
+                appendPlain(str.slice(from, to), startOffset + from);
+                into = outer;
+                at = to;
+            }
+            appendPlain(str.slice(at), startOffset + at);
+        };
+
+        const appendPlain = (str: string, startOffset: number) => {
             if (str.length === 0) return;
             if (!hasSelection) {
                 into.appendChild(document.createTextNode(str));

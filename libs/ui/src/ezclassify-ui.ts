@@ -38,6 +38,7 @@ import {
     type ContextSchemeEngineAdapter,
     type RenderAssessment,
     type RenderResult,
+    type ScanDocumentMarkings,
 } from '@ezclassify/types';
 import { type RenderColorMap } from './render-colors';
 import { TagInput } from './components/tag-input';
@@ -513,6 +514,11 @@ export class EzClassifyUI {
     /** Per whole field: the subscription that re-reads it when a part changes. */
     private requiredWhenCleanups = new Map<HTMLElement, () => void>();
     private partUnsubscribers = new Map<HTMLElement, () => void>();
+    /**
+     * Per marked text field placed in a whole: the subscriptions that tell it
+     * the document's other markings changed.
+     */
+    private documentUnsubscribers = new Map<HTMLElement, () => void>();
     /**
      * Per store marking: the undo every field bound to it shares, fed the
      * marking's commits, and how many fields hold it.
@@ -2392,11 +2398,15 @@ export class EzClassifyUI {
      * (see rollup.elementRendered). Blank markings (a part not marked yet) are
      * left out.
      */
-    private partMarkingsOf(wholeId: string): string[] {
+    private partMarkingsOf(
+        wholeId: string,
+        include: (el: HTMLElement) => boolean = () => true,
+    ): string[] {
         const contributors = rollup
             .partitionContributorsByParent(this)
             .get(wholeId);
         return (contributors ?? [])
+            .filter(include)
             .map((el) =>
                 (el.id &&
                 this.validMarkingIds.has(el.id) &&
@@ -2406,6 +2416,69 @@ export class EzClassifyUI {
                 ).trim(),
             )
             .filter(Boolean);
+    }
+
+    /**
+     * Report a marked text field to the store as a contributor whose text was
+     * not fully read or not fully marked: the store flags the rollups it feeds
+     * stale until the field reports itself complete again.
+     *
+     * @param el - The field's host element
+     * @param wholeId - The whole its parts roll up into, or `null` for none
+     */
+    private incompleteContributor(
+        el: HTMLElement,
+        wholeId: string | null,
+    ): (complete: boolean) => void {
+        const contributorId =
+            el.id ||
+            `__ez-marked-text-${this._textIdSalt}-${this._textIdCounter++}`;
+        return (complete) => {
+            // destroy() clears every record itself: the store can outlive this
+            // runtime, and a record left behind would flag rollups no field
+            // can clear.
+            if (this._destroyed) return;
+            if (complete) this.incompleteScans.delete(contributorId);
+            else this.incompleteScans.set(contributorId, wholeId);
+            this.store.setIncompleteContributor?.(
+                contributorId,
+                wholeId,
+                !complete,
+            );
+            this.refreshIncomplete();
+        };
+    }
+
+    /**
+     * The markings a document holds outside one marked text field placed in
+     * whole `wholeId`: the whole's committed value when the field reads its
+     * parts against a whole of its own, and the part markings of every other
+     * field placed in that whole. A field's own parts are left out.
+     *
+     * @param wholeId - The whole the field's parts belong to
+     * @param host - The field's host element
+     * @param own - The field's own container, which holds its own parts
+     * @param withWhole - Whether `wholeId` holds a whole marking of its own,
+     *   rather than the marking the field's own parts roll up to
+     */
+    private documentMarkingsOutside(
+        wholeId: string,
+        host: HTMLElement,
+        own: HTMLElement,
+        withWhole: boolean,
+    ): ScanDocumentMarkings {
+        const whole =
+            withWhole && this.validMarkingIds.has(wholeId)
+                ? this.store.get(wholeId).rendered.trim()
+                : '';
+        const parts = this.partMarkingsOf(
+            wholeId,
+            (el) => el !== host && !own.contains(el) && !host.contains(el),
+        );
+        return {
+            ...(whole && { whole }),
+            ...(parts.length > 0 && { parts }),
+        };
     }
 
     /**
@@ -2480,6 +2553,8 @@ export class EzClassifyUI {
         // Part refresh for a whole field, whole refresh for a part.
         this.partUnsubscribers.get(host)?.();
         this.partUnsubscribers.delete(host);
+        this.documentUnsubscribers.get(host)?.();
+        this.documentUnsubscribers.delete(host);
         this.wholeUnsubscribers.get(host)?.();
         this.wholeUnsubscribers.delete(host);
         clearWholeReadGate(host);
@@ -4221,6 +4296,16 @@ export class EzClassifyUI {
             }
         }
 
+        // A marked text field placed in a whole scans its text as one piece of
+        // that document (see ComponentOptions.resolveDocumentMarkings).
+        let documentOf: { wholeId: string; withWhole: boolean } | undefined =
+            readsParts &&
+            controller === 'marked-input' &&
+            partOfId &&
+            this.validMarkingIds.has(partOfId)
+                ? { wholeId: partOfId, withWhole: true }
+                : undefined;
+
         // Part-of fields resolve their context dynamically (reads the whole's current value)
         let initialWholeFacts: string | undefined;
         if (readsParts && partOfId) {
@@ -4310,29 +4395,24 @@ export class EzClassifyUI {
                 partOfId ||
                 el.id;
             if (textareaMarkingId) componentOpts.partOfId = textareaMarkingId;
+            // The rest of the document its text belongs to: the whole its
+            // parts chain into. A textarea bound to a marking writes that
+            // marking from its own parts, so the marking is not a whole beside
+            // them; one placed in a whole reads its parts against that whole.
+            if (readsParts && textareaMarkingId && textareaMarkingId !== el.id)
+                documentOf = {
+                    wholeId: textareaMarkingId,
+                    withWhole: textareaMarkingId === partOfId,
+                };
 
             // A scan that stopped early leaves the rest of the text unread, so
             // the rollups the parts feed are missing whatever it holds. The
             // store counts the textarea as an incomplete contributor and flags
             // them stale until a complete scan clears it.
-            const contributorId =
-                el.id ||
-                `__ez-marked-textarea-${this._textIdSalt}-${this._textIdCounter++}`;
-            componentOpts.onScanCompleteness = (complete: boolean) => {
-                // destroy() clears every record itself: the store can outlive
-                // this runtime, and a record left behind would flag rollups no
-                // field can clear.
-                if (this._destroyed) return;
-                const wholeId = textareaMarkingId || null;
-                if (complete) this.incompleteScans.delete(contributorId);
-                else this.incompleteScans.set(contributorId, wholeId);
-                this.store.setIncompleteContributor?.(
-                    contributorId,
-                    wholeId,
-                    !complete,
-                );
-                this.refreshIncomplete();
-            };
+            componentOpts.onScanCompleteness = this.incompleteContributor(
+                el,
+                textareaMarkingId || null,
+            );
 
             componentOpts.registerHiddenField = (
                 hiddenEl: HTMLElement,
@@ -4388,6 +4468,20 @@ export class EzClassifyUI {
                 this.bindingNodes.delete(hiddenEl);
                 this.clearHostError(hiddenEl);
             };
+        }
+
+        // Text in a marked input that no part marking governs leaves the
+        // rollups its part feeds incomplete, as an unread one does.
+        if (controller === 'marked-input' && readsParts)
+            componentOpts.onScanCompleteness = this.incompleteContributor(
+                el,
+                documentOf?.wholeId ?? null,
+            );
+
+        if (documentOf) {
+            const { wholeId: documentWhole, withWhole } = documentOf;
+            componentOpts.resolveDocumentMarkings = (own) =>
+                this.documentMarkingsOutside(documentWhole, el, own, withWhole);
         }
 
         // Instantiate component
@@ -4645,6 +4739,35 @@ export class EzClassifyUI {
                 void initPromise.then(wireWholeRefresh, () => {});
             } else {
                 wireWholeRefresh();
+            }
+        }
+
+        if (documentOf) {
+            // The whole committing a new value, or a part of another field
+            // committing, can change what this field's text has to carry. The
+            // field scans again only when what its scans carry changed.
+            const { wholeId: documentWhole, withWhole } = documentOf;
+            const wireDocumentRefresh = () => {
+                if (this._destroyed || !component.refreshDocumentMarkings)
+                    return;
+                const refresh = () => {
+                    if (!this._destroyed) component.refreshDocumentMarkings?.();
+                };
+                const stops = [
+                    this.store.subscribeWholeRollup(documentWhole, refresh),
+                    ...(withWhole
+                        ? [this.store.subscribe(documentWhole, refresh)]
+                        : []),
+                ];
+                this.documentUnsubscribers.set(el, () =>
+                    stops.forEach((stop) => stop()),
+                );
+                refresh();
+            };
+            if (initPromise instanceof Promise) {
+                void initPromise.then(wireDocumentRefresh, () => {});
+            } else {
+                wireDocumentRefresh();
             }
         }
 
@@ -6602,6 +6725,8 @@ export class EzClassifyUI {
         this.storeUnsubscribers.clear();
         this.partUnsubscribers.forEach((unsubscribe) => unsubscribe());
         this.partUnsubscribers.clear();
+        this.documentUnsubscribers.forEach((unsubscribe) => unsubscribe());
+        this.documentUnsubscribers.clear();
         this.wholeUnsubscribers.forEach((unsubscribe) => unsubscribe());
         this.wholeUnsubscribers.clear();
         // Zero out this scope's contribution, notify the parent to re-aggregate

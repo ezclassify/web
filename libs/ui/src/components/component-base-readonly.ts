@@ -28,6 +28,7 @@ import {
     type ProcessResult,
     type RecognitionResult,
     type RenderAssessment,
+    type ScanDocumentMarkings,
     type ValidateResult,
     type Warning,
 } from '@ezclassify/types';
@@ -140,6 +141,13 @@ export interface ComponentInstance {
      * way a whole field does when its parts change (see `refreshParts`).
      */
     refreshWhole?(): void;
+    /**
+     * The markings the document holds outside this field's text changed (see
+     * `ComponentOptions.resolveDocumentMarkings`). A marked text field scans
+     * its text again, through its usual debounce, when they differ from the
+     * ones its last scan carried; otherwise it does nothing.
+     */
+    refreshDocumentMarkings?(): void;
     /**
      * The marking an uncommitted draft reads to, or null when there is no draft
      * or it does not read completely. The runtime keeps it in the field's
@@ -391,6 +399,21 @@ export interface ComponentOptions {
      * markings are left out; none at all sends no `parts`.
      */
     resolveParts?: () => readonly string[];
+    /**
+     * Returns, at call time, the markings the document holds outside this
+     * field's text: the committed value of the whole the field's parts belong
+     * to, and the part markings of the other fields placed in that whole. Set
+     * by the runtime for a marked text field placed in a whole, under a scheme
+     * with parts. Each scan of the field's text carries them as `document`, so
+     * the engine judges whether the text needs part markings for the whole
+     * document, not for the field alone.
+     *
+     * @param own - The field's own container; part markings inside it are the
+     *   field's own and are left out
+     */
+    resolveDocumentMarkings?: (
+        own: HTMLElement,
+    ) => ScanDocumentMarkings | undefined;
     /**
      * Returns, at call time, what the rest of the marking this facet belongs to
      * holds: the assertions of every category but the facet's own. Set by the

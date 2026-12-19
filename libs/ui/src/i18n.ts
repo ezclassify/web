@@ -7,6 +7,9 @@ export const defaultLocale = {
     'mark.warningLabel': 'Marking has a warning: {messages} Activate to edit.',
     'mark.scanIncomplete':
         'The scan did not read the whole text, so some markings were not checked.',
+    // {part} is the scheme's own word for a part, or "part" when it names none.
+    'mark.unmarked': 'This text has no {part} marking.',
+    'mark.unmarkedField': 'Some of this text has no {part} marking.',
     'mark.added': 'Added {value} to {category}.',
     'mark.removed': 'Removed {value} from {category}.',
     'mark.replaced': 'Replaced {old} with {new} in {category}.',
