@@ -5141,12 +5141,11 @@ export class EzClassifyUI {
                     // and a banner shows no marking and says it may be missing.
                     const refused = renderViewRefused(s);
                     showIncomplete?.(s.stale === true || refused);
-                    // setAssertions() only re-renders; it never reads the marking,
-                    // so read-derived state freezes at mount time: the text
-                    // controller's validity/aria-invalid, and the banner's
-                    // displayColor for rule-driven schemes. Route both through
-                    // setValue(rendered), which reads the marking with validate,
-                    // so that state tracks.
+                    // setAssertions() only re-renders, so judgment-derived state
+                    // would freeze at mount time: the text controller's
+                    // validity/aria-invalid, and the banner's displayColor for
+                    // rule-driven schemes. showJudged() gives the view the
+                    // store's judgment of the marking with its text.
                     const write = ++scopedWrite;
                     // A view writes its own scopes, the default one when it
                     // lists none (see scopesToWrite).
@@ -5162,9 +5161,25 @@ export class EzClassifyUI {
                         component!.setAssertions(s.assertions ?? []);
                     } else if (
                         scopes.length > 0 &&
-                        typeof component.setValue === 'function'
+                        typeof component.showJudged === 'function'
                     ) {
-                        const setValue = component.setValue.bind(component);
+                        // The store has judged the marking. A view of some
+                        // of its scopes shows their text with that judgment:
+                        // read alone, the scopes would be judged as a whole
+                        // marking that lacks the rest of it.
+                        const show = component.showJudged.bind(component);
+                        const engine = schemeEngineOf(
+                            this.resolveContext(el),
+                            el,
+                        );
+                        const shown = refused
+                            ? []
+                            : factsInScopes(
+                                  s.assertions,
+                                  engine.listCategories(),
+                                  scopes,
+                                  engine.getSchemeMeta(),
+                              );
                         void this.writeInScopes(
                             el,
                             refused ? [] : s.assertions,
@@ -5177,14 +5192,17 @@ export class EzClassifyUI {
                                 // Facts the scopes hold but no write shows
                                 // leave the view's value incomplete.
                                 if (text === null) showIncomplete?.(true);
-                                void setValue(text ?? '');
+                                show(text ?? '', s, shown);
                             });
                     } else if (
                         (controller === 'text' || controller === 'banner') &&
-                        typeof component.setValue === 'function'
+                        typeof component.showJudged === 'function'
                     ) {
-                        void component.setValue(
+                        // The marking's own text, with the store's judgment
+                        // of it: reading it again would ask the same question.
+                        component.showJudged(
                             refused ? '' : (s.rendered ?? ''),
+                            s,
                         );
                     } else {
                         component!.setAssertions(s.assertions ?? []);

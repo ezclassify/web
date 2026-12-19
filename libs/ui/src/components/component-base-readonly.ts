@@ -124,6 +124,16 @@ export interface ComponentInstance {
      * @internal
      */
     applyStoreFindings?(state: EzClassifyState): void;
+    /**
+     * See {@link ReadOnlyComponentBase.showJudged}.
+     *
+     * @internal
+     */
+    showJudged?(
+        text: string,
+        judged: Pick<EzClassifyState, 'assertions' | 'errors' | 'displayColor'>,
+        facts?: readonly Assertion[],
+    ): void;
     /** See {@link ReadOnlyComponentBase.refreshFacetRefusal}. */
     refreshFacetRefusal?(): void;
     /**
@@ -904,6 +914,34 @@ export abstract class ReadOnlyComponentBase
     /** A reflected marking supersedes a read started by this view. */
     protected invalidateValueRead(): void {
         ++this.valueReadSeq;
+    }
+
+    /**
+     * Show a marking the store has already judged: `text` as this view writes
+     * it, with the store's judgment of the whole marking. Nothing is read
+     * again. A view of part of a marking (one scope of it) shows the whole's
+     * judgment: read on its own, the part would be judged as if it were the
+     * whole marking, and found to lack what the rest of the marking holds.
+     *
+     * @param text - The view's text for the marking, empty for none
+     * @param judged - The store's state of the marking
+     * @param facts - The facts the view shows; all of the marking's by default
+     */
+    showJudged(
+        text: string,
+        judged: Pick<EzClassifyState, 'assertions' | 'errors' | 'displayColor'>,
+        facts: readonly Assertion[] = judged.assertions,
+    ): void {
+        ++this.valueReadSeq;
+        const replacesValue = text !== this._lastRendered;
+        this.failedRead = null;
+        this.assertions = text ? this.heldFacts(facts) : [];
+        this._lastRendered = text;
+        this.noteReading({});
+        this.displayColor = text ? judged.displayColor : undefined;
+        this.recordAppliedFixes([], replacesValue);
+        this.updateValidationErrors(text ? judged.errors : []);
+        this.onAssertionsChanged();
     }
 
     async setValue(value: string): Promise<void> {

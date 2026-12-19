@@ -29,6 +29,7 @@ import type {
     ComponentSchemeEngine,
 } from './component-base-readonly';
 import { resolveProfile, resolveSchemeEngine } from './component-base-readonly';
+import type { EzClassifyState } from '../store/ezclassify-store';
 import { t } from '../i18n';
 import { schemeHasParts } from '../scheme-parts';
 import {
@@ -185,6 +186,26 @@ export class EzClassifyText implements ComponentInstance {
     async setValue(value: string): Promise<void> {
         if (this.destroyed) return;
         await this.readMarking(value);
+    }
+
+    /**
+     * Show a marking the store has already judged, with no read of its own (see
+     * the base class).
+     */
+    showJudged(
+        text: string,
+        judged: Pick<EzClassifyState, 'assertions' | 'errors' | 'displayColor'>,
+        facts: readonly Assertion[] = judged.assertions,
+    ): void {
+        if (this.destroyed) return;
+        this.refused = false;
+        this.assertions = text ? [...facts] : [];
+        this.rendered = text;
+        this.errors = text ? [...judged.errors] : [];
+        this.valid = this.errors.length === 0;
+        setMarkingText(this.host, text);
+        this.applyValidationClasses();
+        this.emitChange();
     }
 
     /**
