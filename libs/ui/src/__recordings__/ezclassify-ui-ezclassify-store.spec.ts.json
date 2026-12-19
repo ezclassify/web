@@ -2950,6 +2950,116 @@
             "method": "POST",
             "statusCode": 200
         },
+        "52771eb05815207db5d1dec660b255c6a660d37f9fa12b7077883f36fcc0f2ba": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STUDENTS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "STUDENTS" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "from_school",
+                            "operation": "pipeline",
+                            "pipelineId": "school-derivation",
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n",
+                            "step": 2
+                        },
+                        {
+                            "category": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "operation": "union",
+                            "pipelineId": "school-derivation",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "level",
+                            "concepts": ["STUDENTS"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "filing_status",
+                            "concepts": ["FILED"],
+                            "operation": "first",
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "surface": "marking",
+                        "unmatched": []
+                    },
+                    "rendered": "STUDENTS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "52d1889776a03fdbba99c4af2d8a130517c1ce61b559facd2a7ad31445721697": {
             "body": [],
             "headers": {
@@ -6808,6 +6918,90 @@
             "method": "POST",
             "statusCode": 200
         },
+        "b366752fb257f4b30b0c1f43ecaa788598aebc3c39d13c7ad283aae9edc85fea": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "DISTRICT_COORDINATORS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "DISTRICT_COORDINATORS"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#546e7a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "surface": "marking",
+                        "unmatched": []
+                    },
+                    "rendered": "DISTRICT COORDINATORS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "b5cc83da1f5a2f9962832fbcadc5215b0aef185dde352daf1e41ac8ee5b4d4b2": {
             "body": {
                 "resolution": {
@@ -8084,90 +8278,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "cf8ff64c461ffffa22627a8c40d52204f4076163d70e91611547b6d0120dbe2e": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "DISTRICT_COORDINATORS",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "DISTRICT_COORDINATORS"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#546e7a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "DISTRICT COORDINATORS",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "d71998b504d57b3af4071920ae74c8a3e674709f8b1cd91519e19976d1c383ef": {
             "body": {
                 "resolution": {
@@ -9130,87 +9240,6 @@
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "STUDENTS",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "ed8f61ae9f7f612dbfbb92906c6f64b932eefdbf3c7d57133b3a2a1188a314a5": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STUDENTS",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "STUDENTS" }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#2e7d32",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "STUDENTS",
-                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }

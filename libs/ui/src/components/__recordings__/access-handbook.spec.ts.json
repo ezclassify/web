@@ -352,12 +352,6 @@
                                     "dependsOnNames": [],
                                     "id": "public",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "published lunch menu",
-                                        "school calendar",
-                                        "released practice questions",
-                                        "approved for public release"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Public",
                                     "outcomeText": "PUBLIC",
@@ -370,12 +364,6 @@
                                     "dependsOnNames": [],
                                     "id": "internal",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "staff plan",
-                                        "district memo",
-                                        "routine operations",
-                                        "bus operations schedule"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Internal",
                                     "outcomeText": "INTERNAL",
@@ -388,12 +376,6 @@
                                     "dependsOnNames": [],
                                     "id": "confidential",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "student record",
-                                        "employee evaluation",
-                                        "supplier bid",
-                                        "purchasing notes"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Confidential",
                                     "outcomeText": "CONFIDENTIAL",
@@ -406,12 +388,6 @@
                                     "dependsOnNames": [],
                                     "id": "restricted",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "live assessment",
-                                        "answer key",
-                                        "building access code",
-                                        "active investigation"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Restricted",
                                     "outcomeText": "RESTRICTED",

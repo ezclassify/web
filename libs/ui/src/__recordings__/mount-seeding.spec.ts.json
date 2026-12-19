@@ -1631,87 +1631,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "6e5bd95e441d756ec8a9b1be1c818ee633551132e88caaf553e9e53181738c52": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "SCHOOL_STAFF",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "SCHOOL_STAFF"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#1565c0",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "recognition": {
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "SCHOOL STAFF",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "723479d2db4b156eb80d604023b9550e36d33ab962cc8b29d1b420f77d94f9b4": {
             "body": {
                 "resolution": {
@@ -3459,7 +3378,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "c5a89a93b7bc0a8bd54ac172bfa54c47567553ac896adc7056951d8ce6b33cb3": {
+        "c0f64a566045eeecde48003eac3019253ef43aad80312db4e601d30c7ff373df": {
             "body": {
                 "resolution": {
                     "artifacts": [

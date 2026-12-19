@@ -278,60 +278,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "bc6491067915c81b1e4a56fec708f37fe3c1f6f451fe2e52d1f0df6b7b8020af": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "recognition": {
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "banner",
-                        "unmatched": []
-                    },
-                    "rendered": "HIGH",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "d1b1c0dc07bd649cb801f743135c27ced1c8f99388f608aa6abcf3deac53c3d0": {
             "body": {
                 "resolution": {

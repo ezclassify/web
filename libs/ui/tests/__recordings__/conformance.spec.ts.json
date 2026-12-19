@@ -585,7 +585,6 @@
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
                             "isComputed": false,
-                            "keywords": ["critical", "sensitive"],
                             "matcherLabels": [],
                             "name": "High Sensitivity",
                             "outcomeText": "HIGH",
@@ -598,7 +597,6 @@
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
                             "isComputed": false,
-                            "keywords": ["public", "open"],
                             "matcherLabels": [],
                             "name": "Low Sensitivity",
                             "outcomeText": "LOW",
@@ -611,7 +609,6 @@
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
                             "isComputed": false,
-                            "keywords": ["controlled", "restricted"],
                             "matcherLabels": [],
                             "name": "Control A",
                             "outcomeText": "HIGH/CTRL-A",
@@ -3526,7 +3523,6 @@
                         "rule": {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
@@ -3540,7 +3536,6 @@
                         "rule": {
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
-                            "keywords": ["controlled", "restricted"],
                             "name": "Control A",
                             "outcome": { "rendered": "HIGH/CTRL-A" }
                         },
@@ -4617,7 +4612,6 @@
                         "rule": {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": ["public", "open"],
                             "name": "Low Sensitivity",
                             "outcome": { "rendered": "LOW" }
                         },
@@ -6967,7 +6961,6 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         }
@@ -7598,7 +7591,6 @@
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
                             "isComputed": false,
-                            "keywords": ["critical", "sensitive"],
                             "matcherLabels": [],
                             "name": "High Sensitivity",
                             "outcomeText": "HIGH",
@@ -7611,7 +7603,6 @@
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
                             "isComputed": false,
-                            "keywords": ["public", "open"],
                             "matcherLabels": [],
                             "name": "Low Sensitivity",
                             "outcomeText": "LOW",
@@ -7624,7 +7615,6 @@
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
                             "isComputed": false,
-                            "keywords": ["controlled", "restricted"],
                             "matcherLabels": [],
                             "name": "Control A",
                             "outcomeText": "HIGH/CTRL-A",
@@ -7667,7 +7657,6 @@
                         "rule": {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
@@ -8245,14 +8234,12 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
                         {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": ["public", "open"],
                             "name": "Low Sensitivity",
                             "outcome": { "rendered": "LOW" }
                         }
@@ -8396,14 +8383,12 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
                         {
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
-                            "keywords": ["controlled", "restricted"],
                             "name": "Control A",
                             "outcome": { "rendered": "HIGH/CTRL-A" }
                         }
@@ -9362,7 +9347,6 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         }
@@ -9773,21 +9757,18 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
                         {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": ["public", "open"],
                             "name": "Low Sensitivity",
                             "outcome": { "rendered": "LOW" }
                         },
                         {
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
-                            "keywords": ["controlled", "restricted"],
                             "name": "Control A",
                             "outcome": { "rendered": "HIGH/CTRL-A" }
                         }
@@ -9861,7 +9842,6 @@
                         {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": ["public", "open"],
                             "name": "Low Sensitivity",
                             "outcome": { "rendered": "LOW" }
                         }
@@ -11994,7 +11974,6 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         }

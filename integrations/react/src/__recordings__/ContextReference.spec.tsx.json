@@ -88,12 +88,6 @@
                                     "dependsOnNames": [],
                                     "id": "public",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "published lunch menu",
-                                        "school calendar",
-                                        "released practice questions",
-                                        "approved for public release"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Public",
                                     "outcomeText": "PUBLIC",
@@ -106,12 +100,6 @@
                                     "dependsOnNames": [],
                                     "id": "internal",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "staff plan",
-                                        "district memo",
-                                        "routine operations",
-                                        "bus operations schedule"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Internal",
                                     "outcomeText": "INTERNAL",
@@ -124,13 +112,6 @@
                                     "dependsOnNames": [],
                                     "id": "confidential",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "student record",
-                                        "employee evaluation",
-                                        "supplier bid",
-                                        "payment information",
-                                        "purchasing notes"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Confidential",
                                     "outcomeText": "CONFIDENTIAL",
@@ -143,13 +124,6 @@
                                     "dependsOnNames": [],
                                     "id": "restricted",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "live assessment",
-                                        "answer key",
-                                        "building access code",
-                                        "security blind spot",
-                                        "active investigation"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Restricted",
                                     "outcomeText": "RESTRICTED",
@@ -168,12 +142,6 @@
                                     "dependsOnNames": [],
                                     "id": "student-information",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "student record",
-                                        "attendance record",
-                                        "individual result",
-                                        "support plan"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Student information",
                                     "outcomeText": "STUDENT_INFORMATION",
@@ -186,10 +154,6 @@
                                     "dependsOnNames": [],
                                     "id": "employee-information",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "employee evaluation",
-                                        "personnel file"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Employee information",
                                     "outcomeText": "EMPLOYEE_INFORMATION",
@@ -202,11 +166,6 @@
                                     "dependsOnNames": [],
                                     "id": "financial-information",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "supplier bid",
-                                        "payment information",
-                                        "purchasing notes"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Financial information",
                                     "outcomeText": "FINANCIAL_INFORMATION",
@@ -219,11 +178,6 @@
                                     "dependsOnNames": [],
                                     "id": "secure-assessments",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "live assessment",
-                                        "unreleased questions",
-                                        "answer key"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Secure assessments",
                                     "outcomeText": "SECURE_ASSESSMENTS",
@@ -236,10 +190,6 @@
                                     "dependsOnNames": [],
                                     "id": "security-information",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "building access code",
-                                        "security blind spot"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Security information",
                                     "outcomeText": "SECURITY_INFORMATION",
@@ -258,10 +208,6 @@
                                     "dependsOnNames": [],
                                     "id": "all-schools",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "all three schools",
-                                        "districtwide school plan"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "All three schools",
                                     "outcomeText": "ALL",
@@ -274,10 +220,6 @@
                                     "dependsOnNames": [],
                                     "id": "oakwood",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "oakwood",
-                                        "oakwood middle school"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Oakwood",
                                     "outcomeText": "OAKWOOD",
@@ -290,10 +232,6 @@
                                     "dependsOnNames": [],
                                     "id": "pinecrest",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "pinecrest",
-                                        "pinecrest middle school"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Pinecrest",
                                     "outcomeText": "PINECREST",
@@ -306,10 +244,6 @@
                                     "dependsOnNames": [],
                                     "id": "riverside",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "riverside",
-                                        "riverside high school"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Riverside",
                                     "outcomeText": "RIVERSIDE",
@@ -328,10 +262,6 @@
                                     "dependsOnNames": [],
                                     "id": "education-department",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "commonwealth education department",
-                                        "state education department"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Commonwealth Education Department",
                                     "outcomeText": "COMMONWEALTH_EDUCATION_DEPARTMENT",
@@ -344,10 +274,6 @@
                                     "dependsOnNames": [],
                                     "id": "transportation-services",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "student transportation services",
-                                        "transportation provider"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Student Transportation Services",
                                     "outcomeText": "STUDENT_TRANSPORTATION_SERVICES",
@@ -366,10 +292,6 @@
                                     "dependsOnNames": [],
                                     "id": "do-not-forward",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "do not forward",
-                                        "ask before sharing"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Do not forward",
                                     "outcomeText": "DO_NOT_FORWARD",
@@ -382,10 +304,6 @@
                                     "dependsOnNames": [],
                                     "id": "redact-before-release",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "redact before release",
-                                        "public copy"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Redact before release",
                                     "outcomeText": "REDACT_BEFORE_RELEASE",
@@ -398,10 +316,6 @@
                                     "dependsOnNames": [],
                                     "id": "keep-sealed",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "keep sealed",
-                                        "open at scheduled time"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Keep sealed",
                                     "outcomeText": "KEEP_SEALED",
@@ -414,10 +328,6 @@
                                     "dependsOnNames": [],
                                     "id": "collect-after-use",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "collect after use",
-                                        "return every copy"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Collect after use",
                                     "outcomeText": "COLLECT_AFTER_USE",

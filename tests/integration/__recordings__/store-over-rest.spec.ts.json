@@ -41,12 +41,6 @@
                                     "dependsOnNames": [],
                                     "id": "public",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "published lunch menu",
-                                        "school calendar",
-                                        "released practice questions",
-                                        "approved for public release"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Public",
                                     "outcomeText": "PUBLIC",
@@ -59,12 +53,6 @@
                                     "dependsOnNames": [],
                                     "id": "internal",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "staff plan",
-                                        "district memo",
-                                        "routine operations",
-                                        "bus operations schedule"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Internal",
                                     "outcomeText": "INTERNAL",
@@ -77,12 +65,6 @@
                                     "dependsOnNames": [],
                                     "id": "confidential",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "student record",
-                                        "employee evaluation",
-                                        "supplier bid",
-                                        "purchasing notes"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Confidential",
                                     "outcomeText": "CONFIDENTIAL",
@@ -95,12 +77,6 @@
                                     "dependsOnNames": [],
                                     "id": "restricted",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "live assessment",
-                                        "answer key",
-                                        "building access code",
-                                        "active investigation"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Restricted",
                                     "outcomeText": "RESTRICTED",
@@ -119,10 +95,6 @@
                                     "dependsOnNames": [],
                                     "id": "do-not-forward",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "do not forward",
-                                        "ask before sharing"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Do not forward",
                                     "outcomeText": "DO_NOT_FORWARD",
@@ -135,10 +107,6 @@
                                     "dependsOnNames": [],
                                     "id": "redact-before-release",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "redact before release",
-                                        "public copy"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Redact before release",
                                     "outcomeText": "REDACT_BEFORE_RELEASE",
@@ -151,10 +119,6 @@
                                     "dependsOnNames": [],
                                     "id": "keep-sealed",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "keep sealed",
-                                        "open at scheduled time"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Keep sealed",
                                     "outcomeText": "KEEP_SEALED",
@@ -167,10 +131,6 @@
                                     "dependsOnNames": [],
                                     "id": "collect-after-use",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "collect after use",
-                                        "return every copy"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Collect after use",
                                     "outcomeText": "COLLECT_AFTER_USE",

@@ -834,172 +834,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1bb10b2fb1c31c983e76e4ea6bc5624f7345a8cbbbb9ea077a69157ca783a375": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "add",
-                            "add": [
-                                {
-                                    "categoryId": "allow_sharing_with",
-                                    "conceptId": "CEDAR_VALLEY_DISTRICT"
-                                }
-                            ],
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
-                            "ruleId": "nonpublic-is-internal-by-default",
-                            "triggerConceptIds": ["CONFIDENTIAL"]
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "ALL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "OAKWOOD",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "expand-all-schools"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "PINECREST",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "expand-all-schools"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "RIVERSIDE",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "expand-all-schools"
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "nonpublic-is-internal-by-default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [
-                            [
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                },
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "ALL"
-                                }
-                            ],
-                            [
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "PINECREST"
-                                },
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "ALL"
-                                }
-                            ],
-                            [
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "RIVERSIDE"
-                                },
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "ALL"
-                                }
-                            ]
-                        ],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "CONFIDENTIAL"
-                            },
-                            {
-                                "categoryId": "permitted_schools",
-                                "conceptId": "ALL"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "allow_sharing_with",
-                                "conceptId": "CEDAR_VALLEY_DISTRICT"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#6a1b9a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "long",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "CONFIDENTIAL//ALL",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "1fb46544910d70f9602b06e33c70d0ed02506bbc182be2b4d2a453dcb1221bf5": {
             "body": {
                 "resolution": {
@@ -1340,12 +1174,6 @@
                                     "dependsOnNames": [],
                                     "id": "public",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "published lunch menu",
-                                        "school calendar",
-                                        "released practice questions",
-                                        "approved for public release"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Public",
                                     "outcomeText": "PUBLIC",
@@ -1358,12 +1186,6 @@
                                     "dependsOnNames": [],
                                     "id": "internal",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "staff plan",
-                                        "district memo",
-                                        "routine operations",
-                                        "bus operations schedule"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Internal",
                                     "outcomeText": "INTERNAL",
@@ -1376,13 +1198,6 @@
                                     "dependsOnNames": [],
                                     "id": "confidential",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "student record",
-                                        "employee evaluation",
-                                        "supplier bid",
-                                        "payment information",
-                                        "purchasing notes"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Confidential",
                                     "outcomeText": "CONFIDENTIAL",
@@ -1395,13 +1210,6 @@
                                     "dependsOnNames": [],
                                     "id": "restricted",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "live assessment",
-                                        "answer key",
-                                        "building access code",
-                                        "security blind spot",
-                                        "active investigation"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Restricted",
                                     "outcomeText": "RESTRICTED",
@@ -1420,12 +1228,6 @@
                                     "dependsOnNames": [],
                                     "id": "student-information",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "student record",
-                                        "attendance record",
-                                        "individual result",
-                                        "support plan"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Student information",
                                     "outcomeText": "STUDENT_INFORMATION",
@@ -1438,10 +1240,6 @@
                                     "dependsOnNames": [],
                                     "id": "employee-information",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "employee evaluation",
-                                        "personnel file"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Employee information",
                                     "outcomeText": "EMPLOYEE_INFORMATION",
@@ -1454,11 +1252,6 @@
                                     "dependsOnNames": [],
                                     "id": "financial-information",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "supplier bid",
-                                        "payment information",
-                                        "purchasing notes"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Financial information",
                                     "outcomeText": "FINANCIAL_INFORMATION",
@@ -1471,11 +1264,6 @@
                                     "dependsOnNames": [],
                                     "id": "secure-assessments",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "live assessment",
-                                        "unreleased questions",
-                                        "answer key"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Secure assessments",
                                     "outcomeText": "SECURE_ASSESSMENTS",
@@ -1488,10 +1276,6 @@
                                     "dependsOnNames": [],
                                     "id": "security-information",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "building access code",
-                                        "security blind spot"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Security information",
                                     "outcomeText": "SECURITY_INFORMATION",
@@ -1510,10 +1294,6 @@
                                     "dependsOnNames": [],
                                     "id": "all-schools",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "all three schools",
-                                        "districtwide school plan"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "All three schools",
                                     "outcomeText": "ALL",
@@ -1526,10 +1306,6 @@
                                     "dependsOnNames": [],
                                     "id": "oakwood",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "oakwood",
-                                        "oakwood middle school"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Oakwood",
                                     "outcomeText": "OAKWOOD",
@@ -1542,10 +1318,6 @@
                                     "dependsOnNames": [],
                                     "id": "pinecrest",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "pinecrest",
-                                        "pinecrest middle school"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Pinecrest",
                                     "outcomeText": "PINECREST",
@@ -1558,10 +1330,6 @@
                                     "dependsOnNames": [],
                                     "id": "riverside",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "riverside",
-                                        "riverside high school"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Riverside",
                                     "outcomeText": "RIVERSIDE",
@@ -1580,10 +1348,6 @@
                                     "dependsOnNames": [],
                                     "id": "education-department",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "commonwealth education department",
-                                        "state education department"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Commonwealth Education Department",
                                     "outcomeText": "COMMONWEALTH_EDUCATION_DEPARTMENT",
@@ -1596,10 +1360,6 @@
                                     "dependsOnNames": [],
                                     "id": "transportation-services",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "student transportation services",
-                                        "transportation provider"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Student Transportation Services",
                                     "outcomeText": "STUDENT_TRANSPORTATION_SERVICES",
@@ -1618,10 +1378,6 @@
                                     "dependsOnNames": [],
                                     "id": "do-not-forward",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "do not forward",
-                                        "ask before sharing"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Do not forward",
                                     "outcomeText": "DO_NOT_FORWARD",
@@ -1634,10 +1390,6 @@
                                     "dependsOnNames": [],
                                     "id": "redact-before-release",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "redact before release",
-                                        "public copy"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Redact before release",
                                     "outcomeText": "REDACT_BEFORE_RELEASE",
@@ -1650,10 +1402,6 @@
                                     "dependsOnNames": [],
                                     "id": "keep-sealed",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "keep sealed",
-                                        "open at scheduled time"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Keep sealed",
                                     "outcomeText": "KEEP_SEALED",
@@ -1666,10 +1414,6 @@
                                     "dependsOnNames": [],
                                     "id": "collect-after-use",
                                     "isComputed": false,
-                                    "keywords": [
-                                        "collect after use",
-                                        "return every copy"
-                                    ],
                                     "matcherLabels": [],
                                     "name": "Collect after use",
                                     "outcomeText": "COLLECT_AFTER_USE",
@@ -6199,127 +5943,6 @@
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "INTERNAL//OAKWOOD/PINECREST",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "c39813a31fe9d8e1abcfc38ee63e5f1aa1835f576d5a202569e0c447eb8beb4d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "add",
-                            "add": [
-                                {
-                                    "categoryId": "allow_sharing_with",
-                                    "conceptId": "CEDAR_VALLEY_DISTRICT"
-                                }
-                            ],
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
-                            "ruleId": "nonpublic-is-internal-by-default",
-                            "triggerConceptIds": ["INTERNAL"]
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "INTERNAL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "OAKWOOD",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "PINECREST",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "nonpublic-is-internal-by-default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "INTERNAL" },
-                            {
-                                "categoryId": "permitted_schools",
-                                "conceptId": "OAKWOOD"
-                            },
-                            {
-                                "categoryId": "permitted_schools",
-                                "conceptId": "PINECREST"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "allow_sharing_with",
-                                "conceptId": "CEDAR_VALLEY_DISTRICT"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#1565c0",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "long",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "INTERNAL//OAKWOOD/PINECREST",
-                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }

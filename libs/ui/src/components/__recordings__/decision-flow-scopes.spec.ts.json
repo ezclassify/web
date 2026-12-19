@@ -165,60 +165,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "057e3e2e8d0d527832b207932ba8c950b1b9e0b48c13a6223c07c5cc361622b9": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "recognition": {
-                        "inputFormat": "label/line",
-                        "status": "complete",
-                        "surface": "label",
-                        "unmatched": []
-                    },
-                    "rendered": "HIGH",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "87ad37151c50113dc2b0b48b2b146f2d66412db3ca670de0a1c886b1dde55801",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "08422b264fe1118234e2be8b3c50e11f3b8e73727ffefd0d7303223063c5effe": {
             "body": {
                 "resolution": {
@@ -691,7 +637,26 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "ORIGINAL"
+                                }
+                            ],
+                            "message": "Remove Exempt.",
+                            "removes": [
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "EXEMPT"
+                                }
+                            ],
+                            "rendered": "HIGH"
+                        }
+                    ],
                     "rendered": "HIGH",
                     "renders": {},
                     "valid": false,
@@ -6611,7 +6576,26 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "ORIGINAL"
+                                }
+                            ],
+                            "message": "Remove Exempt.",
+                            "removes": [
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "EXEMPT"
+                                }
+                            ],
+                            "rendered": "HIGH"
+                        }
+                    ],
                     "rendered": "HIGH",
                     "renders": {},
                     "suggestionsFor": {
@@ -8413,69 +8397,6 @@
                     "proposedFixes": [],
                     "rendered": "HIGH",
                     "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "87ad37151c50113dc2b0b48b2b146f2d66412db3ca670de0a1c886b1dde55801",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "f916c23fd8753d3cd8c962236ecfe2c699ec6148413aaf1d9a87c0e81b6e74bb": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "release_type",
-                            "conceptId": "NEVER",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "release_type",
-                                "conceptId": "NEVER"
-                            }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "origin_type",
-                            "constraintId": "_required-category:origin_type",
-                            "message": "Decision Type is required."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "recognition": {
-                        "inputFormat": "origin/block",
-                        "status": "complete",
-                        "surface": "origin",
-                        "unmatched": []
-                    },
-                    "rendered": "Release: Never",
-                    "valid": false,
                     "warnings": []
                 }
             },
