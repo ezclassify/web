@@ -18,6 +18,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { schemeOnlyContext } from '../../test-fixtures/context-doubles';
 import { scopedWholeEngine } from '../../test-fixtures/scoped-whole-engine';
 import { EzClassifyUI } from '../ezclassify-ui';
+import { publishFacetSelection } from '../facet-binding';
 
 const FORM = `<form id="root" data-ezclassify-whole="doc">
     <input id="title" data-ezclassify-controller="marked-input">
@@ -84,9 +85,12 @@ async function mount(remote: boolean, wrap?: (engine: Engine) => void) {
     const q = <T extends HTMLElement>(id: string) =>
         root.querySelector<T>(`#${id}`)!;
     return {
+        engine,
+        ui,
         doc: q<HTMLInputElement>('doc'),
         guided: q<HTMLInputElement>('guided'),
         header: q<HTMLInputElement>('header'),
+        body: q<HTMLTextAreaElement>('body'),
     };
 }
 
@@ -106,10 +110,63 @@ async function enter(native: HTMLElement, text: string) {
     return editor;
 }
 
+/** The distinct calls made since `from`. */
+function distinct(engine: Engine, from: number) {
+    return new Set(
+        engine.calls
+            .slice(from)
+            .map((call) => `${call.method} ${JSON.stringify(call.args)}`),
+    );
+}
+
 for (const remote of [false, true]) {
     const engineKind = remote ? 'a remote runtime' : 'the in-process engine';
 
     describe(`the wire activity of a report form, from ${engineKind}`, () => {
+        it('asks only what each change raises', async () => {
+            const { engine, ui, header, body } = await mount(remote);
+
+            let from = engine.calls.length;
+            const editor = await enter(header, 'HIGH');
+            editor.blur();
+            editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+            await settle();
+            // The field reads its text, offers its options and judges what it
+            // holds (6); the store commits the whole and evaluates its named
+            // condition (2); the decision flow judges the record scope (the
+            // header scope's judgment is the field's own) and the whole,
+            // offers each scope's options and writes its step (5); the store
+            // rolls up the level and reads the part fields against the new
+            // whole (2); the facets refresh (1) and the computed banner reads
+            // its empty part against the whole (1). Nothing judges a view's
+            // text again, and nothing writes what the commit already wrote.
+            expect(distinct(engine, from).size).toBe(17);
+
+            from = engine.calls.length;
+            await publishFacetSelection(ui.store, 'doc', 'signer', ['ALICE']);
+            await settle();
+            // The store commits the whole and evaluates its condition (2), the
+            // marking is written in the two scopes' formats (2), the decision
+            // flow judges both scopes and the whole and offers each scope's
+            // options (5), the store rolls up the level and reads the parts
+            // against the whole (2), and the facets refresh (2).
+            expect(distinct(engine, from).size).toBe(13);
+
+            from = engine.calls.length;
+            body.focus();
+            body.value = '[LOW] some text';
+            body.dispatchEvent(new Event('input', { bubbles: true }));
+            await wait(600);
+            await settle();
+            const typed = engine.calls.slice(from);
+            expect(typed.filter((call) => call.method === 'scan')).toHaveLength(
+                1,
+            );
+            expect(typed.filter((call) => call.method === 'validate')).toEqual(
+                [],
+            );
+        });
+
         it('shows a committed marking in the whole and its sibling host without waiting for a write', async () => {
             // Every write is held: a view that waits for one never paints.
             const { doc, guided, header } = await mount(remote, (engine) => {

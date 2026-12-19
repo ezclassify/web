@@ -2409,6 +2409,27 @@ export class EzClassifyUI {
         return committed.rendered.trim();
     }
 
+    /**
+     * @internal The store's verdict on the whole on `el`, when its committed
+     * state is the reading of `rendered`. The text alone may not be all of the
+     * whole: another scope can hold the rest of it.
+     */
+    committedWholeVerdict(
+        el: HTMLElement,
+        rendered: string,
+    ): boolean | undefined {
+        if (!el.id || !this.validMarkingIds.has(el.id) || this.holdsDraft(el))
+            return;
+        const state = this.store.get(el.id);
+        if (
+            state.rendered.trim() !== rendered ||
+            !state.assertions.length ||
+            (state.recognition && state.recognition.status !== 'complete')
+        )
+            return;
+        return state.valid;
+    }
+
     /** @internal Facts a rendered banner alone cannot convey to its parts. */
     committedWholeFacts(
         el: HTMLElement,
