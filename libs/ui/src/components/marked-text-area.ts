@@ -1917,7 +1917,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 this.hiddenContainers.map((box) => box.id).join('\n');
         this.scanComplete = complete;
         // What the engine says no part marking governs, exactly as it says it.
-        this.unmarked = { text, spans: [...(scanOutcome.unmarked ?? [])] };
+        this.unmarked = { text, spans: [...scanOutcome.unmarked] };
         this.renderDisplay();
         this.updateStatusMark();
         if (!markingsUnchanged) {

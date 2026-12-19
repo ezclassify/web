@@ -712,7 +712,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
                     ...(documentMarkings && { document: documentMarkings }),
                 }),
             );
-            spans = [...(outcome.unmarked ?? [])];
+            spans = [...outcome.unmarked];
         } catch (error) {
             // The question went unanswered. The field keeps what it showed
             // and asks again on the next edit.
