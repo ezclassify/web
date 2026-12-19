@@ -159,6 +159,17 @@
     overflow-wrap: anywhere;
 }
 
+.ez-crosswalk-handbook__targets {
+    margin: 0.125rem 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.ez-crosswalk-handbook__source {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
 .ez-crosswalk-handbook__disposition {
     display: inline-block;
     padding: 0.0625rem 0.375rem;

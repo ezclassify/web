@@ -46,37 +46,30 @@ function crosswalk(
         mappings: [
             {
                 id: 'm-high',
-                source: { categoryId: 'level', conceptId: 'high' },
-                targets: [{ categoryId: 'label', conceptId: 'restricted' }],
+                source: 'Level: High',
+                targets: ['Label: Restricted'],
                 disposition: 'carry',
                 reason: 'Same handling.',
                 authority: 'Handling memo 7',
             },
             {
                 id: 'm-mid',
-                source: { categoryId: 'level', conceptId: 'mid' },
-                targets: [
-                    { categoryId: 'label', conceptId: 'internal' },
-                    { categoryId: 'label', conceptId: 'restricted' },
-                ],
+                source: 'Level: Mid',
+                targets: ['Label: Internal', 'Label: Restricted'],
                 disposition: 'review',
                 reason: 'Depends on the audience.',
                 guidance: 'Ask the data owner.',
             },
             {
                 id: 'm-team',
-                source: {
-                    categoryId: 'group',
-                    conceptId: 'team',
-                    value: 'blue',
-                },
+                source: 'Group: Team (blue)',
                 disposition: 'omit',
                 reason: 'The label scheme has no groups.',
                 citation: 'javascript:alert(1)',
             },
             {
                 id: 'm-secret',
-                source: { categoryId: 'level', conceptId: 'secret' },
+                source: 'Level: Secret',
                 disposition: 'forbid',
                 reason: 'Never leaves the tier scheme.',
             },
@@ -89,15 +82,14 @@ function crosswalk(
                     {
                         id: 'c-owned',
                         disposition: 'carry',
-                        when: {
-                            all: [{ categoryId: 'owner', conceptId: 'us' }],
-                        },
-                        targets: [{ categoryId: 'label', conceptId: 'owned' }],
+                        trigger: 'Chosen when the owner is Us.',
+                        targets: ['Label: Owned'],
                         reason: 'Owned by us.',
                     },
                     {
                         id: 'c-fallback',
                         disposition: 'review',
+                        trigger: 'Applies when no other candidate does.',
                         reason: 'Owner unknown.',
                     },
                 ],
@@ -284,15 +276,19 @@ describe('CrosswalkHandbook', () => {
             'forbid',
         ]);
         const [high, mid, team, secret] = mappings.map(text);
-        expect(high).toContain('level/high');
-        expect(high).toContain('Target: label/restricted');
+        expect(high).toContain('Level: High');
+        expect(high).toContain('Target: Label: Restricted');
         expect(high).toContain('Same handling.');
         expect(high).toContain('Authority: Handling memo 7');
-        expect(mid).toContain(
-            'Candidate targets: label/internal or label/restricted',
-        );
+        const proposed = [
+            ...mappings[1].querySelectorAll(
+                '.ez-crosswalk-handbook__targets > li',
+            ),
+        ].map(text);
+        expect(proposed).toEqual(['Label: Internal', 'Label: Restricted']);
+        expect(mid).toContain('Candidate targets:');
         expect(mid).toContain('Guidance: Ask the data owner.');
-        expect(team).toContain('group/team=blue');
+        expect(team).toContain('Group: Team (blue)');
         expect(team).not.toContain('Target');
         expect(secret).toContain('Never leaves the tier scheme.');
     });
@@ -319,9 +315,11 @@ describe('CrosswalkHandbook', () => {
             'carry',
             'review',
         ]);
-        expect(text(candidates[0])).toContain('When all of owner/us');
-        expect(text(candidates[0])).toContain('Emits: label/owned');
-        expect(text(candidates[1])).toContain('Fallback');
+        expect(text(candidates[0])).toContain('Chosen when the owner is Us.');
+        expect(text(candidates[0])).toContain('Emits: Label: Owned');
+        expect(text(candidates[1])).toContain(
+            'Applies when no other candidate does.',
+        );
         expect(text(candidates[1])).toContain('Owner unknown.');
         // Selections come before the per-assertion mappings.
         const titles = [
@@ -375,6 +373,22 @@ describe('CrosswalkHandbook', () => {
             ),
         ).toEqual(['m-mid']);
         expect(host.querySelector('[data-selection-id]')).toBeNull();
+
+        // A candidate is found by the words that say when it is chosen, and a
+        // mapping by the names of its facts.
+        search.value = 'owner is us';
+        search.dispatchEvent(new Event('input'));
+        expect(
+            host.querySelector('[data-selection-id="s-owner"]'),
+        ).not.toBeNull();
+        expect(host.querySelector('[data-mapping-id]')).toBeNull();
+        search.value = 'label: internal';
+        search.dispatchEvent(new Event('input'));
+        expect(
+            [...host.querySelectorAll<HTMLElement>('[data-mapping-id]')].map(
+                (m) => m.dataset.mappingId,
+            ),
+        ).toEqual(['m-mid']);
 
         search.value = 'nothing like this';
         search.dispatchEvent(new Event('input'));

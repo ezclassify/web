@@ -26,15 +26,12 @@
 import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
-    AssertionReference,
     ContextAdapter,
-    ContextCrosswalkCandidate,
     ContextCrosswalkDescriptor,
     ContextCrosswalkSelection,
     ContextSchemeDescriptor,
     CrosswalkDisposition,
     CrosswalkMapping,
-    CrosswalkTarget,
 } from '@ezclassify/types';
 import type {
     ComponentEngineSource,
@@ -103,39 +100,6 @@ export function selectCrosswalk(
     );
 }
 
-/** `category/concept`, with `=value` for a value-bearing concept. */
-function assertionLabel(reference: AssertionReference): string {
-    const base = `${reference.categoryId}/${reference.conceptId}`;
-    return reference.value === undefined ? base : `${base}=${reference.value}`;
-}
-
-/** Targets joined the way a reader says them: one, or one of several. */
-function targetsLabel(targets: readonly CrosswalkTarget[]): string {
-    return targets
-        .map((t) =>
-            t.copyValue
-                ? `${assertionLabel(t)} (value copied)`
-                : assertionLabel(t),
-        )
-        .join(' or ');
-}
-
-/** When a candidate of a cross-field selection is chosen. */
-function candidateTrigger(candidate: ContextCrosswalkCandidate): string {
-    const when = candidate.when;
-    const clauses: string[] = [];
-    if (when?.all?.length)
-        clauses.push(`all of ${when.all.map(assertionLabel).join(', ')}`);
-    if (when?.any?.length)
-        clauses.push(`any of ${when.any.map(assertionLabel).join(', ')}`);
-    if (when?.none?.length)
-        clauses.push(`none of ${when.none.map(assertionLabel).join(', ')}`);
-    if (clauses.length > 0) return `When ${clauses.join('; ')}`;
-    if (candidate.score?.length)
-        return `Scores ${candidate.score.map(assertionLabel).join(', ')}`;
-    return 'Fallback';
-}
-
 /** A scheme as a reader knows it: `id@version`, or its selector. */
 function schemeLabel(
     selector: string,
@@ -161,8 +125,8 @@ function citationHref(citation: string): string | null {
 function mappingText(mapping: CrosswalkMapping): string {
     return [
         mapping.id,
-        assertionLabel(mapping.source),
-        ...(mapping.targets ?? []).map(assertionLabel),
+        mapping.source,
+        ...(mapping.targets ?? []),
         mapping.disposition,
         mapping.reason,
         mapping.authority,
@@ -181,7 +145,8 @@ function selectionText(selection: ContextCrosswalkSelection): string {
         ...selection.candidates.flatMap((c) => [
             c.id,
             c.disposition,
-            candidateTrigger(c),
+            c.trigger,
+            ...(c.targets ?? []),
             c.reason,
             c.authority,
             c.guidance,
@@ -498,13 +463,11 @@ export class CrosswalkHandbook implements ComponentInstance {
 
             const trigger = document.createElement('div');
             trigger.className = `${ROOT_CLASS}__trigger`;
-            trigger.textContent = candidateTrigger(candidate);
+            trigger.textContent = candidate.trigger;
             row.appendChild(trigger);
 
             if (candidate.targets?.length) {
-                row.appendChild(
-                    this.field('Emits', targetsLabel(candidate.targets)),
-                );
+                row.appendChild(this.targets('Emits', candidate.targets));
             }
             row.appendChild(this.reason(candidate.reason));
             this.appendProvenance(row, candidate);
@@ -530,18 +493,21 @@ export class CrosswalkHandbook implements ComponentInstance {
 
         const header = document.createElement('div');
         header.className = `${ROOT_CLASS}__entry-header`;
-        const source = document.createElement('code');
-        source.textContent = assertionLabel(mapping.source);
+        const source = document.createElement('strong');
+        source.className = `${ROOT_CLASS}__source`;
+        source.textContent = mapping.source;
         header.append(source, this.badge(mapping.disposition));
         item.appendChild(header);
 
         if (mapping.targets?.length) {
             item.appendChild(
-                this.field(
+                this.targets(
                     mapping.disposition === 'review'
                         ? 'Candidate targets'
-                        : 'Target',
-                    targetsLabel(mapping.targets),
+                        : mapping.targets.length > 1
+                          ? 'Targets'
+                          : 'Target',
+                    mapping.targets,
                 ),
             );
         }
@@ -583,6 +549,27 @@ export class CrosswalkHandbook implements ComponentInstance {
         strong.textContent = `${label}: `;
         p.append(strong, text);
         return p;
+    }
+
+    /**
+     * Target facts under a label, one per line: a mapping that carries emits
+     * every one, and one under review proposes each of them.
+     */
+    private targets(label: string, targets: readonly string[]): HTMLElement {
+        if (targets.length === 1) return this.field(label, targets[0]);
+        const field = document.createElement('div');
+        field.className = `${ROOT_CLASS}__field`;
+        const strong = document.createElement('strong');
+        strong.textContent = `${label}:`;
+        const list = document.createElement('ul');
+        list.className = `${ROOT_CLASS}__targets`;
+        for (const target of targets) {
+            const item = document.createElement('li');
+            item.textContent = target;
+            list.appendChild(item);
+        }
+        field.append(strong, list);
+        return field;
     }
 
     private citation(citation: string): HTMLParagraphElement {
