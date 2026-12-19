@@ -357,6 +357,7 @@
                     }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "cedar-valley",
                 "name": "Cedar Valley District Files",
                 "referenceSurfaceLabel": {
@@ -1581,6 +1582,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -1606,6 +1608,7 @@
                     { "pattern": "\\[(.+?)\\]", "template": "[{marking}] " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "surfaces",
                 "name": "Surfaces",
                 "referenceSurfaceLabel": {
@@ -1893,6 +1896,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2174,6 +2178,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },

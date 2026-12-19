@@ -405,6 +405,10 @@
                         ],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
                     "result": "ST"
                 }
             },
@@ -525,6 +529,10 @@
                             }
                         ],
                         "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#546e7a",
+                        "text": "#ffffff"
                     },
                     "result": "DC"
                 }
@@ -965,6 +973,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "multi-scope-regression",
                 "name": "Multi-scope UI regression",
                 "referenceSurfaceLabel": {
@@ -1174,6 +1183,10 @@
                                     }
                                 ]
                             },
+                            "displayColor": {
+                                "background": "#2e7d32",
+                                "text": "#ffffff"
+                            },
                             "rendered": "[unrepresentable:value-lossy]"
                         }
                     },
@@ -1221,6 +1234,10 @@
                                 "reason": "value-lossy"
                             }
                         ]
+                    },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
                     },
                     "result": "[unrepresentable:value-lossy]"
                 }
@@ -1918,6 +1935,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2501,6 +2519,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2838,6 +2857,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -3874,6 +3894,10 @@
                                         "reason": "value-lossy"
                                     }
                                 ]
+                            },
+                            "displayColor": {
+                                "background": "#2e7d32",
+                                "text": "#ffffff"
                             },
                             "rendered": "[unrepresentable:value-lossy]"
                         }
@@ -6157,6 +6181,10 @@
                         ],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#546e7a",
+                        "text": "#ffffff"
+                    },
                     "result": "DISTRICT COORDINATORS"
                 }
             },
@@ -7963,6 +7991,10 @@
                                 ],
                                 "unrepresentable": []
                             },
+                            "displayColor": {
+                                "background": "#546e7a",
+                                "text": "#ffffff"
+                            },
                             "rendered": "DC"
                         }
                     },
@@ -8350,6 +8382,10 @@
                                     }
                                 ]
                             },
+                            "displayColor": {
+                                "background": "#2e7d32",
+                                "text": "#ffffff"
+                            },
                             "rendered": "[unrepresentable:value-lossy]"
                         }
                     },
@@ -8709,6 +8745,10 @@
                                         "reason": "value-lossy"
                                     }
                                 ]
+                            },
+                            "displayColor": {
+                                "background": "#2e7d32",
+                                "text": "#ffffff"
                             },
                             "rendered": "[unrepresentable:value-lossy]"
                         }

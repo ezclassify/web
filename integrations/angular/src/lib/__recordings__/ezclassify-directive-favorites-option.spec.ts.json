@@ -8,6 +8,7 @@
                 "defaultScope": "marking",
                 "description": "",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "test",
                 "name": "Test",
                 "referenceSurfaceLabel": {

@@ -612,6 +612,7 @@
                 "description": "Traffic Light Protocol (TLP) v2.0 from FIRST.org. Defines information sharing boundaries for cybersecurity intelligence and incident response.\n",
                 "guidance": "Apply the label the producer of the material chose, and expect every later holder to honor it. Rank runs from TLP:CLEAR up to TLP:RED, so a rollup across several inputs lands on the most restrictive label present. Source: FIRST Traffic Light Protocol v2.0, https://www.first.org/tlp/.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "tlp",
                 "name": "Traffic Light Protocol",
                 "referenceSurfaceLabel": {

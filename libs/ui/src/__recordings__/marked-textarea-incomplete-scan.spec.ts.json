@@ -359,6 +359,10 @@
                         ],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
                     "result": "ST"
                 }
             },
@@ -490,6 +494,10 @@
                         ],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#546e7a",
+                        "text": "#ffffff"
+                    },
                     "result": "DC"
                 }
             },
@@ -511,6 +519,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "multi-scope-regression",
                 "name": "Multi-scope UI regression",
                 "referenceSurfaceLabel": {
@@ -687,6 +696,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -865,6 +875,104 @@
             "method": "POST",
             "statusCode": 200
         },
+        "329520bb2bcbbb5fae3fc8924764b0129fc1447f5c22cef418da9eb7d8aac6e7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 4,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "short",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "345aacec8d709e4ef7e734d6e1d0bd7fd59521ce7064879e98b04c1456099eb2": {
             "body": {
                 "resolution": {
@@ -940,6 +1048,242 @@
                     "rendered": "DISTRICT COORDINATORS",
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "354f46523d3f00d83b32074d29b41394ced0b9ebec2b03a30345b1581c121e31": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 4,
+                            "inner": "SS",
+                            "marking": "(SS)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "SCHOOL_STAFF",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "SCHOOL_STAFF"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#1565c0",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "SS",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "short",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 16,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 12,
+                            "type": "short",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 29,
+                            "inner": "SS",
+                            "marking": "(SS)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "SCHOOL_STAFF",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "SCHOOL_STAFF"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#1565c0",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "SS",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 25,
+                            "type": "short",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
                 }
             },
             "headers": {
@@ -1389,241 +1733,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "43e8eccdf011a8411597de3032c0485b8baf7e9864cb25d36c38895b9f6a7244": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 3, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 4,
-                            "inner": "SS",
-                            "marking": "(SS)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "SCHOOL_STAFF",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "SCHOOL_STAFF"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#1565c0",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "SS",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "short",
-                            "wrapped": true
-                        },
-                        {
-                            "end": 16,
-                            "inner": "ST",
-                            "marking": "(ST)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "STUDENTS",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "STUDENTS"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#2e7d32",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "ST",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 12,
-                            "type": "short",
-                            "wrapped": true
-                        },
-                        {
-                            "end": 29,
-                            "inner": "SS",
-                            "marking": "(SS)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "SCHOOL_STAFF",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "SCHOOL_STAFF"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#1565c0",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "SS",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 25,
-                            "type": "short",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "47b5f9814ebaafcb611af1d607450904b06c88ff3e98ace9aaf35abff8afa05a": {
             "body": {
                 "resolution": {
@@ -1767,103 +1876,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "4f39691ab27f6e866d2ca0d290b9b66de833e167adb5cf05acb8d2569255c5d1": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 1, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 4,
-                            "inner": "ST",
-                            "marking": "(ST)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "STUDENTS",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "STUDENTS"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#2e7d32",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "ST",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "short",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "52d1889776a03fdbba99c4af2d8a130517c1ce61b559facd2a7ad31445721697": {
             "body": [],
             "headers": {
@@ -1982,6 +1994,10 @@
                             }
                         ],
                         "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#1565c0",
+                        "text": "#ffffff"
                     },
                     "result": "SS"
                 }
@@ -2152,172 +2168,6 @@
                     "rendered": "STUDENTS",
                     "valid": true,
                     "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7218739b1238f694867bbb6ac157cb68d8b2b8a81046a2c42ee2e44667f3c1b9": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 2, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 4,
-                            "inner": "ST",
-                            "marking": "(ST)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "STUDENTS",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "STUDENTS"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#2e7d32",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "ST",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "short",
-                            "wrapped": true
-                        },
-                        {
-                            "end": 24,
-                            "inner": "DC",
-                            "marking": "(DC)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "DISTRICT_COORDINATORS",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "DISTRICT_COORDINATORS"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#546e7a",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "DC",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 20,
-                            "type": "short",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
                 }
             },
             "headers": {
@@ -3947,172 +3797,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "adb484968d430eff001ed9d41c5bf9867f8711db8103bd0984da669e40942104": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 2, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 4,
-                            "inner": "ST",
-                            "marking": "(ST)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "STUDENTS",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "STUDENTS"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#2e7d32",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "ST",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "short",
-                            "wrapped": true
-                        },
-                        {
-                            "end": 16,
-                            "inner": "ST",
-                            "marking": "(ST)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "STUDENTS",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "STUDENTS"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#2e7d32",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "ST",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 12,
-                            "type": "short",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "b75c7c3f5b7dc6638172312e1b4694f6e2250409b1cc7f76d33915a52f6324ec": {
             "body": {
                 "resolution": {
@@ -4538,6 +4222,173 @@
             "method": "GET",
             "statusCode": 200
         },
+        "bdf348b5a045326591aba2b537461775c4ae9649d4bfaee4db6460bf8e1aa50c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 2, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 4,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "short",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 24,
+                            "inner": "DC",
+                            "marking": "(DC)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "DISTRICT_COORDINATORS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "DISTRICT_COORDINATORS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#546e7a",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "DC",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 20,
+                            "type": "short",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "c560be327ed3b6852365c8c3de7983fe86151b41e59bc906474ec246679d4e51": {
             "body": {
                 "resolution": {
@@ -4862,6 +4713,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -5139,6 +4991,340 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d4da6a198a86edc2a410ec032d992416ca9d24e6b6e72cc03f5ff8fab8fcf8ba": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 2, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 4,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "short",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 16,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 12,
+                            "type": "short",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d5fe26874c23ddaeb4be9e0b738f1ada96da561c5f502788d352c124c0b5d027": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 4,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "short",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 16,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 12,
+                            "type": "short",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [{ "end": 30, "start": 25 }],
+                    "unread": []
                 }
             },
             "headers": {
@@ -5534,6 +5720,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -5710,6 +5897,173 @@
             "method": "POST",
             "statusCode": 200
         },
+        "e2a8fff7e59bebcd514d237f944cb97a261442dc5a27d7ffc6de1c9b9e32cc97": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 2, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 4,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "short",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 16,
+                            "inner": "DC",
+                            "marking": "(DC)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "DISTRICT_COORDINATORS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "DISTRICT_COORDINATORS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#546e7a",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "DC",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 12,
+                            "type": "short",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "e3879d4f95837c63fcb2fec09ac7c3b13878f488a113c245dbaf03f226d69219": {
             "body": {
                 "resolution": {
@@ -5867,172 +6221,6 @@
                     "rendered": "SCHOOL STAFF",
                     "valid": true,
                     "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "e424bc57c8829b9d28760e867a026ddd0bd573c640dec9f08d68707be03d6fa2": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 3, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 4,
-                            "inner": "ST",
-                            "marking": "(ST)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "STUDENTS",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "STUDENTS"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#2e7d32",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "ST",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "short",
-                            "wrapped": true
-                        },
-                        {
-                            "end": 16,
-                            "inner": "ST",
-                            "marking": "(ST)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "STUDENTS",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED",
-                                        "confidence": "certain",
-                                        "source": "default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "STUDENTS"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "from_school",
-                                            "conceptId": "OUR_SCHOOL"
-                                        },
-                                        {
-                                            "categoryId": "filing_status",
-                                            "conceptId": "FILED"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#2e7d32",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "short",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "ST",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 12,
-                            "type": "short",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
                 }
             },
             "headers": {
@@ -6543,6 +6731,173 @@
             "method": "POST",
             "statusCode": 200
         },
+        "fae07c17fd5d8905a508cbb30dfe823db7b9a1b8f0547723e9a8666855895cad": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 2, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 4,
+                            "inner": "SS",
+                            "marking": "(SS)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "SCHOOL_STAFF",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "SCHOOL_STAFF"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#1565c0",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "SS",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "short",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 16,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 12,
+                            "type": "short",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "fe46eb55bd9cfa615cabef2ae1157b83588900e4bb3012fecabcb0af96c3dc78": {
             "body": {
                 "resolution": {
@@ -6618,6 +6973,250 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "35ec9b2c3e1ba6370d327d0dd93ea32a9bfcafe53c8055254e09af9094777b0a",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ffa726b361caecd11fb66a6a84c606b2da450216871bd4e3e4703357369190ec": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 4,
+                            "inner": "ST",
+                            "marking": "(ST)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STUDENTS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STUDENTS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#2e7d32",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "ST",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "short",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 16,
+                            "inner": "DC",
+                            "marking": "(DC)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "DISTRICT_COORDINATORS",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "DISTRICT_COORDINATORS"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#546e7a",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "DC",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 12,
+                            "type": "short",
+                            "wrapped": true
+                        },
+                        {
+                            "end": 29,
+                            "inner": "SA",
+                            "marking": "(SA)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "STATE_ASSESSMENT_STAFF",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED",
+                                        "confidence": "certain",
+                                        "source": "default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "STATE_ASSESSMENT_STAFF"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "from_school",
+                                            "conceptId": "OUR_SCHOOL"
+                                        },
+                                        {
+                                            "categoryId": "filing_status",
+                                            "conceptId": "FILED"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#ff8c00",
+                                    "text": "#000000"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [
+                                    {
+                                        "conceptId": "STATE_ASSESSMENT_STAFF",
+                                        "conceptName": "State Assessment Staff",
+                                        "required": true,
+                                        "text": "Record access according to the state assessment program’s procedures.",
+                                        "type": "admonition"
+                                    }
+                                ],
+                                "recognition": {
+                                    "inputFormat": "short",
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "SA",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 25,
+                            "type": "short",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
                 }
             },
             "headers": {

@@ -1260,6 +1260,139 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0ec2ba0b691695aacff25aafaa4042e8658f769f427878459356f74e3d446557": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 16,
+                            "inner": "JOINT L//SHARE",
+                            "marking": "(JOINT L//SHARE)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "handling",
+                                        "conceptId": "SHARE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "owner_shorthand",
+                                        "conceptId": "JOINT-AS-WHOLE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        },
+                                        {
+                                            "categoryId": "handling",
+                                            "conceptId": "SHARE"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "owner_shorthand",
+                                            "conceptId": "JOINT-AS-WHOLE"
+                                        }
+                                    ],
+                                    "unrepresentable": [
+                                        {
+                                            "conceptId": "LOW",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
+                                        },
+                                        {
+                                            "conceptId": "SHARE",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
+                                        }
+                                    ]
+                                },
+                                "errors": [
+                                    {
+                                        "categoryId": "partners",
+                                        "constraintId": "share-names-partners",
+                                        "message": "Name the partners in this part or in its whole."
+                                    },
+                                    {
+                                        "categoryId": "owners",
+                                        "constraintId": "joint-names-owners",
+                                        "message": "Name the joint owners in this part or in its whole."
+                                    },
+                                    {
+                                        "affectedConcepts": ["SHARE"],
+                                        "categoryId": "handling",
+                                        "constraintId": "_stand_in_requires_whole",
+                                        "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                                    },
+                                    {
+                                        "affectedConcepts": ["JOINT-AS-WHOLE"],
+                                        "categoryId": "owner_shorthand",
+                                        "constraintId": "_stand_in_requires_whole",
+                                        "message": "JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                                    },
+                                    {
+                                        "constraintId": "_invalid_render",
+                                        "message": "`portion` could not write `LOW` (ambiguous-identity): this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant."
+                                    }
+                                ],
+                                "inputWasValid": false,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "portion_joint",
+                                    "status": "complete",
+                                    "surface": "classification",
+                                    "unmatched": []
+                                },
+                                "rendered": "[unrepresentable:ambiguous-identity]",
+                                "valid": false,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "portion_joint",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -1930,6 +2063,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2534,6 +2668,101 @@
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "24de7b901e53b2d616389c934589bfdfe1d3cacc14d66814a6b16c7d2b4c515b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 10,
+                            "inner": "L//SHARE",
+                            "marking": "(L//SHARE)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "handling",
+                                        "conceptId": "SHARE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        },
+                                        {
+                                            "categoryId": "handling",
+                                            "conceptId": "SHARE"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [
+                                    {
+                                        "categoryId": "partners",
+                                        "constraintId": "share-names-partners",
+                                        "message": "Name the partners in this part or in its whole."
+                                    },
+                                    {
+                                        "affectedConcepts": ["SHARE"],
+                                        "categoryId": "handling",
+                                        "constraintId": "_stand_in_requires_whole",
+                                        "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                                    }
+                                ],
+                                "inputWasValid": false,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "portion",
+                                    "status": "complete",
+                                    "surface": "classification",
+                                    "unmatched": []
+                                },
+                                "rendered": "L//SHARE",
+                                "valid": false,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "portion",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
                 }
             },
             "headers": {
@@ -4005,6 +4234,79 @@
                     "renders": {},
                     "valid": false,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "366c5e90daff2893fa9269e40f393c4add4ff81658664211889f1e24646c7574": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 3,
+                            "inner": "L",
+                            "marking": "(L)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "portion",
+                                    "status": "complete",
+                                    "surface": "classification",
+                                    "unmatched": []
+                                },
+                                "rendered": "L",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "portion",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
                 }
             },
             "headers": {
@@ -6765,6 +7067,101 @@
             "method": "POST",
             "statusCode": 200
         },
+        "5f08a0c3a412dc56e95e6bb43548c646fc72fa45adbbcf4c0cad14e9ab1443f2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 10,
+                            "inner": "H//SHARE",
+                            "marking": "(H//SHARE)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "HIGH",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "handling",
+                                        "conceptId": "SHARE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "HIGH"
+                                        },
+                                        {
+                                            "categoryId": "handling",
+                                            "conceptId": "SHARE"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [
+                                    {
+                                        "categoryId": "partners",
+                                        "constraintId": "share-names-partners",
+                                        "message": "Name the partners in this part or in its whole."
+                                    },
+                                    {
+                                        "affectedConcepts": ["SHARE"],
+                                        "categoryId": "handling",
+                                        "constraintId": "_stand_in_requires_whole",
+                                        "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                                    }
+                                ],
+                                "inputWasValid": false,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "portion",
+                                    "status": "complete",
+                                    "surface": "classification",
+                                    "unmatched": []
+                                },
+                                "rendered": "H//SHARE",
+                                "valid": false,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "portion",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "5fb3a7d579c34705898fd4f249e9dfbe5aca1fe2596469951f86dde7c61910d9": {
             "body": {
                 "resolution": {
@@ -7007,6 +7404,101 @@
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "6349ee3e6210ff1a2449f7941b50d922fd48be1cad76815516a8d0767afdbd0a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 10,
+                            "inner": "L//SHARE",
+                            "marking": "(L//SHARE)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "handling",
+                                        "conceptId": "SHARE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        },
+                                        {
+                                            "categoryId": "handling",
+                                            "conceptId": "SHARE"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [
+                                    {
+                                        "categoryId": "partners",
+                                        "constraintId": "share-names-partners",
+                                        "message": "Name the partners in this part or in its whole."
+                                    },
+                                    {
+                                        "affectedConcepts": ["SHARE"],
+                                        "categoryId": "handling",
+                                        "constraintId": "_stand_in_requires_whole",
+                                        "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                                    }
+                                ],
+                                "inputWasValid": false,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "portion",
+                                    "status": "complete",
+                                    "surface": "classification",
+                                    "unmatched": []
+                                },
+                                "rendered": "L//SHARE",
+                                "valid": false,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "portion",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
                 }
             },
             "headers": {
@@ -8602,6 +9094,101 @@
                     "renders": {},
                     "valid": false,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "78a20c9d95367bf548c50df364de0afa0fa4feeaa6c026122de24fbb50a7c61d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 10,
+                            "inner": "L//SHARE",
+                            "marking": "(L//SHARE)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "handling",
+                                        "conceptId": "SHARE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        },
+                                        {
+                                            "categoryId": "handling",
+                                            "conceptId": "SHARE"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [
+                                    {
+                                        "categoryId": "partners",
+                                        "constraintId": "share-names-partners",
+                                        "message": "Name the partners in this part or in its whole."
+                                    },
+                                    {
+                                        "affectedConcepts": ["SHARE"],
+                                        "categoryId": "handling",
+                                        "constraintId": "_stand_in_requires_whole",
+                                        "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                                    }
+                                ],
+                                "inputWasValid": false,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "portion",
+                                    "status": "complete",
+                                    "surface": "classification",
+                                    "unmatched": []
+                                },
+                                "rendered": "L//SHARE",
+                                "valid": false,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "portion",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
                 }
             },
             "headers": {
@@ -10821,100 +11408,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "acee07141f45256240441138d828ce363aed0b8b37ff1481999856dba727f4d1": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 1, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 10,
-                            "inner": "H//SHARE",
-                            "marking": "(H//SHARE)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "HIGH",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "handling",
-                                        "conceptId": "SHARE",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "HIGH"
-                                        },
-                                        {
-                                            "categoryId": "handling",
-                                            "conceptId": "SHARE"
-                                        }
-                                    ],
-                                    "omitted": [],
-                                    "unrepresentable": []
-                                },
-                                "errors": [
-                                    {
-                                        "categoryId": "partners",
-                                        "constraintId": "share-names-partners",
-                                        "message": "Name the partners in this part or in its whole."
-                                    },
-                                    {
-                                        "affectedConcepts": ["SHARE"],
-                                        "categoryId": "handling",
-                                        "constraintId": "_stand_in_requires_whole",
-                                        "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
-                                    }
-                                ],
-                                "inputWasValid": false,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "portion",
-                                    "status": "complete",
-                                    "surface": "classification",
-                                    "unmatched": []
-                                },
-                                "rendered": "H//SHARE",
-                                "valid": false,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "portion",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "acefe37a342ea18905e7f7c40141b992a14d7bf5a13f6b121ddf24f6aa1c9275": {
             "body": {
                 "resolution": {
@@ -11002,6 +11495,157 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ad3f411a1410806e225e3c41ec675fd27f58df484337b240a86fb8133d37ff5d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 34,
+                            "inner": "JOINT H//SHARE WITH ALPHA, BRAVO",
+                            "marking": "(JOINT H//SHARE WITH ALPHA, BRAVO)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "HIGH",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "handling",
+                                        "conceptId": "SHARE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "partners",
+                                        "conceptId": "ALPHA",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "partners",
+                                        "conceptId": "BRAVO",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "owner_shorthand",
+                                        "conceptId": "JOINT-AS-WHOLE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "HIGH"
+                                        },
+                                        {
+                                            "categoryId": "handling",
+                                            "conceptId": "SHARE"
+                                        },
+                                        {
+                                            "categoryId": "partners",
+                                            "conceptId": "ALPHA"
+                                        },
+                                        {
+                                            "categoryId": "partners",
+                                            "conceptId": "BRAVO"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "owner_shorthand",
+                                            "conceptId": "JOINT-AS-WHOLE"
+                                        }
+                                    ],
+                                    "unrepresentable": [
+                                        {
+                                            "conceptId": "HIGH",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
+                                        },
+                                        {
+                                            "conceptId": "SHARE",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
+                                        },
+                                        {
+                                            "conceptId": "ALPHA",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
+                                        },
+                                        {
+                                            "conceptId": "BRAVO",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
+                                        }
+                                    ]
+                                },
+                                "errors": [
+                                    {
+                                        "categoryId": "owners",
+                                        "constraintId": "joint-names-owners",
+                                        "message": "Name the joint owners in this part or in its whole."
+                                    },
+                                    {
+                                        "affectedConcepts": ["JOINT-AS-WHOLE"],
+                                        "categoryId": "owner_shorthand",
+                                        "constraintId": "_stand_in_requires_whole",
+                                        "message": "JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                                    },
+                                    {
+                                        "constraintId": "_invalid_render",
+                                        "message": "`portion` could not write `HIGH` (ambiguous-identity): this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant."
+                                    }
+                                ],
+                                "inputWasValid": false,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "portion_joint",
+                                    "status": "complete",
+                                    "surface": "classification",
+                                    "unmatched": []
+                                },
+                                "rendered": "[unrepresentable:ambiguous-identity]",
+                                "valid": false,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "portion_joint",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
                 }
             },
             "headers": {
@@ -11377,6 +12021,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -11741,6 +12386,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -12070,7 +12716,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "b4e60993570f82dfe62101d257d331e8c9099027c3a3e1ddd61563780b7a47e0": {
+        "b49b6bed02cfcd57f5602cde1676a40fe6a8967935bc0c56e9f99e5066b6ed2a": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -12088,9 +12734,9 @@
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [
                         {
-                            "end": 16,
-                            "inner": "JOINT L//SHARE",
-                            "marking": "(JOINT L//SHARE)",
+                            "end": 34,
+                            "inner": "JOINT L//SHARE WITH ALPHA, BRAVO",
+                            "marking": "(JOINT L//SHARE WITH ALPHA, BRAVO)",
                             "result": {
                                 "appliedFixes": [],
                                 "assertions": [
@@ -12103,6 +12749,18 @@
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "partners",
+                                        "conceptId": "ALPHA",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "partners",
+                                        "conceptId": "BRAVO",
                                         "confidence": "certain",
                                         "source": "parse"
                                     },
@@ -12124,6 +12782,14 @@
                                         {
                                             "categoryId": "handling",
                                             "conceptId": "SHARE"
+                                        },
+                                        {
+                                            "categoryId": "partners",
+                                            "conceptId": "ALPHA"
+                                        },
+                                        {
+                                            "categoryId": "partners",
+                                            "conceptId": "BRAVO"
                                         }
                                     ],
                                     "omitted": [
@@ -12142,25 +12808,24 @@
                                             "conceptId": "SHARE",
                                             "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
                                             "reason": "ambiguous-identity"
+                                        },
+                                        {
+                                            "conceptId": "ALPHA",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
+                                        },
+                                        {
+                                            "conceptId": "BRAVO",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
                                         }
                                     ]
                                 },
                                 "errors": [
                                     {
-                                        "categoryId": "partners",
-                                        "constraintId": "share-names-partners",
-                                        "message": "Name the partners in this part or in its whole."
-                                    },
-                                    {
                                         "categoryId": "owners",
                                         "constraintId": "joint-names-owners",
                                         "message": "Name the joint owners in this part or in its whole."
-                                    },
-                                    {
-                                        "affectedConcepts": ["SHARE"],
-                                        "categoryId": "handling",
-                                        "constraintId": "_stand_in_requires_whole",
-                                        "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
                                     },
                                     {
                                         "affectedConcepts": ["JOINT-AS-WHOLE"],
@@ -12191,6 +12856,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -12416,6 +13082,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -12755,6 +13422,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -13063,6 +13731,138 @@
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bb82e47e54a6fad13a24c955a8fe6f429b5e65fa415b650b80e573aa94809a26": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 16,
+                            "inner": "JOINT H//SHARE",
+                            "marking": "(JOINT H//SHARE)",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "HIGH",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "handling",
+                                        "conceptId": "SHARE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "owner_shorthand",
+                                        "conceptId": "JOINT-AS-WHOLE",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "HIGH"
+                                        },
+                                        {
+                                            "categoryId": "handling",
+                                            "conceptId": "SHARE"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "owner_shorthand",
+                                            "conceptId": "JOINT-AS-WHOLE"
+                                        }
+                                    ],
+                                    "unrepresentable": [
+                                        {
+                                            "conceptId": "HIGH",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
+                                        },
+                                        {
+                                            "conceptId": "SHARE",
+                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                            "reason": "ambiguous-identity"
+                                        }
+                                    ]
+                                },
+                                "errors": [
+                                    {
+                                        "categoryId": "partners",
+                                        "constraintId": "share-names-partners",
+                                        "message": "Name the partners in this part or in its whole."
+                                    },
+                                    {
+                                        "categoryId": "owners",
+                                        "constraintId": "joint-names-owners",
+                                        "message": "Name the joint owners in this part or in its whole."
+                                    },
+                                    {
+                                        "affectedConcepts": ["SHARE"],
+                                        "categoryId": "handling",
+                                        "constraintId": "_stand_in_requires_whole",
+                                        "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                                    },
+                                    {
+                                        "affectedConcepts": ["JOINT-AS-WHOLE"],
+                                        "categoryId": "owner_shorthand",
+                                        "constraintId": "_stand_in_requires_whole",
+                                        "message": "JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                                    },
+                                    {
+                                        "constraintId": "_invalid_render",
+                                        "message": "`portion` could not write `HIGH` (ambiguous-identity): this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant."
+                                    }
+                                ],
+                                "inputWasValid": false,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "portion_joint",
+                                    "status": "complete",
+                                    "surface": "classification",
+                                    "unmatched": []
+                                },
+                                "rendered": "[unrepresentable:ambiguous-identity]",
+                                "valid": false,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "portion_joint",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
                 }
             },
             "headers": {
@@ -17160,156 +17960,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "edea0727b296e1790531a09bc44921b3e92b9ab9333d067cc3af2edf882e7929": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 1, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 34,
-                            "inner": "JOINT L//SHARE WITH ALPHA, BRAVO",
-                            "marking": "(JOINT L//SHARE WITH ALPHA, BRAVO)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "LOW",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "handling",
-                                        "conceptId": "SHARE",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "partners",
-                                        "conceptId": "ALPHA",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "partners",
-                                        "conceptId": "BRAVO",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "owner_shorthand",
-                                        "conceptId": "JOINT-AS-WHOLE",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "LOW"
-                                        },
-                                        {
-                                            "categoryId": "handling",
-                                            "conceptId": "SHARE"
-                                        },
-                                        {
-                                            "categoryId": "partners",
-                                            "conceptId": "ALPHA"
-                                        },
-                                        {
-                                            "categoryId": "partners",
-                                            "conceptId": "BRAVO"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "owner_shorthand",
-                                            "conceptId": "JOINT-AS-WHOLE"
-                                        }
-                                    ],
-                                    "unrepresentable": [
-                                        {
-                                            "conceptId": "LOW",
-                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
-                                            "reason": "ambiguous-identity"
-                                        },
-                                        {
-                                            "conceptId": "SHARE",
-                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
-                                            "reason": "ambiguous-identity"
-                                        },
-                                        {
-                                            "conceptId": "ALPHA",
-                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
-                                            "reason": "ambiguous-identity"
-                                        },
-                                        {
-                                            "conceptId": "BRAVO",
-                                            "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
-                                            "reason": "ambiguous-identity"
-                                        }
-                                    ]
-                                },
-                                "errors": [
-                                    {
-                                        "categoryId": "owners",
-                                        "constraintId": "joint-names-owners",
-                                        "message": "Name the joint owners in this part or in its whole."
-                                    },
-                                    {
-                                        "affectedConcepts": ["JOINT-AS-WHOLE"],
-                                        "categoryId": "owner_shorthand",
-                                        "constraintId": "_stand_in_requires_whole",
-                                        "message": "JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
-                                    },
-                                    {
-                                        "constraintId": "_invalid_render",
-                                        "message": "`portion` could not write `LOW` (ambiguous-identity): this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant."
-                                    }
-                                ],
-                                "inputWasValid": false,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "portion_joint",
-                                    "status": "complete",
-                                    "surface": "classification",
-                                    "unmatched": []
-                                },
-                                "rendered": "[unrepresentable:ambiguous-identity]",
-                                "valid": false,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "portion_joint",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "56f2644b8d1dafbd04d348cf97e8068da4ad68a5ebc0a3636a6c10b40b8f4c8d",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "eea35b6036fc83b20e591d4c181f04266fe0b2adc2929b0a950ece1e3841922c": {
             "body": {
                 "resolution": {
@@ -17647,6 +18297,7 @@
                     { "pattern": "\\((.+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "whole-stand-in",
                 "name": "Whole stand-in",
                 "referenceSurfaceLabel": {

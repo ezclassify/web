@@ -158,6 +158,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "marked-seed-test",
                 "name": "Marked Seed Test",
                 "referenceSurfaceLabel": {

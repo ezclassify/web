@@ -248,6 +248,10 @@
                         ],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
                     "result": "ST"
                 }
             },
@@ -358,6 +362,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "multi-scope-regression",
                 "name": "Multi-scope UI regression",
                 "referenceSurfaceLabel": {
@@ -2690,6 +2695,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },

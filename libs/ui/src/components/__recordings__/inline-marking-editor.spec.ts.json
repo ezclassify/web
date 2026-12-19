@@ -2932,6 +2932,7 @@
                 "defaultRenderFormat": "default",
                 "description": "InlineMarkingEditor Test test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ime-test",
                 "name": "InlineMarkingEditor Test",
                 "referenceSurfaceLabel": {

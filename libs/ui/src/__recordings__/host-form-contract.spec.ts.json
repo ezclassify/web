@@ -246,6 +246,7 @@
                 "result": {
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [],
+                    "unmarked": [{ "end": 10, "start": 0 }],
                     "unread": []
                 }
             },
@@ -361,6 +362,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "contract-test",
                 "name": "Contract Test",
                 "referenceSurfaceLabel": {

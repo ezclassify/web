@@ -43,6 +43,7 @@
                 "defaultScope": "banner",
                 "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-scheme-1",
                 "name": "Reference Scheme 1",
                 "referenceSurfaceLabel": {
@@ -346,6 +347,7 @@
                 "defaultScope": "banner",
                 "description": "Marked conformance scheme. The same shape as ref-scheme-1, marked in its own scheme: the scheme block carries the whole marking, and a category, a concept, a render format and a rule each carry a part. An engine loads and answers it exactly as it would the same document with every marking left out.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-marked-1",
                 "marking": "HIGH/CTRL-A",
                 "name": "Reference Marked Scheme 1",

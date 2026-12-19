@@ -2967,6 +2967,7 @@
                     }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "cedar-valley",
                 "name": "Cedar Valley District Files",
                 "referenceSurfaceLabel": {
@@ -4450,6 +4451,122 @@
             "method": "POST",
             "statusCode": 200
         },
+        "37a4bfa0002dc7f7d8d7a3018d4e47767ced1fb74d4be85788b11fa5c9acbe01": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 10,
+                            "inner": "INTERNAL",
+                            "marking": "(INTERNAL)",
+                            "result": {
+                                "appliedFixes": [
+                                    {
+                                        "action": "add",
+                                        "add": [
+                                            {
+                                                "categoryId": "allow_sharing_with",
+                                                "conceptId": "CEDAR_VALLEY_DISTRICT"
+                                            }
+                                        ],
+                                        "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                                        "ruleId": "nonpublic-is-internal-by-default",
+                                        "triggerConceptIds": ["INTERNAL"]
+                                    }
+                                ],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "INTERNAL",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "allow_sharing_with",
+                                        "conceptId": "CEDAR_VALLEY_DISTRICT",
+                                        "confidence": "inferred",
+                                        "source": "infer",
+                                        "sourceRule": "nonpublic-is-internal-by-default"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "INTERNAL"
+                                        }
+                                    ],
+                                    "omitted": [
+                                        {
+                                            "categoryId": "allow_sharing_with",
+                                            "conceptId": "CEDAR_VALLEY_DISTRICT"
+                                        }
+                                    ],
+                                    "unrepresentable": []
+                                },
+                                "displayColor": {
+                                    "background": "#1565c0",
+                                    "text": "#ffffff"
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "status": "complete",
+                                    "surface": "marking",
+                                    "unmatched": []
+                                },
+                                "rendered": "I",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 0,
+                            "type": "long",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "37cf9838ab2169baa8704729a7a120b90cb232505c403e7db510edc9ccba672f": {
             "body": {
                 "resolution": {
@@ -5873,121 +5990,6 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "4646948b9d90483be4bc4983a0145a9dfe875e2ef8b1e24954af5797d957bea2": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 1, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 10,
-                            "inner": "INTERNAL",
-                            "marking": "(INTERNAL)",
-                            "result": {
-                                "appliedFixes": [
-                                    {
-                                        "action": "add",
-                                        "add": [
-                                            {
-                                                "categoryId": "allow_sharing_with",
-                                                "conceptId": "CEDAR_VALLEY_DISTRICT"
-                                            }
-                                        ],
-                                        "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
-                                        "ruleId": "nonpublic-is-internal-by-default",
-                                        "triggerConceptIds": ["INTERNAL"]
-                                    }
-                                ],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "INTERNAL",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    },
-                                    {
-                                        "categoryId": "allow_sharing_with",
-                                        "conceptId": "CEDAR_VALLEY_DISTRICT",
-                                        "confidence": "inferred",
-                                        "source": "infer",
-                                        "sourceRule": "nonpublic-is-internal-by-default"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "INTERNAL"
-                                        }
-                                    ],
-                                    "omitted": [
-                                        {
-                                            "categoryId": "allow_sharing_with",
-                                            "conceptId": "CEDAR_VALLEY_DISTRICT"
-                                        }
-                                    ],
-                                    "unrepresentable": []
-                                },
-                                "displayColor": {
-                                    "background": "#1565c0",
-                                    "text": "#ffffff"
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "I",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "long",
-                            "wrapped": true
-                        }
-                    ],
-                    "unread": []
                 }
             },
             "headers": {
@@ -9779,6 +9781,10 @@
                             }
                         ],
                         "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#1565c0",
+                        "text": "#ffffff"
                     },
                     "result": "I"
                 }

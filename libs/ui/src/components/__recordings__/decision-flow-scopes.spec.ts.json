@@ -5248,6 +5248,7 @@
                 "defaultWholeRenderFormat": "label/line",
                 "description": "A marking written as a label line and an origin block.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "two-scope-flow",
                 "name": "Two-scope flow",
                 "referenceSurfaceLabel": {

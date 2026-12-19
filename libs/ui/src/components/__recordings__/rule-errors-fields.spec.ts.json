@@ -558,6 +558,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "rule-errors-test",
                 "name": "Rule Errors Test",
                 "referenceSurfaceLabel": {

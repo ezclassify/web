@@ -41,6 +41,7 @@
                 "defaultRenderFormat": "default",
                 "description": "Bound part role test fixture.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "bound-part-role",
                 "name": "Bound part role",
                 "referenceSurfaceLabel": {

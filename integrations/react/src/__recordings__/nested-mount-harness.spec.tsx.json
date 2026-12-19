@@ -17,6 +17,7 @@
                 "defaultScope": "banner",
                 "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-scheme-1",
                 "name": "Reference Scheme 1",
                 "referenceSurfaceLabel": {

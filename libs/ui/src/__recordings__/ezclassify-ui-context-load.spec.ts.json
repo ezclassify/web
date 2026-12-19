@@ -92,6 +92,7 @@
                     }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "cedar-valley",
                 "name": "Cedar Valley District Files",
                 "referenceSurfaceLabel": {

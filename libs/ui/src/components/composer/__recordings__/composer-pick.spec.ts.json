@@ -1114,6 +1114,7 @@
                 "defaultRenderFormat": "default",
                 "description": "Composer Pick test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "composer-pick",
                 "name": "Composer Pick",
                 "referenceSurfaceLabel": {

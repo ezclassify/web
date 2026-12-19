@@ -199,6 +199,7 @@
                 "defaultRenderFormat": "default",
                 "description": "Composer Contextual test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "composer-contextual",
                 "name": "Composer Contextual",
                 "referenceSurfaceLabel": {

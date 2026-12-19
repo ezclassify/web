@@ -7,6 +7,7 @@
                 "defaultRenderFormat": "compact",
                 "description": "Warehouse Entry test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "warehouse-entry",
                 "name": "Warehouse Entry",
                 "referenceSurfaceLabel": {

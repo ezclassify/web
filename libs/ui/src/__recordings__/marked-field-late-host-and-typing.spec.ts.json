@@ -261,6 +261,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -498,6 +499,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -655,6 +657,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -1159,6 +1162,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -1319,6 +1323,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [{ "end": 40, "start": 16 }],
                     "unread": []
                 }
             },
@@ -1403,6 +1408,7 @@
                 "result": {
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [],
+                    "unmarked": [{ "end": 22, "start": 0 }],
                     "unread": []
                 }
             },
@@ -1485,6 +1491,7 @@
                 "result": {
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [],
+                    "unmarked": [{ "end": 12, "start": 0 }],
                     "unread": []
                 }
             },
@@ -1566,6 +1573,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -1732,6 +1740,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -1804,6 +1813,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [{ "end": 28, "start": 9 }],
                     "unread": [
                         {
                             "end": 18,
@@ -2323,6 +2333,7 @@
                 "result": {
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [],
+                    "unmarked": [{ "end": 45, "start": 0 }],
                     "unread": []
                 }
             },
@@ -2395,6 +2406,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2448,6 +2460,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "marked-test",
                 "name": "Marked Test",
                 "referenceSurfaceLabel": {
@@ -2617,6 +2630,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2834,6 +2848,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },

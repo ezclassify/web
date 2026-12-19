@@ -93,6 +93,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "composer-contract",
                 "name": "Composer Contract",
                 "referenceSurfaceLabel": {

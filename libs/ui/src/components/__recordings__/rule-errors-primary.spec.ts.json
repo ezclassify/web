@@ -351,6 +351,7 @@
                 "defaultRenderFormat": "default",
                 "description": "",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "test-select",
                 "name": "Test Select",
                 "referenceSurfaceLabel": {
@@ -502,6 +503,7 @@
                 "defaultRenderFormat": "default",
                 "description": "",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "test-select",
                 "name": "Test Select",
                 "referenceSurfaceLabel": {

@@ -44,6 +44,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "mi-multi",
                 "name": "MarkedInput Multi-Category Test",
                 "referenceSurfaceLabel": {
@@ -494,6 +495,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "mi-bare",
                 "name": "MarkedInput Bare Format Test",
                 "referenceSurfaceLabel": {
@@ -1590,6 +1592,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "mi-test",
                 "name": "MarkedInput Test",
                 "referenceSurfaceLabel": {
@@ -1938,6 +1941,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "mi-fav-test",
                 "name": "MarkedInput Favorites Test",
                 "referenceSurfaceLabel": {
@@ -2375,6 +2379,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "mi-bare",
                 "name": "MarkedInput Bare Format Test",
                 "referenceSurfaceLabel": {

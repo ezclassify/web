@@ -148,6 +148,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -326,6 +327,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -1276,6 +1278,7 @@
                     }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "cedar-valley",
                 "name": "Cedar Valley District Files",
                 "referenceSurfaceLabel": {
@@ -2257,6 +2260,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2504,6 +2508,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2802,6 +2807,10 @@
                             "type": "default",
                             "wrapped": true
                         }
+                    ],
+                    "unmarked": [
+                        { "end": 23, "start": 12 },
+                        { "end": 57, "start": 41 }
                     ],
                     "unread": []
                 }
@@ -3597,6 +3606,10 @@
                         ],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
                     "result": "C//ALL"
                 }
             },
@@ -4252,6 +4265,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "self-wrapped-levels",
                 "name": "Self-wrapped levels",
                 "referenceSurfaceLabel": {
@@ -4525,6 +4539,10 @@
                         "omitted": [],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
                     "result": "P//OAK"
                 }
             },
@@ -4796,6 +4814,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -5134,6 +5153,10 @@
                         ],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
+                    },
                     "result": "R//ASSESSMENT//SEALED"
                 }
             },
@@ -5384,6 +5407,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -5877,6 +5901,10 @@
                             }
                         ],
                         "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#1565c0",
+                        "text": "#ffffff"
                     },
                     "result": "I//OAK/PINE"
                 }
@@ -6570,6 +6598,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -6829,6 +6858,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -6889,6 +6919,10 @@
                             }
                         ],
                         "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
                     },
                     "result": "C//FINANCIAL"
                 }

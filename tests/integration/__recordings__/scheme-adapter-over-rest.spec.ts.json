@@ -618,6 +618,10 @@
                         "omitted": [],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
+                    },
                     "result": "RESTRICTED"
                 }
             },
@@ -934,6 +938,10 @@
                         "omitted": [],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
+                    },
                     "result": "RESTRICTED"
                 }
             },
@@ -1237,6 +1245,7 @@
                 "defaultScope": "banner",
                 "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-scheme-1",
                 "name": "Reference Scheme 1",
                 "referenceSurfaceLabel": {
@@ -1447,6 +1456,7 @@
                     }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "cedar-valley",
                 "name": "Cedar Valley District Files",
                 "referenceSurfaceLabel": {
@@ -1985,6 +1995,7 @@
                 "result": {
                     "limits": { "regionsFound": 2, "status": "complete" },
                     "results": [],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2758,6 +2769,10 @@
                         "omitted": [],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
+                    },
                     "result": "R"
                 }
             },
@@ -2872,6 +2887,10 @@
                         ],
                         "omitted": [],
                         "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
                     },
                     "result": "RESTRICTED"
                 }
@@ -3021,6 +3040,7 @@
                 "defaultScope": "marking",
                 "description": "Start here. Four protection levels describe how closely a Cedar Valley file must be protected and roll up by maximum sensitivity. The companion access policy separately compares a trusted host-provided clearance. This is a fictional teaching example, not district policy.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "cedar-valley-protection",
                 "name": "Cedar Valley: Protection",
                 "referenceSurfaceLabel": {
@@ -3759,6 +3779,7 @@
                 "result": {
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [],
+                    "unmarked": [{ "end": 50, "start": 0 }],
                     "unread": []
                 }
             },
@@ -4326,6 +4347,7 @@
                 "result": {
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -4940,6 +4962,7 @@
                     { "pattern": "\\((.+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-surfaces-1",
                 "name": "Reference Surfaces Scheme 1",
                 "referenceSurfaceLabel": {
@@ -5186,6 +5209,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -5437,6 +5461,7 @@
                 "defaultScope": "marking",
                 "description": "Adds four human handling instructions to the four protection levels. Handling instructions combine by union and do not themselves forward, redact, seal, collect, or prove a host action. This is a standalone fictional teaching example.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "cedar-valley-handling",
                 "name": "Cedar Valley: Protection and Handling",
                 "referenceSurfaceLabel": {
@@ -5497,6 +5522,10 @@
                         ],
                         "omitted": [],
                         "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
                     },
                     "result": "RESTRICTED"
                 }
@@ -6204,6 +6233,10 @@
                         "omitted": [],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
+                    },
                     "result": "RESTRICTED"
                 }
             },
@@ -6325,6 +6358,10 @@
                         "omitted": [],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
+                    },
                     "result": "RESTRICTED"
                 }
             },
@@ -6348,6 +6385,7 @@
                 ],
                 "guidance": "Mark the whole file first, then each part that differs.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "multi-scope-regression",
                 "name": "Multi-scope UI regression",
                 "referenceSurfaceLabel": {
@@ -8204,6 +8242,10 @@
                         "omitted": [],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
+                    },
                     "result": "R"
                 }
             },
@@ -8340,6 +8382,7 @@
                 "result": {
                     "limits": { "regionsFound": 2, "status": "complete" },
                     "results": [],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -8388,6 +8431,10 @@
                         ],
                         "omitted": [],
                         "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
                     },
                     "result": "R"
                 }
@@ -9079,6 +9126,7 @@
                 "result": {
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [],
+                    "unmarked": [],
                     "unread": []
                 }
             },
