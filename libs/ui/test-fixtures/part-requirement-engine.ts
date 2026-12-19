@@ -75,7 +75,7 @@ function parse(text: string): { assertions: Assertion[]; valid: boolean } {
     const known = tokens.filter((token) => token in CATEGORY);
     return {
         assertions: known.map(fact),
-        valid: known.length > 0 && known.length === tokens.length,
+        valid: known.length === tokens.length,
     };
 }
 

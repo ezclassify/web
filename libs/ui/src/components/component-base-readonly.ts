@@ -426,6 +426,16 @@ export interface ComponentOptions {
     /** Other surfaces needed to judge this whole while editing one view. */
     resolveOtherScopes?: (own: readonly Assertion[]) => readonly Assertion[];
     /**
+     * Whether this field writes a category. Set by the runtime for a field of a
+     * whole that holds scopes other than the scheme's default scope, and not
+     * that scope. The engine judges the whole marking, so its findings about
+     * the other scopes, and those that name no category or concept of any
+     * scope, belong to the field that writes the default scope: this field
+     * shows only the findings about the categories it writes, and the words in
+     * its own text the engine could not read.
+     */
+    writesCategory?: (categoryId: string) => boolean;
+    /**
      * Host-fed Favorites in the branding button's tabbed tools. The tab is
      * available when this provider or scoped scheme presets are present.
      * Favorites use the complete associated store marking; persistence stays
@@ -1013,7 +1023,10 @@ export abstract class ReadOnlyComponentBase
                       extra?.length ? [...input, ...extra] : input,
                   );
         const result = this.engine.process(read, withParts);
-        if (!extra?.length || !withParts?.parts?.length) return result;
+        if (!extra?.length || !withParts?.parts?.length)
+            return result instanceof Promise
+                ? result.then((field) => this.ownFindings(field, extra))
+                : this.ownFindings(result, extra);
         // A single surface cannot prove a correction that must retain other
         // surfaces. Ask the engine to prove it in its complete whole output.
         return Promise.resolve(result).then(async (field) => {
@@ -1022,14 +1035,73 @@ export abstract class ReadOnlyComponentBase
                 field.proposedFixes?.length ||
                 (field.recognition && field.recognition.status !== 'complete')
             )
-                return field;
+                return this.ownFindings(field, extra);
             const whole = await this.engine.process('', {
                 assertions: field.assertions,
                 context: withParts.context,
                 parts: withParts.parts,
             });
-            return { ...field, proposedFixes: whole.proposedFixes };
+            return this.ownFindings(
+                { ...field, proposedFixes: whole.proposedFixes },
+                extra,
+            );
         });
+    }
+
+    /**
+     * A judgment of the whole marking, as this field holds and shows it: its
+     * own facts without those of the rest of the marking (`lent`), the findings
+     * about the categories it writes (see `ComponentOptions.writesCategory`),
+     * and the fixes that change one of them. A finding names its category, or
+     * failing that the concepts it is about; one that names neither is the
+     * whole's, unless it is a word of this field's own text the engine could
+     * not read. The marking is valid for this field when no finding is left.
+     */
+    private ownFindings<T extends ProcessResult | ValidateResult>(
+        result: T,
+        lent?: readonly Assertion[],
+    ): T {
+        const writes = this.options.writesCategory;
+        if (!writes) return result;
+        // The rest of the marking was lent for the judgment only: the field
+        // holds what its own text and its own facts state, never a copy of
+        // what another field writes.
+        if (lent?.length) {
+            const others = new Set(
+                lent
+                    .filter((a) => !writes(a.categoryId))
+                    .map((a) => `${a.categoryId}\u0000${a.conceptId}`),
+            );
+            const assertions = result.assertions.filter(
+                (a) => !others.has(`${a.categoryId}\u0000${a.conceptId}`),
+            );
+            if (assertions.length !== result.assertions.length)
+                result = { ...result, assertions };
+        }
+        if (result.errors.length === 0) return result;
+        const conceptWritten = (id: string) =>
+            this.scheme.concepts
+                .find((concept) => concept.id === id)
+                ?.categories.some(writes) ?? false;
+        const errors = result.errors.filter((error) =>
+            error.categoryId !== undefined
+                ? writes(error.categoryId)
+                : error.affectedConcepts?.length
+                  ? error.affectedConcepts.some(conceptWritten)
+                  : error.constraintId === '_unmatched_token',
+        );
+        if (errors.length === result.errors.length) return result;
+        const fixes =
+            'proposedFixes' in result ? result.proposedFixes : undefined;
+        const proposedFixes = fixes?.filter((fix) =>
+            [...fix.adds, ...fix.removes].some((ref) => writes(ref.categoryId)),
+        );
+        return {
+            ...result,
+            errors,
+            valid: errors.length === 0,
+            ...(proposedFixes && { proposedFixes }),
+        };
     }
 
     /**
@@ -1044,7 +1116,10 @@ export abstract class ReadOnlyComponentBase
                 ? { ...options, surface: this.options.scope }
                 : options,
         );
-        return this.engine.validate(input, withParts);
+        const result = this.engine.validate(input, withParts);
+        return result instanceof Promise
+            ? result.then((read) => this.ownFindings(read))
+            : this.ownFindings(result);
     }
 
     /**

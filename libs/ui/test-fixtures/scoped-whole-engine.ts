@@ -1,0 +1,358 @@
+/**
+ * A stand-in scheme engine for specs about a whole marking written by more than
+ * one field: a header line, the scheme's default scope, and a record block, a
+ * scope of its own. Its answers are worked out here the way the engine works
+ * them out, so a spec can say exactly which answer a field was given.
+ *
+ * The header line writes `level` (LOW, HIGH, rolled up by rank) and `tag`
+ * (TAG-A). The record block writes `signer` (ALICE, BOB) and `basis` (POLICY),
+ * one line each: `Signed: ALICE` and `Basis: POLICY`. A part marking is the
+ * header line's text. The rules:
+ *
+ * - A whole must cover its parts: one whose level ranks below a part's is
+ *   reported in `level`, as the engine reports part coverage.
+ * - A record that names anything must name its signer.
+ * - Under `strict`, a HIGH whole must carry TAG-A; a part need not. The finding
+ *   names no category, only the concept it asks for, as a whole rule's finding
+ *   does.
+ *
+ * The named condition `when-high` holds while the marking's level is HIGH.
+ */
+import type { Assertion, AssertionRef } from '@ezclassify/types';
+import { mockScanOutcome } from '../src/engine-result-mock';
+import { mockRenderFormats } from '../src/render-format-layout-mock';
+import type { EngineCall } from './part-requirement-engine';
+
+const CATEGORY: Record<string, string> = {
+    'LOW': 'level',
+    'HIGH': 'level',
+    'TAG-A': 'tag',
+    'ALICE': 'signer',
+    'BOB': 'signer',
+    'POLICY': 'basis',
+};
+const RANK: Record<string, number> = { LOW: 1, HIGH: 2 };
+const HEADER = 'header/line';
+const RECORD = 'record/block';
+const SCOPE_OF: Record<string, string> = {
+    level: 'header',
+    tag: 'header',
+    signer: 'record',
+    basis: 'record',
+};
+const FORMATS = [
+    {
+        id: HEADER,
+        surface: 'header',
+        categoryOrder: ['level', 'tag'],
+        separator: '/',
+        categorySeparator: '/',
+        view: 'default',
+    },
+    {
+        id: RECORD,
+        surface: 'record',
+        mode: 'block' as const,
+        categoryOrder: ['signer', 'basis'],
+        view: 'default',
+    },
+];
+const CATEGORIES = [
+    { id: 'level', label: 'Level', single: true, rollup: 'max' },
+    { id: 'tag', label: 'Tag', single: false, rollup: 'union' },
+    {
+        id: 'signer',
+        label: 'Signer',
+        single: true,
+        rollup: 'union',
+        scopes: ['record'],
+    },
+    {
+        id: 'basis',
+        label: 'Basis',
+        single: false,
+        rollup: 'union',
+        scopes: ['record'],
+    },
+].map((category, position) => ({ required: false, position, ...category }));
+
+const fact = (conceptId: string): Assertion => ({
+    conceptId,
+    categoryId: CATEGORY[conceptId],
+    confidence: 'certain',
+    source: 'parse',
+});
+const ref = (a: Assertion): AssertionRef => ({
+    categoryId: a.categoryId,
+    conceptId: a.conceptId,
+});
+
+/** The facts a text names, and the words it holds that name nothing. */
+function read(text: string): { facts: Assertion[]; unread: string[] } {
+    const words: readonly string[] = text.match(/[A-Z][A-Z-]+/g) ?? [];
+    return {
+        facts: words.filter((w) => w in CATEGORY).map(fact),
+        unread: words.filter((w) => !(w in CATEGORY)),
+    };
+}
+
+/** The text a surface writes for `facts`. */
+function write(facts: readonly Assertion[], surface: string): string {
+    const of = (category: string) =>
+        facts.filter((a) => a.categoryId === category).map((a) => a.conceptId);
+    if (surface === 'record')
+        return [
+            ...of('signer').map((id) => `Signed: ${id}`),
+            ...of('basis').map((id) => `Basis: ${id}`),
+        ].join('\n');
+    const level = of('level').sort((a, b) => RANK[b] - RANK[a])[0];
+    return [...(level ? [level] : []), ...of('tag')].join('/');
+}
+
+interface ProcessOpts {
+    assertions?: Assertion[];
+    outputFormat?: string;
+    surface?: string;
+    parts?: string[];
+    evaluateConditions?: string[];
+    context?: { role?: string };
+}
+
+/** One judgment of a marking, as the engine gives it. */
+function judge(
+    input: string | readonly Assertion[],
+    opts: ProcessOpts | undefined,
+    strict: boolean,
+) {
+    const surface =
+        opts?.outputFormat === RECORD
+            ? 'record'
+            : opts?.outputFormat === HEADER
+              ? 'header'
+              : (opts?.surface ?? 'header');
+    const reading =
+        typeof input === 'string' ? read(input) : { facts: [], unread: [] };
+    const stated = [
+        ...(typeof input === 'string' ? [] : input),
+        ...(opts?.assertions ?? []),
+        ...reading.facts,
+    ];
+    const facts = [
+        ...new Map(stated.map((a) => [a.conceptId, fact(a.conceptId)])),
+    ].map(([, a]) => a);
+    const has = (id: string) => facts.some((a) => a.conceptId === id);
+    const errors: Array<{
+        constraintId: string;
+        message: string;
+        categoryId?: string;
+        affectedConcepts?: string[];
+    }> = reading.unread.map((word) => ({
+        constraintId: '_unmatched_token',
+        message: `"${word}" was not recognized.`,
+    }));
+    const level = Math.max(
+        0,
+        ...facts
+            .filter((a) => a.categoryId === 'level')
+            .map((a) => RANK[a.conceptId]),
+    );
+    for (const part of opts?.parts ?? []) {
+        const { facts: partFacts, unread } = read(part);
+        if (unread.length || partFacts.length === 0) {
+            errors.push({
+                constraintId: '_invalid_part',
+                message: 'A clause does not read as a valid clause marking.',
+            });
+            continue;
+        }
+        for (const p of partFacts.filter((a) => a.categoryId === 'level'))
+            if (RANK[p.conceptId] > level)
+                errors.push({
+                    constraintId: `_part-coverage:level:${p.conceptId}`,
+                    message: `The header does not cover ${p.conceptId}, which a clause carries.`,
+                    categoryId: 'level',
+                    affectedConcepts: [p.conceptId],
+                });
+    }
+    if (
+        facts.some((a) => SCOPE_OF[a.categoryId] === 'record') &&
+        !facts.some((a) => a.categoryId === 'signer')
+    )
+        errors.push({
+            constraintId: '_required-category:signer',
+            message: 'Signer is required.',
+            categoryId: 'signer',
+        });
+    if (
+        strict &&
+        opts?.context?.role !== 'part' &&
+        has('HIGH') &&
+        !has('TAG-A')
+    )
+        errors.push({
+            constraintId: 'high-needs-tag',
+            message: 'A HIGH header must carry TAG-A.',
+            affectedConcepts: ['TAG-A'],
+        });
+    const onSurface = facts.filter((a) => SCOPE_OF[a.categoryId] === surface);
+    const rendered = write(facts, surface);
+    return {
+        assertions: facts,
+        rendered,
+        valid: errors.length === 0,
+        inputWasValid: errors.length === 0,
+        errors,
+        warnings: [],
+        appliedFixes: [],
+        proposedFixes: [],
+        notices: [],
+        recognition: {
+            status: reading.unread.length ? 'partial' : 'complete',
+            unmatched: [],
+            corrections: [],
+        },
+        assessment: {
+            emitted: onSurface.map(ref),
+            omitted: facts.filter((a) => !onSurface.includes(a)).map(ref),
+            collapsed: [],
+            conflicts: [],
+            unrepresentable: [],
+        },
+        ...(opts?.evaluateConditions && {
+            conditionResults: opts.evaluateConditions.map(
+                (name) => name === 'when-high' && has('HIGH'),
+            ),
+        }),
+    };
+}
+
+/**
+ * A stand-in engine for the two-scope scheme.
+ *
+ * @param options.remote - Answer every call with a promise, as a remote adapter
+ *   does, instead of in the same turn, as the in-process engine does
+ * @param options.strict - Apply the whole rule that asks a HIGH whole for TAG-A
+ */
+export function scopedWholeEngine(
+    options: { remote?: boolean; strict?: boolean } = {},
+) {
+    const calls: EngineCall[] = [];
+    const answer = <T>(method: string, args: unknown[], value: () => T) => {
+        calls.push({ method, args });
+        const result = value();
+        return options.remote ? Promise.resolve(result) : result;
+    };
+    const strict = !!options.strict;
+    const concepts = Object.keys(CATEGORY).map((id, position) => ({
+        id,
+        name: id,
+        views: { default: id },
+        categories: [CATEGORY[id]],
+        parents: [],
+        aliases: [],
+        position,
+        rank: RANK[id] ?? 0,
+    }));
+    const scopes = [
+        { id: 'header', label: 'Header' },
+        { id: 'record', label: 'Record' },
+    ];
+    const scheme = {
+        id: 'scoped-whole',
+        version: '1.0.0',
+        name: 'Scoped whole',
+        concepts,
+        categories: CATEGORIES,
+        formats: FORMATS,
+        defaultRenderFormat: HEADER,
+        defaultWholeRenderFormat: HEADER,
+        defaultPartRenderFormat: HEADER,
+        scopes,
+        defaultScope: 'header',
+        hasParts: true,
+        hasWholeCategoryRequirements: false,
+        vocabulary: {
+            whole: { singular: 'header' },
+            part: { singular: 'clause' },
+        },
+        labelPresets: [],
+        embeddedMarking: [
+            { pattern: '\\[([^\\]]+)\\]', template: '[{marking}] ' },
+        ],
+        contextFormats: { part: [HEADER], whole: [HEADER] },
+    };
+    return {
+        calls,
+        getScheme: () => scheme,
+        getSchemeMeta: () => ({
+            id: scheme.id,
+            version: scheme.version,
+            name: scheme.name,
+            defaultRenderFormat: HEADER,
+            defaultWholeRenderFormat: HEADER,
+            defaultPartRenderFormat: HEADER,
+            formats: mockRenderFormats(FORMATS),
+            scopes,
+            defaultScope: 'header',
+        }),
+        listCategories: () => CATEGORIES,
+        getConceptsInCategory: (categoryId: string) =>
+            concepts.filter((c) => c.categories.includes(categoryId)),
+        process: (input: string | Assertion[], opts?: ProcessOpts) =>
+            answer('process', [input, opts], () => judge(input, opts, strict)),
+        validate: (input: string, opts?: ProcessOpts) =>
+            answer('validate', [input, opts], () => judge(input, opts, strict)),
+        render: (
+            assertions: Assertion[],
+            format?: string | { format?: string; outputFormat?: string },
+        ) => {
+            const id =
+                typeof format === 'string'
+                    ? format
+                    : (format?.format ?? format?.outputFormat ?? HEADER);
+            return answer('render', [assertions, format], () => ({
+                ...judge(assertions, { outputFormat: id }, strict),
+            }));
+        },
+        scan: (text: string) =>
+            answer('scan', [text], () => {
+                const results = [...text.matchAll(/\[([^\]\n]*)\]/g)].map(
+                    (m) => ({
+                        start: m.index,
+                        end: m.index + m[0].length,
+                        marking: m[0],
+                        wrapped: true,
+                        inner: m[1],
+                        result: judge(m[1], undefined, false),
+                    }),
+                );
+                return {
+                    ...mockScanOutcome(results as never),
+                };
+            }),
+        suggest: (...args: unknown[]) =>
+            answer('suggest', args, () => ({ suggestions: [] })),
+        aggregate: (inputs: string[]) =>
+            answer('aggregate', [inputs], () =>
+                judge(
+                    inputs.flatMap((input) => read(input).facts),
+                    undefined,
+                    false,
+                ),
+            ),
+        aggregateAssertions: (sets: Assertion[][]) =>
+            answer('aggregateAssertions', [sets], () =>
+                judge(sets.flat(), undefined, false),
+            ),
+        checkCoverage: (...args: unknown[]) =>
+            answer('checkCoverage', args, () => ({
+                covered: true,
+                missing: [],
+                missingLabels: [],
+                excess: [],
+                excessLabels: [],
+                rendered: '',
+            })),
+        describeConcept: (conceptId: string) => ({ lines: [conceptId] }),
+    };
+}

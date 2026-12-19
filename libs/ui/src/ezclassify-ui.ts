@@ -341,6 +341,12 @@ interface StoreBinding {
      * publish on, the binding publishes the view's facts instead of its text.
      */
     publishesFacts: boolean;
+    /**
+     * For a view of scopes other than the default scope, the facts of its own
+     * scopes it last published or took from the store (see `signAssertions`).
+     * The store's commits that leave them as they are leave the view alone.
+     */
+    lastSeenOwnFacts: string;
     publish(assertions: EngineAssertion[], rendered: string): void;
 }
 
@@ -499,6 +505,13 @@ export class EzClassifyUI {
      * seeds it again.
      */
     private readonly seededMarkings = new Set<string>();
+    /**
+     * Per marking, the fields of its other scopes that the initial sweep
+     * mounted with a served value. The marking's host serves its default scope
+     * only, so each of these adds its own to the baseline once the host's seed
+     * lands (see {@link seedScopeViews}).
+     */
+    private readonly scopeSeedViews = new Map<string, Set<HTMLElement>>();
     private readonly decisionFlowForms = new Map<string, DecisionFlowForm>();
     private readonly nativeFacetSeeds = new Map<
         string,
@@ -1273,10 +1286,11 @@ export class EzClassifyUI {
                       ''
                 : undefined;
             const source = part && this.unresolvedSource(part);
-            const seed =
+            const seed = (
                 source !== undefined
                     ? this.store.seedRendered(id, source)
-                    : this.seedMarkingHost(id, host, readNative);
+                    : this.seedMarkingHost(id, host, readNative)
+            ).then(() => this.seedScopeViews(id));
             return seed.catch((error) => {
                 if (mountedField() === component)
                     component?.showFailedStoreSeed?.();
@@ -1299,6 +1313,31 @@ export class EzClassifyUI {
                 : (mounted as Promise<unknown>).then(start, start);
         if (this.initializing) this.initialSeeds.push(seed);
         else void seed().catch(() => {});
+    }
+
+    /**
+     * Add the served values of a marking's other-scope fields to its baseline,
+     * after its host's own seed: the baseline becomes the host's facts with
+     * each field's facts of its own scopes on top. Like the host's, it is the
+     * served value, not an edit.
+     */
+    private async seedScopeViews(id: string): Promise<void> {
+        const views = this.scopeSeedViews.get(id);
+        this.scopeSeedViews.delete(id);
+        if (!views || this._destroyed) return;
+        let facts = [...this.store.get(id).assertions];
+        for (const view of views) {
+            const component = this.mounted.get(view);
+            if (!component) continue;
+            const own = this.factsOfOwnScopes(view, component.getAssertions());
+            if (own.length === 0) continue;
+            facts = [...this.factsOfOtherScopes(view, facts, own), ...own];
+        }
+        if (
+            signAssertions(facts) !==
+            signAssertions(this.store.get(id).assertions)
+        )
+            await this.store.seedAssertions(id, facts);
     }
 
     /**
@@ -3605,6 +3644,39 @@ export class EzClassifyUI {
     }
 
     /**
+     * Whether a view writes scopes of its marking, and not the scheme's default
+     * scope: its marking's default-scope facts are another field's.
+     *
+     * @param el - The view's host
+     */
+    private writesOtherScope(el: HTMLElement): boolean {
+        const listed = this.viewScopes(el);
+        if (listed.length === 0) return false;
+        const meta = schemeEngineOf(
+            this.resolveContext(el),
+            el,
+        ).getSchemeMeta();
+        return !!meta.defaultScope && !listed.includes(meta.defaultScope);
+    }
+
+    /**
+     * A test of whether a view writes a category (see
+     * {@link categoriesWritten}).
+     *
+     * @param el - The view's host
+     */
+    private categoryWrittenBy(
+        el: HTMLElement,
+    ): (categoryId: string) => boolean {
+        const engine = schemeEngineOf(this.resolveContext(el), el);
+        return writesCategoryOf(
+            this.viewScopes(el),
+            engine.listCategories(),
+            engine.getSchemeMeta(),
+        );
+    }
+
+    /**
      * Whether a view writes scopes other than the scheme's default scope alone,
      * so its text is not the marking's default-scope text.
      *
@@ -4286,7 +4358,15 @@ export class EzClassifyUI {
         const wholeId = facetOfId ? undefined : storeMarkingId;
         if (wholeId && storeEligible) {
             componentOpts.resolveParts = () => this.partMarkingsOf(wholeId);
-            if (crossSurface && !holdsPart(el)) {
+            // A field that holds scopes of the whole other than the default
+            // scope is judged with the rest of the marking, which the field
+            // for the default scope writes, and shows only what is about its
+            // own scopes. The default scope's field takes the rest of the
+            // marking only when the scheme requires categories of the whole.
+            const otherScope = !holdsPart(el) && this.writesOtherScope(el);
+            if (otherScope)
+                componentOpts.writesCategory = this.categoryWrittenBy(el);
+            if (otherScope || (crossSurface && !holdsPart(el))) {
                 componentOpts.resolveOtherScopes = (own) =>
                     this.factsOfOtherScopes(
                         el,
@@ -5180,6 +5260,21 @@ export class EzClassifyUI {
                 wireReadSubscription();
             }
         }
+        // A field of another scope of a marking is not its host, but what it
+        // was served with is part of the marking's served value.
+        if (
+            storeBinding &&
+            !storeBinding.isFacet &&
+            this.initializing &&
+            typeof nativeInput.value === 'string' &&
+            nativeInput.value.trim() &&
+            this.writesOtherScope(el)
+        ) {
+            const views =
+                this.scopeSeedViews.get(storeBinding.markingId) ?? new Set();
+            views.add(el);
+            this.scopeSeedViews.set(storeBinding.markingId, views);
+        }
         // A controller that is its own marking host is seeded once its editor
         // and subscription are ready. A MarkedTextArea's part hosts are
         // seeded by the textarea that parsed them.
@@ -5223,10 +5318,16 @@ export class EzClassifyUI {
             lastSeenAssertionSig: '',
             lastSeenFactSig: '',
             publishesFacts: false,
+            lastSeenOwnFacts: signAssertions([]),
             publish: (assertions: EngineAssertion[], rendered: string) => {
                 // A torn-down runtime publishes nothing; the Context it read
                 // through may be gone with it.
                 if (this._destroyed) return;
+                const otherScope = !isFacet && this.writesOtherScope(el);
+                if (otherScope)
+                    handle.lastSeenOwnFacts = signAssertions(
+                        this.factsOfOwnScopes(el, assertions),
+                    );
                 if (isFacet) {
                     const cat = category ?? '';
                     const filtered = assertions.filter(
@@ -5655,6 +5756,8 @@ export class EzClassifyUI {
             host.getAttribute('data-ezclassify-controller') ===
                 'guide-checklist' &&
             host.hasAttribute('data-ezclassify-bound-to');
+        const otherScope =
+            !isFacet && !boundGuide && this.writesOtherScope(host);
         const applyState = (state: EzClassifyState) => {
             if (isFacet) {
                 const cat = category ?? '';
@@ -5673,6 +5776,20 @@ export class EzClassifyUI {
                 component.setAssertions(
                     this.factsOfOwnScopes(host, state.assertions ?? []),
                 );
+            } else if (otherScope) {
+                // The marking's text and validity are its default scope's,
+                // which another field writes. This view takes the facts of
+                // its own scopes when a commit changes them and keeps its own
+                // value otherwise, including one the store does not hold yet.
+                const own = this.factsOfOwnScopes(host, state.assertions ?? []);
+                const sig = signAssertions(own);
+                binding.lastSeenRendered = state.rendered;
+                if (sig === binding.lastSeenOwnFacts) return;
+                binding.lastSeenOwnFacts = sig;
+                binding.lastSeenAssertionSig = signAssertionOrigins(
+                    state.assertions,
+                );
+                component.setAssertions(own);
             } else if (binding.publishesFacts) {
                 // The view publishes facts, so its own echo is the same facts.
                 const sig = signAssertionOrigins(state.assertions);
@@ -6512,6 +6629,7 @@ export class EzClassifyUI {
         }
         this.markingHosts.clear();
         this.seededMarkings.clear();
+        this.scopeSeedViews.clear();
         this.initialSeeds = [];
         // The wholes nested scopes contributed belong to this scope's tree.
         for (const id of this.scopeWholes.keys()) store.releaseSeed(id);
