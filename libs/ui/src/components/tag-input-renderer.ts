@@ -218,10 +218,10 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
             );
             const color =
                 authority?.background ?? ctx.getCategoryColor(a.categoryId);
-            // Follow the same authority-first precedence as `color` above: a
-            // scheme color rule can mandate a specific text color alongside
-            // its background (render.color_from), and the chip is a filled
-            // pill where the two colors must actually pair for contrast.
+            // Follow the same authority-first precedence as `color` above: the
+            // scheme's authored pair names a text color alongside its
+            // background, and the chip is a filled pill where the two colors
+            // must actually pair for contrast.
             const textColor =
                 authority?.text ?? ctx.getCategoryTextColor(a.categoryId);
             const editableOpts = isTextInput

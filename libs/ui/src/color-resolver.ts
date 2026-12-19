@@ -75,7 +75,7 @@ export function buildCategoryColorMap(
  * so any value here is a complete, correctly-placed pair.
  */
 export interface ResolvedMarkingAssertion {
-    /** Stable concept ID used by conditional color rules. */
+    /** The resolved concept's ID. */
     conceptId: string;
     /** Category ID this concept was asserted in. */
     categoryId: string;
