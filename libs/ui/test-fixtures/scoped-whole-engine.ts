@@ -219,6 +219,8 @@ function judge(
         appliedFixes: [],
         proposedFixes: [],
         notices: [],
+        // The engine writes the outputs a call names; these calls name none.
+        renders: {},
         recognition: {
             status: reading.unread.length ? 'partial' : 'complete',
             unmatched: [],
