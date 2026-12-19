@@ -118,6 +118,12 @@ export interface ComponentInstance {
      * assertion identity.
      */
     applyStoreState?(state: EzClassifyState): void;
+    /**
+     * Show a store result's findings without changing the value.
+     *
+     * @internal
+     */
+    applyStoreFindings?(state: EzClassifyState): void;
     /** See {@link ReadOnlyComponentBase.refreshFacetRefusal}. */
     refreshFacetRefusal?(): void;
     /**

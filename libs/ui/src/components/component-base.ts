@@ -725,14 +725,27 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         this.recordAppliedFixes(state.appliedFixes ?? [], replacesValue);
         if (refused)
             this.showRenderRefusal(state, state.errors, state.proposedFixes);
-        else
-            this.updateValidationErrors(
-                state.errors,
-                state.proposedFixes,
-                storeWarnings.get(state),
-            );
+        else this.applyStoreFindings(state);
         this.onAssertionsChanged();
         if (!refused && !state.assessment) this.assessHeldForm();
+    }
+
+    /**
+     * Show the store's judgment of the marking: its errors, ways to fix and
+     * warnings. The value and the facts the field holds stay as they are, so a
+     * commit that changes only what the field does not print (another scope's
+     * category, or the whole's validity) still reaches the field's report
+     * without touching the text its author wrote.
+     *
+     * @internal
+     */
+    applyStoreFindings(state: EzClassifyState): void {
+        if (this._destroyed) return;
+        this.updateValidationErrors(
+            state.errors,
+            state.proposedFixes,
+            storeWarnings.get(state),
+        );
     }
 
     /** See {@link ComponentInstance.readsWhole}. */

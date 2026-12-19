@@ -141,6 +141,7 @@ import {
     bucketKey,
     bucketParts,
     destroyedStores,
+    storeWarnings,
     type BucketKey,
 } from './store/store-shared';
 import { reportPublishFailure } from './store/publish-failure';
@@ -336,6 +337,12 @@ interface StoreBinding {
     lastSeenAssertionSig: string;
     lastSeenFactSig: string;
     /**
+     * The store's findings on the marking (see `signFindings`) as this view
+     * last received them, so a commit that changes only the findings reaches
+     * the view's report once.
+     */
+    lastSeenFindings: string;
+    /**
      * The view, a decision flow, states facts outside the scheme's default
      * scope. Text carries only the default scope, so from the first such
      * publish on, the binding publishes the view's facts instead of its text.
@@ -381,6 +388,20 @@ function signAssertions(
         .map((a) => `${a.conceptId}|${a.categoryId}|${a.value ?? ''}`)
         .sort()
         .join('::');
+}
+
+/**
+ * Signature of the findings a store result carries: its errors, ways to fix and
+ * warnings. A result with none signs as the empty string, which is also a
+ * view's starting value, so a view that has received nothing shows nothing
+ * new.
+ */
+function signFindings(state: EzClassifyState): string {
+    const warnings = storeWarnings.get(state) ?? [];
+    const fixes = state.proposedFixes ?? [];
+    if (state.errors.length === 0 && fixes.length === 0 && !warnings.length)
+        return '';
+    return JSON.stringify([state.errors, fixes, warnings]);
 }
 
 /**
@@ -5441,6 +5462,7 @@ export class EzClassifyUI {
             viewRequest: 0,
             lastSeenAssertionSig: '',
             lastSeenFactSig: '',
+            lastSeenFindings: '',
             publishesFacts: false,
             lastSeenOwnFacts: signAssertions([]),
             publish: (assertions: EngineAssertion[], rendered: string) => {
@@ -5936,13 +5958,25 @@ export class EzClassifyUI {
                     );
                 const facts = signAssertions(state.assertions);
                 const origins = signAssertionOrigins(state.assertions);
+                const findings = signFindings(state);
                 if (
                     !useStoreSeed &&
                     state.rendered === binding.lastSeenRendered &&
                     (facts !== binding.lastSeenFactSig ||
                         origins === binding.lastSeenAssertionSig)
-                )
+                ) {
+                    // The text the field holds stands, and so does any draft
+                    // its author is typing over it. A commit that changed
+                    // only what the text does not print, another scope's
+                    // facts or the marking's validity, still changes the
+                    // findings on the marking: show the store's, as they are.
+                    if (findings !== binding.lastSeenFindings) {
+                        binding.lastSeenFindings = findings;
+                        component.applyStoreFindings?.(state);
+                    }
                     return;
+                }
+                binding.lastSeenFindings = findings;
                 binding.lastSeenFactSig = facts;
                 binding.lastSeenAssertionSig = origins;
                 // A refused state's text is the engine's marker. The field
