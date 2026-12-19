@@ -15,6 +15,8 @@
  * - Under `strict`, a HIGH whole must carry TAG-A; a part need not. The finding
  *   names no category, only the concept it asks for, as a whole rule's finding
  *   does.
+ * - Under `requireLevel`, a whole must carry a level, even an empty one, as a
+ *   scheme with a required category judges a blank marking.
  *
  * The named condition `when-high` holds while the marking's level is HIGH.
  */
@@ -123,6 +125,7 @@ function judge(
     input: string | readonly Assertion[],
     opts: ProcessOpts | undefined,
     strict: boolean,
+    requireLevel = false,
 ) {
     const surface =
         opts?.outputFormat === RECORD
@@ -184,6 +187,16 @@ function judge(
             categoryId: 'signer',
         });
     if (
+        requireLevel &&
+        opts?.context?.role !== 'part' &&
+        !facts.some((a) => a.categoryId === 'level')
+    )
+        errors.push({
+            constraintId: '_required-category:level',
+            message: 'Level is required.',
+            categoryId: 'level',
+        });
+    if (
         strict &&
         opts?.context?.role !== 'part' &&
         has('HIGH') &&
@@ -232,9 +245,14 @@ function judge(
  * @param options.remote - Answer every call with a promise, as a remote adapter
  *   does, instead of in the same turn, as the in-process engine does
  * @param options.strict - Apply the whole rule that asks a HIGH whole for TAG-A
+ * @param options.requireLevel - Report a whole that carries no level
  */
 export function scopedWholeEngine(
-    options: { remote?: boolean; strict?: boolean } = {},
+    options: {
+        remote?: boolean;
+        strict?: boolean;
+        requireLevel?: boolean;
+    } = {},
 ) {
     const calls: EngineCall[] = [];
     const answer = <T>(method: string, args: unknown[], value: () => T) => {
@@ -243,6 +261,7 @@ export function scopedWholeEngine(
         return options.remote ? Promise.resolve(result) : result;
     };
     const strict = !!options.strict;
+    const requireLevel = !!options.requireLevel;
     const concepts = Object.keys(CATEGORY).map((id, position) => ({
         id,
         name: id,
@@ -299,9 +318,13 @@ export function scopedWholeEngine(
         getConceptsInCategory: (categoryId: string) =>
             concepts.filter((c) => c.categories.includes(categoryId)),
         process: (input: string | Assertion[], opts?: ProcessOpts) =>
-            answer('process', [input, opts], () => judge(input, opts, strict)),
+            answer('process', [input, opts], () =>
+                judge(input, opts, strict, requireLevel),
+            ),
         validate: (input: string, opts?: ProcessOpts) =>
-            answer('validate', [input, opts], () => judge(input, opts, strict)),
+            answer('validate', [input, opts], () =>
+                judge(input, opts, strict, requireLevel),
+            ),
         render: (
             assertions: Assertion[],
             format?: string | { format?: string; outputFormat?: string },

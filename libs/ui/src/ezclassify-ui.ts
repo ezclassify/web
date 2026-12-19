@@ -144,6 +144,7 @@ import {
     storeWarnings,
     type BucketKey,
 } from './store/store-shared';
+import { isBlankMarking } from './components/composer/composer-controller';
 import { reportPublishFailure } from './store/publish-failure';
 import type { FieldComponentBase } from './components/field-component-base';
 import type { ControlActionResult } from './control-actions';
@@ -392,11 +393,12 @@ function signAssertions(
 
 /**
  * Signature of the findings a store result carries: its errors, ways to fix and
- * warnings. A result with none signs as the empty string, which is also a
- * view's starting value, so a view that has received nothing shows nothing
- * new.
+ * warnings. A result with none, or on a blank marking (see `isBlankMarking`),
+ * signs as the empty string, which is also a view's starting value, so a view
+ * that has received nothing shows nothing new.
  */
 function signFindings(state: EzClassifyState): string {
+    if (isBlankMarking(state)) return '';
     const warnings = storeWarnings.get(state) ?? [];
     const fixes = state.proposedFixes ?? [];
     if (state.errors.length === 0 && fixes.length === 0 && !warnings.length)

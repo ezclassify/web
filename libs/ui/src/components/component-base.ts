@@ -72,6 +72,7 @@ import {
 } from '../format-resolver';
 import {
     replacesStated,
+    isBlankMarking,
     statedAssertions,
     type ComposerCommit,
     type ComposerDraftShape,
@@ -725,7 +726,12 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         this.recordAppliedFixes(state.appliedFixes ?? [], replacesValue);
         if (refused)
             this.showRenderRefusal(state, state.errors, state.proposedFixes);
-        else this.applyStoreFindings(state);
+        else
+            this.updateValidationErrors(
+                state.errors,
+                state.proposedFixes,
+                storeWarnings.get(state),
+            );
         this.onAssertionsChanged();
         if (!refused && !state.assessment) this.assessHeldForm();
     }
@@ -735,12 +741,17 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      * warnings. The value and the facts the field holds stay as they are, so a
      * commit that changes only what the field does not print (another scope's
      * category, or the whole's validity) still reaches the field's report
-     * without touching the text its author wrote.
+     * without touching the text its author wrote. A blank marking shows nothing
+     * (see `isBlankMarking`), as the field's own read of it does.
      *
      * @internal
      */
     applyStoreFindings(state: EzClassifyState): void {
         if (this._destroyed) return;
+        if (isBlankMarking(state)) {
+            this.updateValidationErrors([]);
+            return;
+        }
         this.updateValidationErrors(
             state.errors,
             state.proposedFixes,

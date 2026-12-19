@@ -461,6 +461,22 @@ export function statedAssertions(
 }
 
 /**
+ * Whether a marking is blank: no text, and nothing in it an author stated or
+ * stored data supplied. A blank marking is a form nobody has filled in yet, so
+ * a field shows no findings on it (see `ComponentBase.refreshParts`), even
+ * where the engine would report what it lacks.
+ */
+export function isBlankMarking(marking: {
+    readonly assertions: readonly Assertion[];
+    readonly rendered: string;
+}): boolean {
+    return (
+        !marking.rendered.trim() &&
+        statedAssertions(marking.assertions).length === 0
+    );
+}
+
+/**
  * Whether marks that now state `after` replace marks that stated `before`
  * rather than only adding to them: some mark of `before` states something that
  * no mark of `after` still states along with the rest of that mark. This is the

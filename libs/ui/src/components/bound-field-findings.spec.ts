@@ -37,11 +37,22 @@ async function settle() {
     for (let i = 0; i < 8; i++) await wait(20);
 }
 
-async function mount(remote: boolean) {
+async function mount(
+    remote: boolean,
+    options: { requireLevel?: boolean; stored?: string } = {},
+) {
     Element.prototype.scrollIntoView = vi.fn();
-    document.body.innerHTML = FORM;
+    document.body.innerHTML = options.stored
+        ? FORM.replace(
+              'id="doc" data-ezclassify-marking',
+              `id="doc" data-ezclassify-marking value="${options.stored}"`,
+          )
+        : FORM;
     const root = document.querySelector<HTMLElement>('#root')!;
-    const engine = scopedWholeEngine({ remote });
+    const engine = scopedWholeEngine({
+        remote,
+        requireLevel: options.requireLevel,
+    });
     const ready = new Promise<void>((resolve) =>
         root.addEventListener('ezclassify:ready', () => resolve(), {
             once: true,
@@ -90,6 +101,41 @@ for (const remote of [false, true]) {
     const engineKind = remote ? 'a remote runtime' : 'the in-process engine';
 
     describe(`a marking field bound to a whole, from ${engineKind}`, () => {
+        it('shows nothing on a blank form, though the empty whole has findings', async () => {
+            const { ui, engine, header } = await mount(remote, {
+                requireLevel: true,
+            });
+            expect(reportOf(header)).toBe('');
+
+            // A control on the form commits the whole without stating
+            // anything in it, as a facet left empty does. The whole is judged
+            // and has a finding; the form is still blank.
+            const asked = engine.calls.length;
+            await publishFacetSelection(ui.store, 'doc', 'basis', []);
+            await settle();
+            expect(ui.store.get('doc').errors.map((e) => e.message)).toEqual([
+                'Level is required.',
+            ]);
+            expect(reportOf(header)).toBe('');
+            expect(header.value).toBe('');
+            // The store's commit is the only read; a whole with no level has
+            // no level to roll up.
+            expect(engine.calls.slice(asked).map((c) => c.method)).toEqual([
+                'process',
+            ]);
+        });
+
+        it('shows the whole’s findings when the form opens with a stored marking', async () => {
+            const { ui, header } = await mount(remote, {
+                stored: 'HIGH Signed: Basis: POLICY',
+            });
+            expect(header.value).toBe('HIGH');
+            expect(ui.store.get('doc').errors.map((e) => e.message)).toEqual([
+                'Signer is required.',
+            ]);
+            expect(reportOf(header)).toContain('Signer is required.');
+        });
+
         it('shows a finding that a category it does not print brings', async () => {
             const { ui, engine, header } = await mount(remote);
             await commit(header, 'HIGH');
