@@ -356,6 +356,7 @@ describe("a MarkedTextArea's status mark", () => {
                 ? {
                       results: [],
                       unread: [],
+                      unmarked: [],
                       limits: {
                           status: 'resource-limit' as const,
                           limitHit: 'sweep' as const,

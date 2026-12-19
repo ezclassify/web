@@ -91,9 +91,6 @@ export interface EzClassifyStoreEngine {
      */
     getScheme?(): {
         readonly hasParts?: boolean;
-        readonly markingRequirements?: {
-            readonly wholeCategories?: readonly unknown[];
-        };
     };
     process(
         input: string | Assertion[],

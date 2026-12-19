@@ -68,6 +68,7 @@ async function stoppingEngine() {
                             control.mode === 'first' ? 1 : 0,
                         ),
                         unread: [],
+                        unmarked: [],
                         limits: {
                             status: 'resource-limit',
                             limitHit: 'sweep',

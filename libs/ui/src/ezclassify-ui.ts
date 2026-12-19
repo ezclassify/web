@@ -2348,7 +2348,7 @@ export class EzClassifyUI {
             (state.recognition && state.recognition.status !== 'complete') ||
             !state.assertions.length ||
             !schemeEngineOf(this.resolveContext(el), el).getScheme()
-                .markingRequirements?.wholeCategories?.length
+                .hasWholeCategoryRequirements
         )
             return;
         return [...state.assertions];
@@ -4179,8 +4179,7 @@ export class EzClassifyUI {
             ? schemeEngineOf(resolved, el).getScheme()
             : undefined;
         const readsParts = !fieldScheme || schemeHasParts(fieldScheme);
-        const crossSurface =
-            !!fieldScheme?.markingRequirements?.wholeCategories?.length;
+        const crossSurface = !!fieldScheme?.hasWholeCategoryRequirements;
         if (readsParts && holdsPart(el)) componentOpts.holdsPart = true;
 
         // A field that holds a whole marking judges it against the parts that

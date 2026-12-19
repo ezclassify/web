@@ -47,6 +47,7 @@ function createProfile(): SchemePublicView {
         defaultRenderFormat: 'portion',
         labelPresets: [],
         hasParts: true,
+        hasWholeCategoryRequirements: false,
         concepts: [
             {
                 id: 'U',
