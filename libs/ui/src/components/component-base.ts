@@ -950,8 +950,15 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         const userAssertions = statedAssertions(this.assertions);
         // An empty whole is judged only once a part is marked: then it is
         // missing everything the parts carry, and the field offers the fix.
-        // No recognized assertions can also mean unread text; keep its report.
-        if (userAssertions.length === 0 && !this.partsMarked) {
+        // An empty field for another scope of a document is judged once the
+        // rest of the marking holds something the document may require it to
+        // add to. No recognized assertions can also mean unread text; keep its
+        // report.
+        if (
+            userAssertions.length === 0 &&
+            !this.partsMarked &&
+            !this.answersForDocument
+        ) {
             if (!this._lastRendered.trim()) this.updateValidationErrors([]);
             return;
         }

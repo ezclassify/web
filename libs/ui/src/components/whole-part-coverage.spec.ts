@@ -5,8 +5,9 @@ import { openFieldTools } from '../../test-fixtures/marking-tools';
  * The runtime hands a whole field its parts' current markings, and the field
  * sends them as `parts` on every engine process call, so the errors and fix
  * paths shown under it already account for the parts. A part changing makes the
- * field read its value again. A whole with no marked parts sends no `parts` key
- * at all.
+ * field read its value again. A whole whose part fields are all blank is a
+ * document with no parts yet and sends `parts: []`; a whole that no field names
+ * as its whole sends no `parts` key at all.
  */
 import { asContext } from '../../test-fixtures/as-context';
 import {
@@ -144,13 +145,14 @@ describe.each(WHOLE_FIELDS)('%s bound to a whole', (_name, field, value) => {
         expect(partsSent()).toContainEqual(changed);
     });
 
-    it('sends no parts key when no part is marked yet', async () => {
+    it('sends an empty parts list while its part fields are all blank', async () => {
         const host = await mount(field, ['p1', 'p2']);
         process.mockClear();
         await component(host).setValue(value);
         await wait();
-        expect(process).toHaveBeenCalled();
-        expect(partsSent().every((p) => p === undefined)).toBe(true);
+        const sent = partsSent();
+        expect(sent).toContainEqual([]);
+        expect(sent.every((p) => p === undefined || p.length === 0)).toBe(true);
     });
 
     it('sends no parts key when nothing names it as a whole', async () => {

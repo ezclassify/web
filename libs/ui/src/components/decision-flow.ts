@@ -79,9 +79,10 @@ import { focusTextCaretNeighbor } from './text-caret-edge';
  */
 
 import { ComponentBase } from './component-base';
-import type {
-    ComponentEngineSource,
-    ComponentOptions,
+import {
+    documentParts,
+    type ComponentEngineSource,
+    type ComponentOptions,
 } from './component-base-readonly';
 import { createAnnouncer, announce } from './component-utils';
 import { SuggestionCatalog } from './composer/suggestion-catalog';
@@ -1200,7 +1201,7 @@ export class DecisionFlow extends ComponentBase {
         return JSON.stringify([
             statedAssertions(this.assertions),
             this.getProcessingContext(),
-            (this.options.resolveParts?.() ?? []).filter((part) => part.trim()),
+            documentParts(this.options.resolveParts) ?? null,
         ]);
     }
 

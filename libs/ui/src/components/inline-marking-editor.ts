@@ -75,7 +75,7 @@ export interface InlineMarkingEditorOptions {
     /** The current whole, resolved again when the host marking changes. */
     resolveContext?: () => ProcessingContext | undefined;
     /** See `ComponentOptions.resolveParts`: the whole's parts, at call time. */
-    resolveParts?: () => readonly string[];
+    resolveParts?: () => readonly string[] | undefined;
     /** A commit stored a new value. */
     onChange?: (rendered: string, assertions: Assertion[]) => void;
     /**

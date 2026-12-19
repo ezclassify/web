@@ -27,6 +27,36 @@ function setup(process: ReturnType<typeof vi.fn>, required = false) {
 }
 
 describe('conditional native requirement', () => {
+    it.each([
+        ['a whole with no part fields', undefined, undefined],
+        ['a document whose parts are all blank', ['', '  '], []],
+        ['a document with marked parts', ['', 'R'], ['R']],
+    ])(
+        'asks about %s with the parts its document holds',
+        (_name, resolved, expected) => {
+            const process = vi.fn(() => ({ conditionResults: [false] }));
+            const field = document.createElement('textarea');
+            field.setAttribute(REQUIRED_WHEN, 'when-restricted');
+            const store = {
+                get: () => EMPTY_EZCLASSIFY_STATE,
+                subscribe: () => () => {},
+                subscribeWholeRollup: () => () => {},
+            } as unknown as EzClassifyStore;
+            const stop = bindRequiredWhen(
+                field,
+                'doc',
+                store,
+                { process } as unknown as ContextSchemeEngineAdapter,
+                { parts: () => resolved },
+            );
+            const options = (process.mock.calls[0] as unknown[])[1] as {
+                parts?: string[];
+            };
+            expect('parts' in options).toBe(expected !== undefined);
+            expect(options.parts).toEqual(expected);
+            stop();
+        },
+    );
     it('tracks the bound marking without changing the field value', () => {
         const process = vi
             .fn()

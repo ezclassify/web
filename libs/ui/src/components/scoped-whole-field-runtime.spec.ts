@@ -7,7 +7,8 @@
  * own: the authority field is judged with the banner and the portions, reports
  * nothing about coverage, which is the banner's to report, and keeps the block
  * its author wrote when the banner commits again or the form opens with stored
- * values.
+ * values. The portion field makes the whole a document even while it is blank,
+ * so a classified banner asks for its block at once.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
@@ -154,5 +155,21 @@ describe('a field holding the authority block of a CAPCO whole, from the demo ru
         expect(wholeConcepts(ui)).toEqual(
             ['SECRET', 'USA', ...AUTHORITY].sort(),
         );
+    });
+
+    it('asks for the block a classified banner requires before any portion is marked, and nothing of a blank form', async () => {
+        const { doc, record, title } = await mount();
+        expect(reportOf(doc)).toBe('');
+        expect(reportOf(record)).toBe('');
+
+        await commit(doc, 'SECRET');
+        expect(title.value).toBe('');
+        expect(reportOf(record)).toContain('Classified By is required.');
+        expect(reportOf(doc)).toBe('');
+        expect(reportOf(title)).toBe('');
+
+        await commit(record, BLOCK);
+        expect(reportOf(record)).toBe('');
+        expect(reportOf(doc)).toBe('');
     });
 });

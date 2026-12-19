@@ -7,7 +7,9 @@
  * to the whole. Once the document has parts, the engine judges the whole as
  * that document and reports the missing note as an ordinary required-category
  * finding, which the page shows under the note field and nowhere else. A whole
- * that has no part fields is judged on its own, so nothing is required of it.
+ * whose part fields are all still blank is already that document, with no parts
+ * yet. A whole that has no part fields is judged on its own, so nothing is
+ * required of it.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
@@ -201,6 +203,19 @@ describe('a category the document requires, held in a bound scope field, from th
         expect(reportOf(field('note'))).toBe('');
         expect(reportOf(field('doc'))).toBe('');
         expect(reportOf(field('title'))).toBe('');
+    });
+
+    it('is reported before any part is marked, since part fields make the whole a document', async () => {
+        const field = await mount(DOC + TITLE + NOTE);
+        await commit(field('doc'), 'TOP');
+
+        expect(field('title').value).toBe('');
+        expect(reportOf(field('note'))).toContain(NOTE_REQUIRED);
+        expect(reportOf(field('doc'))).not.toContain(NOTE_REQUIRED);
+
+        await commit(field('note'), 'RED TAG');
+        expect(reportOf(field('note'))).toBe('');
+        expect(reportOf(field('doc'))).toBe('');
     });
 
     it('requires nothing of a whole with no part fields, which is judged on its own', async () => {

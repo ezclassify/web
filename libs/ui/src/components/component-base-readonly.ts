@@ -392,13 +392,16 @@ export interface ComponentOptions {
     resolveContext?: () => ProcessingContext | undefined;
     /**
      * Returns, at call time, the current markings of the parts this field's
-     * whole marking has to cover. Set by the runtime for a field bound to a
-     * whole that other fields name with `data-ezclassify-part-of`. Each process
-     * call then carries them as `parts`, so the engine judges the whole against
-     * them and every fix it proposes lands no lower than the parts need. Blank
-     * markings are left out; none at all sends no `parts`.
+     * whole marking has to cover, or `undefined` while no field names the whole
+     * with `data-ezclassify-part-of`. Set by the runtime for a field bound to a
+     * whole. Each process call then carries them as `parts`, so the engine
+     * judges the whole against them and every fix it proposes lands no lower
+     * than the parts need. Blank markings are left out. A whole with part
+     * fields that are all still blank is a document with no parts yet and sends
+     * `parts: []`; a whole with no part fields is a marking on its own and
+     * sends no `parts`.
      */
-    resolveParts?: () => readonly string[];
+    resolveParts?: () => readonly string[] | undefined;
     /**
      * Returns, at call time, the markings the document holds outside this
      * field's text: the committed value of the whole the field's parts belong
@@ -515,7 +518,7 @@ export abstract class ReadOnlyComponentBase
      */
     protected displayColor?: ConceptColor;
     private _resolveContext?: () => ProcessingContext | undefined;
-    private _resolveParts?: () => readonly string[];
+    private _resolveParts?: () => readonly string[] | undefined;
     /** Why the held marking cannot be submitted, independent of an open draft. */
     protected valueValidationMessage = '';
     /**
@@ -1202,7 +1205,21 @@ export abstract class ReadOnlyComponentBase
 
     /** Whether the parts this field covers have any marking right now. */
     protected get partsMarked(): boolean {
-        return (this._resolveParts?.() ?? []).some((part) => part.trim());
+        return (documentParts(this._resolveParts)?.length ?? 0) > 0;
+    }
+
+    /**
+     * Whether this field, though empty, answers for what its document requires
+     * of the categories it writes: it writes a scope other than the default
+     * one, its whole has part fields, and the rest of the marking holds
+     * something to judge.
+     */
+    protected get answersForDocument(): boolean {
+        return (
+            !!this.options.writesCategory &&
+            documentParts(this._resolveParts) !== undefined &&
+            (this.options.resolveOtherScopes?.([]).length ?? 0) > 0
+        );
     }
 
     /** Engine.render in the given format. */
@@ -1699,18 +1716,33 @@ function fixPathsOf(result: ValidateResult | ProcessResult): readonly Fix[] {
 }
 
 /**
+ * The marked parts of a document, or `undefined` when there is no document: the
+ * resolver is missing or answers that the whole has no part fields. Blank parts
+ * are left out, so a document whose parts are all blank has `[]`.
+ *
+ * @param resolveParts - The field's part resolver, if it is a whole
+ */
+export function documentParts(
+    resolveParts: (() => readonly string[] | undefined) | undefined,
+): string[] | undefined {
+    return resolveParts?.()?.filter((part) => part.trim());
+}
+
+/**
  * `options` with the parts a whole must cover added as `parts`, or `options`
- * unchanged when there are none (no resolver, or every part blank).
+ * unchanged when the whole is not a document (see `documentParts`). A document
+ * whose parts are all blank sends `parts: []`, so the engine judges the whole
+ * as a document with no parts yet rather than as a marking on its own.
  *
  * @param resolveParts - The field's part resolver, if it is a whole
  * @param options - The process or validate options the call would send anyway
  */
 export function partsOption<T extends object>(
-    resolveParts: (() => readonly string[]) | undefined,
+    resolveParts: (() => readonly string[] | undefined) | undefined,
     options: T | undefined,
 ): T | (T & { parts: string[] }) | undefined {
-    const parts = (resolveParts?.() ?? []).filter((part) => part.trim());
-    if (parts.length === 0) return options;
+    const parts = documentParts(resolveParts);
+    if (!parts) return options;
     return { ...(options ?? ({} as T)), parts };
 }
 

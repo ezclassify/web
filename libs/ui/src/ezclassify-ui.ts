@@ -2444,6 +2444,22 @@ export class EzClassifyUI {
      * (see rollup.elementRendered). Blank markings (a part not marked yet) are
      * left out.
      */
+    /**
+     * The markings of a whole's parts, blank ones included, or `undefined` when
+     * no field names the whole as its part. A whole with part fields is a
+     * document even before any part is marked (see
+     * `ComponentOptions.resolveParts`).
+     *
+     * @param wholeId - The whole's marking id
+     */
+    private documentPartsOf(wholeId: string): string[] | undefined {
+        const contributors = rollup
+            .partitionContributorsByParent(this)
+            .get(wholeId);
+        if (!contributors?.length) return undefined;
+        return this.partMarkingsOf(wholeId);
+    }
+
     private partMarkingsOf(
         wholeId: string,
         include: (el: HTMLElement) => boolean = () => true,
@@ -2993,7 +3009,7 @@ export class EzClassifyUI {
                     partsOption(
                         controller !== 'marked-input' &&
                             controller !== 'marked-textarea'
-                            ? () => this.partMarkingsOf(associatedId)
+                            ? () => this.documentPartsOf(associatedId)
                             : undefined,
                         { outputFormat: outputFormat() },
                     ),
@@ -4413,7 +4429,7 @@ export class EzClassifyUI {
 
         const wholeId = facetOfId ? undefined : storeMarkingId;
         if (wholeId && storeEligible) {
-            componentOpts.resolveParts = () => this.partMarkingsOf(wholeId);
+            componentOpts.resolveParts = () => this.documentPartsOf(wholeId);
             // A field that holds scopes of the whole other than the default
             // scope is judged with the rest of the marking, which the field
             // for the default scope writes, and shows only what is about its
