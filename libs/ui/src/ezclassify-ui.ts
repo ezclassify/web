@@ -4842,6 +4842,10 @@ export class EzClassifyUI {
                 container,
                 () => (component as DecisionFlow).formEditPending,
                 (state) => {
+                    // The flow's own commits do not come back to it through
+                    // its binding; what the store's judgment of the whole
+                    // found of them shows under it all the same.
+                    component.applyStoreFindings?.(state);
                     rollup.updateRollup(this);
                     el.dispatchEvent(
                         new CustomEvent('ezclassify:change', {

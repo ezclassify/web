@@ -1573,11 +1573,12 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      * (a replace row), and which rows are checked comes from the composer's own
      * reading, not from the engine's `selected` flag. Asked again with `live`,
      * the draft's assertions, for what the scheme offers in their context (see
-     * {@link offeredBeside}).
+     * {@link offeredBeside}, which hands `onSettled` each settled marking).
      */
     protected async composerSuggestions(
         live?: readonly Assertion[],
         requireComplete = false,
+        onSettled?: (settled: ProcessResult) => void,
     ): Promise<Suggestion[]> {
         const categories = this.engine.getScheme().categories.map((c) => ({
             id: c.id,
@@ -1590,6 +1591,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                     options,
                     categories,
                     requireComplete,
+                    onSettled,
                 ),
             ),
         );
@@ -1613,13 +1615,15 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      * choice there replaces its value. Any other category is asked beside every
      * settled fact, so an option that conflicts with one it holds is not
      * offered beside it. A part is asked category by category in its whole's
-     * context.
+     * context. `onSettled` receives the marking the options were answered
+     * against, when there are facts to settle.
      */
     protected async offeredBeside(
         live: readonly Assertion[],
         options: SuggestionSurface,
         categories: readonly { id: string; single: boolean }[],
         requireComplete = false,
+        onSettled?: (settled: ProcessResult) => void,
     ): Promise<Suggestion[]> {
         const context = this.getProcessingContext();
         const part = context?.role === 'part' || !!context?.partOf;
@@ -1645,6 +1649,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             alone.some((id) => !settled.suggestionsFor?.[id]?.suggestions)
         )
             throw new Error('Incomplete category suggestions');
+        onSettled?.(settled);
         const replacing = Object.values(settled.suggestionsFor ?? {}).flatMap(
             (answer) => answer.suggestions,
         );
