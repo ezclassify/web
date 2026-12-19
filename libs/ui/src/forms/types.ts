@@ -214,6 +214,15 @@ export interface FormsComponentState {
      * non-instance contexts (tests) can omit it.
      */
     committedRendering?(el: HTMLElement): string | undefined;
+    /**
+     * Whether the store judged the whole on `el` valid, when its committed
+     * state is the reading of `rendered`; undefined when the store has no such
+     * judgment (a draft, an unread or a different text).
+     */
+    committedWholeVerdict?(
+        el: HTMLElement,
+        rendered: string,
+    ): boolean | undefined;
     /** Canonical whole facts when the displayed surface is incomplete. */
     committedWholeFacts?(
         el: HTMLElement,

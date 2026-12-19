@@ -140,6 +140,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "optout-test",
                 "name": "Opt-out Test",
                 "referenceSurfaceLabel": {

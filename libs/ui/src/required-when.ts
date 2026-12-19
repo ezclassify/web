@@ -6,6 +6,7 @@ import type {
     EzClassifyState,
     EzClassifyStore,
 } from './store/ezclassify-store';
+import { documentParts } from './components/component-base-readonly';
 
 export const REQUIRED_WHEN = 'data-ezclassify-required-when';
 
@@ -21,7 +22,7 @@ export function bindRequiredWhen(
     sources: {
         parent?: string;
         context?: () => ProcessingContext | undefined;
-        parts?: () => readonly string[];
+        parts?: () => readonly string[] | undefined;
     } = {},
 ): () => void {
     const name = field.getAttribute(REQUIRED_WHEN)?.trim();
@@ -51,11 +52,11 @@ export function bindRequiredWhen(
         }
         try {
             const context = sources.context?.();
-            const parts = sources.parts?.();
+            const parts = documentParts(sources.parts);
             const result = engine.process(state.assertions, {
                 evaluateConditions: [name],
                 ...(context && { context }),
-                ...(parts?.length && { parts: [...parts] }),
+                ...(parts && { parts }),
                 signal,
             });
             if (result instanceof Promise)

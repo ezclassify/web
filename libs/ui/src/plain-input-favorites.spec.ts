@@ -332,7 +332,6 @@ describe('plain marking input tools', () => {
                         name: 'Rule',
                         outcomeText: computed,
                         isComputed: false,
-                        keywords: [],
                         matcherLabels: [],
                         dependsOn: [],
                         dependsOnNames: [],

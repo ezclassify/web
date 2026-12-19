@@ -338,6 +338,32 @@ export class DecisionFlowForm {
                 throw new Error('The runtime could not write this marking.');
             return result.rendered;
         };
+        // The store's commit already wrote the marking in its own format. A
+        // field in that format whose scope holds every fact that writing shows
+        // (every fact the marking holds, when the writing does not say) shows
+        // that text; only another format needs a write of its own.
+        const committed = (scope: string, format: string) => {
+            if (!this.store.usesRenderedFormat?.(this.markingId, format))
+                return undefined;
+            const shown = factsInScopes(
+                state.assertions,
+                this.categories,
+                [scope],
+                this.meta,
+            );
+            const written = state.assessment?.emitted ?? state.assertions;
+            // A writing that names no fact cannot vouch for a text it wrote.
+            if (written.length === 0) return undefined;
+            return written.every((fact) =>
+                shown.some(
+                    (held) =>
+                        held.categoryId === fact.categoryId &&
+                        held.conceptId === fact.conceptId,
+                ),
+            )
+                ? state.rendered
+                : undefined;
+        };
         try {
             if (
                 renderViewRefused(state) ||
@@ -345,50 +371,71 @@ export class DecisionFlowForm {
                     state.recognition?.status !== 'complete')
             )
                 throw new Error('The underlying marking could not be read.');
-            const values = await Promise.all([
-                write(state.assertions),
+            // The hidden whole holds the marking as the store committed it.
+            const known: (string | undefined)[] = [
+                state.rendered,
                 ...this.fields.map(({ scope, format }) =>
-                    write(
-                        factsInScopes(
-                            state.assertions,
-                            this.categories,
-                            [scope],
-                            this.meta,
-                        ),
-                        format,
-                    ),
+                    committed(scope, format),
                 ),
-            ]);
-            if (!current()) return;
-            if (
-                this.natives.some(
-                    (native, index) =>
-                        native instanceof HTMLInputElement &&
-                        /[\r\n]/.test(values[index + 1]),
-                )
-            )
-                throw new Error(
-                    'Use a textarea for a DecisionFlow scope that renders multiple lines.',
-                );
-            const changed = [
+            ];
+            const natives = [
                 this.whole,
                 ...this.fields.map(({ native }) => native),
-            ].filter((native, i) => {
-                if (native.value === values[i]) return false;
-                native.value = values[i];
-                return true;
-            });
+            ];
+            const paint = (values: readonly (string | undefined)[]) => {
+                if (
+                    this.natives.some(
+                        (native, index) =>
+                            native instanceof HTMLInputElement &&
+                            /[\r\n]/.test(values[index + 1] ?? ''),
+                    )
+                )
+                    throw new Error(
+                        'Use a textarea for a DecisionFlow scope that renders multiple lines.',
+                    );
+                const changed = natives.filter((native, i) => {
+                    const value = values[i];
+                    if (value === undefined || native.value === value)
+                        return false;
+                    native.value = value;
+                    return true;
+                });
+                this.reflecting = true;
+                try {
+                    for (const native of changed)
+                        native.dispatchEvent(
+                            new Event('input', { bubbles: true }),
+                        );
+                } finally {
+                    this.reflecting = false;
+                }
+            };
+            // What the commit already wrote reaches the page now; a field
+            // written in another format follows when its write arrives.
+            paint(known);
+            if (known.some((value) => value === undefined)) {
+                const values = await Promise.all(
+                    this.fields.map(
+                        ({ scope, format }, index) =>
+                            known[index + 1] ??
+                            write(
+                                factsInScopes(
+                                    state.assertions,
+                                    this.categories,
+                                    [scope],
+                                    this.meta,
+                                ),
+                                format,
+                            ),
+                    ),
+                );
+                if (!current()) return;
+                paint([undefined, ...values]);
+            }
             this.clearInvalid();
             this.ready = true;
             this.writing = false;
             this.showNative(false);
-            this.reflecting = true;
-            try {
-                for (const native of changed)
-                    native.dispatchEvent(new Event('input', { bubbles: true }));
-            } finally {
-                this.reflecting = false;
-            }
             if (current()) this.onCommit(state);
         } catch {
             if (!current()) return;

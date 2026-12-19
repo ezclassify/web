@@ -247,6 +247,7 @@
                 "defaultRenderFormat": "default",
                 "description": "Standalone part test fixture.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "standalone-part",
                 "name": "Standalone part",
                 "referenceSurfaceLabel": {
@@ -624,6 +625,7 @@
                 "defaultRenderFormat": "whole",
                 "description": "Two formats test fixture.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "two-format-part",
                 "name": "Two formats",
                 "referenceSurfaceLabel": {

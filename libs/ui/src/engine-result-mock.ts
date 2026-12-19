@@ -108,6 +108,7 @@ export function mockScanOutcome(
     return {
         results: [...results],
         unread: [],
+        unmarked: [],
         limits: { status: 'complete', regionsFound: results.length },
     };
 }

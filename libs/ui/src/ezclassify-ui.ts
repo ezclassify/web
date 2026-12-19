@@ -38,6 +38,7 @@ import {
     type ContextSchemeEngineAdapter,
     type RenderAssessment,
     type RenderResult,
+    type ScanDocumentMarkings,
 } from '@ezclassify/types';
 import { type RenderColorMap } from './render-colors';
 import { TagInput } from './components/tag-input';
@@ -50,6 +51,7 @@ import type { ComponentInstance } from './components/component-base';
 import {
     partsOption,
     type ComponentSchemeEngine,
+    type WholeFindings,
 } from './components/component-base-readonly';
 import {
     ContextResolutionError,
@@ -140,8 +142,10 @@ import {
     bucketKey,
     bucketParts,
     destroyedStores,
+    storeWarnings,
     type BucketKey,
 } from './store/store-shared';
+import { isBlankMarking } from './components/composer/composer-controller';
 import { reportPublishFailure } from './store/publish-failure';
 import type { FieldComponentBase } from './components/field-component-base';
 import type { ControlActionResult } from './control-actions';
@@ -206,6 +210,7 @@ import {
 } from './store/base-ezclassify-store';
 import { clearWholeReadGate, setWholeReadGate } from './whole-read-gate';
 import { createEzClassifyFacetBinding } from './facet-binding';
+import { comparesWithParts } from './coverage-findings';
 import { MarkingUndo, valueSignature } from './components/marking-undo';
 import {
     resolveAddedAttributes,
@@ -335,11 +340,23 @@ interface StoreBinding {
     lastSeenAssertionSig: string;
     lastSeenFactSig: string;
     /**
+     * The store's findings on the marking (see `signFindings`) as this view
+     * last received them, so a commit that changes only the findings reaches
+     * the view's report once.
+     */
+    lastSeenFindings: string;
+    /**
      * The view, a decision flow, states facts outside the scheme's default
      * scope. Text carries only the default scope, so from the first such
      * publish on, the binding publishes the view's facts instead of its text.
      */
     publishesFacts: boolean;
+    /**
+     * For a view of scopes other than the default scope, the facts of its own
+     * scopes it last published or took from the store (see `signAssertions`).
+     * The store's commits that leave them as they are leave the view alone.
+     */
+    lastSeenOwnFacts: string;
     publish(assertions: EngineAssertion[], rendered: string): void;
 }
 
@@ -374,6 +391,21 @@ function signAssertions(
         .map((a) => `${a.conceptId}|${a.categoryId}|${a.value ?? ''}`)
         .sort()
         .join('::');
+}
+
+/**
+ * Signature of the findings a store result carries: its errors, ways to fix and
+ * warnings. A result with none, or on a blank marking (see `isBlankMarking`),
+ * signs as the empty string, which is also a view's starting value, so a view
+ * that has received nothing shows nothing new.
+ */
+function signFindings(state: EzClassifyState): string {
+    if (isBlankMarking(state)) return '';
+    const warnings = storeWarnings.get(state) ?? [];
+    const fixes = state.proposedFixes ?? [];
+    if (state.errors.length === 0 && fixes.length === 0 && !warnings.length)
+        return '';
+    return JSON.stringify([state.errors, fixes, warnings]);
 }
 
 /**
@@ -498,6 +530,13 @@ export class EzClassifyUI {
      * seeds it again.
      */
     private readonly seededMarkings = new Set<string>();
+    /**
+     * Per marking, the fields of its other scopes that the initial sweep
+     * mounted with a served value. The marking's host serves its default scope
+     * only, so each of these adds its own to the baseline once the host's seed
+     * lands (see {@link seedScopeViews}).
+     */
+    private readonly scopeSeedViews = new Map<string, Set<HTMLElement>>();
     private readonly decisionFlowForms = new Map<string, DecisionFlowForm>();
     private readonly nativeFacetSeeds = new Map<
         string,
@@ -513,6 +552,12 @@ export class EzClassifyUI {
     /** Per whole field: the subscription that re-reads it when a part changes. */
     private requiredWhenCleanups = new Map<HTMLElement, () => void>();
     private partUnsubscribers = new Map<HTMLElement, () => void>();
+    /** Stops the re-judging of a field of a whole's other scopes. */
+    /**
+     * Per marked text field placed in a whole: the subscriptions that tell it
+     * the document's other markings changed.
+     */
+    private documentUnsubscribers = new Map<HTMLElement, () => void>();
     /**
      * Per store marking: the undo every field bound to it shares, fed the
      * marking's commits, and how many fields hold it.
@@ -636,6 +681,8 @@ export class EzClassifyUI {
      * guard so the event is fire-once per instance.
      */
     isReady = false;
+    /** Called once, when the initial sweep has settled (see fireReady). */
+    private readonly readyWaiters = new Set<() => void>();
     /** Style elements injected by this instance, tracked for cleanup */
     private adoptedStyles: AdoptedStyles[] = [];
     /**
@@ -1200,6 +1247,9 @@ export class EzClassifyUI {
     private fireReady(): void {
         if (this.isReady) return;
         this.isReady = true;
+        const waiting = [...this.readyWaiters];
+        this.readyWaiters.clear();
+        waiting.forEach((run) => run());
         this.root.dispatchEvent(
             new CustomEvent('ezclassify:ready', {
                 bubbles: true,
@@ -1267,10 +1317,11 @@ export class EzClassifyUI {
                       ''
                 : undefined;
             const source = part && this.unresolvedSource(part);
-            const seed =
+            const seed = (
                 source !== undefined
                     ? this.store.seedRendered(id, source)
-                    : this.seedMarkingHost(id, host, readNative);
+                    : this.seedMarkingHost(id, host, readNative)
+            ).then(() => this.seedScopeViews(id));
             return seed.catch((error) => {
                 if (mountedField() === component)
                     component?.showFailedStoreSeed?.();
@@ -1293,6 +1344,31 @@ export class EzClassifyUI {
                 : (mounted as Promise<unknown>).then(start, start);
         if (this.initializing) this.initialSeeds.push(seed);
         else void seed().catch(() => {});
+    }
+
+    /**
+     * Add the served values of a marking's other-scope fields to its baseline,
+     * after its host's own seed: the baseline becomes the host's facts with
+     * each field's facts of its own scopes on top. Like the host's, it is the
+     * served value, not an edit.
+     */
+    private async seedScopeViews(id: string): Promise<void> {
+        const views = this.scopeSeedViews.get(id);
+        this.scopeSeedViews.delete(id);
+        if (!views || this._destroyed) return;
+        let facts = [...this.store.get(id).assertions];
+        for (const view of views) {
+            const component = this.mounted.get(view);
+            if (!component) continue;
+            const own = this.factsOfOwnScopes(view, component.getAssertions());
+            if (own.length === 0) continue;
+            facts = [...this.factsOfOtherScopes(view, facts, own), ...own];
+        }
+        if (
+            signAssertions(facts) !==
+            signAssertions(this.store.get(id).assertions)
+        )
+            await this.store.seedAssertions(id, facts);
     }
 
     /**
@@ -1546,6 +1622,7 @@ export class EzClassifyUI {
         // bound-to / facet-of references against a known set. An attribute that
         // points at a missing host stays as a free-floating hint (no store edge);
         // attributes that point at a real host get wired through the store.
+        this.store.setDocumentParts?.((id) => this.documentPartsOf(id));
         this.collectMarkingHosts(this.root);
         this.orderByDocument();
         scanElements(
@@ -1833,6 +1910,21 @@ export class EzClassifyUI {
                 ? -1
                 : 1;
         });
+    }
+
+    /**
+     * Record that `el` holds a part of whole `wholeId`, or of none. The store
+     * judges a whole as its document while fields name it as theirs (see
+     * {@link documentPartsOf}), so a whole that becomes or stops being one is
+     * judged again.
+     */
+    private setPartOf(el: HTMLElement, wholeId: string | undefined): void {
+        const before = this.partOfMap.get(el);
+        if (before === wholeId) return;
+        if (wholeId) this.partOfMap.set(el, wholeId);
+        else this.partOfMap.delete(el);
+        if (before) this.store.documentChanged?.(before);
+        if (wholeId) this.store.documentChanged?.(wholeId);
     }
 
     /**
@@ -2334,6 +2426,32 @@ export class EzClassifyUI {
         return committed.rendered.trim();
     }
 
+    /**
+     * @internal The store's verdict on the whole on `el`, when its committed
+     * state is the reading of `rendered`. The text alone may not be all of the
+     * whole: another scope can hold the rest of it. The store judges a whole
+     * as its document, with its parts; what that comparison finds is the
+     * rollup's own coverage check, so the verdict leaves it out.
+     */
+    committedWholeVerdict(
+        el: HTMLElement,
+        rendered: string,
+    ): boolean | undefined {
+        if (!el.id || !this.validMarkingIds.has(el.id) || this.holdsDraft(el))
+            return;
+        const state = this.store.get(el.id);
+        if (
+            state.rendered.trim() !== rendered ||
+            !state.assertions.length ||
+            (state.recognition && state.recognition.status !== 'complete')
+        )
+            return;
+        return (
+            state.valid ||
+            (state.errors.length > 0 && state.errors.every(comparesWithParts))
+        );
+    }
+
     /** @internal Facts a rendered banner alone cannot convey to its parts. */
     committedWholeFacts(
         el: HTMLElement,
@@ -2348,7 +2466,7 @@ export class EzClassifyUI {
             (state.recognition && state.recognition.status !== 'complete') ||
             !state.assertions.length ||
             !schemeEngineOf(this.resolveContext(el), el).getScheme()
-                .markingRequirements?.wholeCategories?.length
+                .hasWholeCategoryRequirements
         )
             return;
         return [...state.assertions];
@@ -2392,11 +2510,31 @@ export class EzClassifyUI {
      * (see rollup.elementRendered). Blank markings (a part not marked yet) are
      * left out.
      */
-    private partMarkingsOf(wholeId: string): string[] {
+    /**
+     * The markings of a whole's parts, blank ones included, or `undefined` when
+     * no field names the whole as its part. A whole with part fields is a
+     * document even before any part is marked (see
+     * `ComponentOptions.resolveParts`).
+     *
+     * @param wholeId - The whole's marking id
+     */
+    private documentPartsOf(wholeId: string): string[] | undefined {
+        const contributors = rollup
+            .partitionContributorsByParent(this)
+            .get(wholeId);
+        if (!contributors?.length) return undefined;
+        return this.partMarkingsOf(wholeId);
+    }
+
+    private partMarkingsOf(
+        wholeId: string,
+        include: (el: HTMLElement) => boolean = () => true,
+    ): string[] {
         const contributors = rollup
             .partitionContributorsByParent(this)
             .get(wholeId);
         return (contributors ?? [])
+            .filter(include)
             .map((el) =>
                 (el.id &&
                 this.validMarkingIds.has(el.id) &&
@@ -2406,6 +2544,92 @@ export class EzClassifyUI {
                 ).trim(),
             )
             .filter(Boolean);
+    }
+
+    /**
+     * Report a marked text field to the store as a contributor whose text was
+     * not fully read or not fully marked: the store flags the rollups it feeds
+     * stale until the field reports itself complete again.
+     *
+     * @param el - The field's host element
+     * @param wholeId - The whole its parts roll up into, or `null` for none
+     */
+    private incompleteContributor(
+        el: HTMLElement,
+        wholeId: string | null,
+    ): (complete: boolean) => void {
+        const contributorId =
+            el.id ||
+            `__ez-marked-text-${this._textIdSalt}-${this._textIdCounter++}`;
+        return (complete) => {
+            // destroy() clears every record itself: the store can outlive this
+            // runtime, and a record left behind would flag rollups no field
+            // can clear.
+            if (this._destroyed) return;
+            if (complete) this.incompleteScans.delete(contributorId);
+            else this.incompleteScans.set(contributorId, wholeId);
+            this.store.setIncompleteContributor?.(
+                contributorId,
+                wholeId,
+                !complete,
+            );
+            this.refreshIncomplete();
+        };
+    }
+
+    /**
+     * The markings a document holds outside one marked text field placed in
+     * whole `wholeId`: the whole's committed value when the field reads its
+     * parts against a whole of its own, and the part markings of every other
+     * field placed in that whole. A field's own parts are left out.
+     *
+     * @param wholeId - The whole the field's parts belong to
+     * @param host - The field's host element
+     * @param own - The field's own container, which holds its own parts
+     * @param withWhole - Whether `wholeId` holds a whole marking of its own,
+     *   rather than the marking the field's own parts roll up to
+     */
+    private documentMarkingsOutside(
+        wholeId: string,
+        host: HTMLElement,
+        own: HTMLElement,
+        withWhole: boolean,
+    ): ScanDocumentMarkings {
+        const whole =
+            withWhole && this.validMarkingIds.has(wholeId)
+                ? this.store.get(wholeId).rendered.trim()
+                : '';
+        const parts = this.partMarkingsOf(
+            wholeId,
+            (el) => el !== host && !own.contains(el) && !host.contains(el),
+        );
+        return {
+            ...(whole && { whole }),
+            ...(parts.length > 0 && { parts }),
+        };
+    }
+
+    /**
+     * Resolves once the markings a document holds can be read as one: at once
+     * while the components are first mounting, whose first reads the initial
+     * sweep waits for; otherwise once that sweep has settled and no marking is
+     * being read. A document read halfway through would hold whichever markings
+     * the engine answered first, and a scan carrying it would follow the answer
+     * order rather than the page. A field whose scans carry its document reads
+     * it again only from here. Resolves at once on a torn-down instance.
+     */
+    private documentSettled(): Promise<void> {
+        return new Promise((resolve) => {
+            const attempt = () => {
+                if (this._destroyed || this.initializing) return resolve();
+                if (!this.isReady) {
+                    this.readyWaiters.add(attempt);
+                    return;
+                }
+                if (this.whenStoreIdle(attempt)) resolve();
+            };
+            attempt();
+        });
     }
 
     /**
@@ -2464,7 +2688,7 @@ export class EzClassifyUI {
         this.lastValidated.delete(input);
 
         // Relationship maps.
-        this.partOfMap.delete(host);
+        this.setPartOf(host, undefined);
 
         // Plain-behavior cleanups.
         const plainCleanup = this.plainBehaviorCleanups.get(host);
@@ -2480,6 +2704,8 @@ export class EzClassifyUI {
         // Part refresh for a whole field, whole refresh for a part.
         this.partUnsubscribers.get(host)?.();
         this.partUnsubscribers.delete(host);
+        this.documentUnsubscribers.get(host)?.();
+        this.documentUnsubscribers.delete(host);
         this.wholeUnsubscribers.get(host)?.();
         this.wholeUnsubscribers.delete(host);
         clearWholeReadGate(host);
@@ -2572,9 +2798,9 @@ export class EzClassifyUI {
             // Context's scheme list is read again once the list is in.
             const resolved = this.contextForMount(el);
             if (!resolved) return;
-            if (node.wholeId) this.partOfMap.set(el, node.wholeId);
+            if (node.wholeId) this.setPartOf(el, node.wholeId);
             this.placeMarking(el, node, resolved.bucket);
-        } else if (node.wholeId) this.partOfMap.set(el, node.wholeId);
+        } else if (node.wholeId) this.setPartOf(el, node.wholeId);
         // A marking host with no controller is mounted by this step, after its
         // placement so its first read already reads it as a part.
         if (
@@ -2847,7 +3073,7 @@ export class EzClassifyUI {
                     partsOption(
                         controller !== 'marked-input' &&
                             controller !== 'marked-textarea'
-                            ? () => this.partMarkingsOf(associatedId)
+                            ? () => this.documentPartsOf(associatedId)
                             : undefined,
                         { outputFormat: outputFormat() },
                     ),
@@ -3530,6 +3756,109 @@ export class EzClassifyUI {
     }
 
     /**
+     * Whether a view writes scopes of its marking, and not the scheme's default
+     * scope: its marking's default-scope facts are another field's.
+     *
+     * @param el - The view's host
+     */
+    private writesOtherScope(el: HTMLElement): boolean {
+        const listed = this.viewScopes(el);
+        if (listed.length === 0) return false;
+        const meta = schemeEngineOf(
+            this.resolveContext(el),
+            el,
+        ).getSchemeMeta();
+        return !!meta.defaultScope && !listed.includes(meta.defaultScope);
+    }
+
+    /**
+     * A test of whether a view writes a category (see
+     * {@link categoriesWritten}).
+     *
+     * @param el - The view's host
+     */
+    private categoryWrittenBy(
+        el: HTMLElement,
+    ): (categoryId: string) => boolean {
+        const engine = schemeEngineOf(this.resolveContext(el), el);
+        return writesCategoryOf(
+            this.viewScopes(el),
+            engine.listCategories(),
+            engine.getSchemeMeta(),
+        );
+    }
+
+    /**
+     * The mounted fields bound to whole `wholeId` that write scopes of it other
+     * than the default scope, `except` left out.
+     *
+     * @param wholeId - The whole's marking id
+     * @param except - The field asking
+     */
+    private otherScopeFieldsOf(
+        wholeId: string,
+        except: HTMLElement,
+    ): HTMLElement[] {
+        return [
+            ...this.root.querySelectorAll<HTMLElement>(
+                '[data-ezclassify-bound-to]',
+            ),
+        ].filter(
+            (field) =>
+                field !== except &&
+                field.getAttribute('data-ezclassify-bound-to') === wholeId &&
+                this.mounted.has(field) &&
+                this.writesOtherScope(field),
+        );
+    }
+
+    /**
+     * The findings of the store's judgment of whole `wholeId` that a field
+     * bound to it shows with its own (see
+     * `ComponentOptions.resolveWholeFindings`): those about the categories
+     * `shows` picks, with the fixes that change one of them. A field of another
+     * scope shows the store's findings about its own scopes only while it holds
+     * what the store judged, never over a draft.
+     *
+     * @param el - The field's host
+     * @param wholeId - The whole's marking id
+     * @param own - The facts the field's read settled on
+     * @param shows - The categories whose findings the field shows
+     * @param ownScopes - Whether `shows` picks the field's own categories
+     */
+    private wholeFindingsFor(
+        el: HTMLElement,
+        wholeId: string,
+        own: readonly EngineAssertion[],
+        shows: (categoryId: string) => boolean,
+        ownScopes: boolean,
+    ): WholeFindings | undefined {
+        const state = this.store.get(wholeId);
+        if (isBlankMarking(state) || state.errors.length === 0) return;
+        if (
+            ownScopes &&
+            !sameFacts(
+                own.filter((fact) => shows(fact.categoryId)),
+                this.factsOfOwnScopes(el, state.assertions),
+            )
+        )
+            return;
+        const errors = state.errors.filter(
+            (error) =>
+                error.categoryId !== undefined && shows(error.categoryId),
+        );
+        if (!errors.length) return;
+        return {
+            errors,
+            proposedFixes: (state.proposedFixes ?? []).filter((fix) =>
+                [...fix.adds, ...fix.removes].some((ref) =>
+                    shows(ref.categoryId),
+                ),
+            ),
+        };
+    }
+
+    /**
      * Whether a view writes scopes other than the scheme's default scope alone,
      * so its text is not the marking's default-scope text.
      *
@@ -4179,8 +4508,7 @@ export class EzClassifyUI {
             ? schemeEngineOf(resolved, el).getScheme()
             : undefined;
         const readsParts = !fieldScheme || schemeHasParts(fieldScheme);
-        const crossSurface =
-            !!fieldScheme?.markingRequirements?.wholeCategories?.length;
+        const crossSurface = !!fieldScheme?.hasWholeCategoryRequirements;
         if (readsParts && holdsPart(el)) componentOpts.holdsPart = true;
 
         // A field that holds a whole marking judges it against the parts that
@@ -4211,16 +4539,58 @@ export class EzClassifyUI {
 
         const wholeId = facetOfId ? undefined : storeMarkingId;
         if (wholeId && storeEligible) {
-            componentOpts.resolveParts = () => this.partMarkingsOf(wholeId);
-            if (crossSurface && !holdsPart(el)) {
-                componentOpts.resolveOtherScopes = (own) =>
-                    this.factsOfOtherScopes(
+            componentOpts.resolveParts = () => this.documentPartsOf(wholeId);
+            // A field that holds scopes of the whole other than the default
+            // scope shows only what is about its own scopes; the field for the
+            // default scope shows the rest. Each states only its own scopes,
+            // so what the document requires of a scope a field does not state
+            // comes from the store's judgment of the whole, which every commit
+            // makes anyway.
+            if (!holdsPart(el)) {
+                const otherScope = this.writesOtherScope(el);
+                const writes = this.categoryWrittenBy(el);
+                const elsewhere = (categoryId: string) =>
+                    this.otherScopeFieldsOf(wholeId, el).some((field) =>
+                        this.categoryWrittenBy(field)(categoryId),
+                    );
+                if (otherScope) componentOpts.writesCategory = writes;
+                else {
+                    componentOpts.shownElsewhere = elsewhere;
+                    // While other fields write the rest of the whole, this
+                    // field's text is the default scope alone; stating it lets
+                    // the engine prove a fix on that text without the rest.
+                    componentOpts.resolveSurface = () =>
+                        this.viewScopes(el).length === 0 &&
+                        this.otherScopeFieldsOf(wholeId, el).length > 0
+                            ? (schemeEngineOf(
+                                  this.resolveContext(el),
+                                  el,
+                              ).getSchemeMeta().defaultScope ?? undefined)
+                            : undefined;
+                }
+                componentOpts.resolveWholeFindings = (own) =>
+                    this.wholeFindingsFor(
                         el,
-                        this.store.get(wholeId).assertions,
+                        wholeId,
                         own,
+                        otherScope
+                            ? writes
+                            : (categoryId) =>
+                                  !writes(categoryId) && !elsewhere(categoryId),
+                        otherScope,
                     );
             }
         }
+
+        // A marked text field placed in a whole scans its text as one piece of
+        // that document (see ComponentOptions.resolveDocumentMarkings).
+        let documentOf: { wholeId: string; withWhole: boolean } | undefined =
+            readsParts &&
+            controller === 'marked-input' &&
+            partOfId &&
+            this.validMarkingIds.has(partOfId)
+                ? { wholeId: partOfId, withWhole: true }
+                : undefined;
 
         // Part-of fields resolve their context dynamically (reads the whole's current value)
         let initialWholeFacts: string | undefined;
@@ -4311,29 +4681,24 @@ export class EzClassifyUI {
                 partOfId ||
                 el.id;
             if (textareaMarkingId) componentOpts.partOfId = textareaMarkingId;
+            // The rest of the document its text belongs to: the whole its
+            // parts chain into. A textarea bound to a marking writes that
+            // marking from its own parts, so the marking is not a whole beside
+            // them; one placed in a whole reads its parts against that whole.
+            if (readsParts && textareaMarkingId && textareaMarkingId !== el.id)
+                documentOf = {
+                    wholeId: textareaMarkingId,
+                    withWhole: textareaMarkingId === partOfId,
+                };
 
             // A scan that stopped early leaves the rest of the text unread, so
             // the rollups the parts feed are missing whatever it holds. The
             // store counts the textarea as an incomplete contributor and flags
             // them stale until a complete scan clears it.
-            const contributorId =
-                el.id ||
-                `__ez-marked-textarea-${this._textIdSalt}-${this._textIdCounter++}`;
-            componentOpts.onScanCompleteness = (complete: boolean) => {
-                // destroy() clears every record itself: the store can outlive
-                // this runtime, and a record left behind would flag rollups no
-                // field can clear.
-                if (this._destroyed) return;
-                const wholeId = textareaMarkingId || null;
-                if (complete) this.incompleteScans.delete(contributorId);
-                else this.incompleteScans.set(contributorId, wholeId);
-                this.store.setIncompleteContributor?.(
-                    contributorId,
-                    wholeId,
-                    !complete,
-                );
-                this.refreshIncomplete();
-            };
+            componentOpts.onScanCompleteness = this.incompleteContributor(
+                el,
+                textareaMarkingId || null,
+            );
 
             componentOpts.registerHiddenField = (
                 hiddenEl: HTMLElement,
@@ -4384,11 +4749,25 @@ export class EzClassifyUI {
                     unsub();
                     this.storeUnsubscribers.delete(hiddenEl);
                 }
-                this.partOfMap.delete(hiddenEl);
+                this.setPartOf(hiddenEl, undefined);
                 this.mounted.delete(hiddenEl);
                 this.bindingNodes.delete(hiddenEl);
                 this.clearHostError(hiddenEl);
             };
+        }
+
+        // Text in a marked input that no part marking governs leaves the
+        // rollups its part feeds incomplete, as an unread one does.
+        if (controller === 'marked-input' && readsParts)
+            componentOpts.onScanCompleteness = this.incompleteContributor(
+                el,
+                documentOf?.wholeId ?? null,
+            );
+
+        if (documentOf) {
+            const { wholeId: documentWhole, withWhole } = documentOf;
+            componentOpts.resolveDocumentMarkings = (own) =>
+                this.documentMarkingsOutside(documentWhole, el, own, withWhole);
         }
 
         // Instantiate component
@@ -4463,6 +4842,10 @@ export class EzClassifyUI {
                 container,
                 () => (component as DecisionFlow).formEditPending,
                 (state) => {
+                    // The flow's own commits do not come back to it through
+                    // its binding; what the store's judgment of the whole
+                    // found of them shows under it all the same.
+                    component.applyStoreFindings?.(state);
                     rollup.updateRollup(this);
                     el.dispatchEvent(
                         new CustomEvent('ezclassify:change', {
@@ -4635,9 +5018,19 @@ export class EzClassifyUI {
                         if (next === key) return;
                         key = next;
                         // After this publish's other listeners, which write
-                        // the whole's host that the part's context reads.
+                        // the whole's host that the part's context reads. A
+                        // field whose scans carry the document waits until
+                        // the document can be read as one.
                         queueMicrotask(() => {
-                            if (!this._destroyed) component.refreshWhole?.();
+                            if (this._destroyed) return;
+                            if (!documentOf) {
+                                component.refreshWhole?.();
+                                return;
+                            }
+                            void this.documentSettled().then(() => {
+                                if (!this._destroyed)
+                                    component.refreshWhole?.();
+                            });
                         });
                     }),
                 );
@@ -4646,6 +5039,37 @@ export class EzClassifyUI {
                 void initPromise.then(wireWholeRefresh, () => {});
             } else {
                 wireWholeRefresh();
+            }
+        }
+
+        if (documentOf) {
+            // The whole committing a new value, or a part of another field
+            // committing, can change what this field's text has to carry. The
+            // field scans again only when what its scans carry changed.
+            const { wholeId: documentWhole, withWhole } = documentOf;
+            const wireDocumentRefresh = () => {
+                if (this._destroyed || !component.refreshDocumentMarkings)
+                    return;
+                const refresh = () =>
+                    void this.documentSettled().then(() => {
+                        if (!this._destroyed)
+                            component.refreshDocumentMarkings?.();
+                    });
+                const stops = [
+                    this.store.subscribeWholeRollup(documentWhole, refresh),
+                    ...(withWhole
+                        ? [this.store.subscribe(documentWhole, refresh)]
+                        : []),
+                ];
+                this.documentUnsubscribers.set(el, () =>
+                    stops.forEach((stop) => stop()),
+                );
+                refresh();
+            };
+            if (initPromise instanceof Promise) {
+                void initPromise.then(wireDocumentRefresh, () => {});
+            } else {
+                wireDocumentRefresh();
             }
         }
 
@@ -4792,12 +5216,11 @@ export class EzClassifyUI {
                     // and a banner shows no marking and says it may be missing.
                     const refused = renderViewRefused(s);
                     showIncomplete?.(s.stale === true || refused);
-                    // setAssertions() only re-renders; it never reads the marking,
-                    // so read-derived state freezes at mount time: the text
-                    // controller's validity/aria-invalid, and the banner's
-                    // displayColor for rule-driven schemes. Route both through
-                    // setValue(rendered), which reads the marking with validate,
-                    // so that state tracks.
+                    // setAssertions() only re-renders, so judgment-derived state
+                    // would freeze at mount time: the text controller's
+                    // validity/aria-invalid, and the banner's displayColor for
+                    // rule-driven schemes. showJudged() gives the view the
+                    // store's judgment of the marking with its text.
                     const write = ++scopedWrite;
                     // A view writes its own scopes, the default one when it
                     // lists none (see scopesToWrite).
@@ -4813,9 +5236,25 @@ export class EzClassifyUI {
                         component!.setAssertions(s.assertions ?? []);
                     } else if (
                         scopes.length > 0 &&
-                        typeof component.setValue === 'function'
+                        typeof component.showJudged === 'function'
                     ) {
-                        const setValue = component.setValue.bind(component);
+                        // The store has judged the marking. A view of some
+                        // of its scopes shows their text with that judgment:
+                        // read alone, the scopes would be judged as a whole
+                        // marking that lacks the rest of it.
+                        const show = component.showJudged.bind(component);
+                        const engine = schemeEngineOf(
+                            this.resolveContext(el),
+                            el,
+                        );
+                        const shown = refused
+                            ? []
+                            : factsInScopes(
+                                  s.assertions,
+                                  engine.listCategories(),
+                                  scopes,
+                                  engine.getSchemeMeta(),
+                              );
                         void this.writeInScopes(
                             el,
                             refused ? [] : s.assertions,
@@ -4828,14 +5267,17 @@ export class EzClassifyUI {
                                 // Facts the scopes hold but no write shows
                                 // leave the view's value incomplete.
                                 if (text === null) showIncomplete?.(true);
-                                void setValue(text ?? '');
+                                show(text ?? '', s, shown);
                             });
                     } else if (
                         (controller === 'text' || controller === 'banner') &&
-                        typeof component.setValue === 'function'
+                        typeof component.showJudged === 'function'
                     ) {
-                        void component.setValue(
+                        // The marking's own text, with the store's judgment
+                        // of it: reading it again would ask the same question.
+                        component.showJudged(
                             refused ? '' : (s.rendered ?? ''),
+                            s,
                         );
                     } else {
                         component!.setAssertions(s.assertions ?? []);
@@ -5058,6 +5500,21 @@ export class EzClassifyUI {
                 wireReadSubscription();
             }
         }
+        // A field of another scope of a marking is not its host, but what it
+        // was served with is part of the marking's served value.
+        if (
+            storeBinding &&
+            !storeBinding.isFacet &&
+            this.initializing &&
+            typeof nativeInput.value === 'string' &&
+            nativeInput.value.trim() &&
+            this.writesOtherScope(el)
+        ) {
+            const views =
+                this.scopeSeedViews.get(storeBinding.markingId) ?? new Set();
+            views.add(el);
+            this.scopeSeedViews.set(storeBinding.markingId, views);
+        }
         // A controller that is its own marking host is seeded once its editor
         // and subscription are ready. A MarkedTextArea's part hosts are
         // seeded by the textarea that parsed them.
@@ -5100,11 +5557,18 @@ export class EzClassifyUI {
             viewRequest: 0,
             lastSeenAssertionSig: '',
             lastSeenFactSig: '',
+            lastSeenFindings: '',
             publishesFacts: false,
+            lastSeenOwnFacts: signAssertions([]),
             publish: (assertions: EngineAssertion[], rendered: string) => {
                 // A torn-down runtime publishes nothing; the Context it read
                 // through may be gone with it.
                 if (this._destroyed) return;
+                const otherScope = !isFacet && this.writesOtherScope(el);
+                if (otherScope)
+                    handle.lastSeenOwnFacts = signAssertions(
+                        this.factsOfOwnScopes(el, assertions),
+                    );
                 if (isFacet) {
                     const cat = category ?? '';
                     const filtered = assertions.filter(
@@ -5533,6 +5997,8 @@ export class EzClassifyUI {
             host.getAttribute('data-ezclassify-controller') ===
                 'guide-checklist' &&
             host.hasAttribute('data-ezclassify-bound-to');
+        const otherScope =
+            !isFacet && !boundGuide && this.writesOtherScope(host);
         const applyState = (state: EzClassifyState) => {
             if (isFacet) {
                 const cat = category ?? '';
@@ -5551,6 +6017,31 @@ export class EzClassifyUI {
                 component.setAssertions(
                     this.factsOfOwnScopes(host, state.assertions ?? []),
                 );
+            } else if (otherScope) {
+                // The marking's text and validity are its default scope's,
+                // which another field writes. This view takes the facts of
+                // its own scopes when a commit changes them and keeps its own
+                // value otherwise, including one the store does not hold yet.
+                // What the store finds of the whole about its scopes shows
+                // under it either way, without a request of its own.
+                const own = this.factsOfOwnScopes(host, state.assertions ?? []);
+                const sig = signAssertions(own);
+                const findings = signFindings(state);
+                binding.lastSeenRendered = state.rendered;
+                if (sig === binding.lastSeenOwnFacts) {
+                    if (findings !== binding.lastSeenFindings) {
+                        binding.lastSeenFindings = findings;
+                        component.applyStoreFindings?.(state);
+                    }
+                    return;
+                }
+                binding.lastSeenOwnFacts = sig;
+                binding.lastSeenFindings = findings;
+                binding.lastSeenAssertionSig = signAssertionOrigins(
+                    state.assertions,
+                );
+                component.setAssertions(own);
+                component.applyStoreFindings?.(state);
             } else if (binding.publishesFacts) {
                 // The view publishes facts, so its own echo is the same facts.
                 const sig = signAssertionOrigins(state.assertions);
@@ -5573,13 +6064,25 @@ export class EzClassifyUI {
                     );
                 const facts = signAssertions(state.assertions);
                 const origins = signAssertionOrigins(state.assertions);
+                const findings = signFindings(state);
                 if (
                     !useStoreSeed &&
                     state.rendered === binding.lastSeenRendered &&
                     (facts !== binding.lastSeenFactSig ||
                         origins === binding.lastSeenAssertionSig)
-                )
+                ) {
+                    // The text the field holds stands, and so does any draft
+                    // its author is typing over it. A commit that changed
+                    // only what the text does not print, another scope's
+                    // facts or the marking's validity, still changes the
+                    // findings on the marking: show the store's, as they are.
+                    if (findings !== binding.lastSeenFindings) {
+                        binding.lastSeenFindings = findings;
+                        component.applyStoreFindings?.(state);
+                    }
                     return;
+                }
+                binding.lastSeenFindings = findings;
                 binding.lastSeenFactSig = facts;
                 binding.lastSeenAssertionSig = origins;
                 // A refused state's text is the engine's marker. The field
@@ -6390,6 +6893,7 @@ export class EzClassifyUI {
         }
         this.markingHosts.clear();
         this.seededMarkings.clear();
+        this.scopeSeedViews.clear();
         this.initialSeeds = [];
         // The wholes nested scopes contributed belong to this scope's tree.
         for (const id of this.scopeWholes.keys()) store.releaseSeed(id);
@@ -6603,6 +7107,12 @@ export class EzClassifyUI {
         this.storeUnsubscribers.clear();
         this.partUnsubscribers.forEach((unsubscribe) => unsubscribe());
         this.partUnsubscribers.clear();
+        this.documentUnsubscribers.forEach((unsubscribe) => unsubscribe());
+        this.documentUnsubscribers.clear();
+        // Waiters see the instance is gone and stop waiting.
+        const readyWaiters = [...this.readyWaiters];
+        this.readyWaiters.clear();
+        readyWaiters.forEach((run) => run());
         this.wholeUnsubscribers.forEach((unsubscribe) => unsubscribe());
         this.wholeUnsubscribers.clear();
         // Zero out this scope's contribution, notify the parent to re-aggregate

@@ -1,9 +1,9 @@
 /**
  * GuideChecklist Component
  *
- * An interactive helper that lets users search guide rules by keyword, check
- * the rules that apply to their data, see compound rules activate, and copy the
- * computed marking result.
+ * An interactive helper that lets users search guide rules, check the rules
+ * that apply to their data, see compound rules activate, and copy the computed
+ * marking result.
  *
  * Supports text analysis: paste a paragraph to surface lexical nominations for
  * review. Scanning never accepts a rule or changes the evaluated selection.
@@ -1513,8 +1513,6 @@ export class GuideChecklist extends ReadOnlyComponentBase {
         if (!filter) return true;
         if (rule.name.toLowerCase().includes(filter)) return true;
         if (rule.description?.toLowerCase().includes(filter)) return true;
-        if (rule.keywords.some((k) => k.toLowerCase().includes(filter)))
-            return true;
         if (
             rule.matcherLabels.some((label) =>
                 label.toLowerCase().includes(filter),

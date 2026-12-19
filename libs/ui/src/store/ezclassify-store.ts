@@ -91,9 +91,6 @@ export interface EzClassifyStoreEngine {
      */
     getScheme?(): {
         readonly hasParts?: boolean;
-        readonly markingRequirements?: {
-            readonly wholeCategories?: readonly unknown[];
-        };
     };
     process(
         input: string | Assertion[],
@@ -729,6 +726,12 @@ export interface EzClassifyStore extends Partial<MarkingEntriesStore> {
         compare: ((left: string, right: string) => number) | null,
     ): void;
 
+    /** @internal Name the source of a whole's part markings. */
+    setDocumentParts?(
+        resolve: ((wholeId: string) => readonly string[] | undefined) | null,
+    ): void;
+    /** @internal Judge a committed whole again once it became or left a document. */
+    documentChanged?(id: string): void;
     /** @internal Recognize a native field that can consume the store's own rendering. */
     usesRenderedFormat?(id: string, formatId: string): boolean;
     /** @internal Recheck native text before the store commits its mount read. */

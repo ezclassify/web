@@ -6303,9 +6303,23 @@ function createWrittenOrderEngine(
         shortOrder?: string[];
         gated?: boolean;
         unoffered?: string[];
+        /**
+         * A marking with a level owes a sharing choice: the stand-in says so
+         * and, as the engine does while a rule prerequisite is unmet, answers a
+         * category's options with only those that pay it.
+         */
+        owesSharing?: boolean;
+        /** How long, in ms, the options for these facts take to arrive. */
+        answerDelay?: (assertions: readonly Assertion[]) => number;
     } = {},
 ): SchemeEngineAdapter {
-    const { shortOrder, gated = false, unoffered = [] } = options;
+    const {
+        shortOrder,
+        gated = false,
+        unoffered = [],
+        owesSharing = false,
+        answerDelay,
+    } = options;
     const concept = (
         id: string,
         view: string,
@@ -6360,6 +6374,30 @@ function createWrittenOrderEngine(
         scopes: [],
         defaultRenderFormat: 'default',
     } as unknown as SchemePublicView;
+    const owes = (assertions: readonly Assertion[]) =>
+        owesSharing &&
+        assertions.some((a) => a.categoryId === 'level') &&
+        !assertions.some((a) => a.categoryId === 'sharing');
+    const offered = (
+        assertions: readonly Assertion[],
+        opts?: { suggestFor?: string[] },
+    ) => ({
+        suggestions: p.concepts
+            .filter((c) => !unoffered.includes(c.categories[0]))
+            .filter(
+                (c) =>
+                    !opts?.suggestFor ||
+                    !owes(assertions) ||
+                    c.categories[0] === 'sharing',
+            )
+            .map((c) => ({
+                conceptId: c.id,
+                categoryId: c.categories[0],
+                label: c.views?.default ?? c.name,
+                name: c.name,
+                group: c.categories[0],
+            })),
+    });
     const write = (assertions: Assertion[]) =>
         assertions
             .map(
@@ -6426,20 +6464,34 @@ function createWrittenOrderEngine(
                         confidence: 'inferred',
                         source: 'default',
                     });
-                return { assertions, rendered: write(assertions), valid: true };
+                const errors = owes(assertions)
+                    ? [
+                          {
+                              constraintId: 'level-needs-sharing',
+                              message: 'A level needs a sharing choice.',
+                              affectedConcepts: ['NO_SHARING', 'SHARE_ALLOWED'],
+                          },
+                      ]
+                    : [];
+                return {
+                    assertions,
+                    rendered: write(assertions),
+                    valid: errors.length === 0,
+                    errors,
+                };
             },
         ),
-        suggest: vi.fn().mockReturnValue({
-            suggestions: p.concepts
-                .filter((c) => !unoffered.includes(c.categories[0]))
-                .map((c) => ({
-                    conceptId: c.id,
-                    categoryId: c.categories[0],
-                    label: c.views?.default ?? c.name,
-                    name: c.name,
-                    group: c.categories[0],
-                })),
-        }),
+        suggest: vi.fn(
+            (assertions: Assertion[], opts?: { suggestFor?: string[] }) => {
+                const answer = offered(assertions, opts);
+                const delay = answerDelay?.(assertions) ?? 0;
+                return delay > 0
+                    ? new Promise((resolve) =>
+                          setTimeout(() => resolve(answer), delay),
+                      )
+                    : answer;
+            },
+        ),
         describeConcept: (conceptId: string) => ({ lines: [conceptId] }),
     } as unknown as SchemeEngineAdapter);
 }
@@ -6460,7 +6512,7 @@ describe('DecisionFlow: steps in written order', () => {
         categoryOrder: string[],
         assertions: Assertion[] = [],
         short?: { order?: string[] },
-        scheme: { gated?: boolean; unoffered?: string[] } = {},
+        scheme: Parameters<typeof createWrittenOrderEngine>[1] = {},
     ): Promise<void> {
         host = document.createElement('div');
         document.body.appendChild(host);
@@ -6546,6 +6598,73 @@ describe('DecisionFlow: steps in written order', () => {
             { unoffered: ['note'] },
         );
         expect(dotCategories()).toEqual(['level', 'sharing', 'owner']);
+    });
+
+    it('keeps every step and every choice while the marking owes a choice the engine names', async () => {
+        await mount(
+            ['level', 'sharing', 'recipients', 'owner'],
+            [],
+            undefined,
+            { owesSharing: true },
+        );
+        const steps = ['level', 'sharing', 'owner', 'note'];
+        expect(dotCategories()).toEqual(steps);
+        const choose = async (categoryId: string, conceptId: string) => {
+            dotFor(categoryId).click();
+            await settle();
+            host.querySelector<HTMLElement>(
+                `.ez-decision-flow__option[data-concept-id="${conceptId}"]`,
+            )!.click();
+            await settle();
+        };
+        await open();
+        // The level now owes a sharing choice, so the engine offers sharing
+        // alone: the other steps are waiting on it, not closed.
+        await choose('level', 'LEVEL_A');
+        expect(dotCategories()).toEqual(steps);
+        await choose('note', 'NOTE_X');
+        expect(dotCategories()).toEqual(steps);
+        expect(
+            flow
+                .getAssertions()
+                .map((a) => a.conceptId)
+                .sort(),
+        ).toEqual(['LEVEL_A', 'NOTE_X', 'USA']);
+    });
+
+    it('keeps a later choice when the options for the marking before it land after the options for it', async () => {
+        const noted = (assertions: readonly Assertion[]) =>
+            assertions.some((a) => a.conceptId === 'NOTE_X');
+        // Options for any marking without the note arrive late.
+        await mount(
+            ['level', 'sharing', 'recipients', 'owner'],
+            [],
+            undefined,
+            {
+                owesSharing: true,
+                answerDelay: (assertions) => (noted(assertions) ? 0 : 40),
+            },
+        );
+        await new Promise((resolve) => setTimeout(resolve, 60));
+        await open();
+        const option = (conceptId: string) =>
+            host.querySelector<HTMLElement>(
+                `.ez-decision-flow__option[data-concept-id="${conceptId}"]`,
+            )!;
+        option('LEVEL_A').click();
+        await settle();
+        dotFor('note').click();
+        await settle();
+        option('NOTE_X').click();
+        await new Promise((resolve) => setTimeout(resolve, 150));
+        await settle();
+        expect(dotCategories()).toEqual(['level', 'sharing', 'owner', 'note']);
+        expect(
+            flow
+                .getAssertions()
+                .map((a) => a.conceptId)
+                .sort(),
+        ).toEqual(['LEVEL_A', 'NOTE_X', 'USA']);
     });
 
     it('opened before the engine says which steps it offers, goes to the first one it offers', async () => {

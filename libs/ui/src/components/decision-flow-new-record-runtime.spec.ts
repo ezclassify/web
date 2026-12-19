@@ -1,0 +1,309 @@
+/**
+ * A guided marking on a new record, against the demo runtime's own engine.
+ *
+ * The form is a report's: a hidden whole, its blank portion fields, the whole
+ * entered either as fields (a marking field for the classification scope and
+ * one for the authority block) or as one guided flow over both scopes (two
+ * combined decision-flow hosts), and banners of the whole. Its Context is the
+ * built-in CAPCO demo with the DAP layer, whose rules make a classified whole
+ * owe a release choice, so a level chosen first leaves the whole invalid until
+ * that choice is made. While it owes one, the engine offers only the options
+ * that pay it; the flow keeps every step it walks and every choice the author
+ * made, and walks the same steps the plain CAPCO demo Context does. The same
+ * holds when the portions are marked first and roll up to more than the level
+ * chosen covers: the whole stays what the author chose.
+ */
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { asContext } from '../../test-fixtures/as-context';
+import {
+    connectDemoContext,
+    demoRuntimeSettled,
+} from '../../../../test-support/demo-runtime';
+import { EzClassifyUI } from '../ezclassify-ui';
+
+const BLOCK =
+    'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231';
+
+const FORM = `<form id="root" data-ezclassify-whole="doc">
+    <input id="title" data-ezclassify-controller="marked-input">
+    <textarea id="summary" data-ezclassify-controller="marked-textarea"></textarea>
+    <input type="hidden" id="doc" data-ezclassify-marking>
+    <div id="fields" hidden>
+        <div id="header-wrap"><input id="header" data-ezclassify-controller="marking" data-ezclassify-scope="classification" data-ezclassify-bound-to="doc"></div>
+        <div id="record-wrap"><textarea id="record" data-ezclassify-controller="marking" data-ezclassify-scope="authority" data-ezclassify-bound-to="doc"></textarea></div>
+    </div>
+    <div id="guided">
+        <input id="guided-level" data-ezclassify-controller="decisionflow" data-ezclassify-decisionflow-combine
+            data-ezclassify-scope="classification" data-ezclassify-bound-to="doc">
+        <textarea id="guided-block" data-ezclassify-controller="decisionflow" data-ezclassify-decisionflow-combine
+            data-ezclassify-scope="authority" data-ezclassify-format="authority/block"
+            data-ezclassify-required-when="classified" data-ezclassify-bound-to="doc"></textarea>
+    </div>
+    <div id="printed" data-ezclassify-controller="banner" data-ezclassify-source="doc"
+        data-ezclassify-scope="authority" data-ezclassify-format="authority/block"></div>
+    <div id="declared" data-ezclassify-controller="banner" data-ezclassify-source="doc"></div>
+    <div id="computed" data-ezclassify-controller="banner" data-ezclassify-aggregate="doc"></div>
+</form>`;
+
+/** Every step a guided whole of the CAPCO demo walks once a level is chosen. */
+const STEPS = [
+    'classification',
+    'owner_producer',
+    'sci_controls',
+    'dissemination',
+    'authority_type',
+    'declass_type',
+    'source_list',
+];
+
+let ui: EzClassifyUI | undefined;
+afterEach(() => {
+    ui?.destroy();
+    ui = undefined;
+    document.body.innerHTML = '';
+    vi.restoreAllMocks();
+});
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Let debounces run out, then wait for the runtime to stop being asked. */
+async function settle() {
+    await wait(450);
+    await demoRuntimeSettled();
+    await wait(60);
+    await demoRuntimeSettled();
+}
+
+async function mount(contextId: string) {
+    Element.prototype.scrollIntoView = vi.fn();
+    const client = await connectDemoContext({ contextId });
+    document.body.innerHTML = FORM;
+    const root = document.querySelector<HTMLElement>('#root')!;
+    const ready = new Promise<void>((resolve) =>
+        root.addEventListener('ezclassify:ready', () => resolve(), {
+            once: true,
+        }),
+    );
+    ui = new EzClassifyUI(asContext(client), { root });
+    await ready;
+    await settle();
+    const q = <T extends HTMLElement>(id: string) =>
+        root.querySelector<T>(`#${id}`)!;
+    const flow = root.querySelector<HTMLElement>(
+        '[data-ezclassify-mount="decisionflow"]',
+    )!;
+    return {
+        ui,
+        root,
+        flow,
+        doc: q<HTMLInputElement>('doc'),
+        level: q<HTMLInputElement>('guided-level'),
+        block: q<HTMLTextAreaElement>('guided-block'),
+        header: q<HTMLInputElement>('header'),
+        record: q<HTMLTextAreaElement>('record'),
+        fields: q<HTMLElement>('fields'),
+        guided: q<HTMLElement>('guided'),
+        declared: q<HTMLElement>('declared'),
+        computed: q<HTMLElement>('computed'),
+        title: q<HTMLInputElement>('title'),
+        summary: q<HTMLTextAreaElement>('summary'),
+    };
+}
+
+type Form = Awaited<ReturnType<typeof mount>>;
+
+const steps = (flow: HTMLElement) =>
+    Array.from(
+        flow.querySelectorAll<HTMLElement>('.ez-decision-flow__step-dot'),
+    ).map((dot) => dot.dataset.categoryId);
+
+/** Open the flow, go to a step by its dot and press one of its options. */
+async function choose(flow: HTMLElement, category: string, concept: string) {
+    flow.querySelector<HTMLElement>('.ez-decision-flow')!.click();
+    await settle();
+    flow.querySelector<HTMLElement>(
+        `.ez-decision-flow__step-dot[data-category-id="${category}"]`,
+    )!.click();
+    await settle();
+    flow.querySelector<HTMLElement>(
+        `.ez-decision-flow__option[data-concept-id="${concept}"]`,
+    )!.click();
+    await settle();
+}
+
+/** Type a field's text the way an author does. */
+async function type(
+    field: HTMLInputElement | HTMLTextAreaElement,
+    text: string,
+) {
+    field.value = text;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    await settle();
+}
+
+/** Press outside the flow, which puts it at rest and says what is missing. */
+async function rest() {
+    document.body.click();
+    await settle();
+}
+
+/** What each scope's line of the flow says is wrong with it, by scope name. */
+function findings(flow: HTMLElement): Record<string, string> {
+    return Object.fromEntries(
+        Array.from(flow.querySelectorAll('.ez-decision-flow__scope')).map(
+            (scope) => [
+                scope.querySelector('.ez-decision-flow__scope-name')
+                    ?.textContent ?? '',
+                scope.querySelector('.ez-decision-flow__problems')
+                    ?.textContent ?? '',
+            ],
+        ),
+    );
+}
+
+/** Write a marking field's value the way an author does, and leave it. */
+async function commit(native: HTMLElement, text: string) {
+    const editor = native
+        .closest('[id$="-wrap"]')!
+        .querySelector<HTMLTextAreaElement>('textarea.marking-field-host')!;
+    editor.focus();
+    editor.value = text;
+    editor.setSelectionRange(text.length, text.length);
+    editor.dispatchEvent(new Event('input', { bubbles: true }));
+    await wait(60);
+    editor.blur();
+    editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    await settle();
+}
+
+/** Everything the form holds and shows of the whole. */
+function snapshot(form: Form) {
+    return {
+        doc: form.doc.value,
+        level: form.level.value,
+        block: form.block.value,
+        declared: form.declared.textContent,
+        steps: steps(form.flow),
+        facts: form.ui.store
+            .get('doc')
+            .assertions.map((a) => a.conceptId)
+            .sort(),
+    };
+}
+
+/** Switch between the fields and the guided flow, as the form's toggle does. */
+async function toggle(form: Form, times: number) {
+    for (let i = 0; i < times; i++) {
+        form.fields.hidden = !form.fields.hidden;
+        form.guided.hidden = !form.guided.hidden;
+        await settle();
+    }
+}
+
+// Each step waits out the form's debounces against the runtime.
+describe(
+    'a guided whole on a new record, from the demo runtime',
+    { timeout: 30_000 },
+    () => {
+        it.each(['capco-demo', 'capco-demo-dap'])(
+            'keeps the chosen level and walks every step of both scopes under %s',
+            async (contextId) => {
+                const form = await mount(contextId);
+                await choose(form.flow, 'classification', 'TOP_SECRET');
+                expect(form.doc.value).toBe('TOP SECRET');
+                expect(form.level.value).toBe('TOP SECRET');
+                expect(steps(form.flow)).toEqual(STEPS);
+            },
+        );
+
+        it('keeps the level when the next choice still leaves the whole owing a release choice', async () => {
+            const form = await mount('capco-demo-dap');
+            await choose(form.flow, 'classification', 'TOP_SECRET');
+            await choose(form.flow, 'sci_controls', 'SI');
+            expect(form.doc.value).toBe('TOP SECRET//SI');
+            expect(form.level.value).toBe('TOP SECRET//SI');
+            expect(steps(form.flow)).toEqual(STEPS);
+        });
+
+        it('says what the whole owes on the line of the scope that writes it', async () => {
+            const form = await mount('capco-demo-dap');
+            await choose(form.flow, 'classification', 'TOP_SECRET');
+            await rest();
+            // The release choice the level owes is said by naming its step, under
+            // the level; what the document requires of the block, under the block.
+            expect(findings(form.flow)).toEqual({
+                'Classification Marking': 'Missing: Dissemination Control',
+                'Classification Authority Block':
+                    'Missing: Classification Authority Type, Declassification Instruction TypeClassified By is required.',
+            });
+
+            await choose(form.flow, 'dissemination', 'NOFORN');
+            await rest();
+            expect(form.doc.value).toBe('TOP SECRET//NOFORN');
+            expect(findings(form.flow)['Classification Marking']).toBe('');
+            // Paid, the marking opens a step the engine held back until then.
+            expect(steps(form.flow)).toEqual([
+                ...STEPS.slice(0, 3),
+                'aem',
+                ...STEPS.slice(3),
+            ]);
+        });
+
+        it('loses nothing switching between fields and the guided flow, half filled', async () => {
+            const form = await mount('capco-demo-dap');
+            await choose(form.flow, 'classification', 'TOP_SECRET');
+            const before = snapshot(form);
+            await toggle(form, 5);
+            expect(snapshot(form)).toEqual(before);
+            expect(before.doc).toBe('TOP SECRET');
+        });
+
+        it('loses nothing switching between fields and the guided flow, complete', async () => {
+            const form = await mount('capco-demo-dap');
+            form.fields.hidden = false;
+            form.guided.hidden = true;
+            await commit(form.header, 'TOP SECRET//NOFORN');
+            await commit(form.record, BLOCK);
+            form.fields.hidden = true;
+            form.guided.hidden = false;
+            await settle();
+            const before = snapshot(form);
+            expect(before.doc).toBe('TOP SECRET//NOFORN');
+            expect(before.block).toBe(BLOCK);
+            await toggle(form, 5);
+            expect(snapshot(form)).toEqual(before);
+        });
+
+        it.each([
+            ['capco-demo-dap', 'TOP_SECRET', 'TOP SECRET'],
+            ['capco-demo-dap', 'SECRET', 'SECRET'],
+            ['capco-demo', 'TOP_SECRET', 'TOP SECRET'],
+            ['capco-demo', 'SECRET', 'SECRET'],
+        ])(
+            'under %s, keeps %s chosen after its portions were marked, and adopts nothing from them',
+            async (contextId, level, written) => {
+                const form = await mount(contextId);
+                await type(form.title, '(S//NF) Title');
+                await type(form.summary, '(S//NF) Summary');
+                expect(form.computed.textContent).toBe('SECRET//NOFORN');
+
+                await choose(form.flow, 'classification', level);
+                // The whole is what the author chose, not what its portions
+                // roll up to, and nothing proposes it in the author's place.
+                expect(form.doc.value).toBe(written);
+                expect(form.level.value).toBe(written);
+                expect(form.declared.textContent).toBe(written);
+                expect(form.computed.textContent).toBe('SECRET//NOFORN');
+                expect(steps(form.flow)).toEqual(STEPS);
+                await rest();
+                expect(findings(form.flow)['Classification Marking']).toContain(
+                    'The banner does not cover NOFORN',
+                );
+
+                await choose(form.flow, 'sci_controls', 'SI');
+                expect(form.doc.value).toBe(`${written}//SI`);
+                expect(steps(form.flow)).toEqual(STEPS);
+            },
+        );
+    },
+);

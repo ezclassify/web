@@ -668,6 +668,12 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * hold each. A publish names exactly these (see {@link requestOutput}).
      */
     private readonly outputRequests = new Map<string, Map<string, number>>();
+    /** Where a whole's part markings come from (see setDocumentParts). */
+    private documentPartsResolver?: (
+        wholeId: string,
+    ) => readonly string[] | undefined;
+    /** Whether each marking's last judgment was of a document. */
+    private readonly judgedAsDocument = new Map<string, boolean>();
     /** Last canonical correction delivered to each publishing view, by marking. */
     private readonly sourceReconciliations = new Map<
         unknown,
@@ -812,6 +818,37 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return () => {
             entry.listeners.delete(wrapped);
         };
+    }
+
+    /**
+     * Say where the markings of a whole's parts come from: the runtime knows
+     * which fields name a whole as theirs. A whole is judged as its document
+     * with them (see {@link partsFor}).
+     *
+     * @internal
+     */
+    setDocumentParts(
+        resolve: ((wholeId: string) => readonly string[] | undefined) | null,
+    ): void {
+        this.documentPartsResolver = resolve ?? undefined;
+    }
+
+    /**
+     * Fields that name whole `id` as theirs came or went. A committed whole
+     * judged as a document when it no longer is one, or on its own when it now
+     * is one, is judged again; any other change to its parts waits for its next
+     * commit.
+     *
+     * @internal
+     */
+    documentChanged(id: string): void {
+        if (this.destroyed || this.get(id) === EMPTY_EZCLASSIFY_STATE) return;
+        const judged = this.judgedAsDocument.get(id);
+        if (judged === undefined) return;
+        if (judged === (this.documentPartsResolver?.(id) !== undefined)) return;
+        void this.afterContextLoad(id, () => this.recompose(id)).catch(
+            () => undefined,
+        );
     }
 
     requestOutput(id: string, output: string): () => void {
@@ -1677,6 +1714,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 ...(scoped.length ? { assertions: scoped } : {}),
                 outputFormat: this.formatFor(id),
                 ...this.outputsFor(id),
+                ...this.partsFor(id),
                 ...(whole ? { context: whole } : {}),
                 signal: publish.signal,
             });
@@ -1735,6 +1773,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             engine.process(withoutTakenFromWhole(assertions), {
                 outputFormat: this.formatFor(id),
                 ...this.outputsFor(id),
+                ...this.partsFor(id),
                 ...(whole ? { context: whole } : {}),
                 signal: publish.signal,
             });
@@ -2325,6 +2364,18 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 bucket.engine.getSchemeMeta().defaultPartRenderFormat ?? null;
         }
         return bucket.partFormat ?? bucket.format;
+    }
+
+    /**
+     * The `parts` option for a publish to `id`: the markings of its document's
+     * parts when it is a whole that part fields name, blank ones as an empty
+     * list, so the engine judges what the document requires of it. Nothing for
+     * a marking that is no document's whole, which is judged on its own.
+     */
+    private partsFor(id: string): { parts?: string[] } {
+        const parts = this.documentPartsResolver?.(id);
+        this.judgedAsDocument.set(id, parts !== undefined);
+        return parts ? { parts: [...parts] } : {};
     }
 
     /**

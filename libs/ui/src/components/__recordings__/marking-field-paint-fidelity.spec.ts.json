@@ -111,6 +111,7 @@
                 "defaultRenderFormat": "banner",
                 "description": "MarkingField prefixed-category fixture test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "mf-prefixed",
                 "name": "MarkingField prefixed-category fixture",
                 "referenceSurfaceLabel": {
@@ -1456,6 +1457,7 @@
                 "defaultRenderFormat": "banner",
                 "description": "MarkingField tiered-category fixture test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "mf-tiered",
                 "name": "MarkingField tiered-category fixture",
                 "referenceSurfaceLabel": {

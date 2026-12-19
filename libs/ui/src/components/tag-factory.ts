@@ -75,7 +75,7 @@ export function createTag(opts: {
     if (opts.categoryName) tag.dataset.categoryName = opts.categoryName;
     // A real pill: filled background in the category color, with the caller's
     // pre-resolved WCAG-contrast text color painted on top of it (getCategoryTextColor
-    // / a scheme color rule's `text`, chosen by the caller same as every other
+    // / the scheme's authored pair's `text`, chosen by the caller same as every other
     // chrome that paints a concept). When color coding is disabled, neither
     // property is set and `.proto-tag`'s CSS defaults (a neutral surface,
     // inherited text) apply instead.

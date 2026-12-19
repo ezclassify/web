@@ -28,6 +28,7 @@ import {
     type ProcessResult,
     type RecognitionResult,
     type RenderAssessment,
+    type ScanDocumentMarkings,
     type ValidateResult,
     type Warning,
 } from '@ezclassify/types';
@@ -117,6 +118,22 @@ export interface ComponentInstance {
      * assertion identity.
      */
     applyStoreState?(state: EzClassifyState): void;
+    /**
+     * Show a store result's findings without changing the value.
+     *
+     * @internal
+     */
+    applyStoreFindings?(state: EzClassifyState): void;
+    /**
+     * See {@link ReadOnlyComponentBase.showJudged}.
+     *
+     * @internal
+     */
+    showJudged?(
+        text: string,
+        judged: Pick<EzClassifyState, 'assertions' | 'errors' | 'displayColor'>,
+        facts?: readonly Assertion[],
+    ): void;
     /** See {@link ReadOnlyComponentBase.refreshFacetRefusal}. */
     refreshFacetRefusal?(): void;
     /**
@@ -140,6 +157,13 @@ export interface ComponentInstance {
      * way a whole field does when its parts change (see `refreshParts`).
      */
     refreshWhole?(): void;
+    /**
+     * The markings the document holds outside this field's text changed (see
+     * `ComponentOptions.resolveDocumentMarkings`). A marked text field scans
+     * its text again, through its usual debounce, when they differ from the
+     * ones its last scan carried; otherwise it does nothing.
+     */
+    refreshDocumentMarkings?(): void;
     /**
      * The marking an uncommitted draft reads to, or null when there is no draft
      * or it does not read completely. The runtime keeps it in the field's
@@ -236,6 +260,22 @@ export interface ComponentInstance {
 }
 
 /** Options accepted by component operations. */
+/**
+ * Findings of the store's judgment of a whole that a field shows with its own
+ * (see `ComponentOptions.resolveWholeFindings`).
+ */
+/** A judgment's findings, of a read or of the store's state. */
+interface Findings {
+    errors: ValidationError[];
+    valid: boolean;
+    proposedFixes?: ProcessResult['proposedFixes'];
+}
+
+export interface WholeFindings {
+    errors: ValidationError[];
+    proposedFixes: NonNullable<ProcessResult['proposedFixes']>;
+}
+
 export interface ComponentOptions {
     formatId?: string;
     /**
@@ -384,13 +424,31 @@ export interface ComponentOptions {
     resolveContext?: () => ProcessingContext | undefined;
     /**
      * Returns, at call time, the current markings of the parts this field's
-     * whole marking has to cover. Set by the runtime for a field bound to a
-     * whole that other fields name with `data-ezclassify-part-of`. Each process
-     * call then carries them as `parts`, so the engine judges the whole against
-     * them and every fix it proposes lands no lower than the parts need. Blank
-     * markings are left out; none at all sends no `parts`.
+     * whole marking has to cover, or `undefined` while no field names the whole
+     * with `data-ezclassify-part-of`. Set by the runtime for a field bound to a
+     * whole. Each process call then carries them as `parts`, so the engine
+     * judges the whole against them and every fix it proposes lands no lower
+     * than the parts need. Blank markings are left out. A whole with part
+     * fields that are all still blank is a document with no parts yet and sends
+     * `parts: []`; a whole with no part fields is a marking on its own and
+     * sends no `parts`.
      */
-    resolveParts?: () => readonly string[];
+    resolveParts?: () => readonly string[] | undefined;
+    /**
+     * Returns, at call time, the markings the document holds outside this
+     * field's text: the committed value of the whole the field's parts belong
+     * to, and the part markings of the other fields placed in that whole. Set
+     * by the runtime for a marked text field placed in a whole, under a scheme
+     * with parts. Each scan of the field's text carries them as `document`, so
+     * the engine judges whether the text needs part markings for the whole
+     * document, not for the field alone.
+     *
+     * @param own - The field's own container; part markings inside it are the
+     *   field's own and are left out
+     */
+    resolveDocumentMarkings?: (
+        own: HTMLElement,
+    ) => ScanDocumentMarkings | undefined;
     /**
      * Returns, at call time, what the rest of the marking this facet belongs to
      * holds: the assertions of every category but the facet's own. Set by the
@@ -400,8 +458,47 @@ export interface ComponentOptions {
      * category on its own.
      */
     resolveFacetSiblings?: () => readonly Assertion[];
-    /** Other surfaces needed to judge this whole while editing one view. */
-    resolveOtherScopes?: (own: readonly Assertion[]) => readonly Assertion[];
+    /**
+     * Returns, at call time, the findings of the store's judgment of the whole
+     * this field writes part of that the field's own call cannot judge, with
+     * the fixes that change them. Set by the runtime for a field bound to a
+     * whole. The field's call states its own scope and the engine judges it on
+     * what it states, so what the document requires of a category the call does
+     * not state is judged on the whole. The field shows them with its own
+     * findings. Undefined when there are none to add, including while the field
+     * holds a value other than the one the store judged.
+     *
+     * @param own - The facts the field's read settled on
+     */
+    resolveWholeFindings?: (
+        own: readonly Assertion[],
+    ) => WholeFindings | undefined;
+    /**
+     * Whether this field writes a category. Set by the runtime for a field of a
+     * whole that holds scopes other than the scheme's default scope, and not
+     * that scope. Findings about the other scopes, and those that name no
+     * category or concept of any scope, belong to the field that writes the
+     * default scope: this field shows only the findings about the categories it
+     * writes, and the words in its own text the engine could not read.
+     */
+    writesCategory?: (categoryId: string) => boolean;
+    /**
+     * Whether another field of this whole writes a category, and so shows the
+     * findings about it. Set by the runtime for the field that writes a whole's
+     * default scope. That field shows every finding of the whole but these, and
+     * the fixes that change only these categories, which the field that writes
+     * them shows (see `writesCategory`).
+     */
+    shownElsewhere?: (categoryId: string) => boolean;
+    /**
+     * The scope this field's calls state when it lists none. Set by the runtime
+     * for the field that writes a whole's default scope: while another field
+     * writes the whole's other scopes, it answers the default scope, so the
+     * engine judges this field's text as that scope alone and proves its fixes
+     * on it. What the document requires of the other scopes comes from the
+     * store's judgment of the whole (see `resolveWholeFindings`).
+     */
+    resolveSurface?: () => string | undefined;
     /**
      * Host-fed Favorites in the branding button's tabbed tools. The tab is
      * available when this provider or scoped scheme presets are present.
@@ -474,7 +571,7 @@ export abstract class ReadOnlyComponentBase
      */
     protected displayColor?: ConceptColor;
     private _resolveContext?: () => ProcessingContext | undefined;
-    private _resolveParts?: () => readonly string[];
+    private _resolveParts?: () => readonly string[] | undefined;
     /** Why the held marking cannot be submitted, independent of an open draft. */
     protected valueValidationMessage = '';
     /**
@@ -856,6 +953,34 @@ export abstract class ReadOnlyComponentBase
         ++this.valueReadSeq;
     }
 
+    /**
+     * Show a marking the store has already judged: `text` as this view writes
+     * it, with the store's judgment of the whole marking. Nothing is read
+     * again. A view of part of a marking (one scope of it) shows the whole's
+     * judgment: read on its own, the part would be judged as if it were the
+     * whole marking, and found to lack what the rest of the marking holds.
+     *
+     * @param text - The view's text for the marking, empty for none
+     * @param judged - The store's state of the marking
+     * @param facts - The facts the view shows; all of the marking's by default
+     */
+    showJudged(
+        text: string,
+        judged: Pick<EzClassifyState, 'assertions' | 'errors' | 'displayColor'>,
+        facts: readonly Assertion[] = judged.assertions,
+    ): void {
+        ++this.valueReadSeq;
+        const replacesValue = text !== this._lastRendered;
+        this.failedRead = null;
+        this.assertions = text ? this.heldFacts(facts) : [];
+        this._lastRendered = text;
+        this.noteReading({});
+        this.displayColor = text ? judged.displayColor : undefined;
+        this.recordAppliedFixes([], replacesValue);
+        this.updateValidationErrors(text ? judged.errors : []);
+        this.onAssertionsChanged();
+    }
+
     async setValue(value: string): Promise<void> {
         const seq = ++this.valueReadSeq;
         // Preserve explanations for an echo of the corrected value, but never
@@ -948,13 +1073,22 @@ export abstract class ReadOnlyComponentBase
         options?: ProcessOptions,
         includeParts = true,
     ) {
+        const surface = this.statedSurface();
         return this.processInput(
             input,
-            this.options.scope
-                ? { ...options, surface: this.options.scope }
-                : options,
+            surface ? { ...options, surface } : options,
             includeParts,
         );
+    }
+
+    /**
+     * The scope this field's calls state as their surface: the one it lists,
+     * else the one the runtime resolves for it (see
+     * `ComponentOptions.resolveSurface`), else none, and the field states the
+     * whole marking.
+     */
+    private statedSurface(): string | undefined {
+        return this.options.scope ?? this.options.resolveSurface?.();
     }
 
     /** Prove a complete marking in the engine's automatic whole output. */
@@ -970,43 +1104,121 @@ export abstract class ReadOnlyComponentBase
         options?: ProcessOptions,
         includeParts = true,
     ) {
-        // Values taken from a whole are never sent back: the engine takes
-        // them again from the whole this call supplies.
-        const own =
-            typeof input === 'string' ? (options?.assertions ?? []) : input;
-        const extra = this.options.resolveOtherScopes?.(own);
-        const stated = withStatedAssertions(
-            typeof input === 'string' && extra?.length
-                ? { ...options, assertions: [...own, ...extra] }
-                : options,
-        );
+        const stated = withStatedAssertions(options);
         const withParts = includeParts
             ? partsOption(this._resolveParts, stated)
             : stated;
+        // Values taken from a whole are never sent back: the engine takes
+        // them again from the whole this call supplies.
         const read =
-            typeof input === 'string'
-                ? input
-                : withoutTakenFromWhole(
-                      extra?.length ? [...input, ...extra] : input,
-                  );
+            typeof input === 'string' ? input : withoutTakenFromWhole(input);
         const result = this.engine.process(read, withParts);
-        if (!extra?.length || !withParts?.parts?.length) return result;
-        // A single surface cannot prove a correction that must retain other
-        // surfaces. Ask the engine to prove it in its complete whole output.
-        return Promise.resolve(result).then(async (field) => {
-            if (
-                !field.errors.length ||
-                field.proposedFixes?.length ||
-                (field.recognition && field.recognition.status !== 'complete')
-            )
-                return field;
-            const whole = await this.engine.process('', {
-                assertions: field.assertions,
-                context: withParts.context,
-                parts: withParts.parts,
-            });
-            return { ...field, proposedFixes: whole.proposedFixes };
-        });
+        return result instanceof Promise
+            ? result.then((field) => this.ownFindings(field))
+            : this.ownFindings(result);
+    }
+
+    /**
+     * A judgment of this field's value as the field shows it: the findings that
+     * are this field's (see {@link findingsWrittenHere}), with those of the
+     * whole the field's own call cannot judge (see
+     * `ComponentOptions.resolveWholeFindings`).
+     */
+    private ownFindings<T extends ProcessResult | ValidateResult>(
+        result: T,
+    ): T {
+        const shown = this.findingsWrittenHere(result);
+        const whole = this.options.resolveWholeFindings?.(shown.assertions);
+        if (!whole?.errors.length) return shown;
+        const sign = (error: ValidationError) =>
+            `${error.constraintId}\u0000${error.categoryId ?? ''}\u0000${error.message}`;
+        const seen = new Set(shown.errors.map(sign));
+        const added = whole.errors.filter((error) => !seen.has(sign(error)));
+        if (!added.length) return shown;
+        const fixes =
+            'proposedFixes' in shown ? shown.proposedFixes : undefined;
+        const known = new Set((fixes ?? []).map((fix) => JSON.stringify(fix)));
+        return {
+            ...shown,
+            errors: [...shown.errors, ...added],
+            valid: false,
+            ...(fixes && {
+                proposedFixes: [
+                    ...fixes,
+                    ...whole.proposedFixes.filter(
+                        (fix) => !known.has(JSON.stringify(fix)),
+                    ),
+                ],
+            }),
+        };
+    }
+
+    /**
+     * The findings of a judgment that this field shows: those about the
+     * categories it writes (see `ComponentOptions.writesCategory`), and the
+     * fixes that change one of them, or for the field that writes the default
+     * scope every finding but those another field shows (see
+     * `ComponentOptions.shownElsewhere`). A finding names its category, or
+     * failing that the concepts it is about; one that names neither is the
+     * whole's, unless it is a word of this field's own text the engine could
+     * not read. The marking is valid for this field when no finding is left.
+     */
+    protected findingsWrittenHere<T extends Findings>(result: T): T {
+        const writes = this.options.writesCategory;
+        if (!writes) return this.findingsLeftHere(result);
+        if (result.errors.length === 0) return result;
+        const conceptWritten = (id: string) =>
+            this.scheme.concepts
+                .find((concept) => concept.id === id)
+                ?.categories.some(writes) ?? false;
+        const errors = result.errors.filter((error) =>
+            error.categoryId !== undefined
+                ? writes(error.categoryId)
+                : error.affectedConcepts?.length
+                  ? error.affectedConcepts.some(conceptWritten)
+                  : error.constraintId === '_unmatched_token',
+        );
+        if (errors.length === result.errors.length) return result;
+        const fixes =
+            'proposedFixes' in result ? result.proposedFixes : undefined;
+        const proposedFixes = fixes?.filter((fix) =>
+            [...fix.adds, ...fix.removes].some((ref) => writes(ref.categoryId)),
+        );
+        return {
+            ...result,
+            errors,
+            valid: errors.length === 0,
+            ...(proposedFixes && { proposedFixes }),
+        };
+    }
+
+    /**
+     * A judgment of the whole marking without the findings another field of the
+     * whole shows (see `ComponentOptions.shownElsewhere`), and without the
+     * fixes that change only the categories that field writes.
+     */
+    private findingsLeftHere<T extends Findings>(result: T): T {
+        const elsewhere = this.options.shownElsewhere;
+        if (!elsewhere || !result.errors?.length) return result;
+        const errors = result.errors.filter(
+            (error) =>
+                error.categoryId === undefined || !elsewhere(error.categoryId),
+        );
+        if (errors.length === result.errors.length) return result;
+        const fixes =
+            'proposedFixes' in result ? result.proposedFixes : undefined;
+        const proposedFixes = fixes?.filter(
+            (fix) =>
+                ![...fix.adds, ...fix.removes].every((ref) =>
+                    elsewhere(ref.categoryId),
+                ),
+        );
+        return {
+            ...result,
+            errors,
+            valid: errors.length === 0,
+            ...(proposedFixes && { proposedFixes }),
+        };
     }
 
     /**
@@ -1015,13 +1227,15 @@ export abstract class ReadOnlyComponentBase
      * paths.
      */
     protected callValidate(input: string, options?: ValidateOptions) {
+        const surface = this.statedSurface();
         const withParts = partsOption(
             this._resolveParts,
-            this.options.scope
-                ? { ...options, surface: this.options.scope }
-                : options,
+            surface ? { ...options, surface } : options,
         );
-        return this.engine.validate(input, withParts);
+        const result = this.engine.validate(input, withParts);
+        return result instanceof Promise
+            ? result.then((read) => this.ownFindings(read))
+            : this.ownFindings(result);
     }
 
     /**
@@ -1065,7 +1279,7 @@ export abstract class ReadOnlyComponentBase
 
     /** Whether the parts this field covers have any marking right now. */
     protected get partsMarked(): boolean {
-        return (this._resolveParts?.() ?? []).some((part) => part.trim());
+        return (documentParts(this._resolveParts)?.length ?? 0) > 0;
     }
 
     /** Engine.render in the given format. */
@@ -1562,18 +1776,33 @@ function fixPathsOf(result: ValidateResult | ProcessResult): readonly Fix[] {
 }
 
 /**
+ * The marked parts of a document, or `undefined` when there is no document: the
+ * resolver is missing or answers that the whole has no part fields. Blank parts
+ * are left out, so a document whose parts are all blank has `[]`.
+ *
+ * @param resolveParts - The field's part resolver, if it is a whole
+ */
+export function documentParts(
+    resolveParts: (() => readonly string[] | undefined) | undefined,
+): string[] | undefined {
+    return resolveParts?.()?.filter((part) => part.trim());
+}
+
+/**
  * `options` with the parts a whole must cover added as `parts`, or `options`
- * unchanged when there are none (no resolver, or every part blank).
+ * unchanged when the whole is not a document (see `documentParts`). A document
+ * whose parts are all blank sends `parts: []`, so the engine judges the whole
+ * as a document with no parts yet rather than as a marking on its own.
  *
  * @param resolveParts - The field's part resolver, if it is a whole
  * @param options - The process or validate options the call would send anyway
  */
 export function partsOption<T extends object>(
-    resolveParts: (() => readonly string[]) | undefined,
+    resolveParts: (() => readonly string[] | undefined) | undefined,
     options: T | undefined,
 ): T | (T & { parts: string[] }) | undefined {
-    const parts = (resolveParts?.() ?? []).filter((part) => part.trim());
-    if (parts.length === 0) return options;
+    const parts = documentParts(resolveParts);
+    if (!parts) return options;
     return { ...(options ?? ({} as T)), parts };
 }
 

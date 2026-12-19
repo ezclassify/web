@@ -12,6 +12,13 @@ export function suggestionDepth(row: Suggestion): number | undefined {
 const keyOf = (row: { conceptId: string; categoryId: string }) =>
     JSON.stringify([row.conceptId, row.categoryId]);
 
+/** The key a catalog's live offerings are held under: the facts, unordered. */
+export function liveKeyOf(live: readonly Assertion[]): string {
+    return JSON.stringify(
+        live.map((a) => [a.conceptId, a.categoryId, a.value]).sort(),
+    );
+}
+
 /**
  * The picker catalog shared by text composers and immediate concept pickers.
  * Loading is explicit: constructing, invalidating, and reading it never query
@@ -95,9 +102,7 @@ export class SuggestionCatalog {
      */
     async refresh(live: readonly Assertion[]): Promise<void> {
         if (this.disposed) return;
-        const key = JSON.stringify(
-            live.map((a) => [a.conceptId, a.categoryId, a.value]).sort(),
-        );
+        const key = liveKeyOf(live);
         if (key === this.liveKey) {
             await this.livePending;
             return;

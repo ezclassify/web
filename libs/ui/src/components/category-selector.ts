@@ -29,7 +29,10 @@ import type {
     ValidationError,
     Warning,
 } from '@ezclassify/types';
-import type { ComponentEngineSource } from './component-base-readonly';
+import {
+    documentParts,
+    type ComponentEngineSource,
+} from './component-base-readonly';
 import { fieldSurfaces, ownedElsewhere } from './composer/composer-port';
 import { categoriesByScope, scopeLabel } from '../scopes';
 import {
@@ -124,7 +127,7 @@ export class CategorySelector extends ComponentBase {
             this.assertions,
             this.options.resolveFacetSiblings?.() ?? [],
             this.getProcessingContext(),
-            (this.options.resolveParts?.() ?? []).filter((part) => part.trim()),
+            documentParts(this.options.resolveParts) ?? null,
         ]);
     }
 

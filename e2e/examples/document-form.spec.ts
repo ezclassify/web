@@ -580,8 +580,10 @@ for (const viewport of [
             await expect(page.locator('input[name="title"]')).toHaveValue(
                 '(PUBLIC) District report card',
             );
+            // A marking the author typed is kept as written: only an explicit
+            // marking edit rewrites the body's source.
             await expect(page.locator('textarea[name="body"]')).toHaveValue(
-                '(C) Planning notes.\n(PUBLIC) Published background.',
+                '(CONFIDENTIAL) Planning notes.\n(PUBLIC) Published background.',
             );
             await expect(page.locator('[data-ezclassify-invalid]')).toHaveCount(
                 0,

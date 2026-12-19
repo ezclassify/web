@@ -871,6 +871,7 @@ async function runPartitionCoverage(
         scheme: BucketScheme;
         parentRendered: string;
         parentFacts?: Assertion[];
+        parentVerdict?: boolean;
         childEls: HTMLElement[];
         childRendereds: string[];
     };
@@ -893,6 +894,10 @@ async function runPartitionCoverage(
             scheme,
             parentRendered,
             parentFacts: ctx.committedWholeFacts?.(parentEl, parentRendered),
+            parentVerdict: ctx.committedWholeVerdict?.(
+                parentEl,
+                parentRendered,
+            ),
             childEls,
             childRendereds: childEls.map(
                 (el) => getElementRendered(ctx, el).rendered,
@@ -911,6 +916,12 @@ async function runPartitionCoverage(
         buckets.map(async (bucket) => {
             if (!bucket.parentRendered || bucket.parentFacts?.length) {
                 parentValid.set(bucket.parentEl, true);
+                return;
+            }
+            // The store has judged this whole as committed: its text read
+            // alone may not be all of it (another scope can hold the rest).
+            if (bucket.parentVerdict !== undefined) {
+                parentValid.set(bucket.parentEl, bucket.parentVerdict);
                 return;
             }
             try {

@@ -7,6 +7,9 @@ export const defaultLocale = {
     'mark.warningLabel': 'Marking has a warning: {messages} Activate to edit.',
     'mark.scanIncomplete':
         'The scan did not read the whole text, so some markings were not checked.',
+    // {part} is the scheme's own word for a part, or "part" when it names none.
+    'mark.unmarked': 'This text has no {part} marking.',
+    'mark.unmarkedField': 'Some of this text has no {part} marking.',
     'mark.added': 'Added {value} to {category}.',
     'mark.removed': 'Removed {value} from {category}.',
     'mark.replaced': 'Replaced {old} with {new} in {category}.',
@@ -56,10 +59,9 @@ export const defaultLocale = {
     'guide.contributing': 'Contributing to marking:',
     'guide.pasteLabel': 'Paste or type your text',
     'guide.analyzeButton': 'Analyze Text',
-    'guide.searchLabel': 'Search rules by keyword',
-    'guide.searchPlaceholder': 'Type keywords to filter rules\u2026',
-    'guide.searchHint':
-        'Type keywords to filter matching rules. Check all that apply.',
+    'guide.searchLabel': 'Search rules',
+    'guide.searchPlaceholder': 'Type to filter rules\u2026',
+    'guide.searchHint': 'Type to filter the rules. Check all that apply.',
     'guide.selectLegend': 'Select all rules that apply',
     'guide.compoundRules': 'Compound Rules',
     'guide.nominatedBadge': 'Nominated',

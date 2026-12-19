@@ -351,6 +351,7 @@
                 "defaultRenderFormat": "default",
                 "description": "TagInput Favorites Test test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ti-fav-test",
                 "name": "TagInput Favorites Test",
                 "referenceSurfaceLabel": {
@@ -3035,6 +3036,7 @@
                 "defaultRenderFormat": "default",
                 "description": "TagInput Test test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ti-test",
                 "name": "TagInput Test",
                 "referenceSurfaceLabel": {

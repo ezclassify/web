@@ -113,6 +113,19 @@
     text-decoration-skip-ink: none;
 }
 
+/* Text no part marking governs, where the scheme requires one: the same
+   fill and wavy underline as an invalid mark. The report under the field says
+   what is wrong and offers the fix. */
+.marked-input-unmarked {
+    background: color-mix(
+        in srgb,
+        var(--ez-color-error, #b91c1c) 12%,
+        transparent
+    );
+    text-decoration: underline wavy var(--ez-color-error, #b91c1c);
+    text-decoration-skip-ink: none;
+}
+
 /* A warning leaves the mark valid: a dotted underline in the warning color. */
 .marked-input-chip--warning {
     text-decoration: underline dotted var(--ez-color-warning, #f59e0b);

@@ -510,6 +510,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -1292,64 +1293,8 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "20c9511ebdbb04ac6157992efc75314c6d9d7193d0674c5e779279cb5ab5c432": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
                 }
             },
             "headers": {
@@ -1655,7 +1600,7 @@
                                     },
                                     {
                                         "constraintId": "_unmatched_token",
-                                        "message": "A separator is missing between two terms."
+                                        "message": "Missing separators between terms."
                                     }
                                 ],
                                 "inputWasValid": false,
@@ -1682,6 +1627,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2209,7 +2155,7 @@
                         },
                         {
                             "constraintId": "_unmatched_token",
-                            "message": "A separator is missing between two terms."
+                            "message": "Missing separators between terms."
                         }
                     ],
                     "inputWasValid": false,
@@ -2376,15 +2322,6 @@
             },
             "method": "POST",
             "statusCode": 200
-        },
-        "35f80ccfecdcdca72bd2e6e88c590265db0a2ed1d6bc7940748ac2567a350694": {
-            "body": { "code": "INVALID_INPUT", "error": "invalid_input" },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 400
         },
         "368d14a27dd0889d1da797230b06c655e634b6cb37c076172092978909d9171d": {
             "body": {
@@ -2686,6 +2623,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2900,6 +2838,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -4359,6 +4298,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -4546,6 +4486,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -5707,6 +5648,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "composer-contract",
                 "name": "Composer Contract",
                 "referenceSurfaceLabel": {
@@ -6505,6 +6447,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -6597,6 +6540,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -7067,6 +7011,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -7186,7 +7131,7 @@
                         },
                         {
                             "constraintId": "_unmatched_token",
-                            "message": "A separator is missing between two terms."
+                            "message": "Missing separators between terms."
                         }
                     ],
                     "inputWasValid": false,
@@ -7198,7 +7143,7 @@
                                 { "categoryId": "caveat", "conceptId": "NF" }
                             ],
                             "keeps": [],
-                            "message": "Replace \"SECRETNOFORN\" with \"SECRET//NOFORN\".",
+                            "message": "Write the marking as \"SECRET//NOFORN\".",
                             "removes": [],
                             "rendered": "SECRET//NOFORN"
                         }
@@ -8637,7 +8582,7 @@
                         },
                         {
                             "constraintId": "_unmatched_token",
-                            "message": "A separator is missing between two terms."
+                            "message": "Missing separators between terms."
                         }
                     ],
                     "inputWasValid": false,
@@ -8921,6 +8866,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -9395,6 +9341,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -10183,6 +10130,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -10710,6 +10658,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },

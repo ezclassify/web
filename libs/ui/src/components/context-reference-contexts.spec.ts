@@ -48,8 +48,8 @@ function crosswalk(id: string, name: string): ContextCrosswalkDescriptor {
         mappings: [
             {
                 id: `${id}-m1`,
-                source: { categoryId: 'level', conceptId: 'open' },
-                targets: [{ categoryId: 'tier', conceptId: 'public' }],
+                source: 'Level: Open',
+                targets: ['Tier: Public'],
                 disposition: 'carry',
                 reason: 'Same audience.',
             },

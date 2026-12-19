@@ -352,6 +352,7 @@
                     { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "stated-fix-test",
                 "name": "Stated Fix Test",
                 "referenceSurfaceLabel": {

@@ -2,7 +2,7 @@
  * Guidebook Component
  *
  * A browsable reference panel that displays all rules from one or more loaded
- * guides, grouped by category. For each rule it shows the name, keywords,
+ * guides, grouped by category. For each rule it shows the name, matcher labels,
  * outcome, and rationale. Compound rules show their activation conditions and
  * which rules they override. Each guide leads with its document's overall
  * marking when it carries one.
@@ -55,8 +55,8 @@ import {
 export interface GuidebookOptions extends ComponentOptions {
     /** If true, all category groups start expanded (default: false). */
     expandAll?: boolean;
-    /** Show keyword tags per rule (default: true). */
-    showKeywords?: boolean;
+    /** Show each rule's matcher labels as tags (default: true). */
+    showMatcherLabels?: boolean;
     /** Show outcome per rule (default: true). */
     showOutcomes?: boolean;
     /** Show rationale text (default: true). */
@@ -92,8 +92,8 @@ type GuideEngineHandle = {
 };
 
 /**
- * Browsable reference panel showing all guide rules with keywords, outcomes,
- * and conditions.
+ * Browsable reference panel showing all guide rules with matcher labels,
+ * outcomes, and conditions.
  */
 export class Guidebook extends ReadOnlyComponentBase {
     /**
@@ -503,7 +503,7 @@ export class Guidebook extends ReadOnlyComponentBase {
      */
     private renderRuleItem(rule: GuideRuleView): HTMLElement {
         const opts = this.options as GuidebookOptions;
-        const showKeywords = opts.showKeywords !== false;
+        const showMatcherLabels = opts.showMatcherLabels !== false;
         const showOutcomes = opts.showOutcomes !== false;
         const showRationale = opts.showRationale !== false;
         const showConditions = opts.showConditions !== false;
@@ -549,21 +549,12 @@ export class Guidebook extends ReadOnlyComponentBase {
             el.appendChild(desc);
         }
 
-        if (
-            showKeywords &&
-            (rule.keywords.length > 0 || rule.matcherLabels.length > 0)
-        ) {
+        if (showMatcherLabels && rule.matcherLabels.length > 0) {
             const tags = document.createElement('div');
-            tags.className = `${ROOT_CLASS}__keywords`;
-            for (const kw of rule.keywords) {
-                const tag = document.createElement('span');
-                tag.className = `${ROOT_CLASS}__keyword ${ROOT_CLASS}__keyword--literal`;
-                tag.textContent = kw;
-                tags.appendChild(tag);
-            }
+            tags.className = `${ROOT_CLASS}__matchers`;
             for (const label of rule.matcherLabels) {
                 const tag = document.createElement('span');
-                tag.className = `${ROOT_CLASS}__keyword ${ROOT_CLASS}__keyword--matcher`;
+                tag.className = `${ROOT_CLASS}__matcher`;
                 tag.textContent = label;
                 tags.appendChild(tag);
             }
@@ -614,9 +605,9 @@ function combineVocabularies(views: GuideStructuralView[]): ResolvedVocabulary {
 
 /**
  * Case-insensitive substring filter over a single structural view. Matches rule
- * id, name, description, rationale, keywords, and resolved matcher labels. It
- * reads the view, which already resolved the matcher labels, so the component
- * never needs the raw Guide.
+ * id, name, description, rationale, and resolved matcher labels. It reads the
+ * view, which already resolved the matcher labels, so the component never needs
+ * the raw Guide.
  */
 function computeViewFilter(
     view: GuideStructuralView,
@@ -637,7 +628,6 @@ function computeViewFilter(
         if (r.name.toLowerCase().includes(q)) return true;
         if (r.description?.toLowerCase().includes(q)) return true;
         if (r.rationale?.toLowerCase().includes(q)) return true;
-        if (r.keywords.some((k) => k.toLowerCase().includes(q))) return true;
         if (r.matcherLabels.some((l) => l.toLowerCase().includes(q)))
             return true;
         return false;

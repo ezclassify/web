@@ -75,16 +75,21 @@ import { focusTextCaretNeighbor } from './text-caret-edge';
  * Which steps show is the engine's answer: a step shows while the engine offers
  * an option for it or it holds a choice. A choice that leaves a step with
  * nothing on offer clears that step's choices, so the marking never keeps a
- * fact for a path the author did not take.
+ * fact for a path the author did not take. While the marking owes a choice the
+ * engine names (a rule asks for one of some concepts and the marking holds none
+ * of them), the engine holds back every option that does not pay it, so its
+ * answer then closes no path: the steps on offer stay and nothing is cleared
+ * until the choice is made.
  */
 
 import { ComponentBase } from './component-base';
-import type {
-    ComponentEngineSource,
-    ComponentOptions,
+import {
+    documentParts,
+    type ComponentEngineSource,
+    type ComponentOptions,
 } from './component-base-readonly';
 import { createAnnouncer, announce } from './component-utils';
-import { SuggestionCatalog } from './composer/suggestion-catalog';
+import { SuggestionCatalog, liveKeyOf } from './composer/suggestion-catalog';
 import { statedAssertions } from './composer/composer-controller';
 import type { ComposerPort } from './composer/composer-controller';
 import type {
@@ -123,6 +128,7 @@ import {
 } from '../written-concept';
 import type { ShownForm } from '../written-facts';
 import { renderViewRefused } from '../render-refusal';
+import { comparesWithParts } from '../coverage-findings';
 import { writtenValue } from '../value-spelling';
 import { fill, t } from '../i18n';
 import { statusMarkOwnsNode } from './status-mark';
@@ -324,6 +330,11 @@ export class DecisionFlow extends ComponentBase {
     private _lastFocusConceptId = '';
     /** One catalog per scope the flow walks; one for a flow of one scope. */
     private catalogs = new Map<string, SuggestionCatalog>();
+    /**
+     * By catalog, the facts of its latest answers (as `liveKeyOf` keys them)
+     * and whether the marking they settled to owed a choice the engine names.
+     */
+    private readonly owedAnswers = new Map<string, Map<string, boolean>>();
     private pickerPort!: ComposerPort;
     private catalogReady = false;
     /** The latest load of the engine's options, settled or not. */
@@ -347,6 +358,8 @@ export class DecisionFlow extends ComponentBase {
     private focusAfterRuleFix = false;
     /** True while a committed store state is being applied. */
     private applyingStoreState = false;
+    /** The store's last committed state of the marking the flow writes. */
+    private committed: EzClassifyState | null = null;
     /**
      * Each scope's writing, for a flow of several, keyed by the facts written,
      * with the form each was written in and what writing it did.
@@ -526,6 +539,7 @@ export class DecisionFlow extends ComponentBase {
         const sequence = ++this.optionsSequence;
         const contextKey = JSON.stringify(this.getProcessingContext()) ?? '';
         const live = statedAssertions(this.assertions);
+        const liveKey = liveKeyOf(live);
         await Promise.all(
             [...this.catalogs.values()].map(async (catalog) => {
                 await catalog.load(contextKey);
@@ -534,7 +548,8 @@ export class DecisionFlow extends ComponentBase {
         );
         if (this._destroyed || sequence !== this.optionsSequence) return;
         const offered = new Set<string>();
-        for (const catalog of this.catalogs.values()) {
+        let owing = false;
+        for (const [key, catalog] of this.catalogs) {
             const rows = catalog.currentRows();
             if (!rows) {
                 this.editedCategory = '';
@@ -543,7 +558,13 @@ export class DecisionFlow extends ComponentBase {
             for (const row of rows) {
                 if (!row.gated) offered.add(row.categoryId);
             }
+            if (this.owedAnswers.get(key)?.get(liveKey)) owing = true;
         }
+        // The engine holds back every option that does not pay what the
+        // marking owes, so a step missing from this answer may still be open:
+        // the steps already on offer stay until the marking is paid.
+        if (owing)
+            for (const id of this.offeredCategories ?? []) offered.add(id);
         this.catalogReady = true;
         this.offeredCategories = offered;
         if (this.openingBeforeOptions) {
@@ -554,7 +575,8 @@ export class DecisionFlow extends ComponentBase {
                 this.render();
         }
         if (!paint) return;
-        if (this.clearIrrelevantSteps()) return;
+        if (owing) this.editedCategory = '';
+        else if (this.clearIrrelevantSteps()) return;
         if (this.pointerActive) this.catalogChangedDuringPress = true;
         else this.render();
     }
@@ -780,7 +802,12 @@ export class DecisionFlow extends ComponentBase {
             this.catalogs.set(
                 '',
                 new SuggestionCatalog(
-                    (live) => this.composerSuggestions(live, true),
+                    (live) =>
+                        this.composerSuggestions(
+                            live,
+                            true,
+                            live && this.noteSettled('', live),
+                        ),
                     () => undefined,
                 ),
             );
@@ -874,10 +901,42 @@ export class DecisionFlow extends ComponentBase {
                     : [];
             }),
             true,
+            live && this.noteSettled(scope, live),
         );
         return this.disambiguateSuggestions(
             suggestions.filter((s) => !s.conceptId.startsWith('preset:')),
         );
+    }
+
+    /**
+     * Remember, for one catalog's answer about `live`, whether the marking it
+     * settled to owes a choice the engine names: an error naming concepts of
+     * which the marking holds none, as an unmet rule prerequisite does. Every
+     * surface's answer for the same facts counts. A few recent answers are
+     * kept, so one that lands late does not displace the current one.
+     */
+    private noteSettled(
+        catalog: string,
+        live: readonly Assertion[],
+    ): (settled: ProcessResult) => void {
+        const key = liveKeyOf(live);
+        return (settled) => {
+            const held = new Set(
+                (settled.assertions ?? []).map((a) => a.conceptId),
+            );
+            const owes = (settled.errors ?? []).some(
+                ({ affectedConcepts }) =>
+                    !!affectedConcepts?.length &&
+                    affectedConcepts.every((id) => !held.has(id)),
+            );
+            const answers = this.owedAnswers.get(catalog) ?? new Map();
+            const before = answers.get(key) ?? false;
+            answers.delete(key);
+            answers.set(key, before || owes);
+            if (answers.size > OWED_ANSWERS_KEPT)
+                answers.delete(answers.keys().next().value!);
+            this.owedAnswers.set(catalog, answers);
+        };
     }
 
     protected override onAssertionsChanged(): void {
@@ -913,10 +972,22 @@ export class DecisionFlow extends ComponentBase {
     }
 
     /**
+     * The store's findings on its commit of the flow's own facts: the flow
+     * judges the marking on its scopes again, with what the store's judgment
+     * found of the whole that a call on one scope cannot (see
+     * `documentFindings`).
+     */
+    override applyStoreFindings(state: EzClassifyState): void {
+        this.committed = state;
+        super.applyStoreFindings(state);
+    }
+
+    /**
      * A committed state from the marking's store. Its errors judge the marking
      * on the store's surface; a flow judges it on its own scopes.
      */
     override applyStoreState(state: EzClassifyState): void {
+        this.committed = state;
         this.applyingStoreState = true;
         try {
             super.applyStoreState(state);
@@ -977,12 +1048,7 @@ export class DecisionFlow extends ComponentBase {
         for (const error of errors) {
             // Coverage compares the whole to its parts. Report the finding
             // as written without turning an optional step into a requirement.
-            if (
-                error.constraintId.startsWith('_part-coverage:') ||
-                error.constraintId.startsWith('_part-excess:') ||
-                error.constraintId === '_exceeds_whole'
-            )
-                continue;
+            if (comparesWithParts(error)) continue;
             const categories = error.categoryId
                 ? [error.categoryId]
                 : new Set(
@@ -1158,11 +1224,30 @@ export class DecisionFlow extends ComponentBase {
                     return true;
                 });
             };
-            const errors = once(results.flatMap((r) => r.errors ?? []));
+            const own = once(results.flatMap((r) => r.errors ?? []));
+            const documented = scopes.map((scope) =>
+                this.documentFindings(stated, scope, scopes),
+            );
+            const byScope = scopes.map((_, i) =>
+                once([...(results[i].errors ?? []), ...documented[i]]),
+            );
+            const errors = once(byScope.flat());
+            // The store's commit proved its own fixes for what it found; the
+            // whole is asked only about what the flow's calls found.
             const whole =
-                this.multiScope && errors.length > 0
+                this.multiScope && own.length > 0
                     ? await Promise.resolve(this.callWholeProcess(stated))
                     : null;
+            const documentCategories = new Set(
+                documented.flat().map((error) => error.categoryId),
+            );
+            const documentFixes = documentCategories.size
+                ? (this.committed?.proposedFixes ?? []).filter((fix) =>
+                      [...fix.adds, ...fix.removes].some((ref) =>
+                          documentCategories.has(ref.categoryId),
+                      ),
+                  )
+                : [];
             if (
                 this._destroyed ||
                 sequence !== this.judgeSequence ||
@@ -1171,13 +1256,16 @@ export class DecisionFlow extends ComponentBase {
                 return;
             show(
                 errors,
-                this.multiScope
-                    ? (whole?.proposedFixes ?? [])
-                    : once(results.flatMap((r) => r.proposedFixes ?? [])),
+                once([
+                    ...(this.multiScope
+                        ? (whole?.proposedFixes ?? [])
+                        : results.flatMap((r) => r.proposedFixes ?? [])),
+                    ...documentFixes,
+                ]),
                 once(results.flatMap((r) => r.warnings ?? [])),
                 new Map(
                     scopes.flatMap((scope, i) =>
-                        scope ? [[scope, results[i].errors ?? []]] : [],
+                        scope ? [[scope, byScope[i]]] : [],
                     ),
                 ),
             );
@@ -1193,6 +1281,36 @@ export class DecisionFlow extends ComponentBase {
     }
 
     /**
+     * The store's findings about the categories of `scope` that the flow's own
+     * call on that scope cannot judge. The engine judges a call on a scope by
+     * what it states, so what a document requires of its whole is judged in the
+     * store's commit, with the document's parts. They count only while the
+     * store holds what the flow states.
+     */
+    private documentFindings(
+        stated: readonly Assertion[],
+        scope: string | undefined,
+        scopes: readonly (string | undefined)[],
+    ): ValidationError[] {
+        const committed = this.committed;
+        if (!scope || !committed?.errors?.length) return [];
+        if (
+            liveKeyOf(statedAssertions(committed.assertions)) !==
+            liveKeyOf(stated)
+        )
+            return [];
+        const listed = scopes.filter((s): s is string => !!s);
+        const inScope = new Set(
+            this.scheme.categories
+                .filter((c) => this.stepScopeOf(c, listed) === scope)
+                .map((c) => c.id),
+        );
+        return committed.errors.filter(
+            (error) => !!error.categoryId && inScope.has(error.categoryId),
+        );
+    }
+
+    /**
      * The complete input a remedy was proved against, including external
      * coverage.
      */
@@ -1200,7 +1318,7 @@ export class DecisionFlow extends ComponentBase {
         return JSON.stringify([
             statedAssertions(this.assertions),
             this.getProcessingContext(),
-            (this.options.resolveParts?.() ?? []).filter((part) => part.trim()),
+            documentParts(this.options.resolveParts) ?? null,
         ]);
     }
 
@@ -3470,6 +3588,9 @@ export class DecisionFlow extends ComponentBase {
  * the move does not wait for.
  */
 const ADVANCE_SETTLE_ROUNDS = 3;
+
+/** How many recent answers per catalog `noteSettled` remembers. */
+const OWED_ANSWERS_KEPT = 4;
 
 /**
  * The category ids a `data-ezclassify-decisionflow-categories` value lists: a

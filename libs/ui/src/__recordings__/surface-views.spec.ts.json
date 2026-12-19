@@ -1114,6 +1114,7 @@
                     { "pattern": "\\((.+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "surfaces",
                 "name": "Surfaces",
                 "referenceSurfaceLabel": {
@@ -1851,6 +1852,7 @@
                     { "pattern": "\\((.+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "surfaces",
                 "name": "Surfaces",
                 "referenceSurfaceLabel": {

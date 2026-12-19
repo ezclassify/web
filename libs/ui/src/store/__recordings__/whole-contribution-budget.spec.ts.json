@@ -730,6 +730,7 @@
                 "defaultRenderFormat": "default",
                 "description": "Whole dependency test test fixture.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "whole-dependency-test",
                 "name": "Whole dependency test",
                 "referenceSurfaceLabel": {
@@ -1306,6 +1307,7 @@
                 "defaultRenderFormat": "default",
                 "description": "Whole dependency test test fixture.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "whole-dependency-test",
                 "name": "Whole dependency test",
                 "referenceSurfaceLabel": {
@@ -2161,6 +2163,7 @@
                 "defaultRenderFormat": "default",
                 "description": "Whole dependency test test fixture.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "whole-dependency-test",
                 "name": "Whole dependency test",
                 "referenceSurfaceLabel": {

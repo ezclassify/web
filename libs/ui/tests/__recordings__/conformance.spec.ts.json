@@ -325,6 +325,7 @@
                     { "pattern": "\\((.+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-scheme-2",
                 "name": "Reference Scheme 2",
                 "referenceSurfaceLabel": {
@@ -477,6 +478,7 @@
                 "defaultScope": "banner",
                 "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-scheme-1",
                 "name": "Reference Scheme 1",
                 "referenceSurfaceLabel": {
@@ -583,7 +585,6 @@
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
                             "isComputed": false,
-                            "keywords": ["critical", "sensitive"],
                             "matcherLabels": [],
                             "name": "High Sensitivity",
                             "outcomeText": "HIGH",
@@ -596,7 +597,6 @@
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
                             "isComputed": false,
-                            "keywords": ["public", "open"],
                             "matcherLabels": [],
                             "name": "Low Sensitivity",
                             "outcomeText": "LOW",
@@ -609,7 +609,6 @@
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
                             "isComputed": false,
-                            "keywords": ["controlled", "restricted"],
                             "matcherLabels": [],
                             "name": "Control A",
                             "outcomeText": "HIGH/CTRL-A",
@@ -820,6 +819,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -1638,6 +1638,7 @@
                             "wrapped": false
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -2063,6 +2064,7 @@
                 "defaultScope": "line",
                 "description": "Conformance test scheme for the latest rollup step. A kind (a plain end on a date, an open kind with no end, or a hold ranked above both), the hold's own limit (an end on a date, or a limit of the same rank with no end), the hold's code and its tags are decided together by one pipeline. Ends are read in either date form the concepts accept. Tests: the later of two plain ends wins, in either form and in either order, and one day in two forms is one end; a higher rank wins over a lower one that ends no later, and wins with no end of its own; of equal ranks the later end wins with its own code; holding nothing in a category ranks as its lowest concept; and every contributor's facts are kept, for the scheme's own checks to judge, when a lower rank ends later than the winner, when a lower rank has no end to compare, when a contributor's ends name different days, or when equal ranks share an end or one has none. Kept facts in the tags, which hold several values, still make a valid marking.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-latest-1",
                 "name": "Reference Latest 1",
                 "referenceSurfaceLabel": {
@@ -2310,6 +2312,7 @@
                     { "pattern": "\\((.+)\\)", "template": "({marking}) " }
                 ],
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-surfaces-1",
                 "name": "Reference Surfaces Scheme 1",
                 "referenceSurfaceLabel": {
@@ -3520,7 +3523,6 @@
                         "rule": {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
@@ -3534,7 +3536,6 @@
                         "rule": {
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
-                            "keywords": ["controlled", "restricted"],
                             "name": "Control A",
                             "outcome": { "rendered": "HIGH/CTRL-A" }
                         },
@@ -4349,6 +4350,7 @@
                 "defaultScope": "banner",
                 "description": "Base layer for conformance fromLayers tests. Three level concepts only: LOW/MED/HIGH.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-layer-base",
                 "name": "Base Layer",
                 "referenceSurfaceLabel": {
@@ -4389,6 +4391,7 @@
                 "defaultScope": "banner",
                 "description": "Extension layer that adds the CTRL-A concept in the controls category. Depends on ref-layer-base for the HIGH parent concept.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-layer-base",
                 "name": "Add Layer",
                 "referenceSurfaceLabel": {
@@ -4609,7 +4612,6 @@
                         "rule": {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": ["public", "open"],
                             "name": "Low Sensitivity",
                             "outcome": { "rendered": "LOW" }
                         },
@@ -4916,6 +4918,7 @@
                 "defaultScope": "marking",
                 "description": "Settling conformance scheme. A whole is written in `line`, which writes the level, the handling and a review date; a part is written in `short_line`, which writes only the level. A HIGH marking is sealed by rule, so a part read in `short_line` gains a fact its view does not write. A part may not be above its whole, OLD_LOW is a retired spelling of LOW, and the review date is a calendar date stored as YYYY-MM-DD and written as YYYYMMDD.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-settling-1",
                 "name": "Reference Settling Scheme 1",
                 "referenceSurfaceLabel": {
@@ -5171,6 +5174,7 @@
                 "defaultScope": "banner",
                 "description": "Conformance validation-surface reference. Same two surfaces as ref-scope-1, but each surface owns a required category: level is required and unscoped, so the banner surface and the whole marking demand it; authority is required and scoped to 'alt', so only the alternate surface demands it. Lets a case say which surface a fragment is and pin what that surface demands, instead of judging every fragment as a whole marking.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-scope-2",
                 "name": "Reference Scope Scheme 2",
                 "referenceSurfaceLabel": {
@@ -5441,6 +5445,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -5553,6 +5558,7 @@
                 "defaultScope": "banner",
                 "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-scheme-1",
                 "name": "Reference Scheme 1",
                 "referenceSurfaceLabel": {
@@ -5575,6 +5581,7 @@
                 "defaultScope": "banner",
                 "description": "Layer that introduces a bracketed render format and overrides the default render format pointer. Validates that composeLayers propagates a layer's defaultRenderFormat when it names a new format.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-layer-base",
                 "name": "Render Format Override Layer",
                 "referenceSurfaceLabel": {
@@ -5597,6 +5604,7 @@
                 "defaultScope": "banner",
                 "description": "Layer that overrides the HIGH concept to render as CRITICAL. Tests layer redefinition: composing base+override should make HIGH render as CRITICAL while its conceptId stays HIGH.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-layer-base",
                 "name": "Override HIGH Layer",
                 "referenceSurfaceLabel": {
@@ -5735,6 +5743,7 @@
                             "wrapped": false
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -5948,6 +5957,7 @@
                 "defaultScope": "banner",
                 "description": "Extension layer that adds the tags category with concept TAG-A. No parent requirements — validates that a new category and its concept surface in suggestions after layer composition.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-layer-base",
                 "name": "Category Insert Layer",
                 "referenceSurfaceLabel": {
@@ -6327,6 +6337,7 @@
                 "defaultScope": "banner",
                 "description": "Layer that removes the MED concept from the level category. Tests layer.removes: composing base+remove should make MED invalid while LOW and HIGH remain valid.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-layer-base",
                 "name": "Remove MED Layer",
                 "referenceSurfaceLabel": {
@@ -6416,6 +6427,7 @@
                             "wrapped": true
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -6609,6 +6621,7 @@
                 "defaultScope": "banner",
                 "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
                 "hasParts": true,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-scheme-1",
                 "name": "Reference Scheme 1",
                 "referenceSurfaceLabel": {
@@ -6796,6 +6809,7 @@
                             "wrapped": false
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -6947,7 +6961,6 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         }
@@ -7578,7 +7591,6 @@
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
                             "isComputed": false,
-                            "keywords": ["critical", "sensitive"],
                             "matcherLabels": [],
                             "name": "High Sensitivity",
                             "outcomeText": "HIGH",
@@ -7591,7 +7603,6 @@
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
                             "isComputed": false,
-                            "keywords": ["public", "open"],
                             "matcherLabels": [],
                             "name": "Low Sensitivity",
                             "outcomeText": "LOW",
@@ -7604,7 +7615,6 @@
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
                             "isComputed": false,
-                            "keywords": ["controlled", "restricted"],
                             "matcherLabels": [],
                             "name": "Control A",
                             "outcomeText": "HIGH/CTRL-A",
@@ -7647,7 +7657,6 @@
                         "rule": {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
@@ -7977,6 +7986,7 @@
                 "defaultScope": "banner",
                 "description": "Layer that overrides the level category rollup operator from max to min. Validates that composeLayers applies category layer composition:override, changing aggregation behavior.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-layer-base",
                 "name": "Rollup Replace Layer",
                 "referenceSurfaceLabel": {
@@ -8224,14 +8234,12 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
                         {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": ["public", "open"],
                             "name": "Low Sensitivity",
                             "outcome": { "rendered": "LOW" }
                         }
@@ -8262,6 +8270,7 @@
                 "result": {
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -8374,14 +8383,12 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
                         {
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
-                            "keywords": ["controlled", "restricted"],
                             "name": "Control A",
                             "outcome": { "rendered": "HIGH/CTRL-A" }
                         }
@@ -8691,6 +8698,7 @@
                 "defaultScope": "banner",
                 "description": "Layer that removes the MED concept from the level category. Tests layer.removes: composing base+remove should make MED invalid while LOW and HIGH remain valid.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-layer-base",
                 "name": "Remove MED Layer",
                 "referenceSurfaceLabel": {
@@ -9339,7 +9347,6 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         }
@@ -9750,21 +9757,18 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         },
                         {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": ["public", "open"],
                             "name": "Low Sensitivity",
                             "outcome": { "rendered": "LOW" }
                         },
                         {
                             "description": "Applies when document contains controlled or restricted data. Contributes HIGH/CTRL-A marking.",
                             "id": "rule-ctrl-a",
-                            "keywords": ["controlled", "restricted"],
                             "name": "Control A",
                             "outcome": { "rendered": "HIGH/CTRL-A" }
                         }
@@ -9838,7 +9842,6 @@
                         {
                             "description": "Applies when document is public or open. Contributes LOW level marking.",
                             "id": "rule-low",
-                            "keywords": ["public", "open"],
                             "name": "Low Sensitivity",
                             "outcome": { "rendered": "LOW" }
                         }
@@ -10783,6 +10786,7 @@
                 "defaultWholeRenderFormat": "sensitivity/line",
                 "description": "Surface outputs conformance scheme whose sensitivity line also writes the retention category. Two surfaces: sensitivity, whose one view `line` writes the level and how long to keep, and retention, whose one view `block` writes how long to keep. A marking that names no output is written on the sensitivity line alone, which already carries the retention facts.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-surfaces-2",
                 "name": "Reference Surfaces Scheme 2",
                 "referenceSurfaceLabel": {
@@ -11382,6 +11386,7 @@
                 "defaultScope": "banner",
                 "description": "Conformance scope+capture reference. Three categories: level (default-scope, max rollup, required, in the banner format); authority (scoped to 'alt', union rollup, excluded from the banner but present in the full format); origin (scoped to 'alt', a capture-value concept whose {value} channel only survives the full format). Mirrors a common authority-scope pattern: alternate-scope categories and capture values drop from the banner projection but travel losslessly as assertions.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "ref-scope-1",
                 "name": "Reference Scope Scheme 1",
                 "referenceSurfaceLabel": {
@@ -11604,6 +11609,7 @@
                 "result": {
                     "limits": { "regionsFound": 0, "status": "complete" },
                     "results": [],
+                    "unmarked": [],
                     "unread": []
                 }
             },
@@ -11968,7 +11974,6 @@
                         {
                             "description": "Applies when document contains sensitive or critical content. Contributes HIGH level marking.",
                             "id": "rule-high",
-                            "keywords": ["critical", "sensitive"],
                             "name": "High Sensitivity",
                             "outcome": { "rendered": "HIGH" }
                         }
@@ -12433,6 +12438,7 @@
                             "wrapped": false
                         }
                     ],
+                    "unmarked": [],
                     "unread": []
                 }
             },

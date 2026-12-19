@@ -109,17 +109,6 @@
                     "single": true
                 },
                 {
-                    "defaultConcept": {
-                        "concept": "HOME",
-                        "when": {
-                            "all": [
-                                {
-                                    "category": "level",
-                                    "operator": "has_content"
-                                }
-                            ]
-                        }
-                    },
                     "id": "origin",
                     "label": "Origin",
                     "required": false,
@@ -424,6 +413,7 @@
                 "defaultRenderFormat": "banner",
                 "description": "Checklist defaults test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "checklist-defaults",
                 "name": "Checklist defaults",
                 "referenceSurfaceLabel": {
@@ -514,6 +504,7 @@
                 "defaultRenderFormat": "banner",
                 "description": "Checklist defaults test fixture.",
                 "hasParts": false,
+                "hasWholeCategoryRequirements": false,
                 "id": "checklist-defaults",
                 "name": "Checklist defaults",
                 "referenceSurfaceLabel": {

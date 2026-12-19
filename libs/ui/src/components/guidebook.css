@@ -262,26 +262,17 @@
     }
 }
 
-.ez-guidebook__keywords {
+.ez-guidebook__matchers {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
     margin-top: 0.25rem;
 }
 
-.ez-guidebook__keyword {
+.ez-guidebook__matcher {
     font-size: calc(1em * 0.6875);
     padding: 0.0625rem 0.3125rem;
     border-radius: 0.1875rem;
-}
-
-.ez-guidebook__keyword--literal {
-    background: var(--ez-color-surface);
-    color: var(--ez-color-muted);
-    border: 1px solid var(--ez-color-border, var(--_ez-default-color-border));
-}
-
-.ez-guidebook__keyword--matcher {
     background: transparent;
     color: var(--ez-color-muted);
     border: 1px dashed var(--ez-color-border, var(--_ez-default-color-border));
@@ -289,7 +280,7 @@
 }
 
 @media (forced-colors: active) {
-    .ez-guidebook__keyword {
+    .ez-guidebook__matcher {
         border: 1px solid;
     }
 }

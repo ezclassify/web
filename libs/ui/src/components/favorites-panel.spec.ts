@@ -54,6 +54,7 @@ function makeScheme(
         defaultRenderFormat: 'default',
         labelPresets: [],
         hasParts: true,
+        hasWholeCategoryRequirements: false,
         ...overrides,
     };
 }
