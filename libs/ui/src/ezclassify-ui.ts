@@ -527,6 +527,8 @@ export class EzClassifyUI {
     /** Per whole field: the subscription that re-reads it when a part changes. */
     private requiredWhenCleanups = new Map<HTMLElement, () => void>();
     private partUnsubscribers = new Map<HTMLElement, () => void>();
+    /** Stops the re-judging of a field of a whole's other scopes. */
+    private restUnsubscribers = new Map<HTMLElement, () => void>();
     /**
      * Per marked text field placed in a whole: the subscriptions that tell it
      * the document's other markings changed.
@@ -2620,6 +2622,8 @@ export class EzClassifyUI {
         // Part refresh for a whole field, whole refresh for a part.
         this.partUnsubscribers.get(host)?.();
         this.partUnsubscribers.delete(host);
+        this.restUnsubscribers.get(host)?.();
+        this.restUnsubscribers.delete(host);
         this.documentUnsubscribers.get(host)?.();
         this.documentUnsubscribers.delete(host);
         this.wholeUnsubscribers.get(host)?.();
@@ -3705,6 +3709,30 @@ export class EzClassifyUI {
     }
 
     /**
+     * The mounted fields bound to whole `wholeId` that write scopes of it other
+     * than the default scope, `except` left out.
+     *
+     * @param wholeId - The whole's marking id
+     * @param except - The field asking
+     */
+    private otherScopeFieldsOf(
+        wholeId: string,
+        except: HTMLElement,
+    ): HTMLElement[] {
+        return [
+            ...this.root.querySelectorAll<HTMLElement>(
+                '[data-ezclassify-bound-to]',
+            ),
+        ].filter(
+            (field) =>
+                field !== except &&
+                field.getAttribute('data-ezclassify-bound-to') === wholeId &&
+                this.mounted.has(field) &&
+                this.writesOtherScope(field),
+        );
+    }
+
+    /**
      * Whether a view writes scopes other than the scheme's default scope alone,
      * so its text is not the marking's default-scope text.
      *
@@ -4394,6 +4422,11 @@ export class EzClassifyUI {
             const otherScope = !holdsPart(el) && this.writesOtherScope(el);
             if (otherScope)
                 componentOpts.writesCategory = this.categoryWrittenBy(el);
+            else if (!holdsPart(el))
+                componentOpts.shownElsewhere = (categoryId) =>
+                    this.otherScopeFieldsOf(wholeId, el).some((field) =>
+                        this.categoryWrittenBy(field)(categoryId),
+                    );
             if (otherScope || (crossSurface && !holdsPart(el))) {
                 componentOpts.resolveOtherScopes = (own) =>
                     this.factsOfOtherScopes(
@@ -4770,6 +4803,41 @@ export class EzClassifyUI {
                     this.logInitFailure(el, controller, err),
                 ),
             );
+
+        if (componentOpts.writesCategory && wholeId) {
+            // A field of the whole's other scopes is judged with the rest of
+            // the marking, so it judges its value again when the rest changes:
+            // a category the document requires of it can follow from the
+            // default scope's facts.
+            const wireRestRefresh = () => {
+                if (this._destroyed || !component.refreshParts) return;
+                const restKey = () =>
+                    signAssertions(
+                        this.factsOfOtherScopes(
+                            el,
+                            this.store.get(wholeId).assertions,
+                            [],
+                        ),
+                    );
+                let key = restKey();
+                this.restUnsubscribers.set(
+                    el,
+                    this.store.subscribe(wholeId, () => {
+                        const next = restKey();
+                        if (next === key) return;
+                        key = next;
+                        queueMicrotask(() => {
+                            if (!this._destroyed) component.refreshParts?.();
+                        });
+                    }),
+                );
+            };
+            if (initPromise instanceof Promise) {
+                void initPromise.then(wireRestRefresh, () => {});
+            } else {
+                wireRestRefresh();
+            }
+        }
 
         if (componentOpts.resolveParts && wholeId) {
             // A part committing changes what the whole has to cover, so the
@@ -6883,6 +6951,8 @@ export class EzClassifyUI {
         this.storeUnsubscribers.clear();
         this.partUnsubscribers.forEach((unsubscribe) => unsubscribe());
         this.partUnsubscribers.clear();
+        this.restUnsubscribers.forEach((unsubscribe) => unsubscribe());
+        this.restUnsubscribers.clear();
         this.documentUnsubscribers.forEach((unsubscribe) => unsubscribe());
         this.documentUnsubscribers.clear();
         // Waiters see the instance is gone and stop waiting.

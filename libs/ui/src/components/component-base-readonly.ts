@@ -436,6 +436,14 @@ export interface ComponentOptions {
      */
     writesCategory?: (categoryId: string) => boolean;
     /**
+     * Whether another field of this whole writes a category, and so shows the
+     * findings about it. Set by the runtime for the field that writes a whole's
+     * default scope. That field shows every finding of the whole but these, and
+     * the fixes that change only these categories, which the field that writes
+     * them shows (see `writesCategory`).
+     */
+    shownElsewhere?: (categoryId: string) => boolean;
+    /**
      * Host-fed Favorites in the branding button's tabbed tools. The tab is
      * available when this provider or scoped scheme presets are present.
      * Favorites use the complete associated store marking; persistence stays
@@ -1062,7 +1070,7 @@ export abstract class ReadOnlyComponentBase
         lent?: readonly Assertion[],
     ): T {
         const writes = this.options.writesCategory;
-        if (!writes) return result;
+        if (!writes) return this.findingsLeftHere(result);
         // The rest of the marking was lent for the judgment only: the field
         // holds what its own text and its own facts state, never a copy of
         // what another field writes.
@@ -1095,6 +1103,37 @@ export abstract class ReadOnlyComponentBase
             'proposedFixes' in result ? result.proposedFixes : undefined;
         const proposedFixes = fixes?.filter((fix) =>
             [...fix.adds, ...fix.removes].some((ref) => writes(ref.categoryId)),
+        );
+        return {
+            ...result,
+            errors,
+            valid: errors.length === 0,
+            ...(proposedFixes && { proposedFixes }),
+        };
+    }
+
+    /**
+     * A judgment of the whole marking without the findings another field of the
+     * whole shows (see `ComponentOptions.shownElsewhere`), and without the
+     * fixes that change only the categories that field writes.
+     */
+    private findingsLeftHere<T extends ProcessResult | ValidateResult>(
+        result: T,
+    ): T {
+        const elsewhere = this.options.shownElsewhere;
+        if (!elsewhere || !result.errors?.length) return result;
+        const errors = result.errors.filter(
+            (error) =>
+                error.categoryId === undefined || !elsewhere(error.categoryId),
+        );
+        if (errors.length === result.errors.length) return result;
+        const fixes =
+            'proposedFixes' in result ? result.proposedFixes : undefined;
+        const proposedFixes = fixes?.filter(
+            (fix) =>
+                ![...fix.adds, ...fix.removes].every((ref) =>
+                    elsewhere(ref.categoryId),
+                ),
         );
         return {
             ...result,
