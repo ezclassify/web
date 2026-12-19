@@ -94,6 +94,111 @@
             "method": "POST",
             "statusCode": 200
         },
+        "073c9e3abc139ecbb2b6a30f289775372ec7e4fae69fcf38829d19edb1cfcea2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "remove",
+                            "message": "Handed-in fact \"USA\" in category \"owner_producer\" under source \"default\" was not derived again and was removed.",
+                            "remove": [
+                                {
+                                    "categoryId": "owner_producer",
+                                    "conceptId": "USA"
+                                }
+                            ],
+                            "ruleId": "_not_derived_again"
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "authority_type",
+                            "constraintId": "_required-category:authority_type",
+                            "message": "Classification Authority Type is required."
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "0eac05637ac65ce7efa2941a1bf508344b7e3d0692f115b08845507e63795f0e": {
             "body": {
                 "resolution": {
@@ -1189,7 +1294,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1680ac9ccdca309d3a60d5f62e4fa0d3613f82e257d66fa75849945aa93e5bc6": {
+        "17a0851f03f7f5d6ed106a5da35eb7a00a1edcfefd5ab8d8618099ebc4e5e5fa": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1236,6 +1341,17 @@
                             "message": "Rule \"source-identifies-derivative-authority\": added \"DERIVATIVE\" to category \"authority_type\"",
                             "ruleId": "source-identifies-derivative-authority",
                             "triggerConceptIds": ["DECLASS_DATE"]
+                        },
+                        {
+                            "action": "remove",
+                            "message": "Handed-in fact \"USA\" in category \"owner_producer\" under source \"default\" was not derived again and was removed.",
+                            "remove": [
+                                {
+                                    "categoryId": "owner_producer",
+                                    "conceptId": "USA"
+                                }
+                            ],
+                            "ruleId": "_not_derived_again"
                         }
                     ],
                     "assertions": [
@@ -1258,6 +1374,12 @@
                             "confidence": "certain",
                             "source": "parse",
                             "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
                         },
                         {
                             "categoryId": "authority_type",
@@ -1288,25 +1410,188 @@
                         ],
                         "omitted": [
                             {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            },
+                            {
                                 "categoryId": "authority_type",
                                 "conceptId": "DERIVATIVE"
                             }
                         ],
                         "unrepresentable": []
                     },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
                     "errors": [],
-                    "inputWasValid": true,
+                    "inputWasValid": false,
                     "notices": [],
                     "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "authority/block",
-                        "status": "complete",
-                        "surface": "authority",
-                        "unmatched": []
-                    },
                     "rendered": "Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231",
                     "renders": {},
+                    "suggestionsFor": {
+                        "authority_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "OCA",
+                                    "description": "Original Classification Authority",
+                                    "group": "Classification Authority Type",
+                                    "label": "OCA",
+                                    "name": "Original Classification Authority",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Original Classification Authority",
+                                        "default": "OCA",
+                                        "portion": "OCA"
+                                    }
+                                },
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE",
+                                    "description": "Derivative Classification",
+                                    "group": "Classification Authority Type",
+                                    "label": "Derivative",
+                                    "name": "Derivative Classification",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Derivative Classification",
+                                        "default": "Derivative",
+                                        "portion": "Derivative"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "classification": { "suggestions": [], "warnings": [] },
+                        "classified_by": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "classified_by",
+                                    "conceptId": "CLASSIFIED_BY_TEXT",
+                                    "description": "Classified By",
+                                    "group": "Classified By",
+                                    "label": "Name and position, or personal identifier",
+                                    "name": "Classified By",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "declass_event_date": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_limit": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_DATE",
+                                    "description": "Specific Date",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "YYYYMMDD",
+                                    "name": "Specific Date",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}",
+                                        "portion": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_EVENT",
+                                    "description": "Event-Based Declassification",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "Event description (e.g. completion of a specific operation)",
+                                    "name": "Event-Based Declassification",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}",
+                                        "portion": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_25X",
+                                    "description": "25-Year Exemption",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "25X",
+                                    "name": "25-Year Exemption",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "25X",
+                                        "portion": "25X"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_50X",
+                                    "description": "50-Year Exemption",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "50X",
+                                    "name": "50-Year Exemption",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "50X",
+                                        "portion": "50X"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "derivative_source_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "derivative_source_type",
+                                    "conceptId": "SINGLE_SOURCE",
+                                    "description": "Single Source",
+                                    "group": "Derivative Source Type",
+                                    "label": "Source: agency, office of origin, title, date",
+                                    "name": "Single Source",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "{value}",
+                                        "default": "{value}",
+                                        "ism": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "derivative_source_type",
+                                    "conceptId": "MULTIPLE_SOURCES",
+                                    "description": "",
+                                    "group": "Derivative Source Type",
+                                    "label": "Multiple Sources",
+                                    "name": "Multiple Sources",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Multiple Sources",
+                                        "default": "Multiple Sources"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
                     "valid": true,
                     "warnings": []
                 }
@@ -1503,6 +1788,118 @@
             "method": "POST",
             "statusCode": 200
         },
+        "1eaebd1f333c8cf6ce61fcf7389e0d86ef09c1cc1ace914bba1a9d983ecbb093": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "authority_type",
+                            "constraintId": "_required-category:authority_type",
+                            "message": "Classification Authority Type is required."
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "classification/banner_abbreviation",
+                        "role": "whole",
+                        "status": "complete",
+                        "surface": "classification",
+                        "unmatched": []
+                    },
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "22e564707c9739316b05dbba48b7acf7404e0003e2ed0ac576cb7ae976572548": {
             "body": {
                 "resolution": {
@@ -1677,6 +2074,153 @@
                     "rendered": "CONFIDENTIAL",
                     "renders": {},
                     "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2320f2266e06f7e1d1ae86d548ae17a37810650ddb3a07898e0d26ad502a12bf": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "add": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE"
+                                }
+                            ],
+                            "message": "Rule \"source-identifies-derivative-authority\": added \"DERIVATIVE\" to category \"authority_type\"",
+                            "ruleId": "source-identifies-derivative-authority",
+                            "triggerConceptIds": ["DECLASS_DATE"]
+                        },
+                        {
+                            "action": "remove",
+                            "message": "Handed-in fact \"USA\" in category \"owner_producer\" under source \"default\" was not derived again and was removed.",
+                            "remove": [
+                                {
+                                    "categoryId": "owner_producer",
+                                    "conceptId": "USA"
+                                }
+                            ],
+                            "ruleId": "_not_derived_again"
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "classified_by",
+                            "conceptId": "CLASSIFIED_BY_TEXT",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "John Smith"
+                        },
+                        {
+                            "categoryId": "derivative_source_type",
+                            "conceptId": "MULTIPLE_SOURCES",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_DATE",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "source-identifies-derivative-authority"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classified_by",
+                                "conceptId": "CLASSIFIED_BY_TEXT",
+                                "value": "John Smith"
+                            },
+                            {
+                                "categoryId": "derivative_source_type",
+                                "conceptId": "MULTIPLE_SOURCES"
+                            },
+                            {
+                                "categoryId": "declass_type",
+                                "conceptId": "DECLASS_DATE",
+                                "value": "2050-12-31"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231",
+                    "renders": {},
+                    "valid": true,
                     "warnings": []
                 }
             },
@@ -4198,6 +4742,192 @@
             "method": "GET",
             "statusCode": 200
         },
+        "546cc6169d5ea4b8d00a4b1ebb11e28d0229631f13f1779855b2b95378d2c73e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "authority_type",
+                            "constraintId": "_required-category:authority_type",
+                            "message": "Classification Authority Type is required."
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "authority_type": { "suggestions": [], "warnings": [] },
+                        "classification": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "UNCLASSIFIED",
+                                    "description": "Unclassified",
+                                    "group": "Classification Level",
+                                    "label": "UNCLASSIFIED",
+                                    "name": "Unclassified",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "UNCLASSIFIED",
+                                        "banner_abbreviation": "UNCLASSIFIED",
+                                        "default": "U"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "CONFIDENTIAL",
+                                    "description": "Confidential",
+                                    "group": "Classification Level",
+                                    "label": "CONFIDENTIAL",
+                                    "name": "Confidential",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "CONFIDENTIAL",
+                                        "banner_abbreviation": "CONFIDENTIAL",
+                                        "default": "C"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET",
+                                    "description": "Secret",
+                                    "group": "Classification Level",
+                                    "label": "SECRET",
+                                    "name": "Secret",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "SECRET",
+                                        "banner_abbreviation": "SECRET",
+                                        "default": "S"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "TOP_SECRET",
+                                    "description": "Top Secret",
+                                    "group": "Classification Level",
+                                    "label": "TOP SECRET",
+                                    "name": "Top Secret",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "TOP SECRET",
+                                        "banner_abbreviation": "TOP SECRET",
+                                        "default": "TS"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "classified_by": { "suggestions": [], "warnings": [] },
+                        "declass_event_date": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_limit": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_type": { "suggestions": [], "warnings": [] },
+                        "derivative_source_type": {
+                            "suggestions": [],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "5c037ceca52e369fcb4c7b20bfa6484b1dbbb4b3b91cc6e835ba77be939fb99c": {
             "body": [],
             "headers": {
@@ -4205,6 +4935,91 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "5c78d918ca6337836eeab1942b83a3b3bf15303b17aca133d9ce7fa0bf726494": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "constraintId": "classification-level-required",
+                            "message": "A classification level is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "UNCLASSIFIED"
+                                }
+                            ],
+                            "keeps": [],
+                            "message": "Add U.",
+                            "removes": [],
+                            "rendered": "U"
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "5f452d63d78d11e66f3aa731b08d3b48983c3de941bcfd4482bc5f36307262d8": {
@@ -5276,6 +6091,96 @@
             "method": "POST",
             "statusCode": 200
         },
+        "7f4655429e0d094e0dceab1722fd995f5130331b661193c78d3f4454e3a40a91": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "constraintId": "classification-level-required",
+                            "message": "A classification level is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "UNCLASSIFIED"
+                                }
+                            ],
+                            "keeps": [],
+                            "message": "Add UNCLASSIFIED.",
+                            "removes": [],
+                            "rendered": "UNCLASSIFIED"
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "815f9aefa78004779d92a6deae54defffd0395c1c6ee3d4f9e0b99be0f3e9a62": {
             "body": {
                 "resolution": {
@@ -6142,6 +7047,98 @@
             "method": "POST",
             "statusCode": 200
         },
+        "90a231f1b4ea7edb754005bd0d77df9b1211bb320ed829d4536cfb74657e4ee6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owner_producer",
+                            "operation": "pipeline",
+                            "pipelineId": "owner-fgi",
+                            "reason": "This step applies unconditionally. Derive FGI categories from owner_producer at rollup time.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_producer",
+                            "concepts": ["USA"],
+                            "operation": "union",
+                            "pipelineId": "owner-fgi",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "classification",
+                            "concepts": ["SECRET"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "94102bc1baf7f7ff8bae39fb6032315037d566855c757646c26f92e127275a23": {
             "body": {
                 "resolution": {
@@ -6434,6 +7431,91 @@
             "method": "POST",
             "statusCode": 200
         },
+        "9e1d381fa0af17dea63d7bc089cbcbae68999a8a71943af3d3e9f0a56823fc8f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "constraintId": "classification-level-required",
+                            "message": "A classification level is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "UNCLASSIFIED"
+                                }
+                            ],
+                            "keeps": [],
+                            "message": "Add U.",
+                            "removes": [],
+                            "rendered": "U"
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "9e2397b1fdf8f19b998a808617c1da3465b944a1a9798bb4787e29d95a0610f3": {
             "body": {
                 "resolution": {
@@ -6588,6 +7670,110 @@
             "method": "GET",
             "statusCode": 200
         },
+        "a07415d9dd20e8e6ef83c32c5b35ec521d56068cc93946b678567c4086ac8e39": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "authority_type",
+                            "constraintId": "_required-category:authority_type",
+                            "message": "Classification Authority Type is required."
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "a28443d94ca7ab614668d076f49270364922d7432cbacf77728763eeb62f1dbc": {
             "body": {
                 "resolution": {
@@ -6715,6 +7901,160 @@
                         "unmatched": []
                     },
                     "rendered": "S",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a9700753e337d433ecad8e64553930cb0fd1d5c21f47fb9e3fa1e489f5f94362": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "add": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE"
+                                }
+                            ],
+                            "message": "Rule \"source-identifies-derivative-authority\": added \"DERIVATIVE\" to category \"authority_type\"",
+                            "ruleId": "source-identifies-derivative-authority",
+                            "triggerConceptIds": ["DECLASS_DATE"]
+                        },
+                        {
+                            "action": "remove",
+                            "message": "Handed-in fact \"USA\" in category \"owner_producer\" under source \"default\" was not derived again and was removed.",
+                            "remove": [
+                                {
+                                    "categoryId": "owner_producer",
+                                    "conceptId": "USA"
+                                }
+                            ],
+                            "ruleId": "_not_derived_again"
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "classified_by",
+                            "conceptId": "CLASSIFIED_BY_TEXT",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "John Smith"
+                        },
+                        {
+                            "categoryId": "derivative_source_type",
+                            "conceptId": "MULTIPLE_SOURCES",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_DATE",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "source-identifies-derivative-authority"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classified_by",
+                                "conceptId": "CLASSIFIED_BY_TEXT",
+                                "value": "John Smith"
+                            },
+                            {
+                                "categoryId": "derivative_source_type",
+                                "conceptId": "MULTIPLE_SOURCES"
+                            },
+                            {
+                                "categoryId": "declass_type",
+                                "conceptId": "DECLASS_DATE",
+                                "value": "2050-12-31"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "authority/block",
+                        "status": "complete",
+                        "surface": "authority",
+                        "unmatched": []
+                    },
+                    "rendered": "Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231",
                     "renders": {},
                     "valid": true,
                     "warnings": []
@@ -8347,7 +9687,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "b47b89488491e1e30abde2ca3dbdb3481b95b1aeba59912be696c05cfc119df9": {
+        "b3b49b9da95831bcf0b955f52103eadbcd63b7c4be6427d4cf5be3791bac2635": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -8481,8 +9821,172 @@
                     "inputWasValid": false,
                     "notices": [],
                     "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "authority/block",
+                        "status": "complete",
+                        "surface": "authority",
+                        "unmatched": []
+                    },
                     "rendered": "Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231",
                     "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bb25117c43072cf34328e40e97e8d9c70057bc1cdeb5c8b07216e5a8e0383d53": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "conceptId": "CLASSIFIED_BY_TEXT",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "John Smith"
+                        },
+                        {
+                            "categoryId": "derivative_source_type",
+                            "conceptId": "MULTIPLE_SOURCES",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_DATE",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "owner_producer",
+                            "operation": "pipeline",
+                            "pipelineId": "owner-fgi",
+                            "reason": "This step applies unconditionally. Derive FGI categories from owner_producer at rollup time.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_producer",
+                            "concepts": ["USA"],
+                            "operation": "union",
+                            "pipelineId": "owner-fgi",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "declass_type",
+                            "operation": "pipeline",
+                            "pipelineId": "declassify-on",
+                            "reason": "This step applies unconditionally. The higher-ranked Declassify On instruction wins, and of equal instructions the one that ends latest, with its own code and date. A lower-ranked instruction that ends later, or instructions that cannot be told apart, are left for you to resolve.",
+                            "step": 1
+                        },
+                        {
+                            "categories": [
+                                "declass_type",
+                                "declass_exempt_limit",
+                                "declass_event_date",
+                                "declass_exempt_code"
+                            ],
+                            "category": "declass_type",
+                            "concepts": ["DECLASS_DATE"],
+                            "operation": "latest",
+                            "pipelineId": "declassify-on",
+                            "reason": "Kept the highest-ranked distinct set of facts.",
+                            "step": 1
+                        },
+                        {
+                            "category": "classification",
+                            "concepts": ["SECRET"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "authority_type",
+                            "concepts": ["DERIVATIVE"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "classified_by",
+                            "concepts": ["CLASSIFIED_BY_TEXT"],
+                            "operation": "union",
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "category": "derivative_source_type",
+                            "concepts": ["MULTIPLE_SOURCES"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET\nClassified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231",
                     "valid": true,
                     "warnings": []
                 }
@@ -8756,6 +10260,135 @@
                     "rendered": "SECRET",
                     "renders": {},
                     "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c6883b342e4aff413dcb871ff6bf2656dc6cc20e5a7f4a0f94846ab27e3029fc": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "add": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE"
+                                }
+                            ],
+                            "message": "Rule \"source-identifies-derivative-authority\": added \"DERIVATIVE\" to category \"authority_type\"",
+                            "ruleId": "source-identifies-derivative-authority",
+                            "triggerConceptIds": ["DECLASS_DATE"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "classified_by",
+                            "conceptId": "CLASSIFIED_BY_TEXT",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "John Smith"
+                        },
+                        {
+                            "categoryId": "derivative_source_type",
+                            "conceptId": "MULTIPLE_SOURCES",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_DATE",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "source-identifies-derivative-authority"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classified_by",
+                                "conceptId": "CLASSIFIED_BY_TEXT",
+                                "value": "John Smith"
+                            },
+                            {
+                                "categoryId": "derivative_source_type",
+                                "conceptId": "MULTIPLE_SOURCES"
+                            },
+                            {
+                                "categoryId": "declass_type",
+                                "conceptId": "DECLASS_DATE",
+                                "value": "2050-12-31"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "authority/block",
+                        "status": "complete",
+                        "surface": "authority",
+                        "unmatched": []
+                    },
+                    "rendered": "Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231",
+                    "renders": {},
+                    "valid": true,
                     "warnings": []
                 }
             },
@@ -9118,6 +10751,96 @@
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "cfe5348be0ee53ceaae896febf3b4ab4c1dd8220cc1817d2c901c292e95e65c1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "UNCLASSIFIED",
+                                "CONFIDENTIAL",
+                                "SECRET",
+                                "TOP_SECRET"
+                            ],
+                            "constraintId": "classification-level-required",
+                            "message": "A classification level is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "UNCLASSIFIED"
+                                }
+                            ],
+                            "keeps": [],
+                            "message": "Add UNCLASSIFIED.",
+                            "removes": [],
+                            "rendered": "UNCLASSIFIED"
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
                     "renders": {},
                     "valid": false,
                     "warnings": []
