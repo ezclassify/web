@@ -4554,7 +4554,20 @@ export class EzClassifyUI {
                         this.categoryWrittenBy(field)(categoryId),
                     );
                 if (otherScope) componentOpts.writesCategory = writes;
-                else componentOpts.shownElsewhere = elsewhere;
+                else {
+                    componentOpts.shownElsewhere = elsewhere;
+                    // While other fields write the rest of the whole, this
+                    // field's text is the default scope alone; stating it lets
+                    // the engine prove a fix on that text without the rest.
+                    componentOpts.resolveSurface = () =>
+                        this.viewScopes(el).length === 0 &&
+                        this.otherScopeFieldsOf(wholeId, el).length > 0
+                            ? (schemeEngineOf(
+                                  this.resolveContext(el),
+                                  el,
+                              ).getSchemeMeta().defaultScope ?? undefined)
+                            : undefined;
+                }
                 componentOpts.resolveWholeFindings = (own) =>
                     this.wholeFindingsFor(
                         el,

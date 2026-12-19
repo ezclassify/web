@@ -12,6 +12,7 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
+import { openFieldTools } from '../../test-fixtures/marking-tools';
 import {
     connectDemoContext,
     demoRuntimeSettled,
@@ -21,11 +22,17 @@ import { EzClassifyUI } from '../ezclassify-ui';
 const BLOCK =
     'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231';
 
-const form = (values: { doc?: string; title?: string; record?: string } = {}) =>
+const TITLE = (value = '') =>
+    `<input id="title" data-ezclassify-controller="marked-input" data-ezclassify-part-of="doc" value="${value}">`;
+
+const form = (
+    values: { doc?: string; title?: string; record?: string } = {},
+    parts = true,
+) =>
     `<form id="root">
-    <input id="doc" data-ezclassify-controller="marking" value="${values.doc ?? ''}">
-    <input id="title" data-ezclassify-controller="marked-input" data-ezclassify-part-of="doc" value="${values.title ?? ''}">
-    <textarea id="record" data-ezclassify-controller="marking" data-ezclassify-scope="authority" data-ezclassify-bound-to="doc">${values.record ?? ''}</textarea>
+    <div id="doc-wrap"><input id="doc" data-ezclassify-controller="marking" value="${values.doc ?? ''}"></div>
+    ${parts ? TITLE(values.title) : ''}
+    <div id="record-wrap"><textarea id="record" data-ezclassify-controller="marking" data-ezclassify-scope="authority" data-ezclassify-bound-to="doc">${values.record ?? ''}</textarea></div>
 </form>`;
 
 let ui: EzClassifyUI | undefined;
@@ -46,10 +53,11 @@ async function settle() {
     await demoRuntimeSettled();
 }
 
-async function mount(values?: Parameters<typeof form>[0]) {
+async function mount(values?: Parameters<typeof form>[0], parts = true) {
     Element.prototype.scrollIntoView = vi.fn();
     const client = await connectDemoContext({ contextId: 'capco-demo' });
-    document.body.innerHTML = form(values);
+    const process = vi.spyOn(client.scheme, 'process');
+    document.body.innerHTML = form(values, parts);
     const root = document.querySelector<HTMLElement>('#root')!;
     const ready = new Promise<void>((resolve) =>
         root.addEventListener('ezclassify:ready', () => resolve(), {
@@ -61,10 +69,34 @@ async function mount(values?: Parameters<typeof form>[0]) {
     await settle();
     return {
         ui,
+        root,
+        process,
         doc: root.querySelector<HTMLInputElement>('#doc')!,
         record: root.querySelector<HTMLTextAreaElement>('#record')!,
         title: root.querySelector<HTMLInputElement>('#title')!,
     };
+}
+
+/** The `parts` each call judging the whole as a document handed in. */
+function documentJudgments(process: {
+    mock: { calls: readonly (readonly unknown[])[] };
+}): unknown[] {
+    return process.mock.calls
+        .map(
+            ([, options]) =>
+                (options as { parts?: string[] } | undefined)?.parts,
+        )
+        .filter((parts) => parts !== undefined);
+}
+
+/** The ways to fix a field's marking that its tools offer. */
+function fixesOf(native: HTMLElement): string[] {
+    const wrap = document.getElementById(`${native.id}-wrap`)!;
+    return [
+        ...(openFieldTools(wrap)?.querySelectorAll(
+            '.ez-validation-errors__fix',
+        ) ?? []),
+    ].map((el) => el.textContent ?? '');
 }
 
 /** Write a marking field's value the way an author does, and leave it. */
@@ -171,5 +203,62 @@ describe('a field holding the authority block of a CAPCO whole, from the demo ru
         await commit(record, BLOCK);
         expect(reportOf(record)).toBe('');
         expect(reportOf(doc)).toBe('');
+    });
+
+    it('asks for the block of a stored classified banner when the form opens', async () => {
+        const { doc, record } = await mount({ doc: 'SECRET' });
+        expect(reportOf(record)).toContain('Classified By is required.');
+        expect(reportOf(doc)).toBe('');
+    });
+
+    it('clears what the banner requires of the block as the block is filled', async () => {
+        const { doc, record } = await mount();
+        await commit(doc, 'SECRET');
+        const before = reportOf(record);
+        expect(before).toContain('Classified By is required.');
+
+        await commit(record, 'Classified By: John Smith');
+        const partial = reportOf(record);
+        expect(partial).not.toContain('Classified By is required.');
+        expect(partial).not.toBe('');
+        expect(reportOf(doc)).toBe('');
+
+        await commit(record, BLOCK);
+        expect(reportOf(record)).toBe('');
+        expect(reportOf(doc)).toBe('');
+    });
+
+    it('offers one fix that makes a lowered banner cover its portions, under the banner', async () => {
+        const { doc, record, title } = await mount();
+        await commit(record, BLOCK);
+        await type(title, '(S) Title');
+        await commit(doc, 'SECRET');
+        expect(reportOf(doc)).toBe('');
+        expect(reportOf(record)).toBe('');
+
+        await commit(doc, 'CONFIDENTIAL');
+        expect(fixesOf(doc)).toEqual(['Replace CONFIDENTIAL with SECRET']);
+        expect(fixesOf(record)).toEqual([]);
+    });
+});
+
+describe('a CAPCO banner with portion fields, from the demo runtime', () => {
+    it('is judged as its document, with its blank portions, when it commits', async () => {
+        const { doc, process } = await mount();
+        await commit(doc, 'SECRET');
+        expect(documentJudgments(process)).toContainEqual([]);
+    });
+
+    it('is judged again once when a portion field mounts after it committed', async () => {
+        const { root, doc, record, process } = await mount({}, false);
+        await commit(doc, 'SECRET');
+        // On its own, the banner requires nothing of the block.
+        expect(documentJudgments(process)).toEqual([]);
+        expect(reportOf(record)).toBe('');
+
+        root.insertAdjacentHTML('beforeend', TITLE());
+        await settle();
+        expect(documentJudgments(process)).toEqual([[]]);
+        expect(reportOf(record)).toContain('Classified By is required.');
     });
 });

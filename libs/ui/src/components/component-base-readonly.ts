@@ -491,6 +491,15 @@ export interface ComponentOptions {
      */
     shownElsewhere?: (categoryId: string) => boolean;
     /**
+     * The scope this field's calls state when it lists none. Set by the runtime
+     * for the field that writes a whole's default scope: while another field
+     * writes the whole's other scopes, it answers the default scope, so the
+     * engine judges this field's text as that scope alone and proves its fixes
+     * on it. What the document requires of the other scopes comes from the
+     * store's judgment of the whole (see `resolveWholeFindings`).
+     */
+    resolveSurface?: () => string | undefined;
+    /**
      * Host-fed Favorites in the branding button's tabbed tools. The tab is
      * available when this provider or scoped scheme presets are present.
      * Favorites use the complete associated store marking; persistence stays
@@ -1064,13 +1073,22 @@ export abstract class ReadOnlyComponentBase
         options?: ProcessOptions,
         includeParts = true,
     ) {
+        const surface = this.statedSurface();
         return this.processInput(
             input,
-            this.options.scope
-                ? { ...options, surface: this.options.scope }
-                : options,
+            surface ? { ...options, surface } : options,
             includeParts,
         );
+    }
+
+    /**
+     * The scope this field's calls state as their surface: the one it lists,
+     * else the one the runtime resolves for it (see
+     * `ComponentOptions.resolveSurface`), else none, and the field states the
+     * whole marking.
+     */
+    private statedSurface(): string | undefined {
+        return this.options.scope ?? this.options.resolveSurface?.();
     }
 
     /** Prove a complete marking in the engine's automatic whole output. */
@@ -1209,11 +1227,10 @@ export abstract class ReadOnlyComponentBase
      * paths.
      */
     protected callValidate(input: string, options?: ValidateOptions) {
+        const surface = this.statedSurface();
         const withParts = partsOption(
             this._resolveParts,
-            this.options.scope
-                ? { ...options, surface: this.options.scope }
-                : options,
+            surface ? { ...options, surface } : options,
         );
         const result = this.engine.validate(input, withParts);
         return result instanceof Promise
