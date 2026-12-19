@@ -1,0 +1,4079 @@
+{
+    "engineVersion": "1.0.0-dev.30",
+    "openapiVersion": "1.0.0-dev.30",
+    "responses": {
+        "0399c7f7128cd5354b30af59d60b24921b19d6a0988a981f55b661c2305488d0": {
+            "body": {
+                "contextId": "sbx-1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "04ee1959b13b2c4f64dc86d3aa5d76010235289a56ce6b1cc907851c823df135": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "06bbea7ea6545e8ad128b5160caf25fb8034c699ba504df5f70c08cc20dc414f": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "tag"],
+                    "categorySeparators": { "level": "/", "tag": "/" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "tag": "/" },
+                    "surface": "banner",
+                    "view": "default"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "08ea8f8320a755002047ed9b098b71837088380f57731bbdb96f23fe8719045d": {
+            "body": {
+                "id": "unmarked-always",
+                "scheme": {
+                    "id": "unmarked-always",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "unmarked-always",
+                        "roles": ["primary"],
+                        "selector": "unmarked-always",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "4ce78382ec854dc6a18a0ab4097d3caf525bd26629043095c3371365d9065a66",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "1109b9dbbbcb1162a109a926ede5339b2e1c768aa12b0c452c2dfa8d032e5450": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-optional",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-optional",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "135fd71aab04c9e7669f40cf764fd6cc275dd26fb072f99f6a96d2dc41b40003": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "banner",
+                        "unmatched": []
+                    },
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "156d4de7394beba20dc29d9491b3e44a6d3a4c9e920aaae4cec490fdb75acb04": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": -100,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 100,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "TAG-A",
+                    "name": "Tag A",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "TAG-A" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "16a97a625adcb7c907a1ac6c06b63ab2dfce711fdd071355605e2129249724ea": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["LOW"],
+                            "categoryId": "level",
+                            "constraintId": "_part-coverage:level:LOW",
+                            "message": "The header does not cover LOW, which a clause carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "keeps": [],
+                            "message": "Add LOW.",
+                            "removes": [],
+                            "rendered": "LOW"
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1b694ded7c766fc722e4f40b87633a555412775ef95820233642b4cb0ca6f752": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1bdb5e959527350c70a9f155bf2b27dc556e0ce7f3dc75be3c2c3251f0148000": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Unmarked text under one part requirement.",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "unmarked-none",
+                "name": "Unmarked text",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0",
+                "vocabulary": { "whole": { "singular": "header" } }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "1c232066d6e86229b27aad57f01cd6bee932db214a0a21aaf48b000f0312bc6b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1d0060e55b721e77feb0fdd90db8d0ee0576ebbbdb8b5a396d01fa3309cf78f2": {
+            "body": {
+                "contextId": "sbx-73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "1d78be5dd666551ec970f0610e8afaa7f5c7d8694886470d881899e22ee2495c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2162ae36e8be7cd74296a7718ff5943660bee703bd503232f74645d3ecf996bb": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "271925f7eb8471cd5c80aefd5ac6448cbc35b86bb277a7c3c17e86a10438d085": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-optional",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-optional",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["LOW"],
+                            "categoryId": "level",
+                            "constraintId": "_part-coverage:level:LOW",
+                            "message": "The header does not cover LOW, which a clause carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "keeps": [],
+                            "message": "Add LOW.",
+                            "removes": [],
+                            "rendered": "LOW"
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "279f8f051545c8aa4167661083982b7c5c2fafb40fcf104df33ff6c2db7e4677": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [
+                        { "end": 16, "start": 0 },
+                        { "end": 59, "start": 43 }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "27cbe0c5777477047cd72b3e0e6dc0f0c51654e7b5b5282339fe4fafb61fb094": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "2b7a45366b7ca0eb0969215f8da624a5e44b9946c2cf9ed3038a0b2a4c57f19d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2c24ce5d58e0db0b78259314de340acff01b06e8ce45b584785d32ebce1c9a48": {
+            "body": {
+                "contextId": "sbx-4ce78382ec854dc6a18a0ab4097d3caf525bd26629043095c3371365d9065a66"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "2d1142806c05162b31bc37759025e55103665cbccae0dda5f69c60d57d0fb717": {
+            "body": {
+                "id": "unmarked-optional",
+                "scheme": {
+                    "id": "unmarked-optional",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "unmarked-optional",
+                        "roles": ["primary"],
+                        "selector": "unmarked-optional",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "2d5bd47e813a295598f446b366597ec4b07b9b0f54b11de97a5b433a0acd704d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-none",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-none",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3136fd53285dc2f7baeb94c5868ee9e1b824b6429ac3b9286afe59dce07bddd5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-none",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-none",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3492d048ee0a2dbf0f792e4421fe957fd872343119b67a3c4688539fb1dbf6b9": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "tag"],
+                    "categorySeparators": { "level": "/", "tag": "/" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "tag": "/" },
+                    "surface": "banner",
+                    "view": "default"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "35ff403fb68a33268e9de1960abc52a687dde01c1d2034ba1bbdf3dc7fb5a424": {
+            "body": {
+                "id": "unmarked-whole",
+                "scheme": {
+                    "id": "unmarked-whole",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "unmarked-whole",
+                        "roles": ["primary"],
+                        "selector": "unmarked-whole",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "3761a2575dad3906a574dd45f0f7fd1ed72db56fd1958fb31689d8ba7325c670": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3b97426fa77d98a2beff89d235ee3ac53e15b4c98b15eb1378be77fd51e1767e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4190749c1bacebad17e0623bb6bd08f0bc9cb540da26b18abd6007a9c9eaac05": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": -100,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 100,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "TAG-A",
+                    "name": "Tag A",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "TAG-A" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "47a663e05accc0536d759199bcfeb4fe9cb6da30c5b3e2e0f75bc9a37e539116": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "tag",
+                    "label": "Tag",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4d0bb3bd2e03e2c2a9c5e8a3e99908a2194e1211b2ee31de89c866a84f6069d0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "description": "Low",
+                            "group": "Level",
+                            "label": "LOW",
+                            "name": "Low",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "LOW" }
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "description": "High",
+                            "group": "Level",
+                            "label": "HIGH",
+                            "name": "High",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "HIGH" }
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "TAG-A",
+                            "description": "Tag A",
+                            "group": "Tag",
+                            "label": "TAG-A",
+                            "name": "Tag A",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "TAG-A" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "50ffb74d8e331ca07b250bb05ffd8b981a241eb2d103d223fd92901872cc7284": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "tag",
+                    "label": "Tag",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "562a89f9882dc5dc669cead17f82551a77412954663d7bb584209fb3ce5f6ee7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [
+                        { "end": 16, "start": 0 },
+                        { "end": 59, "start": 43 }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "58f2884a3bdb7d885958bba4b6e63f6caa0ab114b28ec53b66380f5a0484d87b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "59cf8c2fc74ccd13b290183d69b6ff1d0e6b332014a36077688f7ca60f3323e5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [
+                        { "end": 16, "start": 0 },
+                        { "end": 59, "start": 43 }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5b7ccfa112af845ec640c141fab6291db1c5c2623d1fc65f8eabe813bf471260": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5dedaf36f2a4741c62e80bd60169dcafcb69125f453a084816065b0b8ee5eb2c": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "4ce78382ec854dc6a18a0ab4097d3caf525bd26629043095c3371365d9065a66",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "5fbc6c98f8f93d661c788dba7ce264b8e3090918938f6c5552f29d6f77e06094": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Unmarked text under one part requirement.",
+                "embeddedMarking": [
+                    { "pattern": "\\[([^\\]]+)\\]", "template": "[{marking}] " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "unmarked-part",
+                "name": "Unmarked text",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0",
+                "vocabulary": {
+                    "part": { "singular": "clause" },
+                    "whole": { "singular": "header" }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "61403025f8753cadb7ae09e9f3e5717986593d5071c0e19df6783ca4893cf389": {
+            "body": {
+                "contextId": "sbx-e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "616c7018b6057c3b168ebf4ea3d602054f78efcdd75c63831de6acfe1c4d06c6": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "61c945cbc63c2b171ab6c823d9d40865be7c5234c5fb8fb4ed95f472d68051e4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "63c4c4575ea10993cce05dbd77a2740e978ab9e75586b3fa8089b0c1f84d26bf": {
+            "body": {
+                "id": "unmarked-none",
+                "scheme": {
+                    "id": "unmarked-none",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "unmarked-none",
+                        "roles": ["primary"],
+                        "selector": "unmarked-none",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "63e559454f851313fddfb0faabd795bfa0aa0addb7e5df7be21e6d77a1172a07": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Unmarked text under one part requirement.",
+                "embeddedMarking": [
+                    { "pattern": "\\[([^\\]]+)\\]", "template": "[{marking}] " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "unmarked-whole",
+                "name": "Unmarked text",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0",
+                "vocabulary": {
+                    "part": { "singular": "clause" },
+                    "whole": { "singular": "header" }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "6568aa0448a6eec10fd663fd17f12b17f1f0ee0d8d23bfb138effe61071b68d1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-optional",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-optional",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "699df4a6fb3ae34a93c26f788cbb000dcf971223d8423056f5299da8b9abe32e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "banner",
+                        "unmatched": []
+                    },
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "6b1a11a59dcc21834f25c6d1022a02a825a3d27436cd4b1163f34151abbbf5f3": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Unmarked text under one part requirement.",
+                "embeddedMarking": [
+                    { "pattern": "\\[([^\\]]+)\\]", "template": "[{marking}] " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "unmarked-always",
+                "name": "Unmarked text",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0",
+                "vocabulary": {
+                    "part": { "singular": "clause" },
+                    "whole": { "singular": "header" }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "6e7989fb6529017e9b9daee444bed15afea41154704f8a428c071ef3952106b5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-optional",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-optional",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "74dca0306d9435118d956a38319f4cd2a0b82def0f0aa6385abc5fe6e583546b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "75cf9a3a471ecc3d21682a56b4c7d0651db0d52ef23a34589102deb4c2ce8f80": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "result": "LOW"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "790db679bc87dd2a4008f24ded0dbd11475341745ce38b14b13cc90f9490675a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7b04baac06229e4122da774c98b2938fe61202ab8170a6e96944d71668e241e3": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "7c1859ccf9acc712b7d7c04a15434a764552f6176968d130639c36fcfd43fa81": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "83683c071f7e2575635ca7e3546b22e7b7c6a1f860c77389eb4de8acf4ae9117": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-optional",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-optional",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "89fe47e96c1bae514044fc1eb617a716e629a3bd4decf2aaab3c47c0f532cd72": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "8b2eccad7397f0cf5930006fa7622e69ea3a49607681e6e8204c339c5a646462": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "banner",
+                        "unmatched": []
+                    },
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8c63c010081b0c683ed6e3f4c0adf75531f68f72a293ce811d7e971536e9e5af": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "banner",
+                        "unmatched": []
+                    },
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "963d60817df1229295a4dce394ef83604914a5317c72f4fa779f5d916bdcbb3b": {
+            "body": {
+                "contextId": "sbx-31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "969a8bc5795574e75b2dac76f03b9e2ebb29df80c74385c4a6acd7e2dee05414": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "978f4765ab86c518a33b48c9c7fe91a889bc5df09ee3f99389bcaef8ab86be7f": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "98ca66b83603f59be7fece17fb00a7495f426a362f8ee4ec8d8b984cfbf730d1": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "99546127a1eab1c7008ed9cb79860da3d4d2493d2926ebcd5185dc8eb4ffcbeb": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [
+                        { "end": 16, "start": 0 },
+                        { "end": 59, "start": 43 }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "99663a950759390ede8db2b5ab30b1423e4eaf9cdb83511c9aa5dcaafb115acb": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [
+                        { "end": 16, "start": 0 },
+                        { "end": 59, "start": 43 }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "9c59a2fea5b25acbae1a4811f04582640b5a1e63d543c41866073863ed1ca42c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "description": "High",
+                            "group": "Level",
+                            "label": "HIGH",
+                            "name": "High",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "HIGH" }
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "TAG-A",
+                            "description": "Tag A",
+                            "group": "Tag",
+                            "label": "TAG-A",
+                            "name": "Tag A",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "TAG-A" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "9d23cb483cc629ae6c95198b817b34d2d5256f1e88350fe15e4f9080f0448b68": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["HIGH"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a0b28e76b4b166f1ff31f4921e3821214fee5b10807855bb794edb1ab9e348ad": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-optional",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-optional",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "result": "LOW"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a1546eeda745d0d6644bcb80e06aee380f40fbabe7a9a08f250628a578a5f221": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a34c2083677aee3f7d2dcb4f0e1d210f1adfd0c1197b781cc361111e8cb47a3a": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": -100,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 100,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "TAG-A",
+                    "name": "Tag A",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "TAG-A" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "a943b476c11fc83c31707a656cf2a268e2e1e969082605203235d2d150a6c0a0": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "tag",
+                    "label": "Tag",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "a99f63793c79aafc50613621c2e09df8c78d20a0b92cdc50cf719bc77c6e8871": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "tag"],
+                    "categorySeparators": { "level": "/", "tag": "/" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "tag": "/" },
+                    "surface": "banner",
+                    "view": "default"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "ab90871233e8283f250c831d3abeff529723e39cd2085eced41183858ca849b7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "acd1293763f40c91a04bfcfa53bc9c55dbc5653574f899578c638bc6e01d422b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "af36a54faf4df8cb5457b68c3bb4a424a17ac7eaea9ca2a4739a5c5bde6d1c29": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "tag"],
+                    "categorySeparators": { "level": "/", "tag": "/" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "tag": "/" },
+                    "surface": "banner",
+                    "view": "default"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "4ce78382ec854dc6a18a0ab4097d3caf525bd26629043095c3371365d9065a66",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "b0a3c930bb330778d349c162488ea989b7eedb371a62b6915ff11b8b45b598e0": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Unmarked text under one part requirement.",
+                "embeddedMarking": [
+                    { "pattern": "\\[([^\\]]+)\\]", "template": "[{marking}] " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "unmarked-optional",
+                "name": "Unmarked text",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0",
+                "vocabulary": {
+                    "part": { "singular": "clause" },
+                    "whole": { "singular": "header" }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "b0f5b682ad3b30bf2ab3623930c8ac20db47c5ca732d092bc7172fb33ae0211d": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": -100,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 100,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "TAG-A",
+                    "name": "Tag A",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "TAG-A" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "b2ba56bd0d4c46df8e3c770d4478616d293e15e2c69d672b0d77ad4dd3e2c33d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-optional",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-optional",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b828f1bf4c6e129bd8dfa33153eaa318429674402e0f6e3980f456a7fc73a544": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [
+                        { "end": 16, "start": 0 },
+                        { "end": 59, "start": 43 }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b85cb0dc24d19ce30a468fc271be9b1eec7eb9fd91a30620a6d6bcb51279c2da": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "bccca474ded76c8f069607dd7239e0d637bf1654cad59d3bc5328e54cc7bd89b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": true,
+                    "excess": [],
+                    "excessLabels": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "missing": [],
+                    "missingLabels": [],
+                    "rendered": "LOW"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bd9407ebd82f0fe765c0c575eb9c0091d36cc2ef0ba91c215c752e3f4b83a12c": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "tag"],
+                    "categorySeparators": { "level": "/", "tag": "/" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "tag": "/" },
+                    "surface": "banner",
+                    "view": "default"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "bed3c0249de554cbcd157c42ee0902e41f20d953faa6392c49d38b4e32292e3c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-optional",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-optional",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 23,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 18,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c07ecb52b532df673e83578e969f5dd3e872aa58e38ef956a9c7cd45841a05d6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c1c9fa0e863ec6ccf7d2f634d4f245bd9c5a13da8768d08a48801890298b1cfe": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "banner",
+                        "unmatched": []
+                    },
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c3b04572417fcc8eb25c06d75ef86caf65ec9da9f0ffd5103ebecdf639fd7e28": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": -100,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 100,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "TAG-A",
+                    "name": "Tag A",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "TAG-A" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "4ce78382ec854dc6a18a0ab4097d3caf525bd26629043095c3371365d9065a66",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "c3b6f77c67e843429c2b982e580b05b1611660798f0c52e9eb09a7d2a480a6b0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c5083d25fd721223b30496ddc28c11195998ec624b8e0c468bf79d89d80528ff": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "tag",
+                    "label": "Tag",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "4ce78382ec854dc6a18a0ab4097d3caf525bd26629043095c3371365d9065a66",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "c87e3dde396098551f76ef32b4fb8fd4828874108cbfef67a047295bbb759369": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "description": "High",
+                            "group": "Level",
+                            "label": "HIGH",
+                            "name": "High",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "HIGH" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d9ef417829ce214b05b8b4113e95a32e6876cdce3b59ad56eebffb017b8a25c4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-none",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-none",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c873bf172b7bfc44bb80f27be5bd510424d8197d5aeed54f7688b337a3598f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "db8463301a124214975d5affd24e868147c380a42daa6c5c60af8b31b248bef7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "result": "LOW"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "dbedcc4e0995a237a615327eb6be19762575df6fc81b06a23fba3127c55288c5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "LOW",
+                                    "description": "Low",
+                                    "group": "Level",
+                                    "label": "LOW",
+                                    "name": "Low",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "LOW" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "HIGH",
+                                    "description": "High",
+                                    "group": "Level",
+                                    "label": "HIGH",
+                                    "name": "High",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "HIGH" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "dd45c68f3d680ed86fe32da0e42dfce79025bb4c4a4313b53ca0004d95ac5ed7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "result": "LOW"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ddbb0e5239a805f770ce2550d78dea3f589d8b4303555d69ecd4caba68e078b6": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "tag",
+                    "label": "Tag",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "dfa7d887256bc933d87482dfaa8dea87911ec1a4aeba8cdb3f936d60b7d4678b": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "tag"],
+                    "categorySeparators": { "level": "/", "tag": "/" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "tag": "/" },
+                    "surface": "banner",
+                    "view": "default"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e0404acff64bc8c1fb59df8f9363f41df291361c11dc2a7216a1bf89236e0f49": {
+            "body": {
+                "id": "unmarked-always",
+                "scheme": {
+                    "id": "unmarked-always",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "unmarked-always",
+                        "roles": ["primary"],
+                        "selector": "unmarked-always",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e62e49c50a3e6d57b2ef38016961c70e84fbd8e3602a5785e838c6a20e918efb": {
+            "body": {
+                "contextId": "sbx-527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "eacdb0d67d53f0086a0109dcaad05a05d4b059d9fc251b73ee8b52deb42a8f1e": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": -100,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 100,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "TAG-A",
+                    "name": "Tag A",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "TAG-A" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "eca3e7b831e4702943d97bfb19638d0e56a7c4a19407b37dc86913418e5dfe71": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 30,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 25,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [
+                        { "end": 23, "start": 0 },
+                        { "end": 58, "start": 40 }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "edf93aa0f5da5e18d167b16ae3f8e32596420d7b72e5a805b5cec567015b5f96": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 3, "status": "complete" },
+                    "results": [
+                        {
+                            "end": 30,
+                            "inner": "LOW",
+                            "marking": "[LOW]",
+                            "result": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "LOW",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "LOW"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "status": "complete",
+                                    "surface": "banner",
+                                    "unmatched": []
+                                },
+                                "rendered": "LOW",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "role": "part",
+                            "start": 25,
+                            "type": "default",
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [
+                        { "end": 23, "start": 0 },
+                        { "end": 58, "start": 40 }
+                    ],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ee1a836b6b76fe772f52b0287a425129e44c452435be86c209076c4ab3cb7a7f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "banner",
+                        "unmatched": []
+                    },
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "efbfe48a0091b3a4a45d52df667ac2bd7a4ed2270762d842682f5ccd905aa62b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-optional",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-optional",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "status": "complete",
+                        "surface": "banner",
+                        "unmatched": []
+                    },
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "527ec6e88975cc2073ad069ed21c98c3ddd6d21b722c3b71e7c08e6208441dc6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f4656fb89d4076083e27bc2e2dbffdeaca808f4358f3f93f1e185dea146725a5": {
+            "body": {
+                "defaultRenderFormat": "default",
+                "defaultScope": "banner",
+                "description": "Unmarked text under one part requirement.",
+                "embeddedMarking": [
+                    { "pattern": "\\[([^\\]]+)\\]", "template": "[{marking}] " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": true,
+                "id": "unmarked-always",
+                "name": "Unmarked text",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0",
+                "vocabulary": {
+                    "part": { "singular": "clause" },
+                    "whole": { "singular": "header" }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "4ce78382ec854dc6a18a0ab4097d3caf525bd26629043095c3371365d9065a66",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "f5a6528c6e308af3cef32f52c8562656c67d397a0004a02d2d6cfb62352fc503": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "4ce78382ec854dc6a18a0ab4097d3caf525bd26629043095c3371365d9065a66",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "f61ca0604a4bdf52e28e54a29941f9b06260c5483150be4631fcf37b26404b6f": {
+            "body": {
+                "id": "unmarked-part",
+                "scheme": {
+                    "id": "unmarked-part",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "unmarked-part",
+                        "roles": ["primary"],
+                        "selector": "unmarked-part",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "fa71197c54a3cc269179f8065a277d4c5f088af80247c64c805dd25a42ff38e8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["LOW"],
+                            "categoryId": "level",
+                            "constraintId": "_part-coverage:level:LOW",
+                            "message": "The header does not cover LOW, which a clause carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "keeps": [],
+                            "message": "Add LOW.",
+                            "removes": [],
+                            "rendered": "LOW"
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fc6a1444fca7cd09ae5eb875eaf5fe38430d228834b2bac7846cfa351ac3400d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": ["LOW"],
+                            "categoryId": "level",
+                            "constraintId": "_part-coverage:level:LOW",
+                            "message": "The header does not cover LOW, which a clause carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "level",
+                            "concepts": ["LOW"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "keeps": [],
+                            "message": "Add LOW.",
+                            "removes": [],
+                            "rendered": "LOW"
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "31704d15819707888d1f0bc54266392343fd83b7d83f158687189b92a9980cfb",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fd63e651f9bda240ea1614482caffb7814a2a859c932fcad324c92c324a28d1c": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "rollup": "max",
+                    "single": true
+                },
+                {
+                    "id": "tag",
+                    "label": "Tag",
+                    "position": 1,
+                    "required": false,
+                    "rollup": "union",
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "1c52ea53a48c6a97b3ec603aed4f3f87a117e3f29b833e9f068cf96fdd346790",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "fe8a40b97b45741df0eb32e94174920168ca2f26f028f2eab8571f9e10ca9fec": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "73af240a9bc3bf05f04e5480ade378246f2bf5e9a1d1a5e9643a45eb68ab397c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        }
+    }
+}
