@@ -3179,6 +3179,35 @@ describe('DecisionFlow: compact layout', () => {
         expect(title()).toBe('2 of 2 · Impact');
     });
 
+    it("goes to the pressed dot's step when the dots are drawn again while the press is down", async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await settle();
+        const pressed = dots().find(
+            (dot) => dot.dataset.categoryId === 'impact',
+        )!;
+        pressed.dispatchEvent(
+            Object.assign(new Event('pointerdown', { bubbles: true }), {
+                pointerType: 'mouse',
+            }),
+        );
+        // Focus opens the flow on its opening step.
+        pressed.focus();
+        expect(title()).toBe('1 of 2 · Scope');
+        // A judgment lands before the press is released and draws the dots
+        // again, so the click reaches the flow instead of the dot.
+        flow.updateValidationErrors([]);
+        expect(pressed.isConnected).toBe(false);
+        container
+            .querySelector<HTMLElement>('.ez-decision-flow')!
+            .dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await settle();
+        expect(title()).toBe('2 of 2 · Impact');
+        expect(
+            container.querySelector<HTMLElement>('.ez-decision-flow__step')
+                ?.hidden,
+        ).toBe(false);
+    });
+
     it('leads an error to its own step while the author is on another, over any other control of the page', async () => {
         const elsewhere = vi.fn();
         await flow.init(container, toCtx(createMockEngine()), {

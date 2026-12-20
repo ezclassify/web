@@ -352,6 +352,8 @@ export class DecisionFlow extends ComponentBase {
     private pointerActive = false;
     private rendering = false;
     private catalogChangedDuringPress = false;
+    /** The category of the dot a press went down on, until its click. */
+    private pressedDot: string | null = null;
     private pendingText: PendingText | null = null;
     /** The last choice did not land; its note shows until the next one does. */
     private choiceFailed = false;
@@ -377,6 +379,7 @@ export class DecisionFlow extends ComponentBase {
     private resultWriting: string | null = null;
     private readonly finishPointer = () => {
         this.pointerActive = false;
+        this.pressedDot = null;
         if (this.catalogChangedDuringPress && !this._destroyed) {
             this.catalogChangedDuringPress = false;
             this.render();
@@ -820,6 +823,12 @@ export class DecisionFlow extends ComponentBase {
         this.flowEl.addEventListener('pointerdown', (event) => {
             this.pointerActive = true;
             this.lastPointerType = event.pointerType;
+            this.pressedDot =
+                event.target instanceof Element
+                    ? (event.target.closest<HTMLElement>(
+                          '.ez-decision-flow__step-dot',
+                      )?.dataset.categoryId ?? null)
+                    : null;
             // A press on a dot or an option moves on from what the status
             // mark's list explained, even when it changes no value.
             if (!this.suiteChrome?.element.contains(event.target as Node))
@@ -843,8 +852,17 @@ export class DecisionFlow extends ComponentBase {
                     node instanceof Element &&
                     node.matches('button, input, select, textarea, a[href]'),
             );
+            // The dots were drawn again while the press was down, so its
+            // click reached the flow rather than the dot. The press still goes
+            // to the step its dot stood for.
+            const pressed = this.pressedDot;
+            const dot = this.steps.findIndex((s) => s.categoryId === pressed);
             this.finishPointer();
             this.requestOptions();
+            if (!chrome && !control && pressed !== null && dot >= 0) {
+                this.pressDot(dot);
+                return;
+            }
             if (!chrome) {
                 this.setOpen(true);
                 // The compact summary has no native focus behavior. Opening
@@ -1779,6 +1797,30 @@ export class DecisionFlow extends ComponentBase {
             .replace('{state}', () => said);
     }
 
+    /** The author pressed the dot of step `i`: open the flow there. */
+    private pressDot(i: number): void {
+        this.pressedDot = null;
+        // A finger has no hover: its first tap shows the dot's label and a
+        // second tap on the same dot goes there.
+        if (this.lastPointerType === 'touch' && this.previewIndex !== i) {
+            this.lastPointerType = '';
+            this.setPreview(i);
+            return;
+        }
+        this.lastPointerType = '';
+        this.dotFocus = i;
+        this.setPreview(null);
+        this.setOpen(true);
+        // The jump keeps focus on the dot; that focus is no request to
+        // preview the step the author just went to.
+        this.jumping = true;
+        try {
+            this.goToStep(i, 'dot');
+        } finally {
+            this.jumping = false;
+        }
+    }
+
     /**
      * The dots: one button per visible step, grouped by scope with the scope's
      * label when the flow spans several. They are one tab stop; the arrow keys
@@ -1834,27 +1876,7 @@ export class DecisionFlow extends ComponentBase {
                 .replace('{total}', () => String(steps.length))
                 .replace('{label}', () => this.dotLabel(step)),
         );
-        dot.addEventListener('click', () => {
-            // A finger has no hover: its first tap shows the dot's label and
-            // a second tap on the same dot goes there.
-            if (this.lastPointerType === 'touch' && this.previewIndex !== i) {
-                this.lastPointerType = '';
-                this.setPreview(i);
-                return;
-            }
-            this.lastPointerType = '';
-            this.dotFocus = i;
-            this.setPreview(null);
-            this.setOpen(true);
-            // The jump keeps focus on the dot; that focus is no request to
-            // preview the step the author just went to.
-            this.jumping = true;
-            try {
-                this.goToStep(i, 'dot');
-            } finally {
-                this.jumping = false;
-            }
-        });
+        dot.addEventListener('click', () => this.pressDot(i));
         dot.addEventListener('pointerenter', (event) => {
             if (event.pointerType !== 'touch') this.setPreview(i);
         });
