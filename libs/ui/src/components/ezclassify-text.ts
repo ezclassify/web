@@ -1,3 +1,4 @@
+import type { MarkingPlacement } from '../scheme-parts';
 /**
  * EzClassifyText: a visible-marking controller.
  *
@@ -18,7 +19,6 @@ import { setMarkingText } from './marking-text';
 import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
-    ProcessingContext,
     RenderAssessment,
     ValidationError,
 } from '@ezclassify/types';
@@ -86,7 +86,7 @@ export class EzClassifyText implements ComponentInstance {
     private formatId!: string;
     private schemeId!: string;
     /** The part context every read carries; undefined for a whole. */
-    private resolveRoleContext: (() => ProcessingContext) | undefined;
+    private resolveMarkingPlacement: (() => MarkingPlacement) | undefined;
     private assertions: Assertion[] = [];
     private rendered = '';
     private valid = true;
@@ -117,10 +117,10 @@ export class EzClassifyText implements ComponentInstance {
         const readsAsPart =
             container.getAttribute('data-ezclassify-role') === 'part' ||
             options?.holdsPart === true;
-        this.resolveRoleContext = !schemeHasParts(this.engine.getScheme())
+        this.resolveMarkingPlacement = !schemeHasParts(this.engine.getScheme())
             ? undefined
-            : options?.resolveContext
-              ? () => options.resolveContext?.() ?? { role: 'part' }
+            : options?.resolveMarkingPlacement
+              ? () => options.resolveMarkingPlacement?.() ?? { role: 'part' }
               : readsAsPart
                 ? () => ({ role: 'part' })
                 : undefined;
@@ -134,11 +134,11 @@ export class EzClassifyText implements ComponentInstance {
             this.formatId = viewOutputOf(schemeMeta, scopes, readsAsPart);
         } else if (readsAsPart) {
             this.formatId =
-                schemeMeta.defaultPartRenderFormat ??
-                schemeMeta.defaultRenderFormat ??
+                schemeMeta.defaultPartOutputFormat ??
+                schemeMeta.defaultOutputFormat ??
                 '';
         } else {
-            this.formatId = schemeMeta.defaultRenderFormat ?? '';
+            this.formatId = schemeMeta.defaultOutputFormat ?? '';
         }
         // The host's text is one string, so several scopes need one format
         // that writes them all.
@@ -340,7 +340,8 @@ export class EzClassifyText implements ComponentInstance {
             this.valid = false;
             this.errors = [
                 {
-                    constraintId: '_process',
+                    kind: 'process',
+                    id: 'process',
                     message: t('composer.readFailed'),
                 } as ValidationError,
             ];
@@ -377,7 +378,7 @@ export class EzClassifyText implements ComponentInstance {
         this.errors = [
             ...errors,
             ...renderViewRefusalMessages(this.formatId, write).map(
-                (message) => ({ constraintId: '_refused', message }),
+                (message) => ({ kind: 'refused', id: 'refused', message }),
             ),
         ];
     }
@@ -436,14 +437,14 @@ export class EzClassifyText implements ComponentInstance {
      * corrects nothing, so it asks the reader's call.
      */
     private callValidate(input: string, options?: { outputFormat?: string }) {
-        const context = this.resolveRoleContext?.();
+        const context = this.resolveMarkingPlacement?.();
         // A host that names one scope holds that scope's surface, and is read
         // as it; one naming several holds the marking they write together.
         const surface = this.options.scope;
         const merged = {
             ...options,
-            ...(context ? { context } : {}),
-            ...(surface ? { surface } : {}),
+            ...context,
+            ...(surface ? { scope: surface } : {}),
         };
         return this.engine.validate(
             input,

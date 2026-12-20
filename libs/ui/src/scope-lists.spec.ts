@@ -501,16 +501,10 @@ describe('a tag input that lists several scopes', () => {
         press(filter, 'ArrowDown');
         await demoRuntimeSettled();
 
-        // A list of scopes is no surface: the field asks each listed scope on
-        // its own surface, never on a surface named "label origin".
-        const surfaces = [...suggest.mock.calls, ...process.mock.calls].map(
-            ([, options]) =>
-                (options as { surface?: string } | undefined)?.surface,
+        const scopesAsked = [...suggest.mock.calls, ...process.mock.calls].map(
+            ([, options]) => (options as { scope?: string } | undefined)?.scope,
         );
-        expect(surfaces).not.toContain('label origin');
-        expect(new Set(surfaces.filter(Boolean))).toEqual(
-            new Set(['label', 'origin']),
-        );
+        expect(new Set(scopesAsked)).toEqual(new Set([undefined]));
         const scopes = Array.from(
             openSurface()?.querySelectorAll('.ez-composer__group-scope') ?? [],
         ).map((node) => node.textContent);

@@ -9,19 +9,19 @@ import { createComposerPort, type ComposerPortField } from './composer-port';
 import type { FormatLayoutSource } from '../../format-layout';
 
 const categories = [
-    { id: 'level', label: 'Level', required: true, rollup: 'max' },
-    { id: 'sharing', label: 'Sharing', rollup: 'union' },
+    { id: 'level', label: 'Level', required: true },
+    { id: 'sharing', label: 'Sharing' },
     {
         id: 'handling',
         label: 'Handling',
-        rollup: 'union',
+
         scopes: ['sensitivity'],
     },
     {
         id: 'keep',
         label: 'Keep for',
         required: true,
-        rollup: 'max',
+
         scopes: ['retention'],
     },
 ] as SchemePublicView['categories'];
@@ -32,7 +32,7 @@ const meta = {
         { id: 'sensitivity/full', surface: 'sensitivity' },
         { id: 'retention/block', surface: 'retention' },
     ],
-    defaultRenderFormat: 'sensitivity/full',
+    defaultOutputFormat: 'sensitivity/full',
 } as unknown as FormatLayoutSource;
 
 function categoryIds(

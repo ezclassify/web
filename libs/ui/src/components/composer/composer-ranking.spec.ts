@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Suggestion } from '@ezclassify/types';
+import type { ConceptSuggestion } from '@ezclassify/types';
 import {
     reachesAny,
     closestSpelling,
@@ -13,9 +13,10 @@ function s(
     conceptId: string,
     label: string,
     name = label,
-    extra: Partial<Suggestion> = {},
-): Suggestion {
+    extra: Partial<ConceptSuggestion> = {},
+): ConceptSuggestion {
     return {
+        kind: 'concept' as const,
         conceptId,
         categoryId: 'c',
         label,
@@ -249,6 +250,7 @@ describe('editDistance', () => {
 describe('reachesAny', () => {
     const list = [
         {
+            kind: 'concept' as const,
             conceptId: 'A',
             categoryId: 'c',
             label: 'ALPHA',
@@ -256,6 +258,7 @@ describe('reachesAny', () => {
             views: {},
         },
         {
+            kind: 'concept' as const,
             conceptId: 'B',
             categoryId: 'c',
             label: 'BRAVO',

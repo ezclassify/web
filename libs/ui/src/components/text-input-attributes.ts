@@ -1,6 +1,6 @@
 import type {
     Assertion,
-    AssertionRef,
+    AssertionReference,
     ConceptTextInput,
     ValueEncoding,
 } from '@ezclassify/types';
@@ -18,7 +18,6 @@ export function applyTextInputAttributes(
     if (!encoding) return;
 
     if (encoding.type === 'text') {
-        if (encoding.pattern) input.pattern = encoding.pattern;
         if (encoding.maxLength !== undefined)
             input.maxLength = encoding.maxLength;
         return;
@@ -54,7 +53,10 @@ export function capturedValueProblem(
 }
 
 /** Record a value the author supplied, replacing any prior rule attribution. */
-export function statedCapture(ref: AssertionRef, value: string): Assertion {
+export function statedCapture(
+    ref: AssertionReference,
+    value: string,
+): Assertion {
     const assertion: Assertion = {
         ...ref,
         value,
@@ -62,5 +64,6 @@ export function statedCapture(ref: AssertionRef, value: string): Assertion {
         source: 'user',
     };
     delete assertion.sourceRule;
+    delete assertion.sourceCode;
     return assertion;
 }

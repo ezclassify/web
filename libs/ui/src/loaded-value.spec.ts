@@ -1,3 +1,4 @@
+import { whenReady } from '../test-fixtures/when-ready';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ProcessResult } from '@ezclassify/types';
 import { EzClassifyUI } from './ezclassify-ui';
@@ -7,7 +8,10 @@ import { acceptedValue, judgedAsHeld } from './loaded-value';
 import { mockProcessResult } from './engine-result-mock';
 import { asContext } from '../test-fixtures/as-context';
 import { markTone } from '../test-fixtures/field-chrome';
-import { connectDemoContext } from '../../../test-support/demo-runtime';
+import {
+    connectDemoContext,
+    demoRuntimeSettled,
+} from '../../../test-support/demo-runtime';
 
 /** A recognition that read every character. */
 function complete(): ProcessResult['recognition'] {
@@ -23,7 +27,7 @@ function unread(
     const unmatched = words.map((text) => {
         const start = source.indexOf(text, from);
         from = start + text.length;
-        return { start, end: from, text };
+        return { span: { start, end: from }, text };
     });
     return { status: 'partial', unmatched, corrections: [] } as never;
 }
@@ -45,21 +49,21 @@ async function engine(repair = false) {
                                     id: 'level',
                                     label: 'Level',
                                     single: true,
-                                    required: false,
+
                                     rollup: 'max',
                                 },
                                 {
                                     id: 'tag',
                                     label: 'Tag',
                                     single: false,
-                                    required: false,
+
                                     rollup: 'union',
                                 },
                                 {
                                     id: 'hidden',
                                     label: 'Hidden',
                                     single: false,
-                                    required: false,
+
                                     rollup: 'union',
                                 },
                             ],
@@ -162,7 +166,7 @@ async function mount(
         root: form,
     });
     mounted.push(ui);
-    await new Promise((r) => setTimeout(r, 100));
+    await whenReady(ui);
     return { input, form, ui };
 }
 
@@ -201,22 +205,25 @@ it('keeps an unproven string read in bound MF/TI receivers but accepts structure
     await ready;
     const source = '  level a  ';
     await ui.store.publishRendered('loaded', source);
-    await new Promise((resolve) => setTimeout(resolve, 60));
-    expect(ui.store.get('loaded').rendered).toBe(source);
-    expect(ui.store.get('loaded').assessment).toBeUndefined();
-    for (const id of ['mf', 'ti']) {
-        const host = form.querySelector<HTMLInputElement>('#' + id)!;
-        expect(host.value).toBe(source);
-        const field =
-            ui.components.get(host) ??
-            (
-                ui as unknown as { autocompleters: Map<Element, ComponentBase> }
-            ).autocompleters.get(host);
-        expect(field!.getRendered()).toBe(source);
-        expect(field!.getAssertions().some((a) => a.conceptId === 'A')).toBe(
-            true,
-        );
-    }
+    await vi.waitFor(() => {
+        expect(ui.store.get('loaded').rendered).toBe(source);
+        expect(ui.store.get('loaded').assessment).toBeUndefined();
+        for (const id of ['mf', 'ti']) {
+            const host = form.querySelector<HTMLInputElement>('#' + id)!;
+            expect(host.value).toBe(source);
+            const field =
+                ui.components.get(host) ??
+                (
+                    ui as unknown as {
+                        autocompleters: Map<Element, ComponentBase>;
+                    }
+                ).autocompleters.get(host);
+            expect(field!.getRendered()).toBe(source);
+            expect(
+                field!.getAssertions().some((a) => a.conceptId === 'A'),
+            ).toBe(true);
+        }
+    });
     const assertions = (await real.process('LEVEL A')).assertions;
     await ui.store.publishAssertions('structured', assertions);
     expect(ui.store.get('structured').valid).toBe(true);
@@ -224,11 +231,12 @@ it('keeps an unproven string read in bound MF/TI receivers but accepts structure
     const structured = document.createElement('section');
     structured.innerHTML = `<input type="hidden" id="structured" data-ezclassify-marking><input id="mf-structured" data-ezclassify-controller="marking" data-ezclassify-bound-to="structured"><input id="ti-structured" data-ezclassify-controller="tags" data-ezclassify-bound-to="structured">`;
     form.append(structured);
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    for (const id of ['mf-structured', 'ti-structured'])
-        expect(form.querySelector<HTMLInputElement>('#' + id)!.value).toBe(
-            'LEVEL A',
-        );
+    await vi.waitFor(() => {
+        for (const id of ['mf-structured', 'ti-structured'])
+            expect(form.querySelector<HTMLInputElement>('#' + id)!.value).toBe(
+                'LEVEL A',
+            );
+    });
 });
 
 describe('supplied marking acceptance', () => {
@@ -330,7 +338,7 @@ describe('supplied marking acceptance', () => {
             }),
         );
         expect(flagged.recognition?.unmatched).toEqual([
-            { start: 7, end: 9, text: 'ZZ' },
+            { span: { start: 7, end: 9 }, text: 'ZZ' },
         ]);
     });
     for (const controller of ['marking', 'tags']) {
@@ -447,23 +455,23 @@ describe('supplied marking acceptance', () => {
         const filter =
             form.querySelector<HTMLInputElement>('.tag-input-filter')!;
         filter.focus();
-        await new Promise((r) => setTimeout(r, 30));
+        await demoRuntimeSettled();
         expect(filter.value).toBe(held);
         expect(form.checkValidity()).toBe(false);
         form.querySelector<HTMLButtonElement>('.proto-tag-remove')!.click();
-        await new Promise((r) => setTimeout(r, 30));
+        await demoRuntimeSettled();
         expect(input.value).toBe(held);
         expect(filter.value).toContain('BOGUS-TOKEN');
         expect(form.checkValidity()).toBe(false);
         filter.value = 'LEVEL B';
         filter.dispatchEvent(new Event('input', { bubbles: true }));
-        await new Promise((r) => setTimeout(r, 30));
+        await demoRuntimeSettled();
         // A complete preview still has not replaced the invalid held value.
         expect(form.checkValidity()).toBe(false);
         filter.dispatchEvent(
             new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
         );
-        await new Promise((r) => setTimeout(r, 60));
+        await demoRuntimeSettled();
         expect(input.value).toBe('LEVEL B//TAG-X');
         expect(form.checkValidity()).toBe(true);
     });
@@ -475,11 +483,11 @@ describe('supplied marking acceptance', () => {
             form.querySelector<HTMLInputElement>('.tag-input-filter')!;
         filter.value = 'LEVEL B';
         filter.dispatchEvent(new Event('input', { bubbles: true }));
-        await new Promise((r) => setTimeout(r, 30));
+        await demoRuntimeSettled();
         filter.dispatchEvent(
             new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
         );
-        await new Promise((r) => setTimeout(r, 30));
+        await demoRuntimeSettled();
         expect(input.value).toBe(held);
         expect(filter.value).toContain('BOGUS-TOKEN');
         expect(form.checkValidity()).toBe(false);
@@ -592,7 +600,7 @@ async function ruledEngine() {
         id,
         label: id,
         single: id === 'level',
-        required: false,
+
         rollup: id === 'level' ? 'max' : 'union',
         ...extra,
     });

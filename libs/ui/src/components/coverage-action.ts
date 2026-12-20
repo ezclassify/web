@@ -1,6 +1,6 @@
 import {
     roleNoun,
-    type CoverageReport,
+    type CheckCoverageResult,
     type Vocabulary,
 } from '@ezclassify/types';
 import { fill, t } from '../i18n';
@@ -275,7 +275,7 @@ async function apply(
  * the marking the parts require.
  */
 function coverageText(
-    report: CoverageReport,
+    report: CheckCoverageResult,
     vocabulary: Vocabulary | null | undefined,
 ): string {
     const words = roleWords(vocabulary);
@@ -322,7 +322,7 @@ export function syncCoverageAction(
     groupId: string,
     writable: HTMLElement | null,
     current: string,
-    report: CoverageReport | null,
+    report: CheckCoverageResult | null,
     vocabulary?: Vocabulary | null,
 ): void {
     if (!writable) return;

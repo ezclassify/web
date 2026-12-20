@@ -1,3 +1,4 @@
+import { textOffsets } from './text-offsets';
 /**
  * What a marking field holds after the engine reads what it was given, and the
  * engine's judgment of that value.
@@ -145,17 +146,15 @@ export interface UnreadRun {
  * recognition of that value reports them, left to right.
  *
  * @param recognition - The recognition of the value the field holds
- * @param length - The value's length; a span past it is cut off there
+ * @param text - The value that was read
  */
 export function unreadRuns(
     recognition: Pick<RecognitionResult, 'unmatched'> | undefined,
-    length: number,
+    text: string,
 ): UnreadRun[] {
+    const range = textOffsets(text);
     return (recognition?.unmatched ?? [])
-        .map((span) => ({
-            start: Math.max(0, span.start),
-            end: Math.min(length, span.end),
-        }))
+        .map(({ span }) => range(span))
         .filter((run) => run.start < run.end)
         .sort((a, b) => a.start - b.start);
 }

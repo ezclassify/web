@@ -5,27 +5,20 @@
  * Record mode (`EZCLASSIFY_RECORD=1`) is the maintainer lane. It needs the
  * workspace checkouts beside this repository:
  *
- * - `runtime`, whose `ezclassify-demo-runtime` is built the way the hosted demo
- *   runtime image builds it: the `release` profile, `--locked`, with the
- *   `provide` feature that opens the draft door.
+ * - `runtime`, which builds `ezclassify-rest-sandbox` in the `release` profile.
+ *   The `provide` feature lets the Playground preview draft Contexts.
  * - `orchestration`, whose `assemble-demo-contexts.mjs` writes the website demo
  *   set from `manifests/demo-contexts.yaml`. That set is what the hosted demo
  *   runtime embeds, so the built-in Context ids a spec connects to (Cedar
  *   Valley among them) are the ones the Playground serves. Assembly reads the
  *   content checkouts the manifest names.
  *
- * The build runs `cargo build --release --locked -p ezclassify-demo-runtime
- * --features provide` with `CARGO_BUILD_JOBS=4`, on the runtime source of the
- * commit in `runtime.pin`, which it extracts from that checkout with `git
- * archive`; the checkout's own branch and edits do not matter. Each pin is
- * extracted and built in a directory of its own, with its own Cargo target
- * directory (see `demo-runtime-build.ts`), so a build never links crates of
- * another pin. The binary path comes from cargo's own build messages, and a
- * build is reused while the pin, the build settings and the assembled demo set
- * are unchanged. The runtime listens on a loopback port the kernel picks; the
- * setup reads the address from the runtime's startup log, waits a bounded time
- * for it to answer `/v1/ready`, and checks that it lists every Context of the
- * set.
+ * The build uses four Cargo jobs by default. The setup extracts the commit in
+ * `runtime.pin` with `git archive` and gives each pin a separate target
+ * directory. A build is reused only while the pin, Cargo arguments and
+ * assembled demo set remain unchanged. The setup reads the executable path from
+ * Cargo and starts the server on a loopback port the kernel picks. It checks
+ * readiness and the full set of Context IDs before tests run.
  *
  * Recordings have to be reproducible from this repository, so the checkouts
  * they are made from are pinned in `test-support/<checkout>.pin`: the runtime
@@ -65,6 +58,7 @@ const ASSEMBLY_SCRIPT = 'scripts/assemble-demo-contexts.mjs';
 
 /** The demo set the hosted (Playground) demo runtime embeds. */
 const DEMO_SET = 'website';
+const SANDBOX = 'ezclassify-rest-sandbox';
 
 /** How long a cold build of the runtime may take before the setup gives up. */
 const BUILD_TIMEOUT_MS = 45 * 60_000;
@@ -80,6 +74,8 @@ const CARGO_BUILD_ARGS = [
     '--locked',
     '-p',
     'ezclassify-demo-runtime',
+    '--bin',
+    SANDBOX,
     '--features',
     'provide',
 ];
@@ -292,7 +288,7 @@ function buildRuntime(): { binary: string; contextIds: string[] } {
     );
     const build = path.join(builds, `runtime-${key}`);
     const contexts = path.join(build, 'demo-contexts');
-    const binary = path.join(build, 'ezclassify-demo-runtime');
+    const binary = path.join(build, SANDBOX);
     if (existsSync(binary)) {
         rmSync(assembled, { recursive: true, force: true });
     } else {
@@ -306,7 +302,7 @@ function buildRuntime(): { binary: string; contextIds: string[] } {
                 cwd: source,
                 env: {
                     ...process.env,
-                    CARGO_BUILD_JOBS: '4',
+                    CARGO_BUILD_JOBS: process.env.CARGO_BUILD_JOBS ?? '4',
                     // The pin's own target directory: nothing another pin
                     // compiled is ever linked into this build.
                     CARGO_TARGET_DIR: layout.cargoTarget,
@@ -324,16 +320,14 @@ function buildRuntime(): { binary: string; contextIds: string[] } {
             };
             if (
                 message.reason === 'compiler-artifact' &&
-                message.target?.name === 'ezclassify-demo-runtime' &&
+                message.target?.name === SANDBOX &&
                 message.executable
             ) {
                 built = message.executable;
             }
         }
         if (!built) {
-            throw new Error(
-                'cargo built no ezclassify-demo-runtime executable',
-            );
+            throw new Error(`Cargo built no ${SANDBOX} executable`);
         }
         // Cargo's own copy is overwritten by the next build of the same
         // target from any checkout, so the runtime runs from a copy of its own.

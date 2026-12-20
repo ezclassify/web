@@ -746,36 +746,41 @@ describe('third-party dependency quarantine guard', () => {
             );
         });
 
-        it('refuses on a malformed envelope, records, withdrawn time, token or page count, naming the package', async () => {
-            const bad: Array<(token?: string) => unknown> = [
-                () => [],
-                () => ({ vulns: 'x' }),
-                () => ({ vulns: [{ summary: 'no id' }] }),
-                () => ({
-                    vulns: [
-                        {
-                            ...advisory('GHSA-w', []),
-                            withdrawn: 7,
-                        },
-                    ],
+        const malformedResponses: Record<string, (token?: string) => unknown> =
+            {
+                'array envelope': () => [],
+                'non-array vulnerability list': () => ({ vulns: 'x' }),
+                'record without an id': () => ({
+                    vulns: [{ summary: 'no id' }],
                 }),
-                () => ({ vulns: [], next_page_token: 5 }),
-                (token) => ({
+                'non-date withdrawal': () => ({
+                    vulns: [{ ...advisory('GHSA-w', []), withdrawn: 7 }],
+                }),
+                'non-string page token': () => ({
+                    vulns: [],
+                    next_page_token: 5,
+                }),
+                'unbounded pagination': (token) => ({
                     vulns: [],
                     next_page_token: `${Number(token ?? 0) + 1}`,
                 }),
-            ];
-            for (const override of bad) {
+            };
+        it.each(Object.entries(malformedResponses))(
+            'refuses a malformed advisory response (%s) and names the package',
+            async (_, response) => {
                 reset('envelope-lib');
-                queryOverride = override;
-                const result = await runAgainst(upgrade('envelope-lib'));
-                queryOverride = null;
-                expect(result.status).toBe(1);
-                expect(result.output).toContain(
-                    'envelope-lib@1.0.1 is inside the window and the advisory source could not confirm a security fix',
-                );
-            }
-        });
+                queryOverride = response;
+                try {
+                    const result = await runAgainst(upgrade('envelope-lib'));
+                    expect(result.status).toBe(1);
+                    expect(result.output).toContain(
+                        'envelope-lib@1.0.1 is inside the window and the advisory source could not confirm a security fix',
+                    );
+                } finally {
+                    queryOverride = null;
+                }
+            },
+        );
 
         it('refuses and names the package when the advisory source is down, malformed or unreachable', async () => {
             reset('blind-lib');

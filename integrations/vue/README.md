@@ -50,7 +50,7 @@ real HTTP, so the form works before you have a runtime of your own.
 ```bash
 docker run --rm -p 3000:8080 \
   -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:5173 \
-  ghcr.io/ezclassify/developer-runtime
+  ghcr.io/ezclassify/dev
 ```
 
 The complete app is in [`examples/vue-example`](https://github.com/ezclassify/web/tree/main/examples/vue-example).

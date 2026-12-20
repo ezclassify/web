@@ -94,7 +94,7 @@ function createScopedProfile(): Scheme {
                 view: 'default',
             },
         ],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         defaultScope: 'main',
         scopeLabel: 'Context',
         scopes: [
@@ -211,7 +211,7 @@ function createProfile(): Scheme {
                 view: 'default',
             },
         ],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as Scheme;
 }
 
@@ -271,7 +271,7 @@ function createEngine(scheme?: Scheme) {
             id: (p as any).id ?? 'test',
             version: (p as any).version ?? '1.0',
             name: (p as any).name ?? 'Test',
-            defaultRenderFormat: (p as any).defaultRenderFormat ?? 'default',
+            defaultOutputFormat: (p as any).defaultOutputFormat ?? 'default',
             formats: mockRenderFormats((p as any).formats ?? []),
             scopes: (p as any).scopes ?? [],
         }),
@@ -303,7 +303,7 @@ function createAsyncEngine(scheme?: Scheme) {
             id: (p as any).id ?? 'test',
             version: (p as any).version ?? '1.0',
             name: (p as any).name ?? 'Test',
-            defaultRenderFormat: (p as any).defaultRenderFormat ?? 'default',
+            defaultOutputFormat: (p as any).defaultOutputFormat ?? 'default',
             formats: mockRenderFormats((p as any).formats ?? []),
             scopes: (p as any).scopes ?? [],
         }),

@@ -510,7 +510,7 @@ export class Guidebook extends ReadOnlyComponentBase {
 
         const el = document.createElement('div');
         el.className = `${ROOT_CLASS}__entry`;
-        el.dataset.itemId = rule.id;
+        el.dataset.itemId = rule.rule.ruleId;
         el.tabIndex = 0;
         el.setAttribute('role', 'article');
         el.setAttribute('aria-label', rule.name);
@@ -575,17 +575,17 @@ export class Guidebook extends ReadOnlyComponentBase {
             el.appendChild(rationale);
         }
 
-        if (rule.dependsOnNames.length > 0) {
+        if (rule.dependsOn.length > 0) {
             const dependencies = document.createElement('div');
             dependencies.className = `${ROOT_CLASS}__dependencies`;
-            dependencies.textContent = `Depends on: ${rule.dependsOnNames.join(', ')}`;
+            dependencies.textContent = `Depends on: ${rule.dependsOn.map((link) => link.name).join(', ')}`;
             el.appendChild(dependencies);
         }
 
-        if (rule.overrideNames.length > 0) {
+        if (rule.overrides.length > 0) {
             const overrides = document.createElement('div');
             overrides.className = `${ROOT_CLASS}__overrides`;
-            overrides.textContent = `Overrides: ${rule.overrideNames.join(', ')}`;
+            overrides.textContent = `Overrides: ${rule.overrides.map((link) => link.name).join(', ')}`;
             el.appendChild(overrides);
         }
 
@@ -624,7 +624,7 @@ function computeViewFilter(
 
     const matches = (r: GuideRuleView): boolean => {
         if (!q) return true;
-        if (r.id.toLowerCase().includes(q)) return true;
+        if (r.rule.ruleId.toLowerCase().includes(q)) return true;
         if (r.name.toLowerCase().includes(q)) return true;
         if (r.description?.toLowerCase().includes(q)) return true;
         if (r.rationale?.toLowerCase().includes(q)) return true;
@@ -638,7 +638,7 @@ function computeViewFilter(
         for (const item of category.items) {
             total++;
             if (matches(item)) {
-                visibleIds.add(item.id);
+                visibleIds.add(item.rule.ruleId);
                 catVis++;
                 totalVisible++;
             }
@@ -651,7 +651,7 @@ function computeViewFilter(
     for (const item of view.uncategorized) {
         total++;
         if (matches(item)) {
-            visibleIds.add(item.id);
+            visibleIds.add(item.rule.ruleId);
             totalVisible++;
         }
     }

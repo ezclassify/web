@@ -11,7 +11,7 @@
  * by the split.
  */
 
-import type { Assertion, Suggestion, Warning } from '@ezclassify/types';
+import type { Assertion, ConceptSuggestion, Warning } from '@ezclassify/types';
 import type {
     EzClassifyAggregate,
     EzClassifyState,
@@ -57,7 +57,8 @@ export const EMPTY_FACET_STATE: FacetState = Object.freeze({
 /**
  * True when the candidate allowableOptions + selectedAssertions match the
  * previously-cached FacetState closely enough to skip a listener notification.
- * Compares concept+category pairs; value/confidence/source differences don't
+ * Compares concept+category pairs, and for an option whether a conflict rules
+ * it out and what it would also need; value/confidence/source differences don't
  * affect what the picker displays, so they're deliberately ignored.
  *
  * Exported from `@ezclassify/ui` so the framework store adapters share this
@@ -66,7 +67,7 @@ export const EMPTY_FACET_STATE: FacetState = Object.freeze({
  */
 export function facetStateEqual(
     prev: FacetState,
-    nextAllowable: Suggestion[] | null,
+    nextAllowable: ConceptSuggestion[] | null,
     nextSelected: Assertion[],
 ): boolean {
     // null vs non-null is a meaningful difference (show-all vs filtered).
@@ -74,11 +75,9 @@ export function facetStateEqual(
         return false;
     if (prev.allowableOptions !== null && nextAllowable !== null) {
         if (prev.allowableOptions.length !== nextAllowable.length) return false;
-        const prevKeys = new Set(
-            prev.allowableOptions.map((s) => `${s.conceptId}::${s.categoryId}`),
-        );
+        const prevKeys = new Set(prev.allowableOptions.map(optionKey));
         for (const s of nextAllowable) {
-            if (!prevKeys.has(`${s.conceptId}::${s.categoryId}`)) return false;
+            if (!prevKeys.has(optionKey(s))) return false;
         }
     }
     if (prev.selectedAssertions.length !== nextSelected.length) return false;
@@ -90,6 +89,16 @@ export function facetStateEqual(
             return false;
     }
     return true;
+}
+
+/** What a picker shows of one allowable option, as one comparable key. */
+function optionKey(s: ConceptSuggestion): string {
+    return JSON.stringify([
+        s.conceptId,
+        s.categoryId,
+        s.gated === true,
+        s.requires ?? [],
+    ]);
 }
 
 /**

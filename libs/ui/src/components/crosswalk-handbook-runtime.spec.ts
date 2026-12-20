@@ -46,7 +46,7 @@ function scheme(id: string, categories: Record<string, string[]>) {
                 categories: Object.keys(categories).map((category, i) => ({
                     id: category,
                     label: category[0].toUpperCase() + category.slice(1),
-                    required: false,
+
                     single: category === 'level',
                     rollup: category === 'level' ? 'max' : 'union',
                     position: i,

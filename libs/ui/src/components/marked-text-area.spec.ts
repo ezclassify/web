@@ -1,3 +1,5 @@
+import { whenReady } from '../../test-fixtures/when-ready';
+import { favoriteRow } from '../../test-fixtures/marking-tools';
 import { textareaEditor } from '../../test-fixtures/textarea-editor';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
@@ -13,7 +15,10 @@ import { MarkedTextArea } from './marked-text-area';
 import { tearingDownRuntime } from './teardown-write';
 import { HiddenAssertionField } from './hidden-assertion-field';
 import { createAsyncMockEngine } from './async-engine-mock';
-import { connectDemoContext } from '../../../../test-support/demo-runtime';
+import {
+    connectDemoContext,
+    demoRuntimeSettled,
+} from '../../../../test-support/demo-runtime';
 import {
     editMark,
     markActions,
@@ -23,8 +28,9 @@ import {
     sheetButton,
 } from '../../test-fixtures/phone-mark-control';
 
-function wait(ms = 50): Promise<void> {
-    return new Promise((r) => setTimeout(r, ms));
+async function wait(ms = 50): Promise<void> {
+    await new Promise((r) => setTimeout(r, ms));
+    await demoRuntimeSettled();
 }
 
 // Polls condition every 10ms up to `timeout` ms. Used where a fixed wait is
@@ -44,7 +50,7 @@ function createProfile(): SchemePublicView {
         // The generic pair the engine resolves for a scheme with no vocabulary
         // override of its own.
         referenceSurfaceLabel: { singular: 'Handbook', plural: 'Handbooks' },
-        defaultRenderFormat: 'portion',
+        defaultOutputFormat: 'portion',
         labelPresets: [],
         hasParts: true,
         hasWholeCategoryRequirements: false,
@@ -74,7 +80,7 @@ function createProfile(): SchemePublicView {
                 label: 'Level',
                 required: false,
                 single: true,
-                rollup: 'max',
+
                 position: 1,
             },
         ],
@@ -131,7 +137,6 @@ async function createBareFormatEngine(): Promise<LocalContextSchemeEngineAdapter
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -207,7 +212,6 @@ async function createTestEngine(): Promise<LocalContextSchemeEngineAdapter> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -289,7 +293,6 @@ async function createTestContext() {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -397,7 +400,7 @@ describe('masked host theme paint', () => {
                 },
             );
             activeForms.push(forms);
-            await wait(50);
+            await whenReady(forms);
             themeRead = true;
             document.documentElement.classList.add('reduced-motion-paint');
             await wait(20);
@@ -436,7 +439,7 @@ describe('HiddenAssertionField', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never));
         activeForms.push(forms);
-        await wait(30);
+        await whenReady(forms);
 
         const host = document.getElementById('hidden-a') as HTMLDivElement;
         const comp = forms.components.get(host) as
@@ -494,7 +497,7 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const touchAdd = root.querySelector(
             '.marked-textarea-touch-add',
@@ -519,7 +522,7 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const hint = root.querySelector(
             '.marked-textarea-touch-add',
@@ -547,7 +550,7 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         expect(root.querySelector('.marked-textarea-kb-hint')).toBeNull();
         expect(root.querySelector('.marked-textarea-touch-add')).toBeTruthy();
@@ -572,7 +575,7 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const textarea = document.getElementById('body') as HTMLTextAreaElement;
         const display = root.querySelector(
@@ -663,7 +666,7 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never));
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         const details: Array<{
@@ -700,7 +703,7 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(150);
+        await whenReady(forms);
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea;
@@ -727,7 +730,7 @@ describe('MarkedTextArea', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea;
@@ -830,7 +833,7 @@ describe('MarkedTextArea', () => {
         root.innerHTML = `<textarea id="body" data-ezclassify-controller="marked-textarea"></textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         const comp = forms.components.get(ta) as MarkedTextArea;
@@ -874,7 +877,7 @@ describe('MarkedTextArea', () => {
         root.innerHTML = `<textarea id="body" data-ezclassify-controller="marked-textarea"></textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         const wrap = ta.closest('.marked-textarea-wrap') as HTMLElement;
@@ -910,7 +913,7 @@ describe('MarkedTextArea', () => {
         root.innerHTML = `<textarea id="body" data-ezclassify-controller="marked-textarea"></textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const ta = document.getElementById('body') as HTMLTextAreaElement;
         ta.focus();
@@ -954,7 +957,7 @@ describe('MarkedTextArea', () => {
         root.innerHTML = `<textarea id="body" data-ezclassify-controller="marked-textarea"></textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
         const chrome = root.querySelector('.ez-field-chrome')!;
         expect(chrome.classList.contains('ez-field-chrome--start')).toBe(true);
 
@@ -973,7 +976,7 @@ describe('MarkedTextArea', () => {
         root.innerHTML = `<textarea id="body" data-ezclassify-controller="marked-textarea">(S) Para one.</textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const chip = root.querySelector('.marked-textarea-chip');
         expect(chip?.textContent).toBe('(S)');
@@ -991,7 +994,7 @@ describe('MarkedTextArea', () => {
         root.innerHTML = `<textarea id="body" data-ezclassify-controller="marked-textarea" data-ezclassify-no-tooltips>(S) Para one.</textarea>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const display = root.querySelector('.marked-textarea-display');
         const chip = display?.querySelector(
@@ -1287,18 +1290,12 @@ describe('MarkedTextArea favorites', () => {
                 cancelable: true,
             }),
         );
-        await wait(80);
-
-        const row = document.body.querySelector(
-            '.ez-favorites-panel__embedded .proto-dropdown-item',
-        ) as HTMLElement;
-        expect(row).not.toBeNull();
+        const row = await favoriteRow();
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait(80);
-
-        expect(ta.value.trim()).toBe('(S)');
-        const chip = root.querySelector('.marked-textarea-chip');
-        expect(chip).not.toBeNull();
+        await vi.waitFor(() => {
+            expect(ta.value.trim()).toBe('(S)');
+            expect(root.querySelector('.marked-textarea-chip')).not.toBeNull();
+        });
     });
 
     it('applying a favorite while a segment editor is open REPLACES that segment, leaving the rest of the body untouched', async () => {
@@ -1328,16 +1325,16 @@ describe('MarkedTextArea favorites', () => {
         ) as HTMLButtonElement;
         await openFavoriteTools(button);
 
-        const row = document.body.querySelector(
-            '.ez-favorites-panel__embedded .proto-dropdown-item',
-        ) as HTMLElement;
+        const row = await favoriteRow();
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait(80);
-
-        expect(ta.value).toBe('(S) Body text here.');
-        // The picker closed as part of applying the favorite, not left open
-        // over stale content.
-        expect(root.querySelector('.marked-textarea-picker-mount')).toBeNull();
+        await vi.waitFor(() => {
+            expect(ta.value).toBe('(S) Body text here.');
+            // The picker closed as part of applying the favorite, not left open
+            // over stale content.
+            expect(
+                root.querySelector('.marked-textarea-picker-mount'),
+            ).toBeNull();
+        });
     });
 
     it('keeps tools open after the first press when the display repaints', async () => {
@@ -1429,9 +1426,9 @@ describe('MarkedTextArea favorites', () => {
         document
             .querySelector<HTMLButtonElement>('[data-favorite-marking]')!
             .click();
-        await wait(80);
-
-        expect(ta.value).toBe('(U) First line\n(S) second line here');
+        await expect
+            .poll(() => ta.value)
+            .toBe('(U) First line\n(S) second line here');
     });
 
     it('applying a Favorite from a marked paragraph replaces only its marking', async () => {
@@ -1460,13 +1457,9 @@ describe('MarkedTextArea favorites', () => {
             document.querySelector('.ez-favorites-panel__target')?.textContent,
         ).toBe('Editing marking 1 of 1');
 
-        const row = document.body.querySelector(
-            '.ez-favorites-panel__embedded .proto-dropdown-item',
-        ) as HTMLElement;
+        const row = await favoriteRow();
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait(80);
-
-        expect(ta.value).toBe('(S) Hello world');
+        await expect.poll(() => ta.value).toBe('(S) Hello world');
     });
 });
 
@@ -2294,9 +2287,9 @@ describe('MarkedTextArea when its text could not be checked', () => {
         // on the textarea it enhances.
         const field = new MarkedTextArea();
         await field.init(container, ctx, {
-            resolveContext: () =>
+            resolveMarkingPlacement: () =>
                 down.process
-                    ? { role: 'part', partOf: { rendered: 'S' } }
+                    ? { role: 'part', document: { whole: { marking: 'S' } } }
                     : undefined,
         });
         return { field, ta, container };
@@ -2486,10 +2479,12 @@ describe('MarkedTextArea on the phone layout: each painted mark is the control f
         );
         const [, remove] = openMarkActions(marks()[1]!, 'Enter');
         remove!.click();
-        await expect.poll(() => native.value).toBe('(U) First.\nSecond.');
+        await vi.waitFor(() => {
+            expect(native.value).toBe('(U) First.\nSecond.');
+            expect(marks()).toHaveLength(1);
+            expect(document.activeElement).toBe(wrap);
+        });
         await nextFrame();
-
-        expect(marks()).toHaveLength(1);
         expect(document.activeElement).toBe(wrap);
     });
 });

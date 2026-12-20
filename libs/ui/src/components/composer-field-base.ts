@@ -23,7 +23,7 @@ export abstract class ComposerFieldBase extends ComponentBase {
     protected view!: ComposerView;
 
     protected override resolveDefaultFormatId(meta: SchemeMetaView): string {
-        return meta.defaultWholeRenderFormat ?? meta.defaultRenderFormat ?? '';
+        return meta.defaultWholeOutputFormat ?? meta.defaultOutputFormat ?? '';
     }
 
     /** Fields supply their DOM anchors and any display-specific interaction. */

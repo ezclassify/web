@@ -40,7 +40,7 @@ export async function createUnverifiableContext(controls: { down: boolean }) {
                             {
                                 id: 'level',
                                 label: 'Level',
-                                required: false,
+
                                 single: true,
                                 rollup: 'max',
                                 position: 1,
@@ -48,7 +48,7 @@ export async function createUnverifiableContext(controls: { down: boolean }) {
                             {
                                 id: 'caveat',
                                 label: 'Caveat',
-                                required: false,
+
                                 single: false,
                                 rollup: 'union',
                                 position: 2,

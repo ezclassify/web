@@ -5,25 +5,18 @@
         "0f602a6e6c9c5f841024700792ab9e2da64c8974d15356742c90ff071b665570": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "10647f6eb05b831046e404f1cb26121a83dd3d67a9c4e55a01ef446551f62247": {
-            "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "27d00e22e0e4055162d12b7415ae25af666a8970eee415f425f5691131503b86": {
+        "1b55b80b4898a4558c488eb2b6d456ddd38a993ad9fb154d3860fcd7150f572d": {
             "body": {
-                "defaultRenderFormat": "default",
+                "defaultOutputFormat": "default",
+                "defaultPartOutputFormat": "default",
                 "defaultScope": "banner",
+                "defaultWholeOutputFormat": "default",
                 "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
                 "hasParts": true,
                 "hasWholeCategoryRequirements": false,
@@ -37,7 +30,41 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "2b8c6e1250f141a8b280cba4d9cbf12108f26c76d9d33b4926e1f684e60fe8a3": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultPartOutputFormat": "default",
+                "defaultScope": "banner",
+                "defaultWholeOutputFormat": "default",
+                "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "ref-scheme-1",
+                "name": "Reference Scheme 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b06439973d4ee94e81d2e0068173e923534643f848f2bed103be060962e76598",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "2bc9e370234dae0e21c81a9c4c7f8ea911d0797da1433c8507907cd5a5af2b28": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -46,9 +73,10 @@
         "2dc96128826dc40d1d945ce768add0d8b0314f9726b739923cd70e868048110d": {
             "body": {
                 "colorFrom": "level",
-                "contextFormats": { "part": ["short"], "whole": ["long"] },
-                "defaultRenderFormat": "long",
+                "defaultOutputFormat": "long",
+                "defaultPartOutputFormat": "short",
                 "defaultScope": "marking",
+                "defaultWholeOutputFormat": "long",
                 "description": "A district-wide fictional example for files across Oakwood, Pinecrest, Riverside, and the district office. Protection rolls up by maximum sensitivity; sensitive content and handling combine; school and external-recipient permissions intersect. Markings describe policy inputs while the host application supplies identity, record relationships, assignments, and delivery facts.",
                 "embeddedMarking": [
                     {
@@ -66,6 +94,7 @@
                     "singular": "Handbook"
                 },
                 "roleAware": false,
+                "roleFormats": { "part": ["short"], "whole": ["long"] },
                 "version": "1.0.0",
                 "vocabulary": {
                     "marking": {
@@ -75,7 +104,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -117,51 +146,75 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "public",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Public",
                                     "outcomeText": "PUBLIC",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Public is a positive approval for this exact version; an unmarked file is not public."
+                                    "rationale": "Public is a positive approval for this exact version; an unmarked file is not public.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:c472d1eee8f3c0d042b1db4327b09c15da34ee48d51082ca2824e464d0273e4c",
+                                        "ruleId": "public"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "internal",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Internal",
                                     "outcomeText": "INTERNAL",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Routine district work that has not been approved for public distribution is Internal."
+                                    "rationale": "Routine district work that has not been approved for public distribution is Internal.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:d9c8b7b18845c30a1630a740d5cfb3fe2cb89ab3a3872638c6dda2cc6bda8a31",
+                                        "ruleId": "internal"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "confidential",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Confidential",
                                     "outcomeText": "CONFIDENTIAL",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Private records and active purchasing material need confirmed record or business authorization from the host."
+                                    "rationale": "Private records and active purchasing material need confirmed record or business authorization from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:9d7be8804a05da4659abe22fe7395dc8ec99b34af13795080257f8a56aa08378",
+                                        "ruleId": "confidential"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "restricted",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Restricted",
                                     "outcomeText": "RESTRICTED",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Safety, investigation, and live-assessment material needs explicit assignment from the host."
+                                    "rationale": "Safety, investigation, and live-assessment material needs explicit assignment from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:2424a7aaf948e448d85cf71228b7556400daf0a125f9f87272a17baf1b8317e3",
+                                        "ruleId": "restricted"
+                                    }
                                 }
                             ],
                             "label": "1. Protection"
@@ -171,63 +224,93 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "student-information",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Student information",
                                     "outcomeText": "STUDENT_INFORMATION",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The host still verifies access to the particular student record."
+                                    "rationale": "The host still verifies access to the particular student record.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:de7aaa052f35b69280306519dfa5d3079b9078bcdd72424cae251bb7ee7fa3d3",
+                                        "ruleId": "student-information"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "employee-information",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Employee information",
                                     "outcomeText": "EMPLOYEE_INFORMATION",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The host still verifies access to the employee record or case."
+                                    "rationale": "The host still verifies access to the employee record or case.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:accf6091e5447dedb1fbef90848ecb24133a87c6a7576e5fb723df7db044519e",
+                                        "ruleId": "employee-information"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "financial-information",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Financial information",
                                     "outcomeText": "FINANCIAL_INFORMATION",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "A published budget does not need this tag."
+                                    "rationale": "A published budget does not need this tag.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:a836333ca50c554a7c682c75d2d36971f931a0838235d786fd6d87f68c334656",
+                                        "ruleId": "financial-information"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "secure-assessments",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Secure assessments",
                                     "outcomeText": "SECURE_ASSESSMENTS",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The host verifies assignment to the assessment."
+                                    "rationale": "The host verifies assignment to the assessment.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:b710bca4a4458d416dd8dcb553d6592ec9ee1574717451031b3ae9d52c141374",
+                                        "ruleId": "secure-assessments"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "security-information",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Security information",
                                     "outcomeText": "SECURITY_INFORMATION",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The host verifies an operational need."
+                                    "rationale": "The host verifies an operational need.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:540764e27ab824bd76235b79e3929162ea1c385d353acd11a0843e11c725b844",
+                                        "ruleId": "security-information"
+                                    }
                                 }
                             ],
                             "label": "2. Sensitive content"
@@ -237,51 +320,75 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "all-schools",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "All three schools",
                                     "outcomeText": "ALL",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "ALL is the finite Oakwood, Pinecrest, and Riverside group."
+                                    "rationale": "ALL is the finite Oakwood, Pinecrest, and Riverside group.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:492d6b9a8de2daf718a47d278cf979d8945c950917181cd6e25d24447f74c03f",
+                                        "ruleId": "all-schools"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "oakwood",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Oakwood",
                                     "outcomeText": "OAKWOOD",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Select Oakwood only when it is an allowed school recipient."
+                                    "rationale": "Select Oakwood only when it is an allowed school recipient.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:7711739b991f046cadaab414944967ab6302972cc5448da555347fef07a0b611",
+                                        "ruleId": "oakwood"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "pinecrest",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Pinecrest",
                                     "outcomeText": "PINECREST",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Select Pinecrest only when it is an allowed school recipient."
+                                    "rationale": "Select Pinecrest only when it is an allowed school recipient.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:69cfda608f85247109b84eb6d1567163fd0ebb1c9170cb613c3708aa874f58e2",
+                                        "ruleId": "pinecrest"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "riverside",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Riverside",
                                     "outcomeText": "RIVERSIDE",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Select Riverside only when it is an allowed school recipient."
+                                    "rationale": "Select Riverside only when it is an allowed school recipient.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:799fededc7e878eecaeed5967bef01c6e6b99160549979da1e714b385a9842d0",
+                                        "ruleId": "riverside"
+                                    }
                                 }
                             ],
                             "label": "3. Permitted schools"
@@ -291,27 +398,39 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "education-department",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Commonwealth Education Department",
                                     "outcomeText": "COMMONWEALTH_EDUCATION_DEPARTMENT",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "This adds one external recipient; it does not establish identity or business need."
+                                    "rationale": "This adds one external recipient; it does not establish identity or business need.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:c05a9bf674b849cad06ba1d83fc9b64fba3c08361fa6289c95dc8f2a3221c3b9",
+                                        "ruleId": "education-department"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "transportation-services",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Student Transportation Services",
                                     "outcomeText": "STUDENT_TRANSPORTATION_SERVICES",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "This adds one external recipient; it does not establish identity or business need."
+                                    "rationale": "This adds one external recipient; it does not establish identity or business need.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:f65365f684e81d59d7c4b494ffdf7104396a1b6d8078c5be59dd3773d3224b12",
+                                        "ruleId": "transportation-services"
+                                    }
                                 }
                             ],
                             "label": "4. Allow sharing with"
@@ -321,51 +440,75 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "do-not-forward",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Do not forward",
                                     "outcomeText": "DO_NOT_FORWARD",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "This is a human instruction; the marking does not technically block forwarding."
+                                    "rationale": "This is a human instruction; the marking does not technically block forwarding.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:b0088f52bb8b9e66ea660cf4e8d320e70dcc966a635356d58d805adfbe9ae24d",
+                                        "ruleId": "do-not-forward"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "redact-before-release",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Redact before release",
                                     "outcomeText": "REDACT_BEFORE_RELEASE",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Create and approve a separate redacted public version; this copy remains protected."
+                                    "rationale": "Create and approve a separate redacted public version; this copy remains protected.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:5f4c4bb83d9a337fdfe205f4005ffdb6e367d2b789e68649e7ed48ab4a1a8305",
+                                        "ruleId": "redact-before-release"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "keep-sealed",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Keep sealed",
                                     "outcomeText": "KEEP_SEALED",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The custodian controls the opening event outside the marking engine."
+                                    "rationale": "The custodian controls the opening event outside the marking engine.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:1367497c50b6ce985dfeae9518b2d5db764d2194f96f737858087c41b802ae20",
+                                        "ruleId": "keep-sealed"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "collect-after-use",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Collect after use",
                                     "outcomeText": "COLLECT_AFTER_USE",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The custodian records collection outside the marking engine."
+                                    "rationale": "The custodian records collection outside the marking engine.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:677a41cc4ffb8ad41974ab3cf83a6de93ee66e484755773c12bb1b916df33749",
+                                        "ruleId": "collect-after-use"
+                                    }
                                 }
                             ],
                             "label": "5. Handling instructions"
@@ -378,32 +521,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "326c5ef1c38b7cc2e210bf00013bf30a7c312226a2d252b5f0b79036d2ef83fd": {
-            "body": {
-                "id": "ref-scheme-1",
-                "scheme": {
-                    "id": "ref-scheme-1",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "ref-scheme-1",
-                        "roles": ["primary"],
-                        "selector": "ref-scheme-1",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -441,20 +559,78 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "451512618fe1881daa13a4bb2371f6f1d6e5f384ea973c390ed9392821fe847e": {
+        "3bee4c42e1092a603834baae9456dbc2b5c8c4dbf8e8648592436f38c9cdc072": {
             "body": {
-                "contextId": "sbx-b14df05beb9bc2faaec4721f4ab25d78343cd55d146e5b8a07ba997efb851893"
+                "contextId": "sbx-b06439973d4ee94e81d2e0068173e923534643f848f2bed103be060962e76598"
             },
             "method": "PUT",
             "statusCode": 200
         },
-        "4ad4ff3f77b24330fe8133e1a2d8499c0bf7d9a5785b661463c9b1d6507b99d4": {
+        "4f8a0880ec9bcd92c8e41a094d459fe407b37b78019ee213ad3c0ee2d7f1fcf4": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Protection",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "sensitive_content",
+                    "label": "Sensitive content",
+                    "position": 1,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "permitted_schools",
+                    "label": "Permitted schools",
+                    "position": 2,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "allow_sharing_with",
+                    "label": "Allow sharing with",
+                    "position": 3,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "handling",
+                    "label": "Handling",
+                    "position": 4,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "63c18419802988c6f6c7facd9124c2a8bc42bcd72d12717df15d1dcfb1c1ff89": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "b06439973d4ee94e81d2e0068173e923534643f848f2bed103be060962e76598",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "6749dff1a009dc2e6897a3e85bc42601e4ee7b1266a455f399f753fd3a58fd54": {
             "body": [
                 {
                     "aliases": [],
@@ -497,94 +673,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "b14df05beb9bc2faaec4721f4ab25d78343cd55d146e5b8a07ba997efb851893",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "4f8a0880ec9bcd92c8e41a094d459fe407b37b78019ee213ad3c0ee2d7f1fcf4": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Protection",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "sensitive_content",
-                    "label": "Sensitive content",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false,
-                    "sort": "alphabetical"
-                },
-                {
-                    "id": "permitted_schools",
-                    "label": "Permitted schools",
-                    "position": 2,
-                    "required": false,
-                    "rollup": "pipeline",
-                    "single": false,
-                    "sort": "alphabetical"
-                },
-                {
-                    "id": "allow_sharing_with",
-                    "label": "Allow sharing with",
-                    "position": 3,
-                    "required": false,
-                    "rollup": "pipeline",
-                    "single": false,
-                    "sort": "alphabetical"
-                },
-                {
-                    "id": "handling",
-                    "label": "Handling",
-                    "position": 4,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false,
-                    "sort": "alphabetical"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "688f850a2f878c2eb10d94a06a93207ac6e99f7156d3f2f500894ac12ffa8ab1": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "categoryViews": {
-                        "controls": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner"
-                },
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "id": "portion",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner",
-                    "view": "portion"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -913,7 +1002,25 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "76c339734c0064480b953630eb53b435cafd4a69e0df62c1605f51560d39595d": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "b06439973d4ee94e81d2e0068173e923534643f848f2bed103be060962e76598",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "79668f8d45cda8d299e42c857ffdb5a8d255146715ed29ea88e7b61795999350": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1004,108 +1111,19 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "81c1b6fcd5f5b9a31c6a82b16b3c9ccbbeb0b2aa9932e9e215aae68c5e731867": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "b14df05beb9bc2faaec4721f4ab25d78343cd55d146e5b8a07ba997efb851893",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "88c38a7dcf439fe3df118c0d0c41f0a4b9be2e0780badd0dbdb56a7c27b01910": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "LOW",
-                    "name": "Low",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 0,
-                    "views": { "default": "LOW", "portion": "L" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "MED",
-                    "name": "Med",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "MED", "portion": "M" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "HIGH",
-                    "name": "High",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "HIGH", "portion": "H" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["controls"],
-                    "id": "CTRL-A",
-                    "name": "Control A",
-                    "parents": ["HIGH"],
-                    "position": 0,
-                    "views": { "default": "CTRL-A" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "9983e3d55f7d0deb29bf2b750789d694d1f840cd3a5a831dd464cf5b41f3e6c5": {
-            "body": {
-                "contextId": "sbx-7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "a589fc937d26bd4929d6bc3d746f3d93ac963d3d7e93e79bf6d120647263556f": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "defaultScope": "banner",
-                "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "ref-scheme-1",
-                "name": "Reference Scheme 1",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b14df05beb9bc2faaec4721f4ab25d78343cd55d146e5b8a07ba997efb851893",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "aa6890105a633a53c6199a5547b12f6d69dac492d3255e0983c289242c334044": {
+        "86e2fa1e518e153b7d01a0a41a1d44b5299e9e4dfe5bffc0efc2ac32fe4450dd": {
             "body": [
                 {
                     "id": "level",
                     "label": "Level",
                     "position": 0,
                     "required": true,
-                    "rollup": "max",
                     "single": true
                 },
                 {
@@ -1113,51 +1131,81 @@
                     "label": "Controls",
                     "position": 1,
                     "required": false,
-                    "rollup": "union",
                     "single": false
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "b8ca708640106327435dfc7416cf24c88700aa7cb4d47592d44b4fbe75cb15ad": {
+        "b71070f74510dcee725910716c1379d87dc2de8be46d2f1577ee8421f0e1455c": {
             "body": {
-                "access": {
-                    "id": "ref-scheme-1-access-rules",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "id": "ref-scheme-1",
-                "scheme": {
-                    "id": "ref-scheme-1",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
+                "marking": "NOTIONAL",
+                "rules": [
                     {
-                        "id": "ref-scheme-1",
-                        "roles": ["primary"],
-                        "selector": "ref-scheme-1",
-                        "version": "1.0.0"
+                        "access": {
+                            "id": "ref-scheme-1-access-rules",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        "attributesNeeded": ["level"],
+                        "dependsOn": [],
+                        "name": "Level",
+                        "overrides": [],
+                        "requirementText": "level >= data.level",
+                        "rule": {
+                            "artifact": {
+                                "id": "ref-scheme-1-access-rules",
+                                "kind": "access",
+                                "version": "1.0.0"
+                            },
+                            "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
+                            "ruleId": "level-rule"
+                        },
+                        "scheme": {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
                     }
-                ],
-                "version": "1.0.0"
+                ]
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b14df05beb9bc2faaec4721f4ab25d78343cd55d146e5b8a07ba997efb851893",
+                "x-ezclassify-resolved-composition": "b06439973d4ee94e81d2e0068173e923534643f848f2bed103be060962e76598",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "d2c21f9ba4fbffa46e0ab447382d3ab2b3551b6be8854e1145458aed00f4d26f": {
-            "body": [],
+        "caae54e12b2c9168fc7e5c6bb652cc95894f241570f10cba4caddbb250ac9cf5": {
+            "body": {
+                "contextId": "sbx-19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "ce003fe0b78f26b773744d40f90988989a43f1e4a7fa74be1cee492e5c1f9c9b": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "controls",
+                    "label": "Controls",
+                    "position": 1,
+                    "required": false,
+                    "single": false
+                }
+            ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "b06439973d4ee94e81d2e0068173e923534643f848f2bed103be060962e76598",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1274,87 +1322,13 @@
                 ]
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "dc07b9a18fb7984c4f7867211b0aadd83f91ac96ce7b2667879ff77d4a7fc4c0": {
-            "body": {
-                "marking": "NOTIONAL",
-                "rules": [
-                    {
-                        "access": {
-                            "id": "ref-scheme-1-access-rules",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        "attributesNeeded": ["level"],
-                        "dependsOn": [],
-                        "name": "Level",
-                        "overrides": [],
-                        "requirementText": "level >= data.level",
-                        "rule": {
-                            "artifact": {
-                                "id": "ref-scheme-1-access-rules",
-                                "kind": "access",
-                                "version": "1.0.0"
-                            },
-                            "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
-                            "ruleId": "level-rule"
-                        },
-                        "scheme": {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    }
-                ]
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b14df05beb9bc2faaec4721f4ab25d78343cd55d146e5b8a07ba997efb851893",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "ef61e2f1ec48d9d17a14df22d2dc1b8014596c44b6f40ff86c9028c8467edd1e": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "controls",
-                    "label": "Controls",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "b14df05beb9bc2faaec4721f4ab25d78343cd55d146e5b8a07ba997efb851893",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
-            "body": [{ "id": "marking", "label": "File marking" }],
-            "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "fb229709fa780ddaddf65c60dcad6d4801f916cb290e307f381d50565b527090": {
+        "d5be2a881ecab0988dc90c25f993c8e5e9f7635f4f5759556dee1eca3f0b9315": {
             "body": [
                 {
                     "categoryOrder": ["level", "controls"],
@@ -1381,16 +1355,153 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "b14df05beb9bc2faaec4721f4ab25d78343cd55d146e5b8a07ba997efb851893",
+                "x-ezclassify-resolved-composition": "b06439973d4ee94e81d2e0068173e923534643f848f2bed103be060962e76598",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "fbe8a7b3025f755e9a5a3699e4afcfc1711c52af199ca24763cd418d6c40d716": {
-            "body": [{ "id": "banner", "label": "Banner" }],
+        "dc8bd5c29565b0f80a08c8d9df6339e6105f9709042bcb6a92e8e4d8d8fab2e9": {
+            "body": {
+                "access": {
+                    "id": "ref-scheme-1-access-rules",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "id": "ref-scheme-1",
+                "scheme": {
+                    "id": "ref-scheme-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-scheme-1",
+                        "roles": ["primary"],
+                        "selector": "ref-scheme-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "b14df05beb9bc2faaec4721f4ab25d78343cd55d146e5b8a07ba997efb851893",
+                "x-ezclassify-resolved-composition": "b06439973d4ee94e81d2e0068173e923534643f848f2bed103be060962e76598",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e6ee37a490c9d281d7d633ad406398c65ea45c5c5e4478e97c6059a7320c438f": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "LOW", "portion": "L" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "MED",
+                    "name": "Med",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "MED", "portion": "M" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "HIGH", "portion": "H" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["controls"],
+                    "id": "CTRL-A",
+                    "name": "Control A",
+                    "parents": ["HIGH"],
+                    "position": 0,
+                    "views": { "default": "CTRL-A" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "b06439973d4ee94e81d2e0068173e923534643f848f2bed103be060962e76598",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
+            "body": [{ "id": "marking", "label": "File marking" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "fb96fa087901e5c016a79ac4627ea6a0cfec2fb0d172f1a90b733c59ad11c430": {
+            "body": {
+                "id": "ref-scheme-1",
+                "scheme": {
+                    "id": "ref-scheme-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-scheme-1",
+                        "roles": ["primary"],
+                        "selector": "ref-scheme-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "fbcc2e3aa7162dbfa9dd1dad1843c2026c2ff7c0a8ebc776e66d9f238a92967f": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "categoryViews": {
+                        "controls": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner"
+                },
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "id": "portion",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner",
+                    "view": "portion"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

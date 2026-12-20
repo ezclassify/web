@@ -155,14 +155,12 @@ function createDefaultProfile(): SchemePublicView {
             label: 'Category 1',
             single: false,
             required: false,
-            rollup: 'max',
         },
         {
             id: 'f2',
             label: 'Category 2',
             single: true,
             required: false,
-            rollup: 'max',
         },
     ];
     return {
@@ -180,7 +178,7 @@ function createDefaultProfile(): SchemePublicView {
                 view: 'default',
             },
         ],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         referenceSurfaceLabel: {
             singular: 'Handbook',
             plural: 'Handbooks',
@@ -293,7 +291,7 @@ export function createAsyncMockEngine(
             version: scheme.version,
             name: scheme.name,
             description: scheme.description,
-            defaultRenderFormat: scheme.defaultRenderFormat,
+            defaultOutputFormat: scheme.defaultOutputFormat,
             scopes: scheme.scopes,
             referenceSurfaceLabel: scheme.referenceSurfaceLabel ?? {
                 singular: 'Handbook',
@@ -319,6 +317,7 @@ export function createAsyncMockEngine(
         suggest: (input, options) => {
             record('suggest', [input, options]);
             const suggestions = scheme.concepts.map((c) => ({
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: c.categories[0],
                 label: c.name,

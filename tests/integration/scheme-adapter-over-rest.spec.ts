@@ -253,7 +253,10 @@ describe.each(CONTEXTS)(
         describe('suggest: the facet subscription path', () => {
             it('offers every concept of the first category, none chosen, with nothing chosen', async () => {
                 const offered = await scheme.suggest('');
-                const first = offered.suggestions.filter(
+                const concepts = offered.suggestions.filter(
+                    (s) => s.kind === 'concept',
+                );
+                const first = concepts.filter(
                     (s) => s.categoryId === f.primaryCategoryId,
                 );
                 expect(first.map((s) => s.conceptId).sort()).toEqual(
@@ -262,14 +265,15 @@ describe.each(CONTEXTS)(
                         .map((c) => c.id)
                         .sort(),
                 );
-                expect(offered.suggestions.some((s) => s.selected)).toBe(false);
+                expect(concepts.some((s) => s.selected)).toBe(false);
             });
 
-            it('marks a committed assertion chosen, with and without a surface', async () => {
+            it('marks a committed assertion chosen, with and without an explicit scope', async () => {
                 const chosen = (
                     offered: Awaited<ReturnType<typeof scheme.suggest>>,
                 ) =>
                     offered.suggestions
+                        .filter((s) => s.kind === 'concept')
                         .filter((s) => s.selected)
                         .map((s) => s.conceptId);
                 expect(chosen(await scheme.suggest(high))).toEqual([
@@ -280,7 +284,7 @@ describe.each(CONTEXTS)(
                 expect(
                     chosen(
                         await scheme.suggest(high, {
-                            surface: scopes[scopes.length - 1]!.id,
+                            scope: scopes[scopes.length - 1]!.id,
                         }),
                     ),
                 ).toEqual([f.highConceptId]);
@@ -305,18 +309,16 @@ describe.each(CONTEXTS)(
                 expect(byText.rendered).toBe(bySets.rendered);
             });
 
-            it('checkCoverage() tells a covered child from an uncovered one', async () => {
-                const covered = await scheme.checkCoverage(
-                    [f.lowConceptId],
-                    f.highConceptId,
-                );
-                expect(covered).toMatchObject({ covered: true, missing: [] });
-                const uncovered = await scheme.checkCoverage(
-                    [f.highConceptId],
+            it('checkCoverage() tells a covered part from an uncovered one', async () => {
+                const covered = await scheme.checkCoverage(f.highConceptId, [
                     f.lowConceptId,
-                );
+                ]);
+                expect(covered).toMatchObject({ covered: true, missing: [] });
+                const uncovered = await scheme.checkCoverage(f.lowConceptId, [
+                    f.highConceptId,
+                ]);
                 expect(uncovered.covered).toBe(false);
-                // The parent misses the child's own level.
+                // The whole lacks the part’s level.
                 expect(uncovered.missing).toContainEqual(
                     expect.objectContaining({
                         categoryId: f.primaryCategoryId,
@@ -348,10 +350,10 @@ describe.each(CONTEXTS)(
                     `(${f.lowConceptId})`,
                     `(${f.highConceptId})`,
                 ]);
-                expect(conceptIds(marked.results[0]!.result)).toContain(
+                expect(conceptIds(marked.results[0]!.validation)).toContain(
                     f.lowConceptId,
                 );
-                expect(conceptIds(marked.results[1]!.result)).toContain(
+                expect(conceptIds(marked.results[1]!.validation)).toContain(
                     f.highConceptId,
                 );
             });
@@ -386,7 +388,7 @@ describe.each(CONTEXTS)(
                     expect(coverage.reconstruction.status).toBe('unknown');
                 }
                 expect(scheme.getFormatCoverage!()).toEqual(
-                    scheme.getFormatCoverage!(profile.defaultRenderFormat),
+                    scheme.getFormatCoverage!(profile.defaultOutputFormat),
                 );
             });
 

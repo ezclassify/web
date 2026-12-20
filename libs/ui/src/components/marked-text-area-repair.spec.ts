@@ -88,11 +88,11 @@ function createMockEngine(overrides: Record<string, any> = {}): any {
                 view: 'default',
             },
         ],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         embeddedMarking: [
             { pattern: '\\(([^)]+)\\)', template: '({marking}) ' },
         ],
-        contextFormats: { part: ['default'] },
+        roleFormats: { part: ['default'] },
         ...overrides.scheme,
     };
 
@@ -102,7 +102,7 @@ function createMockEngine(overrides: Record<string, any> = {}): any {
             id: scheme.id,
             version: scheme.version,
             name: scheme.name,
-            defaultRenderFormat: scheme.defaultRenderFormat,
+            defaultOutputFormat: scheme.defaultOutputFormat,
             formats: mockRenderFormats(scheme.formats),
             scopes: [],
         }),
@@ -138,12 +138,12 @@ function createMockEngine(overrides: Record<string, any> = {}): any {
                 const marking = m[0];
                 const inner = m[1];
                 results.push({
-                    start: m.index,
-                    end: m.index + marking.length,
+                    span: { start: m.index, end: m.index + marking.length },
+
                     marking,
                     wrapped: true,
                     inner,
-                    result: {
+                    validation: {
                         assertions: [
                             {
                                 conceptId: inner.replace(/[^A-Z]/g, ''),
@@ -195,7 +195,14 @@ describe('MarkedTextArea repair rendering', () => {
         const result = {
             ...engine.process('S'),
             valid: false,
-            errors: [{ constraintId: 'missing', message: 'Select a level.' }],
+            errors: [
+                {
+                    id: 'missing',
+                    kind: 'rule',
+                    ruleId: 'missing',
+                    message: 'Select a level.',
+                },
+            ],
         };
         engine.process = vi.fn(
             (_input: string, opts?: { assertions?: unknown[] }) =>
@@ -204,12 +211,12 @@ describe('MarkedTextArea repair rendering', () => {
         engine.scan = () =>
             scanned([
                 {
-                    start: 0,
-                    end: 3,
+                    span: { start: 0, end: 3 },
+
                     marking: '(S)',
                     wrapped: true,
                     inner: 'S',
-                    result: { ...result, recognition },
+                    validation: { ...result, recognition },
                 },
             ]);
         const textarea = document.createElement('textarea');
@@ -279,12 +286,12 @@ describe('MarkedTextArea repair rendering', () => {
             scan: () =>
                 scanned([
                     {
-                        start: 0,
-                        end: 5,
+                        span: { start: 0, end: 5 },
+
                         marking: '(TSX)',
                         wrapped: true,
                         inner: 'TSX',
-                        result: {
+                        validation: {
                             assertions: [],
                             rendered: 'TS//OC/NF',
                             valid: true,
@@ -357,12 +364,12 @@ describe('MarkedTextArea repair rendering', () => {
                     const repaired = inner.trim() === 'TSX' ? 'TS' : inner;
                     if (repaired !== inner) repairApplied = true;
                     results.push({
-                        start: m.index,
-                        end: m.index + marking.length,
+                        span: { start: m.index, end: m.index + marking.length },
+
                         marking,
                         wrapped: true,
                         inner,
-                        result: {
+                        validation: {
                             assertions: [
                                 {
                                     conceptId: repaired,
@@ -423,9 +430,10 @@ describe('MarkedTextArea repair rendering', () => {
         'preserves loaded source even for an engine repair (valid=%s)',
         async (valid) => {
             const fix = {
+                kind: 'rule',
                 ruleId: 'si-g-requires-orcon',
                 action: 'add',
-                add: [{ conceptId: 'ORCON', categoryId: 'dissem' }],
+                adds: [{ conceptId: 'ORCON', categoryId: 'dissem' }],
                 message: 'Added ORCON',
             };
             const read = (inner: string) => ({
@@ -444,12 +452,15 @@ describe('MarkedTextArea repair rendering', () => {
                 scan: (text: string) =>
                     scanned(
                         Array.from(text.matchAll(/\(([^)]+)\)/g), (match) => ({
-                            start: match.index,
-                            end: match.index! + match[0].length,
+                            span: {
+                                start: match.index,
+                                end: match.index! + match[0].length,
+                            },
+
                             marking: match[0],
                             inner: match[1],
                             wrapped: true,
-                            result: read(match[1]),
+                            validation: read(match[1]),
                         })),
                     ),
             });
@@ -511,12 +522,12 @@ describe('MarkedTextArea repair rendering', () => {
                 sourceNeedsRepair = repairNeeded;
                 return scanned([
                     {
-                        start: 0,
-                        end: repairNeeded ? 5 : 4,
+                        span: { start: 0, end: repairNeeded ? 5 : 4 },
+
                         marking: repairNeeded ? '(TSX)' : '(TS)',
                         inner: repairNeeded ? 'TSX' : 'TS',
                         wrapped: true,
-                        result: {
+                        validation: {
                             assertions,
                             rendered: 'TS',
                             valid: true,
@@ -565,7 +576,9 @@ describe('MarkedTextArea repair rendering', () => {
             },
         ];
         const finding = {
-            constraintId: 'whole-review',
+            id: 'whole-review',
+            kind: 'rule',
+            ruleId: 'whole-review',
             message: 'Update this mark.',
         };
         const invalid = {
@@ -578,6 +591,7 @@ describe('MarkedTextArea repair rendering', () => {
             appliedFixes: [],
             proposedFixes: [
                 {
+                    resolves: ['whole-review'],
                     message: 'Replace S with TS.',
                     rendered: 'TS',
                     keeps: [],
@@ -594,12 +608,12 @@ describe('MarkedTextArea repair rendering', () => {
             scan: vi.fn(() =>
                 scanned([
                     {
-                        start: 0,
-                        end: 3,
+                        span: { start: 0, end: 3 },
+
                         marking: '(S)',
                         inner: 'S',
                         wrapped: true,
-                        result: { ...invalid, valid: true, errors: [] },
+                        validation: { ...invalid, valid: true, errors: [] },
                     },
                 ]),
             ),
@@ -616,9 +630,9 @@ describe('MarkedTextArea repair rendering', () => {
         const field = new MarkedTextArea();
         try {
             await field.init(container, toCtx(engine), {
-                resolveContext: () => ({
+                resolveMarkingPlacement: () => ({
                     role: 'part',
-                    partOf: { rendered: 'TS' },
+                    document: { whole: { marking: 'TS' } },
                 }),
             });
             textarea.value = '(S) Edited prose.';
@@ -650,9 +664,11 @@ describe('MarkedTextArea repair rendering', () => {
 
     it('never commits a proposed fix that requires an explicit author decision', async () => {
         const proposal = {
-            ruleId: 'explicit-fdr',
-            action: 'add',
-            target: { conceptId: 'RELIDO', categoryId: 'dissem' },
+            resolves: ['explicit-fdr'],
+            rendered: 'S//RELIDO',
+            keeps: [{ conceptId: 'S', categoryId: 'level' }],
+            adds: [{ conceptId: 'RELIDO', categoryId: 'dissem' }],
+            removes: [],
             message: 'Choose RELIDO explicitly',
         };
         const authoredAssertions = [
@@ -671,7 +687,9 @@ describe('MarkedTextArea repair rendering', () => {
                 inputWasValid: false,
                 errors: [
                     {
-                        constraintId: 'explicit-fdr',
+                        id: 'explicit-fdr',
+                        kind: 'rule',
+                        ruleId: 'explicit-fdr',
                         message: proposal.message,
                     },
                 ],
@@ -686,19 +704,21 @@ describe('MarkedTextArea repair rendering', () => {
                 const inner = marking.slice(1, -1);
                 return scanned([
                     {
-                        start: 0,
-                        end: marking.length,
+                        span: { start: 0, end: marking.length },
+
                         marking,
                         wrapped: true,
                         inner,
-                        result: {
+                        validation: {
                             assertions: authoredAssertions,
                             rendered: marking.slice(1, -1),
                             valid: false,
                             inputWasValid: false,
                             errors: [
                                 {
-                                    constraintId: 'explicit-fdr',
+                                    id: 'explicit-fdr',
+                                    kind: 'rule',
+                                    ruleId: 'explicit-fdr',
                                     message: proposal.message,
                                 },
                             ],
@@ -741,6 +761,7 @@ describe('MarkedTextArea repair rendering', () => {
 
     it('repairs only the captured text in a nondefault wrapper', async () => {
         const fix = {
+            resolves: ['missing'],
             message: 'Insert separator.',
             rendered: 'A/B',
             keeps: [],
@@ -758,7 +779,14 @@ describe('MarkedTextArea repair rendering', () => {
             ],
             rendered: 'A',
             valid: false,
-            errors: [{ constraintId: 'missing', message: fix.message }],
+            errors: [
+                {
+                    id: 'missing',
+                    kind: 'rule',
+                    ruleId: 'missing',
+                    message: fix.message,
+                },
+            ],
             warnings: [],
             appliedFixes: [],
             assessment: NO_LOSS,
@@ -770,12 +798,12 @@ describe('MarkedTextArea repair rendering', () => {
             scan: (text: string) =>
                 scanned(
                     Array.from(text.matchAll(/\[([^\]]+)\]/g), (m) => ({
-                        start: m.index,
-                        end: m.index! + m[0].length,
+                        span: { start: m.index, end: m.index! + m[0].length },
+
                         marking: m[0],
                         wrapped: true,
                         inner: m[1],
-                        result: read(m[1]),
+                        validation: read(m[1]),
                         proposedFixes: [fix],
                     })),
                 ),
@@ -815,11 +843,11 @@ describe('MarkedTextArea repair rendering', () => {
             scan: () =>
                 scanned([
                     {
-                        start: 0,
-                        end: 5,
+                        span: { start: 0, end: 5 },
+
                         marking: '(BAD)',
                         wrapped: true,
-                        result: {
+                        validation: {
                             assertions: [],
                             rendered: 'BAD',
                             valid: false,
@@ -865,9 +893,10 @@ describe('MarkedTextArea repair rendering', () => {
         // nothing (the fix changes no written value), so the long spelling
         // stands until the author edits that mark.
         const hidden = {
+            kind: 'rule',
             ruleId: 'nonpublic-is-internal-by-default',
             action: 'add',
-            add: [{ categoryId: 'recipient', conceptId: 'DISTRICT' }],
+            adds: [{ categoryId: 'recipient', conceptId: 'DISTRICT' }],
             message: 'Added DISTRICT',
         };
         const SHORT: Record<string, string> = {
@@ -916,12 +945,15 @@ describe('MarkedTextArea repair rendering', () => {
                     let m;
                     while ((m = re.exec(text)) !== null) {
                         results.push({
-                            start: m.index,
-                            end: m.index + m[0].length,
+                            span: {
+                                start: m.index,
+                                end: m.index + m[0].length,
+                            },
+
                             marking: m[0],
                             wrapped: true,
                             inner: m[1],
-                            result: read(m[1]),
+                            validation: read(m[1]),
                         });
                     }
                     return scanned(results);

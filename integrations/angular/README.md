@@ -53,7 +53,7 @@ real HTTP, so the form works before you have a runtime of your own.
 ```bash
 docker run --rm -p 3000:8080 \
   -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:4200 \
-  ghcr.io/ezclassify/developer-runtime
+  ghcr.io/ezclassify/dev
 ```
 
 The complete app is in [`examples/angular-example`](https://github.com/ezclassify/web/tree/main/examples/angular-example).

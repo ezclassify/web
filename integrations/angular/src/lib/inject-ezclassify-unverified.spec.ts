@@ -13,11 +13,6 @@ import { createUnverifiableContext } from '../../../../libs/ui/test-fixtures/unv
 
 const UNVERIFIED = 'data-ezclassify-unverified';
 
-async function settle(): Promise<void> {
-    for (let index = 0; index < 8; index++)
-        await new Promise<void>((tick) => setTimeout(tick, 25));
-}
-
 function report(host: HTMLElement, unverified: boolean): void {
     host.toggleAttribute(UNVERIFIED, unverified);
     host.dispatchEvent(
@@ -68,7 +63,11 @@ describe('injectEzClassifyUnverified in a real field', () => {
         const fixture = TestBed.createComponent(FormComponent);
         document.body.append(fixture.nativeElement);
         fixture.detectChanges();
-        await settle();
+        await vi.waitFor(() =>
+            expect(
+                fixture.nativeElement.querySelectorAll('.marking-field-host'),
+            ).toHaveLength(2),
+        );
         const editor = fixture.nativeElement.querySelector(
             '.marking-field-host',
         ) as HTMLTextAreaElement;
@@ -80,18 +79,21 @@ describe('injectEzClassifyUnverified in a real field', () => {
         expect(fixture.componentInstance.mine()).toBe(false);
         controls.down = true;
         type('sec');
-        await settle();
+        await vi.waitFor(() =>
+            expect(fixture.componentInstance.mine()).toBe(true),
+        );
         expect(
             fixture.nativeElement
                 .querySelector('#mine')
                 .hasAttribute(UNVERIFIED),
         ).toBe(true);
-        expect(fixture.componentInstance.mine()).toBe(true);
+
         expect(fixture.componentInstance.other()).toBe(false);
         controls.down = false;
         type('secret zzz');
-        await settle();
-        expect(fixture.componentInstance.mine()).toBe(false);
+        await vi.waitFor(() =>
+            expect(fixture.componentInstance.mine()).toBe(false),
+        );
     });
 });
 

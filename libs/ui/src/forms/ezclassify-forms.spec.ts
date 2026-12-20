@@ -59,7 +59,7 @@ function createProfile(): SchemePublicView {
                 view: 'default',
             },
         ],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
@@ -71,7 +71,7 @@ function createEngine() {
             id: p.id ?? 'test',
             version: p.version ?? '1.0',
             name: p.name ?? 'Test',
-            defaultRenderFormat: p.defaultRenderFormat ?? 'default',
+            defaultOutputFormat: p.defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(p.formats ?? []),
             scopes: p.scopes ?? [],
         })),

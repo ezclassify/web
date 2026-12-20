@@ -22,14 +22,14 @@ async function engine(roleAware: boolean, hideValues = false) {
                                 id: 'head',
                                 label: 'Head',
                                 single: true,
-                                required: false,
+
                                 rollup: 'union',
                             },
                             {
                                 id: 'values',
                                 label: 'Values',
                                 single: false,
-                                required: false,
+
                                 rollup: 'union',
                             },
                         ],
@@ -120,17 +120,17 @@ describe('whole edit contribution work', () => {
         await store.publishRendered('part', 'SAME');
         await settle();
         expect(
-            store.get('part').assertions.some((a) => a.source === 'context'),
+            store.get('part').assertions.some((a) => a.source === 'whole'),
         ).toBe(false);
         await store.publishRendered('whole', 'A');
         await settle();
         expect(store.get('part').assertions).toContainEqual(
-            expect.objectContaining({ conceptId: 'A', source: 'context' }),
+            expect.objectContaining({ conceptId: 'A', source: 'whole' }),
         );
         await store.publishRendered('whole', 'B');
         await settle();
         expect(store.get('part').assertions).toContainEqual(
-            expect.objectContaining({ conceptId: 'B', source: 'context' }),
+            expect.objectContaining({ conceptId: 'B', source: 'whole' }),
         );
         expect(
             store.get('part').assertions.some((a) => a.conceptId === 'A'),
@@ -174,7 +174,7 @@ describe('whole edit contribution work', () => {
         await settle();
         const before = store.get('whole').rendered;
         expect(store.get('part').assertions).toContainEqual(
-            expect.objectContaining({ conceptId: 'A', source: 'context' }),
+            expect.objectContaining({ conceptId: 'A', source: 'whole' }),
         );
         await store.publishAssertions('whole', [
             fact('SAME', 'head'),
@@ -183,7 +183,7 @@ describe('whole edit contribution work', () => {
         await settle();
         expect(store.get('whole').rendered).toBe(before);
         expect(store.get('part').assertions).toContainEqual(
-            expect.objectContaining({ conceptId: 'B', source: 'context' }),
+            expect.objectContaining({ conceptId: 'B', source: 'whole' }),
         );
         expect(
             store.get('part').assertions.some((a) => a.conceptId === 'A'),

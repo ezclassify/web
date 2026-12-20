@@ -366,8 +366,11 @@ export abstract class MarkedFieldBase<
         this.partsAvailable = schemeHasParts(resolvedScheme);
         // A scheme with no parts has no part role to read the field's marking
         // in, whatever context its place declares.
-        if (!this.partsAvailable && this.options.resolveContext)
-            this.options = { ...this.options, resolveContext: undefined };
+        if (!this.partsAvailable && this.options.resolveMarkingPlacement)
+            this.options = {
+                ...this.options,
+                resolveMarkingPlacement: undefined,
+            };
         this.embeddedStyle =
             (
                 resolvedScheme as unknown as {
@@ -392,7 +395,7 @@ export abstract class MarkedFieldBase<
                       inDeclarationOrder(listed, meta)[0] ??
                           defaultSurfaceOf(
                               formats,
-                              this.scheme.defaultRenderFormat,
+                              this.scheme.defaultOutputFormat,
                           ),
                   );
         // A field that lists scopes writes them as one mark: in the format it
@@ -841,13 +844,13 @@ export abstract class MarkedFieldBase<
 
     /**
      * The scheme's declared render format for a part of a marking, if it names
-     * one. Matches the `defaultPartRenderFormat` field it reads.
+     * one. Matches the `defaultPartOutputFormat` field it reads.
      *
      * @returns The format id, or undefined when the scheme declares none
      */
     protected pickPartFormat(): string | undefined {
         if (!this.partsAvailable) return undefined;
-        return this.engine.getSchemeMeta().defaultPartRenderFormat ?? undefined;
+        return this.engine.getSchemeMeta().defaultPartOutputFormat ?? undefined;
     }
 
     /**
@@ -860,8 +863,8 @@ export abstract class MarkedFieldBase<
      */
     private schemeDefaultFormat(knownFormatIds: string[]): string {
         const declaredDefault = (
-            this.scheme as unknown as { defaultRenderFormat?: string }
-        ).defaultRenderFormat;
+            this.scheme as unknown as { defaultOutputFormat?: string }
+        ).defaultOutputFormat;
         return declaredDefault ?? knownFormatIds[0] ?? '';
     }
 
@@ -875,7 +878,7 @@ export abstract class MarkedFieldBase<
     protected documentMarkings(): ScanDocumentMarkings | undefined {
         if (!this.partsAvailable) return undefined;
         const held = this.options.resolveDocumentMarkings?.(this.container);
-        const whole = held?.whole?.trim() ?? '';
+        const whole = held?.whole;
         const parts = [
             ...new Set(
                 (held?.parts ?? []).map((part) => part.trim()).filter(Boolean),
@@ -981,7 +984,7 @@ export abstract class MarkedFieldBase<
                 formatId: this.scanFormat,
                 scope: this.options.scope,
                 scopes: this.options.scopes,
-                resolveContext: this.options.resolveContext,
+                resolveMarkingPlacement: this.options.resolveMarkingPlacement,
                 tooltips: this.options.tooltips,
                 tooltipConceptProperty: this.options.tooltipConceptProperty,
                 onBlurCommit: (outcome) => {

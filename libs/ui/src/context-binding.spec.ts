@@ -26,7 +26,7 @@ function contextHolding(
     const viewOf = (id: string, format: string) =>
         ({
             getScheme: () => ({ id }),
-            getSchemeMeta: () => ({ defaultRenderFormat: format }),
+            getSchemeMeta: () => ({ defaultOutputFormat: format }),
         }) as unknown as ContextSchemeEngineAdapter;
     const primary = viewOf('primary-id', 'primary-format');
     // One view per selector the Context holds besides its primary, as a

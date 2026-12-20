@@ -81,7 +81,7 @@ Views attach to a marking or a level and never contribute to one:
 
 A part relationship is a coverage relationship: "this part's content must be
 covered by its whole." It does not move data. A whole is processed with its
-parts' markings as `parts`, so its errors and fixes account for them (see
+parts' markings as `document.parts`, so its errors and fixes account for them (see
 ARCHITECTURE.md, "A whole is processed with its parts").
 
 ### 1.1 Levels: page, collection, whole
@@ -327,7 +327,7 @@ checks, access decisions, secondary aggregations). The contract is
 **structured-form-in, structured-form-out**; rendering is the last
 step.
 
-`engine.aggregate(inputs: string[], …)` serves callers that hold
+`engine.aggregate(markings: string[], …)` serves callers that hold
 strings (a server endpoint parsing JSON bodies, an external tool reading
 a document). Both paths share the same post-parse pipeline; the only
 difference is that `aggregate(strings)` runs the parser on each input
@@ -374,10 +374,9 @@ A part is never a whole of further parts. Grouping happens one level up:
 wholes belong to collections, and collections to collections, so a folder tree
 is collections of wholes, not a chain of parts.
 
-This is the right shape because the engine itself treats these as one
-kind of thing. `engine.process` doesn't care if you're processing a
-whole or a part; `context.role` flags it on the call, but the marking
-object stays one type. The UI mirrors that.
+The UI passes the marking's `role` to `engine.process`. Both roles use the
+same marking type. For a part, `document.whole` supplies the containing
+marking.
 
 Standalone `marking`, `tags`, `marked-input`, and `text` controllers declare
 their own marking identity through their DOM `id` (an id is assigned when
@@ -426,9 +425,9 @@ own part affordances:
 The host's markup stays as it is under any scheme. A marking the host places
 in another, through `data-ezclassify-part-of`, a host nested in a
 `data-ezclassify-whole` container, `data-ezclassify-role="part"`, the
-`holdsPart` option or a component's `resolveContext`, still mounts. The scheme
-has no part role to read it in, so the ui reads it as a whole and never sends
-a part context, which the engine would refuse with `INVALID_INPUT`.
+`holdsPart` option or a component's `resolveMarkingPlacement`, still mounts.
+The UI reads it as a whole because the scheme has no part role. Sending
+`role: 'part'` would produce `INVALID_INPUT`.
 
 The place still says which marking has to cover it:
 
@@ -699,11 +698,15 @@ scheme's default for a whole marking and its part default for a part. A
 scheme that writes each role in a view of its own would otherwise write it in
 the view of whatever role the text happened to read as.
 
+When a whole carries facts from another scope, the store asks for its field's
+declared output alongside the engine's automatic rendering of the whole.
+The field keeps its own text and assessment. The engine proves fixes against
+the whole, including the facts the field cannot print.
+
 `rendered` is the engine's rendering of the text it read, verbatim, with every
-fix the engine applied, whether the result is valid or not. `appliedFixes` says
-what the engine changed to get there, and `errors` and `proposedFixes` are the
-engine's judgment of `rendered` itself: what is still wrong with the marking
-the store holds and how to fix it. Text the engine could not read stays in
+fix the engine applied. `appliedFixes` says what the engine changed to get
+there. `errors` and `proposedFixes` describe what remains wrong with the
+marking the store holds and how to fix it. Text the engine could not read stays in
 `rendered` where the engine wrote it. When the result says the rendering is not
 a reading of the text (no recognition metadata, or a rendering the engine
 refused to write), `rendered` keeps the original text and the state has no
@@ -729,8 +732,8 @@ sides in sync. That logic lives in the store implementation, exactly
 once.
 
 `valid` and `errors` are populated even when the rendered string is
-empty; the engine reports "no assertions" as a valid empty state, not
-an error.
+empty. A scheme can require a choice to establish a marking before any
+other facts are present.
 
 ## 5. Dual publish API
 
@@ -1038,8 +1041,8 @@ assertion-side views to it.
 ## 7. Coverage is a check, never a push
 
 When a part changes, or when its whole changes, the library re-runs
-`engine.checkCoverage(children, parent)` for every affected parent and
-processes each child with its parent as `partOf`.
+`engine.checkCoverage(whole, parts)` for every affected whole and
+judges each part with the whole supplied in `document.whole`.
 
 The engine compares each child with its parent and says on the child's own
 result when the child exceeds it: the parent lacks something the child
@@ -1234,7 +1237,9 @@ await publishFacetSelection(
 ```
 
 Use `store.subscribeFacet(markingId, categoryId, listener)` when the control
-also needs live `allowableOptions` and `selectedAssertions`, and
+also needs live `allowableOptions` and `selectedAssertions` (every allowable
+option can be chosen; see "What an option tells the control" in
+[third-party-controls.md](third-party-controls.md)), and
 `store.getFacet(markingId, categoryId)` for the synchronous read that pairs
 with it, the same way `get` pairs with `subscribe`. The UI library continues to
 own its DOM, overlay/portal, keyboard handling, and styling; EzClassify owns

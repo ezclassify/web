@@ -2,85 +2,7 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0b1adf450d527f91fd8673bdbe466e98c87a61d49fc74e813a0b689d819c7f6f": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "controls",
-                    "label": "Controls",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "352491234c60fdefd87c1317bb4aa82b5be110da1bc9c26c1a954f0f73e1c10c": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/" },
-                    "categoryViews": {
-                        "controls": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "marking"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "48a4503e3c687427f4a202237ffdfb3040f04641c8987a737dc6306722f72b44": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "description": "Example profile for forms library e2e spec",
-                "hasParts": false,
-                "hasWholeCategoryRequirements": false,
-                "id": "forms-example",
-                "name": "Forms Example",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "56ddd44613d87989cad37520ee0d120fef4bb57779c15bfc5c97c227f58e90dd": {
-            "body": {
-                "contextId": "sbx-7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "64837e1b41690703f4a10e8926aa38470f91302605997f07b94b34a81fb74396": {
+        "362a1b83c523c962093cb0e2cfa4c0a7adc7fb822e2c0261063273587a75b112": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -113,51 +35,30 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["HIGH"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         },
                         {
-                            "category": "controls",
+                            "categoryId": "controls",
                             "concepts": ["CTRL-B"],
-                            "operation": "union",
                             "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "HIGH/CTRL-B",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "96143d702ef4c957ed2a2b82afc8ec8162064011b2082ec32e9f4461730d771f": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "9d14bf17a955f250c7eb4d8f1e16a3265b0166d9f3a0e29df9e53966138e992b": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "a7b0058a525886b11f8c7bbc0c426873790ae368d54d3185318e0c6bc18963aa": {
+        "51bc7cbb2ee65e2415ab0462985cc72e7f67830219d9c177607313911dd98f6f": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -204,8 +105,8 @@
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
+                        "scope": "marking",
                         "status": "complete",
-                        "surface": "marking",
                         "unmatched": []
                     },
                     "rendered": "HIGH/CTRL-B",
@@ -215,38 +116,125 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "b170e552183521977849d735d8bbd0e0fd051c25cf44d7984732440f40ba44b9": {
-            "body": {
-                "id": "forms-example",
-                "scheme": {
-                    "id": "forms-example",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "forms-example",
-                        "roles": ["primary"],
-                        "selector": "forms-example",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
+        "54cb27e1b5fbbdf1256467a49c746539b4a89bee54dbe5963e7b5e18783937b5": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "b781ca8ae43afdb46dee024e7e6cc44b1fcdb0c59a495d24ea8e4c6a38322fca": {
+        "5cce7afc34bb26c427112b5fdebbc42c3ab7d459875f78cd0fe59c11f8a1c930": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "forms-example",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "forms-example",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "LOW",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5f5e5c4e83073649088cfe2ee07821cf7ad8db040be6af2a2d72a349880a1776": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/" },
+                    "categoryViews": {
+                        "controls": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "marking"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "84dc3f0be4f4a4fd72d1996d7d8c137b9c041212756f606cf88701647e651d8f": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultWholeOutputFormat": "default",
+                "description": "Example profile for forms library e2e spec",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "forms-example",
+                "name": "Forms Example",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "c055d784e8f8d0622a4d71294f12fd91f63a6a7b20119e3672503a2e18777741": {
             "body": [
                 {
                     "aliases": [],
@@ -298,13 +286,53 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "c052c158feb24a07c1991c9f28f4f166789840a3529f59d654408a0a1a709276": {
+        "c7b1dd0d110b20710860b832fec83539aff33c0c2cd3ca7735679a81a725d836": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "ccf58c75ce115598cc82006eeb188cf6ee457b2ba64f256f71df17d3e96445b9": {
+            "body": {
+                "contextId": "sbx-871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "e8fa70ab63dd083eb2d4d3cc7f34e6b97e3bc3557e8977b133896153e9aa0f0b": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "controls",
+                    "label": "Controls",
+                    "position": 1,
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "ea1b6397f4fbe0f569305d81772e2662f974039493f47fef603b5573e9556204": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -337,87 +365,52 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["HIGH"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         },
                         {
-                            "category": "controls",
+                            "categoryId": "controls",
                             "concepts": ["CTRL-B"],
-                            "operation": "union",
                             "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "HIGH/CTRL-B",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "fae53e9f7ae26cefaed65e98666e6a44a099b119e4c0f70c7aff29972dbbcd5c": {
+        "edd44acf71161a27b718c04e7f5a634afc7370a55e9dc73b88ebccb50a4edf60": {
             "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "forms-example",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "forms-example",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+                "id": "forms-example",
+                "scheme": {
+                    "id": "forms-example",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "LOW",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
+                "schemes": [
+                    {
+                        "id": "forms-example",
+                        "roles": ["primary"],
+                        "selector": "forms-example",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7d40db4b324b64a13424cc21b3261452025fa9e068c720a63f1952bd71740402",
+                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         }
     }

@@ -28,7 +28,7 @@
  *
  * The named condition `when-high` holds while the marking's level is HIGH.
  */
-import type { Assertion, AssertionRef } from '@ezclassify/types';
+import type { Assertion, AssertionReference } from '@ezclassify/types';
 import { mockScanOutcome } from '../src/engine-result-mock';
 import { mockRenderFormats } from '../src/render-format-layout-mock';
 import type { EngineCall } from './part-requirement-engine';
@@ -68,20 +68,18 @@ const FORMATS = [
     },
 ];
 const CATEGORIES = [
-    { id: 'level', label: 'Level', single: true, rollup: 'max' },
-    { id: 'tag', label: 'Tag', single: false, rollup: 'union' },
+    { id: 'level', label: 'Level', single: true },
+    { id: 'tag', label: 'Tag', single: false },
     {
         id: 'signer',
         label: 'Signer',
         single: true,
-        rollup: 'union',
         scopes: ['record'],
     },
     {
         id: 'basis',
         label: 'Basis',
         single: false,
-        rollup: 'union',
         scopes: ['record'],
     },
 ].map((category, position) => ({ required: false, position, ...category }));
@@ -92,7 +90,7 @@ const fact = (conceptId: string): Assertion => ({
     confidence: 'certain',
     source: 'parse',
 });
-const ref = (a: Assertion): AssertionRef => ({
+const ref = (a: Assertion): AssertionReference => ({
     categoryId: a.categoryId,
     conceptId: a.conceptId,
 });
@@ -122,10 +120,11 @@ function write(facts: readonly Assertion[], surface: string): string {
 interface ProcessOpts {
     assertions?: Assertion[];
     outputFormat?: string;
-    surface?: string;
-    parts?: string[];
+    outputs?: string[];
+    scope?: string;
+    document?: { parts?: string[] };
     evaluateConditions?: string[];
-    context?: { role?: string };
+    role?: string;
 }
 
 /** One judgment of a marking, as the engine gives it. */
@@ -141,7 +140,7 @@ function judge(
             ? 'record'
             : opts?.outputFormat === HEADER
               ? 'header'
-              : (opts?.surface ?? 'header');
+              : (opts?.scope ?? 'header');
     const reading =
         typeof input === 'string' ? read(input) : { facts: [], unread: [] };
     const stated = [
@@ -153,26 +152,24 @@ function judge(
         ...new Map(stated.map((a) => [a.conceptId, fact(a.conceptId)])),
     ].map(([, a]) => a);
     const has = (id: string) => facts.some((a) => a.conceptId === id);
-    const errors: Array<{
-        constraintId: string;
-        message: string;
-        categoryId?: string;
-        affectedConcepts?: string[];
-    }> = reading.unread.map((word) => ({
-        constraintId: '_unmatched_token',
-        message: `"${word}" was not recognized.`,
-    }));
+    const errors: import('@ezclassify/types').ValidationError[] =
+        reading.unread.map((word) => ({
+            id: 'unmatched-token',
+            kind: 'unmatched-token',
+            message: `"${word}" was not recognized.`,
+        }));
     const level = Math.max(
         0,
         ...facts
             .filter((a) => a.categoryId === 'level')
             .map((a) => RANK[a.conceptId]),
     );
-    for (const part of opts?.parts ?? []) {
+    for (const part of opts?.document?.parts ?? []) {
         const { facts: partFacts, unread } = read(part);
         if (unread.length || partFacts.length === 0) {
             errors.push({
-                constraintId: '_invalid_part',
+                id: 'invalid-part',
+                kind: 'invalid-part',
                 message: 'A clause does not read as a valid clause marking.',
             });
             continue;
@@ -180,13 +177,14 @@ function judge(
         for (const p of partFacts.filter((a) => a.categoryId === 'level'))
             if (RANK[p.conceptId] > level)
                 errors.push({
-                    constraintId: `_part-coverage:level:${p.conceptId}`,
+                    id: 'coverage-' + p.conceptId,
+                    kind: 'part-coverage',
                     message: `The header does not cover ${p.conceptId}, which a clause carries.`,
                     categoryId: 'level',
-                    affectedConcepts: [p.conceptId],
+                    affectedConcepts: [p],
                 });
     }
-    const highest = (opts?.parts ?? [])
+    const highest = (opts?.document?.parts ?? [])
         .flatMap((part) => read(part).facts)
         .filter((a) => a.categoryId === 'level')
         .sort((a, b) => RANK[b.conceptId] - RANK[a.conceptId])[0];
@@ -195,6 +193,9 @@ function judge(
         highest && RANK[highest.conceptId] > level
             ? [
                   {
+                      resolves: errors
+                          .filter((e) => e.kind === 'part-coverage')
+                          .map((e) => e.id),
                       message: `Replace ${held.map((a) => a.conceptId).join(', ') || 'nothing'} with ${highest.conceptId}`,
                       rendered: write(
                           [
@@ -216,89 +217,99 @@ function judge(
         !facts.some((a) => a.categoryId === 'signer')
     )
         errors.push({
-            constraintId: '_required-category:signer',
+            id: 'required-category',
+            kind: 'required-category',
             message: 'Signer is required.',
             categoryId: 'signer',
         });
     if (
         requireLevel &&
-        opts?.context?.role !== 'part' &&
+        opts?.role !== 'part' &&
         !facts.some((a) => a.categoryId === 'level')
     )
         errors.push({
-            constraintId: '_required-category:level',
+            id: 'required-category',
+            kind: 'required-category',
             message: 'Level is required.',
             categoryId: 'level',
         });
-    if (
-        strict &&
-        opts?.context?.role !== 'part' &&
-        has('HIGH') &&
-        !has('TAG-A')
-    )
+    if (strict && opts?.role !== 'part' && has('HIGH') && !has('TAG-A'))
         errors.push({
-            constraintId: 'high-needs-tag',
+            id: 'high-needs-tag',
+            kind: 'rule',
+            ruleId: 'high-needs-tag',
             message: 'A HIGH header must carry TAG-A.',
-            affectedConcepts: ['TAG-A'],
+            affectedConcepts: [{ categoryId: 'tag', conceptId: 'TAG-A' }],
         });
     if (
         documentSigner &&
-        opts?.parts !== undefined &&
-        opts?.context?.role !== 'part' &&
+        opts?.document?.parts !== undefined &&
+        opts?.role !== 'part' &&
         has('HIGH') &&
         !facts.some((a) => a.categoryId === 'signer') &&
-        !errors.some((e) => e.constraintId === '_required-category:signer')
+        !errors.some(
+            (e) => e.kind === 'required-category' && e.categoryId === 'signer',
+        )
     )
         errors.push({
-            constraintId: '_required-category:signer',
+            id: 'required-category',
+            kind: 'required-category',
             message: 'Signer is required.',
             categoryId: 'signer',
         });
     // A call restricted to a surface is judged on what it states.
-    const restricted = opts?.surface;
+    const restricted = opts?.scope;
     const findings = restricted
         ? errors.filter((error) =>
               error.categoryId !== undefined
                   ? SCOPE_OF[error.categoryId] === restricted
                   : !error.affectedConcepts?.some(
-                        (id) => SCOPE_OF[CATEGORY[id]] !== restricted,
+                        ({ categoryId }) => SCOPE_OF[categoryId] !== restricted,
                     ),
           )
         : errors;
-    const onSurface = facts.filter((a) => SCOPE_OF[a.categoryId] === surface);
-    const rendered = write(facts, surface);
+    const render = (scope: string) => {
+        const onSurface = facts.filter((a) => SCOPE_OF[a.categoryId] === scope);
+        return {
+            rendered: write(facts, scope),
+            assessment: {
+                emitted: onSurface.map(ref),
+                omitted: facts.filter((a) => !onSurface.includes(a)).map(ref),
+                collapsed: [],
+                conflicts: [],
+                unrepresentable: [],
+            },
+        };
+    };
     return {
         assertions: facts,
-        rendered,
+        ...render(surface),
         valid: findings.length === 0,
         inputWasValid: findings.length === 0,
         errors: findings,
         warnings: [],
         appliedFixes: [],
-        proposedFixes: findings.some((e) =>
-            e.constraintId.startsWith('_part-coverage'),
-        )
+        proposedFixes: findings.some((e) => e.kind === 'part-coverage')
             ? fixes
             : [],
         notices: [],
-        // The engine writes the outputs a call names; these calls name none.
-        renders: {},
+        renders: Object.fromEntries(
+            (opts?.outputs ?? []).map((output) => [
+                output,
+                render(output === RECORD ? 'record' : 'header'),
+            ]),
+        ),
         recognition: {
             status: reading.unread.length ? 'partial' : 'complete',
             unmatched: [],
             corrections: [],
         },
-        assessment: {
-            emitted: onSurface.map(ref),
-            omitted: facts.filter((a) => !onSurface.includes(a)).map(ref),
-            collapsed: [],
-            conflicts: [],
-            unrepresentable: [],
-        },
         ...(opts?.evaluateConditions && {
-            conditionResults: opts.evaluateConditions.map(
-                (name) => name === 'when-high' && has('HIGH'),
-            ),
+            conditionResults: opts.evaluateConditions.map((name) => ({
+                name,
+                outcome:
+                    name === 'when-high' && has('HIGH') ? 'holds' : 'fails',
+            })),
         }),
     };
 }
@@ -350,9 +361,9 @@ export function scopedWholeEngine(
         concepts,
         categories: CATEGORIES,
         formats: FORMATS,
-        defaultRenderFormat: HEADER,
-        defaultWholeRenderFormat: HEADER,
-        defaultPartRenderFormat: HEADER,
+        defaultOutputFormat: HEADER,
+        defaultWholeOutputFormat: HEADER,
+        defaultPartOutputFormat: HEADER,
         scopes,
         defaultScope: 'header',
         hasParts: true,
@@ -365,7 +376,7 @@ export function scopedWholeEngine(
         embeddedMarking: [
             { pattern: '\\[([^\\]]+)\\]', template: '[{marking}] ' },
         ],
-        contextFormats: { part: [HEADER], whole: [HEADER] },
+        roleFormats: { part: [HEADER], whole: [HEADER] },
     };
     return {
         calls,
@@ -374,9 +385,9 @@ export function scopedWholeEngine(
             id: scheme.id,
             version: scheme.version,
             name: scheme.name,
-            defaultRenderFormat: HEADER,
-            defaultWholeRenderFormat: HEADER,
-            defaultPartRenderFormat: HEADER,
+            defaultOutputFormat: HEADER,
+            defaultWholeOutputFormat: HEADER,
+            defaultPartOutputFormat: HEADER,
             formats: mockRenderFormats(FORMATS),
             scopes,
             defaultScope: 'header',
@@ -408,12 +419,12 @@ export function scopedWholeEngine(
             answer('scan', [text], () => {
                 const results = [...text.matchAll(/\[([^\]\n]*)\]/g)].map(
                     (m) => ({
-                        start: m.index,
-                        end: m.index + m[0].length,
+                        span: { start: m.index, end: m.index + m[0].length },
+
                         marking: m[0],
                         wrapped: true,
                         inner: m[1],
-                        result: judge(m[1], undefined, false),
+                        validation: judge(m[1], undefined, false),
                     }),
                 );
                 return {

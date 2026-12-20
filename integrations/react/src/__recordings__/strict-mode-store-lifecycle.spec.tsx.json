@@ -2,19 +2,12 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "10647f6eb05b831046e404f1cb26121a83dd3d67a9c4e55a01ef446551f62247": {
-            "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "27d00e22e0e4055162d12b7415ae25af666a8970eee415f425f5691131503b86": {
+        "1b55b80b4898a4558c488eb2b6d456ddd38a993ad9fb154d3860fcd7150f572d": {
             "body": {
-                "defaultRenderFormat": "default",
+                "defaultOutputFormat": "default",
+                "defaultPartOutputFormat": "default",
                 "defaultScope": "banner",
+                "defaultWholeOutputFormat": "default",
                 "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
                 "hasParts": true,
                 "hasWholeCategoryRequirements": false,
@@ -28,71 +21,22 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "326c5ef1c38b7cc2e210bf00013bf30a7c312226a2d252b5f0b79036d2ef83fd": {
-            "body": {
-                "id": "ref-scheme-1",
-                "scheme": {
-                    "id": "ref-scheme-1",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "ref-scheme-1",
-                        "roles": ["primary"],
-                        "selector": "ref-scheme-1",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
+        "2bc9e370234dae0e21c81a9c4c7f8ea911d0797da1433c8507907cd5a5af2b28": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "688f850a2f878c2eb10d94a06a93207ac6e99f7156d3f2f500894ac12ffa8ab1": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "categoryViews": {
-                        "controls": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner"
-                },
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "id": "portion",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner",
-                    "view": "portion"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "88c38a7dcf439fe3df118c0d0c41f0a4b9be2e0780badd0dbdb56a7c27b01910": {
+        "6749dff1a009dc2e6897a3e85bc42601e4ee7b1266a455f399f753fd3a58fd54": {
             "body": [
                 {
                     "aliases": [],
@@ -135,27 +79,28 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "9983e3d55f7d0deb29bf2b750789d694d1f840cd3a5a831dd464cf5b41f3e6c5": {
-            "body": {
-                "contextId": "sbx-7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591"
+        "79668f8d45cda8d299e42c857ffdb5a8d255146715ed29ea88e7b61795999350": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "PUT",
+            "method": "GET",
             "statusCode": 200
         },
-        "aa6890105a633a53c6199a5547b12f6d69dac492d3255e0983c289242c334044": {
+        "86e2fa1e518e153b7d01a0a41a1d44b5299e9e4dfe5bffc0efc2ac32fe4450dd": {
             "body": [
                 {
                     "id": "level",
                     "label": "Level",
                     "position": 0,
                     "required": true,
-                    "rollup": "max",
                     "single": true
                 },
                 {
@@ -163,21 +108,76 @@
                     "label": "Controls",
                     "position": 1,
                     "required": false,
-                    "rollup": "union",
                     "single": false
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "d2c21f9ba4fbffa46e0ab447382d3ab2b3551b6be8854e1145458aed00f4d26f": {
-            "body": [],
+        "caae54e12b2c9168fc7e5c6bb652cc95894f241570f10cba4caddbb250ac9cf5": {
+            "body": {
+                "contextId": "sbx-19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "fb96fa087901e5c016a79ac4627ea6a0cfec2fb0d172f1a90b733c59ad11c430": {
+            "body": {
+                "id": "ref-scheme-1",
+                "scheme": {
+                    "id": "ref-scheme-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-scheme-1",
+                        "roles": ["primary"],
+                        "selector": "ref-scheme-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "fbcc2e3aa7162dbfa9dd1dad1843c2026c2ff7c0a8ebc776e66d9f238a92967f": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "categoryViews": {
+                        "controls": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner"
+                },
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "id": "portion",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner",
+                    "view": "portion"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

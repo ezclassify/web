@@ -559,13 +559,13 @@ Events, on the host, bubbling and composed:
 
 | Event                          | `detail`                                                                                                            |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `ezclassify:guide-decision`    | `{ determination, recorded, record?, scopeId, report }` for every answer given                                      |
+| `ezclassify:guide-decision`    | `{ determination, recorded, record?, unitId, report } ` for every answer given                                      |
 | `ezclassify:guide-decisions`   | `{ decisions, stored }`, every answer so far; send `decisions` to the runtime, keep `stored` and pass it back       |
 | `ezclassify:guide-compilation` | `{ computedRules, report }` whenever what the accepted guidance calls for, or whether the markings meet it, changes |
 
 `recorded` is true when the runtime wrote and synced its record of the answer,
 false when it answered that it kept none, and null when it did not answer and
-the record may or may not exist. `scopeId` names the unit the match is about:
+the record may or may not exist. `unitId` names the unit the match is about:
 the part or unmarked span holding all of its evidence, else `document`. Scope
 ids are the runtime's names for the units of one audit. `report` on
 `ezclassify:guide-decision` is the audit with the answer applied, and is null
@@ -584,9 +584,9 @@ to combine, compare or judge a marking.
   show.
 - Each `report.guideAssessment.evaluation.units[].determined` is what the
   guidance calls for on one unit, and the entry of
-  `report.guideAssessment.unitCoverage` with the same `scopeId` compares the
+  `report.guideAssessment.unitCoverage` with the same `unitId` compares the
   unit's authored marking with it. Find the unit in `report.parts` or
-  `report.unmarkedSpans` by its `scopeId`.
+  `report.unmarkedSpans` by its `unitId`.
 - An empty `rendered` means the guidance calls for nothing in that marking's
   own text.
 

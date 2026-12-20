@@ -65,9 +65,16 @@ async function adapter() {
     const failure = {
         valid: false,
         errors: [
-            { constraintId: 'check-overall', message: 'First engine error.' },
             {
-                constraintId: 'requires-fdr-check',
+                id: 'check-overall',
+                kind: 'rule',
+                ruleId: 'check-overall',
+                message: 'First engine error.',
+            },
+            {
+                id: 'requires-fdr-check',
+                kind: 'rule',
+                ruleId: 'requires-fdr-check',
                 message: 'Second engine error.',
             },
         ],
@@ -75,7 +82,8 @@ async function adapter() {
     const scan = engine.scan.bind(engine);
     vi.spyOn(engine, 'scan').mockImplementation(async (...args) => {
         const answer = await scan(...args);
-        for (const mark of answer.results) Object.assign(mark.result, failure);
+        for (const mark of answer.results)
+            Object.assign(mark.validation, failure);
         return answer;
     });
     const process = engine.process.bind(engine);

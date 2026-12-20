@@ -24,7 +24,7 @@ import type {
 /** The scheme metadata a layout lookup reads. */
 export type FormatLayoutSource = Pick<
     SchemeMetaView,
-    'formats' | 'defaultRenderFormat'
+    'formats' | 'defaultOutputFormat'
 >;
 
 /** One format's layout, indexed for the lookups UI surfaces do per keystroke. */
@@ -152,7 +152,7 @@ export function getPublicFormatLayout(
     const format =
         formats.find(
             (candidate) =>
-                candidate.id === (formatId ?? meta.defaultRenderFormat),
+                candidate.id === (formatId ?? meta.defaultOutputFormat),
         ) ??
         formats[0] ??
         EMPTY_FORMAT;

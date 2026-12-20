@@ -243,10 +243,7 @@ export abstract class FieldComponentBase {
     }
 
     /** Translate the Runtime's proposed edit once, preserving retained values. */
-    protected fixedAssertions(
-        fix: Fix,
-        current: readonly Assertion[],
-    ): Assertion[] {
-        return fixAssertions(fix, current);
+    protected fixedAssertions(fix: Fix): Assertion[] {
+        return fixAssertions(fix);
     }
 }

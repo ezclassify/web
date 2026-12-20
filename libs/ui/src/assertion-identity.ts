@@ -16,7 +16,7 @@ export function assertionFactKey(
  *
  * A scheme can let a part write one word for a list it shares with its whole (a
  * concept that declares `stands_for_whole`). Read against that whole, the part
- * holds the whole's values in the list's category with `source: 'context'`, so
+ * holds the whole's values in the list's category with `source: 'whole'`, so
  * every rule judges the real list. The part did not write them: they are
  * context, not part of the mark. A field never shows them as the part's own,
  * never offers them as values to keep or remove, and never passes them back to
@@ -24,25 +24,31 @@ export function assertionFactKey(
  * again.
  */
 export function takenFromWhole(assertion: Pick<Assertion, 'source'>): boolean {
-    return assertion.source === 'context';
+    return assertion.source === 'whole';
 }
 
 /**
  * Whether the engine derived this fact rather than the author stating it. The
- * contract names the labels: `infer` and `repair` with a `sourceRule` (a fact a
- * scheme rule adds), `default` (a category's default concept) and `context` (a
- * value a part took from its whole). The engine derives such a fact again each
- * time it settles a marking, so the author cannot remove it on its own.
+ * contract names the labels: `infer` and `repair` with `sourceRule` or
+ * `sourceCode` (a fact a scheme rule adds), `default` (a category's default
+ * concept) and `whole` (a value a part took from its whole). The engine derives
+ * such a fact again each time it settles a marking, so the author cannot remove
+ * it on its own.
  */
 export function derivedAssertion(
-    assertion: Pick<Assertion, 'source' | 'sourceRule' | 'confidence'>,
+    assertion: Pick<
+        Assertion,
+        'source' | 'sourceRule' | 'sourceCode' | 'confidence'
+    >,
 ): boolean {
     return (
         assertion.confidence === 'inferred' ||
         assertion.source === 'infer' ||
         assertion.source === 'default' ||
         takenFromWhole(assertion) ||
-        (assertion.source === 'repair' && assertion.sourceRule !== undefined)
+        (assertion.source === 'repair' &&
+            (assertion.sourceRule !== undefined ||
+                assertion.sourceCode !== undefined))
     );
 }
 

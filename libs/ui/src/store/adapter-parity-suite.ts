@@ -114,10 +114,11 @@ function createScopedEngine(): EzClassifyStoreEngine {
             };
         },
         suggest(_input, options) {
-            if (options?.surface !== 'details') return { suggestions: [] };
+            if (options?.scope !== 'details') return { suggestions: [] };
             return {
                 suggestions: [
                     {
+                        kind: 'concept' as const,
                         conceptId: 'ISSUED',
                         categoryId: 'detail_kind',
                         label: 'Issued',

@@ -39,7 +39,13 @@ describe('renderViewRefused', () => {
         expect(
             renderViewRefused(
                 written({
-                    unrepresentable: [{ conceptId: 'X', reason: 'no-view' }],
+                    unrepresentable: [
+                        {
+                            conceptId: 'X',
+                            categoryId: 'level',
+                            reason: 'no-view',
+                        },
+                    ],
                 }),
             ),
         ).toBe(true);
@@ -65,7 +71,11 @@ describe('renderViewRefusalMessages', () => {
                 'sensitivity/short',
                 written({
                     unrepresentable: [
-                        { conceptId: 'KEEP_7Y', reason: 'no-field' },
+                        {
+                            conceptId: 'KEEP_7Y',
+                            categoryId: 'level',
+                            reason: 'no-field',
+                        },
                     ],
                 }),
             ),

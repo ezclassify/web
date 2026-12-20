@@ -2,103 +2,7 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "103585eb783cbe97d0ecae72d7114b054f64c08efa0460353fb88a09bfc1de22": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "caveat"],
-                    "categorySeparators": { "caveat": "/", "level": "/" },
-                    "categoryViews": {
-                        "caveat": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "caveat": "//" },
-                    "surface": "marking"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "169025907efc3efff954c1d634ca1f46ae7fc777d8d46bc71454b210ba0e17ab": {
-            "body": {
-                "contextId": "sbx-35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "1efeaabe09b5416009155b3132bfc5a0dd4a9cd23c585793c59e5d4d3214f917": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "39f05c8d1442f2cb25abd9d8d8a6a5ca50b7e509075a11055ba150b2e01b8ec7": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "7aa73aa694871fde3377b9d8f166905cbdb60e42e8ad3273937071329519ed2f": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "caveat",
-                    "label": "Caveat",
-                    "position": 2,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "84b5176e62b19adce8457472cad95ffe4f894aa15d13f46e1e2777affb72db5c": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "description": "Field Family Teardown Test test fixture.",
-                "hasParts": false,
-                "hasWholeCategoryRequirements": false,
-                "id": "field-family-teardown-test",
-                "name": "Field Family Teardown Test",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "919d48dbf6eba3cced2df051ea236e4c46df80f58a5253c888d020551bfdf3b7": {
+        "02e5884baf22f5fce5cbd0925326c7e831d1de84988dcd11eeef818bed25fa58": {
             "body": {
                 "id": "field-family-teardown-test",
                 "scheme": {
@@ -117,80 +21,68 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-composition": "4129179460eb1791285bef9ab7167821dce46947b22844d7e37d78fe0277920b",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "9b5923b70c778bf5416b89350ed93599da87061d40849ff7e0a82c4f72656770": {
+        "032e412f32a0760f6e096ec6e5d32a4a4c16bc7d928592eee9191ded15c8c05b": {
             "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "field-family-teardown-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "field-family-teardown-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+                "defaultOutputFormat": "default",
+                "defaultWholeOutputFormat": "default",
+                "description": "Field Family Teardown Test test fixture.",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "field-family-teardown-test",
+                "name": "Field Family Teardown Test",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
                 },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "reorder",
-                            "message": "Read `/` as `//` (separator).",
-                            "ruleId": "_recognition_separator"
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" },
-                            { "categoryId": "caveat", "conceptId": "NF" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "recognition": {
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET//NOFORN",
-                    "valid": true,
-                    "warnings": []
-                }
+                "roleAware": false,
+                "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-composition": "4129179460eb1791285bef9ab7167821dce46947b22844d7e37d78fe0277920b",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
-        "d1079ba6ebb3ce10974a4de7fd6e36e6dd30aa93580fba676ab6681ec3167d15": {
+        "05a1fdec05945d5569b0ad274833b4ec87607e0980929fb71f8eb6d29e9873de": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "4129179460eb1791285bef9ab7167821dce46947b22844d7e37d78fe0277920b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "073dc3efae0ff1f113e958fd6cf5f859f1328446908760fd17598b481e2d8b7d": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "caveat"],
+                    "categorySeparators": { "caveat": "/", "level": "/" },
+                    "categoryViews": {
+                        "caveat": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "caveat": "//" },
+                    "surface": "marking"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "4129179460eb1791285bef9ab7167821dce46947b22844d7e37d78fe0277920b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "39ffed4103e02716d23b79d646d35eddd25d34fc295a2f39e544ab3b1a81c2d2": {
             "body": [
                 {
                     "aliases": [],
@@ -234,7 +126,114 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "35cd808c6b3735c45d417e761a9a61bb1ff21ebd73fd2503e99bdad7b1921e0c",
+                "x-ezclassify-resolved-composition": "4129179460eb1791285bef9ab7167821dce46947b22844d7e37d78fe0277920b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "5ac829a39f13c120a13a8ccde88881957af10d0f948590018f93c478f3a25040": {
+            "body": {
+                "contextId": "sbx-4129179460eb1791285bef9ab7167821dce46947b22844d7e37d78fe0277920b"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "d339e0d863bdf9c49ed8f3f6f3e82fe2eea7a3924210a5b8738f831b6dcc245f": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "4129179460eb1791285bef9ab7167821dce46947b22844d7e37d78fe0277920b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "da9d9aa50b67fb9234fbccb6967c48f879aac8c07c2e8b187e562d50a3f114e4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "field-family-teardown-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "field-family-teardown-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "reorder",
+                            "kind": "recognition-separator",
+                            "message": "Read `/` as `//` (separator)."
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NF",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" },
+                            { "categoryId": "caveat", "conceptId": "NF" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "recognition": {
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SECRET//NOFORN",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "4129179460eb1791285bef9ab7167821dce46947b22844d7e37d78fe0277920b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ed2d8f442a36e9ba803ea6ee01dae1126107bde55d33994384132632f3c365da": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "caveat",
+                    "label": "Caveat",
+                    "position": 2,
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "4129179460eb1791285bef9ab7167821dce46947b22844d7e37d78fe0277920b",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

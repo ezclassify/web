@@ -1,3 +1,5 @@
+import { whenReady } from '../../test-fixtures/when-ready';
+import { favoriteRow } from '../../test-fixtures/marking-tools';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
 import { expectInlineChrome, markTone } from '../../test-fixtures/field-chrome';
@@ -10,7 +12,10 @@ import { MarkedInput } from './marked-input';
 import { InlineMarkingEditor } from './inline-marking-editor';
 import { EzClassifyUI } from '../ezclassify-ui';
 import { levelState } from '../store/page-rollup-harness';
-import { connectDemoContext } from '../../../../test-support/demo-runtime';
+import {
+    connectDemoContext,
+    demoRuntimeSettled,
+} from '../../../../test-support/demo-runtime';
 import {
     editMark,
     markActions,
@@ -38,8 +43,9 @@ function nativeField(editor: Element): HTMLElement {
         .querySelector<HTMLInputElement>('input')!;
 }
 
-function wait(ms = 50): Promise<void> {
-    return new Promise((r) => setTimeout(r, ms));
+async function wait(ms = 50): Promise<void> {
+    await new Promise((r) => setTimeout(r, ms));
+    await demoRuntimeSettled();
 }
 
 /**
@@ -88,7 +94,7 @@ async function createBareEngineWithTemplate(
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -164,7 +170,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -244,7 +250,7 @@ async function createTestContext() {
                             {
                                 id: 'level',
                                 label: 'Level',
-                                required: false,
+
                                 single: true,
                                 rollup: 'max',
                                 position: 1,
@@ -342,7 +348,7 @@ async function createMultiCategoryEngine(): Promise<RemoteContextSchemeEngineAda
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -350,7 +356,7 @@ async function createMultiCategoryEngine(): Promise<RemoteContextSchemeEngineAda
                                 {
                                     id: 'scope',
                                     label: 'Scope',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 2,
@@ -422,7 +428,7 @@ describe('MarkedInput', () => {
             '<input type="text" id="field" data-ezclassify-controller="marked-input" value="body">';
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait();
+        await whenReady(forms);
         const input = editingField('field')!;
         input.focus();
         input.setSelectionRange(input.value.length, input.value.length);
@@ -446,7 +452,7 @@ describe('MarkedInput', () => {
                 root,
             });
             activeForms.push(forms);
-            await wait();
+            await whenReady(forms);
             const native = editingField('field')!;
             native.focus();
             press(native, 'Enter', { ctrlKey: true });
@@ -473,7 +479,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as
@@ -503,7 +509,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
         await new Promise<void>((resolve) =>
             requestAnimationFrame(() => resolve()),
         );
@@ -540,7 +546,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
         await new Promise<void>((resolve) =>
             requestAnimationFrame(() => resolve()),
         );
@@ -627,7 +633,7 @@ describe('MarkedInput', () => {
                 root,
             });
             activeForms.push(forms);
-            await wait(50);
+            await whenReady(forms);
             // The re-read is deferred one requestAnimationFrame tick past mount.
             await new Promise<void>((resolve) =>
                 requestAnimationFrame(() => resolve()),
@@ -713,7 +719,7 @@ describe('MarkedInput', () => {
                 root,
             });
             activeForms.push(forms);
-            await wait(50);
+            await whenReady(forms);
             await new Promise<void>((resolve) =>
                 requestAnimationFrame(() => resolve()),
             );
@@ -746,7 +752,7 @@ describe('MarkedInput', () => {
         root.innerHTML = `<input type="text" id="field" data-ezclassify-controller="marked-input" value="(U) title" style="border: 3px dashed rgb(1, 2, 3); border-radius: 5px">`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
         await new Promise<void>((resolve) =>
             requestAnimationFrame(() => resolve()),
         );
@@ -804,7 +810,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(100);
+        await whenReady(forms);
 
         const inputA = editingField('a') as HTMLTextAreaElement;
         const inputB = editingField('b') as HTMLTextAreaElement;
@@ -845,7 +851,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -867,7 +873,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -887,7 +893,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -941,7 +947,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
         const held = inputEl.value;
@@ -969,7 +975,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
 
@@ -996,7 +1002,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const wrap = inputEl.closest('.marked-input-wrap')!;
@@ -1014,7 +1020,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const chip = root.querySelector('.marked-input-chip');
         expect(chip?.textContent).toBe('(U)');
@@ -1031,7 +1037,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const wrap = inputEl.closest('.marked-input-wrap')!;
@@ -1049,7 +1055,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -1071,7 +1077,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
 
@@ -1110,7 +1116,7 @@ describe('MarkedInput', () => {
         root.innerHTML = `<input type="text" id="field" data-ezclassify-controller="marked-input" value="(U) title">`;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
         const wrap = editingField('field')!.closest('.marked-input-wrap')!;
         expect(markTone(wrap.querySelector('.ez-status-mark')!)).toBe('muted');
     });
@@ -1125,9 +1131,10 @@ describe('MarkedInput', () => {
                 ...(await read(...args)),
                 appliedFixes: [
                     {
+                        kind: 'rule',
                         ruleId: 'adds-level',
                         action: 'add',
-                        add: [{ conceptId: 'U', categoryId: 'level' }],
+                        adds: [{ conceptId: 'U', categoryId: 'level' }],
                         message: 'Added U',
                     },
                 ],
@@ -1136,7 +1143,7 @@ describe('MarkedInput', () => {
         root.innerHTML = `<input type="text" id="field" data-ezclassify-controller="marked-input" value="(U) title">`;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
         const wrap = editingField('field')!.closest('.marked-input-wrap')!;
         const mark = wrap.querySelector('.ez-field-chrome .ez-status-mark')!;
         expect(markTone(mark)).toBe('strong');
@@ -1154,7 +1161,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const wrap = inputEl.closest('.marked-input-wrap') as HTMLElement;
@@ -1200,7 +1207,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const mountContainer = document.querySelector(
@@ -1415,7 +1422,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const mountContainer = document.querySelector(
@@ -1501,7 +1508,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const mountContainer = document.querySelector(
@@ -1554,7 +1561,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const mountContainer = document.querySelector(
@@ -1607,7 +1614,7 @@ describe('MarkedInput', () => {
       <textarea id="body" data-ezclassify-controller="marked-textarea"></textarea>`;
             const forms = new EzClassifyUI(asContext(engine as never), {});
             activeForms.push(forms);
-            await wait(50);
+            await whenReady(forms);
             for (const [selector, name] of [
                 ['.marked-input-touch-add', 'Set marking'],
                 ['.marked-textarea-touch-add', 'Add marking'],
@@ -1679,7 +1686,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -1726,7 +1733,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
 
@@ -1791,7 +1798,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         // The touch affordance is rendered (CSS hides it on fine pointers; the
         // element exists regardless) and clicking it opens the picker.
@@ -1818,7 +1825,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const hint = document.querySelector(
             '.marked-input-touch-add',
@@ -1848,7 +1855,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         expect(document.querySelector('.marked-input-kb-hint')).toBeNull();
         // The direct action remains available.
@@ -1865,7 +1872,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(100);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -1902,7 +1909,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(100);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -1932,7 +1939,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(150);
+        await whenReady(forms);
 
         const inputEl = editingField('mi-field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -1966,7 +1973,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(150);
+        await whenReady(forms);
 
         const inputEl = editingField('mi-field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -1996,7 +2003,7 @@ describe('MarkedInput', () => {
         root.innerHTML = `<input type="text" id="field" data-ezclassify-controller="marked-input">`;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         // Directly call openPicker via the keydown simulation
@@ -2029,7 +2036,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(150);
+        await whenReady(forms);
 
         // Seed the store from an external source (mirrors main.ts wireReadout).
         const stateUpdates: Array<{ rendered: string; valid: boolean }> = [];
@@ -2059,7 +2066,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const comp = forms.components.get(nativeField(inputEl)) as MarkedInput;
@@ -2092,7 +2099,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(150);
+        await whenReady(forms);
 
         // Establish a full multi-category state in the store.
         await forms.store.publishAssertions('doc-marking', [
@@ -2171,7 +2178,7 @@ describe('MarkedInput', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         // The display layer must be present, it's what the :focus-within ring targets.
         const wrap = root.querySelector('.marked-input-wrap');
@@ -2208,7 +2215,7 @@ describe('MarkedInput native input ownership', () => {
             },
         );
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
         const editor = root.querySelector<HTMLTextAreaElement>(
             '.marked-input-native',
         )!;
@@ -2257,7 +2264,7 @@ describe('MarkedInput native input ownership', () => {
             },
         );
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
         const editor = root.querySelector<HTMLTextAreaElement>(
             '.marked-input-native',
         )!;
@@ -2323,7 +2330,7 @@ describe('MarkedInput: wrapping owned textarea editor', () => {
         root.innerHTML = `<input type="text" id="field" data-ezclassify-controller="marked-input" value="(U) memo">`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         inputEl.focus();
@@ -2379,7 +2386,7 @@ describe('MarkedInput: wrapping owned textarea editor', () => {
         root.innerHTML = `<input type="text" id="field" data-ezclassify-controller="marked-input" value="(U) ">`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         inputEl.focus();
@@ -2416,7 +2423,7 @@ describe('MarkedInput: wrapping owned textarea editor', () => {
         root.innerHTML = `<input type="text" id="field" data-ezclassify-controller="marked-input" value="(U) ">`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         // Caret in the free-text tail, outside the marking region: this
@@ -2465,7 +2472,7 @@ describe('MarkedInput: wrapping owned textarea editor', () => {
         root.innerHTML = `<input type="text" id="field" data-ezclassify-controller="marked-input" value="(S) report">`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const mountContainer = document.querySelector(
@@ -2505,7 +2512,7 @@ describe('MarkedInput: wrapping owned textarea editor', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const host = document.getElementById('field') as HTMLInputElement;
         const label = root.querySelector('label')!;
@@ -2518,7 +2525,7 @@ describe('MarkedInput: wrapping owned textarea editor', () => {
         root.innerHTML = `<form id="f"><input type="text" id="field" data-ezclassify-controller="marked-input" value="(U) report title"></form>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         // What a form submission actually serializes is textarea.value:
@@ -2540,7 +2547,7 @@ describe('MarkedInput: wrapping owned textarea editor', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(50);
+        await whenReady(forms);
 
         const inputEl = editingField('field') as HTMLTextAreaElement;
         const mountContainer = document.querySelector(
@@ -2602,7 +2609,7 @@ describe('MarkedInput: standalone self-publish to the page aggregate', () => {
         root.innerHTML = `<input type="text" data-ezclassify-controller="marked-input" value="(U) memo">`;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const el = root.querySelector<HTMLInputElement>('input')!;
         expect(el.id).toMatch(/^__ez-marked-input-/);
@@ -2621,42 +2628,25 @@ describe('MarkedInput: standalone self-publish to the page aggregate', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         const a = editingField('mi-a') as HTMLTextAreaElement;
         const b = editingField('mi-b') as HTMLTextAreaElement;
 
-        // Empty aggregate up front.
-        expect(levelState(forms.store).assertions).toHaveLength(0);
+        const levels = () =>
+            levelState(forms.store).assertions.map((fact) => fact.conceptId);
+        expect(levels()).toEqual([]);
 
-        // Mark A (U), B (S). The 'max' rollup on `level` makes the aggregate S.
         a.value = '(U) alpha';
         a.dispatchEvent(new Event('input', { bubbles: true }));
-        await wait(80);
+        await expect.poll(levels).toEqual(['U']);
         b.value = '(S) bravo';
         b.dispatchEvent(new Event('input', { bubbles: true }));
-        await wait(80);
+        await expect.poll(levels).toEqual(['S']);
 
-        const raised = levelState(forms.store);
-        expect(
-            raised.assertions.some((x) => x.conceptId === 'S'),
-            'aggregate must include S after a marked-input edit',
-        ).toBe(true);
-
-        // Lower B back to (U). The aggregate must re-roll DOWN, no S left.
         b.value = '(U) bravo';
         b.dispatchEvent(new Event('input', { bubbles: true }));
-        await wait(80);
-
-        const lowered = levelState(forms.store);
-        expect(
-            lowered.assertions.some((x) => x.conceptId === 'S'),
-            'aggregate must drop S after lowering the mark',
-        ).toBe(false);
-        expect(
-            lowered.assertions.some((x) => x.conceptId === 'U'),
-            'aggregate should still carry U',
-        ).toBe(true);
+        await expect.poll(levels).toEqual(['U']);
     });
 
     it('clearing a marked-input mark drops its contribution from the aggregate', async () => {
@@ -2666,19 +2656,15 @@ describe('MarkedInput: standalone self-publish to the page aggregate', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), {});
         activeForms.push(forms);
-        await wait(80);
-
-        expect(
-            levelState(forms.store).assertions.some((x) => x.conceptId === 'S'),
-        ).toBe(true);
+        const levels = () =>
+            levelState(forms.store).assertions.map((fact) => fact.conceptId);
+        await expect.poll(levels).toEqual(['S']);
 
         // User deletes the marking, leaving plain text. The aggregate must clear.
         const el = editingField('mi-only') as HTMLTextAreaElement;
         el.value = 'classified title';
         el.dispatchEvent(new Event('input', { bubbles: true }));
-        await wait(80);
-
-        expect(levelState(forms.store).assertions).toHaveLength(0);
+        await expect.poll(levels).toEqual([]);
     });
 
     it('a marked-input with data-ezclassify-bound-to still binds to the named marking (not self)', async () => {
@@ -2692,7 +2678,7 @@ describe('MarkedInput: standalone self-publish to the page aggregate', () => {
     `;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(80);
+        await whenReady(forms);
 
         // The edit lands under doc-marking, not under the input's own id.
         const bound = editingField('bound-mi') as HTMLTextAreaElement;
@@ -2734,10 +2720,16 @@ it.each([
                     return {
                         ...result,
                         errors: [
-                            { constraintId: 'needs-s', message: 'Use S here.' },
+                            {
+                                id: 'needs-s',
+                                kind: 'rule',
+                                ruleId: 'needs-s',
+                                message: 'Use S here.',
+                            },
                         ],
                         proposedFixes: [
                             {
+                                resolves: ['needs-s'],
                                 message: 'Replace U with S',
                                 rendered: 'S',
                                 keeps: [],
@@ -2762,7 +2754,7 @@ it.each([
         let resolveRead: (() => void) | undefined;
         try {
             await field.init(container, asContext(engine), {
-                resolveContext: () => undefined,
+                resolveMarkingPlacement: () => undefined,
             });
             if (state === 'stale read') {
                 heldRead = new Promise((resolve) => {
@@ -2946,16 +2938,14 @@ describe('MarkedInput favorites', () => {
         ) as HTMLButtonElement;
         expect(button).not.toBeNull();
         button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait();
-
-        const row = document.body.querySelector(
-            '.ez-favorites-panel__embedded .proto-dropdown-item',
-        ) as HTMLElement;
+        const row = await favoriteRow();
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait();
-
-        expect(input.value).toBe('(S) quarterly report');
-        expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
+        await vi.waitFor(() => {
+            expect(input.value).toBe('(S) quarterly report');
+            expect(field.getAssertions().map((a) => a.conceptId)).toEqual([
+                'S',
+            ]);
+        });
     });
 
     it('keeps the saved text when the engine refuses to write a favorite', async () => {
@@ -3004,15 +2994,9 @@ describe('MarkedInput favorites', () => {
         await wait();
 
         (root.querySelector('.ez-status-mark--tools') as HTMLElement).click();
-        await wait();
-        (
-            document.body.querySelector(
-                '.ez-favorites-panel__embedded .proto-dropdown-item',
-            ) as HTMLElement
-        ).dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait();
-
-        expect(input.value).toBe('(S) quarterly report');
+        const row = await favoriteRow();
+        row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        await expect.poll(() => input.value).toBe('(S) quarterly report');
     });
 
     it('applying a favorite while the inline picker is open closes the picker instead of leaving it stale', async () => {
@@ -3055,17 +3039,15 @@ describe('MarkedInput favorites', () => {
         ).toBe(true);
         expect(root.querySelector('.inline-editor-input')).not.toBeNull();
 
-        const row = document.body.querySelector(
-            '.ez-favorites-panel__embedded .proto-dropdown-item',
-        ) as HTMLElement;
+        const row = await favoriteRow();
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait();
-
-        expect(input.value).toBe('(S) quarterly report');
-        expect(container.classList.contains('marked-input-picker-active')).toBe(
-            false,
-        );
-        expect(root.querySelector('.inline-editor-input')).toBeNull();
+        await vi.waitFor(() => {
+            expect(input.value).toBe('(S) quarterly report');
+            expect(
+                container.classList.contains('marked-input-picker-active'),
+            ).toBe(false);
+            expect(root.querySelector('.inline-editor-input')).toBeNull();
+        });
     });
 });
 

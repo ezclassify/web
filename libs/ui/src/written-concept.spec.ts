@@ -62,7 +62,7 @@ const META: WritingMeta = {
         { id: 'notice', label: 'Notice' },
     ],
     defaultScope: 'line',
-    defaultRenderFormat: 'line/spelled',
+    defaultOutputFormat: 'line/spelled',
     formats: [
         output('line/short', 'line', 'short', ['whole']),
         output('line/tiny', 'line', 'tiny', ['part']),

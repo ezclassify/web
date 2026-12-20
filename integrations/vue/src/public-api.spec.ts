@@ -51,7 +51,6 @@ const testProfile = {
                 {
                     id: 'f1',
                     label: 'F1',
-                    required: false,
                     single: false,
                     rollup: 'union',
                 },

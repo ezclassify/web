@@ -23,7 +23,7 @@
  * out of the published tarball as well (see `tsconfig.lib.json`).
  */
 
-import type { Assertion, Suggestion } from '@ezclassify/types';
+import type { Assertion, ConceptSuggestion } from '@ezclassify/types';
 import type {
     EzClassifyStoreCategoryMeta,
     EzClassifyStoreEngine,
@@ -286,8 +286,8 @@ export function createLatencyEngineHarness(
     if (options.suggest !== false) {
         engine.suggest = (input, opts) =>
             park('suggest', [input, opts], optionSignal(opts), () => ({
-                suggestions: [] as Suggestion[],
-            })) as Promise<{ suggestions: Suggestion[] }>;
+                suggestions: [] as ConceptSuggestion[],
+            })) as Promise<{ suggestions: ConceptSuggestion[] }>;
     }
     if (options.suggestForCategories) {
         engine.suggestForCategories = (assertions, categoryIds, opts) =>
@@ -299,10 +299,10 @@ export function createLatencyEngineHarness(
                     Object.fromEntries(
                         categoryIds.map((categoryId) => [
                             categoryId,
-                            { suggestions: [] as Suggestion[] },
+                            { suggestions: [] as ConceptSuggestion[] },
                         ]),
                     ),
-            ) as Promise<Record<string, { suggestions: Suggestion[] }>>;
+            ) as Promise<Record<string, { suggestions: ConceptSuggestion[] }>>;
     }
 
     const flush = async (): Promise<void> => {

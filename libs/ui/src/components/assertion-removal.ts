@@ -4,15 +4,12 @@ import {
     type FormatLayoutSource,
 } from '../format-layout';
 
-const assertionKey = (conceptId: string, categoryId: string): string =>
-    `${conceptId}::${categoryId}`;
-
 /**
  * Remove one assertion together with assertions that depend on it.
  *
  * A user removing a directly associated field header is also removing the
  * adjacent category values. Likewise, removing a hierarchy parent removes its
- * asserted descendants in that category. Pruning those dependents before
+ * descendants that have lost their last parent. Pruning those dependents before
  * reprocessing preserves the user's removal intent instead of allowing
  * inference to immediately restore the parent.
  *
@@ -33,43 +30,50 @@ export function removeAssertionCascade(
     const concepts = new Map(
         scheme.concepts.map((concept) => [concept.id, concept]),
     );
-    const removed = new Set([assertionKey(conceptId, categoryId)]);
-    const headerCategory =
-        getPublicFormatLayout(meta).headerCategoryByConcept.get(conceptId);
+    const headers = getPublicFormatLayout(meta).format.headers ?? [];
+    const owned = new Set(
+        headers
+            .filter(
+                (header) =>
+                    header.concept === conceptId &&
+                    header.headerCategory === categoryId,
+            )
+            .map((header) => header.category),
+    );
+    const removed = new Set(
+        assertions.filter(
+            (a) =>
+                (a.conceptId === conceptId && a.categoryId === categoryId) ||
+                owned.has(a.categoryId),
+        ),
+    );
 
-    if (headerCategory) {
-        for (const assertion of assertions) {
-            if (assertion.categoryId === headerCategory) {
-                removed.add(
-                    assertionKey(assertion.conceptId, assertion.categoryId),
-                );
-            }
-        }
-    }
-
-    let changed = true;
-    while (changed) {
-        changed = false;
-        for (const assertion of assertions) {
-            const key = assertionKey(assertion.conceptId, assertion.categoryId);
-            if (removed.has(key)) continue;
-
+    // The engine counts a parent in any category. Recheck the survivors
+    // after each level so that a child's removal can orphan its children.
+    while (true) {
+        const kept = assertions.filter((a) => !removed.has(a));
+        const present = new Set(kept.map((a) => a.conceptId));
+        const lost = new Set([...removed].map((a) => a.conceptId));
+        const before = removed.size;
+        for (const assertion of kept) {
             const concept = concepts.get(assertion.conceptId);
+            if (!concept || concept.parents.some((id) => present.has(id)))
+                continue;
+            // A parent in a different category may just control which
+            // choices are offered. Only cascade through the hierarchy or a tier.
             if (
-                concept?.parents.some((parentId) =>
-                    removed.has(assertionKey(parentId, assertion.categoryId)),
+                concept.parents.some(
+                    (id) =>
+                        lost.has(id) &&
+                        (concept.tier !== undefined ||
+                            concepts
+                                .get(id)
+                                ?.categories.includes(assertion.categoryId)),
                 )
             ) {
-                removed.add(key);
-                changed = true;
+                removed.add(assertion);
             }
         }
+        if (removed.size === before) return kept;
     }
-
-    return assertions.filter(
-        (assertion) =>
-            !removed.has(
-                assertionKey(assertion.conceptId, assertion.categoryId),
-            ),
-    );
 }

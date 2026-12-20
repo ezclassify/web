@@ -65,9 +65,10 @@ function settleMarking(input: string, given?: readonly Assertion[]) {
             sourceRule: 'adds-std',
         });
         appliedFixes.push({
+            kind: 'rule',
             ruleId: 'adds-std',
             action: 'add',
-            add: [{ conceptId: 'STD', categoryId: 'handling' }],
+            adds: [{ conceptId: 'STD', categoryId: 'handling' }],
             message: 'Rule "adds-std": added "STD"',
         });
     }
@@ -152,10 +153,11 @@ function engine() {
         concepts,
         categories,
         formats,
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         scopes: [],
     };
     const suggestions = concepts.map((c) => ({
+        kind: 'concept' as const,
         conceptId: c.id,
         categoryId: c.categories[0],
         label: c.id,
@@ -168,7 +170,7 @@ function engine() {
             id: scheme.id,
             version: scheme.version,
             name: scheme.name,
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: mockRenderFormats(formats),
             scopes: [],
         }),
@@ -315,6 +317,7 @@ it('keeps a rule-added value inferred when MarkedInput applies a proposed fix', 
     const keep = { conceptId: 'LOW', categoryId: 'level' };
     const drop = { conceptId: 'HIGH', categoryId: 'level' };
     const fix: Fix = {
+        resolves: ['one-level'],
         message: 'Remove HIGH',
         rendered: 'LOW//STD',
         keeps: [keep],
@@ -328,7 +331,12 @@ it('keeps a rule-added value inferred when MarkedInput applies a proposed fix', 
             ...result,
             valid: false,
             errors: [
-                { constraintId: 'one-level', message: 'Choose one level.' },
+                {
+                    id: 'one-level',
+                    kind: 'rule',
+                    ruleId: 'one-level',
+                    message: 'Choose one level.',
+                },
             ],
             proposedFixes: [fix],
         };

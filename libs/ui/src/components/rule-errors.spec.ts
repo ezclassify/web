@@ -6,8 +6,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type {
     Fix,
-    Assertion,
-    FixConceptReference,
+    AssertionReference,
     ValidationError,
 } from '@ezclassify/types';
 import {
@@ -19,20 +18,37 @@ import {
     type RuleErrorReport,
 } from './rule-errors';
 
-const ref = (conceptId: string, categoryId = 'cat'): FixConceptReference => ({
+const ref = (conceptId: string, categoryId = 'cat'): AssertionReference => ({
     conceptId,
     categoryId,
 });
 
 /** A proposed fix: one whole resulting marking. */
 function scenario(partial: Partial<Fix> & Pick<Fix, 'message'>): Fix {
-    return { rendered: '', keeps: [], adds: [], removes: [], ...partial };
+    return {
+        resolves: ['needs-b', 'no-c'],
+        rendered: '',
+        keeps: [],
+        adds: [],
+        removes: [],
+        ...partial,
+    };
 }
 
 describe('ruleErrorsFrom', () => {
     const errors: ValidationError[] = [
-        { constraintId: 'needs-b', message: 'Alpha requires Bravo.' },
-        { constraintId: 'no-c', message: 'Charlie is not allowed.' },
+        {
+            id: 'needs-b',
+            kind: 'rule',
+            ruleId: 'needs-b',
+            message: 'Alpha requires Bravo.',
+        },
+        {
+            id: 'no-c',
+            kind: 'rule',
+            ruleId: 'no-c',
+            message: 'Charlie is not allowed.',
+        },
     ];
 
     it('lists the rule errors, then every fix, each worded by its own message', () => {
@@ -66,10 +82,22 @@ describe('ruleErrorsFrom', () => {
         ]);
     });
 
-    it('reports every engine error and its proposed fixes regardless of the constraint id', () => {
-        const fixes = [scenario({ message: 'Remove Qqq.', rendered: 'A' })];
+    it('shows unmatched tokens and their fixes alongside rule errors', () => {
+        const fixes = [
+            scenario({
+                message: 'Remove Qqq.',
+                rendered: 'A',
+                resolves: ['unmatched-token'],
+            }),
+        ];
         const only = ruleErrorsFrom(
-            [{ constraintId: '_unmatched_token', message: 'Unrecognized' }],
+            [
+                {
+                    id: 'unmatched-token',
+                    kind: 'unmatched-token',
+                    message: 'Unrecognized',
+                },
+            ],
             fixes,
         );
         expect(only.messages).toEqual(['Unrecognized']);
@@ -77,8 +105,17 @@ describe('ruleErrorsFrom', () => {
         expect(only.warnings).toEqual([]);
         const mixed = ruleErrorsFrom(
             [
-                { constraintId: '_unmatched_token', message: 'Unrecognized' },
-                { constraintId: 'rule', message: 'Broken rule.' },
+                {
+                    id: 'unmatched-token',
+                    kind: 'unmatched-token',
+                    message: 'Unrecognized',
+                },
+                {
+                    id: 'rule',
+                    kind: 'rule',
+                    ruleId: 'rule',
+                    message: 'Broken rule.',
+                },
             ],
             fixes,
         );
@@ -89,9 +126,14 @@ describe('ruleErrorsFrom', () => {
     it("reports the whole's invalid-part finding alongside its other engine errors", () => {
         const result = ruleErrorsFrom(
             [
-                { constraintId: '_unmatched_token', message: 'Unrecognized' },
                 {
-                    constraintId: '_invalid_part',
+                    id: 'unmatched-token',
+                    kind: 'unmatched-token',
+                    message: 'Unrecognized',
+                },
+                {
+                    id: 'invalid-part',
+                    kind: 'invalid-part',
                     message: 'Part 2 does not read as a valid part marking.',
                 },
             ],
@@ -104,9 +146,15 @@ describe('ruleErrorsFrom', () => {
     });
 
     it('carries the warnings, each once, and never offers a fix for a warning alone', () => {
-        const fixes = [scenario({ message: 'Remove Qqq.', rendered: 'A' })];
+        const fixes = [
+            scenario({
+                message: 'Remove Qqq.',
+                rendered: 'A',
+                resolves: ['unmatched-token'],
+            }),
+        ];
         const warning = {
-            ruleId: '_whole_unverified',
+            code: 'whole-unverified',
             kind: 'rule' as const,
             message: 'Unable to compare with invalid whole.',
         };
@@ -116,7 +164,14 @@ describe('ruleErrorsFrom', () => {
             warnings: ['Unable to compare with invalid whole.'],
         });
         const both = ruleErrorsFrom(
-            [{ constraintId: 'rule', message: 'Broken rule.' }],
+            [
+                {
+                    id: 'rule',
+                    kind: 'rule',
+                    ruleId: 'rule',
+                    message: 'Broken rule.',
+                },
+            ],
             fixes,
             [warning],
         );
@@ -128,13 +183,13 @@ describe('ruleErrorsFrom', () => {
     it('shows a part with no whole to compare against as valid, with the warning and no error', () => {
         // A rule that asks about the whole is unresolved when the part has no
         // whole. The engine returns the part valid, with no errors, and only
-        // the `_whole_unverified` warning.
+        // the `whole-unverified` warning.
         const report = ruleErrorsFrom(
             [],
             [],
             [
                 {
-                    ruleId: '_whole_unverified',
+                    code: 'whole-unverified',
                     kind: 'rule',
                     message: 'Unable to compare with invalid whole.',
                 },
@@ -174,134 +229,48 @@ describe('fixButtonLabel', () => {
 });
 
 describe('fixAssertions', () => {
-    it('expands repeated kept references once without multiplying captured instances', () => {
-        const current: Assertion[] = [
-            {
-                ...ref('TEXT', 'authority'),
-                value: 'First',
-                confidence: 'certain',
-                source: 'user',
-            },
-            {
-                ...ref('TEXT', 'authority'),
-                value: 'Second',
-                confidence: 'certain',
-                source: 'user',
-            },
-            {
-                ...ref('TEXT', 'other'),
-                value: 'Other category',
-                confidence: 'certain',
-                source: 'user',
-            },
+    it('keeps distinct captured values and their categories in the proposed order', () => {
+        const values = [
+            { ...ref('TEXT', 'authority'), value: 'First' },
+            { ...ref('TEXT', 'authority'), value: 'Second' },
+            { ...ref('TEXT', 'other'), value: 'Other category' },
         ];
         const fix = scenario({
             message: 'Keep the values.',
-            keeps: [
-                ref('TEXT', 'authority'),
-                ref('TEXT', 'authority'),
-                ref('TEXT', 'other'),
-            ],
-            adds: [ref('NEW')],
+            keeps: values,
+            adds: [{ ...ref('DATE', 'authority'), value: '2040-01-01' }],
         });
-        expect(fixAssertions(fix, current)).toEqual([
-            {
-                ...ref('TEXT', 'authority'),
-                value: 'First',
+        expect(fixAssertions(fix)).toEqual(
+            [...values, ...fix.adds].map((value) => ({
+                ...value,
                 confidence: 'certain',
                 source: 'user',
-            },
-            {
-                ...ref('TEXT', 'authority'),
-                value: 'Second',
-                confidence: 'certain',
-                source: 'user',
-            },
-            {
-                ...ref('TEXT', 'other'),
-                value: 'Other category',
-                confidence: 'certain',
-                source: 'user',
-            },
-            { ...ref('NEW'), confidence: 'certain', source: 'user' },
-        ]);
+            })),
+        );
     });
 
-    it('retains every current instance and capture value of a kept canonical reference', () => {
-        const current: Assertion[] = [
-            {
-                ...ref('TEXT', 'authority'),
-                value: 'Jane Analyst',
-                confidence: 'certain',
-                source: 'user',
-            },
-            {
-                ...ref('TEXT', 'authority'),
-                value: 'Second Analyst',
-                confidence: 'inferred',
-                source: 'infer',
-                sourceRule: 'derive-name',
-            },
-            {
-                ...ref('TEXT', 'other'),
-                value: 'Wrong category',
-                confidence: 'certain',
-                source: 'user',
-            },
-            {
-                ...ref('DATE', 'authority'),
-                value: '2040-01-01',
-                confidence: 'certain',
-                source: 'user',
-            },
-            {
-                ...ref('DROP'),
-                value: 'Removed',
-                confidence: 'certain',
-                source: 'user',
-            },
-        ];
+    it('states only the captured values named in the fix', () => {
+        const retained = { ...ref('TEXT', 'authority'), value: 'Jane Analyst' };
         const fix = scenario({
-            message: 'Raise level.',
-            keeps: [ref('TEXT', 'authority'), ref('DATE', 'authority')],
-            adds: [ref('HIGH', 'level')],
-            removes: [ref('DROP')],
+            message: 'Remove the second name.',
+            keeps: [retained],
+            removes: [{ ...ref('TEXT', 'authority'), value: 'Second Analyst' }],
         });
-        const result = fixAssertions(fix, current);
-        expect(result).toEqual([
-            {
-                ...ref('TEXT', 'authority'),
-                value: 'Jane Analyst',
-                confidence: 'certain',
-                source: 'user',
-            },
-            {
-                ...ref('TEXT', 'authority'),
-                value: 'Second Analyst',
-                confidence: 'certain',
-                source: 'user',
-            },
-            {
-                ...ref('DATE', 'authority'),
-                value: '2040-01-01',
-                confidence: 'certain',
-                source: 'user',
-            },
-            { ...ref('HIGH', 'level'), confidence: 'certain', source: 'user' },
+        expect(fixAssertions(fix)).toEqual([
+            { ...retained, confidence: 'certain', source: 'user' },
         ]);
-        expect(current[1].sourceRule).toBe('derive-name');
     });
 
     it('states what the fix keeps and what it adds as the author marking', () => {
         const next = fixAssertions(
             scenario({
+                resolves: ['needs-b', 'no-c'],
                 message: 'Replace L1 with L2 and add B.',
                 rendered: 'L2//A//B',
                 keeps: [ref('A')],
                 adds: [ref('L2', 'level'), ref('B')],
                 removes: [ref('L1', 'level'), ref('C')],
             }),
-            [],
         );
         expect(next).toEqual([
             {
@@ -331,7 +300,6 @@ describe('fixAssertions', () => {
                 message: 'Remove everything.',
                 removes: [ref('A'), ref('B')],
             }),
-            [],
         );
         expect(next).toEqual([]);
     });
@@ -444,8 +412,8 @@ describe('RuleErrorList', () => {
         });
         const report = ruleErrorsFrom(
             [
-                { constraintId: 'r1', message: 'One.' },
-                { constraintId: 'r2', message: 'Two.' },
+                { id: 'r1', kind: 'rule', ruleId: 'r1', message: 'One.' },
+                { id: 'r2', kind: 'rule', ruleId: 'r2', message: 'Two.' },
             ],
             [whole],
         );
@@ -458,7 +426,7 @@ describe('RuleErrorList', () => {
         expect(onApply).toHaveBeenCalledTimes(1);
         expect(onApply).toHaveBeenCalledWith(whole, 'keyboard');
         expect(
-            fixAssertions(onApply.mock.calls[0][0], []).map((a) => a.conceptId),
+            fixAssertions(onApply.mock.calls[0][0]).map((a) => a.conceptId),
         ).toEqual(['A']);
     });
 

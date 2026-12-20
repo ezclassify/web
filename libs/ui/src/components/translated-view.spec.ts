@@ -201,7 +201,7 @@ describe('TranslatedView', () => {
 
         expect(context.translate).toHaveBeenCalledWith({
             crosswalkId: 'tier-to-label',
-            marking: [high, team],
+            assertions: [high, team],
         });
     });
 
@@ -390,7 +390,9 @@ describe('TranslatedView', () => {
                 valid: false,
                 errors: [
                     {
-                        constraintId: 'needs-level',
+                        id: 'needs-level',
+                        kind: 'rule',
+                        ruleId: 'needs-level',
                         message: 'A level is required.',
                     },
                 ],
@@ -419,7 +421,9 @@ describe('TranslatedView', () => {
             rendered: 'RESTRICTED-LABEL',
             errors: [
                 {
-                    constraintId: 'label-needs-owner',
+                    id: 'label-needs-owner',
+                    kind: 'rule',
+                    ruleId: 'label-needs-owner',
                     message: 'An owner is required.',
                 },
             ],
@@ -590,7 +594,7 @@ describe('resolveCrosswalkId', () => {
 
         expect(context.translate).toHaveBeenCalledWith({
             crosswalkId: 'tier-to-label',
-            marking: [high],
+            assertions: [high],
         });
     });
 });

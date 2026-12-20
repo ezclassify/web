@@ -57,7 +57,7 @@ async function createEngine(): Promise<LocalContextSchemeEngineAdapter> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -65,7 +65,7 @@ async function createEngine(): Promise<LocalContextSchemeEngineAdapter> {
                                 {
                                     id: 'caveat',
                                     label: 'Caveat',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     position: 2,
@@ -192,6 +192,14 @@ function fixLabels(scope: ParentNode = root): string[] {
     ].map((button) => button.textContent ?? '');
 }
 
+const fixesForBoth = [
+    'Replace LOW with HIGH and remove A',
+    'Replace LOW with HIGH',
+    'Remove A',
+    'Remove B',
+    'Remove C',
+];
+
 describe.each(FIELDS)('$name holds author-stated conflicts', (field) => {
     it('keeps the conflict and both author choices with no applied fix', async () => {
         await mount(field.markup('LOW//A/B'));
@@ -208,11 +216,20 @@ describe.each(FIELDS)('$name holds author-stated conflicts', (field) => {
         expect(list?.hidden).toBe(false);
         expect(list?.textContent).toContain('C requires HIGH.');
         expect(list?.textContent).toContain('A and B');
-        expect(fixLabels()).toEqual(['Replace LOW with HIGH and remove A']);
+        expect(fixLabels()).toEqual(fixesForBoth);
         fixButton('Replace LOW with HIGH and remove A').click();
         await wait(120);
         expect(host().value).toBe('HIGH//B/C');
         expect(errorsHidden()).toBe(true);
+    });
+
+    it('keeps the unresolved conflict after fixing the level', async () => {
+        await mount(field.markup('LOW//A/B/C'));
+        fixButton('Replace LOW with HIGH').click();
+        await wait(120);
+        expect(host().value).toBe('HIGH//A/B/C');
+        expect(fixLabels()).toEqual(['Remove A', 'Remove B']);
+        expect(errorsHidden()).toBe(false);
     });
 
     it('an external canonical edit clears the errors it answers', async () => {
@@ -282,9 +299,9 @@ it('offers the same ways to fix in every field bound to an invalid marking', asy
     await wait(120);
     expect(forms.store.get('doc').rendered).toBe('LOW//A/B/C');
     for (const field of ['.mf', '.ti']) {
-        expect(fixLabels(root.querySelector(field)!), field).toEqual([
-            'Replace LOW with HIGH and remove A',
-        ]);
+        expect(fixLabels(root.querySelector(field)!), field).toEqual(
+            fixesForBoth,
+        );
     }
 });
 
@@ -363,7 +380,7 @@ describe('a conflict the author builds in the field', () => {
         await wait();
         // Both conflicts stay for the author to resolve.
         expect(field.getRendered()).toBe('LOW//A/B/C');
-        expect(fixLabels()).toEqual(['Replace LOW with HIGH and remove A']);
+        expect(fixLabels()).toEqual(fixesForBoth);
 
         fixButton('Replace LOW with HIGH and remove A').click();
         await wait();
@@ -387,7 +404,7 @@ describe('a conflict the author builds in the field', () => {
         await wait(300);
 
         expect(field.value).toBe('LOW//A/B/C');
-        expect(fixLabels()).toEqual(['Replace LOW with HIGH and remove A']);
+        expect(fixLabels()).toEqual(fixesForBoth);
         fixButton('Replace LOW with HIGH and remove A').click();
         await wait(150);
 

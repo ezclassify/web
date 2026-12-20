@@ -15,7 +15,7 @@ them, so you can see the form working before you have a runtime of your own.
 ```bash
 docker run --rm -p 3000:8080 \
   -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:5173 \
-  ghcr.io/ezclassify/developer-runtime
+  ghcr.io/ezclassify/dev
 ```
 
 In another, from this directory:

@@ -44,7 +44,7 @@ const scheme = {
         'rel_countries',
         'hierarchy',
         'audit_metadata',
-    ].map((id) => ({ id, label: id, rollup: 'union' as const })),
+    ].map((id) => ({ id, label: id, required: false })),
 } satisfies Pick<SchemePublicView, 'concepts' | 'categories'>;
 
 /**
@@ -52,7 +52,7 @@ const scheme = {
  * it heads. Everything else is order the cascade never consults.
  */
 const meta = {
-    defaultRenderFormat: 'default',
+    defaultOutputFormat: 'default',
     formats: [
         {
             id: 'default',
@@ -77,7 +77,7 @@ const meta = {
             ],
         },
     ],
-} satisfies Pick<SchemeMetaView, 'formats' | 'defaultRenderFormat'>;
+} satisfies Pick<SchemeMetaView, 'formats' | 'defaultOutputFormat'>;
 
 describe('removeAssertionCascade', () => {
     it('removes the category owned by a removed header assertion', () => {
@@ -112,6 +112,45 @@ describe('removeAssertionCascade', () => {
         );
 
         expect(result).toEqual([assertion('OTHER', 'hierarchy')]);
+    });
+
+    it('keeps a tier and its descendants until the last parent in any category is removed', () => {
+        const tier = {
+            concepts: [
+                { ...concept('ROOT', 'left'), categories: ['left', 'right'] },
+                { ...concept('CHILD', 'left', ['ROOT']), tier: 'second' },
+                concept('LEAF', 'left', ['CHILD']),
+            ],
+        };
+        const left = assertion('ROOT', 'left');
+        const right = assertion('ROOT', 'right');
+        const child = assertion('CHILD', 'left');
+        const leaf = assertion('LEAF', 'left');
+        const kept = removeAssertionCascade(
+            [left, right, child, leaf],
+            'ROOT',
+            'left',
+            tier,
+            meta,
+        );
+        expect(kept).toEqual([right, child, leaf]);
+        expect(
+            removeAssertionCascade(kept, 'ROOT', 'right', tier, meta),
+        ).toEqual([]);
+    });
+
+    it('keeps the list when an unrelated occurrence of its heading is removed', () => {
+        const heading = assertion('REL', 'dissemination');
+        const country = assertion('USA', 'rel_countries');
+        expect(
+            removeAssertionCascade(
+                [heading, assertion('REL', 'audit_metadata'), country],
+                'REL',
+                'audit_metadata',
+                scheme,
+                meta,
+            ),
+        ).toEqual([heading, country]);
     });
 
     it('does not remove a same-id assertion from an unrelated category', () => {

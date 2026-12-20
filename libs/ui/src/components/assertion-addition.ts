@@ -1,6 +1,6 @@
 import type {
     Assertion,
-    FixConceptReference,
+    AssertionReference,
     SchemePublicView,
 } from '@ezclassify/types';
 
@@ -19,7 +19,7 @@ import type {
  */
 export function addUserAssertion(
     assertions: readonly Assertion[],
-    ref: FixConceptReference,
+    ref: AssertionReference,
     scheme: Pick<SchemePublicView, 'categories'>,
 ): Assertion[] {
     const chosen: Assertion = {

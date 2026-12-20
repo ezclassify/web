@@ -94,10 +94,10 @@ describe('@ezclassify/ui public surface', () => {
         };
         const decision: Pick<
             GuideDecisionEventDetail,
-            'recorded' | 'scopeId' | 'report'
+            'recorded' | 'unitId' | 'report'
         > = {
             recorded: null,
-            scopeId: 'document',
+            unitId: 'document',
             report: null,
         };
         const answered: GuideAnswerResult = 'done';

@@ -39,9 +39,10 @@ const ruled = (id: Id, rule: string): Assertion => ({
     sourceRule: rule,
 });
 const added = (id: Id, rule: string): Change => ({
+    kind: 'rule',
     ruleId: rule,
     action: 'add',
-    add: [{ conceptId: id, categoryId: CATEGORY[id] }],
+    adds: [{ conceptId: id, categoryId: CATEGORY[id] }],
     message: `Rule "${rule}": added "${id}"`,
 });
 
@@ -119,11 +120,11 @@ function engine() {
         concepts,
         categories,
         formats,
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         embeddedMarking: [
             { pattern: '\\(([^)]+)\\)', template: '({marking}) ' },
         ],
-        contextFormats: { part: ['default'] },
+        roleFormats: { part: ['default'] },
     };
     const answer = (input: string | Assertion[]) =>
         read(
@@ -137,7 +138,7 @@ function engine() {
             id: scheme.id,
             version: scheme.version,
             name: scheme.name,
-            defaultRenderFormat: scheme.defaultRenderFormat,
+            defaultOutputFormat: scheme.defaultOutputFormat,
             formats: mockRenderFormats(formats),
         }),
         listCategories: () => categories,
@@ -153,12 +154,12 @@ function engine() {
             let m;
             while ((m = re.exec(text)) !== null)
                 results.push({
-                    start: m.index,
-                    end: m.index + m[0].length,
+                    span: { start: m.index, end: m.index + m[0].length },
+
                     marking: m[0],
                     wrapped: true,
                     inner: m[1],
-                    result: read(m[1]),
+                    validation: read(m[1]),
                 });
             return mockScanOutcome(results as ScanResult[]);
         },

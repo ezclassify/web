@@ -65,12 +65,20 @@ const SELF_WRAPPED_LEVELS = {
         version: '1.0.0',
         name: 'Self-wrapped levels',
         description: 'Levels whose views spell the part wrapper themselves.',
+        requirements: [
+            {
+                id: 'protection-level-required',
+                all_of: ['level'],
+                establishes: 'marking',
+                message: 'Choose a protection level.',
+            },
+        ],
         data: {
             categories: [
                 {
                     id: 'level',
                     label: 'Protection',
-                    required: true,
+
                     single: true,
                     rollup: 'max',
                     position: 0,
@@ -83,15 +91,7 @@ const SELF_WRAPPED_LEVELS = {
                 selfWrappedLevel('RESTRICTED', 'top'),
             ],
         },
-        rules: [
-            {
-                id: 'protection-level-required',
-                action: 'cardinality',
-                category: 'level',
-                min: 1,
-                message: 'Choose a protection level.',
-            },
-        ],
+
         part: {
             embedded: [{ pattern: '\\(([^)]+)\\)', template: '({marking})' }],
             required: true,

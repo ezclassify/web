@@ -6,7 +6,8 @@
  * flags every level above it.
  */
 import { describe, it, expect } from 'vitest';
-import type { Assertion, ProcessingContext } from '@ezclassify/types';
+import type { MarkingPlacement } from '../scheme-parts';
+import type { Assertion } from '@ezclassify/types';
 import {
     VanillaEzClassifyStore,
     type EzClassifyStoreEngine,
@@ -16,9 +17,8 @@ import { bucketKey, type BucketKey } from './store-shared';
 import { bucketState, levelState } from './page-rollup-harness';
 import { EMPTY_RENDER_ASSESSMENT } from '../engine-result-mock';
 
-interface RollupCall {
+interface RollupCall extends MarkingPlacement {
     sets: string[][];
-    context?: ProcessingContext;
 }
 
 /**
@@ -60,7 +60,8 @@ function recordingEngine(
         aggregateAssertions(sets, opts) {
             calls.push({
                 sets: sets.map((set) => set.map(key)),
-                ...(opts?.context ? { context: opts.context } : {}),
+                role: opts?.role,
+                document: opts?.document,
             });
             const merged = new Map<string, Assertion>();
             for (const set of sets)
@@ -99,8 +100,9 @@ describe('page rollup', () => {
             ['level:low'],
             ['level:high', 'origin:a'],
         ]);
-        // Read as wholes: no whole context on a level rollup.
-        expect(pageCall.context).toBeUndefined();
+        // A page rollup uses the default whole role with no containing marking.
+        expect(pageCall.role).toBeUndefined();
+        expect(pageCall.document).toBeUndefined();
         expect(rendered(store)).toBe('level:low level:high origin:a');
     });
 
@@ -144,10 +146,19 @@ describe('page rollup', () => {
 
 describe('a part with no whole on the page', () => {
     const contexts = (engine: EzClassifyStoreEngine) => {
-        const seen: Array<ProcessingContext | undefined> = [];
+        const seen: Array<MarkingPlacement | undefined> = [];
         const process = engine.process.bind(engine);
         engine.process = (input, options) => {
-            seen.push(options?.context);
+            seen.push(
+                options?.role
+                    ? {
+                          role: options.role,
+                          ...(options.document && {
+                              document: options.document,
+                          }),
+                      }
+                    : undefined,
+            );
             return process(input, options);
         };
         return seen;
@@ -192,8 +203,8 @@ describe('a part with no whole on the page', () => {
         const engine = recordingEngine();
         engine.getSchemeMeta = () => ({
             scopes: [],
-            defaultRenderFormat: 'whole-format',
-            defaultPartRenderFormat: 'part-format',
+            defaultOutputFormat: 'whole-format',
+            defaultPartOutputFormat: 'part-format',
         });
         const formats: Array<string | undefined> = [];
         const process = engine.process.bind(engine);
@@ -229,10 +240,19 @@ describe('a part with no whole on the page', () => {
 
     it('reads again in the part role when its role changes mid-read', async () => {
         const engine = recordingEngine();
-        const seen: Array<ProcessingContext | undefined> = [];
+        const seen: Array<MarkingPlacement | undefined> = [];
         const process = engine.process.bind(engine);
         engine.process = (input, options) => {
-            seen.push(options?.context);
+            seen.push(
+                options?.role
+                    ? {
+                          role: options.role,
+                          ...(options.document && {
+                              document: options.document,
+                          }),
+                      }
+                    : undefined,
+            );
             return seen.length === 1
                 ? new Promise(() => {})
                 : process(input, options);
@@ -287,23 +307,19 @@ describe('whole rollup', () => {
         await store.publishRendered('p1', 'level:high');
         await settle();
 
-        const partsCall = engine.calls.find(
-            (call) => call.context !== undefined,
-        );
+        const partsCall = engine.calls.find((call) => call.role === 'part');
         expect(partsCall?.sets).toEqual([['level:high']]);
-        expect(partsCall?.context).toEqual({ role: 'part' });
+        expect(partsCall?.document).toBeUndefined();
 
         // Once the whole holds a value, its parts are read against it.
         engine.calls.length = 0;
         await store.publishRendered('doc', 'level:low');
         await store.publishRendered('p1', 'origin:a');
         await settle();
-        const against = engine.calls.filter(
-            (call) => call.context !== undefined,
-        );
-        expect(against.at(-1)?.context).toMatchObject({
+        const against = engine.calls.filter((call) => call.role === 'part');
+        expect(against.at(-1)).toMatchObject({
             role: 'part',
-            partOf: { rendered: 'level:low' },
+            document: { whole: { marking: 'level:low' } },
         });
     });
 });

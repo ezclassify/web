@@ -1,8 +1,8 @@
 /**
  * Forms/rollup process-cache behavior.
  *
- * The LRU cache reuses identical (bucket, rendered, role, partOfRendered,
- * format) tuples within a session to avoid repeated engine processing.
+ * The LRU cache reuses identical (bucket, rendered, role, wholeMarking, format)
+ * tuples within a session to avoid repeated engine processing.
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { openContext } from '../../test-fixtures/context-doubles';
@@ -107,7 +107,7 @@ describe('forms/rollup process cache', () => {
         expect(spy).toHaveBeenCalledTimes(2);
     });
 
-    it('different partOf bypasses the cache', async () => {
+    it('reads the part again when the whole changes', async () => {
         const spy = vi.fn().mockResolvedValue({
             valid: true,
             rendered: 'R',
@@ -119,11 +119,11 @@ describe('forms/rollup process cache', () => {
 
         await processRollupMarking(ctx, schemeIn(ctx, 'p1'), 'CHILD', {
             role: 'part',
-            partOf: { rendered: 'A' },
+            document: { whole: { marking: 'A' } },
         });
         await processRollupMarking(ctx, schemeIn(ctx, 'p1'), 'CHILD', {
             role: 'part',
-            partOf: { rendered: 'B' },
+            document: { whole: { marking: 'B' } },
         });
 
         expect(spy).toHaveBeenCalledTimes(2);
@@ -154,7 +154,12 @@ describe('forms/rollup process cache', () => {
             valid: false,
             rendered: '',
             errors: [
-                { constraintId: 'required-level', message: 'Level required' },
+                {
+                    id: 'required-level',
+                    kind: 'rule',
+                    ruleId: 'required-level',
+                    message: 'Level required',
+                },
             ],
             assertions: [],
             warnings: [],
@@ -173,7 +178,12 @@ describe('forms/rollup process cache', () => {
         expect(spy).toHaveBeenCalledTimes(1);
         expect(result.valid).toBe(false);
         expect(result.errors).toEqual([
-            { constraintId: 'required-level', message: 'Level required' },
+            {
+                id: 'required-level',
+                kind: 'rule',
+                ruleId: 'required-level',
+                message: 'Level required',
+            },
         ]);
         expect(result.rendered).toBe('');
     });
@@ -193,7 +203,7 @@ describe('forms/rollup process cache', () => {
             const expected = await Promise.resolve(
                 forms.engine.process('', {
                     outputFormat: 'long',
-                    context: { role: 'whole' },
+                    role: 'whole',
                 }),
             );
             const ctx = { defaultFormat: 'long', engine: forms.engine } as any;
@@ -236,7 +246,7 @@ describe('forms/rollup process cache', () => {
                     `CHILD${i}`,
                     {
                         role: 'part',
-                        partOf: { rendered: 'PARENT' },
+                        document: { whole: { marking: 'PARENT' } },
                     },
                 );
             }

@@ -125,10 +125,7 @@ describe('plain inputs bound to a marking on that scheme', () => {
         // The marking is read once, by the store's publish, which writes the
         // short input's output in the same call. The page rollup reads its own
         // aggregate as a whole, apart from the commit.
-        const commits = process.mock.calls.filter(
-            ([, ...rest]) =>
-                !(rest.at(-1) as { context?: unknown } | undefined)?.context,
-        );
+        const commits = process.mock.calls;
         expect(commits).toHaveLength(1);
         expect(commits[0][0]).toBe('CONFIDENTIAL // PARTNERS');
         expect(commits[0].at(-1)).toMatchObject({
@@ -155,11 +152,7 @@ describe('plain inputs bound to a marking on that scheme', () => {
         short.dispatchEvent(new Event('blur'));
         await wait(300);
 
-        const commits = process.mock.calls.filter(
-            ([, ...rest]) =>
-                !(rest.at(-1) as { context?: unknown } | undefined)?.context,
-        );
-        expect(commits).toHaveLength(0);
+        expect(process).not.toHaveBeenCalled();
         expect(value('short')).toBe('CONF // PARTNERS');
         expect(changes).toHaveLength(1);
     });
@@ -400,8 +393,7 @@ describe('the needed strip of a field that writes one surface', () => {
     /** The surfaces scheme with a category the retention surface requires. */
     async function retentionRequired() {
         const doc = structuredClone(SURFACES_SCHEME);
-        const keep = doc.scheme.data.categories.find((c) => c.id === 'keep')!;
-        (keep as { required?: boolean }).required = true;
+        doc.scheme.requirements.push({ id: 'keep-required', all_of: ['keep'] });
         return openContext(await connectDemoContext({ draft: { scheme: doc } }))
             .scheme;
     }

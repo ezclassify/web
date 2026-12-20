@@ -61,9 +61,7 @@ async function mountFlow(
 
 /** Focus the flow so it asks the engine for its options, and let them land. */
 async function enter(host: HTMLElement): Promise<void> {
-    host.querySelector<HTMLElement>(
-        '.ez-decision-flow__option, .ez-decision-flow__text-field',
-    )?.focus();
+    host.querySelector<HTMLElement>('.ez-decision-flow')!.focus();
     await demoRuntimeSettled();
 }
 
@@ -205,16 +203,16 @@ describe('DecisionFlow across scopes', () => {
         expect(scopeHeading(host)).toBe('Origin Block');
     });
 
-    it("asks for each step's options on that step's own scope", async () => {
+    it('asks once for choices across the scopes it walks', async () => {
         const ctx = await context();
         const suggest = vi.spyOn(ctx.scheme, 'suggest');
         const { host } = await mountFlow({ scope: 'label origin' }, ctx);
         await enter(host);
 
         const surfaces = suggest.mock.calls.map(
-            ([, options]) => (options as { surface?: string }).surface,
+            ([, options]) => (options as { scope?: string }).scope,
         );
-        expect(new Set(surfaces)).toEqual(new Set(['label', 'origin']));
+        expect(surfaces).toEqual([undefined]);
         await choose(host, 'HIGH');
         // The origin step has its options, so the required choice can be made.
         // Each reads as the origin block writes it, its name in its tooltip.
@@ -352,7 +350,7 @@ describe('DecisionFlow across scopes', () => {
         expect(dotGroups(host)).toEqual(atRest);
     });
 
-    it('shows a step only while the engine offers it, and clears a path not taken', async () => {
+    it('keeps an author’s stated fact when its options are no longer offered', async () => {
         const { host } = await mountFlow({ scope: 'origin' });
         await enter(host);
         expect(question(host)).toBe('1 of 2 \u00b7 Decision Type');
@@ -369,12 +367,16 @@ describe('DecisionFlow across scopes', () => {
 
         await jump(host, 'Decision Type');
         await choose(host, 'Original');
-        // The engine offers no source to an original decision, so the source
-        // choice is cleared and its step goes; the reasons step comes.
-        expect(
-            flow!.getAssertions().some((a) => a.categoryId === 'source_type'),
-        ).toBe(false);
-        expect(question(host)).toMatch(/^2 of 4 \u00b7 /);
+        expect(held(flow!.getAssertions())).toContain(
+            'source_type:MANY_SOURCES',
+        );
+        await jump(host, 'Source');
+        await choose(host, 'Many Sources');
+        expect(held(flow!.getAssertions())).not.toContain(
+            'source_type:MANY_SOURCES',
+        );
+        await jump(host, 'Decision Type');
+        await next(host);
         await next(host);
         expect(question(host)).toBe('3 of 4 \u00b7 Reason');
     });
@@ -387,7 +389,8 @@ describe('DecisionFlow across scopes', () => {
             const result = await process(...args);
             const error = {
                 categoryId: 'decided_by',
-                constraintId: '_required:decided_by',
+                id: 'required',
+                kind: 'required',
                 message,
             };
             return {
@@ -399,14 +402,19 @@ describe('DecisionFlow across scopes', () => {
         const { host } = await mountFlow({ scope: 'label origin' }, ctx);
         await enter(host);
         await choose(host, 'HIGH');
-        const reports = [...host.querySelectorAll('.ez-decision-flow__scope')]
-            .filter((el) => el.textContent?.includes(message))
-            .map(
-                (el) =>
-                    el.querySelector('.ez-decision-flow__scope-name')
-                        ?.textContent,
-            );
-        expect(reports).toEqual(['Origin Block']);
+        const reports = () =>
+            [...host.querySelectorAll('.ez-decision-flow__scope')]
+                .filter((el) => el.textContent?.includes(message))
+                .map(
+                    (el) =>
+                        el.querySelector('.ez-decision-flow__scope-name')
+                            ?.textContent,
+                );
+        // Its step is not on offer yet, so the open flow holds it back.
+        expect(reports()).toEqual([]);
+        document.body.click();
+        await demoRuntimeSettled();
+        expect(reports()).toEqual(['Origin Block']);
     });
 
     it('judges the marking on each scope it walks, the same way every time', async () => {
@@ -421,7 +429,7 @@ describe('DecisionFlow across scopes', () => {
 
         const judged = new Set(
             process.mock.calls.map(
-                ([, options]) => (options as { surface?: string }).surface,
+                ([, options]) => (options as { scope?: string }).scope,
             ),
         );
         expect(judged).toEqual(new Set([undefined, 'label', 'origin']));

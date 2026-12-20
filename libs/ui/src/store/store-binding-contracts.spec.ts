@@ -13,16 +13,19 @@ import {
     type EzClassifyStoreEngine,
     type EzClassifyStoreProcessResult,
 } from './ezclassify-store';
-import type { Assertion, Suggestion } from '@ezclassify/types';
+import type { Assertion, ConceptSuggestion } from '@ezclassify/types';
 import { EMPTY_RENDER_ASSESSMENT } from '../engine-result-mock';
+import { facetStateEqual } from './store-shared';
 import { onLevelState } from './page-rollup-harness';
 
 /**
- * A complete {@link Suggestion} for a concept, so a case can name the two fields
- * it cares about without restating the display members the store never reads.
+ * A complete {@link ConceptSuggestion} for a concept, so a case can name the two
+ * fields it cares about without restating the display members the store never
+ * reads.
  */
-function suggestion(categoryId: string, conceptId: string): Suggestion {
+function suggestion(categoryId: string, conceptId: string): ConceptSuggestion {
     return {
+        kind: 'concept' as const,
         categoryId,
         conceptId,
         label: conceptId,
@@ -152,7 +155,7 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
     });
 
     it('allowableOptions from suggest are filtered to only the subscribed categoryId', async () => {
-        const allSuggestions: Suggestion[] = [
+        const allSuggestions: ConceptSuggestion[] = [
             suggestion('level', 'U'),
             suggestion('level', 'S'),
             suggestion('caveat', 'NF'),
@@ -161,7 +164,8 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
             suggest: vi.fn().mockResolvedValue({ suggestions: allSuggestions }),
         });
         const store = new VanillaEzClassifyStore(engine);
-        const facetStates: { allowableOptions: Suggestion[] | null }[] = [];
+        const facetStates: { allowableOptions: ConceptSuggestion[] | null }[] =
+            [];
         store.subscribeFacet('doc', 'level', (s) => facetStates.push(s));
 
         await store.publishRendered('doc', 'level:S');
@@ -194,7 +198,8 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
             // suggest intentionally absent
         };
         const store = new VanillaEzClassifyStore(engine);
-        const facetStates: { allowableOptions: Suggestion[] | null }[] = [];
+        const facetStates: { allowableOptions: ConceptSuggestion[] | null }[] =
+            [];
         store.subscribeFacet('doc', 'level', (s) => facetStates.push(s));
 
         await store.publishRendered('doc', 'x');
@@ -259,6 +264,27 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
         store.destroy();
     });
 
+    it('facetStateEqual tells apart options that differ in a conflict or in what they would also need', () => {
+        const plain = suggestion('level', 'S');
+        const prev = { allowableOptions: [plain], selectedAssertions: [] };
+        expect(facetStateEqual(prev, [{ ...plain }], [])).toBe(true);
+        expect(
+            facetStateEqual(
+                prev,
+                [
+                    {
+                        ...plain,
+                        requires: [{ conceptId: 'NF', display: 'NOFORN' }],
+                    },
+                ],
+                [],
+            ),
+        ).toBe(false);
+        expect(facetStateEqual(prev, [{ ...plain, gated: true }], [])).toBe(
+            false,
+        );
+    });
+
     it('facetStateEqual fires when allowableOptions goes from null to non-null', async () => {
         // First publish: no suggest → null allowable
         let suggestEnabled = false;
@@ -277,7 +303,8 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
             },
         };
         const store = new VanillaEzClassifyStore(engine);
-        const facetStates: { allowableOptions: Suggestion[] | null }[] = [];
+        const facetStates: { allowableOptions: ConceptSuggestion[] | null }[] =
+            [];
         store.subscribeFacet('doc', 'level', (s) => facetStates.push(s));
 
         // First commit: suggest throws → null allowable cached
@@ -302,11 +329,11 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
         // a concept in nextAllowable was NOT in the previous set.  A length reduction
         // exits at line 243 before reaching line 246, so both lists must be the same length.
         let suggestCount = 0;
-        const suggestionSetA: Suggestion[] = [
+        const suggestionSetA: ConceptSuggestion[] = [
             suggestion('level', 'U'),
             suggestion('level', 'S'),
         ];
-        const suggestionSetB: Suggestion[] = [
+        const suggestionSetB: ConceptSuggestion[] = [
             suggestion('level', 'U'),
             suggestion('level', 'TS'),
         ];
@@ -327,7 +354,8 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
             },
         };
         const store = new VanillaEzClassifyStore(engine);
-        const facetStates: { allowableOptions: Suggestion[] | null }[] = [];
+        const facetStates: { allowableOptions: ConceptSuggestion[] | null }[] =
+            [];
         store.subscribeFacet('doc', 'level', (s) => facetStates.push(s));
 
         await store.publishRendered('doc', 'x');

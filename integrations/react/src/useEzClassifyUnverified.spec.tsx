@@ -4,20 +4,19 @@
  * enhanced field through a failed and then a successful check.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, renderHook } from '@testing-library/react';
+import {
+    act,
+    cleanup,
+    render,
+    renderHook,
+    waitFor,
+} from '@testing-library/react';
 import type { ContextAdapter } from '@ezclassify/ui';
 import { EzClassify, EzClassifyProvider } from './index';
 import { useEzClassifyUnverified } from './useEzClassifyUnverified';
 import { createUnverifiableContext } from '../../../libs/ui/test-fixtures/unverifiable-context';
 
 const UNVERIFIED = 'data-ezclassify-unverified';
-
-async function flush(): Promise<void> {
-    await act(async () => {
-        for (let index = 0; index < 8; index++)
-            await new Promise<void>((tick) => setTimeout(tick, 25));
-    });
-}
 
 function Readout({ id }: { id: string }) {
     return <output data-for={id}>{String(useEzClassifyUnverified(id))}</output>;
@@ -50,7 +49,11 @@ describe('useEzClassifyUnverified in a real field', () => {
                 </EzClassify>
             </EzClassifyProvider>,
         );
-        await flush();
+        await waitFor(() =>
+            expect(
+                container.querySelectorAll('.marking-field-host'),
+            ).toHaveLength(2),
+        );
         const read = (id: string) =>
             container.querySelector(`output[data-for="${id}"]`)!.textContent;
         const editor = container.querySelector<HTMLTextAreaElement>(
@@ -58,21 +61,16 @@ describe('useEzClassifyUnverified in a real field', () => {
         )!;
         expect(read('mine')).toBe('false');
         controls.down = true;
-        await act(async () => {
-            typeInto(editor, 'sec');
-            await new Promise<void>((tick) => setTimeout(tick, 100));
-        });
+        act(() => typeInto(editor, 'sec'));
+        await waitFor(() => expect(read('mine')).toBe('true'));
         expect(container.querySelector('#mine')!.hasAttribute(UNVERIFIED)).toBe(
             true,
         );
-        expect(read('mine')).toBe('true');
+
         expect(read('other')).toBe('false');
         controls.down = false;
-        await act(async () => {
-            typeInto(editor, 'secret zzz');
-            await new Promise<void>((tick) => setTimeout(tick, 100));
-        });
-        expect(read('mine')).toBe('false');
+        act(() => typeInto(editor, 'secret zzz'));
+        await waitFor(() => expect(read('mine')).toBe('false'));
     });
 });
 

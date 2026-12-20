@@ -22,7 +22,7 @@ const wait = (ms = 80) => new Promise((r) => setTimeout(r, ms));
 const INVALID_WHOLE = 'INTERNAL//FINANCIAL INFORMATION';
 const VALID_WHOLE = 'RESTRICTED';
 /** What a failed read throws, and the one wording the field shows instead. */
-const RAISED = 'Cannot resolve processing context: the test says so.';
+const RAISED = 'Cannot read the whole marking.';
 const THROWN =
     'This text could not be checked. The result shown may be out of date.';
 /** What the engine says of a part it could not compare with its whole. */
@@ -58,8 +58,8 @@ afterEach(() => {
 function partOfSent(args: unknown[]): string | undefined {
     const options = args.find(
         (a) => typeof a === 'object' && a !== null && !Array.isArray(a),
-    ) as { context?: { partOf?: { rendered?: string } } } | undefined;
-    return options?.context?.partOf?.rendered;
+    ) as { document?: { whole?: { marking?: string } } } | undefined;
+    return options?.document?.whole?.marking;
 }
 
 /**
@@ -86,15 +86,15 @@ async function engineContext() {
             ...outcome,
             results: outcome.results.map((match) => ({
                 ...match,
-                result: partialScan
+                validation: partialScan
                     ? {
-                          ...match.result,
+                          ...match.validation,
                           recognition: {
-                              ...match.result.recognition!,
+                              ...match.validation.recognition!,
                               status: 'partial' as const,
                           },
                       }
-                    : match.result,
+                    : match.validation,
             })),
         });
         const result: ReturnType<typeof scan> = Reflect.apply(

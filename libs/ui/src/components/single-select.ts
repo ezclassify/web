@@ -29,7 +29,7 @@ import { resolveMarkingColor } from '../color-resolver';
 import type {
     Assertion,
     ConceptTextInput,
-    Suggestion,
+    ConceptSuggestion,
     ValidationError,
     Fix,
     Warning,
@@ -49,6 +49,7 @@ import {
     type WritingField,
 } from '../written-concept';
 import { viewOutputOf } from '../format-resolver';
+import { attachOptionHint } from './option-hint';
 
 const SINGLE_SELECT_CSS: string = singleSelectCss;
 
@@ -440,6 +441,10 @@ export class SingleSelect extends ComponentBase {
      * store.
      */
     private get _visibleConcepts() {
+        return this.visibleChoices().map(({ concept }) => concept);
+    }
+
+    private visibleChoices() {
         const categoryId = this.primaryCategory.id;
         return this.availability
             .choices(
@@ -449,12 +454,21 @@ export class SingleSelect extends ComponentBase {
                 choiceOrigins(this.assertions, categoryId),
                 { pending: this.pendingText?.conceptId },
             )
-            .filter((choice) => !choice.blocked)
-            .map(({ concept }) => concept);
+            .filter((choice) => !choice.blocked);
+    }
+
+    /** What each visible choice would also need, by concept id. */
+    private visibleHints(): Map<string, string | undefined> {
+        return new Map(
+            this.visibleChoices().map(({ concept, hint }) => [
+                concept.conceptId,
+                hint,
+            ]),
+        );
     }
 
     /** Receive the Runtime's replacement choices for the category. */
-    applyAllowableOptions(options: Suggestion[] | null): void {
+    applyAllowableOptions(options: ConceptSuggestion[] | null): void {
         if (!this.primaryCategory) return;
         const focusedConceptId =
             this._visibleConcepts[this.focusIndex]?.conceptId;
@@ -594,6 +608,7 @@ export class SingleSelect extends ComponentBase {
     private renderDropdown(): void {
         if (!this.dropdownEl) return;
         const visible = this._visibleConcepts;
+        const hints = this.visibleHints();
         const explicit = this.selectedConceptId();
         const inferred = explicit
             ? undefined
@@ -603,10 +618,15 @@ export class SingleSelect extends ComponentBase {
         const existingValues = Array.from(this.dropdownEl.options)
             .slice(1)
             .map((option) => option.value);
+        const existingHints = Array.from(this.dropdownEl.options)
+            .slice(1)
+            .map((option) => option.dataset.hint);
         const needsRebuild =
             existingValues.length !== visible.length ||
             existingValues.some(
-                (value, index) => value !== visible[index].conceptId,
+                (value, index) =>
+                    value !== visible[index].conceptId ||
+                    existingHints[index] !== hints.get(value),
             );
         if (needsRebuild) {
             this.dropdownEl.innerHTML = '';
@@ -618,10 +638,15 @@ export class SingleSelect extends ComponentBase {
                 opt.value = c.conceptId;
                 opt.defaultSelected = c.conceptId === this.nativeDefaultValue;
                 opt.textContent = c.name;
+                // A native option has no room for a note: what it would also
+                // need rides in its title and accessible description.
+                const hint = hints.get(c.conceptId);
+                if (hint) opt.dataset.hint = hint;
                 this.attachConceptTitle(
                     opt,
                     c.conceptId,
                     this.primaryCategory.id,
+                    hint,
                 );
                 this.dropdownEl.appendChild(opt);
             }
@@ -665,6 +690,7 @@ export class SingleSelect extends ComponentBase {
         const inferredConceptId = this.inferredConceptId();
         const categoryColor = this.getCategoryColor(this.primaryCategory.id);
         const visible = this._visibleConcepts;
+        const hints = this.visibleHints();
 
         visible.forEach((entry, i) => {
             const isSelected = entry.conceptId === selectedConceptId;
@@ -768,6 +794,15 @@ export class SingleSelect extends ComponentBase {
             check.setAttribute('aria-hidden', 'true');
             check.textContent = '\u2713';
             card.appendChild(check);
+            const hint = hints.get(entry.conceptId);
+            if (hint)
+                attachOptionHint({
+                    target: card,
+                    hint,
+                    cue: label,
+                    root: this.options.root,
+                    visible: this.shouldShowTooltip(),
+                });
 
             // Events
             card.addEventListener('click', () => this.selectCard(i));

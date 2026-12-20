@@ -25,7 +25,7 @@ import type {
     CategoryView,
     ConceptView,
     Fix,
-    Suggestion,
+    ConceptSuggestion,
     ValidationError,
     Warning,
 } from '@ezclassify/types';
@@ -40,6 +40,7 @@ import {
     ruleErrorsFrom,
     type RuleErrorReport,
 } from './rule-errors';
+import { fixesForErrors } from './field-findings';
 import { markingTarget } from './marking-target';
 import { statedAssertions } from './composer/composer-controller';
 import {
@@ -58,6 +59,7 @@ import {
 import { ChoiceExplanation } from './choice-explanation';
 import choiceButtonCss from './choice-button.css?inline';
 import categorySelectorCss from './category-selector.css?inline';
+import { attachOptionHint } from './option-hint';
 
 const CATEGORY_SELECTOR_CSS: string = categorySelectorCss;
 
@@ -126,7 +128,7 @@ export class CategorySelector extends ComponentBase {
         return JSON.stringify([
             this.assertions,
             this.options.resolveFacetSiblings?.() ?? [],
-            this.getProcessingContext(),
+            this.getMarkingPlacement(),
             documentParts(this.options.resolveParts) ?? null,
         ]);
     }
@@ -216,12 +218,7 @@ export class CategorySelector extends ComponentBase {
         return errors.filter(
             (error) =>
                 (error.categoryId !== undefined && owns(error.categoryId)) ||
-                error.affectedConcepts?.some((id) =>
-                    this.scheme.concepts.some(
-                        (concept) =>
-                            concept.id === id && concept.categories.some(owns),
-                    ),
-                ),
+                error.affectedConcepts?.some((ref) => owns(ref.categoryId)),
         );
     }
 
@@ -274,9 +271,10 @@ export class CategorySelector extends ComponentBase {
                             ),
                         ),
                 );
+                const errors = this.localErrors(result.errors ?? []);
                 this.categoryReport = ruleErrorsFrom(
-                    knownErrors ?? this.localErrors(result.errors ?? []),
-                    fixes,
+                    errors,
+                    fixesForErrors(fixes, errors),
                 );
                 super.refreshFacetRefusal();
             })
@@ -467,9 +465,10 @@ export class CategorySelector extends ComponentBase {
      * this with the filtered results for this component's category.
      *
      * `null`: engine has no suggest; show all. `[]`: engine ran, nothing
-     * available for this category (gated); show only selected.
+     * available for this category (a conflict rules each out); show only
+     * selected.
      */
-    applyAllowableOptions(options: Suggestion[] | null): void {
+    applyAllowableOptions(options: ConceptSuggestion[] | null): void {
         if (this.availability.updateBaseline(options)) this.render();
     }
 
@@ -679,7 +678,7 @@ export class CategorySelector extends ComponentBase {
             current ?? visible.find((option) => !option.blocked) ?? visible[0];
 
         for (let colIdx = 0; colIdx < visible.length; colIdx++) {
-            const { concept, origin, blocked } = visible[colIdx];
+            const { concept, origin, blocked, hint } = visible[colIdx];
             const isSelected = origin === 'stated';
             const isInferred = origin === 'inferred';
 
@@ -741,6 +740,13 @@ export class CategorySelector extends ComponentBase {
 
             // Tooltip
             this.attachConceptTitle(btn, concept.id, row.category.id);
+            if (hint)
+                attachOptionHint({
+                    target: btn,
+                    hint,
+                    root: this.options.root,
+                    visible: this.shouldShowTooltip(),
+                });
 
             btn.addEventListener('focus', () => this.rememberOption(btn));
 

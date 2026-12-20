@@ -22,12 +22,13 @@ const PROFILE = {
         version: '1.0.0',
         name: 'Forms Example',
         description: 'Example profile for forms library e2e spec',
+        requirements: [{ id: 'level-required', all_of: ['level'] }],
         data: {
             categories: [
                 {
                     id: 'level',
                     label: 'Level',
-                    required: true,
+
                     single: true,
                     rollup: 'max',
                     position: 0,
@@ -35,7 +36,7 @@ const PROFILE = {
                 {
                     id: 'controls',
                     label: 'Controls',
-                    required: false,
+
                     single: false,
                     rollup: 'union',
                     position: 1,

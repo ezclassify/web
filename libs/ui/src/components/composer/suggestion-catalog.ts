@@ -1,6 +1,6 @@
-import type { Assertion, Suggestion } from '@ezclassify/types';
+import type { Assertion, ConceptSuggestion } from '@ezclassify/types';
 
-export function suggestionDepth(row: Suggestion): number | undefined {
+export function suggestionDepth(row: ConceptSuggestion): number | undefined {
     const depth = 'depth' in row ? row.depth : undefined;
     return typeof depth === 'number' &&
         Number.isSafeInteger(depth) &&
@@ -26,8 +26,8 @@ export function liveKeyOf(live: readonly Assertion[]): string {
  * live offerings add concepts that become available only in the current value.
  */
 export class SuggestionCatalog {
-    private base: Suggestion[] = [];
-    private offered: Suggestion[] | null = null;
+    private base: ConceptSuggestion[] = [];
+    private offered: ConceptSuggestion[] | null = null;
     private readonly hierarchies = new Set<string>();
     private pending: Promise<void> | null = null;
     private version = 0;
@@ -40,7 +40,7 @@ export class SuggestionCatalog {
     constructor(
         private readonly suggestions: (
             live?: readonly Assertion[],
-        ) => Promise<Suggestion[]>,
+        ) => Promise<ConceptSuggestion[]>,
         private readonly changed: () => void,
     ) {}
 
@@ -48,17 +48,23 @@ export class SuggestionCatalog {
      * Steps follow the current answer alone. An empty answer closes a path. A
      * failed request gives no answer and cannot authorize clearing a value.
      */
-    currentRows(): readonly Suggestion[] | null {
+    currentRows(): readonly ConceptSuggestion[] | null {
         if (this.liveKey === null) return null;
         return this.offered ?? (this.pending ? this.base : null);
     }
 
-    /** A live hierarchy replaces its category's initial choices as a unit. */
-    rows(): Suggestion[] {
+    /**
+     * The base catalog, with the live answer's word on every row it also holds,
+     * then the rows only the live answer has. What a row says, such as what
+     * choosing it would also need, depends on the marking it was asked beside.
+     * A live hierarchy replaces its category's initial choices as a unit.
+     */
+    rows(): ConceptSuggestion[] {
         if (this.offered === null) return [...this.base];
-        const base = this.base.filter(
-            (row) => !this.hierarchies.has(row.categoryId),
-        );
+        const live = new Map(this.offered.map((row) => [keyOf(row), row]));
+        const base = this.base
+            .filter((row) => !this.hierarchies.has(row.categoryId))
+            .map((row) => live.get(keyOf(row)) ?? row);
         const known = new Set(base.map(keyOf));
         return [
             ...base,
@@ -66,7 +72,7 @@ export class SuggestionCatalog {
         ];
     }
 
-    private rememberHierarchies(rows: readonly Suggestion[]): void {
+    private rememberHierarchies(rows: readonly ConceptSuggestion[]): void {
         for (const row of rows) {
             if (suggestionDepth(row) !== undefined)
                 this.hierarchies.add(row.categoryId);

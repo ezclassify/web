@@ -20,7 +20,6 @@ async function createTestEngine(): Promise<LocalSchemeEngineAdapter> {
         {
             id: 'level',
             label: 'Level',
-            required: false,
             single: true,
             rollup: 'max',
             position: 1,
@@ -28,7 +27,6 @@ async function createTestEngine(): Promise<LocalSchemeEngineAdapter> {
         {
             id: 'caveat',
             label: 'Caveat',
-            required: false,
             single: false,
             rollup: 'union',
             position: 2,

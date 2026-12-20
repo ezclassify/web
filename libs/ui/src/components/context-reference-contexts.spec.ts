@@ -434,12 +434,13 @@ function tinyScheme(id: string, category: string, concepts: string[]) {
             version: '1.0.0',
             name: `${id} scheme`,
             description: 'Test test fixture.',
+            requirements: [{ id: 'category-required', all_of: [category] }],
             data: {
                 categories: [
                     {
                         id: category,
                         label: category,
-                        required: true,
+
                         single: true,
                         rollup: 'max',
                     },
@@ -539,25 +540,29 @@ describe('ContextReference over the engine Context of a crosswalk', () => {
 
     it('shows the crosswalk the engine describes, in declared order', async () => {
         await drawer.init(host, await engineCrosswalkContext());
-        await settle();
-        expect(tabIds(host)).toEqual(['handbook', 'crosswalk']);
-        const handbook = panelOf(host, 'crosswalk').querySelector<HTMLElement>(
-            '.ez-crosswalk-handbook',
-        )!;
-        expect(handbook.dataset.crosswalkId).toBe('tier-to-label');
-        expect(
-            handbook.querySelector('.ez-crosswalk-handbook__direction')
-                ?.textContent,
-        ).toBe('Translates tier@1.0.0 to label@1.0.0');
-        expect(
-            [
-                ...handbook.querySelectorAll<HTMLElement>('[data-mapping-id]'),
-            ].map((m) => `${m.dataset.mappingId}:${m.dataset.disposition}`),
-        ).toEqual(['low-public:carry', 'high-limited:review']);
-        expect(
-            panelOf(host, 'handbook').querySelector(
-                '.ez-handbook__overview-name',
-            )?.textContent,
-        ).toBe('tier scheme');
+        await vi.waitFor(() => {
+            expect(tabIds(host)).toEqual(['handbook', 'crosswalk']);
+            const handbook = panelOf(
+                host,
+                'crosswalk',
+            ).querySelector<HTMLElement>('.ez-crosswalk-handbook')!;
+            expect(handbook.dataset.crosswalkId).toBe('tier-to-label');
+            expect(
+                handbook.querySelector('.ez-crosswalk-handbook__direction')
+                    ?.textContent,
+            ).toBe('Translates tier@1.0.0 to label@1.0.0');
+            expect(
+                [
+                    ...handbook.querySelectorAll<HTMLElement>(
+                        '[data-mapping-id]',
+                    ),
+                ].map((m) => `${m.dataset.mappingId}:${m.dataset.disposition}`),
+            ).toEqual(['low-public:carry', 'high-limited:review']);
+            expect(
+                panelOf(host, 'handbook').querySelector(
+                    '.ez-handbook__overview-name',
+                )?.textContent,
+            ).toBe('tier scheme');
+        });
     });
 });

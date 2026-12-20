@@ -9,17 +9,9 @@
  * Left/Right roving focus moves between chips; Delete/Backspace on a focused
  * chip removes it; Backspace in an empty filter removes the last chip.
  *
- * The successor to ConceptAutocomplete's chip-multi-select role: same assertion
- * pipeline (addAssertion/toggleSuggestion/reprocess/getSuggestions), same Host
- * Form Contract (the native input holds the rendered marking string and
- * dispatches native `input` events on commit), but no separator or
- * marking-syntax rendering between chips. ConceptAutocomplete's chip row
- * reconstructed the rendered string's punctuation so a chip's position and
- * abbreviation matched what actually appeared in the marking; TagInput's chips
- * represent assertions directly; ordering follows the render format's category
- * order (see tag-input-renderer.ts), never the rendered string's character
- * offsets. A field that needs the marking's own syntax visible belongs on
- * MarkingField instead.
+ * Chips represent assertions in the render format's category order. The native
+ * input holds the rendered marking and dispatches an `input` event when the
+ * author commits the edit.
  */
 
 import type { ComponentOptions } from './component-base';

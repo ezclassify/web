@@ -41,6 +41,7 @@ async function createContext() {
                     version: '1.0.0',
                     name: 'Facet Composer',
                     description: 'Facet Composer test fixture.',
+                    requirements: [{ id: 'level-required', all_of: ['level'] }],
                     data: {
                         concepts: [
                             concept('U', 'UNCLASSIFIED', 'level', 1),
@@ -52,7 +53,7 @@ async function createContext() {
                             {
                                 id: 'level',
                                 label: 'Level',
-                                required: true,
+
                                 single: true,
                                 rollup: 'max',
                                 position: 1,
@@ -60,7 +61,7 @@ async function createContext() {
                             {
                                 id: 'caveat',
                                 label: 'Caveat',
-                                required: false,
+
                                 single: false,
                                 rollup: 'union',
                                 position: 2,

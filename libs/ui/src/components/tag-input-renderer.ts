@@ -20,7 +20,7 @@
 
 import type {
     Assertion,
-    AssertionRef,
+    AssertionReference,
     SchemePublicView,
 } from '@ezclassify/types';
 import { resolveMarkingColor } from '../color-resolver';
@@ -61,14 +61,14 @@ export interface TagChipRenderContext {
      * Facts the rendered marking leaves out (its render assessment's
      * `omitted`).
      */
-    unprinted?: readonly AssertionRef[];
+    unprinted?: readonly AssertionReference[];
     /**
      * Why the marking leaves out a fact it holds, by the engine's render
      * assessments (see written-facts.ts); undefined for a fact it writes. Every
      * fact is written when omitted.
      */
     unwritten?: (
-        ref: Pick<AssertionRef, 'categoryId' | 'conceptId'>,
+        ref: Pick<AssertionReference, 'categoryId' | 'conceptId'>,
     ) => UnwrittenFact | undefined;
     /**
      * The order chips' categories go in, the order the field's output writes

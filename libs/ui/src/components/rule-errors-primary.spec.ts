@@ -24,7 +24,7 @@ async function makeEngine(
                             {
                                 id: 'level',
                                 label: 'Level',
-                                required: false,
+
                                 single: true,
                                 rollup: 'max',
                                 position: 0,
@@ -132,7 +132,16 @@ describe('authoritative primary field errors', () => {
         expect(bad.errors).toEqual(
             expect.arrayContaining([
                 expect.objectContaining({
-                    constraintId: '_invalid_assertion_value',
+                    id: expect.any(String),
+                    assertionIndex: 0,
+                    affectedConcepts: [
+                        {
+                            categoryId: 'level',
+                            conceptId: 'level-3',
+                            value: '20350231',
+                        },
+                    ],
+                    kind: 'invalid-assertion-value',
                 }),
             ]),
         );
@@ -189,7 +198,8 @@ describe('authoritative primary field errors', () => {
         expect(reading.errors).toEqual(
             expect.arrayContaining([
                 expect.objectContaining({
-                    constraintId: '_recognition_incomplete',
+                    id: expect.any(String),
+                    kind: 'recognition-incomplete',
                 }),
             ]),
         );

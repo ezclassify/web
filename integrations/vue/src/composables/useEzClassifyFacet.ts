@@ -9,14 +9,14 @@ import {
     selectedConceptIds,
     type EzClassifyFacetSelectionInput,
 } from '@ezclassify/ui';
-import type { Suggestion, ValidationError } from '@ezclassify/types';
+import type { ConceptSuggestion, ValidationError } from '@ezclassify/types';
 import { injectRootStore } from './vue-ref-store';
 
 export interface UseEzClassifyFacetReturn {
     /** Bind directly with `v-model`. */
     value: WritableComputedRef<string[]>;
     /** Pass directly to `:options`. */
-    options: ComputedRef<Suggestion[]>;
+    options: ComputedRef<ConceptSuggestion[]>;
     rendered: ComputedRef<string>;
     valid: ComputedRef<boolean>;
     errors: ComputedRef<ValidationError[]>;

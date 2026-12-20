@@ -16,7 +16,7 @@ import {
     type EzClassifyStore,
     type FacetState,
 } from '@ezclassify/ui';
-import type { Suggestion, ValidationError } from '@ezclassify/types';
+import type { ConceptSuggestion, ValidationError } from '@ezclassify/types';
 import {
     EZCLASSIFY_STORE_SIGNAL,
     requireSignalBackedStore,
@@ -25,7 +25,7 @@ import {
 
 export interface InjectEzClassifyFacetReturn {
     value: Signal<string[]>;
-    options: Signal<Suggestion[]>;
+    options: Signal<ConceptSuggestion[]>;
     rendered: Signal<string>;
     valid: Signal<boolean>;
     errors: Signal<ValidationError[]>;

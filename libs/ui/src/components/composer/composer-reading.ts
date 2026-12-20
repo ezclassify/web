@@ -1,3 +1,4 @@
+import { textOffsets } from '../../text-offsets';
 /**
  * Turn an engine result into the composer's reading, the one shape every
  * field's port returns.
@@ -26,7 +27,7 @@ import type {
     ProcessResult,
     RenderAssessment,
     SchemePublicView,
-    Suggestion,
+    ConceptSuggestion,
     ValidateResult,
 } from '@ezclassify/types';
 import type {
@@ -92,15 +93,15 @@ export function readingFromResult(
     text: string,
     format: string,
 ): ComposerReading {
+    const range = textOffsets(text);
     const recognition = result.recognition;
     const unmatched: ComposerFragment[] = (recognition?.unmatched ?? []).map(
-        (span) => ({ start: span.start, end: span.end, text: span.text }),
+        ({ span, text }) => ({ ...range(span), text }),
     );
     const corrections: ComposerCorrection[] = (
         recognition?.corrections ?? []
     ).map((c) => ({
-        start: c.start,
-        end: c.end,
+        ...range(c.span),
         original: c.original,
         replacement: c.replacement,
         reason: c.reason,
@@ -203,7 +204,21 @@ export async function readAdditiveDraft(
     // the marking, empty or not.
     const sendChosen = text.trim().length === 0 || chosen.length > 0;
     const result = await binding.process(text, sendChosen ? { chosen } : {});
-    return readingFromResult(result, text, format);
+    const reading = readingFromResult(result, text, format);
+    // A text rendering can keep unread words, omit them or refuse the write.
+    // Where a draft adds to held facts, write those facts with the additions
+    // once, so the view can show every unread occurrence beside them.
+    if (
+        chosen.length &&
+        reading.unmatched.length &&
+        !reading.refusal &&
+        binding.write
+    ) {
+        const written = await binding.write(reading.assertions);
+        if (renderViewRefusalMessages(format, written).length === 0)
+            return { ...reading, renderedFacts: written.rendered };
+    }
+    return reading;
 }
 
 function refKey(ref: { conceptId: string; categoryId: string }): string {
@@ -236,7 +251,7 @@ export function suggestionForAssertion(
     assertion: Assertion,
     scheme: Pick<SchemePublicView, 'concepts' | 'categories'>,
     formatId: string,
-): Suggestion | undefined {
+): ConceptSuggestion | undefined {
     const concept = scheme.concepts.find((c) => c.id === assertion.conceptId);
     const category = scheme.categories.find(
         (c) => c.id === assertion.categoryId,
@@ -244,6 +259,7 @@ export function suggestionForAssertion(
     if (!concept || !category) return undefined;
     const views = concept.views ?? {};
     return {
+        kind: 'concept',
         conceptId: concept.id,
         categoryId: category.id,
         label: views[formatId] ?? views['default'] ?? concept.id,

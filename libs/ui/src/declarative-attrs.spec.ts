@@ -3,6 +3,7 @@ import type {
     SchemeEngineAdapter,
     Assertion,
     ValidationError,
+    SuggestResult,
 } from '@ezclassify/types';
 import type { SchemePublicView } from '@ezclassify/types';
 import { mockAssertion, mockProcessResult } from './engine-result-mock';
@@ -25,7 +26,7 @@ const testProfile: SchemePublicView = {
     id: 'test',
     version: '1.0.0',
     name: 'Test Scheme',
-    defaultRenderFormat: 'default',
+    defaultOutputFormat: 'default',
     categories: [
         {
             id: 'level',
@@ -88,7 +89,7 @@ function createMockEngine(): SchemeEngineAdapter {
             id: testProfile.id ?? 'test',
             version: testProfile.version ?? '1.0',
             name: testProfile.name ?? 'Test',
-            defaultRenderFormat: testProfile.defaultRenderFormat ?? 'default',
+            defaultOutputFormat: testProfile.defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(testProfile.formats ?? []),
             scopes: testProfile.scopes ?? [],
         }),
@@ -158,7 +159,7 @@ function createMockEngine(): SchemeEngineAdapter {
                     recognition: {
                         status: 'complete',
                         inputFormat: 'default',
-                        surface: 'default',
+                        scope: 'default',
                         unmatched: [],
                         corrections: [],
                     },
@@ -167,6 +168,7 @@ function createMockEngine(): SchemeEngineAdapter {
         ),
         suggest: vi.fn(() => ({
             suggestions: testProfile.concepts.map((c) => ({
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: 'level',
                 label: c.name,
@@ -936,6 +938,48 @@ describe('Declarative attribute system (EzClassifyUI)', () => {
             forms.destroy();
         });
 
+        it('says in a native option title what choosing it would also need, and keeps it enabled', async () => {
+            const offered = vi.mocked(engine.suggest!).getMockImplementation()!;
+            vi.mocked(engine.suggest!).mockImplementation((...args) => {
+                const answer = offered(...args) as SuggestResult;
+                return {
+                    ...answer,
+                    suggestions: answer.suggestions.map((row) =>
+                        row.kind === 'concept' && row.conceptId === 'C'
+                            ? {
+                                  ...row,
+                                  requires: [{ conceptId: 'A', display: 'A' }],
+                              }
+                            : row,
+                    ),
+                };
+            });
+            const marking = document.createElement('input');
+            marking.type = 'hidden';
+            marking.id = 'document-marking';
+            marking.value = 'A';
+            marking.setAttribute('data-ezclassify-marking', '');
+            const select = document.createElement('select');
+            select.setAttribute('data-ezclassify-facet-of', 'document-marking');
+            select.setAttribute('data-ezclassify-category', 'level');
+            document.body.append(marking, select);
+
+            const forms = await createForms();
+            await vi.waitFor(() => expect(select.options.length).toBe(4));
+            const option = Array.from(select.options).find(
+                (o) => o.value === 'C',
+            )!;
+            expect(option.disabled).toBe(false);
+            expect(option.title).toBe('Also needs A');
+            expect(
+                Array.from(select.options)
+                    .filter((o) => o !== option)
+                    .map((o) => o.title),
+            ).toEqual(['', '', '']);
+
+            forms.destroy();
+        });
+
         it('a behavior-only element with data-ezclassify-part-of tracks the relationship without view', async () => {
             const input = document.createElement('input');
             input.id = 'portion';
@@ -983,7 +1027,7 @@ describe('Declarative attribute system (EzClassifyUI)', () => {
                             recognition: {
                                 status: 'complete',
                                 inputFormat: 'default',
-                                surface: 'default',
+                                scope: 'default',
                                 unmatched: [],
                                 corrections: [],
                             },
@@ -1102,7 +1146,7 @@ describe('Declarative attribute system (EzClassifyUI)', () => {
                             recognition: {
                                 status: 'complete',
                                 inputFormat: 'default',
-                                surface: 'default',
+                                scope: 'default',
                                 unmatched: [],
                                 corrections: [],
                             },

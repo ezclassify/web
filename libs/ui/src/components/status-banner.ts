@@ -211,7 +211,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
     protected override resolveDefaultFormatId(meta: SchemeMetaView): string {
         const scopes = this.options.scopes;
         if (scopes?.length) return viewOutputOf(meta, scopes, false);
-        return meta.defaultWholeRenderFormat ?? meta.defaultRenderFormat ?? '';
+        return meta.defaultWholeOutputFormat ?? meta.defaultOutputFormat ?? '';
     }
 
     /** A banner shows its marking as one line of text. */
@@ -852,7 +852,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
     /** Engine.checkCoverage in this banner's format. */
     private callCheckCoverage(children: string[], parent: string) {
         const opts = { outputFormat: this.formatId };
-        return this.engine.checkCoverage(children, parent, opts);
+        return this.engine.checkCoverage(parent, children, opts);
     }
 }
 

@@ -15,7 +15,7 @@
  * parser could not read.
  */
 
-import type { Suggestion } from '@ezclassify/types';
+import type { ConceptSuggestion } from '@ezclassify/types';
 
 /** How strongly a query matched, best first. */
 export type MatchTier = 'exact' | 'prefix' | 'word' | 'substring';
@@ -25,7 +25,7 @@ export type MatchSource = 'label' | 'name' | 'other';
 
 /** One suggestion with the reason it ranked where it did. */
 export interface RankedSuggestion {
-    readonly suggestion: Suggestion;
+    readonly suggestion: ConceptSuggestion;
     readonly tier: MatchTier;
     readonly source: MatchSource;
     /**
@@ -84,7 +84,7 @@ export function matchTier(query: string, spelling: string): MatchTier | null {
  * case-insensitively, with the short and long forms first.
  */
 export function spellingsOf(
-    suggestion: Suggestion,
+    suggestion: ConceptSuggestion,
     aliases: readonly string[] = [],
 ): { text: string; source: MatchSource }[] {
     const seen = new Set<string>();
@@ -107,7 +107,7 @@ export function spellingsOf(
 /** The best match of `query` against one suggestion, or null. */
 export function rankOne(
     query: string,
-    suggestion: Suggestion,
+    suggestion: ConceptSuggestion,
     aliases: readonly string[] = [],
 ): RankedSuggestion | null {
     let best: RankedSuggestion | null = null;
@@ -140,8 +140,8 @@ export function rankOne(
  */
 export function reachesAny(
     query: string,
-    suggestions: readonly Suggestion[],
-    aliasesOf: (s: Suggestion) => readonly string[] = () => [],
+    suggestions: readonly ConceptSuggestion[],
+    aliasesOf: (s: ConceptSuggestion) => readonly string[] = () => [],
 ): boolean {
     if (!normalizeSpelling(query)) return false;
     return suggestions.some((suggestion) =>
@@ -166,8 +166,8 @@ export function reachesAny(
  */
 export function rankSuggestions(
     query: string,
-    suggestions: readonly Suggestion[],
-    aliasesOf: (s: Suggestion) => readonly string[] = () => [],
+    suggestions: readonly ConceptSuggestion[],
+    aliasesOf: (s: ConceptSuggestion) => readonly string[] = () => [],
 ): RankedResult {
     if (!normalizeSpelling(query)) return { primary: [], more: [] };
     const ranked: { row: RankedSuggestion; index: number }[] = [];
@@ -250,14 +250,17 @@ export function editDistance(a: string, b: string, limit: number): number {
  */
 export function closestSpelling(
     fragment: string,
-    suggestions: readonly Suggestion[],
-    aliasesOf: (s: Suggestion) => readonly string[] = () => [],
-): { suggestion: Suggestion; spelling: string } | null {
+    suggestions: readonly ConceptSuggestion[],
+    aliasesOf: (s: ConceptSuggestion) => readonly string[] = () => [],
+): { suggestion: ConceptSuggestion; spelling: string } | null {
     const f = normalizeSpelling(fragment);
     if (f.length < 2) return null;
     const limit = Math.max(1, Math.floor(f.length / 4));
-    let best: { suggestion: Suggestion; spelling: string; d: number } | null =
-        null;
+    let best: {
+        suggestion: ConceptSuggestion;
+        spelling: string;
+        d: number;
+    } | null = null;
     for (const suggestion of suggestions) {
         if (suggestion.gated) continue;
         for (const spelling of spellingsOf(suggestion, aliasesOf(suggestion))) {

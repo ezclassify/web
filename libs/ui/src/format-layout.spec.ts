@@ -22,9 +22,9 @@ function layout(
 
 function meta(
     formats: RenderFormatLayout[],
-    defaultRenderFormat = 'default',
-): Pick<SchemeMetaView, 'formats' | 'defaultRenderFormat'> {
-    return { formats, defaultRenderFormat };
+    defaultOutputFormat = 'default',
+): Pick<SchemeMetaView, 'formats' | 'defaultOutputFormat'> {
+    return { formats, defaultOutputFormat };
 }
 
 describe('getPublicFormatLayout', () => {
@@ -55,7 +55,7 @@ describe('getPublicFormatLayout', () => {
     });
 
     it('reports an empty layout when the scheme publishes no render formats', () => {
-        for (const source of [meta([]), { defaultRenderFormat: 'default' }]) {
+        for (const source of [meta([]), { defaultOutputFormat: 'default' }]) {
             const resolved = getPublicFormatLayout(source);
             expect(resolved.categoryOrder).toEqual([]);
             expect(resolved.headerCategoryByConcept.size).toBe(0);
@@ -277,9 +277,7 @@ describe('eachForCategory', () => {
         expect(eachForCategory(resolved, 'level')).toBeUndefined();
     });
 
-    it('survives a server that omits the member', () => {
-        // Same reason `categoryOrder` is read through a fallback: this reads a
-        // wire payload, and an older server leaves the key off entirely.
+    it('has no per-concept affixes when the format declares none', () => {
         const resolved = getPublicFormatLayout(
             meta([layout({ categoryOrder: ['level'] })]),
         );

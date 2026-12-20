@@ -34,7 +34,8 @@ import type {
     RenderAssessment,
     RenderResultsByFormat,
     ValidationError,
-    ProcessingContext,
+    ProcessingRole,
+    MarkingDocument,
 } from '@ezclassify/types';
 
 /** A single state slice held by the store for one marking id. */
@@ -89,7 +90,8 @@ export interface ConformanceEngine {
         options?: {
             outputFormat?: string;
             outputs?: string[];
-            context?: ProcessingContext;
+            role?: ProcessingRole;
+            document?: MarkingDocument;
             signal?: AbortSignal;
         },
     ): ConformanceProcessResult | Promise<ConformanceProcessResult>;
@@ -105,7 +107,8 @@ export interface ConformanceEngine {
         assertionSets: Assertion[][],
         options?: {
             outputFormat?: string;
-            context?: ProcessingContext;
+            role?: ProcessingRole;
+            document?: MarkingDocument;
             signal?: AbortSignal;
         },
     ): ConformanceAggregateResult | Promise<ConformanceAggregateResult>;
@@ -361,7 +364,7 @@ export function createPassThroughEngine(): ConformanceEngine {
             // The pass-through scheme is scopeless: no defaultScope, no scope
             // list. Every category therefore lands in the single default scope,
             // so publishAssertions never has to partition by scope.
-            // process never reads options.context or inherits whole facts.
+            // process never reads options.document or inherits whole facts.
             return { roleAware: false };
         },
         listCategories(): ConformanceCategoryMeta[] {
@@ -398,8 +401,11 @@ export function runEzClassifyStoreNoPartsConformance(
             for (let i = 0; i < 8; i++) await Promise.resolve();
         };
 
-        const readsAsPart = (context: ProcessingContext | undefined) =>
-            context?.role === 'part' || context?.partOf !== undefined;
+        const readsAsPart = (
+            options:
+                | { role?: ProcessingRole; document?: MarkingDocument }
+                | undefined,
+        ) => options?.role === 'part' || options?.document?.whole !== undefined;
 
         function refusal(): Error {
             return Object.assign(
@@ -416,18 +422,18 @@ export function runEzClassifyStoreNoPartsConformance(
          */
         function makeEngine(refusesParts: boolean) {
             const base = createPassThroughEngine();
-            const processContexts: Array<ProcessingContext | undefined> = [];
-            const rollupContexts: Array<ProcessingContext | undefined> = [];
+            const processContexts: Array<Parameters<typeof readsAsPart>[0]> =
+                [];
+            const rollupContexts: Array<Parameters<typeof readsAsPart>[0]> = [];
             const process: ConformanceEngine['process'] = (input, opts) => {
-                processContexts.push(opts?.context);
-                if (refusesParts && readsAsPart(opts?.context)) throw refusal();
+                processContexts.push(opts);
+                if (refusesParts && readsAsPart(opts)) throw refusal();
                 return base.process(input, opts);
             };
             const aggregateAssertions: ConformanceEngine['aggregateAssertions'] =
                 (sets, opts) => {
-                    rollupContexts.push(opts?.context);
-                    if (refusesParts && readsAsPart(opts?.context))
-                        throw refusal();
+                    rollupContexts.push(opts);
+                    if (refusesParts && readsAsPart(opts)) throw refusal();
                     return base.aggregateAssertions(sets, opts);
                 };
             return {

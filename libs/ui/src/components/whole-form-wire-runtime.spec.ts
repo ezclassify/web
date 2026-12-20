@@ -169,11 +169,11 @@ describe('the wire activity of a report form, from the demo runtime', () => {
         // The field reads its text, offers its options and judges what it
         // holds (6); the store commits the banner as its document and
         // evaluates the block's condition (2); the decision flow judges the
-        // authority scope, offers each scope's options and writes its step
-        // (5); the store rolls up the level and reads the blank portion
+        // authority scope, asks for choices across scopes and writes its step
+        // (4); the store rolls up the level and reads the blank portion
         // against the new banner (2); the computed banner reads its empty
         // portion against it (1). The facets' refresh is one of these calls.
-        expect(distinct(calls, from).size).toBe(16);
+        expect(distinct(calls, from).size).toBe(15);
 
         from = calls.length;
         await publishFacetSelection(ui.store, 'doc', 'authority_type', [
@@ -182,10 +182,9 @@ describe('the wire activity of a report form, from the demo runtime', () => {
         await settle();
         // The store commits the banner and evaluates its condition (2), the
         // marking is written in the two scopes' formats (2), the decision
-        // flow judges both scopes and the banner and offers each scope's
-        // options (5), the store rolls up the level and reads the portion
-        // against the banner (2), and the facets refresh (2).
-        expect(distinct(calls, from).size).toBe(13);
+        // flow updates both scopes from one combined choice list. The store
+        // rolls up the level and reads the portion, and the facets refresh.
+        expect(distinct(calls, from).size).toBe(11);
 
         from = calls.length;
         body.focus();

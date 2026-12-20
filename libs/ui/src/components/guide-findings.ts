@@ -47,7 +47,7 @@ import {
     type GuideDecisionRecord,
     type GuideUnitEvaluation,
     type DocumentGuideAssessment,
-    type CoverageReport,
+    type CheckCoverageResult,
     type GuideDuration,
     type GuideFindingDetermination,
     type GuideNomination,
@@ -85,7 +85,7 @@ const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/;
 const ROOT_CLASS = 'ez-guide-findings';
 
 /** The scope id the runtime gives the unit of the whole document. */
-const WHOLE_SCOPE = 'document';
+const WHOLE_UNIT = 'document';
 
 /** What the card says of an answer's record, by what is known of it. */
 const RECORDING_LEAD = {
@@ -162,7 +162,7 @@ export interface GuideDecisionEventDetail {
      * runtime's names for the units of this one audit and are not stable across
      * audits.
      */
-    scopeId: string;
+    unitId: string;
     /**
      * The audit with the answer applied. Null when the runtime gave none and
      * when the text changed while the decision was in flight, so a result
@@ -270,7 +270,7 @@ interface UnitStanding {
      */
     required: string;
     /** The audit's comparison of the authored marking; null when it made none. */
-    coverage: CoverageReport | null;
+    coverage: CheckCoverageResult | null;
 }
 
 /** One card's own state; the answer itself lives in the decisions. */
@@ -450,11 +450,11 @@ function guidanceKey(assessment: DocumentGuideAssessment | null): string {
         assessment.determinedRequiredWhole,
         assessment.determinedWholeCoverage,
         (assessment.evaluation?.units ?? []).map((unit) => [
-            unit.scopeId,
+            unit.unitId,
             unit.determined,
         ]),
         assessment.unitCoverage.map((unit) => [
-            unit.scopeId,
+            unit.unitId,
             unit.determinedCoverage,
         ]),
     ]);
@@ -993,7 +993,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
     private standingOfUnit(nomination: GuideNomination): UnitStanding | null {
         const assessment = this.report?.guideAssessment;
         if (!assessment) return null;
-        if (nomination.scopeId === WHOLE_SCOPE) {
+        if (nomination.unitId === WHOLE_UNIT) {
             const whole = assessment.determinedRequiredWhole;
             return whole
                 ? {
@@ -1004,14 +1004,14 @@ export class GuideFindings extends ReadOnlyComponentBase {
         }
         const unit: GuideUnitEvaluation | undefined =
             assessment.evaluation?.units.find(
-                (u) => u.scopeId === nomination.scopeId,
+                (u) => u.unitId === nomination.unitId,
             );
         if (!unit?.determined) return null;
         return {
             required: unit.determined.rendered,
             coverage:
                 assessment.unitCoverage.find(
-                    (u) => u.scopeId === nomination.scopeId,
+                    (u) => u.unitId === nomination.unitId,
                 )?.determinedCoverage ?? null,
         };
     }
@@ -1023,7 +1023,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
     ): string {
         return roleNoun(
             report.vocabulary,
-            nomination.scopeId === WHOLE_SCOPE ? 'whole' : 'part',
+            nomination.unitId === WHOLE_UNIT ? 'whole' : 'part',
         );
     }
 
@@ -1812,7 +1812,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
                       ? false
                       : null,
             ...(record ? { record } : {}),
-            scopeId: nomination.scopeId,
+            unitId: nomination.unitId,
             report,
         });
         return 'done';
@@ -1932,7 +1932,7 @@ export class GuideFindings extends ReadOnlyComponentBase {
             ? [
                   ...guideView.categories.flatMap((c) => c.items),
                   ...guideView.uncategorized,
-              ].find((r) => r.id === ref.ruleId)
+              ].find((r) => r.rule.ruleId === ref.ruleId)
             : undefined;
     }
 

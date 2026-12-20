@@ -261,9 +261,7 @@ describe('EzClassifyUI store wireup', () => {
         expect(state.rendered).toBe('UNKNOWN-VOCABULARY');
         expect(state.valid).toBe(false);
         expect(
-            state.errors.some(
-                (error) => error.constraintId === '_unmatched_token',
-            ),
+            state.errors.some((error) => error.kind === 'unmatched-token'),
         ).toBe(true);
         expect(root.querySelector('.marking-field-display')?.textContent).toBe(
             'UNKNOWN-VOCABULARY',
@@ -851,7 +849,9 @@ describe('EzClassifyUI store wireup', () => {
                 errors: invalid
                     ? [
                           {
-                              constraintId: 'invalid-test',
+                              id: 'invalid-test',
+                              kind: 'rule',
+                              ruleId: 'invalid-test',
                               message: 'The source marking is invalid.',
                           },
                       ]
@@ -872,6 +872,7 @@ describe('EzClassifyUI store wireup', () => {
                                             {
                                                 conceptId:
                                                     input[0]?.conceptId ?? '',
+                                                categoryId: 'level',
                                                 reason: 'value-lossy',
                                             },
                                         ]
@@ -980,7 +981,9 @@ describe('EzClassifyUI store wireup', () => {
                 errors: invalid
                     ? [
                           {
-                              constraintId: 'invalid-test',
+                              id: 'invalid-test',
+                              kind: 'rule',
+                              ruleId: 'invalid-test',
                               message: 'The aggregate source is invalid.',
                           },
                       ]
@@ -1012,6 +1015,7 @@ describe('EzClassifyUI store wireup', () => {
                         ? [
                               {
                                   conceptId: assertions[0]?.conceptId ?? '',
+                                  categoryId: 'level',
                                   reason: 'value-lossy',
                               },
                           ]
@@ -1137,7 +1141,9 @@ describe('EzClassifyUI store wireup', () => {
             valid: false,
             errors: [
                 {
-                    constraintId: 'invalid-test',
+                    id: 'invalid-test',
+                    kind: 'rule',
+                    ruleId: 'invalid-test',
                     message: 'The marking is invalid for this scheme.',
                 },
             ],
@@ -1175,6 +1181,7 @@ describe('EzClassifyUI store wireup', () => {
                 unrepresentable: [
                     {
                         conceptId: 'STUDENTS',
+                        categoryId: 'level',
                         reason: 'value-lossy',
                     },
                 ],
@@ -1265,6 +1272,7 @@ describe('EzClassifyUI store wireup', () => {
                     unrepresentable: [
                         {
                             conceptId: 'DISTRICT_COORDINATORS',
+                            categoryId: 'level',
                             reason: 'value-lossy',
                         },
                     ],

@@ -47,7 +47,7 @@ async function createTieredEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 0,
@@ -55,7 +55,7 @@ async function createTieredEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'sci',
                                     label: 'SCI Control System',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     sort: 'position',
@@ -64,7 +64,7 @@ async function createTieredEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'dissem',
                                     label: 'Dissemination Control',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     sort: 'position',
@@ -174,7 +174,7 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                 {
                                     id: 'cui_designator',
                                     label: 'CUI Designator',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'union',
                                     position: 0,
@@ -182,7 +182,7 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                 {
                                     id: 'specified_category',
                                     label: 'CUI Specified Category',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     sort: 'alphabetical',
@@ -191,7 +191,7 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                 {
                                     id: 'basic_category',
                                     label: 'CUI Basic Category',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     sort: 'alphabetical',
@@ -200,7 +200,7 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                 {
                                     id: 'dissem',
                                     label: 'Limited Dissemination Control',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     sort: 'alphabetical',

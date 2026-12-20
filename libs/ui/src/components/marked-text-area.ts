@@ -1,3 +1,5 @@
+import { textOffsets, type StringRange } from '../text-offsets';
+import type { MarkingPlacement } from '../scheme-parts';
 import { markingTarget, setMarkingEntry } from './marking-target';
 /**
  * MarkedTextArea: progressively enhances a <textarea> whose value contains
@@ -22,9 +24,7 @@ import type {
     ProcessResult,
     Change,
     Fix,
-    ProcessingContext,
     RenderAssessment,
-    ScanUnmarkedSpan,
     UnreadMark,
     ValidationError,
 } from '@ezclassify/types';
@@ -184,7 +184,7 @@ export interface MarkedSegment {
  * @param proposals - Omitted when the scan lacks the field's whole context
  */
 function unreadSegments(
-    unread: readonly UnreadMark[],
+    unread: readonly (UnreadMark & StringRange)[],
     proposals?: WeakMap<MarkedSegment, readonly Fix[]>,
 ): MarkedSegment[] {
     return unread
@@ -200,10 +200,12 @@ function unreadSegments(
                 rendered: '',
                 text: '',
                 valid: false,
-                errors: [
-                    'Unrecognized marking: not matched to any known concept',
-                ],
-                validationErrors: [],
+                errors: mark.errors?.length
+                    ? mark.errors.map((error) => error.message)
+                    : [
+                          'Unrecognized marking: not matched to any known concept',
+                      ],
+                validationErrors: mark.errors ?? [],
                 repaired: false,
             };
             if (mark.proposedFixes?.length)
@@ -217,7 +219,7 @@ export interface MarkedTextAreaOptions extends ComponentOptions {
     /** The host binds ordered entries; hidden children are projection-only. */
     entryStoreManaged?: boolean;
     /** Resolve the whole marking at call time for part-of context. */
-    resolveContext?: () => ProcessingContext | undefined;
+    resolveMarkingPlacement?: () => MarkingPlacement | undefined;
     /**
      * Marking id the hidden part fields declare themselves part-of. Per
      * binding-model §16, each hidden field is its own marking object with
@@ -432,7 +434,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
      * a scan says otherwise. Empty when the scheme requires no part marking for
      * this document.
      */
-    private unmarked: { text: string; spans: ScanUnmarkedSpan[] } = {
+    private unmarked: { text: string; spans: StringRange[] } = {
         text: '',
         spans: [],
     };
@@ -983,7 +985,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
      * available options immediately.
      */
     refreshWhole(): void {
-        if (this.tornDown || !this.options.resolveContext) return;
+        if (this.tornDown || !this.options.resolveMarkingPlacement) return;
         for (const segment of this.segments)
             this.proposedFixesBySegment.delete(segment);
         this.updateStatusMark();
@@ -1124,7 +1126,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                     // textarea's current whole context before its token changes.
                     const options = {
                         outputFormat: this.scanFormat,
-                        context: this.options.resolveContext?.(),
+                        ...this.options.resolveMarkingPlacement?.(),
                     };
                     const read = await Promise.resolve(
                         this.engine.process(state.assertions, options),
@@ -1531,12 +1533,25 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             this.textarea.value === text;
         let scanOutcome;
         try {
-            scanOutcome = await Promise.resolve(
+            const outcome = await Promise.resolve(
                 this.engine.scan(text, {
                     outputFormat: this.scanFormat,
                     ...(documentMarkings && { document: documentMarkings }),
                 }),
             );
+            const range = textOffsets(text);
+            scanOutcome = {
+                limits: outcome.limits,
+                results: outcome.results.map((item) => ({
+                    ...item,
+                    ...range(item.span),
+                })),
+                unread: outcome.unread.map((item) => ({
+                    ...item,
+                    ...range(item.span),
+                })),
+                unmarked: outcome.unmarked.map(range),
+            };
         } catch (error) {
             if (this.tornDown) return;
             // The scan never landed, so the display still shows the previous
@@ -1586,7 +1601,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         // first.
         await wholeSettled(this.nativeTextarea);
         if (!isCurrent()) return;
-        const ctx = this.options.resolveContext?.();
+        const ctx = this.options.resolveMarkingPlacement?.();
         const prevMarkings = this.lastMarkingStrings;
         const saved = this.pendingMarksIn(text);
         const savedByStart = new Map(saved.map((mark) => [mark.start, mark]));
@@ -1628,7 +1643,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 ...(stated
                     ? { assertions: withoutTakenFromWhole(stated) }
                     : {}),
-                context: ctx,
+                ...ctx,
             };
             return Promise.resolve(this.engine.process(input, options));
         };
@@ -1648,9 +1663,9 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             const found = embedded[idx];
             return (
                 found.inner === undefined ||
-                ctx?.partOf ||
+                ctx?.document?.whole ||
                 readingFor(found) ||
-                !found.result.valid
+                !found.validation.valid
             );
         });
         if (needsProcess.length) {
@@ -1692,7 +1707,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                 .slice(r.end, nextStart)
                 .replace(/^\s+|\s+$/g, '');
             const processed = processedResults.get(i);
-            const res = processed ?? r.result;
+            const res = processed ?? r.validation;
             // Runtime decides whether the source was valid as written, including
             // tolerated spellings and facts its reader leaves implicit.
             const isEdited = !!readingFor(r);
@@ -1717,8 +1732,8 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             // Processing saved facts does not read text. The scan still
             // supplies the recognition verdict for this exact span.
             const recognitionComplete =
-                (readingFor(r)?.assertions.length ? r.result : res).recognition
-                    ?.status === 'complete';
+                (readingFor(r)?.assertions.length ? r.validation : res)
+                    .recognition?.status === 'complete';
             const sourceUnresolved = !res.valid || !recognitionComplete;
             const segment: MarkedSegment = {
                 start: r.start,
@@ -1745,7 +1760,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             };
             const proposals = processed
                 ? processed.proposedFixes
-                : ctx?.partOf
+                : ctx?.document?.whole
                   ? undefined
                   : r.proposedFixes;
             if (!failure && proposals?.length)
@@ -1757,7 +1772,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
         // supplied whole. Keep the finding available for contextual editing.
         const unrecognized = unreadSegments(
             scanOutcome.unread,
-            ctx?.partOf ? undefined : this.proposedFixesBySegment,
+            ctx?.document?.whole ? undefined : this.proposedFixesBySegment,
         );
         if (unrecognized.length > 0) {
             this.segments = [...this.segments, ...unrecognized].sort(
@@ -2016,7 +2031,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
      * keeps it; one that cuts across its edge drops it until the next scan
      * answers.
      */
-    private unmarkedSpans(text = this.textarea.value): ScanUnmarkedSpan[] {
+    private unmarkedSpans(text = this.textarea.value): StringRange[] {
         const { text: scanned, spans } = this.unmarked;
         if (spans.length === 0 || !text) return [];
         if (scanned === text) return spans;
@@ -2044,10 +2059,12 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             !this.nativeTextarea.matches(':disabled') &&
             !this.nativeTextarea.readOnly;
         return this.unmarkedSpans(text).map((span) => {
+            const id = `unmarked-${span.start}`;
             const label = t('hint.addMarking');
             const add: Fix = {
                 message: label,
                 rendered: '',
+                resolves: [id],
                 keeps: [],
                 adds: [],
                 removes: [],
@@ -2055,7 +2072,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             return {
                 start: span.start,
                 finding: {
-                    id: `unmarked-${span.start}`,
+                    id,
                     heading: t('tools.paragraph').replace(
                         '{n}',
                         String(paragraphNumber(text, span.start)),
@@ -2074,7 +2091,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
     }
 
     /** Open a new part marking at the start of a span of unmarked text. */
-    private addMarkingInSpan(text: string, span: ScanUnmarkedSpan): void {
+    private addMarkingInSpan(text: string, span: StringRange): void {
         if (
             this.tornDown ||
             this.picker ||
@@ -2201,7 +2218,7 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             this.stageMarkReading(
                 segment.start,
                 marking,
-                this.fixedAssertions(fix, segment.assertions),
+                this.fixedAssertions(fix),
                 [],
             );
         this.focusAt(segment.start + marking.length);

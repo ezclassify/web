@@ -71,7 +71,7 @@ function createMockProfile(): SchemePublicView {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
@@ -87,7 +87,7 @@ function createMockEngine(
             version: (p as any).version ?? '1.0',
             name: p.name ?? 'Test',
             colorFrom: (p as any).colorFrom,
-            defaultRenderFormat: (p as any).defaultRenderFormat ?? 'default',
+            defaultOutputFormat: (p as any).defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(p.formats ?? []),
             scopes: (p as any).scopes ?? [],
         }),
@@ -164,7 +164,9 @@ describe('StatusBanner', () => {
                 valid: false,
                 errors: [
                     {
-                        constraintId: 'high-needs-a',
+                        id: 'high-needs-a',
+                        kind: 'rule',
+                        ruleId: 'high-needs-a',
                         message: 'High requires Category A.',
                     },
                 ],
@@ -175,7 +177,9 @@ describe('StatusBanner', () => {
         await component.setValue('level-high');
         component.updateValidationErrors([
             {
-                constraintId: 'high-needs-a',
+                id: 'high-needs-a',
+                kind: 'rule',
+                ruleId: 'high-needs-a',
                 message: 'High requires Category A.',
             },
         ]);
@@ -597,7 +601,7 @@ function createEngineWithCoverage(
     const base = createMockEngine(scheme);
     return {
         ...base,
-        checkCoverage: vi.fn((children: string[], parent: string) => {
+        checkCoverage: vi.fn((parent: string, children: string[]) => {
             // Simple containment check: over the boundary when the child holds a concept the parent does not.
             const childIds = new Set(
                 children

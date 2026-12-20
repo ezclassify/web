@@ -16,7 +16,7 @@ class Field extends ComponentBase {
     destroy(): void {
         this.container.innerHTML = '';
     }
-    protected override getProcessingContext() {
+    protected override getMarkingPlacement() {
         return { role: 'part' as const };
     }
     shown: ValidationError[][] = [];
@@ -56,7 +56,7 @@ const scheme = {
         },
     ],
     scopes: [],
-    defaultRenderFormat: 'default',
+    defaultOutputFormat: 'default',
 };
 
 it('drops a judging read of the old value once a new value is set', async () => {
@@ -69,7 +69,7 @@ it('drops a judging read of the old value once a new value is set', async () => 
             id: 't',
             version: '1',
             name: 'S',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: mockRenderFormats(scheme.formats),
             scopes: [],
         }),
@@ -99,7 +99,14 @@ it('drops a judging read of the old value once a new value is set', async () => 
                     rendered: ids.join(','),
                     valid: !ids.includes('a'),
                     errors: ids.includes('a')
-                        ? [{ constraintId: 'r1', message: 'a needs x' }]
+                        ? [
+                              {
+                                  id: 'r1',
+                                  kind: 'rule',
+                                  ruleId: 'r1',
+                                  message: 'a needs x',
+                              },
+                          ]
                         : [],
                     warnings: [],
                     proposedFixes: [],

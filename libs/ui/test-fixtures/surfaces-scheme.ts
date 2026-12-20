@@ -35,12 +35,13 @@ export const SURFACES_SCHEME = {
             { id: 'sensitivity', label: 'Sensitivity' },
             { id: 'retention', label: 'Retention' },
         ],
+        requirements: [{ id: 'level-required', all_of: ['level'] }],
         data: {
             categories: [
                 {
                     id: 'level',
                     label: 'Level',
-                    required: true,
+
                     single: true,
                     rollup: 'max',
                 },

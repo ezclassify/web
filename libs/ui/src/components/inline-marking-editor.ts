@@ -1,3 +1,4 @@
+import type { MarkingPlacement } from '../scheme-parts';
 /**
  * InlineMarkingEditor: the inline editor MarkedInput and MarkedTextArea open
  * inside a marking's delimiters.
@@ -21,13 +22,7 @@
  * closes it.
  */
 import { whenLoaded } from '../context-recovery';
-import type {
-    Assertion,
-    Change,
-    ProcessResult,
-    ProcessingContext,
-    Suggestion,
-} from '@ezclassify/types';
+import type { Assertion, Change, ProcessResult } from '@ezclassify/types';
 import type { ProcessOptions, SuggestOptions } from '../adapter-options';
 import type {
     ComponentEngineSource,
@@ -50,8 +45,8 @@ import { withoutTakenFromWhole } from '../assertion-identity';
 import { renderViewRefused } from '../render-refusal';
 import {
     coveredCategoriesOf,
-    suggestionSurfaces,
-    type SuggestionSurface,
+    suggestionTarget,
+    type SuggestionTarget,
 } from '../format-resolver';
 import { t } from '../i18n';
 import {
@@ -73,7 +68,7 @@ export interface InlineMarkingEditorOptions {
     /** The scope ids the host field lists (see `ComponentOptions`). */
     scopes?: readonly string[];
     /** The current whole, resolved again when the host marking changes. */
-    resolveContext?: () => ProcessingContext | undefined;
+    resolveMarkingPlacement?: () => MarkingPlacement | undefined;
     /** See `ComponentOptions.resolveParts`: the whole's parts, at call time. */
     resolveParts?: () => readonly string[] | undefined;
     /** A commit stored a new value. */
@@ -186,7 +181,7 @@ export class InlineMarkingEditor {
     private destroyed = false;
     private controller!: ComposerController;
     private view!: ComposerView;
-    /** Fixes the engine applied during this session, deduplicated by rule. */
+    /** Changes the engine applied during this session, each recorded once. */
     private readonly _appliedFixes = new AppliedFixHistory();
     /** See {@link reentered}. */
     private _reentered = false;
@@ -585,7 +580,7 @@ export class InlineMarkingEditor {
         return Promise.resolve(
             this.callProcess(text, {
                 outputFormat: this.options.formatId,
-                context: this.options.resolveContext?.(),
+                ...this.options.resolveMarkingPlacement?.(),
                 // The engine takes a whole's values again from `context`.
                 ...(assertions
                     ? { assertions: withoutTakenFromWhole(assertions) }
@@ -610,7 +605,8 @@ export class InlineMarkingEditor {
                         this.callRender([...assertions], this.options.formatId),
                     ),
                 readsInWhole: () =>
-                    this.options.resolveContext?.()?.partOf !== undefined,
+                    this.options.resolveMarkingPlacement?.()?.document
+                        ?.whole !== undefined,
             },
             scheme: () => this.engine.getScheme(),
             meta: () => this.callGetProfile(),
@@ -618,57 +614,36 @@ export class InlineMarkingEditor {
             scope: () => this.options.scope,
             scopes: () => this.options.scopes ?? [],
             suggestions: async (live) => {
-                const context = this.options.resolveContext?.();
-                const asked = await Promise.all(
-                    this.suggestionSurfaces().map(async (options) =>
-                        context?.role === 'part' || context?.partOf
-                            ? Object.values(
-                                  (
-                                      await Promise.resolve(
-                                          this.callProcess('', {
-                                              ...options,
-                                              context,
-                                              assertions: [...(live ?? [])],
-                                              suggestFor: this.engine
-                                                  .getScheme()
-                                                  .categories.map(
-                                                      (category) => category.id,
-                                                  ),
-                                          }),
-                                      )
-                                  ).suggestionsFor ?? {},
-                              ).flatMap((result) => result.suggestions)
-                            : (
-                                  await Promise.resolve(
-                                      this.callSuggest(
-                                          [...(live ?? [])],
-                                          options,
-                                      ),
-                                  )
-                              ).suggestions,
-                    ),
+                const context = this.options.resolveMarkingPlacement?.();
+                const target = this.suggestionTarget();
+                const assertions = [...(live ?? [])];
+                if (context?.role === 'part' || context?.document?.whole) {
+                    const result = await this.callProcess('', {
+                        ...target,
+                        ...context,
+                        assertions,
+                        suggestFor: this.engine
+                            .getScheme()
+                            .categories.map((category) => category.id),
+                    });
+                    return Object.values(result.suggestionsFor ?? {})
+                        .flatMap((entry) => entry.suggestions)
+                        .filter((row) => row.kind === 'concept');
+                }
+                const result = await this.callSuggest(assertions, target);
+                return result.suggestions.filter(
+                    (row) => row.kind === 'concept',
                 );
-                return asked
-                    .flat()
-                    .filter(
-                        (s: Suggestion) => !s.conceptId.startsWith('preset:'),
-                    );
             },
             gated: async (query, live) => {
-                const asked = await Promise.all(
-                    this.suggestionSurfaces().map((options) =>
-                        Promise.resolve(
-                            this.callSuggest([...live], {
-                                ...options,
-                                filter: query,
-                                includeGated: true,
-                            }),
-                        ),
-                    ),
-                );
-                return asked.flatMap((result) =>
-                    result.suggestions.filter((s: Suggestion) => s.gated),
-                );
+                const result = await this.callSuggest([...live], {
+                    ...this.suggestionTarget(),
+                    filter: query,
+                    includeGated: true,
+                });
+                return result.suggestions
+                    .filter((row) => row.kind === 'concept')
+                    .filter((row) => row.gated);
             },
             committed: () => ({
                 assertions: this.assertions,
@@ -734,13 +709,12 @@ export class InlineMarkingEditor {
     }
 
     /** Where the composer asks what the host field offers. */
-    private suggestionSurfaces(): SuggestionSurface[] {
-        return suggestionSurfaces(
+    private suggestionTarget(): SuggestionTarget {
+        return suggestionTarget(
             this.callGetProfile(),
             this.options.formatId,
             this.options.scope,
             this.options.scopes,
-            true,
         );
     }
 

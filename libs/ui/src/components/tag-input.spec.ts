@@ -8,6 +8,7 @@
  * markup), the same path every real consumer uses; this also exercises the
  * "tags" controller registration in component-factory/element-scanner.
  */
+import { favoriteRow } from '../../test-fixtures/marking-tools';
 import { asContext } from '../../test-fixtures/as-context';
 import { expectInlineChrome, markTone } from '../../test-fixtures/field-chrome';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -31,10 +32,14 @@ import { TagInput } from './tag-input';
 import { createAsyncMockEngine } from './async-engine-mock';
 import { mockProcessResult } from '../engine-result-mock';
 import type { EzClassifyClient } from '@ezclassify/rest-client';
-import { connectDemoContext } from '../../../../test-support/demo-runtime';
+import {
+    connectDemoContext,
+    demoRuntimeSettled,
+} from '../../../../test-support/demo-runtime';
 
-function wait(ms = 60): Promise<void> {
-    return new Promise((r) => setTimeout(r, ms));
+async function wait(ms = 60): Promise<void> {
+    await new Promise((r) => setTimeout(r, ms));
+    await demoRuntimeSettled();
 }
 
 /**
@@ -131,7 +136,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -139,7 +144,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'caveat',
                                     label: 'Caveat',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     position: 2,
@@ -147,7 +152,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'rel_countries',
                                     label: 'REL Countries',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     position: 3,
@@ -252,7 +257,7 @@ async function createTestContext(): Promise<EzClassifyClient> {
                             {
                                 id: 'level',
                                 label: 'Level',
-                                required: false,
+
                                 single: true,
                                 rollup: 'max',
                                 position: 1,
@@ -260,7 +265,7 @@ async function createTestContext(): Promise<EzClassifyClient> {
                             {
                                 id: 'caveat',
                                 label: 'Caveat',
-                                required: false,
+
                                 single: false,
                                 rollup: 'union',
                                 position: 2,
@@ -334,19 +339,7 @@ let forms: EzClassifyUI | null = null;
 async function mountTagInput(
     initialValue = '',
 ): Promise<{ input: HTMLInputElement; tags: TagInput }> {
-    root.innerHTML = `<input id="ti" type="text" data-ezclassify-controller="tags" value="${initialValue}" />`;
-    forms = new EzClassifyUI(asContext((await createTestEngine()) as never), {
-        root,
-    });
-    await wait();
-    const input = document.getElementById('ti') as HTMLInputElement;
-    const tags = (
-        forms as unknown as {
-            autocompleters: Map<HTMLInputElement, TagInput>;
-        }
-    ).autocompleters.get(input) as TagInput;
-    expect(tags).toBeInstanceOf(TagInput);
-    return { input, tags };
+    return mountTagInputWith('data-ezclassify-controller="tags"', initialValue);
 }
 
 /**
@@ -359,10 +352,16 @@ async function mountTagInputWith(
     initialValue = '',
 ): Promise<{ input: HTMLInputElement; tags: TagInput }> {
     root.innerHTML = `<input id="ti" type="text" ${controllerAttrs} value="${initialValue}" />`;
+    const ready = new Promise<void>((resolve) =>
+        root.addEventListener('ezclassify:ready', () => resolve(), {
+            once: true,
+        }),
+    );
     forms = new EzClassifyUI(asContext((await createTestEngine()) as never), {
         root,
     });
-    await wait();
+    await ready;
+    await demoRuntimeSettled();
     const input = document.getElementById('ti') as HTMLInputElement;
     const tags = (
         forms as unknown as {
@@ -410,6 +409,7 @@ describe('TagInput', () => {
             const filter =
                 root.querySelector<HTMLInputElement>('.tag-input-filter')!;
             const before = tags.getAssertions();
+            expect(before.map((a) => a.conceptId)).toEqual(['S']);
             filter.focus();
             typeText(filter, query);
             await wait();
@@ -501,7 +501,9 @@ describe('TagInput', () => {
                 rendered: 'A',
                 errors: [
                     {
-                        constraintId: 'initial-read',
+                        id: 'initial-read',
+                        kind: 'rule',
+                        ruleId: 'initial-read',
                         message: 'The marking could not be read.',
                     },
                 ],
@@ -1518,23 +1520,21 @@ describe('TagInput favorites', () => {
         expect(button).not.toBeNull();
 
         button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait();
-        const row = document.body.querySelector(
-            '.ez-favorites-panel__embedded .proto-dropdown-item',
-        ) as HTMLElement;
+        const row = await favoriteRow();
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait();
+        await vi.waitFor(() => {
+            expect(input.value).toBe('SECRET//NOFORN');
 
-        expect(
-            tags
-                .getAssertions()
-                .map((a) => a.conceptId)
-                .sort(),
-        ).toEqual(['NF', 'S']);
-        expect(input.value).toBe('SECRET//NOFORN');
-        expect(
-            root.querySelectorAll('.proto-tag, [class*="tag"]').length,
-        ).toBeGreaterThan(0);
+            expect(
+                tags
+                    .getAssertions()
+                    .map((a) => a.conceptId)
+                    .sort(),
+            ).toEqual(['NF', 'S']);
+            expect(
+                root.querySelectorAll('.proto-tag, [class*="tag"]').length,
+            ).toBeGreaterThan(0);
+        });
     });
 
     it('keeps the additive draft outside the committed marking while tools hold focus', async () => {

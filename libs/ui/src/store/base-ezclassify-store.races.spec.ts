@@ -20,7 +20,7 @@ import {
 import type { EzClassifyState, FacetState } from './ezclassify-store';
 import { createLatencyEngineHarness } from './latency-engine-harness';
 import { publishFacetSelection } from '../facet-binding';
-import type { Assertion, Suggestion } from '@ezclassify/types';
+import type { Assertion, ConceptSuggestion } from '@ezclassify/types';
 import { levelState, onLevelState } from './page-rollup-harness';
 
 class TestStore extends BaseEzClassifyStore {
@@ -42,13 +42,14 @@ function assertion(categoryId: string, conceptId: string): Assertion {
     return { categoryId, conceptId } as Assertion;
 }
 
-function suggestion(categoryId: string, conceptId: string): Suggestion {
+function suggestion(categoryId: string, conceptId: string): ConceptSuggestion {
     return {
+        kind: 'concept' as const,
         categoryId,
         conceptId,
         label: conceptId,
         views: {},
-    } as unknown as Suggestion;
+    } as unknown as ConceptSuggestion;
 }
 
 function conceptIdsOf(state: EzClassifyState): string[] {

@@ -5,51 +5,13 @@
         "0f602a6e6c9c5f841024700792ab9e2da64c8974d15356742c90ff071b665570": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "2dc96128826dc40d1d945ce768add0d8b0314f9726b739923cd70e868048110d": {
-            "body": {
-                "colorFrom": "level",
-                "contextFormats": { "part": ["short"], "whole": ["long"] },
-                "defaultRenderFormat": "long",
-                "defaultScope": "marking",
-                "description": "A district-wide fictional example for files across Oakwood, Pinecrest, Riverside, and the district office. Protection rolls up by maximum sensitivity; sensitive content and handling combine; school and external-recipient permissions intersect. Markings describe policy inputs while the host application supplies identity, record relationships, assignments, and delivery facts.",
-                "embeddedMarking": [
-                    {
-                        "autoInsert": "every-paragraph",
-                        "pattern": "\\(([^)]+)\\)",
-                        "template": "({marking}) "
-                    }
-                ],
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "cedar-valley",
-                "name": "Cedar Valley District Files",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0",
-                "vocabulary": {
-                    "marking": {
-                        "plural": "File Markings",
-                        "singular": "File Marking"
-                    }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "304b87376823f92fd3206778a6b77e3483fc8f2a6ccb80f4b618df5ec200dcaa": {
+        "108e8337738bc7e11d4efb036b74b12c04cbbca3e35edc693b4e5a68345635b4": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -79,78 +41,115 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "handling": {
-                        "suggestions": [
-                            {
-                                "categoryId": "handling",
-                                "conceptId": "COLLECT_AFTER_USE",
-                                "description": "Collect after use",
-                                "group": "Handling",
-                                "label": "COLLECT AFTER USE",
-                                "name": "Collect after use",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "COLLECT AFTER USE",
-                                    "long": "COLLECT AFTER USE",
-                                    "short": "COLLECT"
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "adds": [
+                                {
+                                    "categoryId": "allow_sharing_with",
+                                    "conceptId": "CEDAR_VALLEY_DISTRICT"
                                 }
-                            },
+                            ],
+                            "kind": "rule",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "ruleId": "nonpublic-is-internal-by-default",
+                            "triggerConceptIds": ["INTERNAL"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "INTERNAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "conceptId": "CEDAR_VALLEY_DISTRICT",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "nonpublic-is-internal-by-default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "INTERNAL" }
+                        ],
+                        "omitted": [
                             {
-                                "categoryId": "handling",
-                                "conceptId": "DO_NOT_FORWARD",
-                                "description": "Do not forward",
-                                "group": "Handling",
-                                "label": "DO NOT FORWARD",
-                                "name": "Do not forward",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "DO NOT FORWARD",
-                                    "long": "DO NOT FORWARD",
-                                    "short": "NO FWD"
-                                }
-                            },
-                            {
-                                "categoryId": "handling",
-                                "conceptId": "KEEP_SEALED",
-                                "description": "Keep sealed",
-                                "group": "Handling",
-                                "label": "KEEP SEALED",
-                                "name": "Keep sealed",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "KEEP SEALED",
-                                    "long": "KEEP SEALED",
-                                    "short": "SEALED"
-                                }
-                            },
-                            {
-                                "categoryId": "handling",
-                                "conceptId": "REDACT_BEFORE_RELEASE",
-                                "description": "Redact before release",
-                                "group": "Handling",
-                                "label": "REDACT BEFORE RELEASE",
-                                "name": "Redact before release",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "REDACT BEFORE RELEASE",
-                                    "long": "REDACT BEFORE RELEASE",
-                                    "short": "REDACT"
-                                }
+                                "categoryId": "allow_sharing_with",
+                                "conceptId": "CEDAR_VALLEY_DISTRICT"
                             }
                         ],
-                        "warnings": []
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#1565c0",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "INTERNAL",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2dc96128826dc40d1d945ce768add0d8b0314f9726b739923cd70e868048110d": {
+            "body": {
+                "colorFrom": "level",
+                "defaultOutputFormat": "long",
+                "defaultPartOutputFormat": "short",
+                "defaultScope": "marking",
+                "defaultWholeOutputFormat": "long",
+                "description": "A district-wide fictional example for files across Oakwood, Pinecrest, Riverside, and the district office. Protection rolls up by maximum sensitivity; sensitive content and handling combine; school and external-recipient permissions intersect. Markings describe policy inputs while the host application supplies identity, record relationships, assignments, and delivery facts.",
+                "embeddedMarking": [
+                    {
+                        "autoInsert": "every-paragraph",
+                        "pattern": "\\(([^)]+)\\)",
+                        "template": "({marking}) "
+                    }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "cedar-valley",
+                "name": "Cedar Valley District Files",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "roleFormats": { "part": ["short"], "whole": ["long"] },
+                "version": "1.0.0",
+                "vocabulary": {
+                    "marking": {
+                        "plural": "File Markings",
+                        "singular": "File Marking"
                     }
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
         "3050fa8035af46aa73896eb983cbaa2d63528e378e4925acfda860d8ce56b8ab": {
@@ -189,51 +188,75 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "public",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Public",
                                     "outcomeText": "PUBLIC",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Public is a positive approval for this exact version; an unmarked file is not public."
+                                    "rationale": "Public is a positive approval for this exact version; an unmarked file is not public.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:c472d1eee8f3c0d042b1db4327b09c15da34ee48d51082ca2824e464d0273e4c",
+                                        "ruleId": "public"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "internal",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Internal",
                                     "outcomeText": "INTERNAL",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Routine district work that has not been approved for public distribution is Internal."
+                                    "rationale": "Routine district work that has not been approved for public distribution is Internal.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:d9c8b7b18845c30a1630a740d5cfb3fe2cb89ab3a3872638c6dda2cc6bda8a31",
+                                        "ruleId": "internal"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "confidential",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Confidential",
                                     "outcomeText": "CONFIDENTIAL",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Private records and active purchasing material need confirmed record or business authorization from the host."
+                                    "rationale": "Private records and active purchasing material need confirmed record or business authorization from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:9d7be8804a05da4659abe22fe7395dc8ec99b34af13795080257f8a56aa08378",
+                                        "ruleId": "confidential"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "restricted",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Restricted",
                                     "outcomeText": "RESTRICTED",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Safety, investigation, and live-assessment material needs explicit assignment from the host."
+                                    "rationale": "Safety, investigation, and live-assessment material needs explicit assignment from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:2424a7aaf948e448d85cf71228b7556400daf0a125f9f87272a17baf1b8317e3",
+                                        "ruleId": "restricted"
+                                    }
                                 }
                             ],
                             "label": "1. Protection"
@@ -243,63 +266,93 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "student-information",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Student information",
                                     "outcomeText": "STUDENT_INFORMATION",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The host still verifies access to the particular student record."
+                                    "rationale": "The host still verifies access to the particular student record.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:de7aaa052f35b69280306519dfa5d3079b9078bcdd72424cae251bb7ee7fa3d3",
+                                        "ruleId": "student-information"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "employee-information",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Employee information",
                                     "outcomeText": "EMPLOYEE_INFORMATION",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The host still verifies access to the employee record or case."
+                                    "rationale": "The host still verifies access to the employee record or case.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:accf6091e5447dedb1fbef90848ecb24133a87c6a7576e5fb723df7db044519e",
+                                        "ruleId": "employee-information"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "financial-information",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Financial information",
                                     "outcomeText": "FINANCIAL_INFORMATION",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "A published budget does not need this tag."
+                                    "rationale": "A published budget does not need this tag.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:a836333ca50c554a7c682c75d2d36971f931a0838235d786fd6d87f68c334656",
+                                        "ruleId": "financial-information"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "secure-assessments",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Secure assessments",
                                     "outcomeText": "SECURE_ASSESSMENTS",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The host verifies assignment to the assessment."
+                                    "rationale": "The host verifies assignment to the assessment.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:b710bca4a4458d416dd8dcb553d6592ec9ee1574717451031b3ae9d52c141374",
+                                        "ruleId": "secure-assessments"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "security-information",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Security information",
                                     "outcomeText": "SECURITY_INFORMATION",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The host verifies an operational need."
+                                    "rationale": "The host verifies an operational need.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:540764e27ab824bd76235b79e3929162ea1c385d353acd11a0843e11c725b844",
+                                        "ruleId": "security-information"
+                                    }
                                 }
                             ],
                             "label": "2. Sensitive content"
@@ -309,51 +362,75 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "all-schools",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "All three schools",
                                     "outcomeText": "ALL",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "ALL is the finite Oakwood, Pinecrest, and Riverside group."
+                                    "rationale": "ALL is the finite Oakwood, Pinecrest, and Riverside group.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:492d6b9a8de2daf718a47d278cf979d8945c950917181cd6e25d24447f74c03f",
+                                        "ruleId": "all-schools"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "oakwood",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Oakwood",
                                     "outcomeText": "OAKWOOD",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Select Oakwood only when it is an allowed school recipient."
+                                    "rationale": "Select Oakwood only when it is an allowed school recipient.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:7711739b991f046cadaab414944967ab6302972cc5448da555347fef07a0b611",
+                                        "ruleId": "oakwood"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "pinecrest",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Pinecrest",
                                     "outcomeText": "PINECREST",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Select Pinecrest only when it is an allowed school recipient."
+                                    "rationale": "Select Pinecrest only when it is an allowed school recipient.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:69cfda608f85247109b84eb6d1567163fd0ebb1c9170cb613c3708aa874f58e2",
+                                        "ruleId": "pinecrest"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "riverside",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Riverside",
                                     "outcomeText": "RIVERSIDE",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Select Riverside only when it is an allowed school recipient."
+                                    "rationale": "Select Riverside only when it is an allowed school recipient.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:799fededc7e878eecaeed5967bef01c6e6b99160549979da1e714b385a9842d0",
+                                        "ruleId": "riverside"
+                                    }
                                 }
                             ],
                             "label": "3. Permitted schools"
@@ -363,27 +440,39 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "education-department",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Commonwealth Education Department",
                                     "outcomeText": "COMMONWEALTH_EDUCATION_DEPARTMENT",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "This adds one external recipient; it does not establish identity or business need."
+                                    "rationale": "This adds one external recipient; it does not establish identity or business need.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:c05a9bf674b849cad06ba1d83fc9b64fba3c08361fa6289c95dc8f2a3221c3b9",
+                                        "ruleId": "education-department"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "transportation-services",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Student Transportation Services",
                                     "outcomeText": "STUDENT_TRANSPORTATION_SERVICES",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "This adds one external recipient; it does not establish identity or business need."
+                                    "rationale": "This adds one external recipient; it does not establish identity or business need.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:f65365f684e81d59d7c4b494ffdf7104396a1b6d8078c5be59dd3773d3224b12",
+                                        "ruleId": "transportation-services"
+                                    }
                                 }
                             ],
                             "label": "4. Allow sharing with"
@@ -393,51 +482,75 @@
                             "items": [
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "do-not-forward",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Do not forward",
                                     "outcomeText": "DO_NOT_FORWARD",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "This is a human instruction; the marking does not technically block forwarding."
+                                    "rationale": "This is a human instruction; the marking does not technically block forwarding.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:b0088f52bb8b9e66ea660cf4e8d320e70dcc966a635356d58d805adfbe9ae24d",
+                                        "ruleId": "do-not-forward"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "redact-before-release",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Redact before release",
                                     "outcomeText": "REDACT_BEFORE_RELEASE",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "Create and approve a separate redacted public version; this copy remains protected."
+                                    "rationale": "Create and approve a separate redacted public version; this copy remains protected.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:5f4c4bb83d9a337fdfe205f4005ffdb6e367d2b789e68649e7ed48ab4a1a8305",
+                                        "ruleId": "redact-before-release"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "keep-sealed",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Keep sealed",
                                     "outcomeText": "KEEP_SEALED",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The custodian controls the opening event outside the marking engine."
+                                    "rationale": "The custodian controls the opening event outside the marking engine.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:1367497c50b6ce985dfeae9518b2d5db764d2194f96f737858087c41b802ae20",
+                                        "ruleId": "keep-sealed"
+                                    }
                                 },
                                 {
                                     "dependsOn": [],
-                                    "dependsOnNames": [],
-                                    "id": "collect-after-use",
                                     "isComputed": false,
                                     "matcherLabels": [],
                                     "name": "Collect after use",
                                     "outcomeText": "COLLECT_AFTER_USE",
-                                    "overrideNames": [],
                                     "overrides": [],
-                                    "rationale": "The custodian records collection outside the marking engine."
+                                    "rationale": "The custodian records collection outside the marking engine.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:677a41cc4ffb8ad41974ab3cf83a6de93ee66e484755773c12bb1b916df33749",
+                                        "ruleId": "collect-after-use"
+                                    }
                                 }
                             ],
                             "label": "5. Handling instructions"
@@ -450,7 +563,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -514,42 +627,29 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "allow_sharing_with",
-                            "operation": "pipeline",
-                            "pipelineId": "external-sharing-intersection",
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
-                            "step": 1
+                            "categoryId": "allow_sharing_with",
+                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
-                            "category": "allow_sharing_with",
-                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
-                            "operation": "intersect",
-                            "pipelineId": "external-sharing-intersection",
-                            "reason": "Found the concepts shared by every contributor with a participating list.",
-                            "step": 1
-                        },
-                        {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["INTERNAL"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         },
                         {
-                            "category": "handling",
+                            "categoryId": "handling",
                             "concepts": ["COLLECT_AFTER_USE"],
-                            "operation": "union",
                             "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "INTERNAL//COLLECT AFTER USE",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -587,7 +687,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -600,7 +700,6 @@
                     "label": "Protection",
                     "position": 0,
                     "required": true,
-                    "rollup": "max",
                     "single": true
                 },
                 {
@@ -608,40 +707,36 @@
                     "label": "Sensitive content",
                     "position": 1,
                     "required": false,
-                    "rollup": "union",
                     "single": false,
-                    "sort": "alphabetical"
+                    "sort": ["alphabetical"]
                 },
                 {
                     "id": "permitted_schools",
                     "label": "Permitted schools",
                     "position": 2,
                     "required": false,
-                    "rollup": "pipeline",
                     "single": false,
-                    "sort": "alphabetical"
+                    "sort": ["alphabetical"]
                 },
                 {
                     "id": "allow_sharing_with",
                     "label": "Allow sharing with",
                     "position": 3,
                     "required": false,
-                    "rollup": "pipeline",
                     "single": false,
-                    "sort": "alphabetical"
+                    "sort": ["alphabetical"]
                 },
                 {
                     "id": "handling",
                     "label": "Handling",
                     "position": 4,
                     "required": false,
-                    "rollup": "union",
                     "single": false,
-                    "sort": "alphabetical"
+                    "sort": ["alphabetical"]
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -970,7 +1065,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1061,13 +1156,13 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "827bc1fba7d18d6a504f5a65f0bfe08b998408022fab1a7078b5f5da8b4bec8c": {
+        "88fb283db649b8fc0f031883a00caba0f308767dcacbfe6e6b514595b0148dcc": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1104,6 +1199,7 @@
                                 "conceptId": "COLLECT_AFTER_USE",
                                 "description": "Collect after use",
                                 "group": "Handling",
+                                "kind": "concept",
                                 "label": "COLLECT AFTER USE",
                                 "name": "Collect after use",
                                 "order": 0,
@@ -1119,6 +1215,7 @@
                                 "conceptId": "DO_NOT_FORWARD",
                                 "description": "Do not forward",
                                 "group": "Handling",
+                                "kind": "concept",
                                 "label": "DO NOT FORWARD",
                                 "name": "Do not forward",
                                 "order": 0,
@@ -1134,6 +1231,7 @@
                                 "conceptId": "KEEP_SEALED",
                                 "description": "Keep sealed",
                                 "group": "Handling",
+                                "kind": "concept",
                                 "label": "KEEP SEALED",
                                 "name": "Keep sealed",
                                 "order": 0,
@@ -1149,6 +1247,7 @@
                                 "conceptId": "REDACT_BEFORE_RELEASE",
                                 "description": "Redact before release",
                                 "group": "Handling",
+                                "kind": "concept",
                                 "label": "REDACT BEFORE RELEASE",
                                 "name": "Redact before release",
                                 "order": 0,
@@ -1165,7 +1264,45 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "abdb18852fc43304eac98358873d8974ee5c6075d7fe4eeb7d3cbe51c275b618": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": { "handling": { "suggestions": [], "warnings": [] } }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1223,146 +1360,30 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "allow_sharing_with",
-                            "operation": "pipeline",
-                            "pipelineId": "external-sharing-intersection",
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral.",
-                            "step": 1
+                            "categoryId": "allow_sharing_with",
+                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
-                            "category": "allow_sharing_with",
-                            "intersection": ["CEDAR_VALLEY_DISTRICT"],
-                            "operation": "intersect",
-                            "pipelineId": "external-sharing-intersection",
-                            "reason": "Found the concepts shared by every contributor with a participating list.",
-                            "step": 1
-                        },
-                        {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["INTERNAL"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "INTERNAL",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "c5ab7d89ce264ebdb928433daf6160312bcfbb97f06edb82853257d2fe07e51d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "handling": {
-                        "suggestions": [
-                            {
-                                "categoryId": "handling",
-                                "conceptId": "COLLECT_AFTER_USE",
-                                "description": "Collect after use",
-                                "group": "Handling",
-                                "label": "COLLECT AFTER USE",
-                                "name": "Collect after use",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "COLLECT AFTER USE",
-                                    "long": "COLLECT AFTER USE",
-                                    "short": "COLLECT"
-                                }
-                            },
-                            {
-                                "categoryId": "handling",
-                                "conceptId": "DO_NOT_FORWARD",
-                                "description": "Do not forward",
-                                "group": "Handling",
-                                "label": "DO NOT FORWARD",
-                                "name": "Do not forward",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "DO NOT FORWARD",
-                                    "long": "DO NOT FORWARD",
-                                    "short": "NO FWD"
-                                }
-                            },
-                            {
-                                "categoryId": "handling",
-                                "conceptId": "KEEP_SEALED",
-                                "description": "Keep sealed",
-                                "group": "Handling",
-                                "label": "KEEP SEALED",
-                                "name": "Keep sealed",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "KEEP SEALED",
-                                    "long": "KEEP SEALED",
-                                    "short": "SEALED"
-                                }
-                            },
-                            {
-                                "categoryId": "handling",
-                                "conceptId": "REDACT_BEFORE_RELEASE",
-                                "description": "Redact before release",
-                                "group": "Handling",
-                                "label": "REDACT BEFORE RELEASE",
-                                "name": "Redact before release",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "REDACT BEFORE RELEASE",
-                                    "long": "REDACT BEFORE RELEASE",
-                                    "short": "REDACT"
-                                }
-                            }
-                        ],
-                        "warnings": []
-                    }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d94348307a5fd597de0c9f17571e6aad7a16e4d368385bc2852187fab5dbc74c": {
+        "c1bd6d59781ad16d8734c8cd8ccc446e389829c0f09690ab9033270847d27579": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1395,12 +1416,13 @@
                     "appliedFixes": [
                         {
                             "action": "add",
-                            "add": [
+                            "adds": [
                                 {
                                     "categoryId": "allow_sharing_with",
                                     "conceptId": "CEDAR_VALLEY_DISTRICT"
                                 }
                             ],
+                            "kind": "rule",
                             "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
@@ -1460,22 +1482,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
-            "body": [{ "id": "marking", "label": "File marking" }],
-            "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "f70f5378bb51a098b2cbfd47754ba743e86b1463648e381dfbb2363ca589e459": {
+        "eec848b104451ff6784a8226b5c3b0c554148e74942a2357c6dbab96c9a60bee": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1505,74 +1518,91 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "add",
-                            "add": [
-                                {
-                                    "categoryId": "allow_sharing_with",
-                                    "conceptId": "CEDAR_VALLEY_DISTRICT"
-                                }
-                            ],
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
-                            "ruleId": "nonpublic-is-internal-by-default",
-                            "triggerConceptIds": ["INTERNAL"]
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "INTERNAL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "nonpublic-is-internal-by-default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "INTERNAL" }
-                        ],
-                        "omitted": [
+                    "handling": {
+                        "suggestions": [
                             {
-                                "categoryId": "allow_sharing_with",
-                                "conceptId": "CEDAR_VALLEY_DISTRICT"
+                                "categoryId": "handling",
+                                "conceptId": "COLLECT_AFTER_USE",
+                                "description": "Collect after use",
+                                "group": "Handling",
+                                "kind": "concept",
+                                "label": "COLLECT AFTER USE",
+                                "name": "Collect after use",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "COLLECT AFTER USE",
+                                    "long": "COLLECT AFTER USE",
+                                    "short": "COLLECT"
+                                }
+                            },
+                            {
+                                "categoryId": "handling",
+                                "conceptId": "DO_NOT_FORWARD",
+                                "description": "Do not forward",
+                                "group": "Handling",
+                                "kind": "concept",
+                                "label": "DO NOT FORWARD",
+                                "name": "Do not forward",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "DO NOT FORWARD",
+                                    "long": "DO NOT FORWARD",
+                                    "short": "NO FWD"
+                                }
+                            },
+                            {
+                                "categoryId": "handling",
+                                "conceptId": "KEEP_SEALED",
+                                "description": "Keep sealed",
+                                "group": "Handling",
+                                "kind": "concept",
+                                "label": "KEEP SEALED",
+                                "name": "Keep sealed",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "KEEP SEALED",
+                                    "long": "KEEP SEALED",
+                                    "short": "SEALED"
+                                }
+                            },
+                            {
+                                "categoryId": "handling",
+                                "conceptId": "REDACT_BEFORE_RELEASE",
+                                "description": "Redact before release",
+                                "group": "Handling",
+                                "kind": "concept",
+                                "label": "REDACT BEFORE RELEASE",
+                                "name": "Redact before release",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "REDACT BEFORE RELEASE",
+                                    "long": "REDACT BEFORE RELEASE",
+                                    "short": "REDACT"
+                                }
                             }
                         ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#1565c0",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "INTERNAL",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
+                        "warnings": []
+                    }
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "677d4cff7b18799cba45537c086d402abe8d1e214114aff5ea14c9a989514180",
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
+            "body": [{ "id": "marking", "label": "File marking" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         }
     }

@@ -345,9 +345,11 @@ describe('a part whose whole is not on the page', () => {
         await expect.poll(() => ui!.mounted.has(byId('part'))).toBe(true);
 
         const component = ui!.mounted.get(byId('part')) as unknown as {
-            options: { resolveContext?: () => unknown };
+            options: { resolveMarkingPlacement?: () => unknown };
         };
-        expect(component.options.resolveContext?.()).toEqual({ role: 'part' });
+        expect(component.options.resolveMarkingPlacement?.()).toEqual({
+            role: 'part',
+        });
     });
 
     it('feeds no rollup, and a whole beside it still does', async () => {
@@ -419,9 +421,11 @@ describe('a part whose whole is not on the page', () => {
         await expect.poll(() => ui!.mounted.has(byId('edit'))).toBe(true);
 
         const component = ui!.mounted.get(byId('edit')) as unknown as {
-            options: { resolveContext?: () => unknown };
+            options: { resolveMarkingPlacement?: () => unknown };
         };
-        expect(component.options.resolveContext?.()).toEqual({ role: 'part' });
+        expect(component.options.resolveMarkingPlacement?.()).toEqual({
+            role: 'part',
+        });
     });
 
     it('takes its marking and its role out of the store with its host', async () => {

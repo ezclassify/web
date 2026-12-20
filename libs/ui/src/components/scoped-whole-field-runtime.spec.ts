@@ -84,7 +84,8 @@ function documentJudgments(process: {
     return process.mock.calls
         .map(
             ([, options]) =>
-                (options as { parts?: string[] } | undefined)?.parts,
+                (options as { document?: { parts?: string[] } } | undefined)
+                    ?.document?.parts,
         )
         .filter((parts) => parts !== undefined);
 }
@@ -240,6 +241,94 @@ describe('a field holding the authority block of a CAPCO whole, from the demo ru
         expect(fixesOf(doc)).toEqual(['Replace CONFIDENTIAL with SECRET']);
         expect(fixesOf(record)).toEqual([]);
     });
+});
+
+describe('a CAPCO whole edited through its banner and a category selector', () => {
+    it.each(['field', 'selector'])(
+        'preserves the authority block when applying a shared fix from the %s',
+        async (control) => {
+            const authority = [
+                'Classified By: Jane Analyst, Program Security Officer',
+                'Reason: 1.4(a)',
+                'Declassify On: 20400101',
+            ].join('\n');
+            const client = await connectDemoContext({
+                contextId: 'capco-demo',
+            });
+            Element.prototype.scrollIntoView = vi.fn();
+            document.body.innerHTML = `<form id="root">
+            <input id="doc" type="hidden" data-ezclassify-marking>
+            <div id="field"><input data-ezclassify-controller="marking" data-ezclassify-bound-to="doc"></div>
+            <div id="selector"><fieldset data-ezclassify-controller="selector" data-ezclassify-facet-of="doc" data-ezclassify-category="dissemination"></fieldset></div>
+        </form>`;
+            const root = document.querySelector<HTMLElement>('#root')!;
+            const ready = new Promise<void>((resolve) =>
+                root.addEventListener('ezclassify:ready', () => resolve(), {
+                    once: true,
+                }),
+            );
+            ui = new EzClassifyUI(asContext(client), { root });
+            await ready;
+            const { store } = ui;
+            const seed = await client.scheme.process(
+                `SECRET//NOFORN\n${authority}`,
+            );
+            await store.seedAssertions('doc', seed.assertions);
+            await settle();
+            const field = root.querySelector<HTMLInputElement>(
+                '#field input[data-ezclassify-controller="marking"]',
+            )!;
+            expect(field.value).toBe('SECRET//NOFORN');
+            const categories = new Set(
+                client.scheme
+                    .listCategories()
+                    .filter(({ scopes }) => scopes?.includes('authority'))
+                    .map(({ id }) => id),
+            );
+            const heldAuthority = () =>
+                store
+                    .get('doc')
+                    .assertions.filter(({ categoryId }) =>
+                        categories.has(categoryId),
+                    )
+                    .map(({ categoryId, conceptId, value }) => ({
+                        categoryId,
+                        conceptId,
+                        value,
+                    }));
+            const before = heldAuthority();
+            expect(before.map(({ value }) => value)).toContain(
+                'Jane Analyst, Program Security Officer',
+            );
+            await commit(field, 'SECRET//NOFORN/REL TO USA, CAN');
+            const conflict = store.get('doc');
+            expect(conflict.errors.map(({ message }) => message)).toContain(
+                'NOFORN cannot be combined with REL TO.',
+            );
+            expect(conflict.proposedFixes).toHaveLength(2);
+            expect(conflict.rendered).toEqual(field.value);
+            expect(heldAuthority()).toEqual(before);
+            const actions = (id: string) => [
+                ...openFieldTools(
+                    root.querySelector('#' + id)!,
+                )!.querySelectorAll<HTMLButtonElement>(
+                    '.ez-validation-errors__fix',
+                ),
+            ];
+            const labels = (id: string) =>
+                actions(id).map((button) => button.textContent);
+            const expected = labels('field');
+            expect(expected).toHaveLength(2);
+            expect(labels('selector')).toEqual(expected);
+            actions(control)[0].click();
+            await settle();
+            expect(store.get('doc').valid).toBe(true);
+            expect(field.value).toEqual(store.get('doc').rendered);
+            expect(field.value).toMatch(/^SECRET(?:$|\/\/)/);
+            expect(field.value).not.toContain('Classified By');
+            expect(heldAuthority()).toEqual(before);
+        },
+    );
 });
 
 describe('a CAPCO banner with portion fields, from the demo runtime', () => {

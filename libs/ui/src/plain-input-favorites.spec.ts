@@ -328,23 +328,40 @@ describe('plain marking input tools', () => {
                 categories: [],
                 uncategorized: [
                     {
-                        id: 'rule',
+                        rule: {
+                            ruleId: 'rule',
+                            ruleDigest: 'digest',
+                            artifact: {
+                                kind: 'guide',
+                                id: 'test-guide',
+                                version: '1.0.0',
+                            },
+                        },
                         name: 'Rule',
                         outcomeText: computed,
                         isComputed: false,
                         matcherLabels: [],
                         dependsOn: [],
-                        dependsOnNames: [],
+
                         overrides: [],
-                        overrideNames: [],
                     },
                 ],
             };
             const evaluation: EvaluationResult = {
-                aggregatedMarking: computed,
+                targets: [
+                    {
+                        scheme: {
+                            kind: 'scheme' as const,
+                            id: 'test',
+                            version: '1.0.0',
+                        },
+                        rendered: computed,
+                        effectiveMarkings: [],
+                    },
+                ],
                 selectedRules: [],
                 activeComputedRules: [],
-                effectiveMarkings: [],
+
                 breakdown: [],
                 contributingBreakdown: [],
             };
@@ -352,7 +369,7 @@ describe('plain marking input tools', () => {
                 ...schemeOnlyContext(labelRecordStandIn()),
                 guide: {
                     buildGuideViews: () => [view],
-                    evaluateMany: () => evaluation,
+                    evaluate: () => evaluation,
                 } as never,
             };
             forms = new EzClassifyUI(context, {

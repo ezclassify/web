@@ -1,3 +1,4 @@
+import { whenReady } from '../../../test-fixtures/when-ready';
 import { openFieldTools } from '../../../test-fixtures/marking-tools';
 import { textareaEditor } from '../../../test-fixtures/textarea-editor';
 /**
@@ -67,7 +68,7 @@ async function mountField(kind: Kind): Promise<Field> {
     forms = new EzClassifyUI(asContext((await createContext()) as never), {
         root,
     });
-    await wait();
+    await whenReady(forms);
     const host = document.getElementById('f') as
         HTMLInputElement | HTMLTextAreaElement;
     // TagInput registers as an autocompleter, the others as components.
@@ -219,6 +220,23 @@ describe('leaving a field whose text reads as what it already stores', () => {
     });
 });
 
+it('shows each unread word once beside the tags already chosen', async () => {
+    const field = await mountField('tags');
+    await type(field, 'secret nof');
+    expect(resultValue()).toBe('secret nof');
+    await type(field, 'secret');
+    await key(field, 'Enter');
+    await expect.poll(field.stored).toEqual(['S']);
+
+    field.input().focus();
+    press(field.input(), 'ArrowDown');
+    await wait();
+    await type(field, 'zz zz');
+    expect(resultValue()).toBe('SECRET zz zz');
+    expect(field.input().value).toBe('zz zz');
+    expect(field.stored()).toEqual(['S']);
+});
+
 describe.each(KINDS)('the commit table in %s', (kind) => {
     it('Enter on the armed completion replaces the token and stores nothing; the next Enter stores the result', async () => {
         const field = await mountField(kind);
@@ -235,16 +253,14 @@ describe.each(KINDS)('the commit table in %s', (kind) => {
         expect(field.stored()).toEqual([]);
         expect(activeRow(field.input())).toBeNull();
         await key(field, 'Enter');
-        await wait(120);
-        expect(field.stored()).toEqual(['NF', 'S']);
+        await expect.poll(field.stored).toEqual(['NF', 'S']);
     });
 
     it('reads a whole marking in any order and Enter stores it', async () => {
         const field = await mountField(kind);
         await type(field, 'noforn secret');
         await key(field, 'Enter');
-        await wait(120);
-        expect(field.stored()).toEqual(['NF', 'S']);
+        await expect.poll(field.stored).toEqual(['NF', 'S']);
     });
 
     it('Tab accepts the armed row, then the next Tab leaves and blur stores', async () => {
@@ -266,8 +282,7 @@ describe.each(KINDS)('the commit table in %s', (kind) => {
         await wait();
         expect(field.stored()).toEqual([]);
         await key(field, 'Enter');
-        await wait(120);
-        expect(field.stored()).toEqual(['OC', 'S']);
+        await expect.poll(field.stored).toEqual(['OC', 'S']);
     });
 
     it('blur with text that does not read stores nothing and keeps the draft, marked invalid', async () => {

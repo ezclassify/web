@@ -53,8 +53,8 @@ export class HiddenAssertionField implements ComponentInstance {
         const scheme = resolved.getScheme();
         this.formatId =
             options?.formatId ??
-            (options?.holdsPart ? scheme.defaultPartRenderFormat : undefined) ??
-            scheme.defaultRenderFormat ??
+            (options?.holdsPart ? scheme.defaultPartOutputFormat : undefined) ??
+            scheme.defaultOutputFormat ??
             '';
 
         container.setAttribute('data-ezclassify', '');

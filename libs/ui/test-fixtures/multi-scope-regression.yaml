@@ -17,53 +17,48 @@ scheme:
       label: Marking
     - id: office_record
       label: Office Record Block
+  requirements:
+    - id: level-required
+      all_of: [level]
   data:
     categories:
       - id: level
         label: Minimum audience level
-        required: true
         single: true
         rollup: max
         position: 0
       - id: status
         label: Release Status
-        required: false
         single: true
         rollup: max
       - id: artifact
         label: What It Is
-        required: false
         single: false
         rollup: union
         sort: alphabetical
       - id: from_school
         label: From School
-        required: false
         single: true
         rollup: pipeline
         default_concept: OUR_SCHOOL
         sort: alphabetical
       - id: questions_from
         label: Questions From
-        required: false
         single: false
         rollup: union
         sort: alphabetical
       - id: test_section
         label: Test Section
-        required: false
         single: false
         rollup: union
         sort: position
       - id: sharing
         label: Sharing
-        required: false
         single: false
         rollup: pipeline
         sort: position
       - id: share_recipients
         label: Share With
-        required: false
         single: false
         rollup: intersection
         collapse_groups: true
@@ -71,7 +66,6 @@ scheme:
         sort: alphabetical
       - id: in_class_recipients
         label: Read In Class With
-        required: false
         single: false
         rollup: intersection
         sort: alphabetical
@@ -79,33 +73,28 @@ scheme:
         label: Marked By
         scopes:
           - office_record
-        required: false
         single: true
         rollup: union
       - id: comes_from
         label: Comes From
         scopes:
           - office_record
-        required: false
         single: true
         rollup: first
       - id: open_up
         label: Open Up
         scopes:
           - office_record
-        required: false
         single: true
         rollup: first
       - id: then_do
         label: Then
         scopes:
           - office_record
-        required: false
         single: true
         rollup: first
       - id: filing_status
         label: Filing
-        required: false
         single: true
         rollup: first
         default_concept: FILED

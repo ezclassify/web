@@ -11,7 +11,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import type {
-    CoverageReport,
+    CheckCoverageResult,
     ArtifactReference,
     ContextAdapter,
     ContextOperationResult,
@@ -97,13 +97,13 @@ function nomination(overrides: Partial<GuideNomination> = {}): GuideNomination {
         passage: {
             start: PASSAGE_START,
             end: PASSAGE_END,
-            offsetEncoding: 'utf-8-bytes',
+
             text: PASSAGE,
         },
         evidence: [evidenceOf('14 March'), evidenceOf('test')],
         proposedAssertions: [],
         proposedRendered: 'MARKING-HIGH',
-        scopeId: 'document',
+        unitId: 'document',
         covered: false,
         ...overrides,
     };
@@ -120,7 +120,7 @@ function compiled(
         warnings: [],
         surfaces: [
             {
-                scopeId: 'record',
+                scope: 'record',
                 label: 'Record of authority',
                 rendered:
                     'Applied by: J. Rivera\nBasis: Operations Guide, item 4.2',
@@ -146,7 +146,7 @@ function compiled(
 function coverageReport(
     covered: boolean,
     missing: string[] = [],
-): CoverageReport {
+): CheckCoverageResult {
     return {
         covered,
         missing: missing.map((conceptId) => ({
@@ -256,7 +256,7 @@ function auditReport(
                           accepted && options.partCovered !== undefined
                               ? [
                                     {
-                                        scopeId: 'part-1',
+                                        unitId: 'part-1',
                                         determinedCoverage: coverageReport(
                                             options.partCovered,
                                             options.partMissing,
@@ -311,7 +311,7 @@ function createMockEngine(): SchemeEngineAdapter {
             id: 'test',
             name: 'Test',
             version: '1.0',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             categories: [],
             concepts: [],
             formats: [
@@ -331,7 +331,7 @@ function createMockEngine(): SchemeEngineAdapter {
             id: 'test',
             version: '1.0',
             name: 'Test',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: [
                 mockRenderFormat({
                     id: 'default',
@@ -531,7 +531,7 @@ describe('GuideFindings', () => {
                         passage: {
                             start: 0,
                             end: new TextEncoder().encode(wide).length,
-                            offsetEncoding: 'utf-8-bytes',
+
                             text: wide,
                         },
                         evidence: [evidenceOf('stage', 'dates', wide)],
@@ -629,7 +629,7 @@ describe('GuideFindings', () => {
                             passage: {
                                 start: 0,
                                 end: new TextEncoder().encode(doc).length,
-                                offsetEncoding: 'utf-8-bytes',
+
                                 text: doc,
                             },
                             evidence: [evidenceOf('stage', 'dates', doc)],
@@ -851,12 +851,12 @@ describe('GuideFindings', () => {
                 'record',
                 'recorded',
                 'report',
-                'scopeId',
+                'unitId',
             ]);
             expect(detail.determination.decision).toBe('accepted');
             expect(detail.recorded).toBe(true);
             expect(detail.record.decisionDigest).toBe('sha256:record');
-            expect(detail.scopeId).toBe('document');
+            expect(detail.unitId).toBe('document');
             expect(
                 detail.report.guideAssessment.determinedRequiredWhole.rendered,
             ).toBe('MARKING-HIGH');
@@ -919,10 +919,10 @@ describe('GuideFindings', () => {
         const part = (
             determined: GuideCompiledResult | null = compiled(),
         ): GuideUnitEvaluation => ({
-            scopeId: 'part-1',
+            unitId: 'part-1',
             start: PASSAGE_START,
             end: PASSAGE_END,
-            offsetEncoding: 'utf-8-bytes',
+
             determined,
             projected: null,
         });
@@ -979,7 +979,7 @@ describe('GuideFindings', () => {
                     partMissing: ['LOW'],
                     wholeCovered: true,
                 },
-                nomination({ scopeId: 'part-1' }),
+                nomination({ unitId: 'part-1' }),
             );
             expect(callsFor()).toBe(
                 'For this part, the guidance calls for at least (LOW)',
@@ -1014,7 +1014,7 @@ describe('GuideFindings', () => {
         it('says nothing of the marking when the audit compiled nothing for the unit', async () => {
             await confirmed(
                 { units: [part(null)] },
-                nomination({ scopeId: 'part-1' }),
+                nomination({ unitId: 'part-1' }),
             );
             expect(
                 container.querySelector('.ez-guide-findings__outcome'),
@@ -1826,7 +1826,7 @@ describe('GuideFindings', () => {
                         rendered: 'f-1',
                         surfaces: [
                             {
-                                scopeId: 'record',
+                                scope: 'record',
                                 label: 'Record of authority',
                                 rendered: record,
                                 valid: true,
@@ -1937,7 +1937,15 @@ describe('GuideFindings', () => {
                 categories: [],
                 uncategorized: [
                     {
-                        id: 'both',
+                        rule: {
+                            ruleId: 'both',
+                            ruleDigest: 'digest',
+                            artifact: {
+                                kind: 'guide',
+                                id: 'test-guide',
+                                version: '1.0.0',
+                            },
+                        },
                         name: 'Mission and location together',
                         reference: '2.7',
                         description: 'Mission and location in one document.',
@@ -1945,9 +1953,8 @@ describe('GuideFindings', () => {
                         isComputed: true,
                         matcherLabels: [],
                         dependsOn: [],
-                        dependsOnNames: [],
+
                         overrides: [],
-                        overrideNames: [],
                     },
                 ],
                 vocabulary: { rule: { singular: 'item' } },
@@ -2160,7 +2167,7 @@ describe('GuideFindings', () => {
                 findingId: 'finding-covered',
                 reference: '3.1',
                 covered: true,
-                scopeId: 'part-1',
+                unitId: 'part-1',
             });
         const asked = (): GuideNomination =>
             nomination({ findingId: 'finding-asked', reference: '5.5' });
@@ -2196,7 +2203,7 @@ describe('GuideFindings', () => {
         });
 
         it('names the whole when the match writes to the whole', async () => {
-            await mount(runtime([{ ...coveredMatch(), scopeId: 'document' }]));
+            await mount(runtime([{ ...coveredMatch(), unitId: 'document' }]));
             expect(text('.ez-guide-findings__covered-by')).toBe(
                 'Already covered by this message.',
             );
@@ -2513,7 +2520,7 @@ describe('GuideFindings', () => {
 
         it('carries the scope id of the unit the match is about and the audit, and nothing to write', async () => {
             const seen = heard();
-            await mount(runtime([nomination({ scopeId: 'part-1' })]));
+            await mount(runtime([nomination({ unitId: 'part-1' })]));
             await findings.answer('finding-dates', 'accepted');
             expect(seen).toHaveLength(1);
             expect(Object.keys(seen[0]).sort()).toEqual([
@@ -2521,16 +2528,16 @@ describe('GuideFindings', () => {
                 'record',
                 'recorded',
                 'report',
-                'scopeId',
+                'unitId',
             ]);
-            expect(seen[0].scopeId).toBe('part-1');
+            expect(seen[0].unitId).toBe('part-1');
         });
 
         it('carries the document scope for a match about the whole', async () => {
             const seen = heard();
             await mount(runtime());
             await findings.answer('finding-dates', 'rejected');
-            expect(seen[0].scopeId).toBe('document');
+            expect(seen[0].unitId).toBe('document');
         });
     });
 

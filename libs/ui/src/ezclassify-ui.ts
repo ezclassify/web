@@ -31,7 +31,7 @@ import {
 import { bindRequiredWhen, REQUIRED_WHEN } from './required-when';
 import { acceptedValue, judgedAsHeld } from './loaded-value';
 import { assertionFactKey, assertionOriginKey } from './assertion-identity';
-import { fixAssertions } from './components/rule-errors';
+import { fixAssertions, type FindingLink } from './components/rule-errors';
 import { setMarkingText } from './components/marking-text';
 import {
     type Assertion as EngineAssertion,
@@ -43,6 +43,7 @@ import {
 import { type RenderColorMap } from './render-colors';
 import { TagInput } from './components/tag-input';
 import { DecisionFlow } from './components/decision-flow';
+import { requirementHint } from './components/choice-options';
 import {
     pendingTeardownWrite,
     tearingDownRuntime,
@@ -211,6 +212,7 @@ import {
 import { clearWholeReadGate, setWholeReadGate } from './whole-read-gate';
 import { createEzClassifyFacetBinding } from './facet-binding';
 import { comparesWithParts } from './coverage-findings';
+import { t } from './i18n';
 import { MarkingUndo, valueSignature } from './components/marking-undo';
 import {
     resolveAddedAttributes,
@@ -965,9 +967,9 @@ export class EzClassifyUI {
             // would have marked; the host's format stays the default.
             return;
         }
-        this.defaultFormat = this.hostFormat ?? meta.defaultRenderFormat ?? '';
+        this.defaultFormat = this.hostFormat ?? meta.defaultOutputFormat ?? '';
         this.defaultPartFormat =
-            meta.defaultPartRenderFormat ?? this.defaultFormat;
+            meta.defaultPartOutputFormat ?? this.defaultFormat;
     }
 
     /**
@@ -1124,8 +1126,8 @@ export class EzClassifyUI {
             this.resolveContext(el),
             el,
         ).getSchemeMeta();
-        const whole = this.hostFormat ?? meta.defaultRenderFormat ?? '';
-        return { whole, part: meta.defaultPartRenderFormat ?? whole };
+        const whole = this.hostFormat ?? meta.defaultOutputFormat ?? '';
+        return { whole, part: meta.defaultPartOutputFormat ?? whole };
     }
 
     /** Scheme operations per bucket, so each bucket keeps one identity. */
@@ -1150,8 +1152,8 @@ export class EzClassifyUI {
             },
             process: (input, options) => engine.process(input, options),
             validate: (input, options) => engine.validate(input, options),
-            checkCoverage: (children, parent, options) =>
-                engine.checkCoverage(children, parent, options),
+            checkCoverage: (whole, parts, options) =>
+                engine.checkCoverage(whole, parts, options),
             getSchemeMeta: () => engine.getSchemeMeta(),
         };
         this.bucketSchemes.set(resolved.bucket, scheme);
@@ -2604,7 +2606,7 @@ export class EzClassifyUI {
             (el) => el !== host && !own.contains(el) && !host.contains(el),
         );
         return {
-            ...(whole && { whole }),
+            ...(whole && { whole: { marking: whole } }),
             ...(parts.length > 0 && { parts }),
         };
     }
@@ -2996,6 +2998,12 @@ export class EzClassifyUI {
                 const option = new Option(choice.label, choice.conceptId);
                 option.selected = selected.has(choice.conceptId);
                 option.disabled = choice.gated === true;
+                // What choosing it would also need, as its native title,
+                // which is also its accessible description.
+                const hint = selected.has(choice.conceptId)
+                    ? undefined
+                    : requirementHint(choice);
+                if (hint) option.title = hint;
                 fragment.append(option);
             }
 
@@ -3114,7 +3122,7 @@ export class EzClassifyUI {
                     const kept = new Map(
                         current.map((fact) => [assertionFactKey(fact), fact]),
                     );
-                    const facts = fixAssertions(fix, current).map(
+                    const facts = fixAssertions(fix).map(
                         (fact) => kept.get(assertionFactKey(fact)) ?? fact,
                     );
                     return this.store.publishAssertions(id, facts, undefined, {
@@ -3593,7 +3601,7 @@ export class EzClassifyUI {
         return resolveOutput(
             outputs,
             spelling,
-            defaultSurfaceOf(outputs, meta.defaultRenderFormat),
+            defaultSurfaceOf(outputs, meta.defaultOutputFormat),
         );
     }
 
@@ -3786,6 +3794,113 @@ export class EzClassifyUI {
             engine.listCategories(),
             engine.getSchemeMeta(),
         );
+    }
+
+    /**
+     * The control an error about `categoryId`, shown by field `from` of marking
+     * `markingId`, leads to, or undefined when it leads nowhere:
+     *
+     * 1. A field that writes the category itself leads nowhere; the author is
+     *    there. (A guided flow leads to its own step first; see
+     *    `DecisionFlow.findingLink`.)
+     * 2. Only a control that is shown and enabled is a candidate.
+     * 3. The most specific writer wins: one category over a whole scope.
+     * 4. Among equals, the one nearest `from`, then the first in the page.
+     */
+    private findingTarget(
+        from: HTMLElement,
+        markingId: string,
+        categoryId: string,
+    ): HTMLElement | undefined {
+        const writes = (field: HTMLElement): number => {
+            const facet = field.getAttribute('data-ezclassify-facet-of');
+            if (facet !== null)
+                return facet === markingId &&
+                    field.getAttribute('data-ezclassify-category') ===
+                        categoryId
+                    ? 1
+                    : 0;
+            if (
+                field.getAttribute('data-ezclassify-bound-to') !== markingId ||
+                holdsPart(field) ||
+                !this.categoryWrittenBy(field)(categoryId)
+            )
+                return 0;
+            const written = this.categoryWrittenBy(field);
+            return schemeEngineOf(this.resolveContext(field), field)
+                .listCategories()
+                .filter((c) => written(c.id)).length;
+        };
+        if (writes(from) > 0) return undefined;
+        const depth = (field: HTMLElement) => {
+            let shared = 0;
+            for (let n: Node | null = field; n; n = n.parentNode)
+                if (n.contains(from)) {
+                    for (let m: Node | null = n; m; m = m.parentNode) ++shared;
+                    break;
+                }
+            return shared;
+        };
+        return [...this.mounted.keys()]
+            .filter((field) => field !== from && field.isConnected)
+            .map((field) => ({ field, breadth: writes(field) }))
+            .filter(
+                ({ field, breadth }) =>
+                    breadth > 0 && fieldIsAvailable(this.controlArea(field)),
+            )
+            .sort(
+                (a, b) =>
+                    a.breadth - b.breadth ||
+                    depth(b.field) - depth(a.field) ||
+                    (a.field.compareDocumentPosition(b.field) &
+                    Node.DOCUMENT_POSITION_FOLLOWING
+                        ? -1
+                        : 1),
+            )[0]?.field;
+    }
+
+    /** What the author sees of a field: its mount, else the host itself. */
+    private controlArea(field: HTMLElement): HTMLElement {
+        const mount = [
+            ...this.root.querySelectorAll<HTMLElement>(
+                '[data-ezclassify-mount]',
+            ),
+        ].find((m) => getMountHost(m) === field);
+        return mount && !fieldIsAvailable(field) ? mount : field;
+    }
+
+    /**
+     * The link to the control that writes a category, named for where it leads:
+     * a control with its own way there (a guided flow's step) supplies it; any
+     * other is focused, under the category's label.
+     */
+    private linkInto(
+        field: HTMLElement,
+        categoryId: string,
+    ): FindingLink | undefined {
+        const instance = this.mounted.get(field) as
+            | {
+                  linkToCategory?: (
+                      categoryId: string,
+                  ) => FindingLink | undefined;
+              }
+            | undefined;
+        const own = instance?.linkToCategory?.(categoryId);
+        if (own) return own;
+        const label = schemeEngineOf(this.resolveContext(field), field)
+            .listCategories()
+            .find((c) => c.id === categoryId)?.label;
+        if (!label) return undefined;
+        return {
+            label: t('finding.goTo').replace('{name}', () => label),
+            go: () => {
+                const area = this.controlArea(field);
+                const control = controlOf(area) ?? controlOf(field);
+                if (!control) return;
+                control.scrollIntoView?.({ block: 'nearest' });
+                control.focus();
+            },
+        };
     }
 
     /**
@@ -4327,13 +4442,8 @@ export class EzClassifyUI {
         // in `data-ezclassify-part-of`, or the host it is bound to or is a facet of does.
         const partOfId =
             this.partOfMap.get(el) ?? wholeOfShownMarking(el) ?? undefined;
-        // `data-ezclassify-facet-of`: marks this picker as one category facet of a
-        // larger marking; the field whose id is given holds the complete
-        // marking. Facets don't carry their own validation surface; the
-        // host renders validation once at the parent marking. The attribute's
-        // mere presence suppresses this component's validation display; the
-        // value is a forward hint to host code that wants to know which parent
-        // marking these facets compose into.
+        // A facet edits one category. The host shows validation for the
+        // complete marking once, even when several facets edit it.
         const facetOfId = el.getAttribute('data-ezclassify-facet-of');
         const boundToId = el.getAttribute('data-ezclassify-bound-to');
 
@@ -4537,6 +4647,22 @@ export class EzClassifyUI {
             };
         }
 
+        // An error about a category this field does not write leads the
+        // author to the control that does (see findingTarget).
+        if (storeMarkingId && storeEligible && !holdsPart(el)) {
+            const markingId = storeMarkingId;
+            const linkFor = (categoryId: string) => {
+                const target = this.findingTarget(el, markingId, categoryId);
+                return target ? this.linkInto(target, categoryId) : undefined;
+            };
+            componentOpts.linkCategory = (categoryId) => {
+                const link = linkFor(categoryId);
+                // Resolved again on the press, the same way: the page may
+                // have shown or hidden a control since.
+                return link && { ...link, go: () => linkFor(categoryId)?.go() };
+            };
+        }
+
         const wholeId = facetOfId ? undefined : storeMarkingId;
         if (wholeId && storeEligible) {
             componentOpts.resolveParts = () => this.documentPartsOf(wholeId);
@@ -4549,9 +4675,13 @@ export class EzClassifyUI {
             if (!holdsPart(el)) {
                 const otherScope = this.writesOtherScope(el);
                 const writes = this.categoryWrittenBy(el);
+                // A field the author cannot reach now (a hidden mode, a closed
+                // section) shows nothing; this field shows its findings.
                 const elsewhere = (categoryId: string) =>
-                    this.otherScopeFieldsOf(wholeId, el).some((field) =>
-                        this.categoryWrittenBy(field)(categoryId),
+                    this.otherScopeFieldsOf(wholeId, el).some(
+                        (field) =>
+                            this.categoryWrittenBy(field)(categoryId) &&
+                            fieldIsAvailable(this.controlArea(field)),
                     );
                 if (otherScope) componentOpts.writesCategory = writes;
                 else {
@@ -4592,12 +4722,14 @@ export class EzClassifyUI {
                 ? { wholeId: partOfId, withWhole: true }
                 : undefined;
 
-        // Part-of fields resolve their context dynamically (reads the whole's current value)
+        // Read the current whole whenever the part is judged.
         let initialWholeFacts: string | undefined;
         if (readsParts && partOfId) {
-            componentOpts.resolveContext = (): {
+            componentOpts.resolveMarkingPlacement = (): {
                 role: 'part';
-                partOf?: { rendered: string; assertions?: EngineAssertion[] };
+                document?: {
+                    whole: { marking: string; assertions?: EngineAssertion[] };
+                };
             } => {
                 const host = this.wholeHostText(partOfId);
                 // A part refreshed by a store commit of its whole reads that
@@ -4626,11 +4758,13 @@ export class EzClassifyUI {
                         : undefined;
                     return {
                         role: 'part',
-                        partOf: {
-                            rendered: wholeRendered,
-                            ...(facts?.length
-                                ? { assertions: [...facts] }
-                                : {}),
+                        document: {
+                            whole: {
+                                marking: wholeRendered,
+                                ...(facts?.length
+                                    ? { assertions: [...facts] }
+                                    : {}),
+                            },
                         },
                     };
                 }
@@ -4639,14 +4773,11 @@ export class EzClassifyUI {
         } else if (readsParts && showsStandalonePart(el)) {
             // With no whole on the page, rules that ask about the whole stay
             // unresolved and the whole's own rules never judge the part.
-            componentOpts.resolveContext = () => ({ role: 'part' });
+            componentOpts.resolveMarkingPlacement = () => ({ role: 'part' });
         }
 
-        // TagInput-specific options. The explicit render format is not among
-        // them any more: `parseComponentOptions` reads
-        // `data-ezclassify-format` off every controller host, so TagInput's own
-        // whole-format resolution still applies when none is declared and every
-        // other controller honors the attribute the same way.
+        // Every controller reads data-ezclassify-format. TagInput uses the
+        // whole's output format when the host omits it.
         if (controller === 'tags') {
             // Category color coding is on by default; author opts out with
             // data-ezclassify-tags-color-coding="false".
@@ -4808,9 +4939,9 @@ export class EzClassifyUI {
             const meta = schemeEngineOf(resolved!, el).getSchemeMeta();
             const format =
                 (controller === 'marking'
-                    ? meta.defaultWholeRenderFormat
+                    ? meta.defaultWholeOutputFormat
                     : undefined) ??
-                meta.defaultRenderFormat ??
+                meta.defaultOutputFormat ??
                 '';
             if (this.store.usesRenderedFormat?.(selfRenderedId, format)) {
                 storeSeedFormat = format;
@@ -4890,8 +5021,9 @@ export class EzClassifyUI {
                                     this.validMarkingIds.has(partOfId) && {
                                         parent: partOfId,
                                     }),
-                                ...(componentOpts.resolveContext && {
-                                    context: componentOpts.resolveContext,
+                                ...(componentOpts.resolveMarkingPlacement && {
+                                    placement:
+                                        componentOpts.resolveMarkingPlacement,
                                 }),
                                 ...(componentOpts.resolveParts && {
                                     parts: componentOpts.resolveParts,
@@ -5325,8 +5457,8 @@ export class EzClassifyUI {
                         const meta = engine.getSchemeMeta();
                         const format =
                             resolveFormatAttr(el) ??
-                            meta.defaultWholeRenderFormat ??
-                            meta.defaultRenderFormat;
+                            meta.defaultWholeOutputFormat ??
+                            meta.defaultOutputFormat;
                         const scopes = scopesToWrite(
                             engine,
                             viewScopes,
@@ -6140,6 +6272,27 @@ export class EzClassifyUI {
             : undefined;
         refreshRefusal?.();
 
+        // A field bound to a whole does not hear its own commit. What the
+        // store's judgment of that commit finds that the field's own call
+        // could not (the document's parts, the scopes no field the author can
+        // reach shows; see `shownElsewhere`) still belongs on the field, so it
+        // takes the findings of a judgment of the text it holds.
+        let ownFindings = '';
+        const unsubOwnFindings =
+            !isFacet &&
+            !otherScope &&
+            !boundGuide &&
+            !holdsPart(host) &&
+            host.hasAttribute('data-ezclassify-bound-to')
+                ? this.store.subscribe(binding.markingId, (state) => {
+                      if (state.rendered !== component.getRendered()) return;
+                      const findings = signFindings(state);
+                      if (findings === ownFindings) return;
+                      ownFindings = findings;
+                      component.applyStoreFindings?.(state);
+                  })
+                : undefined;
+
         // Wire the per-category facet allowability subscription for facet pickers.
         // The store owns the suggest traffic for every subscribed category on a
         // commit, and decides whether that is one batched call or a fan-out; the
@@ -6169,6 +6322,7 @@ export class EzClassifyUI {
         this.storeUnsubscribers.set(binding.token.token as HTMLElement, () => {
             unsubState();
             unsubRefusal?.();
+            unsubOwnFindings?.();
             unsubFacet?.();
             releaseUndo?.();
         });
@@ -7232,4 +7386,38 @@ export class EzClassifyUI {
             restoreAddedAttributes(element, record);
         this.addedAttributes.clear();
     }
+}
+
+/** The control an author types or picks in for a field. */
+function controlOf(field: HTMLElement): HTMLElement | null {
+    const focusable =
+        'input:not([type="hidden"]), textarea, select, [contenteditable="true"], button, [tabindex]:not([tabindex="-1"])';
+    return field.matches(focusable)
+        ? field
+        : field.querySelector<HTMLElement>(focusable);
+}
+
+/**
+ * Whether the author can reach a field now: nothing hides it (a hidden or inert
+ * ancestor, `display: none`, `visibility: hidden`, a closed `<details>`) and it
+ * is not disabled or read-only.
+ */
+function fieldIsAvailable(field: HTMLElement): boolean {
+    if (field.matches(':disabled, [readonly], [aria-disabled="true"]'))
+        return false;
+    const view = field.ownerDocument.defaultView;
+    for (let n: HTMLElement | null = field; n; n = n.parentElement) {
+        if (n.hidden || n.hasAttribute('inert')) return false;
+        const style = view?.getComputedStyle(n);
+        if (style?.display === 'none' || style?.visibility === 'hidden')
+            return false;
+        const parent = n.parentElement;
+        if (
+            parent instanceof HTMLDetailsElement &&
+            !parent.open &&
+            n.tagName !== 'SUMMARY'
+        )
+            return false;
+    }
+    return true;
 }

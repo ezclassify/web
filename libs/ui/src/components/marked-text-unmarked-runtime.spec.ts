@@ -1,3 +1,4 @@
+import { textOffsets } from '../text-offsets';
 /**
  * Unmarked text against the demo runtime's own engine.
  *
@@ -45,12 +46,25 @@ function draftScheme(
             description: 'Unmarked text under one part requirement.',
             scopes: [{ id: 'banner', label: 'Banner' }],
             default_scope: 'banner',
+            requirements: [
+                { id: 'level-required', all_of: ['level'] },
+                ...(options.tagRequiredWhenHigh
+                    ? [
+                          {
+                              id: 'high-tag',
+                              all_of: ['tag'],
+                              when: 'HIGH',
+                              applies_to: 'whole',
+                          },
+                      ]
+                    : []),
+            ],
             data: {
                 categories: [
                     {
                         id: 'level',
                         label: 'Level',
-                        required: true,
+
                         single: true,
                         rollup: 'max',
                         position: 0,
@@ -58,7 +72,7 @@ function draftScheme(
                     {
                         id: 'tag',
                         label: 'Tag',
-                        required: false,
+
                         single: false,
                         rollup: 'union',
                         position: 1,
@@ -103,16 +117,7 @@ function draftScheme(
                     },
                 ],
             },
-            whole: {
-                called: { singular: 'header' },
-                ...(options.tagRequiredWhenHigh
-                    ? {
-                          required_categories: [
-                              { categories: ['tag'], when: 'HIGH' },
-                          ],
-                      }
-                    : {}),
-            },
+            whole: { called: { singular: 'header' } },
             ...(requirement === 'none'
                 ? {}
                 : {
@@ -217,9 +222,13 @@ async function engineUnmarked(
     document?: { whole?: string },
 ): Promise<string[]> {
     const outcome = await client.scheme.scan(text, {
-        ...(document && { document }),
+        ...(document?.whole && {
+            document: { whole: { marking: document.whole } },
+        }),
     });
-    return outcome.unmarked.map((span) => text.slice(span.start, span.end));
+    return outcome.unmarked
+        .map(textOffsets(text))
+        .map((span) => text.slice(span.start, span.end));
 }
 
 const TEXT = 'First paragraph.\n\n[LOW] Second paragraph.\n\nThird paragraph.';

@@ -122,10 +122,11 @@ describe('branding-popover Favorites', () => {
         row.click();
         setStatusMarkFixes(wrap, [
             {
+                kind: 'rule',
                 action: 'add',
                 ruleId: 'new',
                 message: 'Added value',
-                add: [{ conceptId: 'HIGH', categoryId: 'level' }],
+                adds: [{ conceptId: 'HIGH', categoryId: 'level' }],
             },
         ]);
         setStatusMarkError(wrap, 'Updated report');
@@ -416,10 +417,11 @@ describe('branding-popover Favorites', () => {
         input.focus();
         setStatusMarkFixes(mark.parentElement!, [
             {
+                kind: 'rule',
                 action: 'add',
                 ruleId: 'rule',
                 message: 'Added value',
-                add: [{ conceptId: 'HIGH', categoryId: 'level' }],
+                adds: [{ conceptId: 'HIGH', categoryId: 'level' }],
             },
         ]);
         mark.dispatchEvent(new MouseEvent('mouseenter'));
@@ -462,10 +464,11 @@ describe('branding-popover Favorites', () => {
         const { mark, wrap } = mount();
         setStatusMarkFixes(wrap, [
             {
+                kind: 'rule',
                 action: 'add',
                 ruleId: 'rule',
                 message: 'Added value',
-                add: [{ conceptId: 'x', categoryId: 'level' }],
+                adds: [{ conceptId: 'x', categoryId: 'level' }],
             },
         ]);
         mark.click();

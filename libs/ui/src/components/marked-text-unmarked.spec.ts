@@ -11,7 +11,7 @@
  * in-process engine does, and one that answers with promises, as a remote
  * runtime does: a difference between the two is a defect.
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { schemeOnlyContext } from '../../test-fixtures/context-doubles';
 import {
     partRequirementEngine,
@@ -28,16 +28,18 @@ const FORM = `<form id="root">
 </form>`;
 
 let ui: EzClassifyUI | undefined;
+beforeEach(() => {
+    vi.useFakeTimers();
+});
 afterEach(() => {
     ui?.destroy();
     ui = undefined;
     document.body.innerHTML = '';
+    vi.useRealTimers();
 });
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-async function settle() {
-    for (let i = 0; i < 6; i++) await wait(20);
-}
+const wait = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+const settle = () => wait(120);
 
 /** Edit a field the way typing does, then wait out its scan debounce. */
 async function type(
@@ -94,34 +96,31 @@ for (const remote of [false, true]) {
     const engineKind = remote ? 'a remote runtime' : 'the in-process engine';
 
     describe(`marked text with no part marking, from ${engineKind}`, () => {
-        it('paints exactly the spans the scan returns under each part requirement', async () => {
-            const expected: Record<PartRequirementForm, string[]> = {
-                'none': [],
-                'optional': [],
-                'always': ['First paragraph.', 'Third paragraph.'],
-                // No whole yet, so nothing is required.
-                'whole-present': [],
-                // The second paragraph's marking is a part.
-                'part-present': ['First paragraph.', 'Third paragraph.'],
-                // The marking governs the third paragraph too.
-                'until-next': ['First paragraph.'],
-            };
-            for (const form of Object.keys(expected) as PartRequirementForm[]) {
+        const expected: Record<PartRequirementForm, string[]> = {
+            'none': [],
+            'optional': [],
+            'always': ['First paragraph.', 'Third paragraph.'],
+            // No whole yet, so nothing is required.
+            'whole-present': [],
+            // The second paragraph's marking is a part.
+            'part-present': ['First paragraph.', 'Third paragraph.'],
+            // The marking governs the third paragraph too.
+            'until-next': ['First paragraph.'],
+        };
+        it.each(Object.keys(expected) as PartRequirementForm[])(
+            'paints exactly the spans returned for %s',
+            async (form) => {
                 const { root, body, engine } = await mount(form, remote);
                 await type(body, TWO);
-                expect(painted(root), form).toEqual(expected[form]);
-                expect(body.validity.valid, form).toBe(
-                    expected[form].length === 0,
-                );
+                expect(painted(root)).toEqual(expected[form]);
+                expect(body.validity.valid).toBe(expected[form].length === 0);
                 // A field whose whole is empty and has no siblings marked
                 // sends no document.
                 expect(
                     documentsSent(engine).every((d) => d === undefined),
                 ).toBe(true);
-                ui!.destroy();
-                ui = undefined;
-            }
-        });
+            },
+        );
 
         it('says what is wrong in the scheme word for a part, offers the add-marking fix, and makes the field invalid', async () => {
             const { root, body, ui } = await mount('always', remote);
@@ -270,7 +269,7 @@ for (const remote of [false, true]) {
             await typeWhole(root, 'LOW');
             step('change the whole', before);
             expect(scansOf(engine, isBody).at(-1)!.args[1]).toMatchObject({
-                document: { whole: 'LOW' },
+                document: { whole: { marking: 'LOW' } },
             });
             expect(painted(root)).toEqual(['Body text.']);
 
@@ -286,7 +285,7 @@ for (const remote of [false, true]) {
             await type(title, '[HIGH] Title');
             step('mark the sibling', before);
             expect(scansOf(engine, isBody).at(-1)!.args[1]).toMatchObject({
-                document: { whole: 'LOW', parts: ['HIGH'] },
+                document: { whole: { marking: 'LOW' }, parts: ['HIGH'] },
             });
             before = scansOf(engine, isBody).length;
             await type(title, '[HIGH] Title, longer');

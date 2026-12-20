@@ -110,7 +110,7 @@ export interface TokenTree {
  * @param scheme - The resolved scheme that defines categories and concepts.
  * @param meta - Scheme metadata carrying the projected render-format layouts.
  * @param formatId - Render format to use; defaults to the scheme's
- *   `defaultRenderFormat`.
+ *   `defaultOutputFormat`.
  * @returns A tree of category groups, each holding its concept tokens in render
  *   order.
  */

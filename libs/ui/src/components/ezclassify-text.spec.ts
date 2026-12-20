@@ -35,7 +35,9 @@ function createMockEngine(): SchemeEngineAdapter {
         const errors: ValidationError[] = unknownIds.map(
             (id) =>
                 ({
-                    constraintId: 'unknown-concept',
+                    id: 'unknown-concept',
+                    kind: 'rule',
+                    ruleId: 'unknown-concept',
                     message: `unknown concept: ${id}`,
                 }) as ValidationError,
         );
@@ -81,7 +83,7 @@ function createMockEngine(): SchemeEngineAdapter {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 
     return {
@@ -90,7 +92,7 @@ function createMockEngine(): SchemeEngineAdapter {
             id: (scheme as any).id ?? 'test',
             version: (scheme as any).version ?? '1.0',
             name: scheme.name ?? 'Test',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: mockRenderFormats(scheme.formats ?? []),
             scopes: [],
         }),
@@ -244,7 +246,7 @@ describe('EzClassifyText (standalone)', () => {
 
         expect(engine.validate).toHaveBeenCalledWith('c1', {
             outputFormat: 'block/full',
-            surface: 'block',
+            scope: 'block',
         });
     });
 
@@ -456,7 +458,11 @@ describe('EzClassifyText (standalone)', () => {
             expect.any(Array),
             expect.any(String),
             expect.arrayContaining([
-                expect.objectContaining({ constraintId: 'unknown-concept' }),
+                expect.objectContaining({
+                    id: 'unknown-concept',
+                    kind: 'rule',
+                    ruleId: 'unknown-concept',
+                }),
             ]),
         );
     });
@@ -723,8 +729,15 @@ describe('EzClassifyText (declarative via EzClassifyUI)', () => {
             await flush();
             const calls = vi.mocked(engine.validate).mock.calls;
             const options = calls[calls.length - 1]?.[1] as
-                { context?: unknown } | undefined;
-            return options?.context;
+                { role?: string; document?: unknown } | undefined;
+            return options?.role
+                ? {
+                      role: options.role,
+                      ...(options.document
+                          ? { document: options.document }
+                          : {}),
+                  }
+                : undefined;
         }
 
         it('reads a host marked role="part" as a part', async () => {
@@ -897,7 +910,7 @@ describe('EzClassifyText (declarative via EzClassifyUI)', () => {
 it('omits outputFormat when the scheme has no default output', async () => {
     const engine = createMockEngine();
     const meta = engine.getSchemeMeta();
-    engine.getSchemeMeta = () => ({ ...meta, defaultRenderFormat: undefined });
+    engine.getSchemeMeta = () => ({ ...meta, defaultOutputFormat: undefined });
     const validate = vi.spyOn(engine, 'validate');
     const host = document.createElement('div');
     host.textContent = 'c1';

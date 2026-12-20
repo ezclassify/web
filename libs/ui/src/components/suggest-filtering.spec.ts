@@ -9,9 +9,12 @@
  * applyAllowableOptions() called by the store's facet subscription.
  * DecisionFlow requests its own options when the author enters a step.
  *
- * Uses the multi-scope fixture engine, which keeps school choices out of
- * suggestions until an audience level has been selected.
+ * The scheme requires an audience level. Selecting a school adds no further
+ * requirement. Selecting an answer key narrows the level to one choice.
  */
+
+/** A school's name, as the fixture spells the ones the tests look for. */
+const SCHOOL = /OAKWOOD|RIVERSIDE|LINCOLN/;
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { loadMultiScopeRegression } from '../../test-fixtures/load-multi-scope-regression';
@@ -19,6 +22,7 @@ import { SingleSelect } from './single-select';
 import { CategorySelector } from './category-selector';
 import { CategoryChecklist } from './category-checklist';
 import { DecisionFlow } from './decision-flow';
+import { optionHintOf } from './option-hint';
 import { schemeOnlyContext } from '../../test-fixtures/context-doubles';
 
 const toCtx = (eng: unknown) => schemeOnlyContext(eng as never);
@@ -29,15 +33,6 @@ import {
 } from '../store/ezclassify-store';
 import type { RemoteContextSchemeEngineAdapter } from '@ezclassify/types';
 import { demoRuntimeSettled } from '../../../../test-support/demo-runtime';
-
-/**
- * Flush enough microtasks for the store's refreshFacets chain to settle.
- * publishAssertions awaits render + process (~2 ticks), then commit fires
- * refreshFacets (await suggest, ~1 tick). Four rounds covers all paths.
- */
-async function flushFacets(): Promise<void> {
-    await demoRuntimeSettled();
-}
 
 describe('store-driven suggest filtering (facet subscription)', () => {
     let engine: RemoteContextSchemeEngineAdapter;
@@ -74,7 +69,7 @@ describe('store-driven suggest filtering (facet subscription)', () => {
     }
 
     describe('SingleSelect (from_school)', () => {
-        it('hides school choices when no level is selected', async () => {
+        it('offers school choices before a level is chosen', async () => {
             const component = new SingleSelect();
             await component.init(container, toCtx(engine), {
                 categoryId: 'from_school',
@@ -90,19 +85,16 @@ describe('store-driven suggest filtering (facet subscription)', () => {
             );
 
             await store.publishAssertions('doc', noLevelAssertions());
-            await flushFacets();
+            await demoRuntimeSettled();
 
-            const cardLabels = Array.from(
-                container.querySelectorAll('.select-card .select-card-label'),
-            ).map((el) => el.textContent);
-            expect(
-                cardLabels.some(
-                    (l) =>
-                        l?.includes('OAKWOOD') ||
-                        l?.includes('RIVERSIDE') ||
-                        l?.includes('LINCOLN'),
+            const schools = Array.from(
+                container.querySelectorAll('.select-card'),
+            ).filter((card) =>
+                SCHOOL.test(
+                    card.querySelector('.select-card-label')?.textContent ?? '',
                 ),
-            ).toBe(false);
+            );
+            expect(schools.length).toBeGreaterThan(0);
 
             unsub();
         });
@@ -123,13 +115,13 @@ describe('store-driven suggest filtering (facet subscription)', () => {
             );
 
             await store.publishAssertions('doc', noLevelAssertions());
-            await flushFacets();
+            await demoRuntimeSettled();
 
             await store.publishAssertions(
                 'doc',
                 stateAssessmentStaffAssertions(),
             );
-            await flushFacets();
+            await demoRuntimeSettled();
 
             const cardLabels = Array.from(
                 container.querySelectorAll('.select-card .select-card-label'),
@@ -148,7 +140,7 @@ describe('store-driven suggest filtering (facet subscription)', () => {
     });
 
     describe('CategorySelector (from_school)', () => {
-        it('hides school choices when no level is selected', async () => {
+        it('offers school choices before a level is chosen', async () => {
             const component = new CategorySelector();
             await component.init(container, toCtx(engine), {
                 categoryId: 'from_school',
@@ -163,19 +155,18 @@ describe('store-driven suggest filtering (facet subscription)', () => {
             );
 
             await store.publishAssertions('doc', noLevelAssertions());
-            await flushFacets();
+            await demoRuntimeSettled();
 
-            const btnLabels = Array.from(
-                container.querySelectorAll('.category-selector-btn span'),
-            ).map((el) => el.textContent);
-            expect(
-                btnLabels.some(
-                    (l) =>
-                        l?.includes('OAKWOOD') ||
-                        l?.includes('RIVERSIDE') ||
-                        l?.includes('LINCOLN'),
+            const schools = Array.from(
+                container.querySelectorAll<HTMLElement>(
+                    '.category-selector-btn',
                 ),
-            ).toBe(false);
+            ).filter((button) =>
+                SCHOOL.test(button.firstElementChild?.textContent ?? ''),
+            );
+            expect(schools.length).toBeGreaterThan(0);
+            for (const button of schools)
+                expect(button.getAttribute('aria-disabled')).toBeNull();
 
             unsub();
         });
@@ -198,7 +189,7 @@ describe('store-driven suggest filtering (facet subscription)', () => {
                 'doc',
                 stateAssessmentStaffAssertions(),
             );
-            await flushFacets();
+            await demoRuntimeSettled();
 
             const btnLabels = Array.from(
                 container.querySelectorAll('.category-selector-btn span'),
@@ -217,7 +208,7 @@ describe('store-driven suggest filtering (facet subscription)', () => {
     });
 
     describe('CategoryChecklist (from_school)', () => {
-        it('hides school choices when no level is selected', async () => {
+        it('offers school choices before a level is chosen', async () => {
             const component = new CategoryChecklist();
             await component.init(container, toCtx(engine), {
                 categoryId: 'from_school',
@@ -232,19 +223,17 @@ describe('store-driven suggest filtering (facet subscription)', () => {
             );
 
             await store.publishAssertions('doc', noLevelAssertions());
-            await flushFacets();
+            await demoRuntimeSettled();
 
-            const labels = Array.from(
-                container.querySelectorAll('.category-checklist-label'),
-            ).map((el) => el.textContent);
-            expect(
-                labels.some(
-                    (l) =>
-                        l?.includes('OAKWOOD') ||
-                        l?.includes('RIVERSIDE') ||
-                        l?.includes('LINCOLN'),
+            const schools = Array.from(
+                container.querySelectorAll('.category-checklist-item'),
+            ).filter((item) =>
+                SCHOOL.test(
+                    item.querySelector('.category-checklist-label')
+                        ?.textContent ?? '',
                 ),
-            ).toBe(false);
+            );
+            expect(schools.length).toBeGreaterThan(0);
 
             unsub();
         });
@@ -267,7 +256,7 @@ describe('store-driven suggest filtering (facet subscription)', () => {
                 'doc',
                 stateAssessmentStaffAssertions(),
             );
-            await flushFacets();
+            await demoRuntimeSettled();
 
             const labels = Array.from(
                 container.querySelectorAll('.category-checklist-label'),
@@ -315,7 +304,7 @@ describe('store-driven suggest filtering (facet subscription)', () => {
                     source: 'user' as const,
                 },
             ]);
-            await flushFacets();
+            await demoRuntimeSettled();
 
             expect(lastState).not.toBeNull();
             const optionIds =
@@ -343,7 +332,7 @@ describe('store-driven suggest filtering (facet subscription)', () => {
                     source: 'user' as const,
                 },
             ]);
-            await flushFacets();
+            await demoRuntimeSettled();
 
             expect(lastState).not.toBeNull();
             const optionIds =
@@ -356,10 +345,10 @@ describe('store-driven suggest filtering (facet subscription)', () => {
             unsub();
         });
 
-        it('cross-category gating preserved: from_school hidden without a level', async () => {
-            // Verifies the per-category exclusion does NOT break cross-category gating.
-            // from_school suggest excludes from_school assertions from context,
-            // and still respects the missing level prerequisite.
+        it('cross-category requirement hides nothing: from_school offered without a level', async () => {
+            // The per-category exclusion keeps what another category owes:
+            // from_school is asked without its own facts, and each school
+            // still says it would need a level.
             let sectionState: FacetState | null = null;
             const unsub = store.subscribeFacet(
                 'doc',
@@ -370,25 +359,20 @@ describe('store-driven suggest filtering (facet subscription)', () => {
             );
 
             await store.publishAssertions('doc', noLevelAssertions());
-            await flushFacets();
+            await demoRuntimeSettled();
 
             expect(sectionState).not.toBeNull();
-            const optionIds =
-                sectionState!.allowableOptions?.map((s) => s.conceptId) ?? [];
-            expect(
-                optionIds.some((id) =>
-                    ['OAKWOOD', 'HILLTOP', 'LINCOLN', 'OUR_SCHOOL'].includes(
-                        id,
-                    ),
-                ),
-            ).toBe(false);
+            const schools = (sectionState!.allowableOptions ?? []).filter((s) =>
+                ['OAKWOOD', 'HILLTOP', 'LINCOLN'].includes(s.conceptId),
+            );
+            expect(schools.length).toBeGreaterThan(0);
+            for (const school of schools) expect(school.gated).toBeUndefined();
 
             unsub();
         });
     });
 
-    // DecisionFlow requests its own options when the author enters a step.
-    describe('DecisionFlow (from_school step): self-suggest path', () => {
+    describe('DecisionFlow school and artifact choices', () => {
         /**
          * Whether the school step offers a school: an option that can be
          * chosen, read by its name, not one shown only as unavailable.
@@ -398,38 +382,60 @@ describe('store-driven suggest filtering (facet subscription)', () => {
                 container.querySelectorAll(
                     '.ez-decision-flow__option:not([aria-disabled="true"])',
                 ),
-            ).some((el) =>
-                /OAKWOOD|RIVERSIDE|LINCOLN/.test(
-                    el.textContent?.toUpperCase() ?? '',
-                ),
-            );
+            ).some((el) => SCHOOL.test(el.textContent?.toUpperCase() ?? ''));
 
-        it('hides school choices on the school step without a level', async () => {
+        it('offers schools without repeating the existing level requirement', async () => {
             const component = new DecisionFlow();
             await component.init(container, toCtx(engine), {
                 categoryOrder: ['from_school'],
-            } as any);
+            });
             component.setAssertions(noLevelAssertions());
             container
                 .querySelector<HTMLButtonElement>('.ez-decision-flow__option')
                 ?.focus();
             await demoRuntimeSettled();
 
-            expect(offersSchool()).toBe(false);
+            expect(offersSchool()).toBe(true);
+            const notes = Array.from(
+                container.querySelectorAll('.ez-decision-flow__option'),
+            )
+                .filter((el) =>
+                    SCHOOL.test(el.textContent?.toUpperCase() ?? ''),
+                )
+                .map((el) => optionHintOf(el));
+            expect(notes.length).toBeGreaterThan(0);
+            for (const note of notes) expect(note).toBeUndefined();
+            component.destroy();
+        });
+
+        it('names the level a choice would specifically need', async () => {
+            const component = new DecisionFlow();
+            await component.init(container, toCtx(engine), {
+                categoryOrder: ['artifact'],
+            });
+            component.setAssertions([]);
+            await demoRuntimeSettled();
+            const key = container.querySelector<HTMLElement>(
+                '.ez-decision-flow__option[data-concept-id="ANSWER_KEY"]',
+            )!;
+            expect(optionHintOf(key)).toBe('Also needs STATE ASSESSMENT STAFF');
+            expect(key.getAttribute('aria-disabled')).not.toBe('true');
+            component.destroy();
         });
 
         it('shows school choices on the school step after level becomes STATE_ASSESSMENT_STAFF', async () => {
             const component = new DecisionFlow();
             await component.init(container, toCtx(engine), {
                 categoryOrder: ['from_school'],
-            } as any);
+            });
             component.setAssertions(stateAssessmentStaffAssertions());
             container
                 .querySelector<HTMLButtonElement>('.ez-decision-flow__option')
                 ?.focus();
-            await new Promise((resolve) => setTimeout(resolve, 0));
+            await demoRuntimeSettled();
 
             expect(offersSchool()).toBe(true);
+            component.destroy();
         });
     });
 });

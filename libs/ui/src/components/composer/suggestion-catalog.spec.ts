@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Assertion, Suggestion } from '@ezclassify/types';
+import type { Assertion, ConceptSuggestion } from '@ezclassify/types';
 import { SuggestionCatalog } from './suggestion-catalog';
 
 const row = (conceptId: string, categoryId = 'level') =>
-    ({ conceptId, categoryId }) as Suggestion;
+    ({ conceptId, categoryId }) as ConceptSuggestion;
 const fact = (conceptId: string, value?: string) =>
     ({ conceptId, categoryId: 'level', value }) as Assertion;
 const deferred = <T>() => {
@@ -29,7 +29,7 @@ describe('SuggestionCatalog', () => {
     });
 
     it('waits for a shared live-context request on repeated interactions', async () => {
-        const pending = deferred<Suggestion[]>();
+        const pending = deferred<ConceptSuggestion[]>();
         const suggestions = vi.fn(() => pending.promise);
         const catalog = new SuggestionCatalog(suggestions, vi.fn());
         const first = catalog.refresh([fact('a')]);
@@ -55,6 +55,30 @@ describe('SuggestionCatalog', () => {
         await catalog.load();
         await catalog.refresh([fact('a')]);
         expect(catalog.rows()).toEqual([row('a'), row('a', 'owner'), row('b')]);
+    });
+
+    it('takes what the live answer says of a row the base catalog also holds', async () => {
+        const needs = (requires?: string[]) => ({
+            ...row('a'),
+            ...(requires
+                ? {
+                      requires: requires.map((conceptId) => ({
+                          conceptId,
+                          display: conceptId,
+                      })),
+                  }
+                : {}),
+        });
+        const catalog = new SuggestionCatalog(
+            async (live) => (live ? [needs()] : [needs(['l', 'h']), row('b')]),
+            vi.fn(),
+        );
+        await catalog.load();
+        expect(catalog.rows()).toEqual([needs(['l', 'h']), row('b')]);
+        await catalog.refresh([fact('h')]);
+        expect(catalog.rows()).toEqual([needs(), row('b')]);
+        await catalog.refresh([]);
+        expect(catalog.rows()).toEqual([needs(['l', 'h']), row('b')]);
     });
 
     it('uses an incoming hierarchy as returned, including its root rows', async () => {
@@ -96,7 +120,7 @@ describe('SuggestionCatalog', () => {
     });
 
     it('keeps the newest live value when engine responses arrive out of order', async () => {
-        const old = deferred<Suggestion[]>();
+        const old = deferred<ConceptSuggestion[]>();
         const catalog = new SuggestionCatalog(
             async (live) =>
                 live?.[0].value === 'old' ? old.promise : [row('new')],
@@ -111,7 +135,7 @@ describe('SuggestionCatalog', () => {
 
     it('ignores a base response after context invalidation or teardown', async () => {
         for (const finish of ['invalidate', 'dispose'] as const) {
-            const pending = deferred<Suggestion[]>();
+            const pending = deferred<ConceptSuggestion[]>();
             const changed = vi.fn();
             const catalog = new SuggestionCatalog(
                 () => pending.promise,
@@ -127,7 +151,7 @@ describe('SuggestionCatalog', () => {
     });
 
     it('does not wait for an obsolete live request after invalidation', async () => {
-        const pending = deferred<Suggestion[]>();
+        const pending = deferred<ConceptSuggestion[]>();
         const catalog = new SuggestionCatalog(() => pending.promise, vi.fn());
         const old = catalog.refresh([fact('old')]);
         catalog.invalidate();

@@ -3,11 +3,11 @@ import { openFieldTools } from '../../test-fixtures/marking-tools';
  * A field bound to a whole judges it against the parts that name it.
  *
  * The runtime hands a whole field its parts' current markings, and the field
- * sends them as `parts` on every engine process call, so the errors and fix
- * paths shown under it already account for the parts. A part changing makes the
- * field read its value again. A whole whose part fields are all blank is a
- * document with no parts yet and sends `parts: []`; a whole that no field names
- * as its whole sends no `parts` key at all.
+ * sends them as `document.parts` on every engine process call, so the errors
+ * and fix paths shown under it already account for the parts. A part changing
+ * makes the field read its value again. A whole whose part fields are all blank
+ * is a document with no parts yet and sends `parts: []`; a whole that no field
+ * names as its whole sends no `parts` key at all.
  */
 import { asContext } from '../../test-fixtures/as-context';
 import {
@@ -75,8 +75,8 @@ function partsSent(): Array<string[] | undefined> {
     return process.mock.calls.map((args) => {
         const options = args.find(
             (a) => typeof a === 'object' && a !== null && !Array.isArray(a),
-        ) as { parts?: string[] } | undefined;
-        return options && 'parts' in options ? options.parts : undefined;
+        ) as { document?: { parts?: string[] } } | undefined;
+        return options?.document?.parts;
     });
 }
 

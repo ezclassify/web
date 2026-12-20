@@ -308,7 +308,7 @@ describe('a translated view', () => {
     async function translating() {
         const context = await reference();
         const translate = vi.fn(
-            async (input: { crosswalkId: string; marking: unknown }) => ({
+            async (input: { crosswalkId: string; assertions: unknown }) => ({
                 resolution: {
                     contextId: 'ref',
                     resolvedVersion: '1.0.0',
@@ -361,10 +361,10 @@ describe('a translated view', () => {
             .toBe('TRANSLATED');
         const last = translate.mock.calls.at(-1)![0] as {
             crosswalkId: string;
-            marking: Array<{ conceptId: string }>;
+            assertions: Array<{ conceptId: string }>;
         };
         expect(last.crosswalkId).toBe('ref-to-label');
-        expect(last.marking.map((a) => a.conceptId)).toContain('HIGH');
+        expect(last.assertions.map((a) => a.conceptId)).toContain('HIGH');
         // The page output is written by its own rollup notification, which
         // can land after the translated view paints.
         await expect.poll(() => output('page').value).toBe('HIGH');

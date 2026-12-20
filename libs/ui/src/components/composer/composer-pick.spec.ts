@@ -72,7 +72,7 @@ async function createContext() {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -80,7 +80,7 @@ async function createContext() {
                                 {
                                     id: 'control',
                                     label: 'Control system',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     position: 2,
@@ -88,7 +88,7 @@ async function createContext() {
                                 {
                                     id: 'dissem',
                                     label: 'Dissemination',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     position: 3,
@@ -96,7 +96,7 @@ async function createContext() {
                                 {
                                     id: 'rel',
                                     label: 'Releasable To',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'intersection',
                                     position: 4,
@@ -104,7 +104,7 @@ async function createContext() {
                                 {
                                     id: 'disp',
                                     label: 'Display Only To',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'intersection',
                                     position: 5,

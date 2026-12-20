@@ -54,8 +54,8 @@ class TestReadOnlyComponent extends ReadOnlyComponentBase {
     exposeInjectComponentStyles(css: string): void {
         this.injectComponentStyles(css);
     }
-    exposeGetProcessingContext() {
-        return this.getProcessingContext();
+    exposeGetMarkingPlacement() {
+        return this.getMarkingPlacement();
     }
 }
 
@@ -113,7 +113,7 @@ function createMockProfile(): SchemePublicView {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
@@ -127,7 +127,7 @@ function createMockEngine(
             id: (p as any).id ?? 'test',
             version: (p as any).version ?? '1.0',
             name: p.name ?? 'Test',
-            defaultRenderFormat: (p as any).defaultRenderFormat ?? 'default',
+            defaultOutputFormat: (p as any).defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(p.formats ?? []),
             scopes: (p as any).scopes ?? [],
         }),
@@ -237,7 +237,7 @@ describe('ReadOnlyComponentBase', () => {
         });
         expect(engine.validate).toHaveBeenCalledWith(
             'c1',
-            expect.objectContaining({ surface: 'alternate' }),
+            expect.objectContaining({ scope: 'alternate' }),
         );
     });
 
@@ -347,7 +347,9 @@ describe('ReadOnlyComponentBase', () => {
         await component.init(container, toCtx(engine));
         const errors: ValidationError[] = [
             {
-                constraintId: 'req1',
+                id: 'req1',
+                kind: 'rule',
+                ruleId: 'req1',
                 message: 'Required field missing',
             } as ValidationError,
         ];
@@ -363,7 +365,12 @@ describe('ReadOnlyComponentBase', () => {
     it('updateValidationErrors hides error element when errors are empty', async () => {
         await component.init(container, toCtx(engine));
         component.updateValidationErrors([
-            { constraintId: 'req1', message: 'Error' } as ValidationError,
+            {
+                id: 'req1',
+                kind: 'rule',
+                ruleId: 'req1',
+                message: 'Error',
+            } as ValidationError,
         ]);
         component.updateValidationErrors([]);
         expect(container.hasAttribute('data-ezclassify-invalid')).toBe(false);
@@ -373,7 +380,8 @@ describe('ReadOnlyComponentBase', () => {
         await component.init(container, toCtx(engine));
         const errors: ValidationError[] = [
             {
-                constraintId: '_unmatched',
+                id: 'unmatched-token',
+                kind: 'unmatched-token',
                 message: 'Parse issue',
             },
         ];
@@ -469,16 +477,19 @@ describe('ReadOnlyComponentBase', () => {
         expect(input.value).toBe('c1');
     });
 
-    it('resolveContext returns undefined when not set', async () => {
+    it('reads a standalone marking without a placement resolver', async () => {
         await component.init(container, toCtx(engine));
-        expect(component.exposeGetProcessingContext()).toBeUndefined();
+        expect(component.exposeGetMarkingPlacement()).toBeUndefined();
     });
 
-    it('resolveContext returns value from resolveContext option', async () => {
-        const ctx = { whole: 'test' };
+    it('uses the role and document supplied by the host', async () => {
+        const placement = {
+            role: 'part' as const,
+            document: { whole: { marking: 'test' } },
+        };
         await component.init(container, toCtx(engine), {
-            resolveContext: () => ctx as any,
+            resolveMarkingPlacement: () => placement,
         });
-        expect(component.exposeGetProcessingContext()).toBe(ctx);
+        expect(component.exposeGetMarkingPlacement()).toBe(placement);
     });
 });
