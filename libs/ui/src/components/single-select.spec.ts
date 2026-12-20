@@ -9,12 +9,18 @@ import type {
     LocalContextSchemeEngineAdapter,
     SchemeEngineAdapter,
     ConceptSuggestion,
+    Fix,
 } from '@ezclassify/types';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SingleSelect } from './single-select';
-import { VanillaEzClassifyStore } from '../store/ezclassify-store';
+import { setMarkingTarget } from './marking-target';
+import { mockAssertion } from '../engine-result-mock';
+import {
+    type EzClassifyState,
+    VanillaEzClassifyStore,
+} from '../store/ezclassify-store';
 import {
     connectDemoContext,
     demoRuntimeSettled,
@@ -274,6 +280,103 @@ describe('SingleSelect', () => {
         engine = await makeEngine();
         component = new SingleSelect();
     });
+    it.each([
+        'before click',
+        'before apply',
+        'unavailable at click',
+        'changed value',
+        'changed error',
+        'changed fix',
+        'withdrawn fix',
+    ])(
+        'checks the whole marking on the first facet fix click (%s)',
+        async (refresh) => {
+            const level = { categoryId: 'level', conceptId: 'level-1' };
+            const name = {
+                categoryId: 'name',
+                conceptId: 'author',
+                value: 'A. Rivera',
+            };
+            let state: EzClassifyState = {
+                rendered: 'L1',
+                renders: {},
+                valid: false,
+                assertions: [mockAssertion(level), mockAssertion(name)],
+                errors: [
+                    {
+                        id: 'e1',
+                        kind: 'rule',
+                        ruleId: 'restricted',
+                        message: 'Choose another level.',
+                    },
+                ],
+                proposedFixes: [
+                    {
+                        message: 'Replace L1 with L2.',
+                        rendered: 'L2',
+                        resolves: ['e1'],
+                        keeps: [name],
+                        removes: [level],
+                        adds: [{ ...level, conceptId: 'level-2' }],
+                    },
+                ],
+            };
+            const applyFix = vi.fn<(fix: Fix, signal: AbortSignal) => void>();
+            setMarkingTarget(component, {
+                schemeId: 'test-select',
+                scheme: engine.getScheme(),
+                formatId: 'default',
+                getCurrent: () => state,
+                read: (rendered) => ({ rendered }),
+                applyPreset: () => ({ rendered: '' }),
+                onApply: vi.fn(),
+                applyFix,
+            });
+            await component.init(container, toCtx(freeTextAdapter()), {
+                facetOf: 'whole',
+                categoryId: 'level',
+                resolveFacetJudgment: () => state,
+            });
+            try {
+                component.refreshFacetRefusal();
+                const mark =
+                    container.querySelector<HTMLElement>('.ez-status-mark')!;
+                mark.click();
+                const panel = document.getElementById(
+                    mark.getAttribute('aria-describedby')!,
+                )!;
+                const button = panel.querySelector<HTMLButtonElement>(
+                    '.ez-validation-errors__fix',
+                )!;
+                expect(button.textContent).toBe('Replace L1 with L2');
+                // The store has committed, but this control still shows the previous report.
+                const next = structuredClone(state);
+                if (refresh === 'before click') state = next;
+                if (refresh === 'unavailable at click')
+                    state = { ...state, proposedFixes: [] };
+                button.click();
+                state = next;
+                if (refresh === 'changed value')
+                    state.assertions[1]!.value = 'B. Chen';
+                if (refresh === 'changed error')
+                    state.errors[0]!.ruleId = 'other';
+                if (refresh === 'changed fix')
+                    state.proposedFixes![0]!.keeps = [];
+                if (refresh === 'withdrawn fix') state.proposedFixes = [];
+                await Promise.resolve();
+                if (refresh === 'before click' || refresh === 'before apply') {
+                    expect(applyFix).toHaveBeenCalledOnce();
+                    expect(applyFix.mock.calls[0]![0]).toBe(
+                        state.proposedFixes![0],
+                    );
+                } else {
+                    expect(applyFix).not.toHaveBeenCalled();
+                }
+            } finally {
+                component.destroy();
+            }
+        },
+    );
     it('lets a native select author a Runtime-inferred value without changing the rendered marking', async () => {
         await component.init(container, toCtx(engine));
         component.applyStoreState({
