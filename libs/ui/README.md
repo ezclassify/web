@@ -812,6 +812,11 @@ would write and the concepts it would keep, add, or remove. The action uses
 the engine's own message, and alternatives with the same rendered marking
 appear once. Activating a fix submits its marking to the engine for judgment.
 
+An error about something another control writes links there, such as "Go to
+Classified By": a guided flow moves to that step, and a form of fields focuses
+the field that writes it. An error the control showing it can answer itself
+has no link.
+
 **Auto-fixes** lists changes the engine already applied. The branding button
 counts unresolved errors plus unseen automatic changes. Viewing Auto-fixes
 acknowledges those changes. Unresolved errors stay in the count until the

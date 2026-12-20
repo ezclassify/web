@@ -440,6 +440,7 @@ export function setStatusMarkFindings(
                 report.warnings,
                 !!apply,
                 report.fixes.map(({ fix, label }) => [fix.rendered, label]),
+                report.links?.map((link) => link?.label),
             ]),
         );
     const changed = display(markFindings.get(mark) ?? []) !== display(findings);
@@ -1418,6 +1419,19 @@ function attentionContent(mark: HTMLElement): HTMLElement {
             showRuleNames: true,
         });
         list.element.removeAttribute('aria-live');
+        // A link to another control closes the tools first, so the control
+        // it leads to takes focus.
+        list.element.addEventListener(
+            'click',
+            (event) => {
+                if (
+                    event.target instanceof Element &&
+                    event.target.closest('.ez-validation-errors__go')
+                )
+                    dismissStatusMarkPopover(mark);
+            },
+            true,
+        );
         list.update(
             finding.report,
             finding.apply

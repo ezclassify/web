@@ -13,6 +13,10 @@
  * one write. This module never works out a remedy of its own, so a field shows
  * a button exactly when the engine proposed one.
  *
+ * An error about a category that another control writes, such as a step of a
+ * guided flow or another field of the same form, also carries a link to that
+ * control, which the owner supplies (see {@link withErrorLinks}).
+ *
  * The engine's warnings for the value follow the errors. A warning is something
  * the author should know that does not make the marking wrong, such as a part
  * that could not be compared with its whole, so it reads in the warning color,
@@ -38,6 +42,19 @@ export interface RuleErrorFix {
     readonly label: string;
 }
 
+/** A way to the control that writes what an error is about. */
+export interface FindingLink {
+    /** The button's words, such as "Go to Classified By". */
+    readonly label: string;
+    /** Bring the author to the control. */
+    readonly go: () => void;
+    /**
+     * The category the control writes, so an owner that already links to it on
+     * the same line can leave this link out.
+     */
+    readonly to?: string;
+}
+
 /**
  * What a field shows for its value: the engine errors, the warnings, then the
  * fix paths.
@@ -49,6 +66,12 @@ export interface RuleErrorReport {
     readonly errors?: readonly ValidationError[];
     /** Each distinct way to a valid marking. */
     readonly fixes: readonly RuleErrorFix[];
+    /**
+     * The link each message carries, index for index with `messages`: the
+     * control that writes what it is about, when not this one. Absent when
+     * there is none.
+     */
+    readonly links?: readonly (FindingLink | undefined)[];
     /** One message per engine warning, in the engine's order. */
     readonly warnings: readonly string[];
 }
@@ -112,6 +135,70 @@ export function ruleErrorsFrom(
         fixes,
         warnings: warned,
     };
+}
+
+/** A concept the scheme declares, as far as relating findings needs it. */
+interface ConceptCategories {
+    readonly id: string;
+    readonly categories: readonly string[];
+}
+
+/**
+ * The categories an error is about: the one it names, or failing that the
+ * categories of the concepts it names.
+ */
+export function errorCategories(
+    error: ValidationError,
+    concepts: readonly ConceptCategories[],
+): string[] {
+    if (error.categoryId) return [error.categoryId];
+    const named = new Set(error.affectedConcepts ?? []);
+    return [
+        ...new Set(
+            concepts
+                .filter((concept) => named.has(concept.id))
+                .flatMap((concept) => concept.categories),
+        ),
+    ];
+}
+
+/**
+ * Give each error whose category another control writes a link to that control.
+ * The report's fixes are unchanged.
+ *
+ * @param link - The control that writes a category, when not this one
+ */
+export function withErrorLinks(
+    report: RuleErrorReport,
+    concepts: readonly ConceptCategories[],
+    link: (categoryId: string) => FindingLink | undefined,
+): RuleErrorReport {
+    const errors = report.errors ?? [];
+    if (errors.length === 0) return report;
+    const links = report.messages.map((message, index) => {
+        const error = errors[index];
+        if (!error || error.message !== message) return undefined;
+        return errorCategories(error, concepts)
+            .map(link)
+            .find((found) => found !== undefined);
+    });
+    return links.some(Boolean) ? { ...report, links } : report;
+}
+
+/** A link as a quiet button beside its error. */
+export function buildFindingLink(
+    doc: Document,
+    { label, go }: FindingLink,
+): HTMLButtonElement {
+    const button = doc.createElement('button');
+    button.type = 'button';
+    button.className = 'ez-validation-errors__go';
+    button.textContent = label;
+    button.addEventListener('click', (event) => {
+        event.preventDefault();
+        go();
+    });
+    return button;
 }
 
 /**
@@ -337,6 +424,7 @@ export class RuleErrorList {
             // The marking each button writes, not only its words: two
             // results can word the same change over different values.
             report.fixes.map((f) => [f.label, f.fix.rendered]),
+            report.links?.map((link) => link?.label),
         ]);
         const showFixes =
             onApply !== null &&
@@ -358,6 +446,7 @@ export class RuleErrorList {
             text: string,
             warning: boolean,
             ruleId?: string,
+            link?: FindingLink,
         ): HTMLElement => {
             const item = doc.createElement('div');
             item.className = warning
@@ -369,16 +458,27 @@ export class RuleErrorList {
             item.appendChild(message);
             const rule = ruleAttribution(doc, ruleId);
             if (rule) item.appendChild(rule);
+            if (link) {
+                const actions = doc.createElement('div');
+                actions.className = 'ez-validation-errors__actions';
+                actions.appendChild(buildFindingLink(doc, link));
+                item.appendChild(actions);
+            }
             return item;
         };
         const rules = this.options?.showRuleNames
             ? [...(report.errors ?? [])]
             : [];
         const children: HTMLElement[] = [
-            ...report.messages.map((text) => {
+            ...report.messages.map((text, index) => {
                 const i = rules.findIndex((error) => error.message === text);
                 const rule = i < 0 ? undefined : rules.splice(i, 1)[0];
-                return row(text, false, rule?.constraintId);
+                return row(
+                    text,
+                    false,
+                    rule?.constraintId,
+                    report.links?.[index],
+                );
             }),
             ...report.warnings.map((text) => row(text, true)),
         ];

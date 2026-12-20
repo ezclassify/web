@@ -3099,6 +3099,71 @@ describe('DecisionFlow: compact layout', () => {
         ).toBeNull();
     });
 
+    it('leads an error to its own step while the author is on another, over any other control of the page', async () => {
+        const elsewhere = vi.fn();
+        await flow.init(container, toCtx(createMockEngine()), {
+            // Another control of the page writes the same category.
+            linkCategory: () => ({ label: 'Go elsewhere', go: elsewhere }),
+        });
+        await enterFlow(container);
+        expect(title()).toBe('1 of 2 · Scope');
+        flow.updateValidationErrors([
+            {
+                constraintId: 'needs-impact',
+                categoryId: 'impact',
+                message: 'Impact is required.',
+            },
+        ]);
+        // The step the author has not reached yet is not wrong yet on the
+        // line; the tools list it, and lead there.
+        const go = [
+            ...(openFieldTools(container)?.querySelectorAll<HTMLButtonElement>(
+                '.ez-validation-errors__go',
+            ) ?? []),
+        ];
+        expect(go.map((button) => button.textContent)).toEqual([
+            'Go to Impact',
+        ]);
+        go[0].click();
+        await settle();
+        expect(title()).toBe('2 of 2 · Impact');
+        expect(elsewhere).not.toHaveBeenCalled();
+    });
+
+    it('leads an error about a category it does not write to the control the page names, and says only what is wrong when none does', async () => {
+        const elsewhere = vi.fn();
+        let named = true;
+        await flow.init(container, toCtx(createMockEngine()), {
+            linkCategory: () =>
+                named ? { label: 'Go to Signer', go: elsewhere } : undefined,
+        });
+        const error = {
+            constraintId: 'needs-signer',
+            categoryId: 'signer',
+            message: 'Signer is required.',
+        };
+        flow.updateValidationErrors([error]);
+        const go = () => [
+            ...container.querySelectorAll<HTMLButtonElement>(
+                '.ez-validation-errors__go',
+            ),
+        ];
+        expect(go().map((button) => button.textContent)).toEqual([
+            'Go to Signer',
+        ]);
+        go()[0].click();
+        expect(elsewhere).toHaveBeenCalledOnce();
+
+        named = false;
+        flow.updateValidationErrors([
+            { ...error, message: 'Signer is still required.' },
+        ]);
+        expect(
+            container.querySelector('.ez-decision-flow__problem')?.textContent,
+        ).toBe('Signer is still required.');
+        expect(go()).toEqual([]);
+    });
+
     it('keeps optional steps optional when the whole does not cover a part', async () => {
         await flow.init(container, toCtx(createMockEngine()));
         const message = 'The whole does not cover a value carried by a part.';
@@ -3114,13 +3179,21 @@ describe('DecisionFlow: compact layout', () => {
         expect(
             container.querySelector('.ez-decision-flow__missing'),
         ).toBeNull();
+        const problem = () =>
+            container.querySelector('.ez-decision-flow__problem');
         expect(
-            container.querySelector('.ez-decision-flow__problem')?.textContent,
+            problem()?.querySelector('.ez-decision-flow__problem-text')
+                ?.textContent,
         ).toBe(message);
+        // The way to cover it is the step it names.
+        expect(
+            problem()?.querySelector('.ez-validation-errors__go')?.textContent,
+        ).toBe('Go to Impact');
 
         await enterFlow(container);
         expect(
-            container.querySelector('.ez-decision-flow__problem')?.textContent,
+            problem()?.querySelector('.ez-decision-flow__problem-text')
+                ?.textContent,
         ).toBe(message);
     });
 

@@ -52,6 +52,8 @@ import {
     placeUnderField,
     readFailureReport,
     ruleErrorsFrom,
+    withErrorLinks,
+    type FindingLink,
     type RuleErrorReport,
 } from './rule-errors';
 import {
@@ -490,6 +492,13 @@ export interface ComponentOptions {
      * them shows (see `writesCategory`).
      */
     shownElsewhere?: (categoryId: string) => boolean;
+    /**
+     * The control that writes a category, when another control of the page
+     * does. An error about that category carries a link that brings the author
+     * there. Set by the runtime for a field of a whole whose other categories
+     * other fields write.
+     */
+    linkCategory?: (categoryId: string) => FindingLink | undefined;
     /**
      * The scope this field's calls state when it lists none. Set by the runtime
      * for the field that writes a whole's default scope: while another field
@@ -1437,7 +1446,25 @@ export abstract class ReadOnlyComponentBase
         };
     }
 
+    /**
+     * The control that writes a category, when this one does not: a link beside
+     * an error about it (see `ComponentOptions.linkCategory`).
+     */
+    protected findingLink(categoryId: string): FindingLink | undefined {
+        return this.options.linkCategory?.(categoryId);
+    }
+
+    /**
+     * The report the field shows last: its errors, each with the link it
+     * carries (see `withErrorLinks`).
+     */
+    protected shownReport: RuleErrorReport = NO_RULE_ERRORS;
+
     private showRuleErrors(report: RuleErrorReport): void {
+        report = withErrorLinks(report, this.scheme.concepts, (category) =>
+            this.findingLink(category),
+        );
+        this.shownReport = report;
         this.valueValidationMessage = report.messages.join(' ');
         // A warning never makes the field invalid; it has its own marker.
         this.container.toggleAttribute(

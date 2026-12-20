@@ -212,6 +212,7 @@ import {
 import { clearWholeReadGate, setWholeReadGate } from './whole-read-gate';
 import { createEzClassifyFacetBinding } from './facet-binding';
 import { comparesWithParts } from './coverage-findings';
+import { t } from './i18n';
 import { MarkingUndo, valueSignature } from './components/marking-undo';
 import {
     resolveAddedAttributes,
@@ -3796,6 +3797,94 @@ export class EzClassifyUI {
     }
 
     /**
+     * The control an error about `categoryId`, shown by field `from` of marking
+     * `markingId`, leads to, or undefined when it leads nowhere:
+     *
+     * 1. A field that writes the category itself leads nowhere; the author is
+     *    there. (A guided flow leads to its own step first; see
+     *    `DecisionFlow.findingLink`.)
+     * 2. Only a control that is shown and enabled is a candidate.
+     * 3. The most specific writer wins: one category over a whole scope.
+     * 4. Among equals, the one nearest `from`, then the first in the page.
+     */
+    private findingTarget(
+        from: HTMLElement,
+        markingId: string,
+        categoryId: string,
+    ): HTMLElement | undefined {
+        const writes = (field: HTMLElement): number => {
+            const facet = field.getAttribute('data-ezclassify-facet-of');
+            if (facet !== null)
+                return facet === markingId &&
+                    field.getAttribute('data-ezclassify-category') ===
+                        categoryId
+                    ? 1
+                    : 0;
+            if (
+                field.getAttribute('data-ezclassify-bound-to') !== markingId ||
+                holdsPart(field) ||
+                !this.categoryWrittenBy(field)(categoryId)
+            )
+                return 0;
+            const written = this.categoryWrittenBy(field);
+            return schemeEngineOf(this.resolveContext(field), field)
+                .listCategories()
+                .filter((c) => written(c.id)).length;
+        };
+        if (writes(from) > 0) return undefined;
+        const depth = (field: HTMLElement) => {
+            let shared = 0;
+            for (let n: Node | null = field; n; n = n.parentNode)
+                if (n.contains(from)) {
+                    for (let m: Node | null = n; m; m = m.parentNode) ++shared;
+                    break;
+                }
+            return shared;
+        };
+        return [...this.mounted.keys()]
+            .filter((field) => field !== from && field.isConnected)
+            .map((field) => ({ field, breadth: writes(field) }))
+            .filter(
+                ({ field, breadth }) =>
+                    breadth > 0 && fieldIsAvailable(this.controlArea(field)),
+            )
+            .sort(
+                (a, b) =>
+                    a.breadth - b.breadth ||
+                    depth(b.field) - depth(a.field) ||
+                    (a.field.compareDocumentPosition(b.field) &
+                    Node.DOCUMENT_POSITION_FOLLOWING
+                        ? -1
+                        : 1),
+            )[0]?.field;
+    }
+
+    /** What the author sees of a field: its mount, else the host itself. */
+    private controlArea(field: HTMLElement): HTMLElement {
+        const mount = [
+            ...this.root.querySelectorAll<HTMLElement>(
+                '[data-ezclassify-mount]',
+            ),
+        ].find((m) => getMountHost(m) === field);
+        return mount && !fieldIsAvailable(field) ? mount : field;
+    }
+
+    /**
+     * Bring the author to the control that writes a category: a control with
+     * its own way there (a guided flow's step) takes it; any other is focused.
+     */
+    private leadTo(field: HTMLElement, categoryId: string): void {
+        const instance = this.mounted.get(field) as
+            { goToCategory?: (categoryId: string) => boolean } | undefined;
+        if (instance?.goToCategory?.(categoryId)) return;
+        const area = this.controlArea(field);
+        const control = controlOf(area) ?? controlOf(field);
+        if (!control) return;
+        control.scrollIntoView?.({ block: 'nearest' });
+        control.focus();
+    }
+
+    /**
      * The mounted fields bound to whole `wholeId` that write scopes of it other
      * than the default scope, `except` left out.
      *
@@ -4544,6 +4633,37 @@ export class EzClassifyUI {
             };
         }
 
+        // An error about a category this field does not write leads the
+        // author to the control that does (see findingTarget).
+        if (storeMarkingId && storeEligible && !holdsPart(el)) {
+            const markingId = storeMarkingId;
+            componentOpts.linkCategory = (categoryId) => {
+                if (!this.findingTarget(el, markingId, categoryId))
+                    return undefined;
+                const label = schemeEngineOf(this.resolveContext(el), el)
+                    .listCategories()
+                    .find((c) => c.id === categoryId)?.label;
+                return label
+                    ? {
+                          label: t('finding.goTo').replace(
+                              '{name}',
+                              () => label,
+                          ),
+                          // Resolved again on the press: the page may have
+                          // shown or hidden a control since.
+                          go: () => {
+                              const target = this.findingTarget(
+                                  el,
+                                  markingId,
+                                  categoryId,
+                              );
+                              if (target) this.leadTo(target, categoryId);
+                          },
+                      }
+                    : undefined;
+            };
+        }
+
         const wholeId = facetOfId ? undefined : storeMarkingId;
         if (wholeId && storeEligible) {
             componentOpts.resolveParts = () => this.documentPartsOf(wholeId);
@@ -4556,9 +4676,13 @@ export class EzClassifyUI {
             if (!holdsPart(el)) {
                 const otherScope = this.writesOtherScope(el);
                 const writes = this.categoryWrittenBy(el);
+                // A field the author cannot reach now (a hidden mode, a closed
+                // section) shows nothing; this field shows its findings.
                 const elsewhere = (categoryId: string) =>
-                    this.otherScopeFieldsOf(wholeId, el).some((field) =>
-                        this.categoryWrittenBy(field)(categoryId),
+                    this.otherScopeFieldsOf(wholeId, el).some(
+                        (field) =>
+                            this.categoryWrittenBy(field)(categoryId) &&
+                            fieldIsAvailable(this.controlArea(field)),
                     );
                 if (otherScope) componentOpts.writesCategory = writes;
                 else {
@@ -6147,6 +6271,27 @@ export class EzClassifyUI {
             : undefined;
         refreshRefusal?.();
 
+        // A field bound to a whole does not hear its own commit. What the
+        // store's judgment of that commit finds that the field's own call
+        // could not (the document's parts, the scopes no field the author can
+        // reach shows; see `shownElsewhere`) still belongs on the field, so it
+        // takes the findings of a judgment of the text it holds.
+        let ownFindings = '';
+        const unsubOwnFindings =
+            !isFacet &&
+            !otherScope &&
+            !boundGuide &&
+            !holdsPart(host) &&
+            host.hasAttribute('data-ezclassify-bound-to')
+                ? this.store.subscribe(binding.markingId, (state) => {
+                      if (state.rendered !== component.getRendered()) return;
+                      const findings = signFindings(state);
+                      if (findings === ownFindings) return;
+                      ownFindings = findings;
+                      component.applyStoreFindings?.(state);
+                  })
+                : undefined;
+
         // Wire the per-category facet allowability subscription for facet pickers.
         // The store owns the suggest traffic for every subscribed category on a
         // commit, and decides whether that is one batched call or a fan-out; the
@@ -6176,6 +6321,7 @@ export class EzClassifyUI {
         this.storeUnsubscribers.set(binding.token.token as HTMLElement, () => {
             unsubState();
             unsubRefusal?.();
+            unsubOwnFindings?.();
             unsubFacet?.();
             releaseUndo?.();
         });
@@ -7239,4 +7385,38 @@ export class EzClassifyUI {
             restoreAddedAttributes(element, record);
         this.addedAttributes.clear();
     }
+}
+
+/** The control an author types or picks in for a field. */
+function controlOf(field: HTMLElement): HTMLElement | null {
+    const focusable =
+        'input:not([type="hidden"]), textarea, select, [contenteditable="true"], button, [tabindex]:not([tabindex="-1"])';
+    return field.matches(focusable)
+        ? field
+        : field.querySelector<HTMLElement>(focusable);
+}
+
+/**
+ * Whether the author can reach a field now: nothing hides it (a hidden or inert
+ * ancestor, `display: none`, `visibility: hidden`, a closed `<details>`) and it
+ * is not disabled or read-only.
+ */
+function fieldIsAvailable(field: HTMLElement): boolean {
+    if (field.matches(':disabled, [readonly], [aria-disabled="true"]'))
+        return false;
+    const view = field.ownerDocument.defaultView;
+    for (let n: HTMLElement | null = field; n; n = n.parentElement) {
+        if (n.hidden || n.hasAttribute('inert')) return false;
+        const style = view?.getComputedStyle(n);
+        if (style?.display === 'none' || style?.visibility === 'hidden')
+            return false;
+        const parent = n.parentElement;
+        if (
+            parent instanceof HTMLDetailsElement &&
+            !parent.open &&
+            n.tagName !== 'SUMMARY'
+        )
+            return false;
+    }
+    return true;
 }

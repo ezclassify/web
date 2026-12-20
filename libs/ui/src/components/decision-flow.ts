@@ -115,6 +115,11 @@ import {
     requirementHint,
 } from './choice-options';
 import { attachOptionHint } from './option-hint';
+import {
+    buildFindingLink,
+    errorCategories,
+    type FindingLink,
+} from './rule-errors';
 import decisionFlowCss from './decision-flow.css?inline';
 import { getPublicFormatLayout, viewForCategory } from '../format-layout';
 import { observeNativeLock } from './dom-helpers';
@@ -793,12 +798,13 @@ export class DecisionFlow extends ComponentBase {
                 ),
             );
         }
-        // Focus inside the flow opens its step; leaving closes it. A way to a
-        // missing step opens the flow and refreshes options on activation.
-        // Refreshing on focus would replace the link before activation.
+        // Focus inside the flow opens its step; leaving closes it. The links on
+        // a value's line (to a missing step, or to another control) act on
+        // activation. Refreshing on focus would replace a link before
+        // activation.
         this.flowEl.addEventListener('focusin', (event) => {
             const target = event.target as Element;
-            if (target.closest('.ez-decision-flow__missing')) return;
+            if (target.closest('.ez-decision-flow__problems')) return;
             this.requestOptions();
             if (!this.suiteChrome?.element.contains(target)) this.setOpen(true);
         });
@@ -817,6 +823,15 @@ export class DecisionFlow extends ComponentBase {
                 this.dismissSuiteStatusPopover();
         });
         this.flowEl.addEventListener('click', (event) => {
+            // A link on a value's line goes where it says: to a step, which
+            // opens the flow there, or to another control of the page.
+            if (
+                event.target instanceof Element &&
+                event.target.closest('.ez-decision-flow__problems')
+            ) {
+                this.finishPointer();
+                return;
+            }
             const path = event.composedPath();
             const chrome =
                 this.suiteChrome && path.includes(this.suiteChrome.element);
@@ -1187,8 +1202,13 @@ export class DecisionFlow extends ComponentBase {
                 this.multiScope && own.length > 0
                     ? await Promise.resolve(this.callWholeProcess(stated))
                     : null;
+            // The store's fixes that change a category its errors are about.
             const documentCategories = new Set(
-                documented.flat().map((error) => error.categoryId),
+                documented
+                    .flat()
+                    .flatMap((error) =>
+                        errorCategories(error, this.scheme.concepts),
+                    ),
             );
             const documentFixes = documentCategories.size
                 ? (this.committed?.proposedFixes ?? []).filter((fix) =>
@@ -1254,8 +1274,11 @@ export class DecisionFlow extends ComponentBase {
                 .filter((c) => this.stepScopeOf(c, listed) === scope)
                 .map((c) => c.id),
         );
-        return committed.errors.filter(
-            (error) => !!error.categoryId && inScope.has(error.categoryId),
+        // An error names its category, or the concepts it is about.
+        return committed.errors.filter((error) =>
+            errorCategories(error, this.scheme.concepts).some((category) =>
+                inScope.has(category),
+            ),
         );
     }
 
@@ -3344,13 +3367,38 @@ export class DecisionFlow extends ComponentBase {
         const missing = due.filter(
             (step) => !this.multiScope || step.scope === scope,
         );
-        // A message that asks for a missing step is said by naming the step,
-        // under the value of the scope the step belongs to.
+        // A message that names a missing step's category is said by naming
+        // the step, under the value of the scope the step belongs to. A message
+        // about other concepts says why, so it shows, without a second link to
+        // a step the line already names.
+        const report = this.shownReport;
+        const dueCategories = new Set(due.map((step) => step.categoryId));
+        const errorOf = (message: string) =>
+            report.errors?.find((error) => error.message === message);
+        const linkOf = (message: string) =>
+            report.links?.[report.messages.indexOf(message)];
         const said = new Set(
-            due.flatMap(
-                (step) => this.errorsByCategory.get(step.categoryId) ?? [],
-            ),
+            this.errorsIn(scope).filter((message) => {
+                const error = errorOf(message);
+                return (
+                    !!error?.categoryId &&
+                    dueCategories.has(error.categoryId) &&
+                    // A part the whole does not cover is its own finding.
+                    !comparesWithParts(error)
+                );
+            }),
         );
+        const linked = (message: string) => {
+            const error = errorOf(message);
+            const to = linkOf(message)?.to;
+            return (
+                (!!to && dueCategories.has(to)) ||
+                (!!error &&
+                    errorCategories(error, this.scheme.concepts).some(
+                        (category) => dueCategories.has(category),
+                    ))
+            );
+        };
         const others = this.errorsIn(scope).filter((m) => !said.has(m));
         if (missing.length === 0 && others.length === 0) return null;
 
@@ -3366,11 +3414,11 @@ export class DecisionFlow extends ComponentBase {
                 go.type = 'button';
                 go.className = 'ez-decision-flow__missing-step';
                 go.textContent = step.label;
-                go.addEventListener('click', () => {
-                    if (this._destroyed) return;
-                    if (this.open) this.goToStep(this.steps.indexOf(step));
-                    else this.setOpen(true, step);
-                });
+                go.setAttribute(
+                    'aria-label',
+                    t('finding.goTo').replace('{name}', () => step.label),
+                );
+                go.addEventListener('click', () => this.goToStepOf(step));
                 line.appendChild(go);
             });
             problems.appendChild(line);
@@ -3378,10 +3426,86 @@ export class DecisionFlow extends ComponentBase {
         for (const message of others) {
             const line = document.createElement('div');
             line.className = 'ez-decision-flow__problem';
-            line.textContent = message;
+            const text = document.createElement('span');
+            text.className = 'ez-decision-flow__problem-text';
+            text.textContent = message;
+            line.appendChild(text);
+            const link = linkOf(message);
+            // A missing step already links to its step above.
+            if (link && !linked(message)) {
+                const actions = document.createElement('div');
+                actions.className = 'ez-validation-errors__actions';
+                actions.appendChild(buildFindingLink(document, link));
+                line.appendChild(actions);
+            }
             problems.appendChild(line);
         }
         return problems;
+    }
+
+    /** Bring the author to a step: open the flow there, or move to it. */
+    private goToStepOf(step: StepDef): void {
+        if (this._destroyed) return;
+        if (this.open) this.goToStep(this.steps.indexOf(step));
+        else this.setOpen(true, step);
+    }
+
+    /**
+     * An error about a category the flow asks for links to its step. A step the
+     * flow holds back until its header or its concepts' parents are chosen
+     * links to the step where they are, the way to it. A category the flow does
+     * not write links to the control the page names for it.
+     */
+    protected override findingLink(
+        categoryId: string,
+    ): FindingLink | undefined {
+        const own = this._allSteps.find((s) => s.categoryId === categoryId);
+        if (!own) return super.findingLink(categoryId);
+        // Its concepts' parents, and its header, are chosen on other steps.
+        const before = new Set([
+            ...(own.requiredHeader ? [own.requiredHeader.categoryId] : []),
+            ...this.scheme.concepts
+                .filter((c) => c.categories.includes(categoryId))
+                .flatMap((c) => c.parents)
+                .flatMap(
+                    (parent) =>
+                        this.scheme.concepts.find((c) => c.id === parent)
+                            ?.categories ?? [],
+                ),
+        ]);
+        const target = (): StepDef | undefined => {
+            const steps = this.steps;
+            return (
+                steps.find((s) => s.categoryId === categoryId) ??
+                steps.find((s) => before.has(s.categoryId))
+            );
+        };
+        const step = target();
+        if (!step) return undefined;
+        return {
+            label: t('finding.goTo').replace('{name}', () => step.label),
+            to: step.categoryId,
+            // The steps on offer may have been drawn again since.
+            go: () => {
+                const current = target();
+                if (current) this.goToStepOf(current);
+            },
+        };
+    }
+
+    /**
+     * Bring the author to the step that writes a category, as an error's link
+     * from another control of the page does. False when the flow has no step on
+     * the way to it.
+     *
+     * @internal
+     */
+    goToCategory(categoryId: string): boolean {
+        const link = this.findingLink(categoryId);
+        if (!link || !this._allSteps.some((s) => s.categoryId === categoryId))
+            return false;
+        link.go();
+        return true;
     }
 
     /**

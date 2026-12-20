@@ -453,6 +453,15 @@ processing is a separate `Change` in `appliedFixes` (`ruleId`, `action`,
 - The error list shows the rule errors, then one "Ways to fix" group. Each
   button reads the fix's message without its closing period; two fixes with
   the same `rendered` appear once.
+- An error about a category another control writes carries a link to it,
+  such as "Go to Classified By", under the field and in the Marking Tools. The
+  link leads, in order: to the step of the component showing the error when it
+  writes the category (a guided flow moves to its own step); nowhere when a
+  simple field showing the error writes it; else to the control the author can
+  reach (shown and enabled) that writes the category, the most specific first
+  (one category over a whole scope), then the nearest to the field, then the
+  first in the page. With no such control the error says only what is
+  required.
 - Pressing a fix states `keeps` and `adds` as the author's marking, source
   `user`, in one write. The engine derives everything else from them when the
   field reprocesses. The UI never adds or removes concepts on its own to apply

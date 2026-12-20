@@ -168,6 +168,7 @@ export const defaultLocale = {
     'flow.chosenAdvance': 'Selected {choice}. Step {n}: {label}',
     'flow.choiceFailed': 'That choice could not be made. Try again.',
     'flow.missing': 'Missing:',
+    'finding.goTo': 'Go to {name}',
     'flow.notSet': 'not set',
     'flow.dotChosen': 'chosen',
     'flow.dotNeedsAnswer': 'needs an answer',
