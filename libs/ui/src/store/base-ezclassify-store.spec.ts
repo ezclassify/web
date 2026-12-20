@@ -24,7 +24,11 @@ import {
     type EzClassifyStoreProcessResult,
     type FacetState,
 } from './ezclassify-store';
-import type { Assertion, ConceptSuggestion } from '@ezclassify/types';
+import type {
+    Assertion,
+    ConceptSuggestion,
+    ValidationError,
+} from '@ezclassify/types';
 import { EMPTY_RENDER_ASSESSMENT, mockAssertion } from '../engine-result-mock';
 import { levelState, onLevelState } from './page-rollup-harness';
 
@@ -862,6 +866,98 @@ const asKeys = (list: Assertion[]): string[] =>
     list.map((a) => `${a.categoryId}:${a.conceptId}`).sort();
 
 describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
+    const banner = (conceptId: string) =>
+        mockAssertion({ categoryId: 'banner', conceptId });
+    const name = { categoryId: 'classified_by', conceptId: 'NAME' };
+
+    function closedBlock(error: ValidationError) {
+        const engine = scopedEngine();
+        const read = engine.process.bind(engine);
+        engine.process = async (input, options) => {
+            const result = await read(input, options);
+            if (
+                result.assertions.some((a) => a.conceptId === 'LOW') &&
+                result.assertions.some((a) => a.categoryId !== 'banner')
+            ) {
+                result.valid = false;
+                result.errors = [error];
+            }
+            return result;
+        };
+        const choices = vi.fn(() => ({
+            authority_type: { suggestions: [] },
+            classified_by: { suggestions: [] },
+        }));
+        engine.suggestForCategories = choices;
+        return { store: new TestStore(engine), choices };
+    }
+
+    it.each(['text', 'assertions'])(
+        'clears a closed block when a rule names its concepts without their values (%s)',
+        async (edit) => {
+            const type = { categoryId: 'authority_type', conceptId: 'TYPE' };
+            const { store } = closedBlock({
+                id: 'e1',
+                kind: 'rule',
+                ruleId: 'no-block',
+                message: 'No block at this level.',
+                affectedConcepts: [type, name],
+            });
+            const source = { token: {} };
+            const block = [
+                mockAssertion(type),
+                mockAssertion({ ...name, value: 'J. Rivera' }),
+            ];
+            await store.seedAssertions('doc', [banner('HIGH'), ...block]);
+            if (edit === 'text') {
+                await store.publishRendered('doc', 'banner:LOW', source);
+            } else {
+                await store.publishAssertions(
+                    'doc',
+                    [banner('LOW'), ...block],
+                    source,
+                );
+            }
+            expect(asKeys(store.get('doc').assertions)).toEqual(['banner:LOW']);
+            expect(store.get('doc').valid).toBe(true);
+            await store.publishRendered('doc', 'banner:HIGH', source);
+            expect(asKeys(store.get('doc').assertions)).toEqual([
+                'banner:HIGH',
+            ]);
+            store.destroy();
+        },
+    );
+
+    it.each([
+        ['missing-assertion-value', undefined, name],
+        ['rule', undefined, name],
+        ['rule', 'one-name', { ...name, value: 'J. Rivera' }],
+        ['rule', 'one-name', { ...name, value: '' }],
+        ['rule', 'other-field', { ...name, categoryId: 'authority_type' }],
+    ] as const)(
+        'keeps other values when the error does not reject the entire field (%s, %s, %j)',
+        async (kind, ruleId, ref) => {
+            const names = ['J. Rivera', 'S. Chen'].map((value) =>
+                mockAssertion({ ...name, value }),
+            );
+            const { store, choices } = closedBlock({
+                id: 'e1',
+                kind,
+                ruleId,
+                message: 'Check the name.',
+                affectedConcepts: [ref],
+            });
+            await store.seedAssertions('doc', [banner('HIGH'), ...names]);
+            await store.publishRendered('doc', 'banner:LOW', { token: {} });
+            expect(store.get('doc').valid).toBe(false);
+            expect(store.get('doc').assertions).toEqual(
+                expect.arrayContaining(names),
+            );
+            expect(choices).not.toHaveBeenCalled();
+            store.destroy();
+        },
+    );
+
     it.each(['closed', 'open', 'partial', 'unverified', 'superseded'])(
         'only clears a carried field after a verified edit (%s)',
         async (answer) => {
