@@ -1510,16 +1510,32 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const previous = this.get(id).assertions;
         const changed = changedCategories(previous, state.assertions);
         if (!changed.size) return;
-        const rejected = new Set(
-            state.errors.flatMap((e) =>
-                (e.affectedConcepts ?? []).map(assertionFactKey),
-            ),
-        );
+        // A rule may reject a concept across all its values. An input error
+        // without a value refers only to the submission that lacked one.
+        const facts = new Set<string>();
+        const concepts = new Set<string>();
+        for (const error of state.errors) {
+            for (const ref of error.affectedConcepts ?? []) {
+                const allValues =
+                    error.kind === 'rule' &&
+                    error.ruleId &&
+                    ref.value === undefined;
+                (allValues ? concepts : facts).add(assertionFactKey(ref));
+            }
+        }
+        const rejected = (a: Assertion) =>
+            facts.has(assertionFactKey(a)) ||
+            concepts.has(
+                assertionFactKey({
+                    categoryId: a.categoryId,
+                    conceptId: a.conceptId,
+                }),
+            );
         const fields = new Set(
             state.assertions
                 .filter(
                     (a) =>
-                        rejected.has(assertionFactKey(a)) &&
+                        rejected(a) &&
                         !changed.has(a.categoryId) &&
                         (composition.kind === 'assertions' ||
                             !this.isDefaultScope(id, a.categoryId)) &&
@@ -1532,7 +1548,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             state.assertions.some(
                 (a) =>
                     fields.has(a.categoryId) &&
-                    (!rejected.has(assertionFactKey(a)) || takenFromWhole(a)),
+                    (!rejected(a) || takenFromWhole(a)),
             )
         )
             return;
