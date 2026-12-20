@@ -836,3 +836,66 @@ test.describe('README document form beside monospace fields', () => {
         expect(observed.errors).toEqual([]);
     });
 });
+
+test.describe('README document form on a short viewport', () => {
+    test.use({ viewport: { width: 390, height: 260 } });
+
+    test('keeps the status list inside the viewport and scrolls it to its last item', async ({
+        page,
+    }, info) => {
+        test.skip(
+            info.project.name !== 'vanilla-example',
+            'Shared UI placement behavior',
+        );
+        const observed = observe(page);
+        await page.goto('/');
+        const mark = page
+            .locator('.ez-field-chrome .ez-status-mark--error')
+            .first();
+        await expect(mark).toBeVisible({ timeout: 60_000 });
+        await settle(observed);
+        await mark.scrollIntoViewIfNeeded();
+        await mark.click();
+        const tools = page.locator('.ez-tooltip--tools:visible');
+        await expect(tools).toHaveCount(1);
+        await settle(observed);
+
+        const placement = await tools.evaluate((tip) => {
+            const section = tip.querySelector<HTMLElement>(
+                '.ez-marking-tools__section:not([hidden])',
+            )!;
+            const box = tip.getBoundingClientRect();
+            const overflowing = section.scrollHeight > section.clientHeight;
+            section.scrollTop = section.scrollHeight;
+            const items = section.querySelectorAll<HTMLElement>(
+                'button, [role="status"], li',
+            );
+            const last = items[items.length - 1]!.getBoundingClientRect();
+            const shown = section.getBoundingClientRect();
+            return {
+                top: box.top,
+                bottom: box.bottom,
+                viewport: window.innerHeight,
+                overflowing,
+                lastTop: last.top,
+                lastBottom: last.bottom,
+                sectionTop: shown.top,
+                sectionBottom: shown.bottom,
+            };
+        });
+        // The list is taller than the room beside the field: it stays inside
+        // the viewport and scrolls within itself instead.
+        expect(placement.overflowing).toBe(true);
+        expect(placement.top).toBeGreaterThanOrEqual(0);
+        expect(placement.bottom).toBeLessThanOrEqual(placement.viewport);
+        // Scrolled to its end, the last item is fully in view.
+        expect(placement.lastTop).toBeGreaterThanOrEqual(placement.sectionTop);
+        expect(placement.lastBottom).toBeLessThanOrEqual(
+            placement.sectionBottom + 0.5,
+        );
+        await page.keyboard.press('Escape');
+        await settle(observed);
+        expect(observed.failures).toEqual([]);
+        expect(observed.errors).toEqual([]);
+    });
+});
