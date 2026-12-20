@@ -93,6 +93,23 @@ export {
 } from './component-base-readonly';
 
 /**
+ * A store commit can precede its delivery to the facet. A repeated judgment has
+ * new fix objects, but the same marking, errors and proposals. Compare those
+ * together because error ids belong to one report and a rendered marking can
+ * omit facts held in another scope.
+ */
+function facetJudgment(state: EzClassifyState): string {
+    return JSON.stringify([
+        state.rendered,
+        state.assertions,
+        state.valid,
+        state.stale,
+        state.errors,
+        state.proposedFixes,
+    ]);
+}
+
+/**
  * Interactive foundation for form components, adding reprocessing, editing,
  * suggestion fetching, and tooltip support on top of the read-only base.
  */
@@ -864,26 +881,43 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      * its host.
      */
     protected override ruleFixHandler(): (fix: Fix) => void {
+        const facet = this.options.resolveFacetJudgment;
+        const shown =
+            facet && this.shownReport.fixes.length
+                ? facetJudgment(facet())
+                : undefined;
         return (fix) => {
-            if (this._destroyed) return;
-            const facet = this.options.resolveFacetJudgment;
-            if (facet) {
-                if (
-                    !facet().proposedFixes?.includes(fix) ||
-                    (
-                        getMountHost(this.container) ?? this.enhancedInput
-                    )?.matches(':disabled, [readonly]')
+            if (
+                this._destroyed ||
+                (getMountHost(this.container) ?? this.enhancedInput)?.matches(
+                    ':disabled, [readonly]',
                 )
-                    return;
+            )
+                return;
+            if (facet) {
+                if (!shown) return;
+                const currentFix = () => {
+                    const current = facet();
+                    if (facetJudgment(current) !== shown) return;
+                    return current.proposedFixes?.find(
+                        (candidate) =>
+                            candidate.rendered === fix.rendered &&
+                            (candidate === fix ||
+                                JSON.stringify(candidate) ===
+                                    JSON.stringify(fix)),
+                    );
+                };
                 const apply = markingTarget(this)?.applyFix;
-                if (apply) {
+                if (apply && currentFix()) {
                     void Promise.resolve()
                         .then(() => {
-                            if (
-                                !this._destroyed &&
-                                facet().proposedFixes?.includes(fix)
-                            )
-                                return apply(fix, new AbortController().signal);
+                            if (this._destroyed) return;
+                            const live = currentFix();
+                            if (live)
+                                return apply(
+                                    live,
+                                    new AbortController().signal,
+                                );
                         })
                         .catch(() => {
                             if (!this._destroyed && this.undoAnnouncer)
@@ -895,12 +929,6 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                 }
                 return;
             }
-            if (
-                (getMountHost(this.container) ?? this.enhancedInput)?.matches(
-                    ':disabled, [readonly]',
-                )
-            )
-                return;
             this.beginUserEdit();
             this.reprocessEdit(this.fixedAssertions(fix));
         };
