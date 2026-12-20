@@ -399,14 +399,19 @@ describe('DecisionFlow across scopes', () => {
         const { host } = await mountFlow({ scope: 'label origin' }, ctx);
         await enter(host);
         await choose(host, 'HIGH');
-        const reports = [...host.querySelectorAll('.ez-decision-flow__scope')]
-            .filter((el) => el.textContent?.includes(message))
-            .map(
-                (el) =>
-                    el.querySelector('.ez-decision-flow__scope-name')
-                        ?.textContent,
-            );
-        expect(reports).toEqual(['Origin Block']);
+        const reports = () =>
+            [...host.querySelectorAll('.ez-decision-flow__scope')]
+                .filter((el) => el.textContent?.includes(message))
+                .map(
+                    (el) =>
+                        el.querySelector('.ez-decision-flow__scope-name')
+                            ?.textContent,
+                );
+        // Its step is not on offer yet, so the open flow holds it back.
+        expect(reports()).toEqual([]);
+        document.body.click();
+        await demoRuntimeSettled();
+        expect(reports()).toEqual(['Origin Block']);
     });
 
     it('judges the marking on each scope it walks, the same way every time', async () => {

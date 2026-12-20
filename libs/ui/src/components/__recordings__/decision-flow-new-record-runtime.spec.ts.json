@@ -629,6 +629,150 @@
             "method": "POST",
             "statusCode": 200
         },
+        "0a831bdef41d0588a7873d3fa1fc937d621eee20c23e6a4b02fe3395d355cfed": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "TOP_SECRET"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "NOFORN",
+                                "REL-TO",
+                                "RELIDO",
+                                "DISPLAY-ONLY"
+                            ],
+                            "constraintId": "dap-document-needs-fdr",
+                            "message": "Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY"
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "dissemination",
+                                    "conceptId": "NOFORN"
+                                }
+                            ],
+                            "keeps": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "TOP_SECRET"
+                                }
+                            ],
+                            "message": "Remove Derivative and add NF.",
+                            "removes": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE"
+                                }
+                            ],
+                            "rendered": ""
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "0aa446762067b5135e41f69b0d86215e36e32ce53811722df78cfd84e2ffa737": {
             "body": {
                 "resolution": {
@@ -4893,6 +5037,138 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "251a38d2d25d829d004ec5840a288b5e5db430d75ace62a85083c48dead0279a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "TOP_SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "NOFORN",
+                                "REL-TO",
+                                "RELIDO",
+                                "DISPLAY-ONLY"
+                            ],
+                            "constraintId": "dap-document-needs-fdr",
+                            "message": "Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY"
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TOP SECRET",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -16466,6 +16742,138 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6670d0103add90563ca6d148b9bef2e0d118d120a801dd836f1339f35d591e8d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "TOP_SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "NOFORN",
+                                "REL-TO",
+                                "RELIDO",
+                                "DISPLAY-ONLY"
+                            ],
+                            "constraintId": "dap-document-needs-fdr",
+                            "message": "Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY"
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TOP SECRET",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "66ecffc137bd32ff9809d4f612cdbc919172b3b633ac7c214803e285d6647686": {
             "body": {
                 "resolution": {
@@ -17634,6 +18042,225 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "6ac7c6156f0686fbe54796d8d9e3c587b07af7b18115fbe68c7aefc2cfd38626": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "description": "Top Secret",
+                            "group": "Classification Level",
+                            "label": "TOP SECRET",
+                            "name": "Top Secret",
+                            "order": 0,
+                            "selected": true,
+                            "views": {
+                                "banner": "TOP SECRET",
+                                "banner_abbreviation": "TOP SECRET",
+                                "default": "TS"
+                            }
+                        },
+                        {
+                            "categoryId": "sci_controls",
+                            "conceptId": "SI",
+                            "depth": 0,
+                            "description": "Special Intelligence",
+                            "group": "SCI Control System",
+                            "label": "SI",
+                            "name": "Special Intelligence",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "SI", "ism": "SI" }
+                        },
+                        {
+                            "categoryId": "sci_controls",
+                            "conceptId": "TK",
+                            "depth": 0,
+                            "description": "Talent Keyhole",
+                            "group": "SCI Control System",
+                            "label": "TK",
+                            "name": "Talent Keyhole",
+                            "order": 0,
+                            "selected": false,
+                            "views": {
+                                "banner": "TALENT KEYHOLE",
+                                "default": "TK",
+                                "ism": "TK"
+                            }
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "RD",
+                            "description": "Restricted Data",
+                            "group": "Atomic Energy Act",
+                            "label": "RD",
+                            "name": "Restricted Data",
+                            "order": -100,
+                            "requires": ["NOFORN"],
+                            "requiresDisplay": ["NOFORN"],
+                            "selected": false,
+                            "views": {
+                                "banner": "RESTRICTED DATA",
+                                "banner_composed": "RD",
+                                "default": "RD"
+                            }
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "FRD",
+                            "description": "Formerly Restricted Data",
+                            "group": "Atomic Energy Act",
+                            "label": "FRD",
+                            "name": "Formerly Restricted Data",
+                            "order": 100,
+                            "requires": ["NOFORN"],
+                            "requiresDisplay": ["NOFORN"],
+                            "selected": false,
+                            "views": {
+                                "banner": "FORMERLY RESTRICTED DATA",
+                                "banner_composed": "FRD",
+                                "default": "FRD"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "ORCON",
+                            "description": "Originator Controlled",
+                            "group": "Dissemination Control",
+                            "label": "ORCON",
+                            "name": "Originator Controlled",
+                            "order": 200,
+                            "selected": false,
+                            "views": {
+                                "banner": "ORIGINATOR CONTROLLED",
+                                "banner_abbreviation": "ORCON",
+                                "default": "OC"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "NOFORN",
+                            "description": "Not Releasable to Foreign Nationals",
+                            "group": "Dissemination Control",
+                            "label": "NOFORN",
+                            "name": "Not Releasable to Foreign Nationals",
+                            "order": 500,
+                            "selected": false,
+                            "views": {
+                                "banner": "NOT RELEASABLE TO FOREIGN NATIONALS",
+                                "banner_abbreviation": "NOFORN",
+                                "default": "NF"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "REL-TO",
+                            "description": "Authorized for Release To",
+                            "group": "Dissemination Control",
+                            "label": "REL TO",
+                            "name": "Authorized for Release To",
+                            "order": 700,
+                            "selected": false,
+                            "views": {
+                                "banner": "AUTHORIZED FOR RELEASE TO",
+                                "banner_abbreviation": "REL TO",
+                                "default": "REL"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "RELIDO",
+                            "description": "Releasable by Information Disclosure Official",
+                            "group": "Dissemination Control",
+                            "label": "RELIDO",
+                            "name": "Releasable by Information Disclosure Official",
+                            "order": 800,
+                            "selected": false,
+                            "views": {
+                                "banner": "RELEASABLE BY INFORMATION DISCLOSURE OFFICIAL",
+                                "default": "RELIDO"
+                            }
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "DISPLAY-ONLY",
+                            "description": "Display Only",
+                            "group": "Dissemination Control",
+                            "label": "DISPLAY ONLY",
+                            "name": "Display Only",
+                            "order": 1200,
+                            "selected": false,
+                            "views": {
+                                "banner": "DISPLAY ONLY",
+                                "default": "DISPLAY ONLY",
+                                "ism": "DISPLAYONLY"
+                            }
+                        },
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "description": "United States",
+                            "group": "Owner/Producer Country",
+                            "label": "USA",
+                            "name": "United States",
+                            "order": -100,
+                            "selected": true,
+                            "views": {
+                                "banner": "USA",
+                                "bannerAbbreviation": "USA",
+                                "default": "USA",
+                                "portion": "USA"
+                            }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -19916,6 +20543,186 @@
             "method": "POST",
             "statusCode": 200
         },
+        "7e822a5b573586616d01136bcc740c7b5179102a5e2b54555fa5448f355853f1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "add": [
+                                {
+                                    "categoryId": "dissemination",
+                                    "conceptId": "RELIDO"
+                                }
+                            ],
+                            "message": "Rule \"uncaveated-dap-rolls-up-to-relido\": added \"RELIDO\" to category \"dissemination\"",
+                            "ruleId": "uncaveated-dap-rolls-up-to-relido"
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "RELIDO",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "uncaveated-dap-rolls-up-to-relido"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "USA",
+                                "TOP_SECRET",
+                                "DERIVATIVE"
+                            ],
+                            "constraintId": "_invalid_contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Contributor 1: Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "NOFORN",
+                                "REL-TO",
+                                "RELIDO",
+                                "DISPLAY-ONLY"
+                            ],
+                            "constraintId": "dap-document-needs-fdr",
+                            "message": "Contributor 1: Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY"
+                        },
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "category": "owner_producer",
+                            "operation": "pipeline",
+                            "pipelineId": "owner-fgi",
+                            "reason": "This step applies unconditionally. Derive FGI categories from owner_producer at rollup time.",
+                            "step": 2
+                        },
+                        {
+                            "category": "owner_producer",
+                            "concepts": ["USA"],
+                            "operation": "union",
+                            "pipelineId": "owner-fgi",
+                            "reason": "Combined the concepts from all contributors before the final exclusions.",
+                            "step": 2
+                        },
+                        {
+                            "category": "classification",
+                            "concepts": ["TOP_SECRET"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "authority_type",
+                            "concepts": ["DERIVATIVE"],
+                            "operation": "max",
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "category": "dissemination",
+                            "concepts": ["RELIDO"],
+                            "operation": "infer",
+                            "reason": "Rule \"uncaveated-dap-rolls-up-to-relido\": added \"RELIDO\" to category \"dissemination\". For DAP rollup only, uncaveated classified source information without FD&R is treated as RELIDO in the absence of other originating-agency guidance"
+                        }
+                    ],
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TOP SECRET//RELIDO",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "7ed15c703ce727ed59ae4d44a5dd90cc4fe6a8be5b1afc08a9a4f17a459fdbd7": {
             "body": {
                 "resolution": {
@@ -20244,6 +21051,304 @@
             "method": "POST",
             "statusCode": 200
         },
+        "802a9edd09e712c497f5d2eab9aed7638a53776127e88065791458311dcdb70e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "TOP_SECRET"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "NOFORN",
+                                "REL-TO",
+                                "RELIDO",
+                                "DISPLAY-ONLY"
+                            ],
+                            "constraintId": "dap-document-needs-fdr",
+                            "message": "Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY"
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "authority_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "OCA",
+                                    "description": "Original Classification Authority",
+                                    "group": "Classification Authority Type",
+                                    "label": "OCA",
+                                    "name": "Original Classification Authority",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Original Classification Authority",
+                                        "default": "OCA",
+                                        "portion": "OCA"
+                                    }
+                                },
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE",
+                                    "description": "Derivative Classification",
+                                    "group": "Classification Authority Type",
+                                    "label": "Derivative",
+                                    "name": "Derivative Classification",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Derivative Classification",
+                                        "default": "Derivative",
+                                        "portion": "Derivative"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "classified_by": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "classified_by",
+                                    "conceptId": "CLASSIFIED_BY_TEXT",
+                                    "description": "Classified By",
+                                    "group": "Classified By",
+                                    "label": "Name and position, or personal identifier",
+                                    "name": "Classified By",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "declass_event_date": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_limit": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_DATE",
+                                    "description": "Specific Date",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "YYYYMMDD",
+                                    "name": "Specific Date",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}",
+                                        "portion": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_EVENT",
+                                    "description": "Event-Based Declassification",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "Event description (e.g. completion of a specific operation)",
+                                    "name": "Event-Based Declassification",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}",
+                                        "portion": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_25X",
+                                    "description": "25-Year Exemption",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "25X",
+                                    "name": "25-Year Exemption",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "25X",
+                                        "portion": "25X"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_50X",
+                                    "description": "50-Year Exemption",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "50X",
+                                    "name": "50-Year Exemption",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "50X",
+                                        "portion": "50X"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_NA_AEA",
+                                    "description": "Not Applicable",
+                                    "group": "Declassification Instruction Type",
+                                    "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                    "name": "Not Applicable",
+                                    "order": 0,
+                                    "requires": ["RD", "FRD"],
+                                    "requiresDisplay": ["RD", "FRD"],
+                                    "selected": false,
+                                    "views": {
+                                        "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                        "ism": "AEA"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "derivative_source_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "derivative_source_type",
+                                    "conceptId": "SINGLE_SOURCE",
+                                    "description": "Single Source",
+                                    "group": "Derivative Source Type",
+                                    "label": "Source: agency, office of origin, title, date",
+                                    "name": "Single Source",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "{value}",
+                                        "default": "{value}",
+                                        "ism": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "derivative_source_type",
+                                    "conceptId": "MULTIPLE_SOURCES",
+                                    "description": "",
+                                    "group": "Derivative Source Type",
+                                    "label": "Multiple Sources",
+                                    "name": "Multiple Sources",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Multiple Sources",
+                                        "default": "Multiple Sources"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "80365ecfb3b3c34862fea40ae4c19dba073eff6ff90dcdc910dca79b14c54453": {
             "body": {
                 "resolution": {
@@ -20557,6 +21662,68 @@
                     "renders": {},
                     "valid": false,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "81e6b27b3affa5fc1048c68939a1a4f0b5a770d0082c70b935eebf3876111c79": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "result": ""
                 }
             },
             "headers": {
@@ -21017,6 +22184,116 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "91394a644b877dbbbfd20dc11ac47e2f19a3726e2b6b041c2ec28cb131f65b5b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "833646378ff390f1d81a2df0bc764a71c276c26f4219a7182e03cbf8c0a896a6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [],
+                            "message": "Remove Derivative.",
+                            "removes": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE"
+                                }
+                            ],
+                            "rendered": ""
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -26747,6 +28024,192 @@
             "method": "POST",
             "statusCode": 200
         },
+        "a624409872ffcaa5c2478831aae067edb0b9f116672bd8fc14a72a0b02fbb76a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "description": "Derivative Classification",
+                            "group": "Classification Authority Type",
+                            "label": "Derivative",
+                            "name": "Derivative Classification",
+                            "order": 0,
+                            "selected": true,
+                            "views": {
+                                "banner": "Derivative Classification",
+                                "default": "Derivative",
+                                "portion": "Derivative"
+                            }
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "conceptId": "CLASSIFIED_BY_TEXT",
+                            "description": "Classified By",
+                            "group": "Classified By",
+                            "label": "Name and position, or personal identifier",
+                            "name": "Classified By",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "{value}", "ism": "{value}" }
+                        },
+                        {
+                            "categoryId": "derivative_source_type",
+                            "conceptId": "SINGLE_SOURCE",
+                            "description": "Single Source",
+                            "group": "Derivative Source Type",
+                            "label": "Source: agency, office of origin, title, date",
+                            "name": "Single Source",
+                            "order": 0,
+                            "selected": false,
+                            "views": {
+                                "banner": "{value}",
+                                "default": "{value}",
+                                "ism": "{value}"
+                            }
+                        },
+                        {
+                            "categoryId": "derivative_source_type",
+                            "conceptId": "MULTIPLE_SOURCES",
+                            "description": "",
+                            "group": "Derivative Source Type",
+                            "label": "Multiple Sources",
+                            "name": "Multiple Sources",
+                            "order": 0,
+                            "selected": false,
+                            "views": {
+                                "banner": "Multiple Sources",
+                                "default": "Multiple Sources"
+                            }
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_DATE",
+                            "description": "Specific Date",
+                            "group": "Declassification Instruction Type",
+                            "label": "YYYYMMDD",
+                            "name": "Specific Date",
+                            "order": 0,
+                            "selected": false,
+                            "views": {
+                                "default": "{value}",
+                                "ism": "{value}",
+                                "portion": "{value}"
+                            }
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_EVENT",
+                            "description": "Event-Based Declassification",
+                            "group": "Declassification Instruction Type",
+                            "label": "Event description (e.g. completion of a specific operation)",
+                            "name": "Event-Based Declassification",
+                            "order": 0,
+                            "selected": false,
+                            "views": {
+                                "default": "{value}",
+                                "ism": "{value}",
+                                "portion": "{value}"
+                            }
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_25X",
+                            "description": "25-Year Exemption",
+                            "group": "Declassification Instruction Type",
+                            "label": "25X",
+                            "name": "25-Year Exemption",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "25X", "portion": "25X" }
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_50X",
+                            "description": "50-Year Exemption",
+                            "group": "Declassification Instruction Type",
+                            "label": "50X",
+                            "name": "50-Year Exemption",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "50X", "portion": "50X" }
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_NA_AEA",
+                            "description": "Not Applicable",
+                            "group": "Declassification Instruction Type",
+                            "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                            "name": "Not Applicable",
+                            "order": 0,
+                            "requires": ["RD", "FRD"],
+                            "requiresDisplay": ["RD", "FRD"],
+                            "selected": false,
+                            "views": {
+                                "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                                "ism": "AEA"
+                            }
+                        },
+                        {
+                            "categoryId": "source_list",
+                            "conceptId": "SOURCE_CITATION",
+                            "description": "Source Citation",
+                            "group": "Classification Sources",
+                            "label": "Source: agency, office of origin, title, date",
+                            "name": "Source Citation",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "{value}" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "a6277878afe01b10ac06dd182840a86168b18f579d800e645881b805bb554cef": {
             "body": {
                 "resolution": {
@@ -29904,6 +31367,138 @@
             "method": "POST",
             "statusCode": 200
         },
+        "b98b862db48fad0c41f156dbd4adbaa4c880f20d62d2bd6c285645205ac65dd8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "TOP_SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "NOFORN",
+                                "REL-TO",
+                                "RELIDO",
+                                "DISPLAY-ONLY"
+                            ],
+                            "constraintId": "dap-document-needs-fdr",
+                            "message": "Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY"
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TOP SECRET",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "ba8ea19b4f868cbf51b6b805974c62748ef6b1d3f0aa495da1ce8528d878aa72": {
             "body": {
                 "resolution": {
@@ -31263,6 +32858,138 @@
                     "proposedFixes": [],
                     "rendered": "SECRET//NOFORN",
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c1ad77f089a0eb47b636ef45beb3baca07ac384da725fd67fd8b8db83122735b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "TOP_SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "NOFORN",
+                                "REL-TO",
+                                "RELIDO",
+                                "DISPLAY-ONLY"
+                            ],
+                            "constraintId": "dap-document-needs-fdr",
+                            "message": "Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY"
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TOP SECRET",
+                    "renders": {},
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -37685,6 +39412,205 @@
             "method": "POST",
             "statusCode": 200
         },
+        "de2dab7d5939f11e27df4dc1530ec8b05077599dde91f0fb9f05c47446e0bb5e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "TOP_SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "NOFORN",
+                                "REL-TO",
+                                "RELIDO",
+                                "DISPLAY-ONLY"
+                            ],
+                            "constraintId": "dap-document-needs-fdr",
+                            "message": "Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY"
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TOP SECRET",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "classification": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "UNCLASSIFIED",
+                                    "description": "Unclassified",
+                                    "group": "Classification Level",
+                                    "label": "UNCLASSIFIED",
+                                    "name": "Unclassified",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "UNCLASSIFIED",
+                                        "banner_abbreviation": "UNCLASSIFIED",
+                                        "default": "U"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "CONFIDENTIAL",
+                                    "description": "Confidential",
+                                    "group": "Classification Level",
+                                    "label": "CONFIDENTIAL",
+                                    "name": "Confidential",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "CONFIDENTIAL",
+                                        "banner_abbreviation": "CONFIDENTIAL",
+                                        "default": "C"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET",
+                                    "description": "Secret",
+                                    "group": "Classification Level",
+                                    "label": "SECRET",
+                                    "name": "Secret",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "SECRET",
+                                        "banner_abbreviation": "SECRET",
+                                        "default": "S"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "TOP_SECRET",
+                                    "description": "Top Secret",
+                                    "group": "Classification Level",
+                                    "label": "TOP SECRET",
+                                    "name": "Top Secret",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "TOP SECRET",
+                                        "banner_abbreviation": "TOP SECRET",
+                                        "default": "TS"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "df0a7b3dbf08390e013fca9d128bfeca44a56403acc8918ad9448076c8166c03": {
             "body": {
                 "resolution": {
@@ -41721,6 +43647,139 @@
                             }
                         }
                     ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "860b31bc63aa6a957be85c0e781a484a7240ced1acb91c38a39800195eed6bfe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f296c501c3aad247914eab8de595d688506863f1835d5d0ffd02bd46a3f851c5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "layer",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo-dap",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo-dap",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "TOP_SECRET",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "TOP_SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            },
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "conditionResults": [true],
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                "SINGLE_SOURCE",
+                                "MULTIPLE_SOURCES"
+                            ],
+                            "constraintId": "derivative-requires-source",
+                            "message": "Derivative classification must specify a source type (Single Source or Multiple Sources)."
+                        },
+                        {
+                            "affectedConcepts": [
+                                "NOFORN",
+                                "REL-TO",
+                                "RELIDO",
+                                "DISPLAY-ONLY"
+                            ],
+                            "constraintId": "dap-document-needs-fdr",
+                            "message": "Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY"
+                        },
+                        {
+                            "categoryId": "classified_by",
+                            "constraintId": "_required-category:classified_by",
+                            "message": "Classified By is required."
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "constraintId": "_required-category:declass_type",
+                            "message": "Declassification Instruction Type is required."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "TOP SECRET",
+                    "renders": {},
+                    "valid": false,
                     "warnings": []
                 }
             },

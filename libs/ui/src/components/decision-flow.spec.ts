@@ -3099,6 +3099,86 @@ describe('DecisionFlow: compact layout', () => {
         ).toBeNull();
     });
 
+    it('names the step an error leads to as the steps on offer change, even when the judgment lands first', async () => {
+        const engine = createMockEngine();
+        const profile = engine.getScheme();
+        // Impact is offered only under a full scope.
+        for (const concept of profile.concepts)
+            if (concept.categories.includes('impact'))
+                (concept as { parents: string[] }).parents = ['SCOPE_FULL'];
+        const owed = {
+            constraintId: 'needs-impact',
+            categoryId: 'impact',
+            message: 'Impact is required.',
+        };
+        const process = engine.process as unknown as (
+            input: string,
+            opts?: { suggestFor?: string[] },
+        ) => unknown;
+        (engine as { process: unknown }).process = vi.fn(
+            async (input: string, opts?: { suggestFor?: string[] }) => {
+                const result = (await process(input, opts)) as object;
+                return opts?.suggestFor
+                    ? result
+                    : { ...result, valid: false, errors: [owed] };
+            },
+        );
+        // The steps on offer answer after the judgment of the same marking.
+        vi.mocked(engine.suggest).mockImplementation(async (input) => {
+            await new Promise((resolve) => setTimeout(resolve, 20));
+            const held = new Set(
+                Array.isArray(input) ? input.map((a) => a.conceptId) : [],
+            );
+            return {
+                suggestions: profile.concepts
+                    .filter(
+                        (c) =>
+                            c.parents.length === 0 ||
+                            c.parents.some((parent) => held.has(parent)),
+                    )
+                    .map((c) => ({
+                        conceptId: c.id,
+                        categoryId: c.categories[0],
+                        label: c.name,
+                        name: c.name,
+                        group: c.categories[0],
+                        selected: held.has(c.id),
+                        order: c.position,
+                    })),
+                warnings: [],
+            } as never;
+        });
+        await flow.init(container, toCtx(engine));
+        await enterFlow(container);
+        flow.updateValidationErrors([owed]);
+        const go = () => [
+            ...(openFieldTools(container)?.querySelectorAll<HTMLButtonElement>(
+                '.ez-validation-errors__go',
+            ) ?? []),
+        ];
+        // Impact's step is not on offer, so the way to it is its parent's.
+        await vi.waitFor(() =>
+            expect(go().map((button) => button.textContent)).toEqual([
+                'Go to Scope',
+            ]),
+        );
+        container
+            .querySelector<HTMLButtonElement>('[data-concept-id="SCOPE_FULL"]')!
+            .click();
+        await vi.waitFor(() =>
+            expect(dots().map((dot) => dot.dataset.categoryId)).toEqual([
+                'scope',
+                'impact',
+            ]),
+        );
+        expect(go().map((button) => button.textContent)).toEqual([
+            'Go to Impact',
+        ]);
+        go()[0].click();
+        await settle();
+        expect(title()).toBe('2 of 2 · Impact');
+    });
+
     it('leads an error to its own step while the author is on another, over any other control of the page', async () => {
         const elsewhere = vi.fn();
         await flow.init(container, toCtx(createMockEngine()), {

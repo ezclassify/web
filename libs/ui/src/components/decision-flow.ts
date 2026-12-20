@@ -560,6 +560,8 @@ export class DecisionFlow extends ComponentBase {
         }
         this.catalogReady = true;
         this.offeredCategories = offered;
+        // The steps on offer decide where an error's link leads.
+        this.relinkRuleErrors();
         if (this.openingBeforeOptions) {
             const previousCategory = this._currentCategoryId;
             this.chooseOpeningStep(this.steps);
@@ -1709,7 +1711,8 @@ export class DecisionFlow extends ComponentBase {
     private heldBack(): Set<string> {
         const held = new Set<string>();
         if (!this.open) return held;
-        for (const step of this.steps) {
+        // A step not on offer yet has not been reached either.
+        for (const step of this._allSteps) {
             const stated = this.assertions.some(
                 (a) => a.categoryId === step.categoryId,
             );
@@ -3479,39 +3482,32 @@ export class DecisionFlow extends ComponentBase {
                             ?.categories ?? [],
                 ),
         ]);
-        const target = (): StepDef | undefined => {
-            const steps = this.steps;
-            return (
-                steps.find((s) => s.categoryId === categoryId) ??
-                steps.find((s) => before.has(s.categoryId))
-            );
-        };
-        const step = target();
+        const steps = this.steps;
+        const step =
+            steps.find((s) => s.categoryId === categoryId) ??
+            steps.find((s) => before.has(s.categoryId));
         if (!step) return undefined;
+        // The link names the step it opens. When the steps on offer change,
+        // the flow resolves its links again (see loadOptions).
         return {
             label: t('finding.goTo').replace('{name}', () => step.label),
             to: step.categoryId,
-            // The steps on offer may have been drawn again since.
             go: () => {
-                const current = target();
-                if (current) this.goToStepOf(current);
+                if (this.steps.includes(step)) this.goToStepOf(step);
             },
         };
     }
 
     /**
-     * Bring the author to the step that writes a category, as an error's link
-     * from another control of the page does. False when the flow has no step on
-     * the way to it.
+     * The link to the step that writes a category, for an error another control
+     * of the page shows. Undefined when the flow has no step on the way to it.
      *
      * @internal
      */
-    goToCategory(categoryId: string): boolean {
-        const link = this.findingLink(categoryId);
-        if (!link || !this._allSteps.some((s) => s.categoryId === categoryId))
-            return false;
-        link.go();
-        return true;
+    linkToCategory(categoryId: string): FindingLink | undefined {
+        return this._allSteps.some((s) => s.categoryId === categoryId)
+            ? this.findingLink(categoryId)
+            : undefined;
     }
 
     /**

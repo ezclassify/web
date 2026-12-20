@@ -1460,7 +1460,34 @@ export abstract class ReadOnlyComponentBase
      */
     protected shownReport: RuleErrorReport = NO_RULE_ERRORS;
 
+    /** The report the field shows last, before its links were resolved. */
+    private reportToLink: RuleErrorReport = NO_RULE_ERRORS;
+
+    /**
+     * Resolve the shown errors' links again, for a field whose way to a
+     * category has changed since its report was shown, and show the report
+     * again when a link now names or reaches another control.
+     */
+    protected relinkRuleErrors(): void {
+        const relinked = withErrorLinks(
+            this.reportToLink,
+            this.scheme.concepts,
+            (category) => this.findingLink(category),
+        ).links;
+        const shown = this.shownReport.links;
+        const length = Math.max(relinked?.length ?? 0, shown?.length ?? 0);
+        for (let i = 0; i < length; i++) {
+            const was = shown?.[i];
+            const now = relinked?.[i];
+            if (was?.label !== now?.label || was?.to !== now?.to) {
+                this.showRuleErrors(this.reportToLink);
+                return;
+            }
+        }
+    }
+
     private showRuleErrors(report: RuleErrorReport): void {
+        this.reportToLink = report;
         report = withErrorLinks(report, this.scheme.concepts, (category) =>
             this.findingLink(category),
         );

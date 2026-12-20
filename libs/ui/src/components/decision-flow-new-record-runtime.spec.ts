@@ -356,6 +356,12 @@ describe(
         it('says what the whole owes on the line of the scope that writes it', async () => {
             const form = await mount('capco-demo-dap');
             await choose(form.flow, 'classification', 'TOP_SECRET');
+            // While the flow is open, what a step not reached yet owes is held
+            // back, and so is what a step not on offer yet owes.
+            expect(steps(form.flow)).not.toContain('classified_by');
+            expect(findings(form.flow)['Classification Authority Block']).toBe(
+                '',
+            );
             await rest();
             // The release choice the level owes is said by naming its step, under
             // the level; what the document requires of the block, under the block.
@@ -414,6 +420,38 @@ describe(
             expect(findings(form.flow)['Classification Marking']).toBe('');
             // Paying the requirement opens and closes no step.
             expect(steps(form.flow)).toEqual(STEPS);
+        });
+
+        it('names the step a link opens once the choice that brings it is made', async () => {
+            const form = await mount('capco-demo-dap');
+            await choose(form.flow, 'classification', 'TOP_SECRET');
+            await choose(form.flow, 'authority_type', 'DERIVATIVE');
+            await rest();
+            expect(steps(form.flow)).toContain('classified_by');
+            const links = () =>
+                Object.fromEntries(
+                    Array.from(
+                        openFieldTools(
+                            form.flow,
+                        )?.querySelectorAll<HTMLElement>(
+                            '.ez-validation-errors__item',
+                        ) ?? [],
+                    ).map((item) => [
+                        item.querySelector('.ez-validation-errors__message')
+                            ?.textContent,
+                        item.querySelector<HTMLButtonElement>(
+                            '.ez-validation-errors__go',
+                        ),
+                    ]),
+                );
+            const lead = links()['Classified By is required.']!;
+            expect(lead.textContent).toBe('Go to Classified By');
+            lead.click();
+            await settle();
+            expect(
+                form.flow.querySelector('.ez-decision-flow__question-label')
+                    ?.textContent,
+            ).toContain('Classified By');
         });
 
         it('leads the release rule, which no fix answers yet, to the step that pays it', async () => {

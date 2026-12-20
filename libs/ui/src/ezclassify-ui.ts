@@ -31,7 +31,7 @@ import {
 import { bindRequiredWhen, REQUIRED_WHEN } from './required-when';
 import { acceptedValue, judgedAsHeld } from './loaded-value';
 import { assertionFactKey, assertionOriginKey } from './assertion-identity';
-import { fixAssertions } from './components/rule-errors';
+import { fixAssertions, type FindingLink } from './components/rule-errors';
 import { setMarkingText } from './components/marking-text';
 import {
     type Assertion as EngineAssertion,
@@ -3870,18 +3870,37 @@ export class EzClassifyUI {
     }
 
     /**
-     * Bring the author to the control that writes a category: a control with
-     * its own way there (a guided flow's step) takes it; any other is focused.
+     * The link to the control that writes a category, named for where it leads:
+     * a control with its own way there (a guided flow's step) supplies it; any
+     * other is focused, under the category's label.
      */
-    private leadTo(field: HTMLElement, categoryId: string): void {
+    private linkInto(
+        field: HTMLElement,
+        categoryId: string,
+    ): FindingLink | undefined {
         const instance = this.mounted.get(field) as
-            { goToCategory?: (categoryId: string) => boolean } | undefined;
-        if (instance?.goToCategory?.(categoryId)) return;
-        const area = this.controlArea(field);
-        const control = controlOf(area) ?? controlOf(field);
-        if (!control) return;
-        control.scrollIntoView?.({ block: 'nearest' });
-        control.focus();
+            | {
+                  linkToCategory?: (
+                      categoryId: string,
+                  ) => FindingLink | undefined;
+              }
+            | undefined;
+        const own = instance?.linkToCategory?.(categoryId);
+        if (own) return own;
+        const label = schemeEngineOf(this.resolveContext(field), field)
+            .listCategories()
+            .find((c) => c.id === categoryId)?.label;
+        if (!label) return undefined;
+        return {
+            label: t('finding.goTo').replace('{name}', () => label),
+            go: () => {
+                const area = this.controlArea(field);
+                const control = controlOf(area) ?? controlOf(field);
+                if (!control) return;
+                control.scrollIntoView?.({ block: 'nearest' });
+                control.focus();
+            },
+        };
     }
 
     /**
@@ -4637,30 +4656,15 @@ export class EzClassifyUI {
         // author to the control that does (see findingTarget).
         if (storeMarkingId && storeEligible && !holdsPart(el)) {
             const markingId = storeMarkingId;
+            const linkFor = (categoryId: string) => {
+                const target = this.findingTarget(el, markingId, categoryId);
+                return target ? this.linkInto(target, categoryId) : undefined;
+            };
             componentOpts.linkCategory = (categoryId) => {
-                if (!this.findingTarget(el, markingId, categoryId))
-                    return undefined;
-                const label = schemeEngineOf(this.resolveContext(el), el)
-                    .listCategories()
-                    .find((c) => c.id === categoryId)?.label;
-                return label
-                    ? {
-                          label: t('finding.goTo').replace(
-                              '{name}',
-                              () => label,
-                          ),
-                          // Resolved again on the press: the page may have
-                          // shown or hidden a control since.
-                          go: () => {
-                              const target = this.findingTarget(
-                                  el,
-                                  markingId,
-                                  categoryId,
-                              );
-                              if (target) this.leadTo(target, categoryId);
-                          },
-                      }
-                    : undefined;
+                const link = linkFor(categoryId);
+                // Resolved again on the press, the same way: the page may
+                // have shown or hidden a control since.
+                return link && { ...link, go: () => linkFor(categoryId)?.go() };
             };
         }
 
