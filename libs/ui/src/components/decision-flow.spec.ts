@@ -3421,6 +3421,46 @@ describe('DecisionFlow: compact layout', () => {
         };
     }
 
+    it('retries an unshared marking on leaving the flow, not when refreshing the focused option', async () => {
+        const publish = vi.fn<
+            (assertions: Assertion[], rendered: string) => void
+        >(() => flow.setShareFailed(false));
+        await flow.init(container, toCtx(createMockEngine()), {
+            initialValue: 'S:P',
+            onChange: publish,
+        });
+        await settle();
+        dots()[0].focus();
+        await settle();
+        const option = () =>
+            step().querySelector<HTMLButtonElement>(
+                '.ez-decision-flow__option[data-concept-id="SCOPE_FULL"]',
+            )!;
+        publish.mockClear();
+        flow.setShareFailed(true);
+        const outside = document.createElement('button');
+        document.body.appendChild(outside);
+        const restore = blurOnDetach();
+        try {
+            option().focus();
+            await settle();
+            expect(document.activeElement).toBe(option());
+            expect(publish).not.toHaveBeenCalled();
+
+            outside.focus();
+            await settle();
+            expect(document.activeElement).toBe(outside);
+            expect(publish).toHaveBeenCalledExactlyOnceWith(
+                flow.getAssertions(),
+                'S:P',
+            );
+        } finally {
+            restore();
+            outside.remove();
+            flow.destroy();
+        }
+    });
+
     it("opens on a pressed dot's step at its click, not on the press's focus, and keeps the dot through a judgment", async () => {
         await flow.init(container, toCtx(createMockEngine()));
         await settle();

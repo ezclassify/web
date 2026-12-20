@@ -451,11 +451,16 @@ export class DecisionFlow extends ComponentBase {
         void this.refreshOptions();
     };
 
+    protected override shareAgain(): void {
+        // Replacing the focused option fires focusout before focus is restored.
+        // Retrying here would publish again on every refresh of the options.
+        if (!this.rendering) super.shareAgain();
+    }
+
     /**
-     * A flow names its scopes as a list, in `scopes`; a flow mounted directly
-     * may list them in `scope` instead, space-separated. Every engine call for
-     * a step names that step's scope, so the base's single surface is the
-     * flow's scope only when it walks exactly one.
+     * A directly mounted flow can list scopes in `scope`, separated by spaces.
+     * Only a single scope narrows the engine's judgment. A flow spanning
+     * several scopes asks about the complete marking.
      */
     override async init(
         container: HTMLDivElement,
