@@ -4,7 +4,7 @@
  * The part is declared on the marking host the field is bound to, not on the
  * field itself, and its whole holds nothing yet: a sandbox row whose whole is
  * only the rollup of its rows. A rule that asks about the whole is unresolved
- * then, so the part is valid and carries the engine's `_whole_unverified`
+ * then, so the part is valid and carries the engine's `whole-unverified`
  * warning. The whole's own rules never judge it.
  */
 import { asContext } from '../../test-fixtures/as-context';
@@ -100,7 +100,7 @@ async function createEngine() {
                                     all: [
                                         { role: 'part' },
                                         {
-                                            target: 'context',
+                                            target: 'whole',
                                             category: 'partners',
                                             is: 'count_eq 0',
                                         },

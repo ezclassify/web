@@ -1,8 +1,8 @@
 import type {
     Assertion,
-    AssertionRef,
+    AssertionReference,
     ProcessResult,
-    Suggestion,
+    ConceptSuggestion,
 } from '@ezclassify/types';
 import { derivedAssertion, takenFromWhole } from '../assertion-identity';
 import { suggestionDepth } from './composer/suggestion-catalog';
@@ -36,15 +36,35 @@ export interface ChoiceOption<T> {
     origin: ChoiceOrigin | undefined;
     blocked: boolean;
     depth: number | undefined;
+    /** What choosing it would also need (see {@link requirementHint}). */
+    hint: string | undefined;
+}
+
+/**
+ * The note an offered option carries when choosing it would bring a
+ * requirement, in the engine's own words for what it would also need. The
+ * option stays selectable; once chosen, what is missing is an ordinary
+ * validation error with its fix. A row a conflict forbids carries none.
+ */
+export function requirementHint(
+    row: ConceptSuggestion | undefined,
+): string | undefined {
+    if (!row?.requires?.length || row.gated) return undefined;
+    const names = row.requires.map(({ display }) => display);
+    return t('choice.requiresHint').replace('{names}', () =>
+        names.join(t('choice.namesSeparator')),
+    );
 }
 
 type SuggestionsByCategory = ReadonlyMap<
     string,
-    ReadonlyMap<string, Suggestion>
+    ReadonlyMap<string, ConceptSuggestion>
 >;
 
-function indexSuggestions(rows: readonly Suggestion[]): SuggestionsByCategory {
-    const result = new Map<string, Map<string, Suggestion>>();
+function indexSuggestions(
+    rows: readonly ConceptSuggestion[],
+): SuggestionsByCategory {
+    const result = new Map<string, Map<string, ConceptSuggestion>>();
     for (const row of rows) {
         const category = result.get(row.categoryId) ?? new Map();
         if (!category.has(row.conceptId)) category.set(row.conceptId, row);
@@ -70,13 +90,14 @@ export class ChoiceAvailability {
         return this.baseline !== null;
     }
 
-    updateBaseline(rows: readonly Suggestion[] | null): boolean {
+    updateBaseline(rows: readonly ConceptSuggestion[] | null): boolean {
         const signature = JSON.stringify(
             rows?.map((row) => [
                 row.categoryId,
                 row.conceptId,
                 suggestionDepth(row),
                 row.gated ?? false,
+                row.requires ?? null,
             ]) ?? null,
         );
         if (signature === this.baselineSignature) return false;
@@ -88,7 +109,7 @@ export class ChoiceAvailability {
     /** A null key withdraws live suggestions. An older answer never redraws. */
     refresh(
         key: string | null,
-        read: () => Promise<Suggestion[]>,
+        read: () => Promise<ConceptSuggestion[]>,
         changed: () => void,
     ): Promise<void> {
         if (key === this.requestKey) return this.loading;
@@ -154,6 +175,7 @@ export class ChoiceAvailability {
                 depth:
                     (liveRow && suggestionDepth(liveRow)) ??
                     (baseRow && suggestionDepth(baseRow)),
+                hint: held ? undefined : requirementHint(liveRow ?? baseRow),
             });
         }
         // A live tier order places newly offered children beside their parent.
@@ -232,13 +254,13 @@ export function choiceBlockReason(
         (error) => !currentMessages.includes(error.message),
     );
     const fixes = result.appliedFixes ?? [];
-    const touches = (refs: readonly AssertionRef[] | undefined) =>
+    const touches = (refs: readonly AssertionReference[] | undefined) =>
         (refs ?? []).some((ref) => ref.conceptId === conceptId);
     return (
-        errors.find((error) => error.affectedConcepts?.includes(conceptId))
+        errors.find((error) => touches(error.affectedConcepts))?.message ??
+        fixes.find((fix) => touches(fix.removes) || touches(fix.adds))
             ?.message ??
-        fixes.find((fix) => touches(fix.remove) || touches(fix.add))?.message ??
-        fixes.find((fix) => (fix.remove ?? []).length > 0)?.message ??
+        fixes.find((fix) => (fix.removes ?? []).length > 0)?.message ??
         errors[0]?.message ??
         t('composer.unavailable')
     );

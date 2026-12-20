@@ -135,22 +135,22 @@ for (const remote of [false, true]) {
             // holds (6); the store commits the whole and evaluates its named
             // condition (2); the decision flow judges the record scope (the
             // header scope's judgment is the field's own) and the whole,
-            // offers each scope's options and writes its step (5); the store
+            // asks once for options and writes its step (4); the store
             // rolls up the level and reads the part fields against the new
             // whole (2); the facets refresh (1) and the computed banner reads
             // its empty part against the whole (1). Nothing judges a view's
             // text again, and nothing writes what the commit already wrote.
-            expect(distinct(engine, from).size).toBe(17);
+            expect(distinct(engine, from).size).toBe(16);
 
             from = engine.calls.length;
             await publishFacetSelection(ui.store, 'doc', 'signer', ['ALICE']);
             await settle();
             // The store commits the whole and evaluates its condition (2), the
             // marking is written in the two scopes' formats (2), the decision
-            // flow judges both scopes and the whole and offers each scope's
-            // options (5), the store rolls up the level and reads the parts
+            // flow judges both scopes and the whole and asks once for
+            // options (4), the store rolls up the level and reads the parts
             // against the whole (2), and the facets refresh (2).
-            expect(distinct(engine, from).size).toBe(13);
+            expect(distinct(engine, from).size).toBe(12);
 
             from = engine.calls.length;
             body.focus();

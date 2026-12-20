@@ -58,7 +58,7 @@ async function makeEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 0,

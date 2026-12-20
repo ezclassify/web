@@ -82,7 +82,7 @@ function createProfile(): SchemePublicView {
                 view: 'default',
             },
         ],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 

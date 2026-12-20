@@ -235,7 +235,7 @@ export class DecisionFlowForm {
                 pending.map(async ({ native, scope, format }) => {
                     if (!native.value) return [];
                     const result = await this.engine.validate(native.value, {
-                        surface: scope,
+                        scope,
                         outputFormat: format,
                     });
                     if (

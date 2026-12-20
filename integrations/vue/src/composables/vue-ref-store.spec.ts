@@ -6,7 +6,11 @@ import {
     type EzClassifyStoreProcessResult,
     type FacetState,
 } from '@ezclassify/ui';
-import type { Assertion, RenderAssessment } from '@ezclassify/types';
+import type {
+    Assertion,
+    ConceptSuggestion,
+    RenderAssessment,
+} from '@ezclassify/types';
 import {
     createPassThroughEngine,
     runEzClassifyStoreConformance,
@@ -24,6 +28,21 @@ const EMPTY_RENDER_ASSESSMENT: RenderAssessment = {
     conflicts: [],
     unrepresentable: [],
 };
+
+function tierOption(conceptId: string): ConceptSuggestion {
+    return {
+        kind: 'concept',
+        categoryId: 'tier',
+        conceptId,
+        label: conceptId,
+        description: '',
+        name: conceptId,
+        views: { default: conceptId },
+        group: 'Tier',
+        selected: false,
+        order: 0,
+    };
+}
 
 function passThrough(): EzClassifyStoreEngine {
     return createPassThroughEngine() as EzClassifyStoreEngine;
@@ -265,13 +284,10 @@ describe('VueRefStore: facet listeners only fire when the facet state changes', 
             suggest: vi
                 .fn()
                 .mockReturnValueOnce({
-                    suggestions: [{ categoryId: 'tier', conceptId: 'a' }],
+                    suggestions: [tierOption('a')],
                 })
                 .mockReturnValue({
-                    suggestions: [
-                        { categoryId: 'tier', conceptId: 'a' },
-                        { categoryId: 'tier', conceptId: 'b' },
-                    ],
+                    suggestions: [tierOption('a'), tierOption('b')],
                 }),
         } as unknown as EzClassifyStoreEngine;
         const store = new VueRefStore(engineSuggestToggle);
@@ -315,13 +331,7 @@ describe('VueRefStore: facet listeners only fire when the facet state changes', 
                 // One suggestion each time, but a different concept, same length, different content.
                 const conceptId = call === 1 ? 'a' : 'b';
                 return {
-                    suggestions: [
-                        {
-                            categoryId: 'tier',
-                            conceptId,
-                            score: 1,
-                        } as unknown as import('@ezclassify/types').Suggestion,
-                    ],
+                    suggestions: [tierOption(conceptId)],
                 };
             },
         } as unknown as EzClassifyStoreEngine;
@@ -365,18 +375,7 @@ describe('VueRefStore: facet listeners only fire when the facet state changes', 
                 call++;
                 const second = call === 1 ? 'b' : 'c'; // first element stays 'a', second element changes
                 return {
-                    suggestions: [
-                        {
-                            categoryId: 'tier',
-                            conceptId: 'a',
-                            score: 1,
-                        } as unknown as import('@ezclassify/types').Suggestion,
-                        {
-                            categoryId: 'tier',
-                            conceptId: second,
-                            score: 1,
-                        } as unknown as import('@ezclassify/types').Suggestion,
-                    ],
+                    suggestions: [tierOption('a'), tierOption(second)],
                 };
             },
         } as unknown as EzClassifyStoreEngine;

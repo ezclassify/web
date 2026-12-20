@@ -17,7 +17,7 @@ import {
 import { getMountHost } from '../mount-host-registry';
 import { ComponentBase, type ComponentOptions } from './component-base';
 import { createAnnouncer, announce } from './component-utils';
-import type { ConceptView, Suggestion } from '@ezclassify/types';
+import type { ConceptView, ConceptSuggestion } from '@ezclassify/types';
 import type { ComponentEngineSource } from './component-base-readonly';
 import categoryChecklistCss from './category-checklist.css?inline';
 import {
@@ -34,6 +34,7 @@ import {
 import { t } from '../i18n';
 import { createFieldAction, type ToggleAction } from './clear-button';
 import { chromeReach } from './field-chrome';
+import { attachOptionHint, optionHintOf } from './option-hint';
 
 const CATEGORY_CHECKLIST_CSS: string = categoryChecklistCss;
 
@@ -113,7 +114,7 @@ export class CategoryChecklist extends ComponentBase {
         ];
         return this.availability.refresh(
             needsLive
-                ? JSON.stringify([live, this.getProcessingContext()])
+                ? JSON.stringify([live, this.getMarkingPlacement()])
                 : null,
             () => this.composerSuggestions(live),
             () => this.render(),
@@ -292,7 +293,7 @@ export class CategoryChecklist extends ComponentBase {
      * `null` means the store has no answer, so show all metadata choices. `[]`
      * means no baseline choices, so show checked and live choices only.
      */
-    applyAllowableOptions(options: Suggestion[] | null): void {
+    applyAllowableOptions(options: ConceptSuggestion[] | null): void {
         if (!this.availability.updateBaseline(options)) return;
         void this.refreshAvailability();
         this.render();
@@ -425,7 +426,8 @@ export class CategoryChecklist extends ComponentBase {
                 (box, index) =>
                     box.dataset.conceptId === available[index].concept.id &&
                     box.parentElement?.dataset.depth ===
-                        String(available[index].depth ?? 0),
+                        String(available[index].depth ?? 0) &&
+                    optionHintOf(box.parentElement) === available[index].hint,
             )
         ) {
             boxes.forEach((box, index) =>
@@ -658,7 +660,7 @@ export class CategoryChecklist extends ComponentBase {
         const visible = new Set(filtered);
         let column: HTMLDivElement | null = null;
         for (const choice of available) {
-            const { concept, depth = 0, origin } = choice;
+            const { concept, depth = 0, origin, hint } = choice;
             if (!depth) column = null;
             if (!visible.has(choice)) continue;
             if (!column) {
@@ -731,6 +733,15 @@ export class CategoryChecklist extends ComponentBase {
             if (checkbox.title) item.title = checkbox.title;
 
             item.append(checkbox, box, label);
+            if (hint)
+                attachOptionHint({
+                    target: item,
+                    hint,
+                    root: this.options.root,
+                    focusables: [checkbox],
+                    cue: label,
+                    visible: this.shouldShowTooltip(),
+                });
             this.updateChoiceState(checkbox, origin);
             column.appendChild(item);
         }

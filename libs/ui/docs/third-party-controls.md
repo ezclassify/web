@@ -82,6 +82,29 @@ For a single-select, pass zero or one concept id to `setSelected`. For a
 multiselect, pass every selected concept id. A selected item may instead be
 `{ conceptId, value }` when the concept captures a value.
 
+### What an option tells the control
+
+Show the choices the engine offers in `allowableOptions`. A scheme may require
+a level or another initial choice before offering the rest. Keep selected
+values visible and removable even if the latest answer omits them. Once the
+marking is established, a missing requirement does not hide a choice. When the
+user chooses an option that needs something else, the engine explains it in
+`snapshot.marking.errors`. Each proposal in `snapshot.marking.proposedFixes`
+names the ids of the errors it clears in `resolves`.
+
+- A `requires` entry names a `conceptId` and its `display` in the current
+  format. Use the display text in a hint such as "Also needs NOFORN". Include
+  the hint in the option's tooltip and accessible description. Keep the option
+  selectable.
+- `gated: true` marks an option a conflict with the marking rules out. It
+  appears only when a picker asks with a filter and `includeGated`, as a typed
+  search does to explain why a match is missing. Show it disabled, if at all.
+
+The built-in pickers keep the option its usual size, mark its label with a
+dotted underline, show the hint in the option's tooltip on hover and keyboard
+focus, and read it as the option's description. The native `<select>` binding
+puts it in the option's `title`.
+
 ## jQuery / Select2 shape
 
 ```ts

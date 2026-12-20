@@ -46,7 +46,7 @@ async function engine() {
                                     id: 'level',
                                     label: 'Level',
                                     single: true,
-                                    required: false,
+
                                     rollup: 'max',
                                     position: 0,
                                 },

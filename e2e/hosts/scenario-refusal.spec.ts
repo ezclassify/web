@@ -22,12 +22,27 @@ for (const viewport of [
                 response.url().includes('/v1/ctx/cedar-valley/1.0.0'),
             );
             await page.goto('/');
-            expect((await refusal).status()).toBe(404);
-            // A Context the deployment does not hold is refused with the same
-            // constant body as an unauthenticated request, so it names
-            // nothing; a missing version of a held Context names the version.
+            const response = await refusal;
+            expect(response.status()).toBe(404);
+            const body = await response.json();
+            const message =
+                scenario === 'context-not-found'
+                    ? 'Not found.'
+                    : 'Context version not found.';
+            if (scenario === 'context-not-found') {
+                expect(body).toEqual({ code: 'NOT_FOUND', message });
+            } else {
+                expect(body).toMatchObject({
+                    code: 'NOT_FOUND',
+                    message,
+                    detail: {
+                        parameter: 'version',
+                        resource: { kind: 'version', id: '9.9.9' },
+                    },
+                });
+            }
             await expect(page.getByTestId('connection-error')).toContainText(
-                scenario === 'context-not-found' ? 'not_found' : '9.9.9',
+                message,
             );
             await expect(page.locator('.marking-field-host')).toHaveCount(0);
             await page.screenshot({

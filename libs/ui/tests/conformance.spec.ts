@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import type { EzClassifyClient } from '@ezclassify/rest-client';
 import type {
-    GuideRuleSelection,
+    GuideSelection,
     RemoteContextSchemeEngineAdapter,
 } from '@ezclassify/types';
 import { EzClassifyUI } from '@ezclassify/ui';
@@ -160,33 +160,23 @@ async function runViaForms(
 
     if (method === 'evaluateGuide') {
         const loaded = guide();
-        return loaded.evaluate(
-            loaded.listGuideMeta()[0].id,
-            args[0] as string[],
-        );
+        return loaded.evaluate([
+            {
+                guideId: loaded.listGuideMeta()[0].id,
+                ruleIds: args[0] as string[],
+            },
+        ]);
     }
     if (method === 'evaluateMany') {
-        return guide().evaluateMany(args[0] as GuideRuleSelection[]);
+        return guide().evaluate(args[0] as GuideSelection[]);
     }
     if (method === 'guideScan') {
         const hits = await guide().scan(args[0] as string);
         return {
             count: hits.length,
-            firstRuleId:
-                (hits[0] as { rule: { id: string } } | undefined)?.rule?.id ??
-                null,
-            firstStart:
-                (
-                    hits[0] as
-                        | { spans?: Array<{ start: number; end: number }> }
-                        | undefined
-                )?.spans?.[0]?.start ?? null,
-            firstEnd:
-                (
-                    hits[0] as
-                        | { spans?: Array<{ start: number; end: number }> }
-                        | undefined
-                )?.spans?.[0]?.end ?? null,
+            firstRuleId: hits[0]?.rule.ruleId ?? null,
+            firstStart: hits[0]?.spans?.[0]?.span.start ?? null,
+            firstEnd: hits[0]?.spans?.[0]?.span.end ?? null,
             results: hits,
         };
     }
@@ -236,8 +226,8 @@ async function dispatchOnEngine(
                 engine.scan as (...a: unknown[]) => Promise<{
                     results: Array<{
                         marking?: string;
-                        start?: number;
-                        result?: { rendered?: string };
+                        span: { start: number };
+                        validation: { rendered: string };
                     }>;
                     unread: unknown[];
                 }>
@@ -245,8 +235,8 @@ async function dispatchOnEngine(
             return {
                 count: regions.length,
                 firstMarking: regions[0]?.marking ?? null,
-                firstStart: regions[0]?.start ?? null,
-                firstRendered: regions[0]?.result?.rendered ?? null,
+                firstStart: regions[0]?.span.start ?? null,
+                firstRendered: regions[0]?.validation.rendered ?? null,
                 results: regions,
                 unread,
             };
@@ -262,15 +252,10 @@ async function dispatchOnEngine(
             ];
             const formatId =
                 typeof second === 'string' ? second : second?.format;
-            return {
-                result: (
-                    await (
-                        engine.render as (
-                            ...a: unknown[]
-                        ) => Promise<{ rendered: string }>
-                    )(assertions, formatId)
-                ).rendered,
-            };
+            return (engine.render as (...a: unknown[]) => unknown)(
+                assertions,
+                formatId,
+            );
         }
         case 'diff':
             return (engine.diff as (...a: unknown[]) => unknown)(...args);

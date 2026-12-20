@@ -52,6 +52,7 @@ import {
 import { suggestionDepth } from './suggestion-catalog';
 import { ruleErrorsFrom } from '../rule-errors';
 import { dismissStatusMarkPopover, setStatusMarkDraft } from '../status-mark';
+import { OPTION_HINT_CUE } from '../option-hint';
 import composerCss from './composer.css?inline';
 
 /** More broken rules than this fold under one line in the result row. */
@@ -1712,14 +1713,12 @@ export class ComposerView {
         let cursor = 0;
         const spans = [...reading.unmatched].sort((a, b) => a.start - b.start);
         const problems: string[] = [];
-        if (this.controller.shape === 'additive') {
-            // Additive text sits on top of what the field already holds, so
-            // the row shows that marking (with whatever the text did read
-            // folded in) followed by the fragments still unread. The typed
-            // text alone would claim the field saves only the fragment.
-            if (reading.rendered) {
+        if (reading.renderedFacts !== undefined) {
+            // Recognition spans refer to the draft, never to the rendering.
+            // Keep each occurrence, including identical words.
+            if (reading.renderedFacts) {
                 const held = document.createElement('span');
-                setMarkingText(held, reading.rendered);
+                setMarkingText(held, reading.renderedFacts);
                 into.append(held);
             }
             for (const span of spans) {
@@ -1981,6 +1980,7 @@ export class ComposerView {
                             row.action,
                             row.replaces ?? '',
                             row.gated,
+                            row.hint ?? '',
                             row.suggestion.label,
                             suggestionDepth(row.suggestion) ?? 0,
                             row.ranked?.matchedSpelling ?? '',
@@ -2096,7 +2096,7 @@ export class ComposerView {
             if (el.id === nextId) continue;
             el.classList.remove('ez-composer__row--active');
             el.querySelector('.ez-composer__definition')?.remove();
-            el.removeAttribute('aria-describedby');
+            this.describeRow(el);
         }
         if (!row || !nextId) return;
         const el = document.getElementById(nextId);
@@ -2123,10 +2123,23 @@ export class ComposerView {
             detail.replace(/\s*\n+\s*/g, ' ').trim(),
         );
         def.hidden = true;
-        el.title = detail;
+        el.title = row.hint ? `${row.hint}\n${detail}` : detail;
         def.id = `${el.id}-def`;
         el.appendChild(def);
-        el.setAttribute('aria-describedby', def.id);
+        this.describeRow(el);
+    }
+
+    /**
+     * Point a row's description at its note of what it would also need, then
+     * its definition while it has one.
+     */
+    private describeRow(el: HTMLElement): void {
+        const ids = [
+            el.querySelector('.ez-composer__also-needs')?.id,
+            el.querySelector('.ez-composer__definition')?.id,
+        ].filter((id): id is string => !!id);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
     }
 
     private rowElement(
@@ -2233,7 +2246,8 @@ export class ComposerView {
         }
         const line = document.createElement('span');
         line.className = 'ez-composer__line';
-        line.appendChild(this.span('ez-composer__short', sug.label));
+        const short = this.span('ez-composer__short', sug.label);
+        line.appendChild(short);
         const long =
             sug.name && sug.name.toLowerCase() !== sug.label.toLowerCase()
                 ? sug.name
@@ -2252,6 +2266,16 @@ export class ComposerView {
         }
         const action = this.actionText(row);
         if (action) line.appendChild(this.span('ez-composer__action', action));
+        if (row.hint) {
+            // A note that never blocks the row: a cue on its label, the note
+            // in the row's help on hover, and read as its description.
+            const hint = this.span('ez-composer__also-needs', row.hint);
+            hint.id = `${el.id}-hint`;
+            hint.hidden = true;
+            line.appendChild(hint);
+            short.classList.add(OPTION_HINT_CUE);
+            el.title = row.hint;
+        }
         if (s.mode === 'ranked' && sug.group) {
             line.appendChild(this.span('ez-composer__category', sug.group));
         }
@@ -2259,6 +2283,7 @@ export class ComposerView {
         if (row.gated && row.gatedReason) {
             el.appendChild(this.span('ez-composer__reason', row.gatedReason));
         }
+        this.describeRow(el);
         if (active) this.applyDefinition(el, row);
     }
 
@@ -2400,7 +2425,7 @@ export class ComposerView {
         this.gated.hidden = false;
         const caption = this.span(
             'ez-composer__gated-caption',
-            t('composer.notYetAvailable'),
+            t('composer.unavailable'),
         );
         this.gated.appendChild(caption);
         for (const row of s.gatedRows) {
@@ -2410,7 +2435,6 @@ export class ComposerView {
             el.append(
                 this.checkSlot(false),
                 this.span('ez-composer__short', row.suggestion.label),
-                this.span('ez-composer__reason', row.gatedReason ?? ''),
             );
             this.gated.appendChild(el);
         }

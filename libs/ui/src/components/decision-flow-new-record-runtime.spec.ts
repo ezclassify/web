@@ -7,11 +7,11 @@
  * combined decision-flow hosts), and banners of the whole. Its Context is the
  * built-in CAPCO demo with the DAP layer, whose rules make a classified whole
  * owe a release choice, so a level chosen first leaves the whole invalid until
- * that choice is made. While it owes one, the engine offers only the options
- * that pay it; the flow keeps every step it walks and every choice the author
- * made, and walks the same steps the plain CAPCO demo Context does. The same
- * holds when the portions are marked first and roll up to more than the level
- * chosen covers: the whole stays what the author chose.
+ * that choice is made. Both Contexts offer only levels at first. Choosing a
+ * level opens the same steps in both, even while a release choice is owed. The
+ * flow keeps every choice the author made. The same holds when the portions are
+ * marked first and roll up to more than the level chosen covers: the whole
+ * stays what the author chose.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
@@ -20,6 +20,8 @@ import {
     demoRuntimeSettled,
 } from '../../../../test-support/demo-runtime';
 import { EzClassifyUI } from '../ezclassify-ui';
+import { openFieldTools } from '../../test-fixtures/marking-tools';
+import { OPTION_HINT_CUE, optionHintOf } from './option-hint';
 
 const BLOCK =
     'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231';
@@ -50,11 +52,20 @@ const STEPS = [
     'classification',
     'owner_producer',
     'sci_controls',
+    'aem',
     'dissemination',
     'authority_type',
     'declass_type',
-    'source_list',
 ];
+
+/** What the DAP layer requires of a classified whole, in the engine's words. */
+const RELEASE_RULE =
+    'Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY';
+/** What a classified level would also need under the DAP layer. */
+const RELEASE_NOTE = 'Also needs NOFORN / REL TO / RELIDO / DISPLAY ONLY';
+
+/** The levels the CAPCO demo offers, in its order. */
+const LEVELS = ['UNCLASSIFIED', 'CONFIDENTIAL', 'SECRET', 'TOP_SECRET'];
 
 let ui: EzClassifyUI | undefined;
 afterEach(() => {
@@ -117,14 +128,25 @@ const steps = (flow: HTMLElement) =>
         flow.querySelectorAll<HTMLElement>('.ez-decision-flow__step-dot'),
     ).map((dot) => dot.dataset.categoryId);
 
-/** Open the flow, go to a step by its dot and press one of its options. */
-async function choose(flow: HTMLElement, category: string, concept: string) {
+/** Open the flow and go to a step by its dot. */
+async function goTo(flow: HTMLElement, category: string) {
     flow.querySelector<HTMLElement>('.ez-decision-flow')!.click();
     await settle();
     flow.querySelector<HTMLElement>(
         `.ez-decision-flow__step-dot[data-category-id="${category}"]`,
     )!.click();
     await settle();
+}
+
+/** The options the open step shows. */
+const options = (flow: HTMLElement) =>
+    Array.from(
+        flow.querySelectorAll<HTMLButtonElement>('.ez-decision-flow__option'),
+    );
+
+/** Open the flow, go to a step by its dot and press one of its options. */
+async function choose(flow: HTMLElement, category: string, concept: string) {
+    await goTo(flow, category);
     flow.querySelector<HTMLElement>(
         `.ez-decision-flow__option[data-concept-id="${concept}"]`,
     )!.click();
@@ -209,12 +231,142 @@ describe(
             'keeps the chosen level and walks every step of both scopes under %s',
             async (contextId) => {
                 const form = await mount(contextId);
+                expect(steps(form.flow)).toEqual(['classification']);
                 await choose(form.flow, 'classification', 'TOP_SECRET');
                 expect(form.doc.value).toBe('TOP SECRET');
                 expect(form.level.value).toBe('TOP SECRET');
                 expect(steps(form.flow)).toEqual(STEPS);
             },
         );
+
+        it('shows the control the scheme keeps when RD supersedes FRD', async () => {
+            const form = await mount('capco-demo');
+            const controls = () =>
+                form.ui.store
+                    .get('doc')
+                    .assertions.filter((a) => a.categoryId === 'aem')
+                    .map((a) => a.conceptId);
+            await choose(form.flow, 'classification', 'SECRET');
+            await choose(form.flow, 'aem', 'FRD');
+            expect(controls()).toEqual(['FRD']);
+            expect(form.doc.value).toBe('SECRET//FRD');
+            await choose(form.flow, 'aem', 'RD');
+            expect(controls()).toEqual(['RD']);
+            expect(form.doc.value).toBe('SECRET//RD');
+            await goTo(form.flow, 'aem');
+            expect(
+                options(form.flow)
+                    .filter(
+                        (option) =>
+                            option.getAttribute('aria-checked') === 'true',
+                    )
+                    .map((option) => option.dataset.conceptId),
+            ).toEqual(['RD']);
+        });
+
+        it('offers levels first, explains what later choices would need and links the release error to its step', async () => {
+            const form = await mount('capco-demo-dap');
+            await goTo(form.flow, 'classification');
+            const levels = options(form.flow);
+            expect(levels.map((o) => o.dataset.conceptId)).toEqual(LEVELS);
+            expect(
+                levels.filter((o) => o.dataset.blocked !== undefined),
+            ).toEqual([]);
+            // A classified level would bring the release requirement, and says
+            // so as a note that describes it; UNCLASSIFIED brings none.
+            const levelNotes = Object.fromEntries(
+                levels.map((o) => [o.dataset.conceptId, optionHintOf(o)]),
+            );
+            expect(levelNotes).toEqual({
+                UNCLASSIFIED: undefined,
+                CONFIDENTIAL: RELEASE_NOTE,
+                SECRET: RELEASE_NOTE,
+                TOP_SECRET: RELEASE_NOTE,
+            });
+            const topSecret = levels.find(
+                (o) => o.dataset.conceptId === 'TOP_SECRET',
+            )!;
+            // The note is the option's description and shows in its tooltip
+            // on keyboard focus; the button shows only its label and a cue.
+            const topSecretNote =
+                topSecret.querySelector<HTMLElement>('.ez-option-hint')!;
+            expect(topSecretNote.hidden).toBe(true);
+            expect(
+                topSecret.getAttribute('aria-describedby')?.split(' '),
+            ).toContain(topSecretNote.id);
+            expect(topSecret.classList.contains(OPTION_HINT_CUE)).toBe(true);
+            topSecret.focus();
+            await vi.waitFor(() =>
+                expect(
+                    document.body.querySelector('.ez-tooltip:not([hidden])')
+                        ?.textContent,
+                ).toContain(RELEASE_NOTE),
+            );
+            topSecret.blur();
+            expect(steps(form.flow)).toEqual(['classification']);
+            await choose(form.flow, 'classification', 'UNCLASSIFIED');
+            // A control that needs a different level says so in its note.
+            await goTo(form.flow, 'sci_controls');
+            const controls = options(form.flow);
+            expect(
+                controls.filter((o) => o.dataset.blocked !== undefined),
+            ).toEqual([]);
+            const si = controls.find((o) => o.dataset.conceptId === 'SI')!;
+            expect(optionHintOf(si)).toBe(
+                'Also needs CONFIDENTIAL / SECRET / TOP SECRET',
+            );
+            const note = si.querySelector('.ez-option-hint')!;
+            expect(si.getAttribute('aria-describedby')?.split(' ')).toContain(
+                note.id,
+            );
+            // Every marking owes a level, so only an option that narrows the
+            // levels it may have says so.
+            await goTo(form.flow, 'dissemination');
+            const notes = () =>
+                Object.fromEntries(
+                    options(form.flow).map((o) => [
+                        o.dataset.conceptId,
+                        optionHintOf(o),
+                    ]),
+                );
+            expect(notes()).toEqual({
+                'ORCON': 'Also needs CONFIDENTIAL / SECRET / TOP SECRET',
+                'NOFORN': undefined,
+                'REL-TO': undefined,
+                'RELIDO': undefined,
+                'DISPLAY-ONLY': undefined,
+            });
+
+            await choose(form.flow, 'classification', 'TOP_SECRET');
+            expect(form.doc.value).toBe('TOP SECRET');
+            expect(steps(form.flow)).toEqual(STEPS);
+            await rest();
+            // The level's line names the step it owes and says why, in the
+            // engine's words.
+            expect(findings(form.flow)['Classification Marking']).toBe(
+                `Missing: Dissemination Control${RELEASE_RULE}`,
+            );
+            // The way to pay it is the step it names, a press away.
+            expect(
+                Array.from(
+                    form.flow.querySelectorAll<HTMLElement>(
+                        '.ez-decision-flow__missing-step',
+                    ),
+                    (link) => link.getAttribute('aria-label'),
+                ),
+            ).toContain('Go to Dissemination Control');
+            const problems = Array.from(
+                openFieldTools(form.flow)?.querySelectorAll(
+                    '.ez-validation-errors__message',
+                ) ?? [],
+                (message) => message.textContent,
+            );
+            expect(problems).toContain(RELEASE_RULE);
+            // With the level chosen, no dissemination option needs anything
+            // more: any of them pays what the whole owes.
+            await goTo(form.flow, 'dissemination');
+            expect(Object.values(notes())).toEqual(Array(5).fill(undefined));
+        });
 
         it('keeps the level when the next choice still leaves the whole owing a release choice', async () => {
             const form = await mount('capco-demo-dap');
@@ -228,25 +380,170 @@ describe(
         it('says what the whole owes on the line of the scope that writes it', async () => {
             const form = await mount('capco-demo-dap');
             await choose(form.flow, 'classification', 'TOP_SECRET');
+            // While the flow is open, what a step not reached yet owes is held
+            // back, and so is what a step not on offer yet owes.
+            expect(steps(form.flow)).not.toContain('classified_by');
+            expect(findings(form.flow)['Classification Authority Block']).toBe(
+                '',
+            );
             await rest();
             // The release choice the level owes is said by naming its step, under
             // the level; what the document requires of the block, under the block.
             expect(findings(form.flow)).toEqual({
-                'Classification Marking': 'Missing: Dissemination Control',
+                'Classification Marking': `Missing: Dissemination Control${RELEASE_RULE}`,
                 'Classification Authority Block':
                     'Missing: Classification Authority Type, Declassification Instruction TypeClassified By is required.',
             });
+            // In the tools, the same requirement leads to the flow's own step,
+            // not to the block field the hidden fields mode holds.
+            const row = Array.from(
+                openFieldTools(form.flow)?.querySelectorAll<HTMLElement>(
+                    '.ez-validation-errors__item',
+                ) ?? [],
+            ).find((item) =>
+                item.textContent?.startsWith('Classified By is required.'),
+            )!;
+            const lead = row.querySelector<HTMLButtonElement>(
+                '.ez-validation-errors__go',
+            )!;
+            expect(lead.textContent).toBe(
+                'Go to Classification Authority Type',
+            );
+            lead.click();
+            await settle();
+            expect(
+                form.flow.querySelector('.ez-decision-flow__question-label')
+                    ?.textContent,
+            ).toContain('Classification Authority Type');
+            expect(form.record.ownerDocument.activeElement).not.toBe(
+                form.record,
+            );
+            await rest();
+            // A required value the flow asks for only once its authority type
+            // is chosen leads there: the missing step the line names.
+            const go = Array.from(
+                form.flow.querySelectorAll<HTMLButtonElement>(
+                    '.ez-decision-flow__missing-step',
+                ),
+            ).find(
+                (button) =>
+                    button.getAttribute('aria-label') ===
+                    'Go to Classification Authority Type',
+            )!;
+            go.click();
+            await settle();
+            expect(
+                form.flow.querySelector('.ez-decision-flow__question-label')
+                    ?.textContent,
+            ).toContain('Classification Authority Type');
+            await rest();
 
             await choose(form.flow, 'dissemination', 'NOFORN');
             await rest();
             expect(form.doc.value).toBe('TOP SECRET//NOFORN');
             expect(findings(form.flow)['Classification Marking']).toBe('');
-            // Paid, the marking opens a step the engine held back until then.
+            expect(steps(form.flow)).toEqual(STEPS);
+        });
+
+        it('keeps a stated choice when the author clears the level and chooses another', async () => {
+            const form = await mount('capco-demo');
+            await choose(form.flow, 'classification', 'TOP_SECRET');
+            await choose(form.flow, 'dissemination', 'NOFORN');
+            await choose(form.flow, 'classification', 'TOP_SECRET');
             expect(steps(form.flow)).toEqual([
-                ...STEPS.slice(0, 3),
-                'aem',
-                ...STEPS.slice(3),
+                'classification',
+                'dissemination',
             ]);
+            await choose(form.flow, 'classification', 'SECRET');
+            expect(form.doc.value).toBe('SECRET//NOFORN');
+        });
+
+        it('names the step a link opens once the choice that brings it is made', async () => {
+            const form = await mount('capco-demo-dap');
+            await choose(form.flow, 'classification', 'TOP_SECRET');
+            await choose(form.flow, 'authority_type', 'DERIVATIVE');
+            await rest();
+            expect(steps(form.flow)).toContain('classified_by');
+            const links = () =>
+                Object.fromEntries(
+                    Array.from(
+                        openFieldTools(
+                            form.flow,
+                        )?.querySelectorAll<HTMLElement>(
+                            '.ez-validation-errors__item',
+                        ) ?? [],
+                    ).map((item) => [
+                        item.querySelector('.ez-validation-errors__message')
+                            ?.textContent,
+                        item.querySelector<HTMLButtonElement>(
+                            '.ez-validation-errors__go',
+                        ),
+                    ]),
+                );
+            const lead = links()['Classified By is required.']!;
+            expect(lead.textContent).toBe('Go to Classified By');
+            lead.click();
+            await settle();
+            expect(
+                form.flow.querySelector('.ez-decision-flow__question-label')
+                    ?.textContent,
+            ).toContain('Classified By');
+        });
+
+        it('links the release error to its step while the authority block is incomplete', async () => {
+            const form = await mount('capco-demo-dap');
+            await choose(form.flow, 'classification', 'TOP_SECRET');
+            await rest();
+            const line = form.flow.querySelector<HTMLElement>(
+                '.ez-decision-flow__scope .ez-decision-flow__problems',
+            )!;
+            const state = form.ui.store.get('doc');
+            const release = state.errors.find(
+                (error) => error.message === RELEASE_RULE,
+            )!;
+            expect(release).toBeDefined();
+            expect(
+                state.proposedFixes?.some((fix) =>
+                    fix.resolves.includes(release.id),
+                ),
+            ).toBe(true);
+            expect(line.textContent).toContain(RELEASE_RULE);
+            line.querySelector<HTMLButtonElement>(
+                '.ez-decision-flow__missing-step',
+            )!.click();
+            await settle();
+            expect(
+                form.flow.querySelector('.ez-decision-flow__question-label')
+                    ?.textContent,
+            ).toContain('Dissemination Control');
+            expect(steps(form.flow)).toEqual(STEPS);
+        });
+
+        it('in fields, puts the release rule under the marking field and the block requirements under the block field, each where the author writes it', async () => {
+            const form = await mount('capco-demo-dap');
+            form.fields.hidden = false;
+            form.guided.hidden = true;
+            await commit(form.header, 'TOP SECRET');
+            const under = (id: string) =>
+                form.root.querySelector<HTMLElement>(
+                    `#${id}-wrap .ez-validation-errors`,
+                );
+            const header = under('header')!;
+            expect(header.textContent).toContain(RELEASE_RULE);
+            const record = under('record')!;
+            for (const owed of [
+                'Classification Authority Type is required.',
+                'Classified By is required.',
+                'Declassification Instruction Type is required.',
+            ])
+                expect(record.textContent).toContain(owed);
+            expect(record.textContent).not.toContain(RELEASE_RULE);
+            expect(header.textContent).not.toContain('Classified By');
+            // Each field writes what its errors are about: the author is
+            // there already, so neither leads anywhere.
+            expect(
+                form.root.querySelectorAll('#fields .ez-validation-errors__go'),
+            ).toHaveLength(0);
         });
 
         it('loses nothing switching between fields and the guided flow, half filled', async () => {

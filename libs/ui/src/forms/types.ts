@@ -1,7 +1,7 @@
+import type { MarkingPlacement } from '../scheme-parts';
 import type {
     Assertion,
-    CoverageReport,
-    ProcessingContext,
+    CheckCoverageResult,
     ProcessResult,
     SchemeMetaView,
     ValidateResult,
@@ -46,17 +46,21 @@ export interface BucketScheme {
     readonly hasParts?: boolean;
     process(
         input: string,
-        options: { outputFormat?: string; context?: ProcessingContext },
+        options: {
+            outputFormat?: string;
+            role?: MarkingPlacement['role'];
+            document?: MarkingPlacement['document'];
+        },
     ): ProcessResult | Promise<ProcessResult>;
     validate(
         input: string,
         options: { outputFormat?: string },
     ): ValidateResult | Promise<ValidateResult>;
     checkCoverage(
-        children: string[],
-        parent: string,
+        whole: string,
+        parts: string[],
         options: { outputFormat?: string },
-    ): CoverageReport | Promise<CoverageReport>;
+    ): CheckCoverageResult | Promise<CheckCoverageResult>;
     getSchemeMeta(): SchemeMetaView;
 }
 

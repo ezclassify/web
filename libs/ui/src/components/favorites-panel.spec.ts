@@ -51,7 +51,7 @@ function makeScheme(
                 categoryOrder: [],
             },
         ],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         labelPresets: [],
         hasParts: true,
         hasWholeCategoryRequirements: false,

@@ -2,7 +2,144 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "086d3bebb5f4533577c956e5226abd0084c4461863dc929fc95feadace690020": {
+        "187f96a3d4cef70b699aeebca857c510d4e467123fce07b194b197f4071d3bcf": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "exceeds-whole",
+                            "message": "This part exceeds its whole: the whole does not cover HIGH."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "banner",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1b55b80b4898a4558c488eb2b6d456ddd38a993ad9fb154d3860fcd7150f572d": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultPartOutputFormat": "default",
+                "defaultScope": "banner",
+                "defaultWholeOutputFormat": "default",
+                "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "ref-scheme-1",
+                "name": "Reference Scheme 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "20fdcb6b03d24c863b315239508e2605f0d997232f91a66803ae9d1e00b23c50": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2368c8cdb8798e2f09026d27fd236889fb3f3b577f26c8d35cb30196a122b9ec": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -42,8 +179,8 @@
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
+                        "scope": "banner",
                         "status": "complete",
-                        "surface": "banner",
                         "unmatched": []
                     },
                     "rendered": "LOW",
@@ -53,69 +190,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "0c0b28cd29a6b9982c76baa910e4ed568283ac5912b4abfb657eb360e1bbd038": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "MED",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["MED"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "MED",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "10647f6eb05b831046e404f1cb26121a83dd3d67a9c4e55a01ef446551f62247": {
-            "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "19c837228750f67ba55641985713fb37bf3f71f18a4748a9227545b47e444b43": {
+        "257b5b8443c7559606d6e05b711a3a6a7ea912d9e0a92ba6417c083f4ce12a21": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -136,320 +217,40 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "aggregate"
                         }
                     ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
                     "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "banner",
-                        "unmatched": []
-                    },
-                    "rendered": "HIGH",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "27d00e22e0e4055162d12b7415ae25af666a8970eee415f425f5691131503b86": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "defaultScope": "banner",
-                "description": "Canonical conformance test scheme. Two categories: level (max rollup, required) and controls (union rollup, optional). Four concepts: LOW/MED/HIGH in level, CTRL-A in controls requiring parent HIGH.",
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "ref-scheme-1",
-                "name": "Reference Scheme 1",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "326c5ef1c38b7cc2e210bf00013bf30a7c312226a2d252b5f0b79036d2ef83fd": {
-            "body": {
-                "id": "ref-scheme-1",
-                "scheme": {
-                    "id": "ref-scheme-1",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "ref-scheme-1",
-                        "roles": ["primary"],
-                        "selector": "ref-scheme-1",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "4bd640ed86c1dc859a0e6cab1379a1bdc4f6deb3504a024b0bad67b8c955b4a5": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "covered": false,
-                    "excess": [],
-                    "excessLabels": [],
                     "explanations": [
                         {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["HIGH"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "missing": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "missingLabels": ["HIGH"],
-                    "rendered": "HIGH"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "50cb51d8712d750933faddefeec135034192bf6ecf9266c630f0f0a292633c2c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["HIGH"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "HIGH",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "59ffd7bc3a240237da882e96a64cd645733707f458595a4ee5176a019b7dfdde": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["HIGH"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "HIGH",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
+        "2bc9e370234dae0e21c81a9c4c7f8ea911d0797da1433c8507907cd5a5af2b28": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "688f850a2f878c2eb10d94a06a93207ac6e99f7156d3f2f500894ac12ffa8ab1": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "categoryViews": {
-                        "controls": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner"
-                },
-                {
-                    "categoryOrder": ["level", "controls"],
-                    "categorySeparators": { "controls": "/", "level": "/" },
-                    "id": "portion",
-                    "mode": "inline",
-                    "separator": "/",
-                    "separatorBefore": { "controls": "/" },
-                    "surface": "banner",
-                    "view": "portion"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "757de5a61279b0084211165ee8b0c899d603697f386f483672786eead9ec2012": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "MED",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "MED" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "banner",
-                        "unmatched": []
-                    },
-                    "rendered": "MED",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "88c38a7dcf439fe3df118c0d0c41f0a4b9be2e0780badd0dbdb56a7c27b01910": {
+        "6749dff1a009dc2e6897a3e85bc42601e4ee7b1266a455f399f753fd3a58fd54": {
             "body": [
                 {
                     "aliases": [],
@@ -492,67 +293,13 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "9983e3d55f7d0deb29bf2b750789d694d1f840cd3a5a831dd464cf5b41f3e6c5": {
-            "body": {
-                "contextId": "sbx-7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "a2db25bb749d759eef06be7f57f61802f7261a65c9bb367e6d569c6e0c0c6f0d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "MED",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["MED"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "MED",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "a6a2e399a71554e3a2dd2b51d9ff6656802789915cd1c234854c1a45adf6097c": {
+        "67c8b08ea4b01b115b0ea3e9efd02f6ac64fa8e228fa319062c01e93d344e2b1": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -579,53 +326,70 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["LOW"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "LOW",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "aa6890105a633a53c6199a5547b12f6d69dac492d3255e0983c289242c334044": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
+        "69aa016af5da252860f3c731be55f61c4ab107fd1bea7f57f9bed2b1bfedc415": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
                 },
-                {
-                    "id": "controls",
-                    "label": "Controls",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
                 }
-            ],
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "GET",
+            "method": "POST",
             "statusCode": 200
         },
-        "cf76776c51677f8207d0f8f0f76e33abbb51b5a8bf375d5c8fdeef6d227eadee": {
+        "6a9f2f9ed4c78190693015ea46e33a01886bc1ca2ab3e4924a22de91396c979f": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -660,9 +424,12 @@
                     },
                     "errors": [
                         {
-                            "affectedConcepts": ["HIGH"],
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" }
+                            ],
                             "categoryId": "level",
-                            "constraintId": "_exceeds_whole",
+                            "id": "e1",
+                            "kind": "exceeds-whole",
                             "message": "This part exceeds its whole: the whole does not cover HIGH."
                         }
                     ],
@@ -672,8 +439,8 @@
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
+                        "scope": "banner",
                         "status": "complete",
-                        "surface": "banner",
                         "unmatched": []
                     },
                     "rendered": "HIGH",
@@ -683,69 +450,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "d090114dd6f67062640bc3de0cd11a5e848bf4cad46457377dff46bc59d59e8c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["HIGH"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "HIGH",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d2c21f9ba4fbffa46e0ab447382d3ab2b3551b6be8854e1145458aed00f4d26f": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "e3bebc38d965dd256f92946e7a5c5060423cf0d5462a510b09992c5c09ab12e7": {
+        "7219e913139978211aa30b3d417e2bf92eeb833ac8f2aad64a60d6e87681dfeb": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -785,8 +496,8 @@
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
+                        "scope": "banner",
                         "status": "complete",
-                        "surface": "banner",
                         "unmatched": []
                     },
                     "rendered": "LOW",
@@ -796,60 +507,22 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "e6ae22d8c3f949b4905da8721ba6cb295af16cfdde1d45b40dbfbf946f441702": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["LOW"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "LOW",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
+        "79668f8d45cda8d299e42c857ffdb5a8d255146715ed29ea88e7b61795999350": {
+            "body": [{ "id": "banner", "label": "Banner" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
-        "e7fca45634320d941c3653b055d930c9b0ef112b4cc538621103c0826f3094b2": {
+        "7c0a73f5ac570a464b0f048bbae76cad17eec47976da2b46ed40a3f6d2537662": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -876,27 +549,25 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["HIGH"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "HIGH",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "eb9d054852737bcb7563ed932d59be2b5516cb01c718ca8343ba0c5bbe317860": {
+        "84a0bc896f28c517f7bfc131b56dc2a706089137114b951e943d4b22407fc5a0": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -936,8 +607,8 @@
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
+                        "scope": "banner",
                         "status": "complete",
-                        "surface": "banner",
                         "unmatched": []
                     },
                     "rendered": "HIGH",
@@ -947,13 +618,37 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "f30799ee59209600468eff38fb9c32714700664db655181ee978a21a80839307": {
+        "86e2fa1e518e153b7d01a0a41a1d44b5299e9e4dfe5bffc0efc2ac32fe4450dd": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "controls",
+                    "label": "Controls",
+                    "position": 1,
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "973ac80e15c33838a8c4444ff8763187c035375c1ab9cfebf858f928f360a936": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -980,27 +675,127 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["HIGH"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "HIGH",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "ff997ba9a750cf668d06c968e1acae95e52a845f6c4e5f976929d05918aa2d1b": {
+        "a3aaa34c2efbe8d1c8a6da08cf304b2c2d4943419a90f6ea5bae62edb477d314": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "MED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["MED"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "MED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b14eb2b73f96e71b6e6bf8d138069d6aaf5355b5d228302120a97cc937ce69ad": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "MED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "MED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "banner",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "MED",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b7b2b67cae325fc949c65ff6d3bca2dfa7daa78c98bcea461139c5361fc13b79": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1033,35 +828,227 @@
                         "omitted": [],
                         "unrepresentable": []
                     },
-                    "errors": [
-                        {
-                            "affectedConcepts": ["HIGH"],
-                            "categoryId": "level",
-                            "constraintId": "_exceeds_whole",
-                            "message": "This part exceeds its whole: the whole does not cover HIGH."
-                        }
-                    ],
-                    "inputWasValid": false,
+                    "errors": [],
+                    "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
+                        "scope": "banner",
                         "status": "complete",
-                        "surface": "banner",
                         "unmatched": []
                     },
                     "rendered": "HIGH",
                     "renders": {},
-                    "valid": false,
+                    "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7ad0ad018a3ca313700fcbc7bb161e564bf98ede2a3e21925ffb10335da85591",
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "caae54e12b2c9168fc7e5c6bb652cc95894f241570f10cba4caddbb250ac9cf5": {
+            "body": {
+                "contextId": "sbx-19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "cc2b44461d672b238eb2fce005564c1d28c8824c0e4afe00d639baa6d8393e38": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "MED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["MED"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "MED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "deb483e72f256087d6f1a711aa037bc3067f8130dc6a7c0c2c505832f8b75534": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "edaa3c40f3f9b0f33075613b2034eb37af0784fd2ca703781205e1871c18eb08": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-scheme-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-scheme-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": false,
+                    "excess": [],
+                    "excessLabels": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "missing": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "missingLabels": ["HIGH"],
+                    "rendered": "HIGH"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fb96fa087901e5c016a79ac4627ea6a0cfec2fb0d172f1a90b733c59ad11c430": {
+            "body": {
+                "id": "ref-scheme-1",
+                "scheme": {
+                    "id": "ref-scheme-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-scheme-1",
+                        "roles": ["primary"],
+                        "selector": "ref-scheme-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "fbcc2e3aa7162dbfa9dd1dad1843c2026c2ff7c0a8ebc776e66d9f238a92967f": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "categoryViews": {
+                        "controls": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner"
+                },
+                {
+                    "categoryOrder": ["level", "controls"],
+                    "categorySeparators": { "controls": "/", "level": "/" },
+                    "id": "portion",
+                    "mode": "inline",
+                    "separator": "/",
+                    "separatorBefore": { "controls": "/" },
+                    "surface": "banner",
+                    "view": "portion"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         }
     }

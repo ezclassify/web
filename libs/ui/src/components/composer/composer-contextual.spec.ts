@@ -52,7 +52,7 @@ async function createContext() {
                             {
                                 id: 'level',
                                 label: 'Level',
-                                required: false,
+
                                 single: true,
                                 rollup: 'max',
                                 position: 1,
@@ -60,7 +60,7 @@ async function createContext() {
                             {
                                 id: 'control',
                                 label: 'Control',
-                                required: false,
+
                                 single: false,
                                 rollup: 'union',
                                 position: 2,

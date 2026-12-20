@@ -354,13 +354,27 @@ function clearBox(clearOf: TooltipPlacement['clearOf']): {
     };
 }
 
-/** The viewport, less its margin. */
+/** Hosts reserve space for fixed bars with scroll-padding on the root. */
 function viewportBox(): Box {
+    const style = window.getComputedStyle(document.documentElement);
+    const inset = (value: string, size: number) => {
+        const n = Number.parseFloat(value);
+        if (!Number.isFinite(n)) return 0;
+        return value.endsWith('%') ? (n * size) / 100 : n;
+    };
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const left = inset(style.scrollPaddingLeft, width);
+    const right = inset(style.scrollPaddingRight, width);
+    const top = inset(style.scrollPaddingTop, height);
+    const bottom = inset(style.scrollPaddingBottom, height);
+    const fitsX = left + right + 2 * VIEWPORT_MARGIN < width;
+    const fitsY = top + bottom + 2 * VIEWPORT_MARGIN < height;
     return {
-        left: VIEWPORT_MARGIN,
-        top: VIEWPORT_MARGIN,
-        right: window.innerWidth - VIEWPORT_MARGIN,
-        bottom: window.innerHeight - VIEWPORT_MARGIN,
+        left: VIEWPORT_MARGIN + (fitsX ? left : 0),
+        top: VIEWPORT_MARGIN + (fitsY ? top : 0),
+        right: width - VIEWPORT_MARGIN - (fitsX ? right : 0),
+        bottom: height - VIEWPORT_MARGIN - (fitsY ? bottom : 0),
     };
 }
 
@@ -375,8 +389,8 @@ function parentOf(el: Element): Element | null {
  * The part of the viewport where `el` can be seen: the viewport, cut down on
  * each axis by every ancestor that clips its overflow on that axis.
  */
-function visibleBox(el: HTMLElement): Box {
-    const box = viewportBox();
+function visibleBox(el: HTMLElement, viewport = viewportBox()): Box {
+    const box = { ...viewport };
     const clips = (overflow: string) =>
         /hidden|auto|scroll|clip/.test(overflow);
     for (
@@ -505,6 +519,7 @@ function placeTools(
 
 /** Tall controls still leave their tools reachable inside the viewport. */
 function placeToolsInViewport(
+    area: Box,
     anchor: Box,
     clear: Box,
     target: Box,
@@ -513,7 +528,6 @@ function placeToolsInViewport(
     rtl: boolean,
     preferAbove: boolean,
 ): ToolsPlacement {
-    const area = viewportBox();
     return (
         placeTools(
             anchor,
@@ -811,9 +825,10 @@ export function repositionTooltip(
     // Position near the target
     const rect = target.getBoundingClientRect();
     const tools = tip.classList.contains('ez-tooltip--tools');
+    const viewport = viewportBox();
     tip.style.maxWidth = tools
         ? ''
-        : Math.min(32 * 16, window.innerWidth - 16) + 'px'; // max 32rem
+        : Math.min(32 * 16, viewport.right - viewport.left) + 'px'; // max 32rem
 
     // Natural-size measurement temporarily expands the content section.
     // Retain its scroll position while laying the same focused actions out.
@@ -827,8 +842,6 @@ export function repositionTooltip(
     tip.style.removeProperty('--ez-tools-max-height');
     const tipRect = tip.getBoundingClientRect();
 
-    const margin = VIEWPORT_MARGIN;
-
     // Clear of a box: below, above or beside it, inside what clips it if
     // possible, else anywhere in the viewport (the tooltip itself lives in
     // the document body, so no ancestor actually clips it).
@@ -840,13 +853,13 @@ export function repositionTooltip(
     let toolsPlacement: ToolsPlacement | undefined;
     if (tools) {
         const anchor = clear?.anchor.getBoundingClientRect() ?? rect;
-        const area = clear ? visibleBox(clear.anchor) : viewportBox();
+        const area = clear ? visibleBox(clear.anchor, viewport) : viewport;
         const preferAbove =
             !!placement?.preferNearTarget &&
             !!clear &&
             rect.top + rect.bottom < clear.box.top + clear.box.bottom;
         const geometry = JSON.stringify([
-            ...[anchor, clear?.box ?? rect, rect, area, viewportBox()].flatMap(
+            ...[anchor, clear?.box ?? rect, rect, area, viewport].flatMap(
                 (box) => [box.left, box.top, box.right, box.bottom],
             ),
             tipRect.width,
@@ -871,6 +884,7 @@ export function repositionTooltip(
                   )
                 : null) ??
             placeToolsInViewport(
+                viewport,
                 anchor,
                 clear?.box ?? rect,
                 rect,
@@ -891,9 +905,9 @@ export function repositionTooltip(
                   clear.box,
                   rect,
                   tipRect,
-                  visibleBox(clear.anchor),
+                  visibleBox(clear.anchor, viewport),
                   rtl,
-              ) ?? placeClearOf(clear.box, rect, tipRect, viewportBox(), rtl))
+              ) ?? placeClearOf(clear.box, rect, tipRect, viewport, rtl))
             : null;
     const measured = tools ? tip.getBoundingClientRect() : tipRect;
     if (section) section.scrollTop = scrollTop;
@@ -910,14 +924,14 @@ export function repositionTooltip(
     } else if (placed) {
         ({ top, left } = placed);
     } else if (
-        rect.bottom + GAP + measured.height > window.innerHeight - margin &&
-        rect.top - GAP - measured.height >= margin
+        rect.bottom + GAP + measured.height > viewport.bottom &&
+        rect.top - GAP - measured.height >= viewport.top
     ) {
         top = rect.top - measured.height - GAP;
     }
     // Keep it on screen.
-    top = clamp(top, margin, window.innerHeight - measured.height - margin);
-    left = clamp(left, margin, window.innerWidth - measured.width - margin);
+    top = clamp(top, viewport.top, viewport.bottom - measured.height);
+    left = clamp(left, viewport.left, viewport.right - measured.width);
 
     tip.style.left = left + 'px';
     tip.style.top = top + 'px';
@@ -970,6 +984,35 @@ const LONG_PRESS_MOVE_CANCEL_PX = 10;
 /** How long the pointer rests on a target before its tooltip shows. */
 const HOVER_INTENT_MS = 300;
 
+/** Containers whose controls show no tooltip on focus until the author acts. */
+const quietContainers = new WeakSet<Element>();
+
+/**
+ * Let focus that the page moves into `container` on the author's behalf, such
+ * as following a link to a control, show no tooltip. The author's next key
+ * press or pointer press ends it, so focus they move themselves shows one
+ * again. Hover shows one throughout.
+ */
+export function quietFocusUntilInput(container: HTMLElement): void {
+    if (quietContainers.has(container)) return;
+    quietContainers.add(container);
+    const doc = container.ownerDocument;
+    const wake = () => {
+        quietContainers.delete(container);
+        doc.removeEventListener('keydown', wake, true);
+        doc.removeEventListener('pointerdown', wake, true);
+    };
+    doc.addEventListener('keydown', wake, true);
+    doc.addEventListener('pointerdown', wake, true);
+}
+
+function focusIsQuiet(target: Element): boolean {
+    for (let at: Element | null = target; at; at = at.parentElement) {
+        if (quietContainers.has(at)) return true;
+    }
+    return false;
+}
+
 /**
  * How long a tooltip stays once the pointer leaves its target or the tooltip
  * itself: long enough for the pointer to cross the gap between them.
@@ -978,8 +1021,9 @@ const LEAVE_DELAY_MS = 300;
 
 /**
  * Attach tooltip behavior to an element. Shows on hover and focus, hides on
- * leave/blur/Escape. Waits for content to be available before showing
- * (async-safe for lazy-loaded descriptions).
+ * leave/blur/Escape. Focus the page moves on the author's behalf can be kept
+ * quiet (see {@link quietFocusUntilInput}). Waits for content to be available
+ * before showing (async-safe for lazy-loaded descriptions).
  *
  * The tooltip can be hovered: once the pointer leaves the target it stays for a
  * short delay, and while the pointer is on the tooltip it stays, so a control
@@ -1161,7 +1205,7 @@ export function attachTooltip(
                 target,
                 clearBox(placement?.()?.clearOf)?.anchor ?? target,
             );
-        show();
+        if (!focusIsQuiet(target)) show();
     };
     target.addEventListener('mouseenter', show);
     target.addEventListener('mouseleave', leave);

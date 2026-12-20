@@ -188,10 +188,11 @@ EZCLASSIFY_RECORD=1 npx vitest run <spec>   # record one spec file's traffic
 With `EZCLASSIFY_RECORD=1`, each test project's global setup
 ([`test-support/demo-runtime-global-setup.ts`](test-support/demo-runtime-global-setup.ts)) assembles the website demo set
 with orchestration's `assemble-demo-contexts.mjs`, builds
-`ezclassify-demo-runtime` the way the hosted demo runtime image does (the
-`release` profile, `--locked`, with the `provide` feature; `CARGO_BUILD_JOBS=4`),
-starts it on a loopback port and waits a bounded time for it to answer. Each
-pin builds in a directory of its own under the engine checkout's
+`ezclassify-rest-sandbox` the way the hosted demo runtime image does (the
+`release` profile, `--locked`, with the `provide` feature),
+starts it on a loopback port and waits a bounded time for it to answer. Cargo
+uses four jobs by default. Set `CARGO_BUILD_JOBS` to adjust the build's parallelism.
+Each pin builds in a directory of its own under the engine checkout's
 `target/web-recordings/pin-<commit>/`, holding the extracted source and a Cargo
 target directory that no other pin uses, so a recording never links crates
 compiled from another pin and moving the pin compiles from nothing. A build is

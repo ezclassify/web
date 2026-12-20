@@ -65,21 +65,13 @@ import { focusTextCaretNeighbor } from './text-caret-edge';
  * Opening the flow starts at its first step by default. The dots and links to
  * missing values can open a specific step directly.
  *
- * Scopes: each step belongs to the scope its category declares, and every
- * engine call made for a step (its options, the choices it accepts) is made on
- * that scope's surface. A flow whose steps span more than one scope groups its
- * dots by scope, judges the marking on each scope's surface, and gives each
- * scope a value of its own, written in that scope's own output with what is
- * wrong there. A flow of one scope has one unlabeled value.
+ * The flow asks for choices across the scopes it walks. It writes a line for
+ * each scope in that scope's format and places errors beside the relevant line.
+ * A flow of one scope has one unlabeled value.
  *
- * Which steps show is the engine's answer: a step shows while the engine offers
- * an option for it or it holds a choice. A choice that leaves a step with
- * nothing on offer clears that step's choices, so the marking never keeps a
- * fact for a path the author did not take. While the marking owes a choice the
- * engine names (a rule asks for one of some concepts and the marking holds none
- * of them), the engine holds back every option that does not pay it, so its
- * answer then closes no path: the steps on offer stay and nothing is cleared
- * until the choice is made.
+ * The engine decides which categories offer choices. Until its first answer
+ * arrives the flow shows only steps with a stated fact or a pending value. Both
+ * stay visible and editable if a later answer omits their category.
  */
 
 import { ComponentBase } from './component-base';
@@ -98,7 +90,6 @@ import type {
     Fix,
     ProcessResult,
     RenderAssessment,
-    Suggestion,
     ValidationError,
     Warning,
 } from '@ezclassify/types';
@@ -114,7 +105,15 @@ import {
     orderChoiceOptions,
     choiceBlockReason,
     choiceOrigins,
+    requirementHint,
 } from './choice-options';
+import { attachOptionHint } from './option-hint';
+import { quietFocusUntilInput } from './tooltip-manager';
+import {
+    buildFindingLink,
+    errorCategories,
+    type FindingLink,
+} from './rule-errors';
 import decisionFlowCss from './decision-flow.css?inline';
 import { getPublicFormatLayout, viewForCategory } from '../format-layout';
 import { observeNativeLock } from './dom-helpers';
@@ -199,14 +198,29 @@ interface StepDef {
 }
 
 /**
- * A value-taking concept the author chose before typing its value. The flow
- * asserts it only once it has a value: a value-taking concept stated with none
- * is not a marking the engine accepts.
+ * One field's text while the author edits it. The marking holds only values the
+ * engine accepted. A rejected draft can include accepted lines too.
  */
 interface PendingText {
+    accepted?: boolean;
     categoryId: string;
     conceptId: string;
     value: string;
+    problem?: string;
+}
+
+/**
+ * Make `children` the element children of `parent`, in order, moving only the
+ * ones out of place. A child already in its place is left attached, so it keeps
+ * focus and any press in progress.
+ */
+function placeChildren(parent: HTMLElement, children: HTMLElement[]): void {
+    children.forEach((child, i) => {
+        const at = parent.children[i];
+        if (at !== child) parent.insertBefore(child, at ?? null);
+    });
+    while (parent.children.length > children.length)
+        parent.lastElementChild!.remove();
 }
 
 /**
@@ -240,8 +254,6 @@ export class DecisionFlow extends ComponentBase {
     private previewIndex: number | null = null;
     /** How the last press on the flow was made: 'touch', 'mouse', 'pen'. */
     private lastPointerType = '';
-    /** True while a press on a dot moves the flow to its step. */
-    private jumping = false;
     /** The keyboard's dot among the dots (roving tabindex). */
     private dotFocus = -1;
     /** The engine's error messages for the marking, by the category named. */
@@ -260,9 +272,9 @@ export class DecisionFlow extends ComponentBase {
     /** The scopes the flow's steps belong to, in declaration order. */
     private stepScopes: string[] = [];
     /**
-     * The categories the engine offered an option for at its last complete
-     * answer; null until it has answered. Kept across a change until the next
-     * answer lands, so a step does not flicker out while its options load.
+     * The categories the engine offered at its last complete answer; null until
+     * it has answered. Kept across a change until the next answer lands, so a
+     * step does not flicker out while its options load.
      */
     private offeredCategories: Set<string> | null = null;
 
@@ -278,22 +290,23 @@ export class DecisionFlow extends ComponentBase {
      */
     private get steps(): StepDef[] {
         const offered = this.offeredCategories;
+        // Availability governs new choices. A held or pending value stays
+        // visible and removable even while its category offers no choices.
         return this._allSteps.filter((step) => {
-            const header = step.requiredHeader;
             if (
-                header &&
-                !this.assertions.some(
+                this.draftFor(step.categoryId) ||
+                this.assertions.some((a) => a.categoryId === step.categoryId)
+            )
+                return true;
+            if (!offered?.has(step.categoryId)) return false;
+            const header = step.requiredHeader;
+            return (
+                !header ||
+                this.assertions.some(
                     (a) =>
                         a.conceptId === header.conceptId &&
                         a.categoryId === header.categoryId,
                 )
-            )
-                return false;
-            if (!offered) return true;
-            return (
-                offered.has(step.categoryId) ||
-                this.assertions.some((a) => a.categoryId === step.categoryId) ||
-                this.pendingText?.categoryId === step.categoryId
             );
         });
     }
@@ -328,19 +341,11 @@ export class DecisionFlow extends ComponentBase {
      * multi-select toggles.
      */
     private _lastFocusConceptId = '';
-    /** One catalog per scope the flow walks; one for a flow of one scope. */
-    private catalogs = new Map<string, SuggestionCatalog>();
-    /**
-     * By catalog, the facts of its latest answers (as `liveKeyOf` keys them)
-     * and whether the marking they settled to owed a choice the engine names.
-     */
-    private readonly owedAnswers = new Map<string, Map<string, boolean>>();
+    /** All steps share the engine's answer about this marking. */
+    private catalog!: SuggestionCatalog;
     private pickerPort!: ComposerPort;
-    private catalogReady = false;
     /** The latest load of the engine's options, settled or not. */
     private optionsLoading: Promise<void> = Promise.resolve();
-    /** The category the author last changed, which a prune never clears. */
-    private editedCategory = '';
     private optionsSequence = 0;
     private pickSequence = 0;
     /** A later user choice cancels an earlier choice's pending navigation. */
@@ -349,9 +354,11 @@ export class DecisionFlow extends ComponentBase {
     private locked = false;
     private stopObservingLock?: () => void;
     private pointerActive = false;
+    /** Where the press in {@link pointerActive} went down. */
+    private pressTarget: Node | null = null;
     private rendering = false;
-    private catalogChangedDuringPress = false;
-    private pendingText: PendingText | null = null;
+    private renderAfterPress = false;
+    private pendingText: PendingText[] = [];
     /** The last choice did not land; its note shows until the next one does. */
     private choiceFailed = false;
     private ruleFixesInput: string | null = null;
@@ -376,8 +383,10 @@ export class DecisionFlow extends ComponentBase {
     private resultWriting: string | null = null;
     private readonly finishPointer = () => {
         this.pointerActive = false;
-        if (this.catalogChangedDuringPress && !this._destroyed) {
-            this.catalogChangedDuringPress = false;
+        this.lastPointerType = '';
+        this.pressTarget = null;
+        if (this.renderAfterPress && !this._destroyed) {
+            this.renderAfterPress = false;
             this.render();
         }
     };
@@ -525,10 +534,6 @@ export class DecisionFlow extends ComponentBase {
         return this.options as DecisionFlowOptions;
     }
 
-    private catalogFor(step: StepDef): SuggestionCatalog | undefined {
-        return this.catalogs.get(this.multiScope ? (step.scope ?? '') : '');
-    }
-
     private refreshOptions(paint = true): Promise<void> {
         const loading = this.loadOptions(paint);
         this.optionsLoading = loading;
@@ -537,36 +542,17 @@ export class DecisionFlow extends ComponentBase {
 
     private async loadOptions(paint: boolean): Promise<void> {
         const sequence = ++this.optionsSequence;
-        const contextKey = JSON.stringify(this.getProcessingContext()) ?? '';
+        const contextKey = JSON.stringify(this.getMarkingPlacement()) ?? '';
         const live = statedAssertions(this.assertions);
-        const liveKey = liveKeyOf(live);
-        await Promise.all(
-            [...this.catalogs.values()].map(async (catalog) => {
-                await catalog.load(contextKey);
-                await catalog.refresh(live);
-            }),
-        );
+        await this.catalog.load(contextKey);
+        await this.catalog.refresh(live);
         if (this._destroyed || sequence !== this.optionsSequence) return;
-        const offered = new Set<string>();
-        let owing = false;
-        for (const [key, catalog] of this.catalogs) {
-            const rows = catalog.currentRows();
-            if (!rows) {
-                this.editedCategory = '';
-                return;
-            }
-            for (const row of rows) {
-                if (!row.gated) offered.add(row.categoryId);
-            }
-            if (this.owedAnswers.get(key)?.get(liveKey)) owing = true;
-        }
-        // The engine holds back every option that does not pay what the
-        // marking owes, so a step missing from this answer may still be open:
-        // the steps already on offer stay until the marking is paid.
-        if (owing)
-            for (const id of this.offeredCategories ?? []) offered.add(id);
-        this.catalogReady = true;
-        this.offeredCategories = offered;
+        const rows = this.catalog.currentRows();
+        if (!rows) return;
+        this.offeredCategories = new Set(
+            rows.filter((row) => !row.gated).map((row) => row.categoryId),
+        );
+        this.relinkRuleErrors();
         if (this.openingBeforeOptions) {
             const previousCategory = this._currentCategoryId;
             this.chooseOpeningStep(this.steps);
@@ -575,43 +561,10 @@ export class DecisionFlow extends ComponentBase {
                 this.render();
         }
         if (!paint) return;
-        if (owing) this.editedCategory = '';
-        else if (this.clearIrrelevantSteps()) return;
-        if (this.pointerActive) this.catalogChangedDuringPress = true;
+        if (this.open && document.activeElement === this.flowEl)
+            this._restoreFocusAfterRender = 'step';
+        if (this.pointerActive) this.renderAfterPress = true;
         else this.render();
-    }
-
-    /**
-     * After the author's own change, clear the choices of every step the engine
-     * no longer offers anything for. The engine's answer for the new marking is
-     * what says a path was not taken; the flow does not decide it. Only facts
-     * the author stated are cleared, never the step just changed, and the
-     * engine settles the result.
-     *
-     * @returns Whether anything was cleared (and a reprocess started)
-     */
-    private clearIrrelevantSteps(): boolean {
-        const offered = this.offeredCategories;
-        const edited = this.editedCategory;
-        this.editedCategory = '';
-        if (!offered || !edited) return false;
-        const stepCategories = new Set(this._allSteps.map((s) => s.categoryId));
-        const irrelevant = (categoryId: string) =>
-            categoryId !== edited &&
-            stepCategories.has(categoryId) &&
-            !offered.has(categoryId);
-        if (this.pendingText && irrelevant(this.pendingText.categoryId))
-            this.pendingText = null;
-        const cleared = statedAssertions(this.assertions).filter((a) =>
-            irrelevant(a.categoryId),
-        );
-        if (cleared.length === 0) return false;
-        let next = this.assertions;
-        for (const assertion of cleared)
-            next = this.pickerPort.remove(next, assertion);
-        this.assertions = next;
-        this.reprocess();
-        return true;
     }
 
     private pick(step: StepDef, conceptId: string, action: () => void): void {
@@ -625,22 +578,14 @@ export class DecisionFlow extends ComponentBase {
             )
                 return false;
             if (
-                (this.catalogFor(step)
-                    ?.rows()
-                    .some(
-                        (s) =>
-                            !s.gated &&
-                            s.categoryId === step.categoryId &&
-                            s.conceptId === conceptId,
-                    ) ??
-                    false) ||
+                this.optionsIn(step).has(conceptId) ||
+                this.draftFor(step.categoryId, conceptId) ||
                 this.assertions.some(
                     (a) =>
                         a.categoryId === step.categoryId &&
                         a.conceptId === conceptId,
                 )
             ) {
-                this.editedCategory = step.categoryId;
                 action();
                 return true;
             }
@@ -649,7 +594,7 @@ export class DecisionFlow extends ComponentBase {
         // A choice the engine has not offered yet may be on its way: the
         // options for the marking as it now stands are still loading.
         this.formChoice = undefined;
-        if (this.catalogReady && apply()) return;
+        if (apply()) return;
         void this.trackFormEdit(
             this.refreshOptions(false).then(() => {
                 if (this._destroyed || sequence !== this.pickSequence) return;
@@ -659,24 +604,30 @@ export class DecisionFlow extends ComponentBase {
         );
     }
 
+    private optionsIn(step: StepDef): Set<string> {
+        if (!this.offeredCategories?.has(step.categoryId)) return new Set();
+        return new Set(
+            (this.catalog.currentRows() ?? this.catalog.rows())
+                .filter(
+                    (row) => !row.gated && row.categoryId === step.categoryId,
+                )
+                .map((row) => row.conceptId),
+        );
+    }
+
     private visibleConcepts(step: StepDef): ConceptDef[] {
         const origins = choiceOrigins(this.assertions, step.categoryId);
         const concepts = step.concepts.filter(
             (concept) => origins.get(concept.id) !== 'inherited',
         );
-        const catalog = this.catalogFor(step);
-        if (!this.catalogReady || !catalog) return concepts;
-        const offered = new Set(
-            catalog
-                .rows()
-                .filter((s) => !s.gated && s.categoryId === step.categoryId)
-                .map((s) => s.conceptId),
-        );
+        const offered = this.optionsIn(step);
         for (const [id, origin] of origins) {
             if (origin !== 'inherited') offered.add(id);
         }
-        if (this.pendingText?.categoryId === step.categoryId)
-            offered.add(this.pendingText.conceptId);
+        for (const draft of this.pendingText) {
+            if (draft.categoryId === step.categoryId)
+                offered.add(draft.conceptId);
+        }
         return concepts.filter((c) => offered.has(c.id));
     }
 
@@ -788,37 +739,26 @@ export class DecisionFlow extends ComponentBase {
         this.container.appendChild(this.announcer);
 
         this.pickerPort = this.composerPort('additive');
-        if (this.multiScope) {
-            for (const scope of this.stepScopes) {
-                this.catalogs.set(
-                    scope,
-                    new SuggestionCatalog(
-                        (live) => this.scopeSuggestions(scope, live),
-                        () => undefined,
-                    ),
-                );
-            }
-        } else {
-            this.catalogs.set(
-                '',
-                new SuggestionCatalog(
-                    (live) =>
-                        this.composerSuggestions(
-                            live,
-                            true,
-                            live && this.noteSettled('', live),
-                        ),
-                    () => undefined,
-                ),
-            );
-        }
+        this.catalog = new SuggestionCatalog(
+            (live) => this.composerSuggestions(live, true),
+            () => undefined,
+        );
         // Focus inside the flow opens its step; leaving closes it. A way to a
         // missing step opens the flow and refreshes options on activation.
         // Refreshing on focus would replace the link before activation.
         this.flowEl.addEventListener('focusin', (event) => {
             const target = event.target as Element;
-            if (target.closest('.ez-decision-flow__missing')) return;
+            if (target.closest('.ez-decision-flow__problems')) return;
             this.requestOptions();
+            // A press opens the flow on its click, where the pressed control
+            // decides where: opening on the press's focus would lay the step
+            // out under the pointer, and the click would land on it instead.
+            if (
+                this.pointerActive &&
+                this.pressTarget &&
+                target.contains(this.pressTarget)
+            )
+                return;
             if (!this.suiteChrome?.element.contains(target)) this.setOpen(true);
         });
         this.flowEl.addEventListener('focusout', this.focusOut);
@@ -829,6 +769,7 @@ export class DecisionFlow extends ComponentBase {
         );
         this.flowEl.addEventListener('pointerdown', (event) => {
             this.pointerActive = true;
+            this.pressTarget = event.target as Node;
             this.lastPointerType = event.pointerType;
             // A press on a dot or an option moves on from what the status
             // mark's list explained, even when it changes no value.
@@ -836,6 +777,15 @@ export class DecisionFlow extends ComponentBase {
                 this.dismissSuiteStatusPopover();
         });
         this.flowEl.addEventListener('click', (event) => {
+            // A link on a value's line goes where it says: to a step, which
+            // opens the flow there, or to another control of the page.
+            if (
+                event.target instanceof Element &&
+                event.target.closest('.ez-decision-flow__problems')
+            ) {
+                this.finishPointer();
+                return;
+            }
             const path = event.composedPath();
             const chrome =
                 this.suiteChrome && path.includes(this.suiteChrome.element);
@@ -875,70 +825,6 @@ export class DecisionFlow extends ComponentBase {
         this.requestOptions();
     }
 
-    /**
-     * What the engine offers on one scope's surface, for a flow that walks
-     * several: the same question the composer asks for a field of one scope
-     * (see `composerSuggestions`), asked on that scope.
-     */
-    private async scopeSuggestions(
-        scope: string,
-        live?: readonly Assertion[],
-    ): Promise<Suggestion[]> {
-        // Asked in the scheme's order, as a flow of one scope asks: the order
-        // the flow walks its steps in is its own, not part of the question.
-        const steps = new Map(
-            this._allSteps
-                .filter((s) => s.scope === scope)
-                .map((s) => [s.categoryId, s]),
-        );
-        const suggestions = await this.offeredBeside(
-            live ?? [],
-            { outputFormat: this.outputFor(scope), surface: scope },
-            this.scheme.categories.flatMap((c) => {
-                const step = steps.get(c.id);
-                return step
-                    ? [{ id: step.categoryId, single: step.single }]
-                    : [];
-            }),
-            true,
-            live && this.noteSettled(scope, live),
-        );
-        return this.disambiguateSuggestions(
-            suggestions.filter((s) => !s.conceptId.startsWith('preset:')),
-        );
-    }
-
-    /**
-     * Remember, for one catalog's answer about `live`, whether the marking it
-     * settled to owes a choice the engine names: an error naming concepts of
-     * which the marking holds none, as an unmet rule prerequisite does. Every
-     * surface's answer for the same facts counts. A few recent answers are
-     * kept, so one that lands late does not displace the current one.
-     */
-    private noteSettled(
-        catalog: string,
-        live: readonly Assertion[],
-    ): (settled: ProcessResult) => void {
-        const key = liveKeyOf(live);
-        return (settled) => {
-            const held = new Set(
-                (settled.assertions ?? []).map((a) => a.conceptId),
-            );
-            const owes = (settled.errors ?? []).some(
-                ({ affectedConcepts }) =>
-                    !!affectedConcepts?.length &&
-                    affectedConcepts.every((id) => !held.has(id)),
-            );
-            const answers = this.owedAnswers.get(catalog) ?? new Map();
-            const before = answers.get(key) ?? false;
-            answers.delete(key);
-            answers.set(key, before || owes);
-            if (answers.size > OWED_ANSWERS_KEPT)
-                answers.delete(answers.keys().next().value!);
-            this.owedAnswers.set(catalog, answers);
-        };
-    }
-
     protected override onAssertionsChanged(): void {
         if (this.focusAfterRuleFix) {
             this.focusAfterRuleFix = false;
@@ -947,25 +833,37 @@ export class DecisionFlow extends ComponentBase {
         }
         ++this.optionsSequence;
         ++this.pickSequence;
-        const contextKey = JSON.stringify(this.getProcessingContext()) ?? '';
-        for (const catalog of this.catalogs.values()) {
-            if (catalog.useContext(contextKey)) this.catalogReady = false;
-            catalog.invalidateLive();
-        }
+        const contextKey = JSON.stringify(this.getMarkingPlacement()) ?? '';
+        if (this.catalog.useContext(contextKey)) this.offeredCategories = null;
+        this.catalog.invalidateLive();
         // A pending value-taking choice in a single-choice step gives way when
         // the marking states another choice there.
-        const pending = this.pendingText;
-        if (
-            pending &&
-            this._allSteps.find((s) => s.categoryId === pending.categoryId)
-                ?.single &&
-            statedAssertions(this.assertions).some(
-                (a) =>
-                    a.categoryId === pending.categoryId &&
-                    a.conceptId !== pending.conceptId,
+        const stated = statedAssertions(this.assertions);
+        this.pendingText = this.pendingText.filter((draft) => {
+            const step = this._allSteps.find(
+                (s) => s.categoryId === draft.categoryId,
+            );
+            if (
+                step?.single &&
+                stated.some(
+                    (a) =>
+                        a.categoryId === draft.categoryId &&
+                        a.conceptId !== draft.conceptId,
+                )
             )
-        )
-            this.pendingText = null;
+                return false;
+            if (draft.problem) return true;
+            const held = stated.some(
+                (a) =>
+                    a.categoryId === draft.categoryId &&
+                    a.conceptId === draft.conceptId,
+            );
+            if (draft.accepted && !held) return false;
+            draft.accepted = held && draft.value.trim() !== '';
+            return (
+                !draft.accepted || draft.categoryId === this._currentCategoryId
+            );
+        });
         super.onAssertionsChanged();
         // Whoever changed the marking, the steps on offer follow it.
         this.requestOptions();
@@ -1008,6 +906,22 @@ export class DecisionFlow extends ComponentBase {
         proposedFixes: readonly Fix[] = [],
         warnings: readonly Warning[] = [],
     ): void {
+        for (const draft of this.pendingText) {
+            const rejected = errors.find(
+                (error) =>
+                    error.kind === 'invalid-assertion-value' &&
+                    error.affectedConcepts?.some(
+                        (ref) =>
+                            ref.categoryId === draft.categoryId &&
+                            ref.conceptId === draft.conceptId &&
+                            ref.value !== undefined &&
+                            draft.value
+                                .split('\n')
+                                .some((line) => line.trim() === ref.value),
+                    ),
+            );
+            if (rejected) draft.problem = rejected.message;
+        }
         if (!this.judgesInOwnScopes()) {
             ++this.judgeSequence;
             this.showJudgment(errors, proposedFixes, warnings);
@@ -1031,20 +945,6 @@ export class DecisionFlow extends ComponentBase {
         this.ruleFixesInput = this.proofInputKey();
         this.allErrors = errors.map((error) => error.message);
         this.errorsByCategory = new Map();
-        // A finding can land before the engine offers the step it names.
-        // A bare concept ID identifies a step only when it is unambiguous.
-        const categoryOf = new Map<string, string | null>();
-        for (const step of this._allSteps) {
-            for (const { id } of step.concepts) {
-                const existing = categoryOf.get(id);
-                categoryOf.set(
-                    id,
-                    existing === undefined || existing === step.categoryId
-                        ? step.categoryId
-                        : null,
-                );
-            }
-        }
         for (const error of errors) {
             // Coverage compares the whole to its parts. Report the finding
             // as written without turning an optional step into a requirement.
@@ -1052,8 +952,8 @@ export class DecisionFlow extends ComponentBase {
             const categories = error.categoryId
                 ? [error.categoryId]
                 : new Set(
-                      (error.affectedConcepts ?? []).map((id) =>
-                          categoryOf.get(id),
+                      (error.affectedConcepts ?? []).map(
+                          (ref) => ref.categoryId,
                       ),
                   );
             for (const categoryId of categories) {
@@ -1201,8 +1101,8 @@ export class DecisionFlow extends ComponentBase {
                             {
                                 outputFormat: this.outputFor(scope),
                                 assertions: stated,
-                                context: this.getProcessingContext(),
-                                ...(scope ? { surface: scope } : {}),
+                                ...this.getMarkingPlacement(),
+                                ...(scope ? { scope } : {}),
                             },
                             !this.multiScope || scope === wholeScope,
                         ),
@@ -1238,8 +1138,9 @@ export class DecisionFlow extends ComponentBase {
                 this.multiScope && own.length > 0
                     ? await Promise.resolve(this.callWholeProcess(stated))
                     : null;
+            // The store's fixes that change a category its errors are about.
             const documentCategories = new Set(
-                documented.flat().map((error) => error.categoryId),
+                documented.flat().flatMap((error) => errorCategories(error)),
             );
             const documentFixes = documentCategories.size
                 ? (this.committed?.proposedFixes ?? []).filter((fix) =>
@@ -1305,8 +1206,9 @@ export class DecisionFlow extends ComponentBase {
                 .filter((c) => this.stepScopeOf(c, listed) === scope)
                 .map((c) => c.id),
         );
-        return committed.errors.filter(
-            (error) => !!error.categoryId && inScope.has(error.categoryId),
+        // An error names its category, or the concepts it is about.
+        return committed.errors.filter((error) =>
+            errorCategories(error).some((category) => inScope.has(category)),
         );
     }
 
@@ -1317,7 +1219,7 @@ export class DecisionFlow extends ComponentBase {
     private proofInputKey(): string {
         return JSON.stringify([
             statedAssertions(this.assertions),
-            this.getProcessingContext(),
+            this.getMarkingPlacement(),
             documentParts(this.options.resolveParts) ?? null,
         ]);
     }
@@ -1336,7 +1238,7 @@ export class DecisionFlow extends ComponentBase {
         this.destroyClearButton();
         this.removeRuleErrors();
         this._destroyed = true;
-        for (const catalog of this.catalogs.values()) catalog.dispose();
+        this.catalog?.dispose();
         this.stopObservingLock?.();
         document.removeEventListener('pointerdown', this.outsidePointer);
         document.removeEventListener('click', this.outsideClick);
@@ -1353,17 +1255,49 @@ export class DecisionFlow extends ComponentBase {
         super.beginUserEdit();
     }
 
+    private draftFor(
+        categoryId: string,
+        conceptId?: string,
+    ): PendingText | undefined {
+        return this.pendingText.find(
+            (draft) =>
+                draft.categoryId === categoryId &&
+                (conceptId === undefined || draft.conceptId === conceptId),
+        );
+    }
+
+    private setDraft(step: StepDef, concept: ConceptDef, value: string): void {
+        this.pendingText = this.pendingText.filter(
+            (draft) =>
+                draft.categoryId !== step.categoryId ||
+                (!step.single && draft.conceptId !== concept.id),
+        );
+        this.pendingText.push({
+            categoryId: step.categoryId,
+            conceptId: concept.id,
+            value,
+        });
+    }
+
     /**
-     * Drop a value-taking choice still waiting for its value. The flow stays on
-     * its step: a clear or an undo changes the marking, not where the author
-     * is.
+     * Clear or undo the whole marking without moving the author to another
+     * step.
      */
     protected override discardDraft(): void {
         ++this.choiceSequence;
-        this.pendingText = null;
+        this.pendingText = [];
     }
 
     protected render(): void {
+        // Replacing a pressed option before click loses the browser's activation.
+        // The click still checks the selection against the latest catalog.
+        if (
+            this.pressTarget instanceof Element &&
+            this.pressTarget.closest('.ez-decision-flow__option')
+        ) {
+            this.renderAfterPress = true;
+            return;
+        }
         this.rendering = true;
         try {
             // Keep currentStep coherent when the visible step list grows or shrinks.
@@ -1389,6 +1323,7 @@ export class DecisionFlow extends ComponentBase {
             // explicitly by user actions (click, Next/Back). Secondary renders triggered by
             // catalog updates don't set the flag, so without this snapshot they would leave
             // focus on document.body after the DOM rebuild.
+            const hadPreview = this.previewIndex !== null;
             const prevFocused = document.activeElement as HTMLElement | null;
             const focusedInComponent = this.flowEl.contains(prevFocused);
             const prevConceptId = prevFocused?.dataset?.conceptId ?? '';
@@ -1406,6 +1341,11 @@ export class DecisionFlow extends ComponentBase {
                     ? 'start'
                     : 'end'
                 : null;
+            const prevClearField = prevFocused?.classList.contains(
+                'ez-text-clear',
+            )
+                ? prevFocused.previousElementSibling?.id
+                : undefined;
             const prevWasTextField =
                 prevFocused?.classList?.contains(
                     'ez-decision-flow__text-field',
@@ -1525,6 +1465,22 @@ export class DecisionFlow extends ComponentBase {
                                 '.ez-decision-flow__step-dot[tabindex="0"]',
                             )
                             ?.focus();
+                } else if (prevClearField) {
+                    // Each clear button follows the field it clears. A refresh
+                    // can move the field or leave it with no value to clear.
+                    const field = Array.from(
+                        this.stepEl.querySelectorAll<ValueControl>(
+                            '.ez-decision-flow__text-field',
+                        ),
+                    ).find((input) => input.id === prevClearField);
+                    const clear = field?.nextElementSibling;
+                    if (
+                        clear instanceof HTMLButtonElement &&
+                        clear.matches('.ez-text-clear:enabled:not([hidden])')
+                    )
+                        clear.focus();
+                    else if (field) field.focus();
+                    else this.focusCurrentStep();
                 } else if (prevWasTextField) {
                     restoreTextFocus();
                 } else if (prevConceptId) {
@@ -1545,7 +1501,8 @@ export class DecisionFlow extends ComponentBase {
             const focusedDot = this.dotsEl.querySelector<HTMLElement>(
                 '.ez-decision-flow__step-dot:focus',
             );
-            if (focusedDot) this.setPreview(Number(focusedDot.dataset.index));
+            if (focusedDot && hadPreview)
+                this.setPreview(Number(focusedDot.dataset.index));
         } finally {
             this.rendering = false;
         }
@@ -1674,7 +1631,7 @@ export class DecisionFlow extends ComponentBase {
      * its dot reads as inferred.
      */
     private onlyDerived(step: StepDef): boolean {
-        if (this.pendingText?.categoryId === step.categoryId) return false;
+        if (this.draftFor(step.categoryId)) return false;
         const held = this.assertions.filter(
             (a) => a.categoryId === step.categoryId,
         );
@@ -1736,7 +1693,8 @@ export class DecisionFlow extends ComponentBase {
     private heldBack(): Set<string> {
         const held = new Set<string>();
         if (!this.open) return held;
-        for (const step of this.steps) {
+        // A step not on offer yet has not been reached either.
+        for (const step of this._allSteps) {
             const stated = this.assertions.some(
                 (a) => a.categoryId === step.categoryId,
             );
@@ -1750,22 +1708,11 @@ export class DecisionFlow extends ComponentBase {
 
     /** Bring each dot's state and label up to date in place, keeping focus. */
     private refreshDots(): void {
-        for (const dot of this.dotsEl.querySelectorAll<HTMLElement>(
+        for (const dot of this.dotsEl.querySelectorAll<HTMLButtonElement>(
             '.ez-decision-flow__step-dot',
         )) {
             const index = Number(dot.dataset.index);
-            const step = this.steps[index];
-            if (!step) continue;
-            dot.dataset.state = this.stepState(step);
-            dot.toggleAttribute('data-inferred', this.onlyDerived(step));
-            this.markCurrent(dot, index);
-            dot.setAttribute(
-                'aria-label',
-                t('flow.stepOf')
-                    .replace('{n}', () => String(index + 1))
-                    .replace('{total}', () => String(this.steps.length))
-                    .replace('{label}', () => this.dotLabel(step)),
-            );
+            if (this.steps[index]) this.updateDot(dot, index);
         }
     }
 
@@ -1803,6 +1750,22 @@ export class DecisionFlow extends ComponentBase {
             .replace('{state}', () => said);
     }
 
+    /** The author pressed the dot of step `i`: open the flow there. */
+    private pressDot(i: number): void {
+        // A finger has no hover: its first tap shows the dot's label and a
+        // second tap on the same dot goes there.
+        if (this.lastPointerType === 'touch') {
+            if (this.previewIndex !== i) {
+                this.setPreview(i);
+                return;
+            }
+            this.setPreview(null);
+        }
+        this.dotFocus = i;
+        this.setOpen(true);
+        this.goToStep(i, 'dot');
+    }
+
     /**
      * The dots: one button per visible step, grouped by scope with the scope's
      * label when the flow spans several. They are one tab stop; the arrow keys
@@ -1810,45 +1773,101 @@ export class DecisionFlow extends ComponentBase {
      */
     private renderProgress(): void {
         const steps = this.steps;
-        this.dotsEl.replaceChildren();
         if (this.dotFocus < 0 || this.dotFocus >= steps.length)
             this.dotFocus = this.currentStep;
-        const groups: { scope?: string; steps: number[] }[] = [];
+        // Each step keeps its dot while it stays on offer, so a dot the author
+        // is pressing or has focused is never replaced under them.
+        const existing = new Map<string, HTMLButtonElement>();
+        for (const dot of this.dotsEl.querySelectorAll<HTMLButtonElement>(
+            '.ez-decision-flow__step-dot',
+        ))
+            existing.set(dot.dataset.categoryId ?? '', dot);
+        const groups = new Map<string, HTMLElement>();
+        for (const group of this.dotsEl.querySelectorAll<HTMLElement>(
+            ':scope > .ez-decision-flow__dot-group',
+        ))
+            groups.set(group.dataset.scope ?? '', group);
+        const rows: { scope?: string; dots: HTMLButtonElement[] }[] = [];
         steps.forEach((step, i) => {
-            const last = groups[groups.length - 1];
+            const dot = existing.get(step.categoryId) ?? this.dot(step);
+            this.updateDot(dot, i);
+            const last = rows[rows.length - 1];
             if (this.multiScope && last && last.scope !== step.scope)
-                groups.push({ scope: step.scope, steps: [i] });
-            else if (last) last.steps.push(i);
-            else groups.push({ scope: step.scope, steps: [i] });
+                rows.push({ scope: step.scope, dots: [dot] });
+            else if (last) last.dots.push(dot);
+            else rows.push({ scope: step.scope, dots: [dot] });
         });
-        for (const group of groups) {
-            let target: HTMLElement = this.dotsEl;
-            if (this.multiScope && group.scope) {
-                const label = scopeLabel(group.scope, this.schemeMeta);
-                target = document.createElement('span');
-                target.className = 'ez-decision-flow__dot-group';
-                target.setAttribute('role', 'group');
-                target.setAttribute('aria-label', label);
-                target.dataset.scope = group.scope;
+        const top: HTMLElement[] = [];
+        for (const row of rows) {
+            if (this.multiScope && row.scope) {
+                let group = groups.get(row.scope);
+                if (!group) {
+                    group = document.createElement('span');
+                    group.className = 'ez-decision-flow__dot-group';
+                    group.setAttribute('role', 'group');
+                    group.dataset.scope = row.scope;
+                    groups.set(row.scope, group);
+                }
                 // The scopes' dots share one row, a gap between scopes. The
                 // scope's name is the group's accessible name, its dots'
                 // labels and its value's caption, not a word in the row.
-                this.dotsEl.appendChild(target);
-            }
-            for (const i of group.steps) target.appendChild(this.dot(i));
+                group.setAttribute(
+                    'aria-label',
+                    scopeLabel(row.scope, this.schemeMeta),
+                );
+                placeChildren(group, row.dots);
+                top.push(group);
+            } else top.push(...row.dots);
         }
+        placeChildren(this.dotsEl, top);
     }
 
-    private dot(i: number): HTMLButtonElement {
-        const steps = this.steps;
-        const step = steps[i];
+    /** A new dot for `step`; {@link updateDot} gives it its place and state. */
+    private dot(step: StepDef): HTMLButtonElement {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'ez-decision-flow__step-dot';
+        dot.dataset.categoryId = step.categoryId;
+        // The handlers read the dot's place when they run: a kept dot moves
+        // as steps come and go.
+        const index = () => Number(dot.dataset.index);
+        dot.addEventListener('click', () => this.pressDot(index()));
+        dot.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'touch') this.setPreview(index());
+        });
+        dot.addEventListener('pointerleave', (event) => {
+            if (
+                event.pointerType !== 'touch' &&
+                this.previewIndex === index()
+            ) {
+                const focused = this.dotsEl.querySelector<HTMLElement>(
+                    '.ez-decision-flow__step-dot:focus',
+                );
+                this.setPreview(focused ? Number(focused.dataset.index) : null);
+            }
+        });
+        dot.addEventListener('focus', () => {
+            this.dotFocus = index();
+            // A tap can focus the dot before click decides whether to preview or jump.
+            if (!this.rendering && this.lastPointerType !== 'touch')
+                this.setPreview(index());
+        });
+        dot.addEventListener('blur', () => {
+            if (this.previewIndex === index()) this.setPreview(null);
+        });
+        dot.addEventListener('keydown', (event) =>
+            this.onDotKeydown(event, index()),
+        );
+        return dot;
+    }
+
+    /** Bring a dot's place, state, label and tab stop up to date. */
+    private updateDot(dot: HTMLButtonElement, i: number): void {
+        const steps = this.steps;
+        const step = steps[i];
         dot.dataset.state = this.stepState(step);
         dot.toggleAttribute('data-inferred', this.onlyDerived(step));
         dot.dataset.index = String(i);
-        dot.dataset.categoryId = step.categoryId;
         this.markCurrent(dot, i);
         dot.tabIndex = i === this.dotFocus ? 0 : -1;
         dot.setAttribute(
@@ -1858,48 +1877,6 @@ export class DecisionFlow extends ComponentBase {
                 .replace('{total}', () => String(steps.length))
                 .replace('{label}', () => this.dotLabel(step)),
         );
-        dot.addEventListener('click', () => {
-            // A finger has no hover: its first tap shows the dot's label and
-            // a second tap on the same dot goes there.
-            if (this.lastPointerType === 'touch' && this.previewIndex !== i) {
-                this.lastPointerType = '';
-                this.setPreview(i);
-                return;
-            }
-            this.lastPointerType = '';
-            this.dotFocus = i;
-            this.setPreview(null);
-            this.setOpen(true);
-            // The jump keeps focus on the dot; that focus is no request to
-            // preview the step the author just went to.
-            this.jumping = true;
-            try {
-                this.goToStep(i, 'dot');
-            } finally {
-                this.jumping = false;
-            }
-        });
-        dot.addEventListener('pointerenter', (event) => {
-            if (event.pointerType !== 'touch') this.setPreview(i);
-        });
-        dot.addEventListener('pointerleave', (event) => {
-            if (event.pointerType !== 'touch' && this.previewIndex === i) {
-                const focused = this.dotsEl.querySelector<HTMLElement>(
-                    '.ez-decision-flow__step-dot:focus',
-                );
-                this.setPreview(focused ? Number(focused.dataset.index) : null);
-            }
-        });
-        dot.addEventListener('focus', () => {
-            this.dotFocus = i;
-            // Focus a render or a jump puts back is no request to preview.
-            if (!this.jumping && !this.rendering) this.setPreview(i);
-        });
-        dot.addEventListener('blur', () => {
-            if (this.previewIndex === i) this.setPreview(null);
-        });
-        dot.addEventListener('keydown', (event) => this.onDotKeydown(event, i));
-        return dot;
     }
 
     /** Arrow keys, Home and End move between the dots. */
@@ -1945,6 +1922,10 @@ export class DecisionFlow extends ComponentBase {
                       : -1;
         if (next < 0) return;
         event.preventDefault();
+        // The author is going somewhere else: an earlier choice no longer
+        // moves the flow on, or focus, when it settles.
+        ++this.choiceSequence;
+        this._restoreFocusAfterRender = false;
         const dots = [
             ...this.dotsEl.querySelectorAll<HTMLButtonElement>(
                 '.ez-decision-flow__step-dot',
@@ -2200,9 +2181,10 @@ export class DecisionFlow extends ComponentBase {
                 .filter(([, origin]) => origin !== 'inherited')
                 .map(([id]) => id),
         );
-        if (this.pendingText?.categoryId === step.categoryId) {
+        for (const draft of this.pendingText) {
+            if (draft.categoryId !== step.categoryId) continue;
             if (step.single) chosen.clear();
-            chosen.add(this.pendingText.conceptId);
+            chosen.add(draft.conceptId);
         }
         return chosen;
     }
@@ -2252,7 +2234,7 @@ export class DecisionFlow extends ComponentBase {
         const options = this.stepOptions(step);
         const first = options.find((o) => !o.blocked)?.concept.id;
 
-        for (const { concept, blocked } of options) {
+        for (const { concept, blocked, hint } of options) {
             // An option the marking holds only by derivation is not pressed:
             // pressing it makes it the author's own choice.
             const pressed =
@@ -2328,6 +2310,13 @@ export class DecisionFlow extends ComponentBase {
                 optionsEl,
                 inferred.get(concept.id),
             );
+            if (hint)
+                attachOptionHint({
+                    target: btn,
+                    hint,
+                    root: this.options.root,
+                    visible: this.shouldShowTooltip(),
+                });
 
             optionsEl.appendChild(
                 concept.textInput && chosen.has(concept.id)
@@ -2345,12 +2334,10 @@ export class DecisionFlow extends ComponentBase {
      * shows. Roots and siblings keep their position order, with each available
      * descendant immediately following its parent.
      */
-    private stepOptions(
-        step: StepDef,
-    ): { concept: ConceptDef; blocked: boolean }[] {
+    private stepOptions(step: StepDef): StepOption[] {
         const visible = this.visibleConcepts(step);
         const offered = new Set(visible.map((c) => c.id));
-        if (!this.catalogReady || !this.catalogFor(step))
+        if (!this.offeredCategories?.has(step.categoryId))
             return orderChoiceOptions(
                 visible.map((concept) => ({
                     concept,
@@ -2360,14 +2347,20 @@ export class DecisionFlow extends ComponentBase {
             );
         const held = new Set(this.assertions.map((a) => a.conceptId));
         const origins = choiceOrigins(this.assertions, step.categoryId);
+        const hints = this.optionHints(step);
         return orderChoiceOptions(
-            step.concepts.flatMap<{
-                concept: ConceptDef;
-                blocked: boolean;
-            }>((concept) => {
+            step.concepts.flatMap<StepOption>((concept) => {
                 if (origins.get(concept.id) === 'inherited') return [];
                 if (offered.has(concept.id))
-                    return [{ concept, blocked: false }];
+                    return [
+                        {
+                            concept,
+                            blocked: false,
+                            hint: origins.has(concept.id)
+                                ? undefined
+                                : hints.get(concept.id),
+                        },
+                    ];
                 const view = this.scheme.concepts.find(
                     (c) => c.id === concept.id,
                 );
@@ -2383,6 +2376,21 @@ export class DecisionFlow extends ComponentBase {
             }),
             this.scheme.concepts,
         );
+    }
+
+    /**
+     * What choosing each of a step's offered options would also need, in the
+     * engine's words, by concept id.
+     */
+    private optionHints(step: StepDef): Map<string, string> {
+        const hints = new Map<string, string>();
+        for (const row of this.catalog.currentRows() ?? []) {
+            if (row.categoryId !== step.categoryId) continue;
+            const hint = requirementHint(row);
+            if (hint && !hints.has(row.conceptId))
+                hints.set(row.conceptId, hint);
+        }
+        return hints;
     }
 
     /** Use the shared hint and reference its text for keyboard navigation. */
@@ -2405,7 +2413,11 @@ export class DecisionFlow extends ComponentBase {
         description.id = `df-desc-${step.categoryId}-${concept.id}`;
         description.textContent = hint.description;
         optionsEl.appendChild(description);
-        btn.setAttribute('aria-describedby', description.id);
+        const described = btn.getAttribute('aria-describedby');
+        btn.setAttribute(
+            'aria-describedby',
+            described ? `${described} ${description.id}` : description.id,
+        );
     }
 
     /** Show why `concept` is unavailable, under the step's options. */
@@ -2446,8 +2458,8 @@ export class DecisionFlow extends ComponentBase {
                         source: 'user',
                     },
                 ],
-                context: this.getProcessingContext(),
-                ...(step.scope ? { surface: step.scope } : {}),
+                ...this.getMarkingPlacement(),
+                ...(step.scope ? { scope: step.scope } : {}),
             }),
         );
         return choiceBlockReason(result, concept.id, this.allErrors);
@@ -2534,11 +2546,7 @@ export class DecisionFlow extends ComponentBase {
             (a) =>
                 a.conceptId === concept.id && a.categoryId === step.categoryId,
         );
-        const pending =
-            this.pendingText?.conceptId === concept.id &&
-            this.pendingText.categoryId === step.categoryId
-                ? this.pendingText
-                : null;
+        const pending = this.draftFor(step.categoryId, concept.id);
         const fieldId = `df-value-${step.categoryId}-${concept.id}`;
 
         const input = document.createElement('input');
@@ -2573,11 +2581,11 @@ export class DecisionFlow extends ComponentBase {
         after.push(errorEl);
 
         const showError = (blurred: boolean) => {
-            const message = capturedValueProblem(
-                input,
-                ti,
-                input.required && blurred,
-            );
+            const message =
+                (pending?.value === input.value
+                    ? pending?.problem
+                    : undefined) ??
+                capturedValueProblem(input, ti, input.required && blurred);
             errorEl.textContent = message;
             if (message) input.setAttribute('aria-invalid', 'true');
             else input.removeAttribute('aria-invalid');
@@ -2617,14 +2625,6 @@ export class DecisionFlow extends ComponentBase {
         const ti = concept.textInput!;
         const fieldId = `df-value-${step.categoryId}-${concept.id}`;
 
-        // The browser checks a line against the concept's form the way it
-        // checks a single value field.
-        const probe = document.createElement('input');
-        applyTextInputAttributes(probe, ti);
-        const lineProblem = (line: string): string => {
-            probe.value = line;
-            return capturedValueProblem(probe, ti, false);
-        };
         const linesOf = (text: string): string[] =>
             text
                 .split('\n')
@@ -2639,20 +2639,9 @@ export class DecisionFlow extends ComponentBase {
                     a.value,
             )
             .map((a) => this.shownValue(step, concept, a.value!));
-        // What the author is typing stays as typed while the values it
-        // states are the ones the marking holds; any other change to the
-        // marking's values shows instead.
-        const pending =
-            this.pendingText?.conceptId === concept.id &&
-            this.pendingText.categoryId === step.categoryId
-                ? this.pendingText.value
-                : null;
-        const typedStates =
-            pending !== null &&
-            JSON.stringify(
-                linesOf(pending).filter((line) => !lineProblem(line)),
-            ) === JSON.stringify(held);
-
+        // Settlement can leave rejected lines out of the facts. They still
+        // belong to the author's draft until the field is edited or cleared.
+        const draft = this.draftFor(step.categoryId, concept.id);
         const input = document.createElement('textarea');
         input.id = fieldId;
         input.rows = 3;
@@ -2660,7 +2649,7 @@ export class DecisionFlow extends ComponentBase {
         input.readOnly = this.locked;
         input.className = 'ez-decision-flow__text-field';
         input.setAttribute('aria-label', ti.label ?? concept.name);
-        input.value = typedStates ? pending : held.join('\n');
+        input.value = draft?.value ?? held.join('\n');
 
         const hint = document.createElement('div');
         hint.className = 'ez-decision-flow__text-hint';
@@ -2678,7 +2667,9 @@ export class DecisionFlow extends ComponentBase {
 
         const lines = (): string[] => linesOf(input.value);
         const showError = () => {
-            const message = lines().map(lineProblem).find(Boolean) ?? '';
+            const message =
+                (draft?.value === input.value ? draft?.problem : undefined) ??
+                '';
             errorEl.textContent = message;
             if (message) input.setAttribute('aria-invalid', 'true');
             else input.removeAttribute('aria-invalid');
@@ -2687,12 +2678,7 @@ export class DecisionFlow extends ComponentBase {
         input.addEventListener('input', () => {
             if (this._destroyed || this.nativeLocked) return;
             showError();
-            this.enterValues(
-                step,
-                concept,
-                input.value,
-                lines().filter((line) => !lineProblem(line)),
-            );
+            this.enterValues(step, concept, input.value, lines());
         });
         // Enter starts the next line.
         input.addEventListener('keydown', (e) => e.stopPropagation());
@@ -2715,11 +2701,7 @@ export class DecisionFlow extends ComponentBase {
             (a) =>
                 a.conceptId === concept.id && a.categoryId === step.categoryId,
         );
-        this.pendingText = {
-            categoryId: step.categoryId,
-            conceptId: concept.id,
-            value: typed,
-        };
+        this.setDraft(step, concept, typed);
         const next = lines.map(
             (line) =>
                 held.find((a) => a.value === line) ??
@@ -2732,7 +2714,6 @@ export class DecisionFlow extends ComponentBase {
             return;
         const before = this.heldChoices();
         this.beginUserEdit();
-        this.editedCategory = step.categoryId;
         this._restoreFocusAfterRender = true;
         this.assertions = [
             ...this.assertions.filter((a) => !held.includes(a)),
@@ -2790,12 +2771,8 @@ export class DecisionFlow extends ComponentBase {
         inputEl: HTMLInputElement,
     ): void {
         const value = inputEl.value;
-        const complete = value.trim() !== '' && inputEl.validity.valid;
-        this.pendingText = {
-            categoryId: step.categoryId,
-            conceptId: concept.id,
-            value,
-        };
+        const complete = value.trim() !== '';
+        this.setDraft(step, concept, value);
         const index = this.assertions.findIndex(
             (a) =>
                 a.conceptId === concept.id && a.categoryId === step.categoryId,
@@ -2803,7 +2780,6 @@ export class DecisionFlow extends ComponentBase {
         if (!complete && index < 0) return;
         const before = this.heldChoices();
         this.beginUserEdit();
-        this.editedCategory = step.categoryId;
         // Restore focus to this field after the DOM rebuild that follows reprocess().
         this._restoreFocusAfterRender = true;
         if (complete && index >= 0) {
@@ -2840,23 +2816,20 @@ export class DecisionFlow extends ComponentBase {
             (a) =>
                 a.categoryId === step.categoryId && a.conceptId === concept.id,
         );
-        const pendingHere =
-            this.pendingText?.categoryId === step.categoryId &&
-            this.pendingText.conceptId === concept.id;
+        const pendingHere = this.draftFor(step.categoryId, concept.id);
         if (held || pendingHere) {
             // A second press withdraws the choice.
-            if (pendingHere) this.pendingText = null;
+            if (pendingHere)
+                this.pendingText = this.pendingText.filter(
+                    (draft) => draft !== pendingHere,
+                );
             if (held)
                 return this.toggleConcept(step.categoryId, concept.id, true);
             this.render();
             return Promise.resolve(true);
         }
         this._focusValueField = true;
-        this.pendingText = {
-            categoryId: step.categoryId,
-            conceptId: concept.id,
-            value: '',
-        };
+        this.setDraft(step, concept, '');
         const replaced = step.single
             ? this.assertions.filter((a) => a.categoryId === step.categoryId)
             : [];
@@ -2884,7 +2857,7 @@ export class DecisionFlow extends ComponentBase {
             options.find(({ blocked }) => !blocked) ??
             options[0];
 
-        for (const { concept, blocked } of options) {
+        for (const { concept, blocked, hint } of options) {
             // An option the marking holds only by derivation is not checked:
             // pressing it makes it the author's own choice.
             const isChecked =
@@ -2936,6 +2909,13 @@ export class DecisionFlow extends ComponentBase {
                 optionsEl,
                 inferred.get(concept.id),
             );
+            if (hint)
+                attachOptionHint({
+                    target: btn,
+                    hint,
+                    root: this.options.root,
+                    visible: this.shouldShowTooltip(),
+                });
 
             optionsEl.appendChild(
                 concept.textInput && isChecked
@@ -2946,10 +2926,10 @@ export class DecisionFlow extends ComponentBase {
     }
 
     /**
-     * Move to another step. A value-taking choice left without a value is
-     * dropped; one with a value is in the marking already. A jump from a dot
-     * keeps the keyboard on the dots; any other move focuses the destination's
-     * first selected item in render order, otherwise its first usable item.
+     * Keep rejected and unjudged text when changing steps. Accepted values come
+     * from the marking when the author returns. A jump from a dot keeps the
+     * keyboard on the dots; any other move focuses the destination's first
+     * selected item in render order, otherwise its first usable item.
      */
     private goToStep(
         index: number,
@@ -2958,7 +2938,9 @@ export class DecisionFlow extends ComponentBase {
     ): boolean {
         const steps = this.steps;
         if (index < 0 || index >= steps.length) return false;
-        this.pendingText = null;
+        this.pendingText = this.pendingText.filter(
+            (draft) => !draft.accepted && draft.value.trim() !== '',
+        );
         this.choiceFailed = false;
         this.openingBeforeOptions = false;
         this.currentStep = index;
@@ -3057,6 +3039,37 @@ export class DecisionFlow extends ComponentBase {
      * its step, and the engine's other messages.
      */
     private renderValues(): void {
+        // The lines are drawn again whenever a judgment or a write lands, which
+        // can be while the author is on one of their step buttons. That focus
+        // goes to the same step's button in the new lines, or to the open
+        // step, and its loss is no sign the author left the flow.
+        const focused = document.activeElement;
+        const focusedStep =
+            focused instanceof HTMLElement && this.valuesEl.contains(focused)
+                ? (focused.dataset.categoryId ?? '')
+                : null;
+        const rendering = this.rendering;
+        this.rendering = true;
+        try {
+            this.drawValues();
+        } finally {
+            this.rendering = rendering;
+        }
+        if (
+            focusedStep === null ||
+            this.valuesEl.contains(document.activeElement)
+        )
+            return;
+        const same = [
+            ...this.valuesEl.querySelectorAll<HTMLElement>(
+                '.ez-decision-flow__missing-step',
+            ),
+        ].find((go) => go.dataset.categoryId === focusedStep);
+        if (same) same.focus({ preventScroll: true });
+        else if (this.open) this.focusCurrentStep();
+    }
+
+    private drawValues(): void {
         this.valuesEl.replaceChildren();
         if (!this.multiScope) {
             this.valuesEl.appendChild(
@@ -3356,13 +3369,38 @@ export class DecisionFlow extends ComponentBase {
         const missing = due.filter(
             (step) => !this.multiScope || step.scope === scope,
         );
-        // A message that asks for a missing step is said by naming the step,
-        // under the value of the scope the step belongs to.
+        // A message that names a missing step's category is said by naming
+        // the step, under the value of the scope the step belongs to. A message
+        // about other concepts says why, so it shows, without a second link to
+        // a step the line already names.
+        const report = this.shownReport;
+        const dueCategories = new Set(due.map((step) => step.categoryId));
+        const errorOf = (message: string) =>
+            report.errors?.find((error) => error.message === message);
+        const linkOf = (message: string) =>
+            report.links?.[report.messages.indexOf(message)];
         const said = new Set(
-            due.flatMap(
-                (step) => this.errorsByCategory.get(step.categoryId) ?? [],
-            ),
+            this.errorsIn(scope).filter((message) => {
+                const error = errorOf(message);
+                return (
+                    !!error?.categoryId &&
+                    dueCategories.has(error.categoryId) &&
+                    // A part the whole does not cover is its own finding.
+                    !comparesWithParts(error)
+                );
+            }),
         );
+        const linked = (message: string) => {
+            const error = errorOf(message);
+            const to = linkOf(message)?.to;
+            return (
+                (!!to && dueCategories.has(to)) ||
+                (!!error &&
+                    errorCategories(error).some((category) =>
+                        dueCategories.has(category),
+                    ))
+            );
+        };
         const others = this.errorsIn(scope).filter((m) => !said.has(m));
         if (missing.length === 0 && others.length === 0) return null;
 
@@ -3377,12 +3415,13 @@ export class DecisionFlow extends ComponentBase {
                 const go = document.createElement('button');
                 go.type = 'button';
                 go.className = 'ez-decision-flow__missing-step';
+                go.dataset.categoryId = step.categoryId;
                 go.textContent = step.label;
-                go.addEventListener('click', () => {
-                    if (this._destroyed) return;
-                    if (this.open) this.goToStep(this.steps.indexOf(step));
-                    else this.setOpen(true, step);
-                });
+                go.setAttribute(
+                    'aria-label',
+                    t('finding.goTo').replace('{name}', () => step.label),
+                );
+                go.addEventListener('click', () => this.goToStepOf(step));
                 line.appendChild(go);
             });
             problems.appendChild(line);
@@ -3390,10 +3429,84 @@ export class DecisionFlow extends ComponentBase {
         for (const message of others) {
             const line = document.createElement('div');
             line.className = 'ez-decision-flow__problem';
-            line.textContent = message;
+            const text = document.createElement('span');
+            text.className = 'ez-decision-flow__problem-text';
+            text.textContent = message;
+            line.appendChild(text);
+            const link = linkOf(message);
+            // A missing step already links to its step above.
+            if (link && !linked(message)) {
+                const actions = document.createElement('div');
+                actions.className = 'ez-validation-errors__actions';
+                actions.appendChild(buildFindingLink(document, link));
+                line.appendChild(actions);
+            }
             problems.appendChild(line);
         }
         return problems;
+    }
+
+    /**
+     * Bring the author to a step: open the flow there, or move to it. The
+     * option it focuses shows no tooltip until the author next presses a key or
+     * the pointer.
+     */
+    private goToStepOf(step: StepDef): void {
+        if (this._destroyed) return;
+        quietFocusUntilInput(this.flowEl);
+        if (this.open) this.goToStep(this.steps.indexOf(step));
+        else this.setOpen(true, step);
+    }
+
+    /**
+     * An error about a category the flow asks for links to its step. A step the
+     * flow holds back until its header or its concepts' parents are chosen
+     * links to the step where they are, the way to it. A category the flow does
+     * not write links to the control the page names for it.
+     */
+    protected override findingLink(
+        categoryId: string,
+    ): FindingLink | undefined {
+        const own = this._allSteps.find((s) => s.categoryId === categoryId);
+        if (!own) return super.findingLink(categoryId);
+        // Its concepts' parents, and its header, are chosen on other steps.
+        const before = new Set([
+            ...(own.requiredHeader ? [own.requiredHeader.categoryId] : []),
+            ...this.scheme.concepts
+                .filter((c) => c.categories.includes(categoryId))
+                .flatMap((c) => c.parents)
+                .flatMap(
+                    (parent) =>
+                        this.scheme.concepts.find((c) => c.id === parent)
+                            ?.categories ?? [],
+                ),
+        ]);
+        const steps = this.steps;
+        const step =
+            steps.find((s) => s.categoryId === categoryId) ??
+            steps.find((s) => before.has(s.categoryId));
+        if (!step) return undefined;
+        // The link names the step it opens. When the steps on offer change,
+        // the flow resolves its links again (see loadOptions).
+        return {
+            label: t('finding.goTo').replace('{name}', () => step.label),
+            to: step.categoryId,
+            go: () => {
+                if (this.steps.includes(step)) this.goToStepOf(step);
+            },
+        };
+    }
+
+    /**
+     * The link to the step that writes a category, for an error another control
+     * of the page shows. Undefined when the flow has no step on the way to it.
+     *
+     * @internal
+     */
+    linkToCategory(categoryId: string): FindingLink | undefined {
+        return this._allSteps.some((s) => s.categoryId === categoryId)
+            ? this.findingLink(categoryId)
+            : undefined;
     }
 
     /**
@@ -3493,8 +3606,9 @@ export class DecisionFlow extends ComponentBase {
         conceptId: string,
     ): Promise<boolean> {
         const before = this.heldChoices();
-        if (this.pendingText?.categoryId === categoryId)
-            this.pendingText = null;
+        this.pendingText = this.pendingText.filter(
+            (draft) => draft.categoryId !== categoryId,
+        );
         for (const previous of this.assertions.filter(
             (a) => a.categoryId === categoryId && a.conceptId !== conceptId,
         )) {
@@ -3510,7 +3624,7 @@ export class DecisionFlow extends ComponentBase {
     /** What a choice changes, kept so a read that fails can put it back. */
     private heldChoices(): {
         assertions: Assertion[];
-        pendingText: PendingText | null;
+        pendingText: PendingText[];
     } {
         return { assertions: this.assertions, pendingText: this.pendingText };
     }
@@ -3582,15 +3696,19 @@ export class DecisionFlow extends ComponentBase {
 }
 
 /**
- * How many chained loads of the engine's options a move to the next step waits
- * through. A choice starts one load; clearing a path the engine no longer
- * offers starts one more. Any further load is a change from elsewhere, which
- * the move does not wait for.
+ * Bound the wait for the choices refreshed by an edit and its store commit. A
+ * subsequent change can start a new refresh without delaying navigation.
  */
 const ADVANCE_SETTLE_ROUNDS = 3;
 
-/** How many recent answers per catalog `noteSettled` remembers. */
-const OWED_ANSWERS_KEPT = 4;
+/** One option a step shows. */
+interface StepOption {
+    readonly concept: ConceptDef;
+    /** Ruled out by what the marking holds; drawn with its reason. */
+    readonly blocked: boolean;
+    /** What choosing it would also need; it stays selectable. */
+    readonly hint?: string;
+}
 
 /**
  * The category ids a `data-ezclassify-decisionflow-categories` value lists: a

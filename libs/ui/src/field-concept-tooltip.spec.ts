@@ -28,7 +28,7 @@ function createMockCtx(overrides: Partial<FormsContext> = {}): FormsContext {
                 id: 'test',
                 version: '1.0',
                 name: 'Test',
-                defaultRenderFormat: 'default',
+                defaultOutputFormat: 'default',
                 formats: mockRenderFormats(_profile.formats),
                 scopes: [],
             }),

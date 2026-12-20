@@ -13,12 +13,6 @@ import { createUnverifiableContext } from '../../../../libs/ui/test-fixtures/unv
 const UNVERIFIED = 'data-ezclassify-unverified';
 let wrapper: VueWrapper | null = null;
 
-async function settle(): Promise<void> {
-    for (let index = 0; index < 8; index++)
-        await new Promise<void>((tick) => setTimeout(tick, 25));
-    await nextTick();
-}
-
 function report(host: HTMLElement, unverified: boolean): void {
     host.toggleAttribute(UNVERIFIED, unverified);
     host.dispatchEvent(
@@ -76,7 +70,11 @@ describe('useEzClassifyUnverified in a real field', () => {
                 plugins: [createEzClassify({ context: context as never })],
             },
         });
-        await settle();
+        await vi.waitFor(() =>
+            expect(
+                document.querySelectorAll('.marking-field-host'),
+            ).toHaveLength(2),
+        );
         const read = (id: string) =>
             document.querySelector(`output[data-for="${id}"]`)!.textContent;
         const editor = document.querySelector<HTMLTextAreaElement>(
@@ -90,16 +88,15 @@ describe('useEzClassifyUnverified in a real field', () => {
         expect(read('mine')).toBe('false');
         controls.down = true;
         type('sec');
-        await settle();
+        await vi.waitFor(() => expect(read('mine')).toBe('true'));
         expect(document.getElementById('mine')!.hasAttribute(UNVERIFIED)).toBe(
             true,
         );
-        expect(read('mine')).toBe('true');
+
         expect(read('other')).toBe('false');
         controls.down = false;
         type('secret zzz');
-        await settle();
-        expect(read('mine')).toBe('false');
+        await vi.waitFor(() => expect(read('mine')).toBe('false'));
     });
 });
 

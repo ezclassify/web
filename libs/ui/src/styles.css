@@ -382,6 +382,18 @@
     color: var(--ez-color-success);
 }
 
+/* Option hint cue: a dotted underline, the usual sign that hovering or
+   focusing shows more, on the label of an option that has a hint (what
+   choosing it would also need). The hint shows in the tooltip. It never
+   changes the option's size. */
+.ez-option-hinted {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 0.0625rem;
+    text-decoration-color: var(--ez-color-muted);
+    text-underline-offset: 0.2em;
+}
+
 /* Container */
 .ez-container {
     position: relative;
@@ -437,5 +449,8 @@
 @media (forced-colors: active) {
     .ez-banner {
         border: 3px solid ButtonText !important;
+    }
+    .ez-option-hinted {
+        text-decoration-color: GrayText;
     }
 }

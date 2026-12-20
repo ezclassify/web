@@ -4,6 +4,7 @@
  * on a plain input over the in-memory port, so what is asserted is the view,
  * not any one field.
  */
+import { OPTION_HINT_CUE } from '../option-hint';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComposerController } from './composer-controller';
 import { registerMarkingTools } from '../marking-tools';
@@ -261,6 +262,47 @@ describe('the result row', () => {
             ),
         ].map((m) => m.textContent);
         expect(marks).toEqual(['zz']);
+
+        await type('zz zz');
+        expect(resultValue()).toBe('SECRET//NOFORN zz zz');
+        expect(input.value).toBe('zz zz');
+        expect(port.stored).toHaveLength(0);
+    });
+
+    it('keeps the latest text when a partial tag preview fails or arrives late', async () => {
+        port.value = {
+            assertions: [assertion(CONCEPTS[1])],
+            rendered: 'SECRET',
+        };
+        const read = port.read.bind(port);
+        let release!: () => void;
+        const gate = new Promise<void>((resolve) => {
+            release = resolve;
+        });
+        const waiting = vi.fn();
+        port.read = async (text, base) => {
+            const result = await read(text, base);
+            if (result.renderedFacts && text === 'zz')
+                throw new Error('unavailable');
+            if (result.renderedFacts && text === 'xy') {
+                waiting();
+                await gate;
+            }
+            return result;
+        };
+        mount('additive');
+        input.focus();
+        await type('zz');
+        expect(input.value).toBe('zz');
+        expect(view.note.textContent).toContain('could not be checked');
+        typeText(input, 'xy');
+        await vi.waitFor(() => expect(waiting).toHaveBeenCalled());
+        typeText(input, 'NOFORN');
+        release();
+        await controller.settle();
+        await expect.poll(resultValue).toBe('SECRET//NOFORN');
+        expect(input.value).toBe('NOFORN');
+        expect(port.stored).toHaveLength(0);
     });
 
     it('treats the token being typed as in progress, not as a mistake', async () => {
@@ -403,13 +445,15 @@ describe('corrections', () => {
                 ...result,
                 errors: [
                     {
-                        constraintId: '_unmatched_token',
+                        id: 'unmatched-token',
+                        kind: 'unmatched-token',
                         message: 'Unknown.',
-                        didYouMean: ['S'],
+                        didYouMean: [{ categoryId: 'level', conceptId: 'S' }],
                     },
                 ],
                 proposedFixes: [
                     {
+                        resolves: ['unmatched-token'],
                         message: 'Correct spelling.',
                         rendered: 'SECRET',
                         adds: [{ conceptId: 'S', categoryId: 'level' }],
@@ -475,13 +519,15 @@ describe('corrections', () => {
     it('offers one proven spelling fix and applies it only on selection', async () => {
         port.fixedErrors = [
             {
-                constraintId: '_unmatched_token',
+                id: 'unmatched-token',
+                kind: 'unmatched-token',
                 message: 'Unrecognized fragment.',
-                didYouMean: ['S'],
+                didYouMean: [{ categoryId: 'level', conceptId: 'S' }],
             },
         ];
         port.fixes = [
             {
+                resolves: ['unmatched-token'],
                 message: 'Correct the spelling.',
                 rendered: 'SECRET//NOFORN',
                 keeps: [{ conceptId: 'NF', categoryId: 'caveat' }],
@@ -508,6 +554,7 @@ describe('corrections', () => {
     it('offers a proposed rule fix as a row', async () => {
         port.fixes = [
             {
+                resolves: ['caveat-rule'],
                 message: 'Remove ORCON.',
                 rendered: 'SECRET',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -687,9 +734,10 @@ describe('opening', () => {
 });
 
 describe('rows the rules gate and queries that match nothing', () => {
-    it('shows a gated row with what it needs first, outside the arrow path', async () => {
+    it('shows a row a conflict rules out as unavailable, outside the arrow path', async () => {
         port.gatedRows = [
             {
+                kind: 'concept' as const,
                 conceptId: 'OC',
                 categoryId: 'caveat',
                 label: 'ORCON',
@@ -700,8 +748,6 @@ describe('rows the rules gate and queries that match nothing', () => {
                 selected: false,
                 order: 0,
                 gated: true,
-                requires: ['S'],
-                requiresDisplay: ['SECRET'],
             },
         ];
         mount();
@@ -710,12 +756,51 @@ describe('rows the rules gate and queries that match nothing', () => {
         await wait(20);
         const gated = openSurface()!.querySelector('.ez-composer__gated')!;
         expect(gated.hasAttribute('hidden')).toBe(false);
-        expect(gated.textContent).toContain('Not yet available');
-        expect(gated.textContent).toContain('ORCON');
-        expect(gated.textContent).toContain('Add SECRET first');
+        expect(gated.textContent).toBe(
+            'Not available with the current markingORCON',
+        );
         // Not an option: arrowing and Enter can never land on it.
         expect(gated.querySelector('[role="option"]')).toBeNull();
         expect(rowLabels()).not.toContain('ORCON');
+    });
+
+    it('offers a row that would bring a requirement, with what it would also need as its description', async () => {
+        const offered = port.suggestions.bind(port);
+        port.suggestions = async (live) =>
+            (await offered(live)).map((row) =>
+                row.conceptId === 'OC'
+                    ? {
+                          ...row,
+                          requires: [{ conceptId: 'NF', display: 'NOFORN' }],
+                      }
+                    : row,
+            );
+        mount();
+        input.focus();
+        await type('SECRET or');
+        const row = rowFor('ORCON')!;
+        expect(row.getAttribute('role')).toBe('option');
+        expect(row.hasAttribute('aria-disabled')).toBe(false);
+        const note = row.querySelector('.ez-composer__also-needs')!;
+        expect(note.textContent).toBe('Also needs NOFORN');
+        // Read as the description, shown in the row's help on hover, and
+        // marked by a cue on the label; the row adds no visible line.
+        expect(note.hasAttribute('hidden')).toBe(true);
+        expect(row.getAttribute('aria-describedby')?.split(' ')).toContain(
+            note.id,
+        );
+        expect(row.title).toContain('Also needs NOFORN');
+        expect(
+            row
+                .querySelector('.ez-composer__short')!
+                .classList.contains(OPTION_HINT_CUE),
+        ).toBe(true);
+        // Choosing it is not blocked: the requirement is left to validation.
+        expect(activeRow(input)).toBe(row);
+        press(input, 'Enter');
+        await controller.settle();
+        await wait();
+        expect(resultValue()).toBe('SECRET//ORCON');
     });
 
     it('says a query matched nothing, outside the listbox', async () => {

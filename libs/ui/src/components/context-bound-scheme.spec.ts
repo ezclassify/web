@@ -35,7 +35,7 @@ function scheme(): SchemePublicView {
         categories: [],
         concepts: [],
         formats: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         rules: [],
         scopes: [],
     } as unknown as SchemePublicView;
@@ -52,7 +52,7 @@ function context(validate: ReturnType<typeof vi.fn>): ContextAdapter {
             name: 'Primary',
             version: '1.0.0',
             mode: 'combinatorial',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
         }),
         listCategories: () => [],
         getConceptsInCategory: () => [],

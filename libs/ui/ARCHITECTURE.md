@@ -152,10 +152,10 @@ focus from another field.
 The private `marking-target.ts` registry associates a controller with its full
 store entry, independently of a Favorites provider. Favorites use that entry's
 value. Canonical remedies use the same association to publish structured facts:
-`fixAssertions` resolves kept references against the current entry so captured
-values survive, and dependent-category changes are applied together. A facet
-can display errors for its categories while obtaining remedies from an automatic
-whole-marking judgment, preserving context, parts and every marking scope.
+`fixAssertions` states the exact category, concept and captured value of every
+kept or added reference in one write. A facet can display errors for its
+categories while obtaining fixes for the full marking, preserving its role,
+document and every marking scope.
 Proofs and actions are invalidated when their input changes.
 
 ### Enhancement Status Indicator
@@ -209,8 +209,10 @@ and list behavior across the four fields.
 - `composer-view.ts` is the one row renderer and surface: the pinned result
   row ("Saves as", with change marks, unread fragments flagged in place), the
   needed strip, a flat ranked list for a query and a grouped browse for an
-  empty one, gated rows, and the live region. A popover anchored to the field
-  on fine pointers; a sheet docked to the top of the keyboard on coarse
+  empty one, rows a conflict rules out, and the live region. A row that
+  would bring a requirement stays selectable and carries the engine's hint
+  of what it would also need in its help and description. A popover
+  anchored to the field on fine pointers; a sheet docked to the top of the keyboard on coarse
   pointers below 768px.
 - `composer-reading.ts` turns a process result into a reading: complete only
   when recognition accounted for every character, with render-suppressed
@@ -361,8 +363,8 @@ anyone comparing two loads of the same form.
   idle and checks again, so it waits as long as reads keep starting. They start
   on seeds and publishes, which follow the page's hosts and the user's actions,
   so the waiting ends when those do.
-- A whole field's `parts` and a part's whole context come from the store's
-  committed values (see below). A MarkedTextArea whose whole is being read
+- The store's committed values supply `document.parts` for a whole and
+  `document.whole` for a part. A MarkedTextArea whose whole is being read
   again waits for it before reading its marks (`whole-read-gate.ts`), so one
   action that both commits a mark and changes the whole reads the marks once,
   against the new whole.
@@ -386,15 +388,16 @@ older reading still in flight.
 The composer loads its base catalog on first open and caches it until
 invalidated. Draft assertion changes refresh contextual offerings; unread query
 text can request gated rows. For a part, contextual offerings come from
-`process(..., { context, suggestFor })`. A newer draft supersedes an older
+`process(..., { role, document, suggestFor })`. A newer draft supersedes an older
 reading still in flight. Additive drafts also call `validate()` before
 `process()`; facets with sibling assertions perform another judging read.
 
-DecisionFlow shares the composer's suggestion catalog and Context
-binding. It loads or refresh cached offerings on focus, query and navigation
-input, pointer interaction, and completion of a user edit. Setup, rendering, and
-external assertion updates do not request suggestions; rendering consumes the
-cache. A changed Context invalidates the cache for the next interaction.
+DecisionFlow loads choices when it mounts and after a change to the marking.
+For a single scope it names the scope. For a combined field it asks once about
+the complete marking. Steps appear when the engine offers a choice or the
+author has supplied a value. Before the first answer only steps with held facts
+or pending text are visible. Clearing the level can withhold further choices
+without erasing those values.
 
 Store-backed facets still refresh availability when subscribers arrive and
 markings commit. That current path does not meet the lazy-suggestion requirement
@@ -421,10 +424,10 @@ for its row takes a row of its own and wraps.
 
 ### A part's excess over its whole is the part's own result
 
-When a rollup changes, each part is processed with its whole as `partOf`
+When a rollup changes, each part is processed with its whole in `document.whole`
 (one cached `process` per part and whole). The engine compares a part that is
 valid on its own with a whole that reads as a valid marking, and reports what
-the part carries beyond it as the part's own `_exceeds_whole` error: something
+the part carries beyond it as the part's own `exceeds-whole` error: something
 the whole does not cover, or something the whole carries that the part does
 not allow. The rollup attributes nothing itself.
 
@@ -434,23 +437,32 @@ not allow. The rollup attributes nothing itself.
   about other parts.
 - A part field shows the error with the rest of its rule errors, so it gets
   no notice beside it. A plain field with no component gets the notice.
-- The whole's coverage (`checkCoverage(parts, whole)`, once per whole) still
+- The whole's coverage (`checkCoverage(whole, parts)`, once per whole) still
   decides the whole's own state and notice, including findings no single part
   causes.
 
 ### A proposed fix is a whole marking
 
-The engine proposes each way to fix a marking as a complete, valid marking:
-`rendered` (the result), `keeps` (concepts of the author's marking it keeps),
-`adds` (concepts an error requires), `removes` (concepts of the author's
-marking an error names) and `message`. It carries no rule id, because one fix
-answers every error on the list. What the engine changed on its own while
-processing is a separate `Change` in `appliedFixes` (`ruleId`, `action`,
-`add`, `remove`, `message`).
+A proposed fix carries the complete resulting marking in `rendered`, the facts
+it `keeps`, `adds` and `removes`, and a `message`. It clears the errors named
+in `resolves` without adding any. Other errors can remain. Read those ids
+only against the errors of the same report. The facet shows an error when
+a fix for that error touches the facet's category. A change the engine made
+while processing appears in `appliedFixes` with its `kind`, optional authored
+`ruleId`, `action`, `adds`, `removes` and `message`.
 
 - The error list shows the rule errors, then one "Ways to fix" group. Each
   button reads the fix's message without its closing period; two fixes with
   the same `rendered` appear once.
+- An error about a category another control writes carries a link to it,
+  such as "Go to Classified By", under the field and in the Marking Tools. The
+  link leads, in order: to the step of the component showing the error when it
+  writes the category (a guided flow moves to its own step); nowhere when a
+  simple field showing the error writes it; else to the control the author can
+  reach (shown and enabled) that writes the category, the most specific first
+  (one category over a whole scope), then the nearest to the field, then the
+  first in the page. With no such control the error says only what is
+  required.
 - Pressing a fix states `keeps` and `adds` as the author's marking, source
   `user`, in one write. The engine derives everything else from them when the
   field reprocesses. The UI never adds or removes concepts on its own to apply
@@ -482,7 +494,7 @@ or through `data-ezclassify-bound-to="<whole-id>"`. Each whole gets its
 coverage finding from exactly one place:
 
 - A whole field that judges its parts itself (the runtime gave it
-  `resolveParts`; see below) shows the engine's `_part-coverage` error and its
+  `resolveParts`; see below) shows the engine's `part-coverage` error and its
   fix paths under the field, with the rest of its rule errors. The rollup adds
   nothing beside it: no notice and no correction action. It still dispatches
   `ezclassify:validation` on the whole and records the whole's coverage state.
@@ -539,23 +551,23 @@ It only means the part cannot be compared with the whole.
   whole or its parts change (`refreshWhole()`, `refreshParts()`).
   MarkedTextArea does the same per mark: a mark that raises keeps what the
   scan found and is flagged with the message, and the other marks read.
-- MarkedInput reads its leading mark as a part the same way MarkedTextArea
-  reads its parts: with the whole's context when it is a part of a whole.
+- MarkedInput reads its leading mark as a part. Like MarkedTextArea, it
+  supplies the containing whole when one is available.
   A MarkedInput that is its own marking host tells the store which whole it
   belongs to when it registers, so its commits reach the whole's rollup
   listeners and the whole field reads again.
-- A field that reads in its whole's context (`resolveContext`) is subscribed
-  to the whole's marking. When the whole's value or validity changes, the
-  field judges its value against it again and shows what that finds; the
-  value itself is not rewritten or republished. The context is the whole's
-  host text, except that a store commit the host has not shown yet is newer
-  than the host and is read instead.
+- Each part subscribes to its whole. When the whole's value or validity
+  changes, the field judges its value again without rewriting or republishing
+  it. `resolveMarkingPlacement` supplies the current whole's text, preferring
+  a newer store commit while the host catches up. When the whole spans
+  scopes, the field also sends the matching valid assertions so facts outside
+  the rendered scope reach the engine.
 - While the whole is not a valid marking the engine returns each part's
-  result with a warning (reserved rule id `_whole_unverified`). A part with
+  result with a warning (code `whole-unverified`). A part with
   no whole at all reads the same way: a rule that asks about the whole is
   unresolved, so the part is valid and carries the warning. A part that
   writes a stand-in for its whole's values is the exception: without a valid
-  whole the engine refuses it (`_stand_in_requires_whole`), the field shows
+  whole the engine refuses it (`stand-in-requires-whole`), the field shows
   that error like any other, and the part reads again once a valid whole
   arrives. Engine warnings show after the rule errors in the warning color, set
   `data-ezclassify-warning` on the field, and never set
@@ -754,7 +766,7 @@ tooltip and accessible name say why the marking holds it: "Included by
 "Default {category}, not written in the marking" for a default. It is never a
 change on the status mark. A fact the author stated that the marking leaves
 out is drawn faded too. A chip the engine derived (`infer`, `default`,
-`context`, or `repair` with a `sourceRule`) is dashed and has no remove button,
+`whole`, or `repair` with `sourceRule` or `sourceCode`) is dashed and has no remove button,
 and the chip keys skip it; a solid chip is a fact the author stated.
 
 This does not authorize rewriting prose: MarkedInput and MarkedTextArea

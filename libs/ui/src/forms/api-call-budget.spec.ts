@@ -4,7 +4,7 @@
  * reads each whole and each part once for coverage and reuses those reads.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { CoverageReport, ProcessResult } from '@ezclassify/types';
+import type { CheckCoverageResult, ProcessResult } from '@ezclassify/types';
 import { clearRollupProcessCache, updateRollup } from './rollup';
 import type { BucketScheme, FormsContext } from './types';
 import { SOLE_BUCKET } from '../store/store-shared';
@@ -26,7 +26,7 @@ function createEngine() {
                 }) as unknown as ProcessResult,
         ),
         checkCoverage: vi.fn(
-            (_children: string[], _parent: string) =>
+            (_whole: string, _parts: string[]) =>
                 ({
                     covered: true,
                     missing: [],
@@ -34,7 +34,7 @@ function createEngine() {
                     excess: [],
                     excessLabels: [],
                     rendered: '',
-                }) as unknown as CoverageReport,
+                }) as unknown as CheckCoverageResult,
         ),
         aggregate: vi.fn(),
         aggregateAssertions: vi.fn(),
@@ -51,8 +51,7 @@ function createCtx(
         adapter: engine,
         process: (input, options) => engine.process(input, options as never),
         validate: (input) => engine.process(input) as never,
-        checkCoverage: (children, parent) =>
-            engine.checkCoverage(children as never, parent as never),
+        checkCoverage: (whole, parts) => engine.checkCoverage(whole, parts),
         getSchemeMeta: () => ({ id: 's', version: '1', name: 's' }) as never,
     };
     return {

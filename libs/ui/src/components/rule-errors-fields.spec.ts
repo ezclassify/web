@@ -61,7 +61,7 @@ async function createEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -69,7 +69,7 @@ async function createEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'caveat',
                                     label: 'Caveat',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     position: 2,
@@ -118,10 +118,12 @@ async function createEngine(): Promise<RemoteContextSchemeEngineAdapter> {
 
     // The two ways the scheme's rule can be met, each the whole marking it
     // leaves, the shape the engine proposes them in.
-    const fixesFor = (result: ProcessResult): Fix[] =>
-        result.errors.some((e) => e.constraintId === RULE)
+    const fixesFor = (result: ProcessResult): Fix[] => {
+        const error = result.errors.find((e) => e.ruleId === RULE);
+        return error
             ? [
                   {
+                      resolves: [error.id],
                       message: 'Replace LOW with HIGH.',
                       rendered: 'HIGH//HOLD',
                       keeps: [{ conceptId: 'HOLD', categoryId: 'caveat' }],
@@ -129,6 +131,7 @@ async function createEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                       removes: [{ conceptId: 'LOW', categoryId: 'level' }],
                   },
                   {
+                      resolves: [error.id],
                       message: 'Remove HOLD.',
                       rendered: 'LOW',
                       keeps: [{ conceptId: 'LOW', categoryId: 'level' }],
@@ -137,6 +140,7 @@ async function createEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                   },
               ]
             : [];
+    };
 
     return new Proxy(engine as object, {
         get(target, prop, receiver) {

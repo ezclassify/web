@@ -39,8 +39,8 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
         id: (scheme.id as string) ?? 'test',
         version: (scheme.version as string) ?? '1.0',
         name: (scheme.name as string) ?? 'Test',
-        defaultRenderFormat:
-            (scheme.defaultRenderFormat as string) ?? 'default',
+        defaultOutputFormat:
+            (scheme.defaultOutputFormat as string) ?? 'default',
         formats: mockRenderFormats(scheme.formats as any[]),
         scopes: (scheme.scopes as any[]) ?? [],
         vocabulary: scheme.vocabulary,
@@ -73,19 +73,9 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             rendered: values.join('|'),
             valid: true,
         })),
-        checkCoverage: vi.fn(async (children: string[], parent: string) => {
-            if (!parent || !Array.isArray(children) || children.length === 0) {
-                return {
-                    covered: true,
-                    missing: [],
-                    missingLabels: [],
-                    excess: [],
-                    excessLabels: [],
-                    rendered: '',
-                };
-            }
-            const nonEmpty = children.filter((c) => !!c);
-            if (nonEmpty.length === 0) {
+        checkCoverage: vi.fn(async (whole: string, parts: string[]) => {
+            const nonEmpty = parts.filter((c) => !!c);
+            if (!whole || nonEmpty.length === 0) {
                 return {
                     covered: true,
                     missing: [],
@@ -98,12 +88,12 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             const aggregate = engine['aggregate'] as (...args: unknown[]) => {
                 rendered: string;
             };
-            const agg = await aggregate([...nonEmpty, parent], {
-                format: 'default',
+            const agg = await aggregate([...nonEmpty, whole], {
+                outputFormat: 'default',
             });
             const rendered = agg?.rendered ?? '';
             return {
-                covered: rendered === parent,
+                covered: rendered === whole,
                 missing: [],
                 missingLabels: [],
                 excess: [],
@@ -126,8 +116,8 @@ function bucketScheme(
         adapter: engine,
         process: (input, options) => e.process(input, options),
         validate: (input, options) => e.process(input, options),
-        checkCoverage: (children, parent, options) =>
-            e.checkCoverage(children, parent, options),
+        checkCoverage: (whole, parts, options) =>
+            e.checkCoverage(whole, parts, options),
         getSchemeMeta: () => e.getSchemeMeta(),
     };
 }
@@ -762,7 +752,7 @@ describe('multi-whole partition (binding-model §16)', () => {
         expect(boundToReads).toBe(parentCount * 2);
     });
 
-    it('two part-of children pointing at different parents → engine.checkCoverage runs once per parent', async () => {
+    it('checks each whole against its own parts once', async () => {
         const ctx = createMockCtx();
 
         const parentA = document.createElement('input') as HTMLInputElement;
@@ -800,10 +790,14 @@ describe('multi-whole partition (binding-model §16)', () => {
 
         await updateRollup(ctx);
 
-        // Two distinct parent groups → two checkCoverage calls, one per parent.
         expect(checkCoverageSpy).toHaveBeenCalledTimes(2);
-        const callArgs = checkCoverageSpy.mock.calls.map((c) => c[1]);
-        expect(callArgs.sort()).toEqual(['A-PARENT', 'B-PARENT'].sort());
+        for (const id of ['A', 'B']) {
+            expect(checkCoverageSpy).toHaveBeenCalledWith(
+                `${id}-PARENT`,
+                [`${id}-CHILD`],
+                { outputFormat: ctx.defaultFormat },
+            );
+        }
     });
 
     it('populates ctx.aggregates with one entry per declared parent', async () => {
@@ -877,14 +871,13 @@ describe('multi-whole partition (binding-model §16)', () => {
         await updateRollup(ctx);
 
         expect(checkCoverageSpy).toHaveBeenCalledTimes(1);
-        expect(checkCoverageSpy.mock.calls[0][1]).toBe('FIELD-PARENT');
+        expect(checkCoverageSpy.mock.calls[0][0]).toBe('FIELD-PARENT');
         expect(ctx.aggregates.get('dup-parent')?.el).toBe(fieldParent);
     });
 
     /**
      * Make the mock engine read `part` under `whole` as the engine does when
-     * the part exceeds it: invalid, with the part's own `_exceeds_whole`
-     * error.
+     * the part exceeds it: invalid, with the part's own `exceeds-whole` error.
      */
     function exceedsUnder(ctx: FormsContext, part: string, whole: string) {
         const process = ctx.engine.process as ReturnType<typeof vi.fn>;
@@ -895,12 +888,12 @@ describe('multi-whole partition (binding-model §16)', () => {
         process.mockImplementation(
             (
                 input: string,
-                options?: { context?: { partOf?: { rendered: string } } },
+                options?: { document?: { whole?: { marking: string } } },
             ) => {
                 const result = read(input, options);
                 if (
                     input !== part ||
-                    options?.context?.partOf?.rendered !== whole
+                    options?.document?.whole?.marking !== whole
                 )
                     return result;
                 return {
@@ -908,7 +901,8 @@ describe('multi-whole partition (binding-model §16)', () => {
                     valid: false,
                     errors: [
                         {
-                            constraintId: '_exceeds_whole',
+                            id: 'exceeds-whole',
+                            kind: 'exceeds-whole',
                             message: `This part exceeds its whole: the whole does not cover ${part}.`,
                         },
                     ],
@@ -1050,7 +1044,7 @@ describe('multi-whole partition (binding-model §16)', () => {
             options?: unknown,
         ) => unknown;
         process.mockImplementation((input: string, options?: any) => {
-            roles.push(options?.context?.role);
+            roles.push(options?.role);
             return read(input, options);
         });
         const coverageErrors: string[] = [];
@@ -1143,7 +1137,8 @@ describe('multi-whole partition (binding-model §16)', () => {
         expect(updateValidationErrors).toHaveBeenCalledWith(
             [
                 {
-                    constraintId: '_exceeds_whole',
+                    id: 'exceeds-whole',
+                    kind: 'exceeds-whole',
                     message:
                         'This part exceeds its whole: the whole does not cover CHILD.',
                 },

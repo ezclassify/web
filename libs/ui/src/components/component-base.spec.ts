@@ -3,7 +3,7 @@ import { ComponentBase } from './component-base';
 import type {
     SchemeEngineAdapter,
     Assertion,
-    Suggestion,
+    ConceptSuggestion,
 } from '@ezclassify/types';
 import type {
     SchemePublicView,
@@ -59,8 +59,8 @@ class TestComponent extends ComponentBase {
     doApplyRuleFix(fix: Fix): void {
         this.ruleFixHandler()(fix);
     }
-    async doGetSuggestions(filter?: string): Promise<Suggestion[]> {
-        return this.getSuggestions(filter);
+    composerChoices(live?: Assertion[]): Promise<ConceptSuggestion[]> {
+        return this.composerSuggestions(live);
     }
     flowChoices(live: Assertion[]) {
         return this.offeredBeside(
@@ -76,7 +76,7 @@ class TestComponent extends ComponentBase {
     doDarken(hex: string, amount: number): string {
         return this.darken(hex, amount);
     }
-    doDisambiguateSuggestions(s: Suggestion[]): Suggestion[] {
+    doDisambiguateSuggestions(s: ConceptSuggestion[]): ConceptSuggestion[] {
         return this.disambiguateSuggestions(s);
     }
     doNativeHint(el: HTMLElement, id: string, reason?: string): void {
@@ -155,7 +155,7 @@ function createMockProfile(): SchemePublicView {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
@@ -167,7 +167,7 @@ function createMockEngine(scheme?: SchemePublicView): SchemeEngineAdapter {
             id: (p as any).id ?? 'test',
             version: (p as any).version ?? '1.0',
             name: p.name ?? 'Test',
-            defaultRenderFormat: (p as any).defaultRenderFormat ?? 'default',
+            defaultOutputFormat: (p as any).defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(p.formats ?? []),
             scopes: (p as any).scopes ?? [],
         }),
@@ -192,6 +192,7 @@ function createMockEngine(scheme?: SchemePublicView): SchemeEngineAdapter {
         suggest: vi.fn().mockReturnValue({
             suggestions: [
                 {
+                    kind: 'concept' as const,
                     conceptId: 'c1',
                     categoryId: 'cat1',
                     label: 'C1',
@@ -200,6 +201,7 @@ function createMockEngine(scheme?: SchemePublicView): SchemeEngineAdapter {
                     selected: false,
                 },
                 {
+                    kind: 'concept' as const,
                     conceptId: 'c2',
                     categoryId: 'cat2',
                     label: 'C2',
@@ -242,6 +244,7 @@ describe('ComponentBase', () => {
                 conceptId: 'c1',
             });
             const echo = {
+                kind: 'concept' as const,
                 conceptId: chosen.conceptId,
                 categoryId: chosen.categoryId,
                 description: '',
@@ -271,9 +274,13 @@ describe('ComponentBase', () => {
                         valid: false,
                         errors: [
                             {
-                                constraintId: 'rule',
+                                id: 'rule',
+                                kind: 'rule',
+                                ruleId: 'rule',
                                 message: 'Unavailable',
-                                affectedConcepts: ['c1'],
+                                affectedConcepts: [
+                                    { categoryId: 'cat1', conceptId: 'c1' },
+                                ],
                             },
                         ],
                     }),
@@ -309,6 +316,7 @@ describe('ComponentBase', () => {
 
     it('shows whole-marking feedback in a facet affected by the runtime remedy', async () => {
         const fix: Fix = {
+            resolves: ['e2'],
             message: 'Remove the incompatible value.',
             rendered: 'C1',
             keeps: [{ categoryId: 'cat1', conceptId: 'c1' }],
@@ -322,7 +330,16 @@ describe('ComponentBase', () => {
             renders: {},
             errors: [
                 {
-                    constraintId: 'requires',
+                    id: 'e1',
+                    kind: 'rule',
+                    ruleId: 'requires',
+                    categoryId: 'cat1',
+                    message: 'Another choice is missing.',
+                },
+                {
+                    id: 'e2',
+                    kind: 'rule',
+                    ruleId: 'requires',
                     categoryId: 'cat1',
                     message: 'These values do not go together.',
                 },
@@ -438,7 +455,9 @@ describe('ComponentBase', () => {
                 valid: false,
                 errors: [
                     {
-                        constraintId: 'scope-rule',
+                        id: 'scope-rule',
+                        kind: 'rule',
+                        ruleId: 'scope-rule',
                         message: 'Selected concept is barred',
                     },
                 ],
@@ -454,7 +473,7 @@ describe('ComponentBase', () => {
         scopedComponent.doAddAssertion('c1', 'cat1');
         expect(scopedEngine.process).toHaveBeenCalledWith(
             '',
-            expect.objectContaining({ surface: 'test-scope' }),
+            expect.objectContaining({ scope: 'test-scope' }),
         );
         await vi.waitFor(() =>
             expect(scopedComponent.getRendered()).toBe('ALTERNATE-DISPLAY'),
@@ -495,7 +514,7 @@ describe('ComponentBase', () => {
         expect(scopedEngine.process).toHaveBeenCalledWith(
             '',
             expect.objectContaining({
-                surface: 'alternate',
+                scope: 'alternate',
                 assertions: expect.arrayContaining([
                     sibling,
                     expect.objectContaining({
@@ -630,7 +649,7 @@ describe('ComponentBase', () => {
             expect(valued.getAssertions()[1]).toEqual({
                 ...derived,
                 confidence:
-                    source === 'default' || source === 'context'
+                    source === 'default' || source === 'whole'
                         ? 'certain'
                         : 'inferred',
             });
@@ -702,7 +721,7 @@ describe('ComponentBase', () => {
             id: 'test',
             version: '1.0',
             name: 'Test',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             defaultScope: 'whole',
             formats: [],
             scopes: [],
@@ -737,9 +756,10 @@ describe('ComponentBase', () => {
 
     it('retains fixes for the corrected value but clears them when it is replaced', async () => {
         const fix = {
+            kind: 'rule',
             ruleId: 'typed-rule',
             action: 'add',
-            target: { conceptId: 'x', categoryId: 'cat2' },
+            adds: [{ conceptId: 'x', categoryId: 'cat2' }],
             message: 'Added X',
         };
         const engineFn = engine.process as ReturnType<typeof vi.fn>;
@@ -779,15 +799,17 @@ describe('ComponentBase', () => {
 
     describe('an edit that drops a stated concept', () => {
         const fixA = {
+            kind: 'rule',
             ruleId: 'rule-a',
             action: 'add' as const,
-            target: { conceptId: 'x', categoryId: 'cat2' },
+            adds: [{ conceptId: 'x', categoryId: 'cat2' }],
             message: 'Added X',
         };
         const fixB = {
+            kind: 'rule',
             ruleId: 'rule-b',
             action: 'add' as const,
-            target: { conceptId: 'y', categoryId: 'cat2' },
+            adds: [{ conceptId: 'y', categoryId: 'cat2' }],
             message: 'Added Y',
         };
 
@@ -826,6 +848,7 @@ describe('ComponentBase', () => {
         it('a pressed fix that drops a stated concept starts the record over', () => {
             applying(fixB);
             component.doApplyRuleFix({
+                resolves: ['remove-c2'],
                 message: 'Remove C2',
                 rendered: 'C1',
                 keeps: [{ conceptId: 'c1', categoryId: 'cat1' }],
@@ -838,6 +861,7 @@ describe('ComponentBase', () => {
         it('a pressed fix that only adds keeps the record', () => {
             applying();
             component.doApplyRuleFix({
+                resolves: ['need-c3'],
                 message: 'Add C3',
                 rendered: 'C1/C2/C3',
                 keeps: [
@@ -875,9 +899,14 @@ describe('ComponentBase', () => {
             },
         ]);
         component.doApplyRuleFix({
+            resolves: ['replace-c1'],
             message: 'Replace C1 with C3.',
             rendered: 'C3/C2',
-            keeps: [{ conceptId: 'c2', categoryId: 'cat2' }],
+            keeps: ['Analyst One', 'Analyst Two'].map((value) => ({
+                conceptId: 'c2',
+                categoryId: 'cat2',
+                value,
+            })),
             adds: [{ conceptId: 'c3', categoryId: 'cat2' }],
             removes: [{ conceptId: 'c1', categoryId: 'cat1' }],
         });
@@ -901,9 +930,10 @@ describe('ComponentBase', () => {
     it('getAppliedFixes records each change the engine applied, once', () => {
         const engineFn = engine.process as ReturnType<typeof vi.fn>;
         const added = (conceptId: string) => ({
+            kind: 'rule',
             ruleId: 'rule-1',
             action: 'add',
-            add: [{ conceptId, categoryId: 'cat2' }],
+            adds: [{ conceptId, categoryId: 'cat2' }],
             message: `Added ${conceptId} because of rule 1`,
         });
         engineFn.mockImplementation((_input: string, opts?: any) => ({
@@ -930,9 +960,10 @@ describe('ComponentBase', () => {
             valid: true,
             appliedFixes: [
                 {
+                    kind: 'rule',
                     ruleId: 'rule-1',
                     action: 'add',
-                    target: { conceptId: 'x', categoryId: 'cat2' },
+                    adds: [{ conceptId: 'x', categoryId: 'cat2' }],
                     message: 'Added X',
                 },
             ],
@@ -958,35 +989,38 @@ describe('ComponentBase', () => {
         expect(component.getAppliedFixes()).toEqual([]);
     });
 
-    it('getSuggestions calls engine.suggest', async () => {
-        const suggestions = await component.doGetSuggestions();
-        expect(engine.suggest).toHaveBeenCalled();
-        expect(suggestions).toHaveLength(2);
+    it('asks for the opening choices without a draft', async () => {
+        const suggestions = await component.composerChoices();
+        expect(engine.suggest).toHaveBeenCalledWith([], expect.any(Object));
+        expect(suggestions.map((s) => s.conceptId)).toEqual(['c1', 'c2']);
     });
 
-    it('getSuggestions filters out inferred assertions', async () => {
-        // Manually set assertions with inferred confidence by overriding engine.process
-        const engineFn = engine.process as ReturnType<typeof vi.fn>;
-        engineFn.mockImplementation((_input: string, opts?: any) => {
-            const assertions: Assertion[] = opts?.assertions ?? [];
-            return {
-                assertions: [
-                    ...assertions,
-                    {
-                        conceptId: 'c1',
-                        categoryId: 'cat1',
-                        confidence: 'inferred',
-                        source: 'engine',
-                    },
-                ],
-                rendered: 'test',
-                valid: true,
-            };
+    it('asks for replacements with the live facts and offers additive choices beside settled inferences', async () => {
+        const chosen = mockAssertion({ categoryId: 'cat2', conceptId: 'c2' });
+        const inferred = mockAssertion({
+            categoryId: 'cat1',
+            conceptId: 'c1',
+            confidence: 'inferred',
         });
-        // Trigger reprocess to get an inferred assertion
-        component.doAddAssertion('c2', 'cat2');
-        const suggestions = await component.doGetSuggestions();
-        expect(suggestions.find((s) => s.conceptId === 'c1')).toBeUndefined();
+        vi.mocked(engine.process).mockReturnValueOnce(
+            mockProcessResult({
+                assertions: [chosen, inferred],
+                suggestionsFor: { cat1: { suggestions: [], warnings: [] } },
+            }),
+        );
+        const suggestions = await component.composerChoices([chosen]);
+        expect(engine.process).toHaveBeenCalledWith(
+            '',
+            expect.objectContaining({
+                assertions: [chosen],
+                suggestFor: ['cat1'],
+            }),
+        );
+        expect(engine.suggest).toHaveBeenCalledWith(
+            [chosen, inferred],
+            expect.any(Object),
+        );
+        expect(suggestions.map((s) => s.conceptId)).toEqual(['c2']);
     });
 
     it('fuzzyMatch returns 100 for exact match', () => {
@@ -1035,8 +1069,9 @@ describe('ComponentBase', () => {
     });
 
     it('disambiguateSuggestions appends parent label for duplicates', () => {
-        const suggestions: Suggestion[] = [
+        const suggestions: ConceptSuggestion[] = [
             {
+                kind: 'concept' as const,
                 conceptId: 'c2',
                 categoryId: 'cat2',
                 label: 'Same',
@@ -1045,6 +1080,7 @@ describe('ComponentBase', () => {
                 selected: false,
             },
             {
+                kind: 'concept' as const,
                 conceptId: 'c3',
                 categoryId: 'cat2',
                 label: 'Same',
@@ -1052,7 +1088,7 @@ describe('ComponentBase', () => {
                 group: 'Group',
                 selected: false,
             },
-        ] as Suggestion[];
+        ] as ConceptSuggestion[];
 
         const result = component.doDisambiguateSuggestions(suggestions);
         // c2 has parent c1, so it should get disambiguated
@@ -1065,13 +1101,14 @@ describe('ComponentBase', () => {
         const concepts = engine.getScheme().concepts;
         const find = vi.spyOn(concepts, 'find');
         const suggestions = Array.from({ length: 128 }, (_, index) => ({
+            kind: 'concept' as const,
             conceptId: index % 2 === 0 ? 'c2' : 'c3',
             categoryId: 'cat2',
             label: 'Same',
             name: 'Same',
             group: 'Group',
             selected: false,
-        })) as Suggestion[];
+        })) as ConceptSuggestion[];
 
         const result = component.doDisambiguateSuggestions(suggestions);
 
@@ -1084,6 +1121,7 @@ describe('ComponentBase', () => {
     it('keeps distinct group and label pairs separate when they contain delimiters', () => {
         const suggestions = [
             {
+                kind: 'concept' as const,
                 conceptId: 'c2',
                 categoryId: 'cat2',
                 group: 'A::B',
@@ -1092,6 +1130,7 @@ describe('ComponentBase', () => {
                 selected: false,
             },
             {
+                kind: 'concept' as const,
                 conceptId: 'c3',
                 categoryId: 'cat2',
                 group: 'A',
@@ -1099,7 +1138,7 @@ describe('ComponentBase', () => {
                 name: 'C3',
                 selected: false,
             },
-        ] as Suggestion[];
+        ] as ConceptSuggestion[];
 
         expect(
             component

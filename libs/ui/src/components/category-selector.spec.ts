@@ -1,4 +1,5 @@
 import { openFieldTools } from '../../test-fixtures/marking-tools';
+import { OPTION_HINT_CUE, optionHintOf } from './option-hint';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
     CategorySelector,
@@ -7,6 +8,7 @@ import {
 import type { SchemeEngineAdapter, Assertion } from '@ezclassify/types';
 import type { SchemePublicView } from '@ezclassify/types';
 import { schemeOnlyContext } from '../../test-fixtures/context-doubles';
+import { EMPTY_RENDER_ASSESSMENT } from '../engine-result-mock';
 import { mockRenderFormats } from '../render-format-layout-mock';
 import { EzClassifyUI } from '../ezclassify-ui';
 import { resetLocale, setLocale } from '../i18n';
@@ -20,7 +22,7 @@ function createMockEngine(
         id: 'test-profile',
         name: 'Test Scheme',
         version: '1.0.0',
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         categories: [
             {
                 id: 'f1',
@@ -117,7 +119,7 @@ function createMockEngine(
             id: scheme.id ?? 'test',
             version: scheme.version ?? '1.0',
             name: scheme.name ?? 'Test',
-            defaultRenderFormat: scheme.defaultRenderFormat ?? 'default',
+            defaultOutputFormat: scheme.defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(scheme.formats ?? []),
             scopes: scheme.scopes ?? [],
             defaultScope: scheme.defaultScope,
@@ -171,6 +173,7 @@ function createMockEngine(
         ),
         suggest: vi.fn(() => ({
             suggestions: scheme.concepts.map((concept) => ({
+                kind: 'concept' as const,
                 conceptId: concept.id,
                 categoryId: concept.categories[0],
                 label: concept.name,
@@ -326,7 +329,9 @@ describe('CategorySelector', () => {
         await init({ categoryId: 'f2', initialValue: 'c4' });
         const offered = await engine.suggest!([]);
         selector.applyAllowableOptions(
-            offered.suggestions.filter((entry) => entry.conceptId !== 'c5'),
+            offered.suggestions
+                .filter((row) => row.kind === 'concept')
+                .filter((entry) => entry.conceptId !== 'c5'),
         );
         expect(
             [
@@ -352,9 +357,9 @@ describe('CategorySelector', () => {
                 const answer = await suggest(input, options);
                 return {
                     ...answer,
-                    suggestions: answer.suggestions.filter(
-                        (entry) => entry.conceptId !== 'c5',
-                    ),
+                    suggestions: answer.suggestions
+                        .filter((row) => row.kind === 'concept')
+                        .filter((entry) => entry.conceptId !== 'c5'),
                 };
             },
         );
@@ -368,9 +373,13 @@ describe('CategorySelector', () => {
                 )
                     ? [
                           {
-                              constraintId: 'exclusive',
+                              id: 'exclusive',
+                              kind: 'rule',
+                              ruleId: 'exclusive',
                               message: 'Selected X excludes Y.',
-                              affectedConcepts: ['c5'],
+                              affectedConcepts: [
+                                  { categoryId: 'f2', conceptId: 'c5' },
+                              ],
                           },
                       ]
                     : [],
@@ -598,9 +607,9 @@ describe('CategorySelector', () => {
         outside.focus();
         const options = await engine.suggest!([]);
         selector.applyAllowableOptions(
-            options.suggestions.filter((option) =>
-                ['c2', 'c5'].includes(option.conceptId),
-            ),
+            options.suggestions
+                .filter((row) => row.kind === 'concept')
+                .filter((option) => ['c2', 'c5'].includes(option.conceptId)),
         );
         expect(document.activeElement).toBe(outside);
         expect(
@@ -693,9 +702,10 @@ describe('CategorySelector', () => {
                 value: '2040-01-01',
             };
             const refs = (facts: Assertion[]) =>
-                facts.map(({ conceptId, categoryId }) => ({
+                facts.map(({ conceptId, categoryId, value }) => ({
                     conceptId,
                     categoryId,
+                    value,
                 }));
             let holdUpdate = false;
             const updateReleases: Array<() => void> = [];
@@ -704,8 +714,9 @@ describe('CategorySelector', () => {
                     const answer = await process(input, options);
                     if (
                         holdUpdate &&
+                        !options?.outputs &&
                         options?.outputFormat === undefined &&
-                        options?.surface === undefined
+                        options?.scope === undefined
                     )
                         await new Promise<void>((resolve) =>
                             updateReleases.push(resolve),
@@ -717,29 +728,51 @@ describe('CategorySelector', () => {
                         answer.assertions.some(
                             (fact) => fact.conceptId === 'c5',
                         );
+                    const captured = answer.assertions.filter(
+                        (fact) => fact.categoryId === 'capture',
+                    );
                     const fixes = [
                         {
+                            resolves: ['exclusive'],
                             message: 'Remove Option X.',
                             rendered: 'c5:country:name:date',
-                            keeps: refs([second, country]),
+                            keeps: refs([second, country, ...captured]),
                             adds: [],
                             removes: refs([first]),
                         },
                         {
+                            resolves: ['exclusive'],
                             message: 'Remove Option Y and Country.',
                             rendered: 'c4:name:date',
-                            keeps: refs([first, name, date]),
+                            keeps: refs([first, ...captured]),
                             adds: [],
                             removes: refs([second, country]),
                         },
                     ];
                     return {
                         ...answer,
+                        renders: Object.fromEntries(
+                            (options?.outputs ?? []).map((id) => [
+                                id,
+                                {
+                                    rendered: answer.assertions
+                                        .filter(
+                                            (fact) =>
+                                                fact.categoryId !== 'capture',
+                                        )
+                                        .map((fact) => fact.conceptId)
+                                        .join(':'),
+                                    assessment: EMPTY_RENDER_ASSESSMENT,
+                                },
+                            ]),
+                        ),
                         valid: !conflict,
                         errors: conflict
                             ? [
                                   {
-                                      constraintId: 'exclusive',
+                                      id: 'exclusive',
+                                      kind: 'rule',
+                                      ruleId: 'exclusive',
                                       categoryId: 'f2',
                                       message: 'These options conflict.',
                                   },
@@ -748,7 +781,7 @@ describe('CategorySelector', () => {
                         proposedFixes:
                             conflict &&
                             !options?.outputFormat &&
-                            !options?.surface
+                            !options?.scope
                                 ? fixes
                                 : [],
                     };
@@ -928,12 +961,12 @@ describe('CategorySelector', () => {
         },
     );
 
-    it.each(['sibling', 'context', 'parts'])(
+    it.each(['sibling', 'whole', 'parts'])(
         'rejects an automatic whole proof after its %s input changes before a newer judgment starts',
         async (changed) => {
             const process = vi.mocked(engine.process).getMockImplementation()!;
             let name = 'Original name';
-            let context = 'PARENT-A';
+            let whole = 'PARENT-A';
             let parts = ['PART-A'];
             let release: (() => void) | undefined;
             vi.mocked(engine.process).mockImplementation(
@@ -944,7 +977,9 @@ describe('CategorySelector', () => {
                         valid: false,
                         errors: [
                             {
-                                constraintId: 'exclusive',
+                                id: 'exclusive',
+                                kind: 'rule',
+                                ruleId: 'exclusive',
                                 categoryId: 'f2',
                                 message: 'These options conflict.',
                             },
@@ -953,17 +988,19 @@ describe('CategorySelector', () => {
                     };
                     if (
                         options?.outputFormat === undefined &&
-                        options?.surface === undefined
+                        options?.scope === undefined
                     ) {
-                        expect(options?.context).toEqual({
-                            partOf: { rendered: 'PARENT-A' },
-                        });
-                        expect(options?.parts).toEqual(['PART-A']);
+                        expect(options?.document).toEqual(
+                            changed === 'whole'
+                                ? { whole: { marking: 'PARENT-A' } }
+                                : { parts: ['PART-A'] },
+                        );
                         await new Promise<void>((resolve) => {
                             release = resolve;
                         });
                         result.proposedFixes = [
                             {
+                                resolves: ['exclusive'],
                                 message: 'Remove Option Y.',
                                 rendered: 'c4',
                                 keeps: [{ conceptId: 'c4', categoryId: 'f2' }],
@@ -990,12 +1027,18 @@ describe('CategorySelector', () => {
                         source: 'user',
                     },
                 ],
-                resolveContext: () => ({ partOf: { rendered: context } }),
-                resolveParts: () => parts,
+                resolveMarkingPlacement: () =>
+                    changed === 'whole'
+                        ? {
+                              role: 'part',
+                              document: { whole: { marking: whole } },
+                          }
+                        : { role: 'whole' },
+                resolveParts: () => (changed === 'whole' ? undefined : parts),
             });
             await vi.waitFor(() => expect(release).toBeTypeOf('function'));
             if (changed === 'sibling') name = 'New name';
-            else if (changed === 'context') context = 'PARENT-B';
+            else if (changed === 'whole') whole = 'PARENT-B';
             else parts = ['PART-B'];
             release!();
             await mounting;
@@ -1017,9 +1060,9 @@ describe('CategorySelector', () => {
                 const result = await suggest(input, options);
                 return {
                     ...result,
-                    suggestions: result.suggestions.filter(
-                        (entry) => entry.conceptId !== 'c5',
-                    ),
+                    suggestions: result.suggestions
+                        .filter((row) => row.kind === 'concept')
+                        .filter((entry) => entry.conceptId !== 'c5'),
                 };
             },
         );
@@ -1065,7 +1108,9 @@ describe('CategorySelector', () => {
                 valid: false,
                 errors: [
                     {
-                        constraintId: 'exclusive',
+                        id: 'exclusive',
+                        kind: 'rule',
+                        ruleId: 'exclusive',
                         categoryId: 'f2',
                         message: 'Loaded options conflict.',
                     },
@@ -1087,9 +1132,9 @@ describe('CategorySelector', () => {
                 const result = await suggest(input, options);
                 return {
                     ...result,
-                    suggestions: result.suggestions.filter(
-                        (entry) => entry.conceptId !== 'c4',
-                    ),
+                    suggestions: result.suggestions
+                        .filter((row) => row.kind === 'concept')
+                        .filter((entry) => entry.conceptId !== 'c4'),
                 };
             },
         );
@@ -1177,6 +1222,7 @@ describe('CategorySelector', () => {
         option().focus();
         selector.applyAllowableOptions([
             {
+                kind: 'concept' as const,
                 conceptId: 'c5',
                 categoryId: 'f2',
                 label: 'Option Y',
@@ -1193,6 +1239,51 @@ describe('CategorySelector', () => {
         expect(option().dataset.colIndex).toBe('0');
     });
 
+    it('offers an option that would bring a requirement, with what it would also need as its description', async () => {
+        await init({ categoryId: 'f2', showCodes: true });
+        const row = (conceptId: string, label: string) => ({
+            kind: 'concept' as const,
+            conceptId,
+            categoryId: 'f2',
+            label,
+            name: label,
+            description: '',
+            views: { default: label },
+            selected: false,
+            order: 0,
+            group: 'f2',
+        });
+        selector.applyAllowableOptions([
+            row('c4', 'Option X'),
+            {
+                ...row('c5', 'Option Y'),
+                requires: [{ conceptId: 'c1', display: 'A' }],
+            },
+        ]);
+        const option = (id: string) =>
+            container.querySelector<HTMLButtonElement>(
+                `[data-concept-id="${id}"]`,
+            )!;
+        // The hint describes the option and marks it with a cue; the option
+        // shows nothing more than its label.
+        expect(optionHintOf(option('c5'))).toBe('Also needs A');
+        const note = option('c5').querySelector('.ez-option-hint')!;
+        expect(note.hasAttribute('hidden')).toBe(true);
+        expect(
+            option('c5').getAttribute('aria-describedby')?.split(' ')[0],
+        ).toBe(note.id);
+        expect(option('c5').classList.contains(OPTION_HINT_CUE)).toBe(true);
+        expect(option('c5').hasAttribute('aria-disabled')).toBe(false);
+        expect(optionHintOf(option('c4'))).toBeUndefined();
+        expect(option('c4').classList.contains(OPTION_HINT_CUE)).toBe(false);
+        activateChoice(option('c5'), 'Enter');
+        await vi.waitFor(() =>
+            expect(selector.getAssertions()).toContainEqual(
+                expect.objectContaining({ conceptId: 'c5' }),
+            ),
+        );
+    });
+
     it('offers multi-choice options beside existing choices and refuses an unavailable addition', async () => {
         const suggest = vi.mocked(engine.suggest!).getMockImplementation()!;
         vi.mocked(engine.suggest!).mockImplementation((input, options) => {
@@ -1202,9 +1293,11 @@ describe('CategorySelector', () => {
                 input.some((assertion) => assertion.conceptId === 'c4');
             return Promise.resolve(result).then((answer) => ({
                 ...answer,
-                suggestions: answer.suggestions.filter(
-                    (suggestion) => !held || suggestion.conceptId !== 'c5',
-                ),
+                suggestions: answer.suggestions
+                    .filter((row) => row.kind === 'concept')
+                    .filter(
+                        (suggestion) => !held || suggestion.conceptId !== 'c5',
+                    ),
             }));
         });
         await init({ facetOf: 'doc', categoryId: 'f2' });
@@ -1250,6 +1343,7 @@ describe('CategorySelector', () => {
         const process = vi.mocked(engine.process).getMockImplementation()!;
         let refused = false;
         const fix = {
+            resolves: ['exclusive'],
             message: 'Remove Option Y.',
             rendered: 'c1:c4',
             keeps: [
@@ -1294,12 +1388,19 @@ describe('CategorySelector', () => {
                 errors: conflict
                     ? [
                           {
-                              constraintId: 'exclusive',
+                              id: 'exclusive',
+                              kind: 'rule',
+                              ruleId: 'exclusive',
                               message: 'These options cannot be combined.',
-                              affectedConcepts: ['c4', 'c5'],
+                              affectedConcepts: [
+                                  { categoryId: 'f2', conceptId: 'c4' },
+                                  { categoryId: 'f2', conceptId: 'c5' },
+                              ],
                           },
                           {
-                              constraintId: 'other',
+                              id: 'other',
+                              kind: 'rule',
+                              ruleId: 'other',
                               message: 'An unrelated category is incomplete.',
                               categoryId: 'f1',
                           },
@@ -1500,9 +1601,10 @@ describe('CategorySelector', () => {
             ],
             appliedFixes: [
                 {
+                    kind: 'rule',
                     ruleId: `adds-${categoryId}`,
                     action: 'add',
-                    add: [{ categoryId, conceptId: 'x' }],
+                    adds: [{ categoryId, conceptId: 'x' }],
                     message: `Added to ${categoryId}`,
                 },
             ],

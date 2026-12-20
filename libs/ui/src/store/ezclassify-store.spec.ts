@@ -11,7 +11,7 @@ import {
     VanillaEzClassifyStore,
     type EzClassifyStoreEngine,
 } from './ezclassify-store';
-import type { SchemeEngineAdapter } from '@ezclassify/types';
+import type { SchemeEngineAdapter, ConceptSuggestion } from '@ezclassify/types';
 import { EMPTY_RENDER_ASSESSMENT } from '../engine-result-mock';
 import { levelState, onLevelState } from './page-rollup-harness';
 import { demoRuntimeSettled } from '../../../../test-support/demo-runtime';
@@ -464,7 +464,7 @@ describe('VanillaEzClassifyStore: subscribeFacet: sibling-gating and no-churn', 
         await demoRuntimeSettled();
     };
 
-    it('from_school facet is notified when level changes to the gating value', async () => {
+    it('from_school facet offers the same schools with or without a level', async () => {
         const engine =
             (await loadMultiScopeRegression()) as unknown as EzClassifyStoreEngine &
                 SchemeEngineAdapter;
@@ -472,15 +472,24 @@ describe('VanillaEzClassifyStore: subscribeFacet: sibling-gating and no-churn', 
 
         const cb = vi.fn();
         store.subscribeFacet('doc', 'from_school', cb);
+        const schools = () =>
+            (
+                (
+                    cb.mock.calls[cb.mock.calls.length - 1]?.[0] as {
+                        allowableOptions: ConceptSuggestion[] | null;
+                    }
+                )?.allowableOptions ?? []
+            )
+                .filter((s) => s.categoryId === 'from_school' && !s.gated)
+                .map((s) => s.conceptId)
+                .sort();
 
-        // No level → school choices gated out
+        // A school asks for a level, but a missing level hides none of them.
         await store.publishAssertions('doc', []);
         await flush();
+        const before = schools();
+        expect(before.length).toBeGreaterThan(1);
 
-        const firstCall = cb.mock.calls[cb.mock.calls.length - 1]?.[0];
-        const gatedOut = firstCall?.allowableOptions ?? [];
-
-        // Level = SCHOOL_STAFF → school choices become available
         await store.publishAssertions('doc', [
             {
                 conceptId: 'SCHOOL_STAFF',
@@ -490,17 +499,7 @@ describe('VanillaEzClassifyStore: subscribeFacet: sibling-gating and no-churn', 
             },
         ]);
         await flush();
-
-        const secondCall = cb.mock.calls[cb.mock.calls.length - 1]?.[0];
-        const unGated = secondCall?.allowableOptions ?? [];
-
-        // After SCHOOL_STAFF, school choices are available; they were not before.
-        expect(unGated.length).toBeGreaterThan(gatedOut.length);
-        expect(
-            unGated.some(
-                (s: { categoryId: string }) => s.categoryId === 'from_school',
-            ),
-        ).toBe(true);
+        expect(schools()).toEqual(before);
 
         store.destroy();
     });

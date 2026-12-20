@@ -142,7 +142,7 @@ function createStepProfile(): SchemePublicView {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
@@ -154,7 +154,7 @@ function createMockEngine(): SchemeEngineAdapter {
             id: (p as any).id ?? 'test',
             version: (p as any).version ?? '1.0',
             name: p.name ?? 'Test',
-            defaultRenderFormat: (p as any).defaultRenderFormat ?? 'default',
+            defaultOutputFormat: (p as any).defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(p.formats ?? []),
             scopes: (p as any).scopes ?? [],
         }),
@@ -215,6 +215,7 @@ function createMockEngine(): SchemeEngineAdapter {
         }),
         suggest: vi.fn().mockReturnValue({
             suggestions: p.concepts.map((c) => ({
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: c.categories[0],
                 label: c.views?.default ?? c.name,
@@ -305,7 +306,7 @@ function createMixedProfile(): SchemePublicView {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
@@ -317,7 +318,7 @@ function createMixedEngine(): SchemeEngineAdapter {
             id: 'mixed',
             version: '1.0',
             name: 'Mixed Profile',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: [
                 mockRenderFormat({
                     id: 'default',
@@ -361,6 +362,7 @@ function createMixedEngine(): SchemeEngineAdapter {
         ),
         suggest: vi.fn().mockReturnValue({
             suggestions: p.concepts.map((c) => ({
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: c.categories[0],
                 label: c.views?.default ?? c.name,
@@ -454,7 +456,7 @@ function createOwnedCategoryProfile(): SchemePublicView {
         concepts,
         formats: [{ id: 'default', surface: 'default', mode: 'inline' }],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
@@ -466,7 +468,7 @@ function createOwnedCategoryEngine(): SchemeEngineAdapter {
             id: 'owned',
             version: '1.0',
             name: 'OwnedCategory Profile',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: [
                 mockRenderFormat({
                     id: 'default',
@@ -522,6 +524,7 @@ function createOwnedCategoryEngine(): SchemeEngineAdapter {
         ),
         suggest: vi.fn().mockReturnValue({
             suggestions: p.concepts.map((c) => ({
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: c.categories[0],
                 label: c.views?.default ?? c.name,
@@ -570,11 +573,6 @@ describe('DecisionFlow', () => {
             vi.restoreAllMocks();
         });
 
-        const live = () =>
-            [...document.querySelectorAll('[aria-live]')]
-                .map((el) => el.textContent ?? '')
-                .filter(Boolean)
-                .join(' | ');
         const pressedOptions = () =>
             [...container.querySelectorAll('.ez-decision-flow__option')].filter(
                 (el) => el.getAttribute('aria-pressed') === 'true',
@@ -595,7 +593,7 @@ describe('DecisionFlow', () => {
                 .querySelector<HTMLButtonElement>('.ez-decision-flow__option')!
                 .click();
             await vi.waitFor(() =>
-                expect(live()).toBe(
+                expect(spokenNow()).toBe(
                     'That choice could not be made. Try again.',
                 ),
             );
@@ -626,19 +624,19 @@ describe('DecisionFlow', () => {
                     )!
                     .click();
             choose();
-            await vi.waitFor(() =>
-                expect(note()?.textContent).toBe(
-                    'That choice could not be made. Try again.',
-                ),
-            );
+            const failure = 'That choice could not be made. Try again.';
+            await vi.waitFor(() => {
+                expect(note()?.textContent).toBe(failure);
+                expect(spokenNow()).toBe(failure);
+            });
             expect(note()!.hasAttribute('role')).toBe(false);
             expect(note()!.closest('[aria-live]')).toBeNull();
-            expect(
-                live().split('That choice could not be made.').length - 1,
-            ).toBe(1);
 
             choose();
-            await vi.waitFor(() => expect(note()).toBeNull());
+            await vi.waitFor(() =>
+                expect(spokenNow()).toMatch(/^Selected .+\. Step 2: Impact$/),
+            );
+            expect(note()).toBeNull();
             expect(component.getAssertions()).toHaveLength(1);
         });
 
@@ -679,10 +677,12 @@ describe('DecisionFlow', () => {
                     )!
                     .click();
             choose();
-            await vi.waitFor(() => expect(live()).toMatch(/could not be made/));
+            await vi.waitFor(() =>
+                expect(spokenNow()).toMatch(/could not be made/),
+            );
             choose();
             await vi.waitFor(() =>
-                expect(live()).toMatch(/^Selected .+\. Step 2: Impact$/),
+                expect(spokenNow()).toMatch(/^Selected .+\. Step 2: Impact$/),
             );
             expect(component.getAssertions()).toHaveLength(1);
         });
@@ -787,7 +787,9 @@ describe('DecisionFlow', () => {
             await settle();
             component.updateValidationErrors([
                 {
-                    constraintId: 'required',
+                    id: 'required',
+                    kind: 'rule',
+                    ruleId: 'required',
                     message: 'Impact is required',
                     categoryId: 'impact',
                 },
@@ -1485,7 +1487,7 @@ function createTextInputProfile(): SchemePublicView {
             aliases: [],
             position: 1,
             textInput: {
-                pattern: '',
+                encoding: { type: 'text' },
                 placeholder: 'Name or initials',
                 label: 'Labeled By',
                 required: false,
@@ -1522,19 +1524,20 @@ function createTextInputProfile(): SchemePublicView {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
-function createTextInputEngine(): SchemeEngineAdapter {
-    const p = createTextInputProfile();
+function createTextInputEngine(
+    p = createTextInputProfile(),
+): SchemeEngineAdapter {
     return withSuggestFor({
         getScheme: () => p,
         getSchemeMeta: () => ({
             id: 'ti-test',
             version: '1.0',
             name: 'TextInput Profile',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: [
                 mockRenderFormat({
                     id: 'default',
@@ -1567,7 +1570,25 @@ function createTextInputEngine(): SchemeEngineAdapter {
         })),
         process: vi.fn(
             (_input: string, opts?: { assertions?: Assertion[] }) => {
-                const assertions = opts?.assertions ?? [];
+                const supplied = opts?.assertions ?? [];
+                const errors = supplied.flatMap((a, assertionIndex) =>
+                    a.value === 'bad, line'
+                        ? [
+                              {
+                                  id: 'value-' + assertionIndex,
+                                  kind: 'invalid-assertion-value',
+                                  assertionIndex,
+                                  categoryId: a.categoryId,
+                                  affectedConcepts: [a],
+                                  message: 'Use a name without a comma.',
+                              },
+                          ]
+                        : [],
+                );
+                const assertions = supplied.filter(
+                    (_, i) =>
+                        !errors.some((error) => error.assertionIndex === i),
+                );
                 const rendered = assertions
                     .map((a) => {
                         const c = p.concepts.find((x) => x.id === a.conceptId);
@@ -1576,11 +1597,17 @@ function createTextInputEngine(): SchemeEngineAdapter {
                     })
                     .filter(Boolean)
                     .join('//');
-                return { assertions: [...assertions], rendered, valid: true };
+                return {
+                    assertions,
+                    rendered,
+                    valid: errors.length === 0,
+                    errors,
+                };
             },
         ),
         suggest: vi.fn().mockReturnValue({
             suggestions: p.concepts.map((c) => ({
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: c.categories[0],
                 label: c.views?.default ?? c.name,
@@ -1603,7 +1630,7 @@ describe('DecisionFlow: a multi-valued text step', () => {
         (
             profile.concepts.find((c) => c.id === 'LABEL_TEXT')!
                 .textInput as Record<string, unknown>
-        ).encoding = { type: 'text', pattern: '^[^,]+$' };
+        ).encoding = { type: 'text' };
         container = document.createElement('div');
         container.setAttribute(
             'data-ezclassify-decisionflow-categories',
@@ -1670,14 +1697,35 @@ describe('DecisionFlow: a multi-valued text step', () => {
     });
 
     it('keeps a line out of the marking while it does not fit the value form, and says so', () => {
-        type('Smith\nbad, line');
-        expect(labels()).toEqual(['Smith']);
+        type('Smith\nbad, line\nJones');
+        expect(labels()).toEqual(['Smith', 'Jones']);
         expect(lines().getAttribute('aria-invalid')).toBe('true');
         expect(
             container.querySelector('.ez-decision-flow__value-error')
                 ?.textContent,
-        ).toContain('Invalid format');
-        expect(lines().value).toBe('Smith\nbad, line');
+        ).toContain('Use a name without a comma.');
+        expect(lines().value).toBe('Smith\nbad, line\nJones');
+        type('Smith\nLee\nJones');
+        expect(labels()).toEqual(['Smith', 'Lee', 'Jones']);
+        expect(lines().hasAttribute('aria-invalid')).toBe(false);
+    });
+
+    it('keeps rejected lines with the accepted ones across step changes', async () => {
+        type('Smith\nbad, line\nJones');
+        for (const id of ['level', 'label']) {
+            container
+                .querySelector<HTMLButtonElement>(
+                    `.ez-decision-flow__step-dot[data-category-id="${id}"]`,
+                )!
+                .click();
+            await settle();
+        }
+        expect(labels()).toEqual(['Smith', 'Jones']);
+        expect(lines().value).toBe('Smith\nbad, line\nJones');
+        expect(lines().getAttribute('aria-invalid')).toBe('true');
+        type('Smith\nLee\nJones');
+        expect(labels()).toEqual(['Smith', 'Lee', 'Jones']);
+        expect(lines().hasAttribute('aria-invalid')).toBe(false);
     });
 
     it('shows the values the marking holds, whoever stated them, one to a line', async () => {
@@ -1693,6 +1741,107 @@ describe('DecisionFlow: a multi-valued text step', () => {
         await settle();
         expect(lines().value).toBe('Guide A, item 1\nGuide B, item 2');
     });
+});
+
+it('keeps two rejected fields independent when the author corrects one', async () => {
+    const profile = createTextInputProfile();
+    profile.categories.find((c) => c.id === 'label')!.single = false;
+    const label = profile.concepts.find((c) => c.id === 'LABEL_TEXT')!;
+    profile.concepts.push({
+        ...label,
+        id: 'REVIEWER',
+        name: 'Reviewed By',
+        position: 2,
+    });
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const flow = new DecisionFlow();
+    const field = (id: string) =>
+        host.querySelector<HTMLTextAreaElement>(
+            `textarea[data-concept-id="${id}"]`,
+        )!;
+    const type = (id: string, value: string) => {
+        field(id).value = value;
+        field(id).dispatchEvent(new Event('input'));
+    };
+    try {
+        await flow.init(host, toCtx(createTextInputEngine(profile)));
+        await enterFlow(host);
+        host.querySelector<HTMLButtonElement>(
+            '.ez-decision-flow__step-dot[data-category-id="label"]',
+        )!.click();
+        type('LABEL_TEXT', 'Smith\nbad, line');
+        type('REVIEWER', 'bad, line\nJones');
+        expect(field('LABEL_TEXT').getAttribute('aria-invalid')).toBe('true');
+        expect(field('REVIEWER').getAttribute('aria-invalid')).toBe('true');
+        type('REVIEWER', 'Lee\nJones');
+        expect(field('REVIEWER').hasAttribute('aria-invalid')).toBe(false);
+        expect(field('LABEL_TEXT').value).toBe('Smith\nbad, line');
+        expect(field('LABEL_TEXT').getAttribute('aria-invalid')).toBe('true');
+        expect(flow.getAssertions().map((a) => a.value)).toEqual([
+            'Smith',
+            'Lee',
+            'Jones',
+        ]);
+    } finally {
+        flow.destroy();
+        host.remove();
+    }
+});
+
+it('keeps an unfinished field reachable when clearing the level hides its choices', async () => {
+    const engine = createTextInputEngine();
+    const answer = await engine.suggest([]);
+    vi.mocked(engine.suggest).mockImplementation((live) => ({
+        ...answer,
+        suggestions: answer.suggestions.filter(
+            (row) =>
+                row.kind !== 'concept' ||
+                row.categoryId === 'level' ||
+                (Array.isArray(live) &&
+                    live.some((a) => a.categoryId === 'level')),
+        ),
+    }));
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const flow = new DecisionFlow();
+    const dot = (category: string) =>
+        host.querySelector<HTMLButtonElement>(
+            `.ez-decision-flow__step-dot[data-category-id="${category}"]`,
+        );
+    const field = () =>
+        host.querySelector<HTMLInputElement>('.ez-decision-flow__text-field')!;
+    try {
+        await flow.init(host, toCtx(engine));
+        await enterFlow(host);
+        expect(dot('label')).toBeNull();
+        host.querySelector<HTMLButtonElement>(
+            '[data-concept-id="LEVEL_A"]',
+        )!.click();
+        await settle();
+        dot('label')!.click();
+        field().value = 'bad, line';
+        field().dispatchEvent(new Event('input'));
+        await settle();
+        await flow.setAssertions([]);
+        await settle();
+        dot('level')!.click();
+        await settle();
+        expect(dot('label')).not.toBeNull();
+        dot('label')!.click();
+        await settle();
+        expect(field().value).toBe('bad, line');
+        expect(field().getAttribute('aria-invalid')).toBe('true');
+        expect(flow.getAssertions()).toEqual([]);
+        field().value = '';
+        field().dispatchEvent(new Event('input'));
+        dot('level')!.click();
+        await settle();
+        expect(dot('label')).toBeNull();
+    } finally {
+        flow.destroy();
+        host.remove();
+    }
 });
 
 describe('DecisionFlow: text_input steps', () => {
@@ -2291,7 +2440,7 @@ function createScopedProfile(): SchemePublicView {
             { id: 'admin', label: 'Admin' },
         ],
         defaultScope: 'marking',
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
@@ -2303,7 +2452,7 @@ function createScopedEngine(): SchemeEngineAdapter {
             id: 'scoped',
             version: '1.0',
             name: 'Scoped Profile',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             defaultScope: 'marking',
             formats: [
                 mockRenderFormat({
@@ -2349,6 +2498,7 @@ function createScopedEngine(): SchemeEngineAdapter {
         ),
         suggest: vi.fn().mockReturnValue({
             suggestions: p.concepts.map((c) => ({
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: c.categories[0],
                 label: c.views?.default ?? c.name,
@@ -2439,11 +2589,10 @@ describe('DecisionFlow: scope filtering', () => {
                 '.ez-decision-flow__header .ez-decision-flow__question-label',
             ),
         ).toBeNull();
-        // Every engine call names the surface of the step it is for.
         const surfaces = (engine.suggest as any).mock.calls.map(
-            ([, options]: [unknown, { surface?: string }]) => options.surface,
+            ([, options]: [unknown, { scope?: string }]) => options.scope,
         );
-        expect(new Set(surfaces)).toEqual(new Set(['marking', 'admin']));
+        expect(surfaces).toEqual([undefined]);
     });
 
     it('judges a committed store state on its own scope, not the store surface', async () => {
@@ -2451,7 +2600,7 @@ describe('DecisionFlow: scope filtering', () => {
         (engine.process as any).mockImplementation(
             (
                 _input: string,
-                opts?: { assertions?: Assertion[]; surface?: string },
+                opts?: { assertions?: Assertion[]; scope?: string },
             ) => ({
                 assertions: [...(opts?.assertions ?? [])],
                 rendered: (opts?.assertions ?? [])
@@ -2460,8 +2609,10 @@ describe('DecisionFlow: scope filtering', () => {
                 valid: false,
                 errors: [
                     {
-                        constraintId: 'surface',
-                        message: `Judged on ${opts?.surface ?? 'the whole marking'}`,
+                        id: 'surface',
+                        kind: 'rule',
+                        ruleId: 'surface',
+                        message: `Judged on ${opts?.scope ?? 'the whole marking'}`,
                     },
                 ],
             }),
@@ -2480,7 +2631,14 @@ describe('DecisionFlow: scope filtering', () => {
                 },
             ],
             valid: false,
-            errors: [{ constraintId: 'store', message: 'The store says so' }],
+            errors: [
+                {
+                    id: 'store',
+                    kind: 'rule',
+                    ruleId: 'store',
+                    message: 'The store says so',
+                },
+            ],
         });
         await vi.waitFor(() =>
             expect(
@@ -2557,6 +2715,7 @@ async function settle(): Promise<void> {
 }
 
 async function enterFlow(host: HTMLElement): Promise<void> {
+    await settle();
     host.querySelector<HTMLElement>(
         '.ez-decision-flow__option, .ez-decision-flow__text-field',
     )?.focus();
@@ -2565,7 +2724,7 @@ async function enterFlow(host: HTMLElement): Promise<void> {
 
 describe('DecisionFlow options at rest', () => {
     it.each(['closed', 'unanswered', 'offline'])(
-        'keeps a carried step unless its current answer closes it (%s)',
+        'keeps a carried step whatever choices the answer offers (%s)',
         async (reply) => {
             const host = document.createElement('div');
             document.body.appendChild(host);
@@ -2614,13 +2773,13 @@ describe('DecisionFlow options at rest', () => {
                 ).toBe(true);
                 expect(
                     flow.getAssertions().some((a) => a.conceptId === 'ADM_X'),
-                ).toBe(reply !== 'closed');
-                expect(!!step()).toBe(reply !== 'closed');
+                ).toBe(true);
+                expect(!!step()).toBe(true);
                 expect(
                     !!host.querySelector(
                         '.ez-decision-flow__scope[data-scope="admin"]',
                     ),
-                ).toBe(reply !== 'closed');
+                ).toBe(true);
             } finally {
                 flow.destroy();
                 host.remove();
@@ -2679,12 +2838,13 @@ it.each(['pointerup', 'pointercancel'])(
         );
         const flow = new DecisionFlow();
         await flow.init(host, toCtx(engine));
-        const option = host.querySelector<HTMLButtonElement>('[aria-pressed]')!;
+        const option = host.querySelector<HTMLElement>('.ez-decision-flow')!;
         option.dispatchEvent(new Event('pointerdown', { bubbles: true }));
         option.focus();
         resolve({
             suggestions: [
                 {
+                    kind: 'concept' as const,
                     conceptId: 'SCOPE_NONE',
                     categoryId: 'scope',
                     label: 'None',
@@ -2695,7 +2855,7 @@ it.each(['pointerup', 'pointercancel'])(
         });
         await new Promise((r) => setTimeout(r, 0));
         // The press is still down: the options it may land on stay as they were.
-        expect(available(host)).toHaveLength(3);
+        expect(available(host)).toHaveLength(0);
         outside.dispatchEvent(new Event(eventType, { bubbles: true }));
         outside.focus();
         option.focus();
@@ -2723,13 +2883,13 @@ it('waits for engine availability before accepting the first choice', async () =
     const flow = new DecisionFlow();
     try {
         await flow.init(host, toCtx(engine));
-        host.querySelector<HTMLButtonElement>(
-            '[data-concept-id="SCOPE_FULL"]',
-        )!.click();
+        expect(available(host)).toHaveLength(0);
+        expect(host.querySelector('.ez-decision-flow__step-dot')).toBeNull();
         expect(flow.getAssertions()).toEqual([]);
         resolve({
             suggestions: [
                 {
+                    kind: 'concept' as const,
                     conceptId: 'SCOPE_NONE',
                     categoryId: 'scope',
                     label: 'None',
@@ -2752,7 +2912,7 @@ it('waits for engine availability before accepting the first choice', async () =
     }
 });
 
-it('an external replacement supersedes a pending initial pick', async () => {
+it('shows an external replacement while the first options are pending', async () => {
     const host = document.createElement('div');
     document.body.append(host);
     const engine = createMockEngine();
@@ -2765,9 +2925,8 @@ it('an external replacement supersedes a pending initial pick', async () => {
     const flow = new DecisionFlow();
     try {
         await flow.init(host, toCtx(engine));
-        host.querySelector<HTMLButtonElement>(
-            '[data-concept-id="SCOPE_FULL"]',
-        )!.click();
+        expect(available(host)).toHaveLength(0);
+        expect(host.querySelector('.ez-decision-flow__step-dot')).toBeNull();
         flow.setAssertions([
             {
                 conceptId: 'SCOPE_PARTIAL',
@@ -2782,6 +2941,7 @@ it('an external replacement supersedes a pending initial pick', async () => {
         resolve({
             suggestions: ['SCOPE_NONE', 'SCOPE_PARTIAL', 'SCOPE_FULL'].map(
                 (conceptId) => ({
+                    kind: 'concept' as const,
                     conceptId,
                     categoryId: 'scope',
                     label: conceptId,
@@ -2822,15 +2982,12 @@ it('a first choice waits for live offerings after base has arrived', async () =>
                 confidence: 'certain',
             },
         ]);
-        const full = host.querySelector<HTMLButtonElement>(
-            '[data-concept-id="SCOPE_FULL"]',
-        )!;
-        full.focus();
+        expect(host.querySelector('[data-concept-id="SCOPE_FULL"]')).toBeNull();
         await vi.waitFor(() => expect(engine.suggest).toHaveBeenCalledTimes(2));
-        full.click();
         resolve({
             suggestions: ['SCOPE_NONE', 'SCOPE_PARTIAL', 'SCOPE_FULL'].map(
                 (conceptId) => ({
+                    kind: 'concept' as const,
                     conceptId,
                     categoryId: 'scope',
                     label: conceptId,
@@ -2839,7 +2996,14 @@ it('a first choice waits for live offerings after base has arrived', async () =>
                 }),
             ),
         });
-        await new Promise((r) => setTimeout(r, 30));
+        await vi.waitFor(() =>
+            expect(
+                host.querySelector('[data-concept-id="SCOPE_FULL"]'),
+            ).not.toBeNull(),
+        );
+        host.querySelector<HTMLButtonElement>(
+            '[data-concept-id="SCOPE_FULL"]',
+        )!.click();
         expect(flow.getAssertions().map((a) => a.conceptId)).toEqual([
             'SCOPE_FULL',
         ]);
@@ -2864,6 +3028,15 @@ it('retains the first text edit and its caret while availability is loading', as
         await flow.init(host, toCtx(engine), {
             categoryOrder: ['label'],
         } as any);
+        flow.setAssertions([
+            {
+                categoryId: 'label',
+                conceptId: 'LABEL_TEXT',
+                source: 'user',
+                confidence: 'certain',
+                value: 'S',
+            },
+        ]);
         const input = host.querySelector<HTMLInputElement>(
             '.ez-decision-flow__text-field',
         )!;
@@ -2874,6 +3047,7 @@ it('retains the first text edit and its caret while availability is loading', as
         resolve({
             suggestions: [
                 {
+                    kind: 'concept' as const,
                     conceptId: 'LABEL_TEXT',
                     categoryId: 'label',
                     label: 'Label',
@@ -2935,11 +3109,14 @@ describe('DecisionFlow: compact layout', () => {
                 pointerType: 'touch',
             }),
         );
+        target.dispatchEvent(new Event('pointerup', { bubbles: true }));
+        target.focus();
         target.click();
     };
 
     it('sits in the suite frame with the status mark and clear in its header row', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         const frame = container.querySelector('.ez-decision-flow')!;
         expect(frame.classList.contains('ez-field-frame')).toBe(true);
         const header = frame.querySelector('.ez-decision-flow__header')!;
@@ -2953,12 +3130,14 @@ describe('DecisionFlow: compact layout', () => {
 
     it("a press on a dot closes the status mark's list; a press on the mark keeps it its own", async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         const mark = container.querySelector<HTMLElement>('.ez-status-mark')!;
         setStatusMarkFixes(mark.parentElement!, [
             {
+                kind: 'rule',
                 ruleId: 'r1',
                 action: 'add',
-                add: [{ conceptId: 'SCOPE_NONE', categoryId: 'scope' }],
+                adds: [{ conceptId: 'SCOPE_NONE', categoryId: 'scope' }],
                 message: 'Rule "r1": added "SCOPE_NONE"',
             },
         ]);
@@ -2983,6 +3162,7 @@ describe('DecisionFlow: compact layout', () => {
         const outside = document.createElement('button');
         document.body.appendChild(outside);
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         expect(step().hidden).toBe(true);
         dots()[0].focus();
         expect(step().hidden).toBe(false);
@@ -2996,7 +3176,12 @@ describe('DecisionFlow: compact layout', () => {
         } as never);
         await settle();
         flow.updateValidationErrors([
-            { constraintId: 'required', message: 'Impact is required' },
+            {
+                id: 'required',
+                kind: 'rule',
+                ruleId: 'required',
+                message: 'Impact is required',
+            },
         ]);
         const frame = container.querySelector('.ez-decision-flow')!;
         const header = frame.querySelector('.ez-decision-flow__header')!;
@@ -3040,6 +3225,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('says "not set" on its value when nothing is answered', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         const text = container.querySelector<HTMLElement>(
             '.ez-decision-flow__values .ez-decision-flow__value-text',
         )!;
@@ -3050,9 +3236,12 @@ describe('DecisionFlow: compact layout', () => {
     it('says under its value which steps are missing, never as a list under the flow, each a way to its step', async () => {
         await flow.init(container, toCtx(createMockEngine()));
         await settle();
+        await settle();
         flow.updateValidationErrors([
             {
-                constraintId: 'required',
+                id: 'required',
+                kind: 'rule',
+                ruleId: 'required',
                 message: 'Impact is required',
                 categoryId: 'impact',
             },
@@ -3093,20 +3282,420 @@ describe('DecisionFlow: compact layout', () => {
 
     it('shows no line under its value while nothing is wrong', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         flow.updateValidationErrors([]);
         expect(
             container.querySelector('.ez-decision-flow__problems'),
         ).toBeNull();
     });
 
+    it('names the step an error leads to as the steps on offer change, even when the judgment lands first', async () => {
+        const engine = createMockEngine();
+        const profile = engine.getScheme();
+        // Impact is offered only under a full scope.
+        for (const concept of profile.concepts)
+            if (concept.categories.includes('impact'))
+                (concept as { parents: string[] }).parents = ['SCOPE_FULL'];
+        const owed = {
+            id: 'e1',
+            kind: 'rule',
+            ruleId: 'needs-impact',
+            categoryId: 'impact',
+            message: 'Impact is required.',
+        };
+        const process = engine.process as unknown as (
+            input: string,
+            opts?: { suggestFor?: string[] },
+        ) => unknown;
+        (engine as { process: unknown }).process = vi.fn(
+            async (input: string, opts?: { suggestFor?: string[] }) => {
+                const result = (await process(input, opts)) as object;
+                return opts?.suggestFor
+                    ? result
+                    : { ...result, valid: false, errors: [owed] };
+            },
+        );
+        // The steps on offer answer after the judgment of the same marking.
+        vi.mocked(engine.suggest).mockImplementation(async (input) => {
+            await new Promise((resolve) => setTimeout(resolve, 20));
+            const held = new Set(
+                Array.isArray(input) ? input.map((a) => a.conceptId) : [],
+            );
+            return {
+                suggestions: profile.concepts
+                    .filter(
+                        (c) =>
+                            c.parents.length === 0 ||
+                            c.parents.some((parent) => held.has(parent)),
+                    )
+                    .map((c) => ({
+                        kind: 'concept' as const,
+                        conceptId: c.id,
+                        categoryId: c.categories[0],
+                        label: c.name,
+                        name: c.name,
+                        group: c.categories[0],
+                        selected: held.has(c.id),
+                        order: c.position,
+                    })),
+                warnings: [],
+            } as never;
+        });
+        await flow.init(container, toCtx(engine));
+        await enterFlow(container);
+        flow.updateValidationErrors([owed]);
+        const go = () => [
+            ...(openFieldTools(container)?.querySelectorAll<HTMLButtonElement>(
+                '.ez-validation-errors__go',
+            ) ?? []),
+        ];
+        // Impact's step is not on offer, so the way to it is its parent's.
+        await vi.waitFor(() =>
+            expect(go().map((button) => button.textContent)).toEqual([
+                'Go to Scope',
+            ]),
+        );
+        container
+            .querySelector<HTMLButtonElement>('[data-concept-id="SCOPE_FULL"]')!
+            .click();
+        await vi.waitFor(() =>
+            expect(dots().map((dot) => dot.dataset.categoryId)).toEqual([
+                'scope',
+                'impact',
+            ]),
+        );
+        expect(go().map((button) => button.textContent)).toEqual([
+            'Go to Impact',
+        ]);
+        go()[0].click();
+        await settle();
+        expect(title()).toBe('2 of 2 · Impact');
+    });
+
+    /**
+     * Blur the focused element whenever an edit takes it out of the document,
+     * as browsers do: they fire focusout, with no related target, on the
+     * element being removed. jsdom moves focus silently.
+     */
+    function blurOnDetach(): () => void {
+        const blurIfInside = (nodes: Iterable<Node>) => {
+            const focused = document.activeElement;
+            if (!(focused instanceof HTMLElement)) return;
+            for (const node of nodes)
+                if (node.contains(focused)) {
+                    focused.blur();
+                    return;
+                }
+        };
+        const proto = Element.prototype;
+        const node = Node.prototype;
+        const replaceChildren = proto.replaceChildren;
+        const remove = proto.remove;
+        const removeChild = node.removeChild;
+        const insertBefore = node.insertBefore;
+        proto.replaceChildren = function (this: Element, ...nodes) {
+            blurIfInside([...this.childNodes]);
+            return replaceChildren.apply(this, nodes);
+        };
+        proto.remove = function (this: Element) {
+            blurIfInside([this]);
+            return remove.call(this);
+        };
+        node.removeChild = function <T extends Node>(this: Node, child: T) {
+            blurIfInside([child]);
+            return removeChild.call(this, child) as T;
+        };
+        node.insertBefore = function <T extends Node>(
+            this: Node,
+            child: T,
+            before: Node | null,
+        ) {
+            if (child.isConnected) blurIfInside([child]);
+            return insertBefore.call(this, child, before) as T;
+        };
+        return () => {
+            proto.replaceChildren = replaceChildren;
+            proto.remove = remove;
+            node.removeChild = removeChild;
+            node.insertBefore = insertBefore;
+        };
+    }
+
+    it("opens on a pressed dot's step at its click, not on the press's focus, and keeps the dot through a judgment", async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await settle();
+        const frame =
+            container.querySelector<HTMLElement>('.ez-decision-flow')!;
+        const pressed = dots().find(
+            (dot) => dot.dataset.categoryId === 'impact',
+        )!;
+        pressed.dispatchEvent(
+            Object.assign(new Event('pointerdown', { bubbles: true }), {
+                pointerType: 'mouse',
+            }),
+        );
+        // The press's focus changes nothing under the pointer.
+        pressed.focus();
+        expect(frame.hasAttribute('data-open')).toBe(false);
+        expect(step().hidden).toBe(true);
+        // A judgment lands before the press is released.
+        flow.updateValidationErrors([]);
+        expect(pressed.isConnected).toBe(true);
+        pressed.dispatchEvent(new Event('pointerup', { bubbles: true }));
+        pressed.click();
+        const preview = container.querySelector<HTMLElement>(
+            '.ez-decision-flow__dot-preview',
+        )!;
+        expect(preview.hidden).toBe(false);
+        flow.applyStoreState({
+            rendered: '',
+            renders: {},
+            assertions: [],
+            valid: true,
+            errors: [],
+        });
+        await settle();
+        expect(frame.hasAttribute('data-open')).toBe(true);
+        expect(title()).toBe('2 of 2 · Impact');
+        expect(step().hidden).toBe(false);
+        pressed.dispatchEvent(
+            Object.assign(new Event('pointerleave'), { pointerType: 'mouse' }),
+        );
+        expect(document.activeElement).toBe(pressed);
+        expect(preview.hidden).toBe(false);
+        expect(preview.textContent).toBe('Impact: optional, not set');
+        pressed.blur();
+        expect(preview.hidden).toBe(true);
+    });
+
+    it('opens on keyboard focus of a dot, as a press released elsewhere leaves it', async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await settle();
+        const frame =
+            container.querySelector<HTMLElement>('.ez-decision-flow')!;
+        const impact = dots().find(
+            (dot) => dot.dataset.categoryId === 'impact',
+        )!;
+        impact.dispatchEvent(
+            Object.assign(new Event('pointerdown', { bubbles: true }), {
+                pointerType: 'mouse',
+            }),
+        );
+        impact.focus();
+        // Released outside the flow: the press is over and the flow is as it
+        // was before it.
+        document.body.dispatchEvent(new Event('pointerup', { bubbles: true }));
+        expect(frame.hasAttribute('data-open')).toBe(false);
+        impact.blur();
+        // Keyboard focus opens the flow as before.
+        dots()[0].focus();
+        expect(frame.hasAttribute('data-open')).toBe(true);
+    });
+
+    it('stays open with focus on the same dot when a judgment lands after a dot press', async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await settle();
+        const impact = () =>
+            dots().find((dot) => dot.dataset.categoryId === 'impact')!;
+        impact().focus();
+        impact().click();
+        await settle();
+        expect(title()).toBe('2 of 2 · Impact');
+        expect(document.activeElement).toBe(impact());
+        const restore = blurOnDetach();
+        try {
+            flow.updateValidationErrors([
+                {
+                    id: 'impact-required',
+                    kind: 'required-category',
+                    message: 'Impact is required',
+                    categoryId: 'impact',
+                },
+            ]);
+            await settle();
+        } finally {
+            restore();
+        }
+        const frame =
+            container.querySelector<HTMLElement>('.ez-decision-flow')!;
+        expect(frame.hasAttribute('data-open')).toBe(true);
+        expect(step().hidden).toBe(false);
+        expect(title()).toBe('2 of 2 · Impact');
+        expect(document.activeElement).toBe(impact());
+    });
+
+    it("keeps focus on a missing step's button when a judgment draws the value's lines again", async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await settle();
+        const owed = [
+            {
+                id: 'impact-required',
+                kind: 'required-category',
+                message: 'Impact is required',
+                categoryId: 'impact',
+            },
+        ];
+        flow.updateValidationErrors(owed);
+        const go = () =>
+            container.querySelector<HTMLButtonElement>(
+                '.ez-decision-flow__missing-step',
+            )!;
+        go().focus();
+        await settle();
+        const restore = blurOnDetach();
+        try {
+            flow.updateValidationErrors([...owed]);
+            await settle();
+        } finally {
+            restore();
+        }
+        expect(document.activeElement).toBe(go());
+        expect(go().textContent).toBe('Impact');
+    });
+
+    it('leads an error to its own step while the author is on another, over any other control of the page', async () => {
+        const elsewhere = vi.fn();
+        await flow.init(container, toCtx(createMockEngine()), {
+            // Another control of the page writes the same category.
+            linkCategory: () => ({ label: 'Go elsewhere', go: elsewhere }),
+        });
+        await enterFlow(container);
+        expect(title()).toBe('1 of 2 · Scope');
+        flow.updateValidationErrors([
+            {
+                id: 'e1',
+                kind: 'rule',
+                ruleId: 'needs-impact',
+                categoryId: 'impact',
+                message: 'Impact is required.',
+            },
+        ]);
+        // The step the author has not reached yet is not wrong yet on the
+        // line; the tools list it, and lead there.
+        const go = [
+            ...(openFieldTools(container)?.querySelectorAll<HTMLButtonElement>(
+                '.ez-validation-errors__go',
+            ) ?? []),
+        ];
+        expect(go.map((button) => button.textContent)).toEqual([
+            'Go to Impact',
+        ]);
+        go[0].click();
+        await settle();
+        expect(title()).toBe('2 of 2 · Impact');
+        expect(elsewhere).not.toHaveBeenCalled();
+    });
+
+    it("leads an error to its step without opening the focused option's tooltip; the author's own focus and hover open it", async () => {
+        const engine = createMockEngine();
+        // Every Impact option would also need a full scope.
+        (engine.suggest as any).mockReturnValue({
+            suggestions: createStepProfile().concepts.map((c) => ({
+                kind: 'concept',
+                conceptId: c.id,
+                categoryId: c.categories[0],
+                label: c.views?.default ?? c.name,
+                name: c.name,
+                group: c.categories[0],
+                ...(c.categories[0] === 'impact'
+                    ? {
+                          requires: [
+                              { conceptId: 'SCOPE_FULL', display: 'S:F' },
+                          ],
+                      }
+                    : {}),
+            })),
+        });
+        await flow.init(container, toCtx(engine));
+        await enterFlow(container);
+        flow.updateValidationErrors([
+            {
+                id: 'e1',
+                kind: 'rule',
+                ruleId: 'needs-impact',
+                categoryId: 'impact',
+                message: 'Impact is required.',
+            },
+        ]);
+        openFieldTools(container)!
+            .querySelector<HTMLButtonElement>('.ez-validation-errors__go')!
+            .click();
+        await settle();
+        expect(title()).toBe('2 of 2 · Impact');
+        const option = (id: string) =>
+            container.querySelector<HTMLButtonElement>(
+                `.ez-decision-flow__option[data-concept-id="${id}"]`,
+            )!;
+        const shown = () =>
+            document.querySelector<HTMLElement>('.ez-tooltip:not([hidden])');
+        const dwell = () => new Promise((r) => setTimeout(r, 400));
+        expect(document.activeElement).toBe(option('IMPACT_LOW'));
+        await dwell();
+        expect(shown()).toBeNull();
+
+        option('IMPACT_HIGH').dispatchEvent(new MouseEvent('mouseenter'));
+        await dwell();
+        expect(shown()?.textContent).toContain('Also needs S:F');
+        option('IMPACT_HIGH').dispatchEvent(new MouseEvent('mouseleave'));
+        await dwell();
+        expect(shown()).toBeNull();
+
+        option('IMPACT_LOW').dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+        );
+        expect(document.activeElement).toBe(option('IMPACT_HIGH'));
+        await dwell();
+        expect(shown()?.textContent).toContain('Also needs S:F');
+    });
+
+    it('leads an error about a category it does not write to the control the page names, and says only what is wrong when none does', async () => {
+        const elsewhere = vi.fn();
+        let named = true;
+        await flow.init(container, toCtx(createMockEngine()), {
+            linkCategory: () =>
+                named ? { label: 'Go to Signer', go: elsewhere } : undefined,
+        });
+        const error = {
+            id: 'e1',
+            kind: 'rule',
+            ruleId: 'needs-signer',
+            categoryId: 'signer',
+            message: 'Signer is required.',
+        };
+        flow.updateValidationErrors([error]);
+        const go = () => [
+            ...container.querySelectorAll<HTMLButtonElement>(
+                '.ez-validation-errors__go',
+            ),
+        ];
+        expect(go().map((button) => button.textContent)).toEqual([
+            'Go to Signer',
+        ]);
+        go()[0].click();
+        expect(elsewhere).toHaveBeenCalledOnce();
+
+        named = false;
+        flow.updateValidationErrors([
+            { ...error, message: 'Signer is still required.' },
+        ]);
+        expect(
+            container.querySelector('.ez-decision-flow__problem')?.textContent,
+        ).toBe('Signer is still required.');
+        expect(go()).toEqual([]);
+    });
+
     it('keeps optional steps optional when the whole does not cover a part', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         const message = 'The whole does not cover a value carried by a part.';
         flow.updateValidationErrors([
             {
-                constraintId: '_part-coverage:impact:IMPACT_A',
+                id: 'part-coverage',
+                kind: 'part-coverage',
                 categoryId: 'impact',
-                affectedConcepts: ['IMPACT_A'],
+                affectedConcepts: [
+                    { categoryId: 'impact', conceptId: 'IMPACT_A' },
+                ],
                 message,
             },
         ]);
@@ -3114,18 +3703,27 @@ describe('DecisionFlow: compact layout', () => {
         expect(
             container.querySelector('.ez-decision-flow__missing'),
         ).toBeNull();
+        const problem = () =>
+            container.querySelector('.ez-decision-flow__problem');
         expect(
-            container.querySelector('.ez-decision-flow__problem')?.textContent,
+            problem()?.querySelector('.ez-decision-flow__problem-text')
+                ?.textContent,
         ).toBe(message);
+        // The way to cover it is the step it names.
+        expect(
+            problem()?.querySelector('.ez-validation-errors__go')?.textContent,
+        ).toBe('Go to Impact');
 
         await enterFlow(container);
         expect(
-            container.querySelector('.ez-decision-flow__problem')?.textContent,
+            problem()?.querySelector('.ez-decision-flow__problem-text')
+                ?.textContent,
         ).toBe(message);
     });
 
     it("reads each option as the field writes it, with the concept's name as its tooltip and description", async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         const partial = container.querySelector<HTMLButtonElement>(
             '.ez-decision-flow__option[data-concept-id="SCOPE_PARTIAL"]',
@@ -3145,6 +3743,7 @@ describe('DecisionFlow: compact layout', () => {
         (engine.suggest as any).mockReturnValue({
             suggestions: [
                 {
+                    kind: 'concept' as const,
                     conceptId: 'SCOPE_NONE',
                     categoryId: 'scope',
                     label: 'S:N',
@@ -3165,9 +3764,16 @@ describe('DecisionFlow: compact layout', () => {
                           ...answer,
                           errors: [
                               {
-                                  constraintId: 'full-needs-impact',
+                                  id: 'full-needs-impact',
+                                  kind: 'rule',
+                                  ruleId: 'full-needs-impact',
                                   message: 'Full scope needs a high impact.',
-                                  affectedConcepts: ['SCOPE_FULL'],
+                                  affectedConcepts: [
+                                      {
+                                          categoryId: 'scope',
+                                          conceptId: 'SCOPE_FULL',
+                                      },
+                                  ],
                               },
                           ],
                       }
@@ -3215,6 +3821,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('rings the current dot only while a step is open', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         const ringed = () =>
             dots().filter((dot) => dot.hasAttribute('data-current'));
         expect(ringed()).toHaveLength(0);
@@ -3686,6 +4293,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('jumps to a step from its dot and keeps the keyboard on the dots', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         expect(title()).toBe('1 of 2 · Scope');
         dots()[1].click();
@@ -3697,6 +4305,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('makes the dots one tab stop that the arrow keys move along', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         expect(dots().map((dot) => dot.tabIndex)).toEqual([0, -1]);
         dots()[0].focus();
@@ -3715,6 +4324,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('moves Right from the last dot to tools without wrapping and Tab from every dot to tools', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         const tools =
             container.querySelector<HTMLButtonElement>('.ez-status-mark')!;
@@ -3782,6 +4392,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('never renders keyboard instructions while dots or options own focus', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         expect(
             container.querySelector('.proto-kbd-hints, .ez-field-hints, kbd'),
@@ -3812,8 +4423,35 @@ describe('DecisionFlow: compact layout', () => {
         expect(preview.hidden).toBe(true);
     });
 
+    it('keeps the pressed option mounted through a store commit until its click', async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await settle();
+        await enterFlow(container);
+        const option = container.querySelector<HTMLButtonElement>(
+            '[data-concept-id="SCOPE_FULL"]',
+        )!;
+        option.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+        flow.applyStoreState({
+            rendered: '',
+            renders: {},
+            assertions: [],
+            valid: true,
+            errors: [],
+        });
+        await settle();
+        expect(option.isConnected).toBe(true);
+        option.dispatchEvent(new Event('pointerup', { bubbles: true }));
+        option.click();
+        await vi.waitFor(() =>
+            expect(flow.getAssertions()).toContainEqual(
+                expect.objectContaining({ conceptId: 'SCOPE_FULL' }),
+            ),
+        );
+    });
+
     it('on touch, a first tap previews a dot and a second tap on it jumps', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         touch(dots()[1]);
         const preview = container.querySelector<HTMLElement>(
@@ -3824,7 +4462,9 @@ describe('DecisionFlow: compact layout', () => {
         expect(title()).toBe('1 of 2 · Scope');
         touch(dots()[1]);
         expect(title()).toBe('2 of 2 · Impact');
-        // The jump puts the preview away.
+        // The jump puts the preview away, even when the options settle.
+        await settle();
+        expect(document.activeElement).toBe(dots()[1]);
         expect(preview.hidden).toBe(true);
         // A tap anywhere else puts a preview away.
         touch(dots()[0]);
@@ -3866,8 +4506,9 @@ describe('DecisionFlow: compact layout', () => {
                 )
             )
                 return { ...answer, errors: [], proposedFixes: [] };
-            const whole = !options?.outputFormat && !options?.surface;
+            const whole = !options?.outputFormat && !options?.scope;
             const fix: Fix = {
+                resolves: ['level-rule'],
                 message: whole
                     ? 'Repair the complete marking.'
                     : 'Scope-local proposal.',
@@ -3878,9 +4519,10 @@ describe('DecisionFlow: compact layout', () => {
                               (assertion) =>
                                   assertion.categoryId === 'admin_cat',
                           )
-                          .map(({ categoryId, conceptId }) => ({
+                          .map(({ categoryId, conceptId, value }) => ({
                               categoryId,
                               conceptId,
+                              ...(value !== undefined ? { value } : {}),
                           }))
                     : [],
                 adds: [{ categoryId: 'level', conceptId: 'LEVEL_B' }],
@@ -3891,9 +4533,13 @@ describe('DecisionFlow: compact layout', () => {
                 valid: false,
                 errors: [
                     {
-                        constraintId: 'level-rule',
+                        id: 'level-rule',
+                        kind: 'rule',
+                        ruleId: 'level-rule',
                         message: 'Level A requires Level B.',
-                        affectedConcepts: ['LEVEL_A'],
+                        affectedConcepts: [
+                            { categoryId: 'level', conceptId: 'LEVEL_A' },
+                        ],
                     },
                 ],
                 proposedFixes: (whole ? offerWhole : offerScoped) ? [fix] : [],
@@ -3912,7 +4558,7 @@ describe('DecisionFlow: compact layout', () => {
         );
         await flow.init(container, toCtx(engine), {
             scope: 'marking admin',
-            resolveContext: () => ({ role: 'whole' }),
+            resolveMarkingPlacement: () => ({ role: 'whole' }),
             resolveParts: () => ['T:A'],
             ...options,
         });
@@ -3973,7 +4619,7 @@ describe('DecisionFlow: compact layout', () => {
             });
             vi.mocked(engine.process).mockImplementation((input, options) => {
                 const result = process(input, options);
-                return options?.surface &&
+                return options?.scope &&
                     !options.suggestFor &&
                     options.assertions?.some(
                         (assertion) => assertion.conceptId === 'ADM_NOTE',
@@ -3991,7 +4637,9 @@ describe('DecisionFlow: compact layout', () => {
                 valid: false,
                 errors: [
                     {
-                        constraintId: 'level-rule',
+                        id: 'level-rule',
+                        kind: 'rule',
+                        ruleId: 'level-rule',
                         message: 'Level A requires Level B.',
                     },
                 ],
@@ -4068,21 +4716,27 @@ describe('DecisionFlow: compact layout', () => {
         expect(flowFixes()).toHaveLength(0);
     });
 
-    it.each(['context', 'parts'] as const)(
+    it.each(['whole', 'parts'] as const)(
         'rejects a visible remedy when live %s changes before another judgment begins',
         async (change) => {
             const engine = multiScopeFixEngine();
             let whole = 'Original whole';
             let parts = ['T:A'];
             await mountMultiScopeFix(engine, {
-                resolveContext: () => ({ role: 'part', whole }),
-                resolveParts: () => parts,
+                resolveMarkingPlacement: () =>
+                    change === 'whole'
+                        ? {
+                              role: 'part',
+                              document: { whole: { marking: whole } },
+                          }
+                        : { role: 'whole' },
+                resolveParts: () => (change === 'parts' ? parts : undefined),
             });
             await enterFlow(container);
             const old = flowFixes()[0]!;
             const before = flow.getAssertions();
             old.focus();
-            if (change === 'context') whole = 'New whole';
+            if (change === 'whole') whole = 'New whole';
             else parts = ['T:B'];
             old.click();
             expect(flow.getAssertions()).toEqual(before);
@@ -4092,7 +4746,9 @@ describe('DecisionFlow: compact layout', () => {
             );
             flow.updateValidationErrors([
                 {
-                    constraintId: 'level-rule',
+                    id: 'level-rule',
+                    kind: 'rule',
+                    ruleId: 'level-rule',
                     message: 'Level A requires Level B.',
                 },
             ]);
@@ -4127,14 +4783,14 @@ describe('DecisionFlow: compact layout', () => {
             if (
                 options?.assertions?.length &&
                 !options.outputFormat &&
-                !options.surface &&
+                !options.scope &&
                 !hasNew
             )
                 return proof.then(() => result);
             if (
                 hasNew &&
                 options?.outputFormat &&
-                !options.surface &&
+                !options.scope &&
                 !options.suggestFor
             )
                 return read.then(() => result);
@@ -4158,7 +4814,7 @@ describe('DecisionFlow: compact layout', () => {
         ).toBe(true);
     });
 
-    it('uses automatic whole-output remedies while preserving scoped messages, context, parts and captured values', async () => {
+    it('uses automatic whole-output remedies while preserving scoped messages, role, parts and captured values', async () => {
         const engine = multiScopeFixEngine();
         await mountMultiScopeFix(engine);
         await enterFlow(container);
@@ -4174,18 +4830,18 @@ describe('DecisionFlow: compact layout', () => {
                     ([, options]) =>
                         options?.assertions?.length &&
                         !options.outputFormat &&
-                        !options.surface &&
+                        !options.scope &&
                         !options.suggestFor,
                 );
         expect(automatic().length).toBeGreaterThan(0);
         for (const [input, options] of automatic()) {
             expect(input).toBe('');
             expect(options).toMatchObject({
-                context: { role: 'whole' },
-                parts: ['T:A'],
+                role: 'whole',
+                document: { parts: ['T:A'] },
             });
             expect(options).not.toHaveProperty('outputFormat');
-            expect(options).not.toHaveProperty('surface');
+            expect(options?.scope).toBeUndefined();
             expect(options?.assertions).toContainEqual(
                 expect.objectContaining({
                     conceptId: 'ADM_DATE',
@@ -4240,7 +4896,7 @@ describe('DecisionFlow: compact layout', () => {
             if (
                 options?.assertions?.length &&
                 !options.outputFormat &&
-                !options.surface &&
+                !options.scope &&
                 !options.suggestFor
             ) {
                 requested++;
@@ -4290,6 +4946,7 @@ describe('DecisionFlow: compact layout', () => {
                     categoryId,
                 }));
             const replace: Fix = {
+                resolves: ['needs-full'],
                 message: 'Replace Partial with Full.',
                 rendered: 'S:F/I:L',
                 keeps,
@@ -4297,6 +4954,7 @@ describe('DecisionFlow: compact layout', () => {
                 removes: [{ categoryId: 'scope', conceptId: 'SCOPE_PARTIAL' }],
             };
             const remove: Fix = {
+                resolves: ['needs-full'],
                 message: 'Remove Partial.',
                 rendered: 'I:L',
                 keeps,
@@ -4308,9 +4966,13 @@ describe('DecisionFlow: compact layout', () => {
                 valid: false,
                 errors: [
                     {
-                        constraintId: 'needs-full',
+                        id: 'needs-full',
+                        kind: 'rule',
+                        ruleId: 'needs-full',
                         message: 'Partial requires Full.',
-                        affectedConcepts: ['SCOPE_PARTIAL'],
+                        affectedConcepts: [
+                            { categoryId: 'scope', conceptId: 'SCOPE_PARTIAL' },
+                        ],
                     },
                 ],
                 proposedFixes: [
@@ -4374,6 +5036,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('keeps navigation Down in place without page scrolling when no remedies exist', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         const navigation = container.querySelector<HTMLButtonElement>(
             '.ez-decision-flow__nav-btn--end',
@@ -4634,6 +5297,7 @@ describe('DecisionFlow: compact layout', () => {
         const first = flowFixes()[0]!;
         first.focus();
         const fix: Fix = {
+            resolves: ['needs-full'],
             message: 'Replace Partial with Full.',
             rendered: 'S:F/I:L',
             keeps: [{ categoryId: 'impact', conceptId: 'IMPACT_HIGH' }],
@@ -4643,14 +5307,19 @@ describe('DecisionFlow: compact layout', () => {
         flow.updateValidationErrors(
             [
                 {
-                    constraintId: 'needs-full',
+                    id: 'needs-full',
+                    kind: 'rule',
+                    ruleId: 'needs-full',
                     message: 'Partial requires Full.',
-                    affectedConcepts: ['SCOPE_PARTIAL'],
+                    affectedConcepts: [
+                        { categoryId: 'scope', conceptId: 'SCOPE_PARTIAL' },
+                    ],
                 },
             ],
             [
                 fix,
                 {
+                    resolves: ['needs-full'],
                     message: 'Remove Partial.',
                     rendered: 'I:L',
                     keeps: [],
@@ -4829,6 +5498,7 @@ describe('DecisionFlow: compact layout', () => {
                             entry.parents.some((parent) => held.has(parent)),
                     )
                     .map((entry) => ({
+                        kind: 'concept' as const,
                         conceptId: entry.id,
                         categoryId: entry.categories[0],
                         label: entry.name,
@@ -4898,6 +5568,7 @@ describe('DecisionFlow: compact layout', () => {
         );
         vi.mocked(engine.suggest).mockReturnValue({
             suggestions: profile.concepts.map((entry) => ({
+                kind: 'concept' as const,
                 conceptId: entry.id,
                 categoryId: entry.categories[0],
                 label: entry.name,
@@ -4927,6 +5598,28 @@ describe('DecisionFlow: compact layout', () => {
             'CYCLE_A',
             'CYCLE_B',
         ]);
+
+        const toggle = async (id: string) => {
+            container
+                .querySelector<HTMLButtonElement>(
+                    `[role="checkbox"][data-concept-id="${id}"]`,
+                )!
+                .click();
+            await settle();
+        };
+        const caveats = () =>
+            flow
+                .getAssertions()
+                .filter((a) => a.categoryId === 'caveat')
+                .map((a) => a.conceptId);
+        await toggle('CAVEAT_X');
+        await toggle('CAVEAT_Y');
+        await toggle('SHARED');
+        expect(caveats()).toEqual(['CAVEAT_X', 'CAVEAT_Y', 'SHARED']);
+        await toggle('CAVEAT_X');
+        expect(caveats()).toEqual(['CAVEAT_Y', 'SHARED']);
+        await toggle('CAVEAT_Y');
+        expect(caveats()).toEqual([]);
     });
 
     it('keeps pointer Next and Previous transitions on usable destination options', async () => {
@@ -5004,12 +5697,66 @@ describe('DecisionFlow: compact layout', () => {
         );
     });
 
+    it('keeps focus on the clear button for the same field through an options refresh', async () => {
+        const profile = createTextInputProfile();
+        profile.categories.find((category) => category.id === 'label')!.single =
+            false;
+        profile.concepts.push({
+            ...profile.concepts.find((concept) => concept.id === 'LABEL_TEXT')!,
+            id: 'REVIEWER',
+            name: 'Reviewed By',
+            position: 2,
+        });
+        container.setAttribute(
+            'data-ezclassify-decisionflow-categories',
+            '["label","level"]',
+        );
+        await flow.init(container, toCtx(createTextInputEngine(profile)));
+        await enterFlow(container);
+        flow.setAssertions([
+            {
+                categoryId: 'label',
+                conceptId: 'LABEL_TEXT',
+                value: 'Smith',
+                confidence: 'certain',
+                source: 'user',
+            },
+            {
+                categoryId: 'label',
+                conceptId: 'REVIEWER',
+                value: 'Jones',
+                confidence: 'certain',
+                source: 'user',
+            },
+        ]);
+        await settle();
+        const clear = () =>
+            container.querySelector<HTMLButtonElement>(
+                'textarea[data-concept-id="REVIEWER"] + .ez-text-clear',
+            )!;
+        const before = clear();
+        expect(before.hidden).toBe(false);
+        before.focus();
+        await settle();
+        expect(clear()).not.toBe(before);
+        expect(document.activeElement).toBe(clear());
+        clear().click();
+        await settle();
+        expect(document.activeElement).toBe(
+            container.querySelector('textarea[data-concept-id="REVIEWER"]'),
+        );
+        expect(flow.getAssertions().map((item) => item.value)).toEqual([
+            'Smith',
+        ]);
+    });
+
     it.each(['start', 'end'] as const)(
         'retains %s navigation focus through the asynchronous options refresh that focus starts',
         async (side) => {
             const outside = document.createElement('button');
             document.body.appendChild(outside);
             await flow.init(container, toCtx(createMockEngine()));
+            await settle();
             await enterFlow(container);
             if (side === 'start') dots()[1].click();
             await settle();
@@ -5041,6 +5788,7 @@ describe('DecisionFlow: compact layout', () => {
             const outside = document.createElement('button');
             document.body.appendChild(outside);
             await flow.init(container, toCtx(createMockEngine()));
+            await settle();
             if (selected) {
                 flow.setAssertions([
                     {
@@ -5105,6 +5853,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('focuses the first step even when a default already answers it', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         flow.applyStoreState({
             rendered: 'S:F',
             valid: true,
@@ -5149,6 +5898,7 @@ describe('DecisionFlow: compact layout', () => {
         vi.mocked(engine.suggest).mockReturnValue({
             suggestions: [
                 {
+                    kind: 'concept' as const,
                     categoryId: 'scope',
                     conceptId: 'SCOPE_PARTIAL',
                     label: 'Partial',
@@ -5218,6 +5968,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('moves on to the next step once a single choice settles', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         container
             .querySelectorAll<HTMLButtonElement>('.ez-decision-flow__option')[1]
@@ -5231,6 +5982,24 @@ describe('DecisionFlow: compact layout', () => {
             .click();
         await settle();
         expect(title()).toBe('2 of 2 · Impact');
+    });
+
+    it('stays on the step, with focus on the dots, when the author moves through the dots before a choice settles', async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await enterFlow(container);
+        container
+            .querySelectorAll<HTMLButtonElement>('.ez-decision-flow__option')[1]
+            .click();
+        // Before the choice settles the author goes back to the dots and
+        // moves along them.
+        dots()[0].focus();
+        dots()[0].dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+        );
+        expect(document.activeElement).toBe(dots()[1]);
+        await settle();
+        expect(title()).toBe('1 of 2 · Scope');
+        expect(document.activeElement).toBe(dots()[1]);
     });
 
     it.each(['deselect', 'default', 'clear'] as const)(
@@ -5415,6 +6184,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it("un-chooses a single choice pressed again, and stays on its step with the other steps' answers kept", async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         const option = (id: string) =>
             container.querySelector<HTMLButtonElement>(
@@ -5471,7 +6241,9 @@ describe('DecisionFlow: compact layout', () => {
                     errors: missing
                         ? [
                               {
-                                  constraintId: 'required',
+                                  id: 'required',
+                                  kind: 'rule',
+                                  ruleId: 'required',
                                   categoryId: 'level',
                                   message: 'Level is required',
                               },
@@ -5522,7 +6294,9 @@ describe('DecisionFlow: compact layout', () => {
         await enterFlow(container);
         flow.updateValidationErrors([
             {
-                constraintId: 'required',
+                id: 'required',
+                kind: 'rule',
+                ruleId: 'required',
                 categoryId: first.id,
                 message: `${first.label} is required`,
             } as never,
@@ -5561,7 +6335,9 @@ describe('DecisionFlow: compact layout', () => {
         await enterFlow(container);
         flow.updateValidationErrors([
             {
-                constraintId: 'required',
+                id: 'required',
+                kind: 'rule',
+                ruleId: 'required',
                 categoryId: 'impact',
                 message: 'Impact is required',
             } as never,
@@ -5591,6 +6367,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('names a step the engine asks for as required, whatever its category says', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         // Neither category is required, but a rule asks for one of Impact's
         // choices, naming the concepts and no category.
         const impact = (createMockEngine().getScheme() as SchemePublicView)
@@ -5602,9 +6379,14 @@ describe('DecisionFlow: compact layout', () => {
             .map((concept) => concept.id);
         flow.updateValidationErrors([
             {
-                constraintId: 'rule',
+                id: 'rule',
+                kind: 'rule',
+                ruleId: 'rule',
                 message: 'Impact is needed for this scope',
-                affectedConcepts: choices,
+                affectedConcepts: choices.map((conceptId) => ({
+                    categoryId: impact,
+                    conceptId,
+                })),
             } as never,
         ]);
         expect(dots()[1].getAttribute('aria-label')).not.toContain('optional');
@@ -5614,6 +6396,7 @@ describe('DecisionFlow: compact layout', () => {
 
     it('stays open when a press on a dot rebuilds the dots before its click reaches the page', async () => {
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         dots()[1].click();
         expect(step().hidden).toBe(false);
@@ -5624,9 +6407,15 @@ describe('DecisionFlow: compact layout', () => {
         const outside = document.createElement('div');
         document.body.appendChild(outside);
         await flow.init(container, toCtx(createMockEngine()));
+        await settle();
         await enterFlow(container);
         flow.updateValidationErrors([
-            { constraintId: 'required', message: 'Impact is required' },
+            {
+                id: 'required',
+                kind: 'rule',
+                ruleId: 'required',
+                message: 'Impact is required',
+            },
         ]);
         expect(step().hidden).toBe(false);
         // The press lands first: nothing moves under it until its click, even
@@ -5721,6 +6510,7 @@ describe('DecisionFlow: compact layout', () => {
                     warnings: answer.warnings ?? [],
                     suggestions: rows.filter(
                         (row) =>
+                            row.kind !== 'concept' ||
                             row.categoryId !== 'caveat' ||
                             (level &&
                                 (row.conceptId === 'CAVEAT_X' ||
@@ -5797,7 +6587,7 @@ describe('DecisionFlow: compact layout', () => {
         (engine.process as any).mockImplementation(
             (
                 _input: string,
-                opts?: { assertions?: Assertion[]; surface?: string },
+                opts?: { assertions?: Assertion[]; scope?: string },
             ) => ({
                 assertions: [...(opts?.assertions ?? [])],
                 rendered: (opts?.assertions ?? [])
@@ -5807,11 +6597,18 @@ describe('DecisionFlow: compact layout', () => {
                 // The engine reports an error of the marking on both scopes,
                 // and one of its own on the admin scope.
                 errors: [
-                    { constraintId: 'shared', message: 'Shared rule broken' },
-                    ...(opts?.surface === 'admin'
+                    {
+                        id: 'shared',
+                        kind: 'rule',
+                        ruleId: 'shared',
+                        message: 'Shared rule broken',
+                    },
+                    ...(opts?.scope === 'admin'
                         ? [
                               {
-                                  constraintId: 'admin-rule',
+                                  id: 'admin-rule',
+                                  kind: 'rule',
+                                  ruleId: 'admin-rule',
                                   message: 'Admin needs a value',
                               },
                           ]
@@ -5954,6 +6751,7 @@ it("holds back the open step's required message while its chosen value is still 
     } as ConceptView);
     (engine.suggest as any).mockReturnValue({
         suggestions: profile.concepts.map((c) => ({
+            kind: 'concept' as const,
             conceptId: c.id,
             categoryId: c.categories[0],
             label: c.views?.default ?? c.name,
@@ -5987,7 +6785,9 @@ it("holds back the open step's required message while its chosen value is still 
         ).not.toBeNull();
         flow.updateValidationErrors([
             {
-                constraintId: 'required',
+                id: 'required',
+                kind: 'rule',
+                ruleId: 'required',
                 categoryId: 'label',
                 message: 'Label is required',
             } as never,
@@ -6081,7 +6881,7 @@ function createLabelProfile(): SchemePublicView {
             { id: 'notice', label: 'Notice' },
         ],
         defaultScope: 'line',
-        defaultRenderFormat: 'line/short',
+        defaultOutputFormat: 'line/short',
     } as unknown as SchemePublicView;
 }
 
@@ -6105,9 +6905,9 @@ function createLabelEngine(): SchemeEngineAdapter {
             name: 'Label Profile',
             // As the engine projects a scheme with surfaces: the default
             // output is the default scope's whole default.
-            defaultRenderFormat: 'line/short',
-            defaultWholeRenderFormat: 'line/short',
-            defaultPartRenderFormat: 'line/tiny',
+            defaultOutputFormat: 'line/short',
+            defaultWholeOutputFormat: 'line/short',
+            defaultPartOutputFormat: 'line/tiny',
             defaultScope: 'line',
             formats: [
                 output('line/short', 'line', 'short', ['whole'], ['control']),
@@ -6148,6 +6948,7 @@ function createLabelEngine(): SchemeEngineAdapter {
         ),
         suggest: vi.fn().mockReturnValue({
             suggestions: p.concepts.map((c) => ({
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: c.categories[0],
                 label: c.name,
@@ -6245,9 +7046,10 @@ describe('DecisionFlow option labels', () => {
         const mark = container.querySelector<HTMLElement>('.ez-status-mark')!;
         setStatusMarkFixes(mark.parentElement!, [
             {
+                kind: 'rule',
                 ruleId: 'r1',
                 action: 'add',
-                add: [{ conceptId: 'SHRED', categoryId: 'handling' }],
+                adds: [{ conceptId: 'SHRED', categoryId: 'handling' }],
                 message: 'Rule "r1": added "SHRED"',
             },
         ]);
@@ -6303,23 +7105,9 @@ function createWrittenOrderEngine(
         shortOrder?: string[];
         gated?: boolean;
         unoffered?: string[];
-        /**
-         * A marking with a level owes a sharing choice: the stand-in says so
-         * and, as the engine does while a rule prerequisite is unmet, answers a
-         * category's options with only those that pay it.
-         */
-        owesSharing?: boolean;
-        /** How long, in ms, the options for these facts take to arrive. */
-        answerDelay?: (assertions: readonly Assertion[]) => number;
     } = {},
 ): SchemeEngineAdapter {
-    const {
-        shortOrder,
-        gated = false,
-        unoffered = [],
-        owesSharing = false,
-        answerDelay,
-    } = options;
+    const { shortOrder, gated = false, unoffered = [] } = options;
     const concept = (
         id: string,
         view: string,
@@ -6372,32 +7160,8 @@ function createWrittenOrderEngine(
                 : []),
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
-    const owes = (assertions: readonly Assertion[]) =>
-        owesSharing &&
-        assertions.some((a) => a.categoryId === 'level') &&
-        !assertions.some((a) => a.categoryId === 'sharing');
-    const offered = (
-        assertions: readonly Assertion[],
-        opts?: { suggestFor?: string[] },
-    ) => ({
-        suggestions: p.concepts
-            .filter((c) => !unoffered.includes(c.categories[0]))
-            .filter(
-                (c) =>
-                    !opts?.suggestFor ||
-                    !owes(assertions) ||
-                    c.categories[0] === 'sharing',
-            )
-            .map((c) => ({
-                conceptId: c.id,
-                categoryId: c.categories[0],
-                label: c.views?.default ?? c.name,
-                name: c.name,
-                group: c.categories[0],
-            })),
-    });
     const write = (assertions: Assertion[]) =>
         assertions
             .map(
@@ -6413,7 +7177,7 @@ function createWrittenOrderEngine(
             id: 'written-order',
             version: '1.0',
             name: 'Written Order',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: [
                 mockRenderFormat({
                     id: 'default',
@@ -6464,34 +7228,21 @@ function createWrittenOrderEngine(
                         confidence: 'inferred',
                         source: 'default',
                     });
-                const errors = owes(assertions)
-                    ? [
-                          {
-                              constraintId: 'level-needs-sharing',
-                              message: 'A level needs a sharing choice.',
-                              affectedConcepts: ['NO_SHARING', 'SHARE_ALLOWED'],
-                          },
-                      ]
-                    : [];
-                return {
-                    assertions,
-                    rendered: write(assertions),
-                    valid: errors.length === 0,
-                    errors,
-                };
+                return { assertions, rendered: write(assertions), valid: true };
             },
         ),
-        suggest: vi.fn(
-            (assertions: Assertion[], opts?: { suggestFor?: string[] }) => {
-                const answer = offered(assertions, opts);
-                const delay = answerDelay?.(assertions) ?? 0;
-                return delay > 0
-                    ? new Promise((resolve) =>
-                          setTimeout(() => resolve(answer), delay),
-                      )
-                    : answer;
-            },
-        ),
+        suggest: vi.fn().mockReturnValue({
+            suggestions: p.concepts
+                .filter((c) => !unoffered.includes(c.categories[0]))
+                .map((c) => ({
+                    kind: 'concept' as const,
+                    conceptId: c.id,
+                    categoryId: c.categories[0],
+                    label: c.views?.default ?? c.name,
+                    name: c.name,
+                    group: c.categories[0],
+                })),
+        }),
         describeConcept: (conceptId: string) => ({ lines: [conceptId] }),
     } as unknown as SchemeEngineAdapter);
 }
@@ -6512,7 +7263,7 @@ describe('DecisionFlow: steps in written order', () => {
         categoryOrder: string[],
         assertions: Assertion[] = [],
         short?: { order?: string[] },
-        scheme: Parameters<typeof createWrittenOrderEngine>[1] = {},
+        scheme: { gated?: boolean; unoffered?: string[] } = {},
     ): Promise<void> {
         host = document.createElement('div');
         document.body.appendChild(host);
@@ -6598,73 +7349,6 @@ describe('DecisionFlow: steps in written order', () => {
             { unoffered: ['note'] },
         );
         expect(dotCategories()).toEqual(['level', 'sharing', 'owner']);
-    });
-
-    it('keeps every step and every choice while the marking owes a choice the engine names', async () => {
-        await mount(
-            ['level', 'sharing', 'recipients', 'owner'],
-            [],
-            undefined,
-            { owesSharing: true },
-        );
-        const steps = ['level', 'sharing', 'owner', 'note'];
-        expect(dotCategories()).toEqual(steps);
-        const choose = async (categoryId: string, conceptId: string) => {
-            dotFor(categoryId).click();
-            await settle();
-            host.querySelector<HTMLElement>(
-                `.ez-decision-flow__option[data-concept-id="${conceptId}"]`,
-            )!.click();
-            await settle();
-        };
-        await open();
-        // The level now owes a sharing choice, so the engine offers sharing
-        // alone: the other steps are waiting on it, not closed.
-        await choose('level', 'LEVEL_A');
-        expect(dotCategories()).toEqual(steps);
-        await choose('note', 'NOTE_X');
-        expect(dotCategories()).toEqual(steps);
-        expect(
-            flow
-                .getAssertions()
-                .map((a) => a.conceptId)
-                .sort(),
-        ).toEqual(['LEVEL_A', 'NOTE_X', 'USA']);
-    });
-
-    it('keeps a later choice when the options for the marking before it land after the options for it', async () => {
-        const noted = (assertions: readonly Assertion[]) =>
-            assertions.some((a) => a.conceptId === 'NOTE_X');
-        // Options for any marking without the note arrive late.
-        await mount(
-            ['level', 'sharing', 'recipients', 'owner'],
-            [],
-            undefined,
-            {
-                owesSharing: true,
-                answerDelay: (assertions) => (noted(assertions) ? 0 : 40),
-            },
-        );
-        await new Promise((resolve) => setTimeout(resolve, 60));
-        await open();
-        const option = (conceptId: string) =>
-            host.querySelector<HTMLElement>(
-                `.ez-decision-flow__option[data-concept-id="${conceptId}"]`,
-            )!;
-        option('LEVEL_A').click();
-        await settle();
-        dotFor('note').click();
-        await settle();
-        option('NOTE_X').click();
-        await new Promise((resolve) => setTimeout(resolve, 150));
-        await settle();
-        expect(dotCategories()).toEqual(['level', 'sharing', 'owner', 'note']);
-        expect(
-            flow
-                .getAssertions()
-                .map((a) => a.conceptId)
-                .sort(),
-        ).toEqual(['LEVEL_A', 'NOTE_X', 'USA']);
     });
 
     it('opened before the engine says which steps it offers, goes to the first one it offers', async () => {
@@ -6805,14 +7489,18 @@ describe('DecisionFlow native scopes', () => {
         const process = engine.process.bind(engine);
         engine.process = (async (
             input: string | Assertion[],
-            options?: { assertions?: Assertion[] },
-        ) =>
-            typeof input === 'string'
-                ? process(input, options)
-                : mockProcessResult({
-                      assertions: input,
-                      rendered: (await engine.render(input)).rendered,
-                  })) as typeof engine.process;
+            options?: { assertions?: Assertion[]; outputs?: string[] },
+        ) => {
+            if (typeof input === 'string') return process(input, options);
+            const written = await engine.render(input);
+            return mockProcessResult({
+                assertions: input,
+                ...written,
+                renders: Object.fromEntries(
+                    (options?.outputs ?? []).map((id) => [id, written]),
+                ),
+            });
+        }) as typeof engine.process;
         const scheme = engine.getScheme();
         engine.validate = vi.fn((raw) => {
             const concept = scheme.concepts.find(

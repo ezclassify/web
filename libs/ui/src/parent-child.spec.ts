@@ -148,7 +148,7 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         ...overrides,
     };
     const engine: Record<string, unknown> = {};
@@ -157,8 +157,8 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
         id: (_profile.id as string) ?? 'test',
         version: (_profile.version as string) ?? '1.0',
         name: (_profile.name as string) ?? 'Test',
-        defaultRenderFormat:
-            (_profile.defaultRenderFormat as string) ?? 'default',
+        defaultOutputFormat:
+            (_profile.defaultOutputFormat as string) ?? 'default',
         formats: mockRenderFormats(_profile.formats as any[]),
         scopes: (_profile.scopes as any[]) ?? [],
         vocabulary: _profile.vocabulary,
@@ -190,18 +190,19 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             return parts.join('//');
         }),
         // A part read in a whole is compared with it, as the engine does: a
-        // level above the whole's is the part's `_exceeds_whole` error.
+        // level above the whole's is the part's `exceeds-whole` error.
         process: vi.fn(
             (
                 input: string,
-                options?: { context?: { partOf?: { rendered: string } } },
+                options?: { document?: { whole?: { marking: string } } },
             ) => {
-                const whole = options?.context?.partOf?.rendered;
+                const whole = options?.document?.whole?.marking;
                 const errors =
                     whole && levelOf(input) > levelOf(whole)
                         ? [
                               {
-                                  constraintId: '_exceeds_whole',
+                                  id: 'exceeds-whole',
+                                  kind: 'exceeds-whole',
                                   message: `This part exceeds its whole: the whole does not cover ${input}.`,
                               },
                           ]
@@ -223,28 +224,15 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
         ),
         suggest: vi.fn(() => ({ suggestions: [] })),
         aggregate: vi.fn((values: string[]) => {
-            // Simple mock aggregate: for level category, take the highest
-            // For country categories, take the intersection
-            // In practice just concatenate for simplicity, but we customize per test
             return {
                 assertions: [],
                 rendered: values.sort().reverse()[0] ?? '',
                 valid: true,
             };
         }),
-        checkCoverage: vi.fn(async (children: string[], parent: string) => {
-            if (!parent || !Array.isArray(children) || children.length === 0) {
-                return {
-                    covered: true,
-                    missing: [],
-                    missingLabels: [],
-                    excess: [],
-                    excessLabels: [],
-                    rendered: '',
-                };
-            }
-            const nonEmpty = children.filter((c) => !!c);
-            if (nonEmpty.length === 0) {
+        checkCoverage: vi.fn(async (whole: string, parts: string[]) => {
+            const nonEmpty = parts.filter((c) => !!c);
+            if (!whole || nonEmpty.length === 0) {
                 return {
                     covered: true,
                     missing: [],
@@ -257,19 +245,19 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             const aggregate = engine['aggregate'] as (...args: unknown[]) => {
                 rendered: string;
             };
-            const agg = await aggregate([...nonEmpty, parent], {
-                format: 'default',
+            const agg = await aggregate([...nonEmpty, whole], {
+                outputFormat: 'default',
             });
             const rendered = agg?.rendered ?? '';
-            const covered = rendered === parent;
-            // Populate `missing` so callers can identify which children contribute
-            // concepts the parent lacks (matches the real engine's behavior).
+            const covered = rendered === whole;
+            // Populate `missing` so callers can identify which parts contribute
+            // concepts the whole lacks (matches the real engine's behavior).
             const missing: Assertion[] = [];
             if (!covered) {
                 const process = engine['process'] as (input: string) => {
                     assertions: Assertion[];
                 };
-                const parentAssertions = process(parent).assertions;
+                const parentAssertions = process(whole).assertions;
                 const parentKeys = new Set(
                     parentAssertions.map(
                         (a) => `${a.conceptId}::${a.categoryId}`,
@@ -325,8 +313,8 @@ function bucketScheme(engine: FormsContext['engine']): BucketScheme {
         adapter: engine,
         process: (input, options) => e.process(input, options),
         validate: (input, options) => e.process(input, options),
-        checkCoverage: (children, parent, options) =>
-            e.checkCoverage(children, parent, options),
+        checkCoverage: (whole, parts, options) =>
+            e.checkCoverage(whole, parts, options),
         getSchemeMeta: () => e.getSchemeMeta(),
     };
 }
@@ -680,10 +668,13 @@ describe('parent-child integration via updateRollup', () => {
             [];
         (ctx.engine.process as ReturnType<typeof vi.fn>).mockImplementation(
             (input: string, options?: Record<string, unknown>) => {
-                if (options?.context) {
+                if (options?.role) {
                     processContextCalls.push({
                         input,
-                        context: options.context,
+                        context: {
+                            role: options.role,
+                            document: options.document,
+                        },
                     });
                 }
                 return { assertions: [], rendered: input, valid: true };
@@ -728,7 +719,7 @@ describe('parent-child integration via updateRollup', () => {
         expect(childCall).toBeDefined();
         expect(childCall!.context).toEqual({
             role: 'part',
-            partOf: { rendered: 'L2,HDR-REL,COUNTRY-A,COUNTRY-B' },
+            document: { whole: { marking: 'L2,HDR-REL,COUNTRY-A,COUNTRY-B' } },
         });
 
         document.body.removeChild(parentField);

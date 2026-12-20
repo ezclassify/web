@@ -2,1563 +2,7 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "022a7e4a5031aeffa04a82456c845beedc276e51fd2fca2cef1a4144c57d2199": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "028b70c9b662eee782504647b71f63e7abadbf8b55abbae0b8dcb77a7d3208fd": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "0680b2ea5cb81e440d3ef722a4ea5b6d3cb0506fa64faa9160f7b5a59684e6d0": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 1, "status": "complete" },
-                    "results": [
-                        {
-                            "end": 8,
-                            "inner": "SECRET",
-                            "marking": "(SECRET)",
-                            "result": {
-                                "appliedFixes": [],
-                                "assertions": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "S",
-                                        "confidence": "certain",
-                                        "source": "parse"
-                                    }
-                                ],
-                                "assessment": {
-                                    "collapsed": [],
-                                    "conflicts": [],
-                                    "emitted": [
-                                        {
-                                            "categoryId": "level",
-                                            "conceptId": "S"
-                                        }
-                                    ],
-                                    "omitted": [],
-                                    "unrepresentable": []
-                                },
-                                "errors": [],
-                                "inputWasValid": true,
-                                "notices": [],
-                                "recognition": {
-                                    "inputFormat": "default",
-                                    "status": "complete",
-                                    "surface": "marking",
-                                    "unmatched": []
-                                },
-                                "rendered": "SECRET",
-                                "valid": true,
-                                "warnings": []
-                            },
-                            "role": "part",
-                            "start": 0,
-                            "type": "default",
-                            "wrapped": true
-                        }
-                    ],
-                    "unmarked": [],
-                    "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "192e78110819d02dcfb3dfd939e67d7393452f50e372b519647b19bdddb38c31": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "caveat",
-                    "label": "Caveat",
-                    "position": 2,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "1de5f035b64f70934de7a394be8412b06aed08f505433d8ae98f1e4b2e3f29e5": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "caveat", "conceptId": "NF" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "NOFORN",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "1e8b521b75f7d2fc7932774f9e17ef5b2fb009dbb63abe96d759bb95452cfe57": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "covered": true,
-                    "excess": [],
-                    "excessLabels": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["S"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "missing": [],
-                    "missingLabels": [],
-                    "rendered": "SECRET"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "218e50c5d7a761c3239f62ed89e2248aa05ca5e8d0965d968d307a703fa6b08e": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "caveat": {
-                        "suggestions": [
-                            {
-                                "categoryId": "caveat",
-                                "conceptId": "NF",
-                                "description": "Noforn",
-                                "group": "Caveat",
-                                "label": "NOFORN",
-                                "name": "Noforn",
-                                "order": 1,
-                                "selected": false,
-                                "views": { "default": "NOFORN" }
-                            },
-                            {
-                                "categoryId": "caveat",
-                                "conceptId": "OC",
-                                "description": "Orcon",
-                                "group": "Caveat",
-                                "label": "ORCON",
-                                "name": "Orcon",
-                                "order": 2,
-                                "selected": false,
-                                "views": { "default": "ORCON" }
-                            }
-                        ],
-                        "warnings": []
-                    }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "21c5484b72b3b7d88f14a9fb96389f27c4b0ed431054b25c09e59c6dcba44d69": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["S"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "22b8b2ce8f6168cd4ab77637de1946115b0492e742d24d85e588bf208639137c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Secret",
-                            "group": "Level",
-                            "label": "SECRET",
-                            "name": "Secret",
-                            "order": 2,
-                            "selected": true,
-                            "views": { "default": "SECRET" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "2800e4fb9b74c85f85658745759fefafb2d7c58ee9f015e18f8e260578ad592f": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "28222ea69ce98c626a6e53be8098df6f589f546f929fac39e82a7a3a6ed8a2c9": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "2b7787c6ab58820d5d0a1a101225c858791400f74a73bf05380acb00d6b4d143": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "reorder",
-                            "message": "Read `secret` as `SECRET` (case).",
-                            "ruleId": "_recognition_case"
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [
-                            {
-                                "end": 6,
-                                "original": "secret",
-                                "reason": "case",
-                                "replacement": "SECRET",
-                                "start": 0
-                            }
-                        ],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "30e0f30a2be1718458a7d8d67d4dd9382367416fc82b32b18dcd063c9664b5d8": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "caveat", "conceptId": "NF" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "NOFORN",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "U",
-                                    "description": "Unclassified",
-                                    "group": "Level",
-                                    "label": "UNCLASSIFIED",
-                                    "name": "Unclassified",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "UNCLASSIFIED" }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "S",
-                                    "description": "Secret",
-                                    "group": "Level",
-                                    "label": "SECRET",
-                                    "name": "Secret",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "SECRET" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "35f2f6a124c4ef5b3ecf0b547d114a996ca02dad441b9081750999da39dc2ff9": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["S"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "368d14a27dd0889d1da797230b06c655e634b6cb37c076172092978909d9171d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["S"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "37f543eee94d97a417e9bd38d417b0c64a660c7dcb746ac1cbbefe0f4ed3295e": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "U",
-                                    "description": "Unclassified",
-                                    "group": "Level",
-                                    "label": "UNCLASSIFIED",
-                                    "name": "Unclassified",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "UNCLASSIFIED" }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "S",
-                                    "description": "Secret",
-                                    "group": "Level",
-                                    "label": "SECRET",
-                                    "name": "Secret",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "SECRET" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "38f4f4f9d85600ffc4ae367b54f4d55fd5f7f4a77a29d11fdea2726347d1b685": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["S"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3a1a48fc0f0fdc4c222f819ba2bdfa0e32f60565da6a58802b7aa074e6b3f605": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "reorder",
-                            "message": "Read `secret` as `SECRET` (case).",
-                            "ruleId": "_recognition_case"
-                        },
-                        {
-                            "action": "reorder",
-                            "message": "Moved ` ` out of this position (separator).",
-                            "ruleId": "_recognition_separator"
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [
-                            {
-                                "end": 6,
-                                "original": "secret",
-                                "reason": "case",
-                                "replacement": "SECRET",
-                                "start": 0
-                            },
-                            {
-                                "end": 7,
-                                "original": " ",
-                                "reason": "separator",
-                                "replacement": "",
-                                "start": 6
-                            }
-                        ],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3fd4180be84bedee55f5948ba204ebeaed95b389b84b7ddb8a862aec8c6af807": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "4b687e02083c32621cb91919a4b441f3c39d9d4bf25b58891e30ceeb81feee12": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "5901f11b850ac8b921c1554a31c9bb62f208302eb2cf256811c9baa6a394b2a1": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "5a84f6663c9df8be0b1f03808f2d6f9537864407ed81d66b4e36815461984c83": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["S"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "6672c8fd7e4a5c5a5fb45c8aeefde1445638d954dbce2c9439f08cac94f186b8": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "Unclassified",
-                            "group": "Level",
-                            "label": "UNCLASSIFIED",
-                            "name": "Unclassified",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "UNCLASSIFIED" }
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Secret",
-                            "group": "Level",
-                            "label": "SECRET",
-                            "name": "Secret",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
-                            "group": "Caveat",
-                            "label": "NOFORN",
-                            "name": "Noforn",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "NOFORN" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "OC",
-                            "description": "Orcon",
-                            "group": "Caveat",
-                            "label": "ORCON",
-                            "name": "Orcon",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "ORCON" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "670ee8d5b627b738d6bb044041be4b538e5d0a534cce48d1299b51fb5ebfad44": {
-            "body": {
-                "contextId": "sbx-4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "6f6d39d3b3e4cc4cd0ad33c03288a875079ec70050bd9b96a2b6afc51f58238c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "U",
-                                    "description": "Unclassified",
-                                    "group": "Level",
-                                    "label": "UNCLASSIFIED",
-                                    "name": "Unclassified",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "UNCLASSIFIED" }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "S",
-                                    "description": "Secret",
-                                    "group": "Level",
-                                    "label": "SECRET",
-                                    "name": "Secret",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "SECRET" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "72e5df134fa8128df7b054e720b59dae713a2f1f53c822bb0f17a883bd13c42f": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Secret",
-                            "group": "Level",
-                            "label": "SECRET",
-                            "name": "Secret",
-                            "order": 2,
-                            "selected": true,
-                            "views": { "default": "SECRET" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "73ee509454de3eac2fc700719c78c8b1f268f81de55b5a300d23e0db93dcbe85": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7ac5093d21d9822497bc2eda32f3bec9e34a5945f2dd61149e2f33e554807723": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "Unclassified",
-                            "group": "Level",
-                            "label": "UNCLASSIFIED",
-                            "name": "Unclassified",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "UNCLASSIFIED" }
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Secret",
-                            "group": "Level",
-                            "label": "SECRET",
-                            "name": "Secret",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
-                            "group": "Caveat",
-                            "label": "NOFORN",
-                            "name": "Noforn",
-                            "order": 1,
-                            "selected": true,
-                            "views": { "default": "NOFORN" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "OC",
-                            "description": "Orcon",
-                            "group": "Caveat",
-                            "label": "ORCON",
-                            "name": "Orcon",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "ORCON" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7ce232449e8240720154c720f1a1ac52d4c92c8384c9d84409403fb84d7afb4f": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "description": "Composer Contract test fixture.",
-                "embeddedMarking": [
-                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
-                ],
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "composer-contract",
-                "name": "Composer Contract",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "844d9114cc331489f4ee0550917400c26fa8a4dadb8ee9ad2df017f401fb27e1": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "915ccc56e95c95f706a515ed72963f64cd6344f407b5671d22881a1236cae36e": {
-            "body": {
-                "id": "composer-contract",
-                "scheme": {
-                    "id": "composer-contract",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "composer-contract",
-                        "roles": ["primary"],
-                        "selector": "composer-contract",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "95da87236fd9fb1933bc6610613049b0ecc7e840eb2b8e2e697f87d306254d43": {
+        "03ee8fa49f3799fcf6ad5cb013a0ab22bcab66abc65649c7a8c558d69d14bf8e": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1580,9 +24,10 @@
                                 "conceptId": "U",
                                 "description": "Unclassified",
                                 "group": "Level",
+                                "kind": "concept",
                                 "label": "UNCLASSIFIED",
                                 "name": "Unclassified",
-                                "order": 1,
+                                "order": 0,
                                 "selected": false,
                                 "views": { "default": "UNCLASSIFIED" }
                             },
@@ -1591,9 +36,10 @@
                                 "conceptId": "S",
                                 "description": "Secret",
                                 "group": "Level",
+                                "kind": "concept",
                                 "label": "SECRET",
                                 "name": "Secret",
-                                "order": 2,
+                                "order": 1,
                                 "selected": false,
                                 "views": { "default": "SECRET" }
                             }
@@ -1603,13 +49,133 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "971920dfe7fe45bd563d2144f31fc06b58242dc041df8f9f0cde725abaa23958": {
+        "0852a5fcea8c49e495c2983813c905a876ce0959de310e9a2122a8d19153ac61": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0bf4d5dbf59abc0ff52166214ccda0519a4570f74ec119384e195eed5108a566": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Secret",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SECRET",
+                            "name": "Secret",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "SECRET" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NF",
+                            "description": "Noforn",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NOFORN",
+                            "name": "Noforn",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NOFORN" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "OC",
+                            "description": "Orcon",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "ORCON",
+                            "name": "Orcon",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "ORCON" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0d4db3aebf6a3090e23604b1c55f5099b569e4f8cf825370fb452a79e49bfa09": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1653,13 +219,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "998be430ae25713c35433beecc059fcfe30d5df1525f130e7ce6b1c54f036d87": {
+        "10645d0fc7c4bcc2b33806d1d5502b8118ef76144c63abf5d0ffda5a5a44a81f": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1674,6 +240,15 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
                     "assessment": {
                         "collapsed": [],
                         "conflicts": [],
@@ -1683,17 +258,299 @@
                         "omitted": [],
                         "unrepresentable": []
                     },
-                    "result": "SECRET"
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "9d32f49f565ae2656bc00587c8b84810dd3ac3767cf4ec6896bcb780e99621ae": {
+        "116c93b2a1d13a0ff90687397efee903fd2eb43a5467ff82ac0e0e3c5be8cfd4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unclassified",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "UNCLASSIFIED",
+                            "name": "Unclassified",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "UNCLASSIFIED" }
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Secret",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SECRET",
+                            "name": "Secret",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "SECRET" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NF",
+                            "description": "Noforn",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NOFORN",
+                            "name": "Noforn",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NOFORN" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "OC",
+                            "description": "Orcon",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "ORCON",
+                            "name": "Orcon",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "ORCON" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "125f3012f017983d168b57a3d1a938ff12c13fbd1888545dd35f1ceb53fe97c2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "U",
+                                    "description": "Unclassified",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "UNCLASSIFIED",
+                                    "name": "Unclassified",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "UNCLASSIFIED" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "S",
+                                    "description": "Secret",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "SECRET",
+                                    "name": "Secret",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "SECRET" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "19acabd308ac509400d7edeae0e48ba488cdbbf71e7db91ce9f35e96adbfaf6d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "errors": [],
+                    "notices": [],
+                    "rendered": "",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "19adbde42a738808223cde85b5974e1ed50d66b79d4129f444c93022309a0dfd": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "U",
+                                    "description": "Unclassified",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "UNCLASSIFIED",
+                                    "name": "Unclassified",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "UNCLASSIFIED" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "S",
+                                    "description": "Secret",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "SECRET",
+                                    "name": "Secret",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "SECRET" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1f94a409debeff73c67d6f177cdf76ba12a6077dc6238f6ebe176d7770821521": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1720,27 +577,323 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["S"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "SECRET",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "a6c8ea85971d7d8be85013f927ddef9ab6d408b4e8db53d6404da358e0ef262c": {
+        "2444d84ca0f358ca683cee21443289aaa70a7dd6aab22e38c34abf5a163e7000": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "264ca5b96f291d989aecd84dc55bd7b5edfc8da55efd0d710fb0bd4ffdf5ebef": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3193d8eb20d10e1b1a19ea2c5b10bfcc89d5a05eca1649835da3837a40321460": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NF",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "caveat", "conceptId": "NF" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "NOFORN",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "38df1820cc5f73dc472f24ee19e09dfc3f3fe64dc9b4f15d1c624a58ae1567f7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3d4aec3547b10f43807c24ad0e0e717fb92e17512011a3c5d61629bd6ea6abce": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3eb53fe5a8e6edf758082ffd3823d36f6f21323066f813feddadde59f86e04f5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3ee4fd5bacc40a19425db464579f414ca0c368c7072686c0af798951e88db955": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4324c8c335c960b33838b77288971be8038ca118125dc4e759843a458a457825": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1761,93 +914,25 @@
                             "conceptId": "S",
                             "description": "Secret",
                             "group": "Level",
+                            "kind": "concept",
                             "label": "SECRET",
                             "name": "Secret",
-                            "order": 2,
+                            "order": 1,
                             "selected": true,
                             "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
-                            "group": "Caveat",
-                            "label": "NOFORN",
-                            "name": "Noforn",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "NOFORN" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "OC",
-                            "description": "Orcon",
-                            "group": "Caveat",
-                            "label": "ORCON",
-                            "name": "Orcon",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "ORCON" }
                         }
                     ],
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "a8115ddab9525944ec6cd8141936c2ea689b134fb391e3391f94fcbb82f4bdb0": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["S"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "ad5763e7be58955fbcd5486ababc313833c2f9fe2ebafb0fc53495900a4974ff": {
+        "44a44821552b2c43e7bd81ea400e1785dc78c4d50706aaedd9ce54303787ff34": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1865,8 +950,8 @@
                     "appliedFixes": [
                         {
                             "action": "reorder",
-                            "message": "Read `secret` as `SECRET` (case).",
-                            "ruleId": "_recognition_case"
+                            "kind": "recognition-case",
+                            "message": "Read `secret` as `SECRET` (case)."
                         }
                     ],
                     "assertions": [
@@ -1889,48 +974,134 @@
                     "errors": [],
                     "inputWasValid": true,
                     "notices": [],
+                    "proposedFixes": [],
                     "recognition": {
+                        "corrections": [
+                            {
+                                "original": "secret",
+                                "reason": "case",
+                                "replacement": "SECRET",
+                                "span": { "end": 6, "start": 0 }
+                            }
+                        ],
                         "inputFormat": "default",
+                        "scope": "marking",
                         "status": "complete",
-                        "surface": "marking",
                         "unmatched": []
                     },
                     "rendered": "SECRET",
+                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "b868193181276cd614be23a417c18d0834bd7d8aa6d6220987f73e0ad5867944": {
+        "49659ec8357dd55190f2d983e0ec4d4bfcbbc6266b730f356df2b77453c57b60": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unclassified",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "UNCLASSIFIED",
+                            "name": "Unclassified",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "UNCLASSIFIED" }
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Secret",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SECRET",
+                            "name": "Secret",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "SECRET" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NF",
+                            "description": "Noforn",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NOFORN",
+                            "name": "Noforn",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOFORN" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "OC",
+                            "description": "Orcon",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "ORCON",
+                            "name": "Orcon",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "ORCON" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "49dda27c9f2503bc6886b525a19651dd26fff364087b602403b871f2bf858325": {
             "body": [
                 {
-                    "categoryOrder": ["level", "caveat"],
-                    "categorySeparators": { "caveat": "/", "level": "/" },
-                    "categoryViews": {
-                        "caveat": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "caveat": "//" },
-                    "surface": "marking"
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "caveat",
+                    "label": "Caveat",
+                    "position": 2,
+                    "required": false,
+                    "single": false
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "b937605777908410e1308266e9da01683e7cf6af1ec61649ceedf8cc4f3f640d": {
+        "4a3c3672106e4704f6f41f82b05d4ad2d3273c53db52d778cb4a676bc6b4c853": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1957,27 +1128,248 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "caveat",
+                            "categoryId": "caveat",
                             "concepts": ["NF"],
-                            "operation": "union",
                             "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "NOFORN",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "bbc40d4afae9ab1d352a1d2caeaff1f52843bc4447343274aa5a08cb8713b806": {
+        "4adac702d53410f6d8cbbd592a8f8814fc9aebf914d262dedd27a9227905143f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4bff42fd9b78690fcad20f49da1f243f225b33165f14e0836a7793a6786b1fc8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4df12d311c4685564b333c6cbb78668c929ce63dce85f652852363b5b11fe84c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": true,
+                    "excess": [],
+                    "excessLabels": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "missing": [],
+                    "missingLabels": [],
+                    "rendered": "SECRET"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4ed1c474b3b6a7bbf79265b7ed4dbefd38006bca77a9289dcf1d5e14ae494797": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5153f9a57fcd1ff1577a0e4801aeef4715e47b1dab44164e6be6fc22361fa0df": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "rendered": "SECRET"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "58da0f952a95f62ab6b91868cb5a5cd7bab8b8d4e6000815681f887b4d21da25": {
             "body": [
                 {
                     "aliases": [],
@@ -2021,22 +1413,211 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "be97ea401f0809665f326ba3d22a5e448805d7d32ee83b3da973637d4fc7903f": {
-            "body": [],
+        "5cde44f19e111ac816bdb217c6eb34209f7f344091a1672b5ea2cf5cb938c6bd": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "742dac7162e3442b9e4f17d4b15e5c5710b39340d75ef0256e5f0b6eb0e76642": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "reorder",
+                            "kind": "recognition-case",
+                            "message": "Read `secret` as `SECRET` (case)."
+                        },
+                        {
+                            "action": "reorder",
+                            "kind": "recognition-separator",
+                            "message": "Moved ` ` out of this position (separator)."
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [
+                            {
+                                "original": "secret",
+                                "reason": "case",
+                                "replacement": "SECRET",
+                                "span": { "end": 6, "start": 0 }
+                            },
+                            {
+                                "original": " ",
+                                "reason": "separator",
+                                "replacement": "",
+                                "span": { "end": 7, "start": 6 }
+                            }
+                        ],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "75de923713f141b3bcf7cc614ca50bd27c5d96ed302f500cd2a7b911e9cbff39": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7d1eece8fc9bdf8024dc3a5d5017e2cc5e53cb67698cf49cc5a4bc95260b912d": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultPartOutputFormat": "default",
+                "defaultWholeOutputFormat": "default",
+                "description": "Composer Contract test fixture.",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "composer-contract",
+                "name": "Composer Contract",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "c24ab989abe375a3a3ebd58baf6aae7f56956ead5f6cae1d7a4e698bbd87e8ea": {
+        "8023d02b6ee848f6e49ad515a5028d6377201e6f6991e2a24aab0d352f8913a6": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2073,13 +1654,6 @@
                     "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "status": "complete",
-                        "surface": "marking",
-                        "unmatched": []
-                    },
                     "rendered": "SECRET",
                     "renders": {},
                     "valid": true,
@@ -2087,13 +1661,373 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "c410c06833467f9f306a312730d9a803151b39c2971186769fe1b462b4bb720c": {
+        "954cd8a053d3ab2b5e2b38f9b2851d9ea38aa0b5a646b4d8571304e2299492a7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "9c5ab8ececb4171b1f629e5e18d989d820bad6afb9329dbd6992e13a0f5bd049": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "reorder",
+                            "kind": "recognition-case",
+                            "message": "Read `secret` as `SECRET` (case)."
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "recognition": {
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a443adb69bddc34d21888a57d53285cdfcf16af86481c8eaeaf601301415eabd": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a5af2013f47e2a1b3249ef43485243503f931d5d37a4b8b26978f37eafae0c48": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a83b0e17a461f47c5a7ea3d6933533cf201f3369e28c0a3ab7a21859f1735761": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ada5d0dd27558e9c8dbefe452aa28ae804e7ffb8036da5d3b9618317667ef30e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NF",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "caveat", "conceptId": "NF" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "NOFORN",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "U",
+                                    "description": "Unclassified",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "UNCLASSIFIED",
+                                    "name": "Unclassified",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "UNCLASSIFIED" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "S",
+                                    "description": "Secret",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "SECRET",
+                                    "name": "Secret",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "SECRET" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bb107fdc8345bf381160c3dc35dad9778e66dcf7c4df82ad6db445b398c939d6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Secret",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SECRET",
+                            "name": "Secret",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "SECRET" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bbaa4b4fe1d5284ea87a1e0321d9fd082de18e89d3b0b23e0c173ad0bc9e5952": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2115,9 +2049,10 @@
                                 "conceptId": "NF",
                                 "description": "Noforn",
                                 "group": "Caveat",
+                                "kind": "concept",
                                 "label": "NOFORN",
                                 "name": "Noforn",
-                                "order": 1,
+                                "order": 0,
                                 "selected": false,
                                 "views": { "default": "NOFORN" }
                             },
@@ -2126,9 +2061,10 @@
                                 "conceptId": "OC",
                                 "description": "Orcon",
                                 "group": "Caveat",
+                                "kind": "concept",
                                 "label": "ORCON",
                                 "name": "Orcon",
-                                "order": 2,
+                                "order": 1,
                                 "selected": false,
                                 "views": { "default": "ORCON" }
                             }
@@ -2138,73 +2074,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "d3f71bf709fcebb3af5013e4eb8db30fe30d4c4fc8145f3c545a64077ee400ba": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Secret",
-                            "group": "Level",
-                            "label": "SECRET",
-                            "name": "Secret",
-                            "order": 2,
-                            "selected": true,
-                            "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
-                            "group": "Caveat",
-                            "label": "NOFORN",
-                            "name": "Noforn",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "NOFORN" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "OC",
-                            "description": "Orcon",
-                            "group": "Caveat",
-                            "label": "ORCON",
-                            "name": "Orcon",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "ORCON" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d447bd2e656942e11bcaabfdab5e89ef8c90e8db3fb4c06316babb6c613946e2": {
+        "bf0bd405de5eb77fca3672edaec49a7e80534122e114625e53b6c3302ff4d6d4": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2232,6 +2108,11 @@
                     "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
                     "rendered": "",
                     "renders": {},
                     "valid": true,
@@ -2239,13 +2120,166 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "e15854d5e62207e392a7519e0199b372c9d4eaf176df343f9cf2652c3afe5a19": {
+        "c659b0bc95a862908fd25864e9af707a92ea654bb494db3cbac0fda940e5718c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NF",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "caveat", "conceptId": "NF" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "NOFORN",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "cac86bced94d093a0b00ee0ee5a11469c6d98044c9bd970b99e4ae1f64d85dcc": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "defaultOutputFormat": "default",
+                            "inner": "SECRET",
+                            "marking": "(SECRET)",
+                            "proposedFixes": [],
+                            "role": "part",
+                            "span": { "end": 8, "start": 0 },
+                            "validation": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "S",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "S"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "default",
+                                    "scope": "marking",
+                                    "status": "complete",
+                                    "unmatched": []
+                                },
+                                "rendered": "SECRET",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "cebdce6275cb23fa1e1d482698eb19417647785ee977ceb9e30f7a3728cbaf03": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "caveat"],
+                    "categorySeparators": { "caveat": "/", "level": "/" },
+                    "categoryViews": {
+                        "caveat": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "caveat": "//" },
+                    "surface": "marking"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "cfea3e641577e7b62fba8e81ae32f26bfb5a4b90804bb898094de924cba94a10": {
+            "body": {
+                "contextId": "sbx-7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "cfefd50131b879d2be362cbfbde3b85e195ff398daae7a8ed537e6ecd3e156d1": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2272,27 +2306,25 @@
                     "errors": [],
                     "explanations": [
                         {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["S"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "SECRET",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "e40fb97264559e79988c1db68defa9c041c0eed5fc4fce4484a9f74a5c2656af": {
+        "d0f1b2aca3739ad6546da297032d517f62c75f59871e9ae71018b77ee8438c36": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2307,24 +2339,64 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "errors": [],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "valid": true,
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Secret",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SECRET",
+                            "name": "Secret",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "SECRET" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NF",
+                            "description": "Noforn",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NOFORN",
+                            "name": "Noforn",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NOFORN" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "OC",
+                            "description": "Orcon",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "ORCON",
+                            "name": "Orcon",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "ORCON" }
+                        }
+                    ],
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "e46e8c895683164a385243e86d2be3c08c3acff4022cfbb4148b208793e145eb": {
+        "dbf4bd4ce1dd1ea96156d2def211f7b52e5263ef6d773b0de9b66573d6cbd7e7": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e03b9ef9c8a8804630ca7dc1ae55abc9b49a19827d919999f85ba21e2c56d85b": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2346,9 +2418,10 @@
                                 "conceptId": "U",
                                 "description": "Unclassified",
                                 "group": "Level",
+                                "kind": "concept",
                                 "label": "UNCLASSIFIED",
                                 "name": "Unclassified",
-                                "order": 1,
+                                "order": 0,
                                 "selected": false,
                                 "views": { "default": "UNCLASSIFIED" }
                             },
@@ -2357,9 +2430,10 @@
                                 "conceptId": "S",
                                 "description": "Secret",
                                 "group": "Level",
+                                "kind": "concept",
                                 "label": "SECRET",
                                 "name": "Secret",
-                                "order": 2,
+                                "order": 1,
                                 "selected": false,
                                 "views": { "default": "SECRET" }
                             }
@@ -2369,13 +2443,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "eb9cf6b6b34d52fd6b40e1396fa9ca20aabd9a5ea511d7527dab56d150cbf676": {
+        "e42d4cc96581fa2b951afe5de717fdcf0e4c932907a78f6f74710f43c8bc0d4d": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2396,33 +2470,89 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "user"
                         }
                     ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
                     "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["S"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
+                    "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "SECRET",
+                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "f5c9b00c1181ca9502dcbae33129a47dc977729a82b9bacce8668eb473763bce": {
+        "f2e80fa6e3c472e2ad232d0bd3bc4382e96484c63720f253b4ff05a6b6a97f43": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "caveat": {
+                        "suggestions": [
+                            {
+                                "categoryId": "caveat",
+                                "conceptId": "NF",
+                                "description": "Noforn",
+                                "group": "Caveat",
+                                "kind": "concept",
+                                "label": "NOFORN",
+                                "name": "Noforn",
+                                "order": 0,
+                                "selected": false,
+                                "views": { "default": "NOFORN" }
+                            },
+                            {
+                                "categoryId": "caveat",
+                                "conceptId": "OC",
+                                "description": "Orcon",
+                                "group": "Caveat",
+                                "kind": "concept",
+                                "label": "ORCON",
+                                "name": "Orcon",
+                                "order": 1,
+                                "selected": false,
+                                "views": { "default": "ORCON" }
+                            }
+                        ],
+                        "warnings": []
+                    }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f98dd6c6f09128f548c6d9a4a1ab8cdf1749a36a5a461433793da60bd083a9f1": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2466,10 +2596,35 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "4a83894cacd0f528e536f0c2961f88a899fdd55e6f4563b959517970e1a1ba4c",
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "fff26cf66ed66b1c6494a8cf0d42a30c13e8316a06b828daff7d3cf496413887": {
+            "body": {
+                "id": "composer-contract",
+                "scheme": {
+                    "id": "composer-contract",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "composer-contract",
+                        "roles": ["primary"],
+                        "selector": "composer-contract",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         }
     }

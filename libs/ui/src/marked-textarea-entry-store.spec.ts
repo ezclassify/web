@@ -360,7 +360,7 @@ describe('MarkedTextArea two-way entry bindings', () => {
             const result = Reflect.apply(render, source, args);
             if (
                 holding &&
-                args[1] === source.getSchemeMeta().defaultPartRenderFormat &&
+                args[1] === source.getSchemeMeta().defaultPartOutputFormat &&
                 args[0].some((fact) => fact.conceptId === 'STUDENTS')
             )
                 return new Promise((resolve) => {
@@ -741,7 +741,7 @@ describe('MarkedTextArea two-way entry bindings', () => {
                 if (
                     holding &&
                     args[1] ===
-                        source.getSchemeMeta().defaultPartRenderFormat &&
+                        source.getSchemeMeta().defaultPartOutputFormat &&
                     args[0].some((fact) => fact.conceptId === 'STUDENTS')
                 )
                     return new Promise((resolve) => {
@@ -827,7 +827,7 @@ describe('MarkedTextArea two-way entry bindings', () => {
             ...args: Parameters<typeof render>
         ) => {
             if (
-                args[1] === source.getSchemeMeta().defaultPartRenderFormat &&
+                args[1] === source.getSchemeMeta().defaultPartOutputFormat &&
                 args[0].some((fact) => fact.conceptId === 'STUDENTS')
             )
                 return new Promise((_resolve, fail) => {
@@ -948,8 +948,8 @@ describe('MarkedTextArea two-way entry bindings', () => {
                 vi.spyOn(engine, 'scan').mockImplementation(async (...args) => {
                     const result = await scan(...args);
                     for (const mark of result.results) {
-                        if (mark.inner === 'SA' && mark.result.recognition)
-                            mark.result.recognition.status = 'partial';
+                        if (mark.inner === 'SA' && mark.validation.recognition)
+                            mark.validation.recognition.status = 'partial';
                     }
                     return result;
                 });
@@ -1116,12 +1116,12 @@ describe('MarkedTextArea parts of a whole over an asynchronous engine', () => {
         await render(root, (method, args) => {
             const [input, options] = args as [
                 unknown,
-                { context?: unknown } | undefined,
+                { role?: string } | undefined,
             ];
             if (
                 method !== 'process' ||
                 !Array.isArray(input) ||
-                !options?.context ||
+                options?.role !== 'part' ||
                 !input.some(
                     (assertion: { conceptId?: string }) =>
                         assertion.conceptId === 'DISTRICT_COORDINATORS',

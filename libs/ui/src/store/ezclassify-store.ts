@@ -17,17 +17,19 @@
  * implementations to keep their observable behavior identical.
  */
 
+import type { MarkingPlacement } from '../scheme-parts';
 import type {
     Assertion,
+    MarkingInput,
     Change,
     Fix,
     ProcessResult,
     ConceptColor,
     ValidationError,
-    ProcessingContext,
     RenderAssessment,
     RenderResultsByFormat,
     Suggestion,
+    ConceptSuggestion,
 } from '@ezclassify/types';
 import {
     BaseEzClassifyStore,
@@ -103,7 +105,8 @@ export interface EzClassifyStoreEngine {
              * ones its views hold (see {@link EzClassifyStore.requestOutput}).
              */
             outputs?: string[];
-            context?: ProcessingContext;
+            role?: MarkingPlacement['role'];
+            document?: MarkingPlacement['document'];
             signal?: AbortSignal;
         },
     ): EzClassifyStoreProcessResult | Promise<EzClassifyStoreProcessResult>;
@@ -113,41 +116,27 @@ export interface EzClassifyStoreEngine {
      */
     render?(assertions: Assertion[], format?: string): unknown;
     /**
-     * Aggregate (roll up) multiple marking strings into a combined marking.
-     * Each category's rollup operator (max, union, intersect, …) is applied per
-     * scheme.
-     *
-     * Retained on the contract for engines/consumers that still hold rendered
-     * strings, but the store itself never calls it: rollup runs through
-     * {@link aggregateAssertions} over structured assertion sets so authored
-     * alternate-scope categories and capture values survive. Re-parsing
-     * rendered strings drops both silently; that is the render-as-transport bug
-     * class this store is built to avoid.
+     * Roll up markings supplied as text. The store uses
+     * {@link aggregateAssertions} for its own rollups because one rendering can
+     * omit facts in other scopes.
      */
     aggregate(
-        inputs: string[],
+        markings: string[],
         options?: { inputFormat?: string; outputFormat?: string },
     ): EzClassifyStoreAggregateResult | Promise<EzClassifyStoreAggregateResult>;
     /**
-     * Aggregate already-parsed assertion sets: the assertion-side sibling of
-     * {@link aggregate}, and the only rollup path the store uses. The rollup
-     * math runs over each contributor's true structured form
-     * (`entry.state.assertions`) instead of round-tripping through the scheme's
-     * parser, so alternate-scope categories and capture-value free text are
-     * preserved.
-     *
-     * **Required.** An engine without it cannot back a store: the store refuses
-     * to construct rather than fall back to the lossy {@link aggregate} path.
+     * Roll up each contributor's assertions, including captured values and
+     * facts outside the displayed scope. Every store adapter must support
+     * this.
      */
     aggregateAssertions(
         assertionSets: Assertion[][],
         options?: {
             outputFormat?: string;
-            /**
-             * The whole the contributors are parts of. A contributor that
-             * writes a word for its whole's values takes them from here.
-             */
-            context?: ProcessingContext;
+            /** Whether the contributors are whole markings or parts. */
+            role?: MarkingPlacement['role'];
+            /** The containing whole when the contributors are parts. */
+            document?: { whole?: MarkingInput };
             /** Cancellation of a superseded contributor read. */
             signal?: AbortSignal;
         },
@@ -169,7 +158,7 @@ export interface EzClassifyStoreEngine {
         input: string | Assertion[],
         options?: {
             outputFormat?: string;
-            surface?: string;
+            scope?: string;
             assertions?: Assertion[];
             signal?: AbortSignal;
         },
@@ -191,7 +180,7 @@ export interface EzClassifyStoreEngine {
         categoryIds: string[],
         options?: {
             outputFormat?: string;
-            surface?: string;
+            scope?: string;
             signal?: AbortSignal;
         },
     ):
@@ -236,14 +225,14 @@ export interface EzClassifyStoreSchemeMeta {
      * own. A scheme that writes each role in a view of its own would otherwise
      * write a marking in whatever role its text happens to read as.
      */
-    defaultRenderFormat?: string;
+    defaultOutputFormat?: string;
     /**
      * The format a part of a marking is written in. A marking registered
      * through `setPartOf` is on the part surface, not the whole surface the
      * store's own format names, so it publishes in this one. Absent means the
      * scheme writes one surface and the store's format covers it.
      */
-    defaultPartRenderFormat?: string;
+    defaultPartOutputFormat?: string;
     /**
      * The outputs the scheme declares, each by the id a publish names it with
      * and its result keys it by in `renders`.
@@ -279,13 +268,15 @@ export interface FacetState {
      * - `null`: the store's engine does not implement `suggest`; the facet picker
      *   should fall back to showing all concepts.
      * - `[]` (empty array): the engine ran and returned no suggestions for this
-     *   category (e.g. all concepts are gated by a sibling selection); the
+     *   category (e.g. a sibling selection conflicts with all of them); the
      *   picker should show only already-selected concepts so the user can
      *   deselect them.
      * - Non-empty array; the set of concepts the engine considers addable or
-     *   already selected.
+     *   already selected. An option that would bring a requirement is still
+     *   addable; its `requires` entries say what it would also need, for the
+     *   picker to show as a note.
      */
-    allowableOptions: Suggestion[] | null;
+    allowableOptions: ConceptSuggestion[] | null;
     /** The assertions the user has already selected for this category. */
     selectedAssertions: Assertion[];
 }
@@ -304,7 +295,7 @@ export interface EzClassifyStoreProcessResult {
     errors: ValidationError[];
     /** What the engine changed on its own while processing. */
     appliedFixes?: Change[];
-    /** The ways to make the result valid, each a whole marking. */
+    /** Whole markings that clear the errors they name and add none. */
     proposedFixes?: Fix[];
     /** Portable scheme-derived default; host/component overrides are not stored. */
     displayColor?: ConceptColor;

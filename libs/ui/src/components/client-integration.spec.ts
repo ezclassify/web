@@ -133,7 +133,7 @@ describe('Client integration: component lifecycle', () => {
         }
     });
 
-    it('scoped component processes an edit on its bound surface', async () => {
+    it('scoped component processes an edit in its bound scope', async () => {
         const engine = createAsyncMockEngine({ delay: 5 });
         const ac = new TagInput();
         const c = document.createElement('div');
@@ -153,7 +153,7 @@ describe('Client integration: component lifecycle', () => {
         const lastProcess = engine._calls
             .filter((call) => call.method === 'process')
             .at(-1);
-        expect(lastProcess?.args[1]).toMatchObject({ surface: 'test-scope' });
+        expect(lastProcess?.args[1]).toMatchObject({ scope: 'test-scope' });
 
         expect(ac.getAssertions().some((a) => a.conceptId === 'A')).toBe(true);
     });

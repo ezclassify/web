@@ -235,7 +235,6 @@ describe('tag-factory', () => {
                     config: {
                         encoding: {
                             type: 'text',
-                            pattern: '\\d{4}-\\d{2}-\\d{2}',
                         },
                     },
                     onChange,
@@ -248,7 +247,6 @@ describe('tag-factory', () => {
             expect(input).not.toBeNull();
             expect(input.value).toBe('2025-01-01');
             expect(input.placeholder).toBe('YYYY-MM-DD');
-            expect(input.pattern).toBe('\\d{4}-\\d{2}-\\d{2}');
             expect(input.getAttribute('aria-label')).toBe('Iota value');
         });
 

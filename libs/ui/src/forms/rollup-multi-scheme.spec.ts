@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { CoverageReport, ProcessResult } from '@ezclassify/types';
+import type { CheckCoverageResult, ProcessResult } from '@ezclassify/types';
 import { updateRollup, type RollupEventDetail } from './rollup';
 import type { BucketAggregate, BucketScheme, FormsContext } from './types';
 import { bucketKey, bucketParts, type BucketKey } from '../store/store-shared';
@@ -38,7 +38,7 @@ function engineFor(bucket: BucketKey) {
                 }) as unknown as ProcessResult,
         ),
         checkCoverage: vi.fn(
-            (_children: string[], _parent: string) =>
+            (_whole: string, _parts: string[]) =>
                 ({
                     covered: true,
                     missing: [],
@@ -46,7 +46,7 @@ function engineFor(bucket: BucketKey) {
                     excess: [],
                     excessLabels: [],
                     rendered: '',
-                }) as unknown as CoverageReport,
+                }) as unknown as CheckCoverageResult,
         ),
     };
 }
@@ -78,8 +78,7 @@ function createCtx(
             adapter: engine,
             process: (input, options) => engine.process(input, options),
             validate: (input) => engine.process(input) as never,
-            checkCoverage: (children, parent) =>
-                engine.checkCoverage(children, parent),
+            checkCoverage: (whole, parts) => engine.checkCoverage(whole, parts),
             getSchemeMeta: () =>
                 ({ id: 's', version: '1', name: 's' }) as never,
         };
@@ -331,10 +330,9 @@ describe('forms/rollup: a whole and its parts read in one bucket', () => {
 
         const capco = ctx.engines.get(CAPCO)!;
         const cui = ctx.engines.get(CUI)!;
-        expect(capco.checkCoverage).toHaveBeenCalledWith(
-            ['CONFIDENTIAL'],
-            'SECRET',
-        );
+        expect(capco.checkCoverage).toHaveBeenCalledWith('SECRET', [
+            'CONFIDENTIAL',
+        ]);
         expect(capco.process).not.toHaveBeenCalledWith(
             'CUI',
             expect.anything(),

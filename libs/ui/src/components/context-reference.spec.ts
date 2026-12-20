@@ -109,15 +109,22 @@ function remoteCtx(opts: {
                 label: 'Category 1',
                 items: [
                     {
-                        id: 'r1',
+                        rule: {
+                            ruleId: 'r1',
+                            ruleDigest: 'digest',
+                            artifact: {
+                                kind: 'guide',
+                                id: 'test-guide',
+                                version: '1.0.0',
+                            },
+                        },
                         name: 'Remote Rule',
                         outcomeText: 'apply X',
                         isComputed: false,
                         matcherLabels: [],
                         dependsOn: [],
-                        dependsOnNames: [],
+
                         overrides: [],
-                        overrideNames: [],
                     },
                 ],
             },

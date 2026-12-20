@@ -2,16 +2,7 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "175154f40ca7cd2832f7a20171e3da10bc1c67f5428ceb24f356901b1649c352": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "3341a13344e1f9d605bf4a6742f20a4bae6b84a819b79d984ccfcdd4ddf5cf8c": {
+        "08dbcfddec7f60653a600669f32ad7f61eb1168208a41f850a3b53cc295cd026": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -58,8 +49,8 @@
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
+                        "scope": "marking",
                         "status": "complete",
-                        "surface": "marking",
                         "unmatched": []
                     },
                     "rendered": "SECRET//SI",
@@ -69,311 +60,45 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "3905aa42a79607b6237b7d18971ed7636a1ac1f1e3e57894a7c46e964fae0712": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contextual",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contextual",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "control",
-                            "conceptId": "SI",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["S"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "category": "control",
-                            "concepts": ["SI"],
-                            "operation": "union",
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET//SI",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
+        "2b122c2efe0cf620b911aecbe2944c4d05fd664e1a1e79d8972dbc40089a7528": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "45f31ec70bfc1df61f5d9b59476b951c055033cb35d14942c60c34b7707e5f6a": {
-            "body": {
-                "id": "composer-contextual",
-                "scheme": {
-                    "id": "composer-contextual",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "composer-contextual",
-                        "roles": ["primary"],
-                        "selector": "composer-contextual",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "57edf5fee519f60b0c3bfd397b9949231e4b588870a4586d5c7fa591954dcb41": {
+        "2cd66a919a022db05341d98ce9ae8e5859fd218b0c4c61bac232eca9ad6d4628": {
             "body": [
                 {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "control",
-                    "label": "Control",
-                    "position": 2,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
+                    "categoryOrder": ["level", "control"],
+                    "categorySeparators": { "control": "/", "level": "/" },
+                    "categoryViews": {
+                        "control": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "control": "//" },
+                    "surface": "marking"
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "667d6db9624143827ff8d7ab5e7ab350b31d80fca86d3b2f44ec44232fb442bd": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "66f3a90c37a0c602390a8d8c1f5246db85de3b7a7d889c089ef01670719ffd4d": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "description": "Composer Contextual test fixture.",
-                "hasParts": false,
-                "hasWholeCategoryRequirements": false,
-                "id": "composer-contextual",
-                "name": "Composer Contextual",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "7a2239dc68ede7926f57db8951e284a2353aea36acc6dd2e088e809c660977c9": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contextual",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contextual",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "",
-                            "group": "Level",
-                            "label": "SECRET",
-                            "name": "SECRET",
-                            "order": 2,
-                            "selected": true,
-                            "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "control",
-                            "conceptId": "SI",
-                            "description": "",
-                            "group": "Control",
-                            "label": "SI",
-                            "name": "SI",
-                            "order": 1,
-                            "selected": true,
-                            "views": { "default": "SI" }
-                        },
-                        {
-                            "categoryId": "control",
-                            "conceptId": "SIG",
-                            "description": "",
-                            "group": "Control",
-                            "label": "SI-G",
-                            "name": "SI-G",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "SI-G" }
-                        },
-                        {
-                            "categoryId": "control",
-                            "conceptId": "TK",
-                            "description": "",
-                            "group": "Control",
-                            "label": "TK",
-                            "name": "TK",
-                            "order": 3,
-                            "selected": false,
-                            "views": { "default": "TK" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7d86e187632c172d9afcfdda793f64d424bc1c195adabdfbcb3328db7f483fe0": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contextual",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contextual",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "control",
-                            "conceptId": "SI",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" },
-                            { "categoryId": "control", "conceptId": "SI" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET//SI",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "U",
-                                    "description": "",
-                                    "group": "Level",
-                                    "label": "UNCLASSIFIED",
-                                    "name": "UNCLASSIFIED",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "UNCLASSIFIED" }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "S",
-                                    "description": "",
-                                    "group": "Level",
-                                    "label": "SECRET",
-                                    "name": "SECRET",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "SECRET" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "9b8f0b97418e7adce8ded7e7d47acb2ced1f8be6bf6c68359c4e35cc8158c7f3": {
+        "30a853e51cc95474a77fd0cd2e280810c22d66f98f7a8f478edfa8fa4f114334": {
             "body": [
                 {
                     "aliases": [],
@@ -427,20 +152,395 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "b03b51bd6ba0484374b99df3b40307cbd596d7de5eebafad3c6caef244d11317": {
+        "4c31795c6a175b2c46695f1eca993e2b0173d8cde3a686bb042a914a11fe316c": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "58808c220f73c6db6e1aa1eb45e14aaef41ab0c3c38a36fa0ebeb5869fc144c0": {
             "body": {
-                "contextId": "sbx-8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b"
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contextual",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contextual",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SECRET",
+                            "name": "SECRET",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "SECRET" }
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SI",
+                            "description": "",
+                            "group": "Control",
+                            "kind": "concept",
+                            "label": "SI",
+                            "name": "SI",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "SI" }
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SIG",
+                            "description": "",
+                            "group": "Control",
+                            "kind": "concept",
+                            "label": "SI-G",
+                            "name": "SI-G",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "SI-G" }
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "TK",
+                            "description": "",
+                            "group": "Control",
+                            "kind": "concept",
+                            "label": "TK",
+                            "name": "TK",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "TK" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5896e82c1bc14d724e10a7023a68f91b8bd0f98e69e4e211c5bbc1b6cb9fd067": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultWholeOutputFormat": "default",
+                "description": "Composer Contextual test fixture.",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "composer-contextual",
+                "name": "Composer Contextual",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "7bab269ab8381b72ca3de2eac7824f454591a532ce2fcc7c1f58c798467aeb36": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "control",
+                    "label": "Control",
+                    "position": 2,
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "99589898c8dad443991ff02ff851fe1fc0ec2fe81567efb1a964bcebe3a188fc": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contextual",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contextual",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "UNCLASSIFIED",
+                            "name": "UNCLASSIFIED",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "UNCLASSIFIED" }
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SECRET",
+                            "name": "SECRET",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "SECRET" }
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SI",
+                            "description": "",
+                            "group": "Control",
+                            "kind": "concept",
+                            "label": "SI",
+                            "name": "SI",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "SI" }
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "TK",
+                            "description": "",
+                            "group": "Control",
+                            "kind": "concept",
+                            "label": "TK",
+                            "name": "TK",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "TK" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a3d6e1f6ac1ab57986db3a3a02c9c276209baad98eda7c5158d8c59764f648f3": {
+            "body": {
+                "id": "composer-contextual",
+                "scheme": {
+                    "id": "composer-contextual",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "composer-contextual",
+                        "roles": ["primary"],
+                        "selector": "composer-contextual",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "b524dae12c7376b967733b153e42b29a6931a1a341fb6cf950a1824f6915a7d1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contextual",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contextual",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SI",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SI"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECRET//SI",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d5992fde99619c1c6e529bdbd5f3024212e4ada3bca70cf5071402f77ce9a108": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contextual",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contextual",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SI",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" },
+                            { "categoryId": "control", "conceptId": "SI" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SECRET//SI",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "U",
+                                    "description": "",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "UNCLASSIFIED",
+                                    "name": "UNCLASSIFIED",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "UNCLASSIFIED" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "S",
+                                    "description": "",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "SECRET",
+                                    "name": "SECRET",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "SECRET" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f0519fa97d0dd77b09112db77cd0e44a6a527efe292f67ba1f3ff05ae915abf3": {
+            "body": {
+                "contextId": "sbx-aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070"
             },
             "method": "PUT",
             "statusCode": 200
         },
-        "c1c13a7110ad6170a3bee9130c31e15bf8e6efa290d872a8237d4f8cbf5a7e31": {
+        "f45bfc9aedb7977c2be3000ac1d6481a893a2472b805dc04e91df261903a0b9b": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -491,101 +591,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d3568f2040be46898d5304b53e3c7fa7bfedc879815d15903171e715c94c1e65": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "control"],
-                    "categorySeparators": { "control": "/", "level": "/" },
-                    "categoryViews": {
-                        "control": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "control": "//" },
-                    "surface": "marking"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "dc5626d615c1d6fd08f07c4e375a3b3a4ac18b87bd8c2ab0bd20ace98cd25e00": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contextual",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contextual",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "",
-                            "group": "Level",
-                            "label": "UNCLASSIFIED",
-                            "name": "UNCLASSIFIED",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "UNCLASSIFIED" }
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "",
-                            "group": "Level",
-                            "label": "SECRET",
-                            "name": "SECRET",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "control",
-                            "conceptId": "SI",
-                            "description": "",
-                            "group": "Control",
-                            "label": "SI",
-                            "name": "SI",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "SI" }
-                        },
-                        {
-                            "categoryId": "control",
-                            "conceptId": "TK",
-                            "description": "",
-                            "group": "Control",
-                            "label": "TK",
-                            "name": "TK",
-                            "order": 3,
-                            "selected": false,
-                            "views": { "default": "TK" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8085298903d62116c485830f04f92317b01f7d9e5041a6d9328d649cf082b24b",
+                "x-ezclassify-resolved-composition": "aeea7e1bdd4c3d0aaf36ac1676ef47e4bb2bc3db7a2da0155780fb1108400070",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

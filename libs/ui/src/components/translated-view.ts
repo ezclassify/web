@@ -260,7 +260,9 @@ export class TranslatedView implements ComponentInstance {
         try {
             const envelope = await this.context.translate({
                 crosswalkId: this.crosswalkId,
-                marking,
+                ...(typeof marking === 'string'
+                    ? { marking }
+                    : { assertions: marking }),
             });
             if (seq !== this.readSeq || this.destroyed) return;
             if (typeof marking === 'string') {
@@ -436,7 +438,7 @@ export class TranslatedView implements ComponentInstance {
     private addErrors(errors: readonly ValidationError[]): void {
         for (const error of errors) {
             const item = document.createElement('li');
-            item.dataset.error = error.constraintId;
+            item.dataset.error = error.kind;
             item.textContent = error.message;
             this.listEl.append(item);
         }

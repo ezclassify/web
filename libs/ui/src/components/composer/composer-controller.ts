@@ -44,12 +44,13 @@ import type {
     Assertion,
     Change,
     Fix,
-    FixConceptReference,
-    Suggestion,
+    AssertionReference,
+    ConceptSuggestion,
     ValidationError,
     Warning,
 } from '@ezclassify/types';
 import { SuggestionCatalog } from './suggestion-catalog';
+import { requirementHint } from '../choice-options';
 import { takenFromWhole } from '../../assertion-identity';
 import { t } from '../../i18n';
 import { fixAssertions, ruleErrorsFrom } from '../rule-errors';
@@ -86,6 +87,8 @@ export interface ComposerReading {
     readonly assertions: Assertion[];
     /** The marking as written; the draft's own text when the write was refused. */
     readonly rendered: string;
+    /** An additive draft's settled facts alone, to show beside unread text. */
+    readonly renderedFacts?: string;
     /**
      * Why the engine could not write this marking, when it could not. A refused
      * write is the engine's marker, which never reaches the draft or the
@@ -121,9 +124,7 @@ function spellingFix(reading: ComposerReading): Fix | undefined {
         return;
     const [fix] = reading.proposedFixes;
     if (fix.removes.length || !fix.adds.length || !fix.rendered) return;
-    const unmatched = reading.errors.find(
-        (e) => e.constraintId === '_unmatched_token',
-    );
+    const unmatched = reading.errors.find((e) => e.kind === 'unmatched-token');
     if (!unmatched) return;
     // A verified split has no single-word hint. The engine proves the
     // complete replacement, and the field rechecks it before changing text.
@@ -131,7 +132,8 @@ function spellingFix(reading: ComposerReading): Fix | undefined {
     if (!hint) return fix.adds.length > 1 ? fix : undefined;
     return fix.adds.length === 1 &&
         hint.length === 1 &&
-        hint[0] === fix.adds[0].conceptId
+        hint[0].categoryId === fix.adds[0].categoryId &&
+        hint[0].conceptId === fix.adds[0].conceptId
         ? fix
         : undefined;
 }
@@ -188,12 +190,15 @@ export interface ComposerPort {
      * offer a category only once something in the draft calls for it (the
      * countries a REL TO list takes, say).
      */
-    suggestions(live?: readonly Assertion[]): Promise<Suggestion[]>;
+    suggestions(live?: readonly Assertion[]): Promise<ConceptSuggestion[]>;
     /**
-     * Suggestions for `query` that the scheme's rules gate right now, with what
-     * each one needs first. Optional; without it no row is shown as gated.
+     * Suggestions for `query` that a conflict with the marking rules out right
+     * now. Optional; without it no row is shown as gated.
      */
-    gated?(query: string, live: readonly Assertion[]): Promise<Suggestion[]>;
+    gated?(
+        query: string,
+        live: readonly Assertion[],
+    ): Promise<ConceptSuggestion[]>;
     /** The value the field currently stores. */
     committed(): ComposerCommitted;
     /**
@@ -226,23 +231,23 @@ export interface ComposerPort {
     /** Extra spellings a user may type for a concept (scheme aliases). */
     aliases?(conceptId: string): readonly string[];
     /** Add a concept as the user's own choice (single-choice replaces). */
-    add(
-        assertions: readonly Assertion[],
-        ref: FixConceptReference,
-    ): Assertion[];
+    add(assertions: readonly Assertion[], ref: AssertionReference): Assertion[];
     /** Remove a concept and whatever the scheme says goes with it. */
     remove(
         assertions: readonly Assertion[],
-        ref: FixConceptReference,
+        ref: AssertionReference,
     ): Assertion[];
-    /** A short name for a concept id, for gated-row reasons and change marks. */
+    /**
+     * A short name for a concept id, for change marks and for what an option
+     * would also need when the engine does not spell it.
+     */
     conceptName?(conceptId: string): string;
     /**
      * A row for an assertion the catalog does not offer (a concept the engine
      * filled in from a category the surface does not suggest), so every fact in
      * the result shows as a checked row.
      */
-    suggestionFor?(assertion: Assertion): Suggestion | undefined;
+    suggestionFor?(assertion: Assertion): ConceptSuggestion | undefined;
 }
 
 /** Whether the draft is the whole marking or an addition to a base set. */
@@ -259,7 +264,7 @@ export type ComposerRow =
     | {
           readonly kind: 'concept';
           readonly id: string;
-          readonly suggestion: Suggestion;
+          readonly suggestion: ConceptSuggestion;
           readonly ranked?: RankedSuggestion;
           /** In the marking the result row shows (aria-selected). */
           readonly checked: boolean;
@@ -267,14 +272,21 @@ export type ComposerRow =
           readonly action: ComposerRowAction;
           /** For a replace, the label of the concept it replaces. */
           readonly replaces?: string;
+          /** A conflict with the marking rules it out; not selectable. */
           readonly gated: boolean;
           readonly gatedReason?: string;
+          /**
+           * What choosing it would also need, in the engine's words. The row
+           * stays selectable; once chosen, what is missing is a validation
+           * error with its fix.
+           */
+          readonly hint?: string;
       }
     | {
           readonly kind: 'correction';
           readonly id: string;
           readonly fragment: ComposerFragment;
-          readonly suggestion: Suggestion;
+          readonly suggestion: ConceptSuggestion;
       }
     | {
           readonly kind: 'fix';
@@ -623,7 +635,7 @@ export class ComposerController {
     private resets = 0;
     private pendingRead: Promise<void> | null = null;
     /** Every row the list can offer: the base catalog, then `contextual`. */
-    private catalog: Suggestion[] = [];
+    private catalog: ConceptSuggestion[] = [];
     private readonly suggestionCatalog = new SuggestionCatalog(
         (live) => this.port.suggestions(live),
         () => {
@@ -642,8 +654,8 @@ export class ComposerController {
      * Rows this open has listed beyond the catalog (a concept only the draft
      * held). A removed one stays listed, unchecked, so it can be added back.
      */
-    private listed = new Map<string, Suggestion>();
-    private gatedByKey = new Map<string, Suggestion>();
+    private listed = new Map<string, ConceptSuggestion>();
+    private gatedByKey = new Map<string, ConceptSuggestion>();
     private gatedSeq = 0;
     private activeIndex = -1;
     /** The user moved the active row; arming must not override it. */
@@ -693,7 +705,7 @@ export class ComposerController {
         return this.snapshotCache;
     }
 
-    private emit(active?: Suggestion, spellingEdit = false): void {
+    private emit(active?: ConceptSuggestion, spellingEdit = false): void {
         this.snapshotCache = null;
         let snap = this.snapshot();
         if (active) {
@@ -997,7 +1009,7 @@ export class ComposerController {
     }
 
     /** Remove a chosen fact from the draft, carrying every unread fragment. */
-    async remove(ref: FixConceptReference): Promise<void> {
+    async remove(ref: AssertionReference): Promise<void> {
         await this.settle();
         const seq = this.beginAction();
         const reading =
@@ -1202,7 +1214,7 @@ export class ComposerController {
             .call(this.port, query, live)
             .then((rows) => {
                 if (seq !== this.gatedSeq) return;
-                const next = new Map<string, Suggestion>();
+                const next = new Map<string, ConceptSuggestion>();
                 for (const row of rows)
                     if (row.gated) next.set(keyOf(row), row);
                 this.gatedByKey = next;
@@ -1214,7 +1226,7 @@ export class ComposerController {
 
     // --- Rows --------------------------------------------------------------
 
-    private aliasesOf = (s: Suggestion): readonly string[] =>
+    private aliasesOf = (s: ConceptSuggestion): readonly string[] =>
         this.port.aliases?.(s.conceptId) ?? [];
 
     private currentToken(completing = false): CaretToken {
@@ -1240,7 +1252,7 @@ export class ComposerController {
     }
 
     private conceptRow(
-        suggestion: Suggestion,
+        suggestion: ConceptSuggestion,
         lookup: RowLookup,
         ranked?: RankedSuggestion,
     ): ComposerRow {
@@ -1270,6 +1282,9 @@ export class ComposerController {
         }
         const gatedRow = this.gatedByKey.get(key);
         const gated = !!(gatedRow ?? suggestion.gated);
+        const hint = checked
+            ? undefined
+            : requirementHint(gatedRow ?? suggestion);
         return {
             kind: 'concept',
             id: `c-${idPart(suggestion.categoryId)}-${idPart(suggestion.conceptId)}`,
@@ -1280,23 +1295,9 @@ export class ComposerController {
             action,
             replaces,
             gated,
-            gatedReason: gated
-                ? this.gatedReason(gatedRow ?? suggestion)
-                : undefined,
+            gatedReason: gated ? t('composer.unavailable') : undefined,
+            hint,
         };
-    }
-
-    private gatedReason(s: Suggestion): string {
-        const requires = s.requires ?? [];
-        if (requires.length === 0) return t('composer.unavailable');
-        const names = requires.map(
-            (id, i) =>
-                s.requiresDisplay?.[i] ?? this.port.conceptName?.(id) ?? id,
-        );
-        return t('composer.addFirst').replace(
-            '{names}',
-            names.join(t('composer.namesSeparator')),
-        );
     }
 
     /** Corrections and rule fixes, offered first while anything is wrong. */
@@ -1370,7 +1371,7 @@ export class ComposerController {
     } {
         const lookup = this.rowLookup();
         const categories = this.browseCategories(lookup.categories);
-        const inScope = (s: Suggestion) =>
+        const inScope = (s: ConceptSuggestion) =>
             !this.scope || s.categoryId === this.scope;
         const offered = this.correctionRows(token);
         const groups: ComposerGroup[] = [];
@@ -1568,7 +1569,7 @@ export class ComposerController {
         extra: ComposerRow[];
         gated: ComposerRow[];
     } {
-        const inScope = (s: Suggestion) =>
+        const inScope = (s: ConceptSuggestion) =>
             !this.scope || s.categoryId === this.scope;
         const ranked = rankSuggestions(
             query,
@@ -1626,7 +1627,7 @@ export class ComposerController {
     }
 
     /** Facts in the result that the catalog has no row for. */
-    private uncatalogued(): Suggestion[] {
+    private uncatalogued(): ConceptSuggestion[] {
         const reading = this.reading;
         if (!reading || !this.port.suggestionFor) return [];
         const known = new Set(this.catalog.map(keyOf));
@@ -1990,7 +1991,7 @@ export class ComposerController {
     private async applyFix(
         row: Extract<ComposerRow, { kind: 'fix' }>,
     ): Promise<boolean> {
-        const assertions = fixAssertions(row.fix, this.liveAssertions());
+        const assertions = fixAssertions(row.fix);
         const seq = this.beginAction();
         if (this.shape === 'additive') {
             // The fix stands for the whole value: it becomes the chips.

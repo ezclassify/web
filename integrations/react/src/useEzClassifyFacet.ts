@@ -4,14 +4,14 @@ import {
     selectedConceptIds,
     type EzClassifyFacetSelectionInput,
 } from '@ezclassify/ui';
-import type { Suggestion, ValidationError } from '@ezclassify/types';
+import type { ConceptSuggestion, ValidationError } from '@ezclassify/types';
 import { useEzClassifyStore } from './useEzClassify';
 
 export interface UseEzClassifyFacetReturn {
     /** Values for a controlled single- or multi-select. */
     value: string[];
     /** Governed options in the shape most React select libraries consume. */
-    options: Suggestion[];
+    options: ConceptSuggestion[];
     /** Controlled-component change callback. */
     setValue: (next: readonly EzClassifyFacetSelectionInput[]) => void;
     rendered: string;
@@ -100,4 +100,4 @@ export function useEzClassifyFacet(
  * make `options` a new reference on every pass and defeat memoization in the
  * select component downstream.
  */
-const EMPTY_OPTIONS = Object.freeze([]) as unknown as Suggestion[];
+const EMPTY_OPTIONS = Object.freeze([]) as unknown as ConceptSuggestion[];

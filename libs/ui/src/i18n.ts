@@ -168,6 +168,7 @@ export const defaultLocale = {
     'flow.chosenAdvance': 'Selected {choice}. Step {n}: {label}',
     'flow.choiceFailed': 'That choice could not be made. Try again.',
     'flow.missing': 'Missing:',
+    'finding.goTo': 'Go to {name}',
     'flow.notSet': 'not set',
     'flow.dotChosen': 'chosen',
     'flow.dotNeedsAnswer': 'needs an answer',
@@ -339,9 +340,12 @@ export const defaultLocale = {
     'composer.corrections': 'Corrections',
     'composer.brokenRule': '1 rule broken',
     'composer.brokenRules': '{count} rules broken',
-    'composer.notYetAvailable': 'Not yet available',
-    'composer.addFirst': 'Add {names} first',
     'composer.unavailable': 'Not available with the current marking',
+    /**
+     * A note on an option that stays selectable but would bring a requirement:
+     * {names} are the engine's own words for what it would also need.
+     */
+    'choice.requiresHint': 'Also needs {names}',
     'composer.matched': 'matched {text}',
     'composer.action.remove': 'removes it',
     'composer.action.replace': 'replaces {label}',
@@ -351,8 +355,8 @@ export const defaultLocale = {
     'composer.readAs': '{from} reads as {to}',
     /** Between two "reads as" notes on the result row. */
     'composer.readAsSeparator': '; ',
-    /** Between the concepts an "Add {names} first" row names. */
-    'composer.namesSeparator': ' / ',
+    /** Between the concepts an "Also needs {names}" note names. */
+    'choice.namesSeparator': ' / ',
     /** Between the sentences of one announcement. */
     'a11y.sentenceSeparator': '. ',
     'composer.changeAdded': '+ {label}',

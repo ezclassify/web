@@ -279,6 +279,23 @@ describe('tooltip-manager', () => {
         const shown = () =>
             document.querySelector<HTMLElement>('.ez-tooltip')!.style;
 
+        it('keeps explanations inside the space reserved by the page for scrolling', () => {
+            const { style } = document.documentElement;
+            style.scrollPaddingBottom = '80px';
+            style.scrollPaddingTop = '10%';
+            try {
+                const { target } = field(box(300, 550, 700, 610));
+                showTooltip(target, 'Hi', root);
+                expect(shown().top).toBe('448px');
+                at(target, box(670, 24, 694, 48));
+                showTooltip(target, 'Hi', root);
+                expect(Number.parseFloat(shown().top)).toBeCloseTo(84.8);
+            } finally {
+                style.removeProperty('scroll-padding-bottom');
+                style.removeProperty('scroll-padding-top');
+            }
+        });
+
         it('opens above the box next to a target in its top half, its trailing edge lined up with the target', () => {
             const { field: f, target } = field(box(300, 300, 700, 700));
             showTooltip(target, 'Hi', root, { clearOf: f });

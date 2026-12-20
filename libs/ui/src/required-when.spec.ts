@@ -34,7 +34,11 @@ describe('conditional native requirement', () => {
     ])(
         'asks about %s with the parts its document holds',
         (_name, resolved, expected) => {
-            const process = vi.fn(() => ({ conditionResults: [false] }));
+            const process = vi.fn(() => ({
+                conditionResults: [
+                    { name: 'when-restricted', outcome: 'fails' },
+                ],
+            }));
             const field = document.createElement('textarea');
             field.setAttribute(REQUIRED_WHEN, 'when-restricted');
             const store = {
@@ -50,18 +54,26 @@ describe('conditional native requirement', () => {
                 { parts: () => resolved },
             );
             const options = (process.mock.calls[0] as unknown[])[1] as {
-                parts?: string[];
+                document?: { parts?: string[] };
             };
-            expect('parts' in options).toBe(expected !== undefined);
-            expect(options.parts).toEqual(expected);
+            expect('document' in options).toBe(expected !== undefined);
+            expect(options.document?.parts).toEqual(expected);
             stop();
         },
     );
     it('tracks the bound marking without changing the field value', () => {
         const process = vi
             .fn()
-            .mockReturnValueOnce({ conditionResults: [true] })
-            .mockReturnValue({ conditionResults: [false] });
+            .mockReturnValueOnce({
+                conditionResults: [
+                    { name: 'when-restricted', outcome: 'holds' },
+                ],
+            })
+            .mockReturnValue({
+                conditionResults: [
+                    { name: 'when-restricted', outcome: 'fails' },
+                ],
+            });
         const { field, update, stop, unsubscribe } = setup(process);
         expect(process).toHaveBeenCalledWith(
             EMPTY_EZCLASSIFY_STATE.assertions,
@@ -78,7 +90,11 @@ describe('conditional native requirement', () => {
     });
     it('preserves an unconditional native requirement', () => {
         const { field, stop } = setup(
-            vi.fn(() => ({ conditionResults: [false] })),
+            vi.fn(() => ({
+                conditionResults: [
+                    { name: 'when-restricted', outcome: 'fails' },
+                ],
+            })),
             true,
         );
         expect(field.required).toBe(true);
@@ -87,27 +103,41 @@ describe('conditional native requirement', () => {
     });
     it('blocks unresolved conditions', () => {
         const { field, stop } = setup(
-            vi.fn(() => ({ conditionResults: [null] })),
+            vi.fn(() => ({
+                conditionResults: [
+                    { name: 'when-restricted', outcome: 'unsettled' },
+                ],
+            })),
         );
         expect(field.validity.customError).toBe(true);
         stop();
         expect(field.checkValidity()).toBe(true);
     });
     it('ignores a stale reply and clears pending validity while disabled', async () => {
-        let finish!: (result: { conditionResults: boolean[] }) => void;
-        const slow = new Promise<{ conditionResults: boolean[] }>((resolve) => {
+        let finish!: (result: {
+            conditionResults: { name: string; outcome: string }[];
+        }) => void;
+        const slow = new Promise<{
+            conditionResults: { name: string; outcome: string }[];
+        }>((resolve) => {
             finish = resolve;
         });
         const process = vi
             .fn()
             .mockReturnValueOnce(slow)
-            .mockResolvedValue({ conditionResults: [false] });
+            .mockResolvedValue({
+                conditionResults: [
+                    { name: 'when-restricted', outcome: 'fails' },
+                ],
+            });
         const { field, update, stop } = setup(process);
         expect(field.checkValidity()).toBe(false);
         field.disabled = true;
         update();
         await Promise.resolve();
-        finish({ conditionResults: [true] });
+        finish({
+            conditionResults: [{ name: 'when-restricted', outcome: 'holds' }],
+        });
         await slow;
         field.disabled = false;
         expect(field.required).toBe(false);

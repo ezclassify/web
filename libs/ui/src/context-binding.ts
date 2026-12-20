@@ -767,9 +767,8 @@ export function contextStoreBuckets(
  * The view a Context gives for one of its non-primary schemes, never the
  * primary in its place. A local Context holds the composition and refuses a
  * selector it lacks, which is reported as `scheme-unresolved`. A remote Context
- * does not check: the view it returns sends the selector with each request and
- * the server answers one it lacks with `scheme_not_found`, so that refusal
- * arrives from the operation. {@link ContextSet.resolve} reads the Context's
+ * sends the selector with each request. If the server cannot resolve it, the
+ * operation returns `NOT_FOUND`. {@link ContextSet.resolve} reads the Context's
  * list first, so markup naming an unlisted selector is a host error either
  * way.
  */

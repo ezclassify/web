@@ -1,15 +1,6 @@
-/**
- * Findings that compare a whole with its parts.
- *
- * The engine names these by its own rule ids: what a whole fails to cover of a
- * part (`_part-coverage:`), what it carries beyond its parts (`_part-excess:`),
- * and a part that exceeds its whole (`_exceeds_whole`). They say how a marking
- * relates to the rest of its document, not whether the marking reads as one.
- */
-
-/** A finding, as far as telling its rule apart needs. */
+/** Errors that compare a whole with its parts. */
 interface RuleFinding {
-    constraintId: string;
+    kind: string;
 }
 
 /**
@@ -19,8 +10,8 @@ interface RuleFinding {
  */
 export function comparesWithParts(finding: RuleFinding): boolean {
     return (
-        finding.constraintId.startsWith('_part-coverage:') ||
-        finding.constraintId.startsWith('_part-excess:') ||
-        finding.constraintId === '_exceeds_whole'
+        finding.kind === 'part-coverage' ||
+        finding.kind === 'part-excess' ||
+        finding.kind === 'exceeds-whole'
     );
 }

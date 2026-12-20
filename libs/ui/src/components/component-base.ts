@@ -16,7 +16,8 @@ import type {
     Fix,
     ProcessResult,
     RenderAssessment,
-    Suggestion,
+    ConceptSuggestion,
+    ValidationError,
     Warning,
 } from '@ezclassify/types';
 import { buildTokenTree, type TokenTree } from '../token-tree/token-tree';
@@ -67,8 +68,8 @@ import { judgedAsHeld } from '../loaded-value';
 import { renderViewRefused } from '../render-refusal';
 import {
     coveredCategoriesOf,
-    suggestionSurfaces,
-    type SuggestionSurface,
+    suggestionTarget,
+    type SuggestionTarget,
 } from '../format-resolver';
 import {
     replacesStated,
@@ -440,7 +441,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             read: (marking) =>
                 this.callValidate(marking, {
                     outputFormat: this.formatId,
-                    context: this.getProcessingContext(),
+                    ...this.getMarkingPlacement(),
                 }),
             applyPreset: (presetId) =>
                 this.callApplyPreset(presetId, this.formatId),
@@ -606,23 +607,10 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         assertDescribesConcepts(this.engine, componentLabel);
     }
 
-    /**
-     * Fixes the engine has APPLIED while producing the field's current value,
-     * deduplicated by ruleId. Sourced from `ProcessResult.appliedFixes` (the
-     * engine's own record, which carries the rule identity and human message);
-     * proposed fixes never land here. Accumulates across reprocesses so the
-     * status mark keeps communicating state after a later no-fix reprocess;
-     * cleared when the field is emptied or its value is replaced (through
-     * setValue, a replacing composer commit, or an edit that drops something
-     * the field stated).
-     */
+    /** Keep each change once until the author clears or replaces the value. */
     private readonly _appliedFixes = new AppliedFixHistory();
 
-    /**
-     * Fixes the engine applied while producing the field's current value,
-     * deduplicated by rule. Empty when the value is exactly what the user built
-     * with no rule-driven changes.
-     */
+    /** Changes the engine applied while producing the field's current value. */
     getAppliedFixes(): readonly Change[] {
         return this._appliedFixes.values();
     }
@@ -840,6 +828,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                     source: 'user',
                 };
                 delete authored.sourceRule;
+                delete authored.sourceCode;
                 this.assertions = this.assertions.map((assertion) =>
                     assertion === existing ? authored : assertion,
                 );
@@ -913,7 +902,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             )
                 return;
             this.beginUserEdit();
-            this.reprocessEdit(this.fixedAssertions(fix, this.assertions));
+            this.reprocessEdit(this.fixedAssertions(fix));
         };
     }
 
@@ -970,7 +959,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         return Promise.resolve(
             this.callProcess(value, {
                 outputFormat: this.valueOutputFormat(),
-                context: this.getProcessingContext(),
+                ...this.getMarkingPlacement(),
             }),
         );
     }
@@ -1019,7 +1008,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             this.retryRead();
             return;
         }
-        if (!this.getProcessingContext()) return;
+        if (!this.getMarkingPlacement()) return;
         const userAssertions = statedAssertions(this.assertions);
         if (userAssertions.length === 0) return;
         this.judgeAgain(userAssertions);
@@ -1039,7 +1028,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             this.callProcess('', {
                 outputFormat: this.formatId,
                 assertions,
-                context: this.getProcessingContext(),
+                ...this.getMarkingPlacement(),
             });
         void Promise.resolve()
             .then(() =>
@@ -1121,7 +1110,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         const applyResult = (result: {
             assertions: Assertion[];
             rendered: string;
-            errors?: Array<{ constraintId: string; message: string }>;
+            errors?: ValidationError[];
             appliedFixes?: Change[];
             proposedFixes?: Fix[];
             warnings?: Warning[];
@@ -1142,6 +1131,8 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                         // An absent attribution is also part of the chosen provenance.
                         if (chosen.sourceRule === undefined)
                             delete settled.sourceRule;
+                        if (chosen.sourceCode === undefined)
+                            delete settled.sourceCode;
                         return settled;
                     }
                     // Canonical values can differ from the chosen input. The
@@ -1151,9 +1142,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                     // it would read as the part's own and be stated on the
                     // next pass.
                     if (takenFromWhole(a)) return a;
-                    // Defaults are certain origins. Marking them inferred would
-                    // make getSuggestions() hide their checked rows as if they
-                    // were engine-derived side effects.
+                    // Defaults stay checked. The author can confirm an inference.
                     return {
                         ...a,
                         confidence:
@@ -1202,7 +1191,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             this.callProcess('', {
                 outputFormat: this.valueOutputFormat(),
                 assertions,
-                context: this.getProcessingContext(),
+                ...this.getMarkingPlacement(),
             });
         const asked = [...siblings, ...userAssertions];
         let processResult: ProcessResult | Promise<ProcessResult>;
@@ -1266,7 +1255,9 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      * Disambiguate suggestions with duplicate labels in the same group by
      * appending (parent)
      */
-    protected disambiguateSuggestions(suggestions: Suggestion[]): Suggestion[] {
+    protected disambiguateSuggestions(
+        suggestions: ConceptSuggestion[],
+    ): ConceptSuggestion[] {
         // Find labels that appear more than once in the same group
         const groupLabels = new Map<string, Map<string, number>>();
         for (const s of suggestions) {
@@ -1277,7 +1268,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         }
 
         // For duplicates, clone and append parent info
-        const result: Suggestion[] = [];
+        const result: ConceptSuggestion[] = [];
         let conceptsById:
             Map<string, (typeof this.scheme.concepts)[number]> | undefined;
         for (const s of suggestions) {
@@ -1392,111 +1383,9 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     }
 
     /**
-     * Get suggestions from the engine. Filters out concepts that are already
-     * inferred in a given category; the user shouldn't see them as selectable
-     * since they were auto-added. Example: USA in owner_producer is inferred
-     * when TS is selected; showing it in the dropdown would let the user click
-     * it thinking they're adding it to REL TO.
-     *
-     * When the component is category-bound (options.categoryId, wired from
-     * `data-ezclassify-category`), the result is scoped to that category's
-     * suggestions. The engine's suggest API has no category option, so this is
-     * the chokepoint: without it, a bound field's dropdown offers concepts the
-     * facet binding will refuse anyway, so they are dead rows.
-     *
-     * `liveContext`, when supplied, overrides which assertions the engine
-     * treats as "currently present" for this call, REGARDLESS of whether a
-     * filter is active; see MarkingField.refreshSuggestions for why it needs
-     * this. Every other caller leaves it undefined and keeps the behavior
-     * described below unchanged.
-     */
-    protected async getSuggestions(
-        filter?: string,
-        liveContext?: Assertion[],
-    ): Promise<Suggestion[]> {
-        // When the user is actively typing a filter, they want to FIND/SWITCH a
-        // concept; so suggest must offer all matching concepts, including
-        // alternatives to an already-selected single-select value (e.g. typing
-        // "TIER 2" while TIER 3 is set must still surface TIER 2). Passing the
-        // current full marking as input, or the field's own complete assertions as
-        // context, makes the engine treat single-select categories as "satisfied"
-        // and return only the current value, hiding the alternatives. So for the
-        // filtered path we query by filter alone (empty input, no own-marking
-        // context). With no filter (browsing), keep the contextual behavior so
-        // cross-category gating still applies. A caller that supplies
-        // `liveContext` wants the opposite of that filtered-path carve-out: it
-        // has already resolved its own live state and wants the engine's full
-        // suppression/rule/constraint machinery to evaluate against it even
-        // while filtering (a checked, still-selected row keeps rendering
-        // because the engine marks it `selected: true` rather than dropping
-        // it, not because context was withheld).
-        const hasFilter = !!(filter && filter.trim());
-        const rendered =
-            liveContext !== undefined || !hasFilter ? this.getRendered() : '';
-        const chosen =
-            liveContext !== undefined
-                ? liveContext
-                : hasFilter
-                  ? []
-                  : this.assertions;
-        const options = {
-            outputFormat: this.formatId,
-            surface: this.options.scope,
-        };
-        const suggestions =
-            rendered && chosen.length > 0
-                ? Object.values(
-                      (
-                          await Promise.resolve(
-                              this.callProcess(rendered, {
-                                  ...options,
-                                  assertions: chosen,
-                                  suggestFor: this.options.categoryId
-                                      ? [this.options.categoryId]
-                                      : this.scheme.categories.map(
-                                            (category) => category.id,
-                                        ),
-                              }),
-                          )
-                      ).suggestionsFor ?? {},
-                  ).flatMap((answer) => answer.suggestions)
-                : (
-                      await Promise.resolve(
-                          this.callSuggest(
-                              chosen.length > 0 ? chosen : rendered,
-                              {
-                                  ...options,
-                                  filter: filter || undefined,
-                                  includeGated: hasFilter || undefined,
-                              },
-                          ),
-                      )
-                  ).suggestions;
-
-        const boundCategory = this.options.categoryId;
-        const scoped = boundCategory
-            ? suggestions.filter((s) => s.categoryId === boundCategory)
-            : suggestions;
-        // Build set of concept+category pairs that are inferred (not user-added).
-        // Sourced from `liveContext` when the caller supplied one, so a live
-        // edit's own inferred concepts are excluded the same tick, not one
-        // keystroke behind (same reasoning as `rendered`/`assertions` above).
-        const inferredPairs = new Set(
-            (liveContext ?? this.assertions)
-                .filter((a) => a.confidence === 'inferred')
-                .map((a) => `${a.conceptId}::${a.categoryId}`),
-        );
-        return inferredPairs.size > 0
-            ? scoped.filter(
-                  (s) => !inferredPairs.has(`${s.conceptId}::${s.categoryId}`),
-              )
-            : scoped;
-    }
-
-    /**
      * The composer port for a field built on this base: every engine call the
      * shared composer makes goes through this component's own scheme, format,
-     * context and suggest binding, so the composer never re-derives any of it.
+     * role, document and suggestion scope.
      *
      * @param shape - 'whole' when the field's text is the whole marking,
      *   'additive' when it adds to the committed set (TagInput)
@@ -1509,8 +1398,8 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                     Promise.resolve(
                         this.callProcess(text, {
                             outputFormat: this.formatId,
-                            surface: this.options.scope,
-                            context: this.getProcessingContext(),
+                            scope: this.options.scope,
+                            ...this.getMarkingPlacement(),
                             ...(request?.chosen
                                 ? { assertions: [...request.chosen] }
                                 : {}),
@@ -1520,8 +1409,8 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                     Promise.resolve(
                         this.callValidate(text, {
                             outputFormat: this.formatId,
-                            surface: this.options.scope,
-                            context: this.getProcessingContext(),
+                            scope: this.options.scope,
+                            ...this.getMarkingPlacement(),
                         }),
                     ),
                 coveredCategories: () =>
@@ -1537,7 +1426,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                         }),
                     ),
                 readsInWhole: () =>
-                    this.getProcessingContext()?.partOf !== undefined,
+                    this.getMarkingPlacement()?.document?.whole !== undefined,
             },
             scheme: () => this.scheme,
             meta: () => this.schemeMeta,
@@ -1573,36 +1462,25 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      * (a replace row), and which rows are checked comes from the composer's own
      * reading, not from the engine's `selected` flag. Asked again with `live`,
      * the draft's assertions, for what the scheme offers in their context (see
-     * {@link offeredBeside}, which hands `onSettled` each settled marking).
+     * {@link offeredBeside}).
      */
     protected async composerSuggestions(
         live?: readonly Assertion[],
         requireComplete = false,
-        onSettled?: (settled: ProcessResult) => void,
-    ): Promise<Suggestion[]> {
+    ): Promise<ConceptSuggestion[]> {
         const categories = this.engine.getScheme().categories.map((c) => ({
             id: c.id,
             single: c.single === true,
         }));
-        const asked = await Promise.all(
-            this.suggestionSurfaces().map((options) =>
-                this.offeredBeside(
-                    live ?? [],
-                    options,
-                    categories,
-                    requireComplete,
-                    onSettled,
-                ),
-            ),
+        const suggestions = await this.offeredBeside(
+            live ?? [],
+            this.suggestionTarget(),
+            categories,
+            requireComplete,
         );
-        const suggestions = asked.flat();
         const bound = this.options.categoryId;
         return this.disambiguateSuggestions(
-            suggestions.filter(
-                (s) =>
-                    !s.conceptId.startsWith('preset:') &&
-                    (!bound || s.categoryId === bound),
-            ),
+            suggestions.filter((s) => !bound || s.categoryId === bound),
         );
     }
 
@@ -1615,21 +1493,20 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      * choice there replaces its value. Any other category is asked beside every
      * settled fact, so an option that conflicts with one it holds is not
      * offered beside it. A part is asked category by category in its whole's
-     * context. `onSettled` receives the marking the options were answered
-     * against, when there are facts to settle.
+     * context.
      */
     protected async offeredBeside(
         live: readonly Assertion[],
-        options: SuggestionSurface,
+        options: SuggestionTarget,
         categories: readonly { id: string; single: boolean }[],
         requireComplete = false,
-        onSettled?: (settled: ProcessResult) => void,
-    ): Promise<Suggestion[]> {
-        const context = this.getProcessingContext();
-        const part = context?.role === 'part' || !!context?.partOf;
+    ): Promise<ConceptSuggestion[]> {
+        const context = this.getMarkingPlacement();
+        const part = context?.role === 'part' || !!context?.document?.whole;
         if (live.length === 0 && !part)
             return Promise.resolve(this.callSuggest([], options)).then(
-                (result) => result.suggestions,
+                (result) =>
+                    result.suggestions.filter((row) => row.kind === 'concept'),
             );
         const alone = part
             ? categories.map((c) => c.id)
@@ -1637,21 +1514,20 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         const settled = await Promise.resolve(
             this.callProcess('', {
                 ...options,
-                context,
+                ...context,
                 assertions: [...live],
                 ...(alone.length > 0 ? { suggestFor: alone } : {}),
             }),
         );
-        // A missing answer is a failed refresh. Treating it as an empty
-        // list could clear an author's choice on a partial response.
+        // Keep the current steps if a requested category has no answer.
         if (
             requireComplete &&
             alone.some((id) => !settled.suggestionsFor?.[id]?.suggestions)
         )
             throw new Error('Incomplete category suggestions');
-        onSettled?.(settled);
         const replacing = Object.values(settled.suggestionsFor ?? {}).flatMap(
-            (answer) => answer.suggestions,
+            (answer) =>
+                answer.suggestions.filter((row) => row.kind === 'concept'),
         );
         if (alone.length === categories.length) return replacing;
         const asked = new Set(alone);
@@ -1659,23 +1535,40 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             await Promise.resolve(
                 this.callSuggest(settled.assertions ?? [...live], options),
             )
-        ).suggestions.filter((s) => !asked.has(s.categoryId));
+        ).suggestions
+            .filter((row) => row.kind === 'concept')
+            .filter((s) => !asked.has(s.categoryId));
         // An additive list echoes selected values, even rejected ones, so
         // they can be deselected. A flow needs to distinguish those echoes
         // from a step that still has choices. Ask only on a conflict.
         if (requireComplete && settled.errors?.length) {
             const rejected = new Set(
-                settled.errors.flatMap((e) => e.affectedConcepts ?? []),
+                settled.errors.flatMap((e) =>
+                    (e.affectedConcepts ?? []).map(
+                        ({ categoryId, conceptId }) =>
+                            JSON.stringify([categoryId, conceptId]),
+                    ),
+                ),
             );
             const check = new Set<string>();
             for (const row of beside) {
-                if (row.selected && rejected.has(row.conceptId))
+                if (
+                    row.selected &&
+                    rejected.has(
+                        JSON.stringify([row.categoryId, row.conceptId]),
+                    )
+                )
                     check.add(row.categoryId);
             }
             for (const row of beside) {
                 if (
                     !row.gated &&
-                    !(row.selected && rejected.has(row.conceptId))
+                    !(
+                        row.selected &&
+                        rejected.has(
+                            JSON.stringify([row.categoryId, row.conceptId]),
+                        )
+                    )
                 )
                     check.delete(row.categoryId);
             }
@@ -1683,7 +1576,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                 const answer = await Promise.resolve(
                     this.callProcess('', {
                         ...options,
-                        context,
+                        ...context,
                         assertions: [...live],
                         suggestFor: [...check],
                     }),
@@ -1707,34 +1600,23 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     protected async composerGated(
         query: string,
         live: readonly Assertion[],
-    ): Promise<Suggestion[]> {
-        const asked = await Promise.all(
-            this.suggestionSurfaces().map((options) =>
-                Promise.resolve(
-                    this.callSuggest([...live], {
-                        ...options,
-                        filter: query,
-                        includeGated: true,
-                    }),
-                ),
-            ),
-        );
-        return asked.flatMap((result) =>
-            result.suggestions.filter((s) => s.gated),
-        );
+    ): Promise<ConceptSuggestion[]> {
+        const result = await this.callSuggest([...live], {
+            ...this.suggestionTarget(),
+            filter: query,
+            includeGated: true,
+        });
+        return result.suggestions
+            .filter((row) => row.kind === 'concept')
+            .filter((row) => row.gated);
     }
 
-    /**
-     * Where the composer asks what this field offers (see
-     * `suggestionSurfaces`).
-     */
-    private suggestionSurfaces(): SuggestionSurface[] {
-        return suggestionSurfaces(
+    private suggestionTarget(): SuggestionTarget {
+        return suggestionTarget(
             this.schemeMeta,
             this.formatId,
             this.options.scope,
             this.options.scopes,
-            !!this.options.holdsPart,
         );
     }
 

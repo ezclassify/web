@@ -6,13 +6,17 @@
  * way. Excluded from the library build (`*-harness.ts`).
  */
 
+import { demoRuntimeSettled } from '../../../../../test-support/demo-runtime';
+
 /**
- * Resolve after `ms` milliseconds and one animation frame. Live-region
- * announcements are written in a frame callback, which a bare timer can beat on
- * a loaded machine; frame callbacks run in order, so ours follows theirs.
+ * Let the field's timers run, wait for its reads, then wait one frame.
+ * Live-region announcements are written in a frame callback, which a bare timer
+ * can beat on a loaded machine; frame callbacks run in order, so ours follows
+ * theirs.
  */
 export async function wait(ms = 60): Promise<void> {
     await new Promise((r) => setTimeout(r, ms));
+    await demoRuntimeSettled();
     await new Promise((r) => requestAnimationFrame(r));
 }
 

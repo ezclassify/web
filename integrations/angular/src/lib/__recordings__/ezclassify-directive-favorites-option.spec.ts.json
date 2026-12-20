@@ -2,30 +2,25 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0145a258a9d9a453eda94cf324bc16c4b784ae9496a7f0a8777d38ee378a6126": {
-            "body": {
-                "defaultRenderFormat": "default",
-                "defaultScope": "marking",
-                "description": "",
-                "hasParts": false,
-                "hasWholeCategoryRequirements": false,
-                "id": "test",
-                "name": "Test",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
+        "1d46765b2c3132c3674d63531d500e0bf21199c92e72b911d933ef40d935c82f": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "1018dd39097d1b40814319cf01fac8d68eda99151bbf51af2723233ee7671e44",
+                "x-ezclassify-resolved-composition": "e1c7834fb56730f7c6a3b027e30aed7607bfb235a62461c6693b35d892c4139b",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "07ecfa800cf5e88e2d6922c3678f4a557023bbc3f2102a01643d3f0e2753d9c4": {
+        "3bb27b015fbb2e73b68974473f6e8e9268e9509b070a15a57059a00a372ac82f": {
+            "body": [{ "id": "marking", "label": "Marking" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "e1c7834fb56730f7c6a3b027e30aed7607bfb235a62461c6693b35d892c4139b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "579ccc696a5609a46686bb956583dbccb7c6d9193c09a176dd3693bb9331ce01": {
             "body": [
                 {
                     "categoryOrder": ["level"],
@@ -38,22 +33,38 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "1018dd39097d1b40814319cf01fac8d68eda99151bbf51af2723233ee7671e44",
+                "x-ezclassify-resolved-composition": "e1c7834fb56730f7c6a3b027e30aed7607bfb235a62461c6693b35d892c4139b",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "0c271dfde9ae0961225214b4b4d8bb9f3f85d10b21784331b259b4bfad3f9a6b": {
-            "body": [],
+        "8055b8a85bd1eed945e94d9a47786b355d8bccc04214313406f4f6e23cb6ad2d": {
+            "body": {
+                "contextId": "sbx-e1c7834fb56730f7c6a3b027e30aed7607bfb235a62461c6693b35d892c4139b"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "821a259455a490c876924ca634d6f513b2082f87a0fc7debbba858b24fe2ca76": {
+            "body": [
+                {
+                    "hierarchyRoot": true,
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                }
+            ],
             "headers": {
-                "x-ezclassify-resolved-composition": "1018dd39097d1b40814319cf01fac8d68eda99151bbf51af2723233ee7671e44",
+                "x-ezclassify-resolved-composition": "e1c7834fb56730f7c6a3b027e30aed7607bfb235a62461c6693b35d892c4139b",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "41088b1b106f3d2a7c834ff753b67f6df9bb764022bb1af232371bd35b5d3349": {
+        "c103473f1d58e732798bbe8b18b0f148b7a2e481a0621960baa9bb4a043839b1": {
             "body": [
                 {
                     "aliases": [],
@@ -67,32 +78,37 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "1018dd39097d1b40814319cf01fac8d68eda99151bbf51af2723233ee7671e44",
+                "x-ezclassify-resolved-composition": "e1c7834fb56730f7c6a3b027e30aed7607bfb235a62461c6693b35d892c4139b",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "4ffc5c2e9c9e21a183ceedffc0b5c9c5285df6d8b95631e2325d2ffcb8a6fd40": {
-            "body": [
-                {
-                    "hierarchyRoot": true,
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": true,
-                    "rollup": "max",
-                    "single": true
-                }
-            ],
+        "e5ad468fa781a4b8d4a868a54945cfd6c71bfdccca55edcb42849edfb81dfffb": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultScope": "marking",
+                "defaultWholeOutputFormat": "default",
+                "description": "",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "test",
+                "name": "Test",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "1018dd39097d1b40814319cf01fac8d68eda99151bbf51af2723233ee7671e44",
+                "x-ezclassify-resolved-composition": "e1c7834fb56730f7c6a3b027e30aed7607bfb235a62461c6693b35d892c4139b",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "ce677b56dd6d765d697d7c849cff5239444aa0fbad012c3a6a3fd7601ad9aa4c": {
+        "f6c152e3558c9941079cc3f4d7ba9a3c868d57daf105946333f73bbcc94717ed": {
             "body": {
                 "id": "test",
                 "scheme": {
@@ -111,26 +127,10 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1018dd39097d1b40814319cf01fac8d68eda99151bbf51af2723233ee7671e44",
+                "x-ezclassify-resolved-composition": "e1c7834fb56730f7c6a3b027e30aed7607bfb235a62461c6693b35d892c4139b",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "db4d9aae89913f54e72c02298ee870206e1bbf13a64c6d6d13b4eb33b7d1804f": {
-            "body": [{ "id": "marking", "label": "Marking" }],
-            "headers": {
-                "x-ezclassify-resolved-composition": "1018dd39097d1b40814319cf01fac8d68eda99151bbf51af2723233ee7671e44",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "fe976909ff8366359f826b2fe6a40318790d8f0129c2d99b21281faa161235e6": {
-            "body": {
-                "contextId": "sbx-1018dd39097d1b40814319cf01fac8d68eda99151bbf51af2723233ee7671e44"
-            },
-            "method": "PUT",
             "statusCode": 200
         }
     }

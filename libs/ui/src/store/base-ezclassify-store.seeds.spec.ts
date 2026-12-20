@@ -812,9 +812,7 @@ describe('facets and repairs', () => {
         // served text again, as a part.
         const latest = harness.pending('process').at(-1)!;
         expect(typeof latest.args[0]).toBe('string');
-        expect(
-            (latest.args[1] as { context?: { role?: string } }).context?.role,
-        ).toBe('part');
+        expect((latest.args[1] as { role?: string }).role).toBe('part');
         await harness.settleAll();
         await Promise.all([seed, pick]);
     });

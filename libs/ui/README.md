@@ -77,7 +77,7 @@ default, so use your dev server's own origin if it differs.
 ```bash
 docker run --rm -p 3000:8080 \
   -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:5173 \
-  ghcr.io/ezclassify/developer-runtime
+  ghcr.io/ezclassify/dev
 ```
 
 `data-ezclassify-whole="document"` on the form says the form holds the
@@ -302,7 +302,7 @@ the whole and whether the marking there meets it. The author changes the
 marking; the next audit reports on it as changed. Every marking and label it
 shows is the runtime's.
 
-`ezclassify:guide-decision` reports each answer with the `scopeId` of the unit
+`ezclassify:guide-decision` reports each answer with the `unitId` of the unit
 the match is about and the audit with the answer applied.
 `ezclassify:guide-compilation` fires whenever what the accepted guidance calls
 for, or whether the markings meet it, changes. Its `report` holds the
@@ -810,7 +810,13 @@ unresolved errors. **Quick fixes** in that tab lists any alternatives the
 engine proposed in `ProcessResult.proposedFixes`. Each names the marking it
 would write and the concepts it would keep, add, or remove. The action uses
 the engine's own message, and alternatives with the same rendered marking
-appear once. Activating a fix submits its marking to the engine for judgment.
+appear once. Each fix clears the errors it names in `resolves`. Other errors
+can remain. Activating a fix submits its marking to the engine for judgment.
+
+An error about something another control writes links there, such as "Go to
+Classified By": a guided flow moves to that step, and a form of fields focuses
+the field that writes it. An error the control showing it can answer itself
+has no link.
 
 **Auto-fixes** lists changes the engine already applied. The branding button
 counts unresolved errors plus unseen automatic changes. Viewing Auto-fixes

@@ -26,15 +26,19 @@ function makeRule(
     overrides: Partial<GuideRuleView> = {},
 ): GuideRuleView {
     return {
-        id,
+        rule: {
+            ruleId: id,
+            ruleDigest: 'digest',
+            artifact: { kind: 'guide', id: 'test-guide', version: '1.0.0' },
+        },
         name,
         outcomeText: `Apply ${name}`,
         isComputed: false,
         matcherLabels: [],
         dependsOn: [],
-        dependsOnNames: [],
+
         overrides: [],
-        overrideNames: [],
+
         ...overrides,
     };
 }
@@ -66,7 +70,7 @@ function createMockEngine(): SchemeEngineAdapter {
             id: 'test',
             name: 'Test',
             version: '1.0',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             categories: [],
             concepts: [],
             formats: [
@@ -86,7 +90,7 @@ function createMockEngine(): SchemeEngineAdapter {
             id: 'test',
             version: '1.0',
             name: 'Test',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: [
                 mockRenderFormat({
                     id: 'default',
@@ -128,10 +132,20 @@ function inTestGuide(...ruleIds: string[]): GuideRuleSelection[] {
 
 function makeEvaluation(marking: string): EvaluationResult {
     return {
-        aggregatedMarking: marking,
+        targets: [
+            {
+                scheme: {
+                    kind: 'scheme' as const,
+                    id: 'test',
+                    version: '1.0.0',
+                },
+                rendered: marking,
+                effectiveMarkings: [],
+            },
+        ],
         selectedRules: [],
         activeComputedRules: [],
-        effectiveMarkings: [],
+
         breakdown: [],
         contributingBreakdown: [],
     };
@@ -286,7 +300,7 @@ describe('GuideChecklist', () => {
         ]);
     });
 
-    it('sends each selected rule to evaluateMany with its guide, so a shared rule id counts once per guide', async () => {
+    it('sends each selected rule to evaluate with its guide, so a shared rule id counts once per guide', async () => {
         const first = {
             ...TEST_GUIDE_VIEW,
             id: 'guide-a',
@@ -304,19 +318,19 @@ describe('GuideChecklist', () => {
         await checklist.init(container, toCtx(engine), {
             guides: [first, second],
         });
-        const evaluateMany = vi.fn(() => makeEvaluation('MARK'));
+        const evaluate = vi.fn(() => makeEvaluation('MARK'));
         (
             checklist as unknown as {
-                guideAdapter: { evaluateMany: typeof evaluateMany };
+                guideAdapter: { evaluate: typeof evaluate };
             }
-        ).guideAdapter = { evaluateMany };
+        ).guideAdapter = { evaluate };
         for (const cb of container.querySelectorAll<HTMLInputElement>(
             'input[type="checkbox"]',
         ))
             cb.click();
-        expect(evaluateMany).toHaveBeenLastCalledWith([
-            { guideId: 'guide-a', ruleId: 'shared' },
-            { guideId: 'guide-b', ruleId: 'shared' },
+        expect(evaluate).toHaveBeenLastCalledWith([
+            { guideId: 'guide-a', ruleIds: ['shared'] },
+            { guideId: 'guide-b', ruleIds: ['shared'] },
         ]);
     });
 
@@ -348,7 +362,9 @@ describe('GuideChecklist', () => {
             editor: '',
         });
         const scan = vi.fn((text: string) =>
-            text === 'none' ? [] : [{ rule: { id: 'shared' }, guideId: text }],
+            text === 'none'
+                ? []
+                : [{ rule: { ruleId: 'shared' }, guideId: text }],
         );
         (
             checklist as unknown as { guideAdapter: { scan: typeof scan } }
@@ -387,7 +403,7 @@ describe('GuideChecklist', () => {
     it('does not nominate a hit whose guide is not loaded', async () => {
         await init();
         const scan = vi.fn(() => [
-            { rule: { id: 'rule-a' }, guideId: 'another-guide' },
+            { rule: { ruleId: 'rule-a' }, guideId: 'another-guide' },
         ]);
         (
             checklist as unknown as { guideAdapter: { scan: typeof scan } }
@@ -434,7 +450,9 @@ describe('GuideChecklist', () => {
                     guideAdapter: { scan: () => unknown[] };
                 }
             ).guideAdapter = {
-                scan: () => [{ rule: { id: 'rule-a' }, guideId: 'test-guide' }],
+                scan: () => [
+                    { rule: { ruleId: 'rule-a' }, guideId: 'test-guide' },
+                ],
             };
             await checklist.analyzeText('alpha');
             const text = (selector: string) =>
@@ -480,9 +498,9 @@ describe('GuideChecklist', () => {
             await init();
             (
                 checklist as unknown as {
-                    lastEvaluation: { aggregatedMarking: string };
+                    lastEvaluation: EvaluationResult;
                 }
-            ).lastEvaluation = { aggregatedMarking: 'MARK-1' };
+            ).lastEvaluation = makeEvaluation('MARK-1');
             container.querySelector<HTMLButtonElement>(
                 '.ezc-guide-copy-btn',
             )!.disabled = false;
@@ -595,18 +613,28 @@ describe('GuideChecklist', () => {
         );
     });
 
-    it('evaluate pass: invokes guideAdapter.evaluateMany and stores result', async () => {
+    it('evaluate pass: invokes guideAdapter.evaluate and stores result', async () => {
         await init();
 
         const mockEval: EvaluationResult = {
-            aggregatedMarking: 'MARK-1',
+            targets: [
+                {
+                    scheme: {
+                        kind: 'scheme' as const,
+                        id: 'test',
+                        version: '1.0.0',
+                    },
+                    rendered: 'MARK-1',
+                    effectiveMarkings: [],
+                },
+            ],
             selectedRules: [],
             activeComputedRules: [],
-            effectiveMarkings: [],
+
             breakdown: [],
             contributingBreakdown: [],
         };
-        const mockGuideAdapter = { evaluateMany: vi.fn(() => mockEval) };
+        const mockGuideAdapter = { evaluate: vi.fn(() => mockEval) };
         // GuideChecklist holds guideAdapter as a private field; inject it directly
         // to test the evaluate path without needing a full Context.
         (
@@ -615,9 +643,9 @@ describe('GuideChecklist', () => {
 
         checklist.setSelections(inTestGuide('rule-a', 'rule-b'));
 
-        expect(mockGuideAdapter.evaluateMany).toHaveBeenCalledWith(
-            inTestGuide('rule-a', 'rule-b'),
-        );
+        expect(mockGuideAdapter.evaluate).toHaveBeenCalledWith([
+            { guideId: 'test-guide', ruleIds: ['rule-a', 'rule-b'] },
+        ]);
         expect(checklist.getEvaluation()).toEqual(mockEval);
     });
 
@@ -638,18 +666,25 @@ describe('GuideChecklist', () => {
         await init({ guides: [TEST_GUIDE_VIEW, secondGuide] });
 
         const mockEval: EvaluationResult = {
-            aggregatedMarking: 'MARK-REMOTE',
+            targets: [
+                {
+                    scheme: {
+                        kind: 'scheme' as const,
+                        id: 'test',
+                        version: '1.0.0',
+                    },
+                    rendered: 'MARK-REMOTE',
+                    effectiveMarkings: [],
+                },
+            ],
             selectedRules: [],
             activeComputedRules: [],
-            effectiveMarkings: [],
+
             breakdown: [],
             contributingBreakdown: [],
         };
         const remoteGuideAdapter = {
-            evaluate: vi.fn(() =>
-                Promise.resolve(makeEvaluation('WRONG-GUIDE')),
-            ),
-            evaluateMany: vi.fn(() => Promise.resolve(mockEval)),
+            evaluate: vi.fn(() => Promise.resolve(mockEval)),
         };
         (
             checklist as unknown as { guideAdapter: typeof remoteGuideAdapter }
@@ -663,20 +698,19 @@ describe('GuideChecklist', () => {
             expect(checklist.getEvaluation()).toEqual(mockEval),
         );
 
-        expect(remoteGuideAdapter.evaluateMany).toHaveBeenCalledWith([
-            { guideId: 'test-guide', ruleId: 'rule-a' },
-            { guideId: 'second-guide', ruleId: 'rule-z' },
+        expect(remoteGuideAdapter.evaluate).toHaveBeenCalledWith([
+            { guideId: 'test-guide', ruleIds: ['rule-a'] },
+            { guideId: 'second-guide', ruleIds: ['rule-z'] },
         ]);
-        expect(remoteGuideAdapter.evaluate).not.toHaveBeenCalled();
     });
 
     it('keeps lexical scan hits as nominations until the reviewer selects them', async () => {
         await init();
         const mockGuideAdapter = {
-            evaluateMany: vi.fn(),
+            evaluate: vi.fn(),
             scan: vi.fn(() => [
-                { rule: { id: 'rule-a' }, guideId: TEST_GUIDE_VIEW.id },
-                { rule: { id: 'rule-b' }, guideId: TEST_GUIDE_VIEW.id },
+                { rule: { ruleId: 'rule-a' }, guideId: TEST_GUIDE_VIEW.id },
+                { rule: { ruleId: 'rule-b' }, guideId: TEST_GUIDE_VIEW.id },
             ]),
         };
         (
@@ -689,7 +723,7 @@ describe('GuideChecklist', () => {
         await checklist.analyzeText('alpha bravo');
 
         expect(checklist.getSelections()).toEqual(inTestGuide('rule-c'));
-        expect(mockGuideAdapter.evaluateMany).toHaveBeenCalledTimes(1);
+        expect(mockGuideAdapter.evaluate).toHaveBeenCalledTimes(1);
         expect(
             container
                 .querySelector('[data-rule-id="rule-a"]')
@@ -716,7 +750,7 @@ describe('GuideChecklist', () => {
         editor.value = 'bravo';
         editor.dispatchEvent(new Event('input', { bubbles: true }));
         pending.resolve([
-            { rule: { id: 'rule-a' }, guideId: TEST_GUIDE_VIEW.id },
+            { rule: { ruleId: 'rule-a' }, guideId: TEST_GUIDE_VIEW.id },
         ]);
         expect(await request).toEqual([]);
         expect(scan).toHaveBeenCalledTimes(1);
@@ -740,11 +774,11 @@ describe('GuideChecklist', () => {
         const oldRequest = checklist.analyzeText('old');
         const newRequest = checklist.analyzeText('new');
         newScan.resolve([
-            { rule: { id: 'rule-b' }, guideId: TEST_GUIDE_VIEW.id },
+            { rule: { ruleId: 'rule-b' }, guideId: TEST_GUIDE_VIEW.id },
         ]);
         await newRequest;
         oldScan.resolve([
-            { rule: { id: 'rule-a' }, guideId: TEST_GUIDE_VIEW.id },
+            { rule: { ruleId: 'rule-a' }, guideId: TEST_GUIDE_VIEW.id },
         ]);
         await oldRequest;
 
@@ -765,7 +799,7 @@ describe('GuideChecklist', () => {
         const mockGuideAdapter = {
             scan: vi
                 .fn()
-                .mockResolvedValueOnce([{ rule: { id: 'rule-a' } }])
+                .mockResolvedValueOnce([{ rule: { ruleId: 'rule-a' } }])
                 .mockRejectedValueOnce(new Error('network down')),
         };
         (
@@ -794,7 +828,7 @@ describe('GuideChecklist', () => {
     it('shows a synchronous aggregate evaluation failure', async () => {
         await init();
         const mockGuideAdapter = {
-            evaluateMany: vi
+            evaluate: vi
                 .fn()
                 .mockReturnValueOnce(makeEvaluation('CURRENT'))
                 .mockImplementationOnce(() => {
@@ -808,7 +842,7 @@ describe('GuideChecklist', () => {
         try {
             checklist.setSelections(inTestGuide('rule-a'));
             checklist.setSelections(inTestGuide('rule-a', 'rule-b'));
-            expect(checklist.getEvaluation()?.aggregatedMarking).toBe(
+            expect(checklist.getEvaluation()?.targets[0].rendered).toBe(
                 'CURRENT',
             );
             expect(
@@ -840,13 +874,23 @@ describe('GuideChecklist', () => {
         };
         const mockEval = {
             activeComputedRules: [],
-            aggregatedMarking: longOutcome,
+            targets: [
+                {
+                    scheme: {
+                        kind: 'scheme' as const,
+                        id: 'test',
+                        version: '1.0.0',
+                    },
+                    rendered: longOutcome,
+                    effectiveMarkings: [longOutcome],
+                },
+            ],
             breakdown: [breakdown],
             contributingBreakdown: [breakdown],
-            effectiveMarkings: [longOutcome],
+
             selectedRules: [],
         } as EvaluationResult;
-        const mockGuideAdapter = { evaluateMany: vi.fn(() => mockEval) };
+        const mockGuideAdapter = { evaluate: vi.fn(() => mockEval) };
         (
             checklist as unknown as { guideAdapter: typeof mockGuideAdapter }
         ).guideAdapter = mockGuideAdapter;
@@ -942,9 +986,9 @@ describe('GuideChecklist', () => {
     describe('against a guide engine that answers asynchronously', () => {
         /** Swap in the asynchronous remote guide adapter. */
         function useRemoteAdapter(evaluate: () => Promise<EvaluationResult>): {
-            evaluateMany: ReturnType<typeof vi.fn>;
+            evaluate: ReturnType<typeof vi.fn>;
         } {
-            const adapter = { evaluateMany: vi.fn(evaluate) };
+            const adapter = { evaluate: vi.fn(evaluate) };
             (
                 checklist as unknown as { guideAdapter: typeof adapter }
             ).guideAdapter = adapter;
@@ -994,12 +1038,12 @@ describe('GuideChecklist', () => {
             (
                 checklist as unknown as {
                     guideAdapter: {
-                        evaluateMany: () =>
+                        evaluate: () =>
                             EvaluationResult | Promise<EvaluationResult>;
                     };
                 }
             ).guideAdapter = {
-                evaluateMany: () =>
+                evaluate: () =>
                     ++calls === 1 ? makeEvaluation('OLD') : pending.promise,
             };
             checklist.setSelections(inTestGuide('rule-a'));
@@ -1024,7 +1068,7 @@ describe('GuideChecklist', () => {
             const first = deferred<EvaluationResult>();
             const second = deferred<EvaluationResult>();
             const adapter = useRemoteAdapter(() => first.promise);
-            adapter.evaluateMany
+            adapter.evaluate
                 .mockReturnValueOnce(first.promise)
                 .mockReturnValueOnce(second.promise);
             const seen = recordChangeEvents();
@@ -1078,7 +1122,7 @@ describe('GuideChecklist', () => {
             const first = deferred<EvaluationResult>();
             const second = deferred<EvaluationResult>();
             const adapter = useRemoteAdapter(() => first.promise);
-            adapter.evaluateMany
+            adapter.evaluate
                 .mockReturnValueOnce(first.promise)
                 .mockReturnValueOnce(second.promise);
 
@@ -1123,12 +1167,12 @@ describe('GuideChecklist', () => {
          */
         async function initRemote(
             views: Promise<GuideStructuralView[]>,
-            evaluateMany?: () => Promise<EvaluationResult>,
+            evaluate?: () => Promise<EvaluationResult>,
         ): Promise<void> {
             const ctx = toCtx(engine);
             const remoteGuide = {
                 buildGuideViews: () => views,
-                ...(evaluateMany && { evaluateMany }),
+                ...(evaluate && { evaluate }),
             };
             (ctx as unknown as { guide: typeof remoteGuide }).guide =
                 remoteGuide;
@@ -1153,8 +1197,8 @@ describe('GuideChecklist', () => {
         it('retains a selection set before the remote views arrive', async () => {
             const pending = deferred<GuideStructuralView[]>();
             const result = makeEvaluation('MARK-A');
-            const evaluateMany = vi.fn(async () => result);
-            await initRemote(pending.promise, evaluateMany);
+            const evaluate = vi.fn(async () => result);
+            await initRemote(pending.promise, evaluate);
             expect(() =>
                 checklist.setSelections(inTestGuide('rule-a')),
             ).not.toThrow();
@@ -1169,9 +1213,9 @@ describe('GuideChecklist', () => {
             await vi.waitFor(() =>
                 expect(checklist.getEvaluation()).toBe(result),
             );
-            expect(evaluateMany).toHaveBeenCalledExactlyOnceWith(
-                inTestGuide('rule-a'),
-            );
+            expect(evaluate).toHaveBeenCalledExactlyOnceWith([
+                { guideId: 'test-guide', ruleIds: ['rule-a'] },
+            ]);
         });
 
         it('retains a search query before the remote views arrive', async () => {
@@ -1191,7 +1235,10 @@ describe('GuideChecklist', () => {
         it('accepts text analysis while remote views are still loading', async () => {
             const pending = deferred<GuideStructuralView[]>();
             await initRemote(pending.promise);
-            const hit = { rule: { id: 'rule-a' }, guideId: TEST_GUIDE_VIEW.id };
+            const hit = {
+                rule: { ruleId: 'rule-a' },
+                guideId: TEST_GUIDE_VIEW.id,
+            };
             const scan = vi.fn(() => [hit]);
             (
                 checklist as unknown as { guideAdapter: { scan: typeof scan } }
@@ -1213,7 +1260,7 @@ describe('GuideChecklist', () => {
             const pending = deferred<GuideStructuralView[]>();
             await initRemote(pending.promise);
             const scan = vi.fn(() => [
-                { rule: { id: 'rule-a' }, guideId: 'guide-a' },
+                { rule: { ruleId: 'rule-a' }, guideId: 'guide-a' },
             ]);
             (
                 checklist as unknown as { guideAdapter: { scan: typeof scan } }
@@ -1288,9 +1335,9 @@ describe('GuideChecklist', () => {
             await init({ onChange, ...options });
             (
                 checklist as unknown as {
-                    guideAdapter: { evaluateMany: () => EvaluationResult };
+                    guideAdapter: { evaluate: () => EvaluationResult };
                 }
-            ).guideAdapter = { evaluateMany: () => makeEvaluation('MARK-1') };
+            ).guideAdapter = { evaluate: () => makeEvaluation('MARK-1') };
             checklist.setSelections(inTestGuide('rule-a'));
             return onChange;
         }
@@ -1454,7 +1501,7 @@ describe('GuideChecklist', () => {
             setMountHost(container, host);
             const guide = {
                 buildGuideViews: () => [guides],
-                evaluateMany: vi.fn(() => makeEvaluation('MARK-1')),
+                evaluate: vi.fn(() => makeEvaluation('MARK-1')),
                 scan: vi.fn((): unknown[] => []),
             };
             const errors: { code: string; message: string }[] = [];
@@ -1499,9 +1546,9 @@ describe('GuideChecklist', () => {
         it('opens on the selections the markup declares', async () => {
             const { guide } = await mountFromMarkup({ selected: SEED });
 
-            expect(guide.evaluateMany).toHaveBeenCalledWith(
-                inTestGuide('rule-a', 'rule-c'),
-            );
+            expect(guide.evaluate).toHaveBeenCalledWith([
+                { guideId: 'test-guide', ruleIds: ['rule-a', 'rule-c'] },
+            ]);
             expect(
                 [
                     ...container.querySelectorAll<HTMLInputElement>(
@@ -1517,7 +1564,9 @@ describe('GuideChecklist', () => {
         it('tells the host what the declared selections evaluate to', async () => {
             const { changes } = await mountFromMarkup({ selected: SEED });
             await Promise.resolve();
-            expect(changes.map((c) => c.aggregatedMarking)).toEqual(['MARK-1']);
+            expect(changes.map((c) => c.targets[0].rendered)).toEqual([
+                'MARK-1',
+            ]);
         });
 
         it('stays silent about the opening selection after teardown', async () => {
@@ -1563,7 +1612,7 @@ describe('GuideChecklist', () => {
             expect(errors.map((e) => e.code)).toEqual([
                 'guide-selection-refused',
             ]);
-            expect(guide.evaluateMany).not.toHaveBeenCalled();
+            expect(guide.evaluate).not.toHaveBeenCalled();
             expect(container.querySelector('.ezc-guide-result')).toBeNull();
             expect(
                 container.querySelector('.ezc-guide-unavailable')?.textContent,
@@ -1595,7 +1644,10 @@ describe('GuideChecklist', () => {
                 '.ezc-guide-nomination-status',
             )!;
             const prompt = status.textContent;
-            const hit = { guideId: TEST_GUIDE_VIEW.id, rule: { id: 'rule-a' } };
+            const hit = {
+                guideId: TEST_GUIDE_VIEW.id,
+                rule: { ruleId: 'rule-a' },
+            };
             guide.scan.mockReturnValue([hit]);
             editor.value = 'alpha';
             await checklist.analyzeText(editor.value);
@@ -1611,7 +1663,7 @@ describe('GuideChecklist', () => {
             expect(status.textContent).toBe(prompt);
             expect(checklist.getSelections()).toEqual(inTestGuide('rule-c'));
             expect(checklist.getEvaluation()).toBe(original);
-            expect(guide.evaluateMany).toHaveBeenCalledTimes(1);
+            expect(guide.evaluate).toHaveBeenCalledTimes(1);
             expect(guide.scan).toHaveBeenCalledTimes(1);
             expect(changes).toHaveLength(0);
         });
@@ -1659,7 +1711,7 @@ describe('GuideChecklist', () => {
                     new Promise<GuideStructuralView[]>((resolve) => {
                         answer = resolve;
                     }),
-                evaluateMany: vi.fn(() => makeEvaluation('MARK-1')),
+                evaluate: vi.fn(() => makeEvaluation('MARK-1')),
                 scan: vi.fn(() => []),
             };
             const mounted = checklist.init(
@@ -1676,9 +1728,7 @@ describe('GuideChecklist', () => {
 
             answer([TEST_GUIDE_VIEW]);
             await mounted;
-            await vi.waitFor(() =>
-                expect(guide.evaluateMany).toHaveBeenCalled(),
-            );
+            await vi.waitFor(() => expect(guide.evaluate).toHaveBeenCalled());
 
             expect(checklist.getSelections()).toEqual(newer);
         });
@@ -1724,7 +1774,7 @@ describe('GuideChecklist', () => {
                 selected: SEED,
             });
             expect(errors.map((e) => e.code)).toEqual(['guide-target-missing']);
-            expect(guide.evaluateMany).not.toHaveBeenCalled();
+            expect(guide.evaluate).not.toHaveBeenCalled();
             expect(container.querySelector('.ezc-guide-result')).toBeNull();
         });
     });

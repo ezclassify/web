@@ -7,7 +7,7 @@
  * engine, in `composer-contract.spec.ts`.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Assertion, Fix, Suggestion } from '@ezclassify/types';
+import type { Assertion, Fix, ConceptSuggestion } from '@ezclassify/types';
 import {
     ComposerController,
     type ComposerCategory,
@@ -56,7 +56,7 @@ function countedCategories(count: number, single: boolean) {
 function portForReading(
     reading: ComposerReading,
     categories: readonly ComposerCategory[],
-    suggestions: Suggestion[] = [],
+    suggestions: ConceptSuggestion[] = [],
 ): ComposerPort {
     return {
         read: async () => reading,
@@ -95,9 +95,10 @@ it('builds browse rows with work proportional to offered and held concepts', asy
                 return assertion;
             },
         );
-        const suggestions: Suggestion[] = Array.from(
+        const suggestions: ConceptSuggestion[] = Array.from(
             { length: count },
             (_, i) => ({
+                kind: 'concept' as const,
                 categoryId: 'many',
                 conceptId: `item-${i}`,
                 label: `Item ${i}`,
@@ -161,7 +162,12 @@ it('finds category errors and warnings with linear work', async () => {
     let errorCategoryReads = 0;
     const categories = countedCategories(count, false);
     const errors = Array.from({ length: count / 2 }, (_, i) => {
-        const error = { constraintId: `rule-${i}`, message: `Missing ${i}` };
+        const error = {
+            id: `rule-${i}`,
+            kind: 'rule',
+            ruleId: `rule-${i}`,
+            message: `Missing ${i}`,
+        };
         Object.defineProperty(error, 'categoryId', {
             get: () => {
                 errorCategoryReads++;
@@ -242,26 +248,30 @@ it('labels many changed concepts without searching the catalog for each one', as
         confidence: 'certain',
         source: 'user',
     }));
-    const suggestions: Suggestion[] = Array.from({ length: count }, (_, i) => {
-        const suggestion: Suggestion = {
-            conceptId: `concept-${i}`,
-            categoryId: 'many',
-            label: `Concept ${i}`,
-            name: `Concept ${i}`,
-            description: '',
-            group: 'Many',
-            views: {},
-            selected: false,
-            order: i,
-        };
-        Object.defineProperty(suggestion, 'conceptId', {
-            get: () => {
-                suggestionIdReads++;
-                return `concept-${i}`;
-            },
-        });
-        return suggestion;
-    });
+    const suggestions: ConceptSuggestion[] = Array.from(
+        { length: count },
+        (_, i) => {
+            const suggestion: ConceptSuggestion = {
+                kind: 'concept' as const,
+                conceptId: `concept-${i}`,
+                categoryId: 'many',
+                label: `Concept ${i}`,
+                name: `Concept ${i}`,
+                description: '',
+                group: 'Many',
+                views: {},
+                selected: false,
+                order: i,
+            };
+            Object.defineProperty(suggestion, 'conceptId', {
+                get: () => {
+                    suggestionIdReads++;
+                    return `concept-${i}`;
+                },
+            });
+            return suggestion;
+        },
+    );
     const reading: ComposerReading = {
         assertions,
         rendered: '',
@@ -334,6 +344,7 @@ describe('reading the whole draft on every keystroke', () => {
                     {
                         start: first.start,
                         end: last.end,
+
                         text: text.slice(first.start, last.end),
                     },
                 ],
@@ -547,6 +558,7 @@ describe('the commit table', () => {
     it('a fix row sets the draft to the marking it leaves and stores it', async () => {
         port.fixes = [
             {
+                resolves: ['caveat-rule'],
                 message: 'Remove ORCON.',
                 rendered: 'SECRET',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -568,6 +580,7 @@ describe('the commit table', () => {
     it('a fix the engine cannot write leaves the draft and says why', async () => {
         port.fixes = [
             {
+                resolves: ['caveat-rule'],
                 message: 'Remove ORCON.',
                 rendered: 'SECRET',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -637,6 +650,7 @@ describe('the commit table', () => {
         ) => {
             const c = CONCEPTS.find((x) => x.id === a.conceptId)!;
             return {
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: c.category,
                 label: c.label,
@@ -755,6 +769,7 @@ describe('the commit table', () => {
     it('after a fix stores, an open list reads the stored value and browses, with no search left over', async () => {
         port.fixes = [
             {
+                resolves: ['caveat-rule'],
                 message: 'Remove ORCON.',
                 rendered: 'SECRET',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -785,6 +800,7 @@ describe('the commit table', () => {
             // rendering back as text would pin NOFORN as stated.
             port.fixes = [
                 {
+                    resolves: ['caveat-rule'],
                     message: 'Remove ORCON.',
                     rendered: 'SECRET//NOFORN',
                     keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -823,11 +839,18 @@ describe('the commit table', () => {
             };
             port.fixes = [
                 {
+                    resolves: ['caveat-rule'],
                     message: 'Remove ORCON.',
                     rendered: 'SECRET',
                     keeps: [
                         { conceptId: 'S', categoryId: 'level' },
-                        { conceptId: 'TEXT', categoryId: 'authority' },
+                        ...['Live draft analyst', 'Second live analyst'].map(
+                            (value) => ({
+                                conceptId: 'TEXT',
+                                categoryId: 'authority',
+                                value,
+                            }),
+                        ),
                     ],
                     adds: [],
                     removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
@@ -874,6 +897,7 @@ describe('the commit table', () => {
         };
         port.fixes = [
             {
+                resolves: ['caveat-rule'],
                 message: 'Remove ORCON.',
                 rendered: 'SECRET',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -893,6 +917,7 @@ describe('the commit table', () => {
 
     it('offers fixes for every engine error, including reading diagnostics', async () => {
         const removeOrcon: Fix = {
+            resolves: ['unmatched-token'],
             message: 'Remove ORCON.',
             rendered: 'SECRET',
             keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -903,7 +928,8 @@ describe('the commit table', () => {
         // The engine owns both the reading error and the proposed remedy.
         port.fixedErrors = [
             {
-                constraintId: '_unmatched_token',
+                id: 'unmatched-token',
+                kind: 'unmatched-token',
                 message: 'Not recognized.',
             },
         ];
@@ -912,9 +938,14 @@ describe('the commit table', () => {
         await typed(c, 'SECRET ORCON');
         expect(c.snapshot().rows.some((r) => r.kind === 'fix')).toBe(true);
 
-        // A rule identity does not change whether the engine error is reported.
+        port.fixes = [{ ...removeOrcon, resolves: ['whole-rule'] }];
         port.fixedErrors = [
-            { constraintId: 'whole-rule', message: 'The whole needs more.' },
+            {
+                id: 'whole-rule',
+                kind: 'rule',
+                ruleId: 'whole-rule',
+                message: 'The whole needs more.',
+            },
         ];
         const part = new ComposerController({
             port,
@@ -929,6 +960,7 @@ describe('the commit table', () => {
     it('lists the ways to fix before spelling corrections', async () => {
         port.fixes = [
             {
+                resolves: ['caveat-rule'],
                 message: 'Remove ORCON.',
                 rendered: 'SECRET',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -947,6 +979,7 @@ describe('the commit table', () => {
     it("lists the fix rows under the error area's heading, apart from spelling corrections", async () => {
         port.fixes = [
             {
+                resolves: ['caveat-rule'],
                 message: 'Remove ORCON.',
                 rendered: 'SECRET',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -966,6 +999,7 @@ describe('the commit table', () => {
 
     it('offers two fixes that end in the same marking as one row', async () => {
         const removeOrcon = (message: string): Fix => ({
+            resolves: ['caveat-rule'],
             message,
             rendered: 'SECRET',
             keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -983,6 +1017,7 @@ describe('the commit table', () => {
     it('words a fix row by the fix message, as the error area does', async () => {
         port.fixes = [
             {
+                resolves: ['caveat-rule'],
                 message: 'Remove ORCON, NOFORN and SECRET.',
                 rendered: '',
                 keeps: [],
@@ -1588,6 +1623,7 @@ describe('stale readings never reach the store', () => {
         };
         port.fixes = [
             {
+                resolves: ['caveat-rule'],
                 message: 'Remove ORCON.',
                 rendered: 'SECRET',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
@@ -1844,11 +1880,11 @@ it('keeps gated-only categories out of the browsing selector', async () => {
 
 it('discards a catalog returned after its whole context changed', async () => {
     const original = await port.suggestions();
-    let finishOld!: (rows: Suggestion[]) => void;
+    let finishOld!: (rows: ConceptSuggestion[]) => void;
     let calls = 0;
     port.suggestions = async () =>
         ++calls === 1
-            ? new Promise<Suggestion[]>((resolve) => {
+            ? new Promise<ConceptSuggestion[]>((resolve) => {
                   finishOld = resolve;
               })
             : [];

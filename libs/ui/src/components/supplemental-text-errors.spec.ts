@@ -33,7 +33,7 @@ async function warehouseContext(): Promise<OpenContext> {
                                     id: 'item',
                                     label: 'Item',
                                     single: true,
-                                    required: false,
+
                                     rollup: 'union',
                                 },
                             ],

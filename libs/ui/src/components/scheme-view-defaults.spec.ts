@@ -1,32 +1,23 @@
-/**
- * Tests that components resolve their default format from the scheme's
- * part/whole role metadata rather than always using defaultRenderFormat.
- *
- * Design: the scheme declares a defaultPartRenderFormat (for inline/part
- * contexts) and a defaultWholeRenderFormat (for whole-document contexts).
- * Components pick the right one based on their rendering role.
- */
-
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { SchemeEngineAdapter, SchemePublicView } from '@ezclassify/types';
 import { schemeOnlyContext } from '../../test-fixtures/context-doubles';
 import { mockRenderFormat } from '../render-format-layout-mock';
 import { mockScanOutcome } from '../engine-result-mock';
 
-const toCtx = (eng: unknown) => schemeOnlyContext(eng as never);
 import { TagInput } from './tag-input';
 import { StatusBanner } from './status-banner';
 import { EzClassifyText } from './ezclassify-text';
 import { MarkedTextArea } from './marked-text-area';
 import { MarkedInput } from './marked-input';
 
-/** A profile with distinct short (part) and long (whole) formats. */
+const toCtx = (eng: unknown) => schemeOnlyContext(eng as never);
+
 function makeProfile() {
     return {
         id: 'test',
         version: '1.0',
         name: 'Test',
-        defaultRenderFormat: 'long',
+        defaultOutputFormat: 'long',
         formats: [
             {
                 id: 'long',
@@ -60,27 +51,15 @@ function makeProfile() {
         embeddedMarking: [
             { pattern: '\\(([^)]+)\\)', template: '({marking}) ' },
         ],
-        contextFormats: { whole: ['long'], part: ['short'] },
+        roleFormats: { whole: ['long'], part: ['short'] },
     };
 }
 
-/**
- * Build a mock engine. The process, validate and render mocks return
- * format-specific values so callers can tell which format was actually used.
- *
- * - Short format → process and validate return '(ALPHA)', render returns
- *   '(ALPHA)'
- * - Long format → process and validate return 'ALPHA LONG', render returns 'ALPHA
- *   LONG'
- *
- * Operations name the format the result is written in with `outputFormat`;
- * `render` still takes the format as its second positional argument.
- */
 function makeEngine(
     opts: {
-        defaultPartRenderFormat?: string;
-        defaultWholeRenderFormat?: string;
-        defaultRenderFormat?: string;
+        defaultPartOutputFormat?: string;
+        defaultWholeOutputFormat?: string;
+        defaultOutputFormat?: string;
     } = {},
 ) {
     const scheme = makeProfile() as unknown as SchemePublicView;
@@ -89,9 +68,9 @@ function makeEngine(
         id: 'test',
         version: '1.0',
         name: 'Test',
-        defaultRenderFormat: opts.defaultRenderFormat ?? 'long',
-        defaultPartRenderFormat: opts.defaultPartRenderFormat,
-        defaultWholeRenderFormat: opts.defaultWholeRenderFormat,
+        defaultOutputFormat: opts.defaultOutputFormat ?? 'long',
+        defaultPartOutputFormat: opts.defaultPartOutputFormat,
+        defaultWholeOutputFormat: opts.defaultWholeOutputFormat,
         formats: [
             mockRenderFormat({
                 id: 'long',
@@ -159,7 +138,6 @@ function makeEngine(
         process: vi.fn((_input: any, optsArg?: any) =>
             formatSensitiveResult(optsArg),
         ),
-        // Read-only controllers read through validate; it writes the same way.
         validate: vi.fn((_input: any, optsArg?: any) =>
             formatSensitiveResult(optsArg),
         ),
@@ -193,15 +171,14 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
     describe('TagInput', () => {
         it('uses the whole-format view for both the value and selected tags', async () => {
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultWholeRenderFormat: 'long',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultWholeOutputFormat: 'long',
+                defaultOutputFormat: 'long',
             });
             const container = makeContainer();
             const tags = new TagInput();
             await tags.init(container, toCtx(engine));
             await tags.setValue('A');
-            // Wait for the render pass to complete
             await new Promise((r) => setTimeout(r, 30));
 
             // Native input value stays in the whole format (safe for forms rollup)
@@ -212,8 +189,8 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
             expect(chip!.textContent).toContain('ALPHA LONG');
         });
 
-        it('falls back to defaultRenderFormat value when defaultPartRenderFormat absent', async () => {
-            const engine = makeEngine({ defaultRenderFormat: 'long' });
+        it('falls back to defaultOutputFormat value when defaultPartOutputFormat absent', async () => {
+            const engine = makeEngine({ defaultOutputFormat: 'long' });
             const container = makeContainer();
             const tags = new TagInput();
             await tags.init(container, toCtx(engine));
@@ -224,17 +201,15 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
 
         it('host override via formatId option beats scheme whole-format default', async () => {
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultWholeRenderFormat: 'long',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultWholeOutputFormat: 'long',
+                defaultOutputFormat: 'long',
             });
             const container = makeContainer();
             const tags = new TagInput();
-            // Explicit 'short' overrides the scheme's whole-format default 'long'
             await tags.init(container, toCtx(engine), { formatId: 'short' });
             await tags.setValue('A');
 
-            // When explicitly overridden to 'short', getRendered() returns short format
             expect(tags.getRendered()).toBe('(ALPHA)');
             expect(
                 container.querySelector('.proto-tag')!.textContent,
@@ -246,11 +221,11 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
     });
 
     describe('StatusBanner', () => {
-        it('uses defaultWholeRenderFormat, not the part format', async () => {
+        it('uses defaultWholeOutputFormat, not the part format', async () => {
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultWholeRenderFormat: 'long',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultWholeOutputFormat: 'long',
+                defaultOutputFormat: 'long',
             });
             const container = makeContainer();
             const banner = new StatusBanner();
@@ -263,10 +238,10 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
             expect(banner.getRendered()).toBe('ALPHA LONG');
         });
 
-        it('falls back to defaultRenderFormat when defaultWholeRenderFormat absent', async () => {
+        it('falls back to defaultOutputFormat when defaultWholeOutputFormat absent', async () => {
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultOutputFormat: 'long',
             });
             const container = makeContainer();
             const banner = new StatusBanner();
@@ -278,9 +253,9 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
 
         it('host override via formatId option beats scheme default', async () => {
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultWholeRenderFormat: 'long',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultWholeOutputFormat: 'long',
+                defaultOutputFormat: 'long',
             });
             const container = makeContainer();
             const banner = new StatusBanner();
@@ -292,12 +267,12 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
     });
 
     describe('EzClassifyText', () => {
-        it('uses defaultPartRenderFormat when role=part', async () => {
+        it('uses defaultPartOutputFormat when role=part', async () => {
             const container = makeContainer('part');
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultWholeRenderFormat: 'long',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultWholeOutputFormat: 'long',
+                defaultOutputFormat: 'long',
             });
             const text = new EzClassifyText();
             await text.init(container as HTMLDivElement, toCtx(engine));
@@ -306,12 +281,12 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
             expect(text.getRendered()).toBe('(ALPHA)');
         });
 
-        it('uses defaultWholeRenderFormat when role=whole', async () => {
+        it('uses defaultWholeOutputFormat when role=whole', async () => {
             const container = makeContainer('whole');
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultWholeRenderFormat: 'long',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultWholeOutputFormat: 'long',
+                defaultOutputFormat: 'long',
             });
             const text = new EzClassifyText();
             await text.init(container as HTMLDivElement, toCtx(engine));
@@ -320,11 +295,11 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
             expect(text.getRendered()).toBe('ALPHA LONG');
         });
 
-        it('uses defaultRenderFormat when no role declared', async () => {
+        it('uses defaultOutputFormat when no role declared', async () => {
             const container = makeContainer(); // no role attr
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultOutputFormat: 'long',
             });
             const text = new EzClassifyText();
             await text.init(container as HTMLDivElement, toCtx(engine));
@@ -336,11 +311,10 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
         it('host override via formatId option beats role default', async () => {
             const container = makeContainer('part'); // role=part → would use 'short'
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultOutputFormat: 'long',
             });
             const text = new EzClassifyText();
-            // Explicit 'long' overrides role='part' default 'short'
             await text.init(container as HTMLDivElement, toCtx(engine), {
                 formatId: 'long',
             });
@@ -351,10 +325,10 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
     });
 
     describe('MarkedTextArea', () => {
-        it('passes defaultPartRenderFormat to engine.scan', async () => {
+        it('passes defaultPartOutputFormat to engine.scan', async () => {
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultOutputFormat: 'long',
             });
             const container = makeNativeContainer('textarea');
             const mta = new MarkedTextArea();
@@ -380,10 +354,10 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
     });
 
     describe('MarkedInput', () => {
-        it('passes defaultPartRenderFormat to engine.process', async () => {
+        it('passes defaultPartOutputFormat to engine.process', async () => {
             const engine = makeEngine({
-                defaultPartRenderFormat: 'short',
-                defaultRenderFormat: 'long',
+                defaultPartOutputFormat: 'short',
+                defaultOutputFormat: 'long',
             });
             const container = makeNativeContainer('input');
             const mi = new MarkedInput();
@@ -398,7 +372,6 @@ describe('scheme view defaults: components inherit part/whole role from scheme m
             const processCalls = (engine.process as ReturnType<typeof vi.fn>)
                 .mock.calls;
             expect(processCalls.length).toBeGreaterThan(0);
-            // Find a process call with outputFormat='short'
             const formats = processCalls
                 .map((c: any[]) =>
                     typeof c[1] === 'object' ? c[1]?.outputFormat : undefined,

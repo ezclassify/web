@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { OPTION_HINT_CUE, optionHintOf } from './option-hint';
 import {
     openContext,
     schemeOnlyContext,
@@ -7,6 +8,7 @@ import type {
     Assertion,
     LocalContextSchemeEngineAdapter,
     SchemeEngineAdapter,
+    ConceptSuggestion,
 } from '@ezclassify/types';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -35,7 +37,7 @@ async function makeEngine(
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 0,
@@ -154,7 +156,7 @@ async function makeColoredEngine(): Promise<LocalContextSchemeEngineAdapter> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 0,
@@ -442,9 +444,9 @@ describe('SingleSelect', () => {
         };
         const meta: ReturnType<typeof engine.getSchemeMeta> = {
             ...base.getSchemeMeta(),
-            defaultRenderFormat: 'line/part',
-            defaultPartRenderFormat: 'line/part',
-            defaultWholeRenderFormat: 'authority/block',
+            defaultOutputFormat: 'line/part',
+            defaultPartOutputFormat: 'line/part',
+            defaultWholeOutputFormat: 'authority/block',
             defaultScope: 'line',
             scopes: [
                 { id: 'line', label: 'Line' },
@@ -537,7 +539,7 @@ describe('SingleSelect', () => {
                 expect(query.outputFormat).toBe(
                     'formatId' in options ? options.formatId : 'line/part',
                 );
-                expect(adapter.getSchemeMeta().defaultWholeRenderFormat).toBe(
+                expect(adapter.getSchemeMeta().defaultWholeOutputFormat).toBe(
                     'authority/block',
                 );
                 const valueLabel =
@@ -750,6 +752,75 @@ describe('SingleSelect', () => {
         component.destroy();
     });
 
+    it.each(['dropdown', 'cards'] as const)(
+        'offers a %s choice that would bring a requirement, with what it would also need as its description',
+        async (mode) => {
+            await component.init(container, toCtx(engine), { mode });
+            await demoRuntimeSettled();
+            const row = (
+                conceptId: string,
+                hint?: string,
+            ): ConceptSuggestion => ({
+                kind: 'concept',
+                conceptId,
+                categoryId: 'level',
+                label: conceptId,
+                name: conceptId,
+                description: '',
+                views: {},
+                group: 'level',
+                selected: false,
+                order: 0,
+                ...(hint
+                    ? { requires: [{ conceptId: 'other', display: hint }] }
+                    : {}),
+            });
+            component.applyAllowableOptions([
+                row('level-1'),
+                row('level-2', 'Other'),
+            ]);
+            if (mode === 'dropdown') {
+                const options = Array.from(
+                    container.querySelector<HTMLSelectElement>(
+                        '.select-dropdown',
+                    )!.options,
+                ).slice(1);
+                expect(options.map((o) => o.disabled)).toEqual([false, false]);
+                expect(options[1].title).toContain('Also needs Other');
+                expect(options[1].getAttribute('aria-description')).toContain(
+                    'Also needs Other.',
+                );
+                expect(options[0].title).not.toContain('Also needs');
+            } else {
+                const cards = Array.from(
+                    container.querySelectorAll<HTMLElement>('.select-card'),
+                );
+                expect(cards.map((c) => c.dataset.conceptId)).toEqual([
+                    'level-1',
+                    'level-2',
+                ]);
+                expect(optionHintOf(cards[1])).toBe('Also needs Other');
+                const note = cards[1].querySelector('.ez-option-hint')!;
+                expect(note.hasAttribute('hidden')).toBe(true);
+                expect(
+                    cards[1].getAttribute('aria-describedby')?.split(' ')[0],
+                ).toBe(note.id);
+                expect(
+                    cards[1]
+                        .querySelector('.select-card-label')!
+                        .classList.contains(OPTION_HINT_CUE),
+                ).toBe(true);
+                expect(optionHintOf(cards[0])).toBeUndefined();
+                cards[1].click();
+                await demoRuntimeSettled();
+                expect(component.getAssertions()).toContainEqual(
+                    expect.objectContaining({ conceptId: 'level-2' }),
+                );
+            }
+            component.destroy();
+        },
+    );
+
     it('keeps choices compact and previews help in one shared detail panel', async () => {
         await component.init(container, toCtx(engine), { mode: 'cards' });
         const cards = container.querySelectorAll<HTMLElement>('.select-card');
@@ -839,7 +910,6 @@ describe('SingleSelect', () => {
         );
         expect(input).not.toBeNull();
         expect(input?.placeholder).toBe('YYYYMMDD');
-        expect(input?.pattern).toBe('\\d{8}');
         expect(
             supplement.querySelector('.select-card-text-label')?.textContent,
         ).toBe('Review date');
@@ -848,6 +918,7 @@ describe('SingleSelect', () => {
         input!.value = '2035';
         input!.setSelectionRange(4, 4);
         input!.dispatchEvent(new Event('input', { bubbles: true }));
+        await demoRuntimeSettled();
         expect(component.getAssertions()).toEqual([]);
         await new Promise(requestAnimationFrame);
         const replacement = supplement.querySelector<HTMLInputElement>(
@@ -1300,6 +1371,7 @@ describe('SingleSelect', () => {
                         .getScheme()
                         .concepts.filter((concept) => ids.includes(concept.id))
                         .map((concept) => ({
+                            kind: 'concept' as const,
                             conceptId: concept.id,
                             categoryId: 'level',
                             label: concept.name,

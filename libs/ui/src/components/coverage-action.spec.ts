@@ -2,7 +2,7 @@
  * The coverage action speaks in the scheme's own words for its whole and its
  * parts, and in the generic words when the scheme names none.
  */
-import type { CoverageReport, Vocabulary } from '@ezclassify/types';
+import type { CheckCoverageResult, Vocabulary } from '@ezclassify/types';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { FormsContext } from '../forms/types';
 import { resetLocale, setLocale } from '../i18n';
@@ -13,9 +13,12 @@ const NOT_COVERED = {
     rendered: 'L2',
     missingLabels: ['L2'],
     excessLabels: ['L9'],
-} as unknown as CoverageReport;
+} as unknown as CheckCoverageResult;
 
-const COVERED = { covered: true, rendered: 'L1' } as unknown as CoverageReport;
+const COVERED = {
+    covered: true,
+    rendered: 'L1',
+} as unknown as CheckCoverageResult;
 
 const OWN_WORDS: Vocabulary = {
     whole: { singular: 'banner', plural: 'banners' },
@@ -28,7 +31,7 @@ afterEach(() => {
 });
 
 function action(
-    report: CoverageReport,
+    report: CheckCoverageResult,
     vocabulary?: Vocabulary,
 ): { label: string; text: string; source: string } {
     document.body.innerHTML = '<input id="doc" />';

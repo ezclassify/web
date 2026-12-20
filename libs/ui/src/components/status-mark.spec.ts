@@ -16,6 +16,7 @@ import {
     changeLines,
     ensureStatusMark,
     explainedChanges,
+    recordAppliedFixes,
     schemeChangeWords,
     setStatusMarkError,
     setStatusMarkFindings,
@@ -56,12 +57,29 @@ function makeFix(
     conceptId = `X-${ruleId}`,
 ): Change {
     return {
+        kind: 'rule',
         ruleId,
         action: 'add',
-        add: [{ conceptId, categoryId: 'cat' }],
+        adds: [{ conceptId, categoryId: 'cat' }],
         message,
     };
 }
+
+it('records each value removed by a rule once across repeated reads', () => {
+    const removed = (value: string): Change => ({
+        kind: 'rule',
+        ruleId: 'remove-expired',
+        action: 'remove',
+        removes: [{ categoryId: 'issue', conceptId: 'DATE', value }],
+        message: 'Removed an expired date.',
+    });
+    const history = new Map<string, Change>();
+    const first = removed('2026-01-01');
+    const second = removed('2026-02-01');
+    recordAppliedFixes(history, [first, second]);
+    recordAppliedFixes(history, [removed('2026-01-01')]);
+    expect([...history.values()]).toEqual([first, second]);
+});
 
 /** A fact the marking holds, stated unless a rule is named for it. */
 function held(conceptId: string, sourceRule?: string): Assertion {
@@ -159,14 +177,15 @@ describe("a field's words for its changes", () => {
                     categoryOrder: ['release'],
                 },
             ],
-            defaultRenderFormat: 'banner',
+            defaultOutputFormat: 'banner',
         },
         field: { formatId: 'banner', part: false, scopes: [] },
     };
     const added: Change = {
+        kind: 'rule',
         ruleId: 'r1',
         action: 'add',
-        add: [{ conceptId: 'NOT_ABROAD', categoryId: 'release' }],
+        adds: [{ conceptId: 'NOT_ABROAD', categoryId: 'release' }],
         message: 'ignored',
     };
 
@@ -460,13 +479,39 @@ describe('field tools findings', () => {
             {
                 report: {
                     messages: ['First error.', 'Second error.'],
+                    errors: [
+                        {
+                            id: 'first',
+                            kind: 'rule',
+                            ruleId: 'needs-level',
+                            message: 'First error.',
+                        },
+                        {
+                            id: 'second',
+                            kind: 'rule',
+                            ruleId: 'needs-owner',
+                            message: 'Second error.',
+                        },
+                    ],
                     warnings: [],
                     fixes: [
                         {
                             label: 'Resolve both',
                             fix: {
+                                resolves: ['first', 'second'],
                                 rendered: 'X',
                                 message: 'Resolve both.',
+                                adds: [],
+                                removes: [],
+                                keeps: [],
+                            },
+                        },
+                        {
+                            label: 'Resolve second',
+                            fix: {
+                                resolves: ['second'],
+                                rendered: 'Y',
+                                message: 'Resolve second.',
                                 adds: [],
                                 removes: [],
                                 keeps: [],
@@ -494,9 +539,21 @@ describe('field tools findings', () => {
         )!;
         expect(popup.querySelector('[role="tab"]')).toBe(attention);
         expect(attention.getAttribute('aria-selected')).toBe('true');
-        expect(document.activeElement).toBe(
-            popup.querySelector('.ez-validation-errors__fix'),
+        const [both, second] = popup.querySelectorAll<HTMLButtonElement>(
+            '.ez-validation-errors__fix',
         );
+        expect(document.activeElement).toBe(both);
+        const descriptions = (button: HTMLButtonElement) =>
+            button
+                .getAttribute('aria-describedby')!
+                .split(' ')
+                .map((id) => {
+                    const message = document.getElementById(id)!;
+                    expect(popup.contains(message)).toBe(true);
+                    return message.textContent;
+                });
+        expect(descriptions(both)).toEqual(['First error.', 'Second error.']);
+        expect(descriptions(second)).toEqual(['Second error.']);
         expect(badge?.textContent).toBe('3');
         corrections.click();
         expect(badge?.textContent).toBe('2');
@@ -583,8 +640,8 @@ describe('setStatusMarkFixes state machine', () => {
         const foreign = { conceptId: 'FOREIGN', categoryId: 'other' };
         const sample = makeFix('mixed', 'A mixed correction.', 'LOCAL');
         const changes: Change[] = [
-            { ...sample, add: [...sample.add!, foreign] },
-            { ...makeFix('foreign'), add: [foreign] },
+            { ...sample, adds: [...sample.adds!, foreign] },
+            { ...makeFix('foreign'), adds: [foreign] },
         ];
         const verify = () => {
             expect(
@@ -911,16 +968,18 @@ describe('tooltip content', () => {
         setStatusMarkFixes(wrap, [
             makeFix('adds', 'ignored', 'USA'),
             {
+                kind: 'rule',
                 ruleId: 'drops',
                 action: 'remove',
-                remove: [{ conceptId: 'OLD', categoryId: 'cat' }],
+                removes: [{ conceptId: 'OLD', categoryId: 'cat' }],
                 message: 'ignored',
             },
             {
+                kind: 'rule',
                 ruleId: 'swaps',
                 action: 'replace',
-                remove: [{ conceptId: 'LOW', categoryId: 'level' }],
-                add: [{ conceptId: 'HIGH', categoryId: 'level' }],
+                removes: [{ conceptId: 'LOW', categoryId: 'level' }],
+                adds: [{ conceptId: 'HIGH', categoryId: 'level' }],
                 message: 'ignored',
             },
         ]);
@@ -939,7 +998,7 @@ describe('tooltip content', () => {
         const mark = ensureStatusMark(wrap, { shape: 'input' });
         setStatusMarkFixes(wrap, [
             {
-                ruleId: '_recognition_case',
+                kind: 'recognition-case',
                 action: 'reorder',
                 message: 'Read it.',
             },
@@ -998,7 +1057,7 @@ describe('tooltip content', () => {
                         conceptId: 'FROM_WHOLE',
                         categoryId: 'cat',
                         confidence: 'inferred',
-                        source: 'context',
+                        source: 'whole',
                         sourceRule: 'shares',
                     },
                 ],
@@ -1040,9 +1099,10 @@ describe('tooltip content', () => {
 
     it('leaves out a removal whose concept the field holds again', () => {
         const removed = (conceptId: string): Change => ({
+            kind: 'rule',
             ruleId: 'drops',
             action: 'remove',
-            remove: [{ conceptId, categoryId: 'cat' }],
+            removes: [{ conceptId, categoryId: 'cat' }],
             message: `Rule "drops": removed "${conceptId}"`,
         });
         expect(
@@ -1055,18 +1115,29 @@ describe('tooltip content', () => {
     });
 
     it('explains repaired tier prefixes inside a token and leaves out hidden additions', () => {
-        const tierRule = '_tier_child_requires_parent';
+        const tierRule = 'tier-child-requires-parent';
+        const tier = (message: string, id: string): Change => ({
+            kind: tierRule,
+            message,
+            action: 'add',
+            adds: [{ categoryId: 'cat', conceptId: id }],
+        });
+        const derived = (id: string) => ({
+            ...held(id),
+            source: 'infer',
+            sourceCode: tierRule,
+        });
         const applied = [
-            makeFix(tierRule, 'Added head', 'HEAD'),
-            makeFix(tierRule, 'Added middle tier', 'MIDDLE'),
-            makeFix(tierRule, 'Added an omitted parent', 'OMITTED'),
+            tier('Added head', 'HEAD'),
+            tier('Added middle tier', 'MIDDLE'),
+            tier('Added an omitted parent', 'OMITTED'),
             makeFix('expand', 'Added a group member', 'MEMBER'),
         ];
         const holds = [
-            held('HEAD', tierRule),
-            held('MIDDLE', tierRule),
+            derived('HEAD'),
+            derived('MIDDLE'),
             held('CHILD'),
-            held('OMITTED', tierRule),
+            derived('OMITTED'),
             held('GROUP'),
             held('MEMBER', 'expand'),
         ];
@@ -1127,19 +1198,21 @@ describe('tooltip content', () => {
             [
                 makeFix('own', 'Rule "own": added "MINE"', 'MINE'),
                 {
+                    kind: 'rule',
                     ruleId: 'far',
                     action: 'add',
-                    add: [{ conceptId: 'FAR', categoryId: 'other' }],
+                    adds: [{ conceptId: 'FAR', categoryId: 'other' }],
                     message: 'Rule "far": added "FAR"',
                 },
                 {
+                    kind: 'rule',
                     ruleId: 'swap',
                     action: 'replace',
-                    remove: [{ conceptId: 'OLD', categoryId: 'other' }],
-                    add: [{ conceptId: 'NEW', categoryId: 'cat' }],
+                    removes: [{ conceptId: 'OLD', categoryId: 'other' }],
+                    adds: [{ conceptId: 'NEW', categoryId: 'cat' }],
                     message: 'Rule "swap": NEW in place of OLD',
                 },
-                { ruleId: '_order', action: 'reorder', message: 'Moved it.' },
+                { kind: 'order', action: 'reorder', message: 'Moved it.' },
             ],
             [
                 held('MINE', 'own'),
@@ -1163,24 +1236,27 @@ describe('tooltip content', () => {
         // One rule that removes two concepts made two changes.
         setStatusMarkFixes(wrap, [
             {
+                kind: 'rule',
                 ruleId: 'adds',
                 action: 'add',
-                add: [{ conceptId: 'A', categoryId: 'c' }],
+                adds: [{ conceptId: 'A', categoryId: 'c' }],
                 message: 'A is required.',
             },
             {
+                kind: 'rule',
                 ruleId: 'removes',
                 action: 'remove',
-                remove: [{ conceptId: 'B', categoryId: 'c' }],
+                removes: [{ conceptId: 'B', categoryId: 'c' }],
                 message: 'A excludes the rest.',
             },
             {
+                kind: 'rule',
                 ruleId: 'removes',
                 action: 'remove',
-                remove: [{ conceptId: 'C', categoryId: 'c' }],
+                removes: [{ conceptId: 'C', categoryId: 'c' }],
                 message: 'A excludes the rest.',
             },
-            { ruleId: '_order', action: 'reorder', message: 'Moved it.' },
+            { kind: 'order', action: 'reorder', message: 'Moved it.' },
         ]);
 
         await hoverPastIntent(mark);

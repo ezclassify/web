@@ -9,7 +9,7 @@ import type {
     Assertion,
     Fix,
     SchemePublicView,
-    Suggestion,
+    ConceptSuggestion,
 } from '@ezclassify/types';
 import type {
     ComposerCommitted,
@@ -60,8 +60,11 @@ export interface ComposerPortField {
     /** The one category the field is bound to, if any. */
     categoryId?(): string | undefined;
     /** See ComposerPort.suggestions. */
-    suggestions(live?: readonly Assertion[]): Promise<Suggestion[]>;
-    gated(query: string, live: readonly Assertion[]): Promise<Suggestion[]>;
+    suggestions(live?: readonly Assertion[]): Promise<ConceptSuggestion[]>;
+    gated(
+        query: string,
+        live: readonly Assertion[],
+    ): Promise<ConceptSuggestion[]>;
     committed(): ComposerCommitted;
     /** See ComposerPort.reentered. */
     reentered?(): void;
@@ -117,7 +120,7 @@ export function fieldSurfaces(
     const outputs = meta.formats ?? [];
     return {
         surface: scope ?? outputs.find((f) => f.id === formatId)?.surface,
-        defaultSurface: defaultSurfaceOf(outputs, meta.defaultRenderFormat),
+        defaultSurface: defaultSurfaceOf(outputs, meta.defaultOutputFormat),
     };
 }
 

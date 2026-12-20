@@ -1,12 +1,10 @@
-import type {
-    ContextSchemeEngineAdapter,
-    ProcessingContext,
-} from '@ezclassify/types';
+import type { MarkingPlacement } from './scheme-parts';
+import type { ContextSchemeEngineAdapter } from '@ezclassify/types';
 import type {
     EzClassifyState,
     EzClassifyStore,
 } from './store/ezclassify-store';
-import { documentParts } from './components/component-base-readonly';
+import { partsOption } from './components/component-base-readonly';
 
 export const REQUIRED_WHEN = 'data-ezclassify-required-when';
 
@@ -21,7 +19,7 @@ export function bindRequiredWhen(
     engine: ContextSchemeEngineAdapter,
     sources: {
         parent?: string;
-        context?: () => ProcessingContext | undefined;
+        placement?: () => MarkingPlacement | undefined;
         parts?: () => readonly string[] | undefined;
     } = {},
 ): () => void {
@@ -51,20 +49,21 @@ export function bindRequiredWhen(
             return;
         }
         try {
-            const context = sources.context?.();
-            const parts = documentParts(sources.parts);
+            const placement = partsOption(sources.parts, sources.placement?.());
             const result = engine.process(state.assertions, {
                 evaluateConditions: [name],
-                ...(context && { context }),
-                ...(parts && { parts }),
+                ...placement,
                 signal,
             });
             if (result instanceof Promise)
                 report('Checking whether this field is required.');
             const answer = result instanceof Promise ? await result : result;
             if (signal.aborted) return;
-            const required = answer.conditionResults?.[0];
-            if (typeof required !== 'boolean') {
+            const outcome = answer.conditionResults?.find(
+                (condition) => condition.name === name,
+            )?.outcome;
+            const required = outcome === 'holds';
+            if (!outcome || outcome === 'unsettled') {
                 report(
                     'Could not determine whether the condition "' +
                         name +

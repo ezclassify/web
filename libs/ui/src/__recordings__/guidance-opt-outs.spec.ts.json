@@ -2,52 +2,95 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0bc184604f6ea6dd15fb14b2db13801ab960576c03d2ccc6338c4436bb766688": {
+        "12636382e2c42357dfaa1daad1fc2379766a8f1bde276db086417d3147a02102": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "single": true
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "71a1c4df7981290214498930c734a0aa0830f79ddff7f51da7f0c02206730ced",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "13291ed5fcc6ae8ba013cdb6e43e05b2a048cd37d05df680b24a70e5b17944e3": {
+            "body": [
+                {
+                    "categoryOrder": ["level"],
+                    "categorySeparators": { "level": "/" },
+                    "categoryViews": { "level": "default" },
+                    "id": "portion",
+                    "mode": "inline",
+                    "separator": "//",
+                    "surface": "marking"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "71a1c4df7981290214498930c734a0aa0830f79ddff7f51da7f0c02206730ced",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "14e1e2c78d4fc61822d741e3757373f163a0dd4c4447e39e660ce95fd480c144": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "71a1c4df7981290214498930c734a0aa0830f79ddff7f51da7f0c02206730ced",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "61def607e70737e61b584b1d599470a66050695bf3be33dd914ea8cee6156619": {
             "body": {
-                "contextId": "sbx-ee39bb2a3b94556793663ce0134863ffb3c683798579e8d296672f64b0691f1a"
+                "defaultOutputFormat": "portion",
+                "defaultPartOutputFormat": "portion",
+                "defaultWholeOutputFormat": "portion",
+                "description": "Opt-out Test test fixture.",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "optout-test",
+                "name": "Opt-out Test",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "71a1c4df7981290214498930c734a0aa0830f79ddff7f51da7f0c02206730ced",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "66093396aa16d8a040922d378a75126d880c592548915b8ae05af58ce2d87d99": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "71a1c4df7981290214498930c734a0aa0830f79ddff7f51da7f0c02206730ced",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "7300a4c5f0545d84f6d65110ba1e33d72efd661bcbc3c766528f4f0686ac7550": {
+            "body": {
+                "contextId": "sbx-71a1c4df7981290214498930c734a0aa0830f79ddff7f51da7f0c02206730ced"
             },
             "method": "PUT",
             "statusCode": 200
         },
-        "160788048e220adf3b6abadc39cd1b248b4c0de505a78b9917fda48c2d209772": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "ee39bb2a3b94556793663ce0134863ffb3c683798579e8d296672f64b0691f1a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "987da081519f13bd8b5b298011f58de792351a4abf17f49ddc083422d4de59e4": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "U",
-                    "name": "Unclassified",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "U" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "ee39bb2a3b94556793663ce0134863ffb3c683798579e8d296672f64b0691f1a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "9d188f6f90a51219b00ea6040579a6f5e9e3903d3cd4b347ffbcf0b60b5a275f": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "ee39bb2a3b94556793663ce0134863ffb3c683798579e8d296672f64b0691f1a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "a4ce2561ab96a9844cc6f11fa00c1b9b8b1d4c5094b5d4d12393e52b438f105e": {
+        "79f92902e59dd480f1f4a89800973b9a19e7646d28c37fd550338ed9903c931b": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -82,32 +125,33 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "ee39bb2a3b94556793663ce0134863ffb3c683798579e8d296672f64b0691f1a",
+                "x-ezclassify-resolved-composition": "71a1c4df7981290214498930c734a0aa0830f79ddff7f51da7f0c02206730ced",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "af144f458ac9f5abaae52a24b034a13345e15a39fc73af012c5390ae0a31db3a": {
+        "7b49a5ac597e683e76cf54da9871149452cb1990c8aa561fc77d861411046501": {
             "body": [
                 {
-                    "categoryOrder": ["level"],
-                    "categorySeparators": { "level": "/" },
-                    "categoryViews": { "level": "default" },
-                    "id": "portion",
-                    "mode": "inline",
-                    "separator": "//",
-                    "surface": "marking"
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "U",
+                    "name": "Unclassified",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "U" }
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "ee39bb2a3b94556793663ce0134863ffb3c683798579e8d296672f64b0691f1a",
+                "x-ezclassify-resolved-composition": "71a1c4df7981290214498930c734a0aa0830f79ddff7f51da7f0c02206730ced",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "b423a3d3e12f524352cb4e1a21996868a1c4e32b3369aa25a6f6e7d473b53444": {
+        "d13b584e2a926e6dde3a005b6a135080db337051265cead019338c932d05af42": {
             "body": {
                 "id": "optout-test",
                 "scheme": {
@@ -126,50 +170,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "ee39bb2a3b94556793663ce0134863ffb3c683798579e8d296672f64b0691f1a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "dab4524ec83bde34ff13e104580a107ef90310c6229f9bbaae5c1335d44c706f": {
-            "body": {
-                "defaultRenderFormat": "portion",
-                "description": "Opt-out Test test fixture.",
-                "embeddedMarking": [
-                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
-                ],
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "optout-test",
-                "name": "Opt-out Test",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "ee39bb2a3b94556793663ce0134863ffb3c683798579e8d296672f64b0691f1a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "e6c95b740df1569e207cf4035a972e9a854cb9afe01cb5e18eb8a5e59ae00d4c": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "max",
-                    "single": true
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "ee39bb2a3b94556793663ce0134863ffb3c683798579e8d296672f64b0691f1a",
+                "x-ezclassify-resolved-composition": "71a1c4df7981290214498930c734a0aa0830f79ddff7f51da7f0c02206730ced",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

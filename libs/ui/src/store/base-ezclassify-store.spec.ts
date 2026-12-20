@@ -24,7 +24,7 @@ import {
     type EzClassifyStoreProcessResult,
     type FacetState,
 } from './ezclassify-store';
-import type { Assertion, Suggestion } from '@ezclassify/types';
+import type { Assertion, ConceptSuggestion } from '@ezclassify/types';
 import { EMPTY_RENDER_ASSESSMENT, mockAssertion } from '../engine-result-mock';
 import { levelState, onLevelState } from './page-rollup-harness';
 
@@ -202,7 +202,8 @@ describe('BaseEzClassifyStore', () => {
         });
         const errors = [
             {
-                constraintId: '_invalid_contributor',
+                id: 'invalid-contributor',
+                kind: 'invalid-contributor',
                 message: 'A contributor is invalid.',
             },
         ];
@@ -388,11 +389,11 @@ describe('BaseEzClassifyStore', () => {
             const engine = passThroughEngine({
                 getScheme: () => scheme,
                 process(input, options) {
-                    reads.push(options?.context?.role);
+                    reads.push(options?.role);
                     return passThroughEngine().process(input);
                 },
                 aggregateAssertions(sets, options) {
-                    rollups.push(options?.context?.role);
+                    rollups.push(options?.role);
                     return passThroughEngine().aggregateAssertions(sets);
                 },
             });
@@ -562,7 +563,7 @@ describe('BaseEzClassifyStore', () => {
                 },
                 getSchemeMeta: () => ({
                     scopes: [],
-                    defaultPartRenderFormat: 'short',
+                    defaultPartOutputFormat: 'short',
                 }),
             }),
             { format: 'banner' },
@@ -659,9 +660,17 @@ describe('BaseEzClassifyStore', () => {
     });
 
     it('delivers per-category facet state via engine.suggest', async () => {
-        const suggestions: Suggestion[] = [
-            { categoryId: 'cat', conceptId: 'opt1' } as Suggestion,
-            { categoryId: 'cat', conceptId: 'opt2' } as Suggestion,
+        const suggestions: ConceptSuggestion[] = [
+            {
+                kind: 'concept',
+                categoryId: 'cat',
+                conceptId: 'opt1',
+            } as ConceptSuggestion,
+            {
+                kind: 'concept',
+                categoryId: 'cat',
+                conceptId: 'opt2',
+            } as ConceptSuggestion,
         ];
         const store = new TestStore(
             passThroughEngine({ suggest: () => ({ suggestions }) }),
@@ -680,16 +689,17 @@ describe('BaseEzClassifyStore', () => {
         // `code` offers the codes of whichever `path` the marking holds, like
         // a list of codes keyed by the path chosen above it.
         function pathCodes(context: Assertion[]): {
-            suggestions: Suggestion[];
+            suggestions: ConceptSuggestion[];
         } {
             const path = context.find((a) => a.categoryId === 'path');
             return {
                 suggestions: path
                     ? [
                           {
+                              kind: 'concept',
                               categoryId: 'code',
                               conceptId: `${path.conceptId}-1`,
-                          } as Suggestion,
+                          } as ConceptSuggestion,
                       ]
                     : [],
             };
@@ -886,9 +896,17 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
                     result.valid = false;
                     result.errors = [
                         {
-                            constraintId: 'closed',
+                            id: 'closed',
+                            kind: 'rule',
+                            ruleId: 'closed',
                             message: 'No note here',
-                            affectedConcepts: ['TEXT'],
+                            affectedConcepts: [
+                                {
+                                    categoryId: 'note',
+                                    conceptId: 'TEXT',
+                                    value: 'J. Rivera',
+                                },
+                            ],
                         },
                     ];
                 }
@@ -900,7 +918,7 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
             });
             const options = vi.fn(
                 async (): Promise<
-                    Record<string, { suggestions: Suggestion[] }>
+                    Record<string, { suggestions: ConceptSuggestion[] }>
                 > => {
                     if (answer === 'superseded') await pending;
                     if (answer === 'partial') return {};
@@ -908,7 +926,12 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
                         note: {
                             suggestions:
                                 answer === 'open'
-                                    ? [note as unknown as Suggestion]
+                                    ? [
+                                          {
+                                              ...note,
+                                              kind: 'concept',
+                                          } as unknown as ConceptSuggestion,
+                                      ]
                                     : [],
                         },
                     };
@@ -1205,7 +1228,7 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
 
 describe('facetStateEqual', () => {
     const prev = (
-        allowable: Suggestion[] | null,
+        allowable: ConceptSuggestion[] | null,
         selected: Assertion[],
     ): FacetState => ({
         allowableOptions: allowable,
@@ -1218,8 +1241,12 @@ describe('facetStateEqual', () => {
     });
 
     it('returns true when concept+category pairs match', () => {
-        const a: Suggestion[] = [
-            { categoryId: 'c', conceptId: 'x' } as Suggestion,
+        const a: ConceptSuggestion[] = [
+            {
+                kind: 'concept',
+                categoryId: 'c',
+                conceptId: 'x',
+            } as ConceptSuggestion,
         ];
         const sel: Assertion[] = [
             { categoryId: 'c', conceptId: 'y' } as Assertion,
@@ -1227,23 +1254,45 @@ describe('facetStateEqual', () => {
         expect(
             facetStateEqual(
                 prev(a, sel),
-                [{ categoryId: 'c', conceptId: 'x' } as Suggestion],
+                [
+                    {
+                        kind: 'concept',
+                        categoryId: 'c',
+                        conceptId: 'x',
+                    } as ConceptSuggestion,
+                ],
                 [{ categoryId: 'c', conceptId: 'y' } as Assertion],
             ),
         ).toBe(true);
     });
 
     it('ignores order in the allowable + selected sets', () => {
-        const a: Suggestion[] = [
-            { categoryId: 'c', conceptId: 'x' } as Suggestion,
-            { categoryId: 'c', conceptId: 'y' } as Suggestion,
+        const a: ConceptSuggestion[] = [
+            {
+                kind: 'concept',
+                categoryId: 'c',
+                conceptId: 'x',
+            } as ConceptSuggestion,
+            {
+                kind: 'concept',
+                categoryId: 'c',
+                conceptId: 'y',
+            } as ConceptSuggestion,
         ];
         expect(
             facetStateEqual(
                 prev(a, []),
                 [
-                    { categoryId: 'c', conceptId: 'y' } as Suggestion,
-                    { categoryId: 'c', conceptId: 'x' } as Suggestion,
+                    {
+                        kind: 'concept',
+                        categoryId: 'c',
+                        conceptId: 'y',
+                    } as ConceptSuggestion,
+                    {
+                        kind: 'concept',
+                        categoryId: 'c',
+                        conceptId: 'x',
+                    } as ConceptSuggestion,
                 ],
                 [],
             ),
@@ -1251,13 +1300,23 @@ describe('facetStateEqual', () => {
     });
 
     it('returns false when an allowable concept differs', () => {
-        const a: Suggestion[] = [
-            { categoryId: 'c', conceptId: 'x' } as Suggestion,
+        const a: ConceptSuggestion[] = [
+            {
+                kind: 'concept',
+                categoryId: 'c',
+                conceptId: 'x',
+            } as ConceptSuggestion,
         ];
         expect(
             facetStateEqual(
                 prev(a, []),
-                [{ categoryId: 'c', conceptId: 'z' } as Suggestion],
+                [
+                    {
+                        kind: 'concept',
+                        categoryId: 'c',
+                        conceptId: 'z',
+                    } as ConceptSuggestion,
+                ],
                 [],
             ),
         ).toBe(false);
@@ -1282,8 +1341,8 @@ describe('BaseEzClassifyStore setRenderedOutput', () => {
             getSchemeMeta: () =>
                 ({
                     scopes: [],
-                    defaultRenderFormat: 'whole',
-                    defaultPartRenderFormat: 'part',
+                    defaultOutputFormat: 'whole',
+                    defaultPartOutputFormat: 'part',
                     formats: [{ id: 'whole' }, { id: 'part' }],
                 }) as never,
             process(input, options) {

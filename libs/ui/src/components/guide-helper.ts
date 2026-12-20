@@ -10,7 +10,7 @@
  *
  * Every rule is tracked by its guide and its id together. A Context's guides
  * sit side by side, so two guides that use the same rule id show two rows, and
- * the selection sent to `evaluateMany` names each rule's guide.
+ * the selection sent to `evaluate` names each rule's guide.
  *
  * With `data-ezclassify-bound-to="<marking id>"` on its host, copying the
  * computed marking also writes it to that marking through the store.
@@ -441,9 +441,11 @@ export class GuideChecklist extends ReadOnlyComponentBase {
             views.map((view) => {
                 const rules = new Map<string, GuideRuleView>();
                 for (const category of view.categories) {
-                    for (const rule of category.items) rules.set(rule.id, rule);
+                    for (const rule of category.items)
+                        rules.set(rule.rule.ruleId, rule);
                 }
-                for (const rule of view.uncategorized) rules.set(rule.id, rule);
+                for (const rule of view.uncategorized)
+                    rules.set(rule.rule.ruleId, rule);
                 return [view.id, rules];
             }),
         );
@@ -646,8 +648,8 @@ export class GuideChecklist extends ReadOnlyComponentBase {
     private updateScanNominations(results: GuideScanResult[]): void {
         this.nominatedRules = new Set();
         for (const { guideId, rule } of results) {
-            if (!this.rulesByGuide.get(guideId)?.has(rule.id)) continue;
-            this.nominatedRules.add(selectionKey(guideId, rule.id));
+            if (!this.rulesByGuide.get(guideId)?.has(rule.ruleId)) continue;
+            this.nominatedRules.add(selectionKey(guideId, rule.ruleId));
         }
         const count = this.nominatedRules.size;
         if (count > 0) {
@@ -999,13 +1001,13 @@ export class GuideChecklist extends ReadOnlyComponentBase {
         showOutcomes: boolean,
         showRationale: boolean,
     ): HTMLDivElement {
-        const key = selectionKey(guideId, rule.id);
+        const key = selectionKey(guideId, rule.rule.ruleId);
         // The guide's position, not its id, keeps the detail id a valid,
         // unique token when two guides share a rule id.
-        const detailId = `rule-${viewIndex}-${rule.id}-detail-${this.uid}`;
+        const detailId = `rule-${viewIndex}-${rule.rule.ruleId}-detail-${this.uid}`;
         const row = document.createElement('div');
         row.className = 'ezc-guide-rule';
-        row.dataset.ruleId = rule.id;
+        row.dataset.ruleId = rule.rule.ruleId;
         row.dataset.guideId = guideId;
         this.ruleByRow.set(row, rule);
         this.guideByRow.set(row, guideId);
@@ -1015,13 +1017,16 @@ export class GuideChecklist extends ReadOnlyComponentBase {
 
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
-        checkbox.value = rule.id;
+        checkbox.value = rule.rule.ruleId;
         checkbox.checked = this.selectedRules.has(key);
         if (rule.description)
             checkbox.setAttribute('aria-describedby', detailId);
         checkbox.addEventListener('change', () => {
             if (checkbox.checked) {
-                this.selectedRules.set(key, { guideId, ruleId: rule.id });
+                this.selectedRules.set(key, {
+                    guideId,
+                    ruleId: rule.rule.ruleId,
+                });
             } else {
                 this.selectedRules.delete(key);
             }
@@ -1079,7 +1084,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
         const row = document.createElement('div');
         row.className =
             'ezc-guide-rule ezc-guide-rule--auto ezc-guide-rule--inactive';
-        row.dataset.ruleId = rule.id;
+        row.dataset.ruleId = rule.rule.ruleId;
         row.dataset.guideId = guideId;
         this.ruleByRow.set(row, rule);
         this.guideByRow.set(row, guideId);
@@ -1088,7 +1093,7 @@ export class GuideChecklist extends ReadOnlyComponentBase {
 
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
-        checkbox.value = rule.id;
+        checkbox.value = rule.rule.ruleId;
         checkbox.disabled = true;
         checkbox.checked = false;
         label.appendChild(checkbox);
@@ -1264,10 +1269,8 @@ export class GuideChecklist extends ReadOnlyComponentBase {
                     selectionKey(entry.rule.artifact.id, entry.rule.ruleId),
                 );
         }
-        if (this.views.length === 1) {
-            for (const rule of evaluation.activeComputedRules)
-                keys.add(selectionKey(this.views[0].id, rule.id));
-        }
+        for (const { rule } of evaluation.activeComputedRules)
+            keys.add(selectionKey(rule.artifact.id, rule.ruleId));
         return keys;
     }
 
@@ -1303,10 +1306,15 @@ export class GuideChecklist extends ReadOnlyComponentBase {
     }
 
     private renderResultValue(): void {
-        const marking = this.lastEvaluation?.aggregatedMarking ?? '';
+        const targets = this.lastEvaluation?.targets ?? [];
+        const marking = targets.length === 1 ? targets[0].rendered : '';
         this.resultOutput.textContent = this.evaluationPending
             ? 'Evaluating…'
-            : marking || EMPTY_VALUE;
+            : targets.length > 1
+              ? targets
+                    .map(({ scheme, rendered }) => scheme.id + ': ' + rendered)
+                    .join(' · ')
+              : marking || EMPTY_VALUE;
         this.copyBtn.disabled =
             this.evaluationPending || this.evaluationFailed || !marking;
     }
@@ -1328,11 +1336,20 @@ export class GuideChecklist extends ReadOnlyComponentBase {
             this.settleEvaluation(token, null, false);
             return null;
         }
-        const selection = this.getSelections();
+        const groups = new Map<string, string[]>();
+        for (const { guideId, ruleId } of this.getSelections()) {
+            const ids = groups.get(guideId) ?? [];
+            ids.push(ruleId);
+            groups.set(guideId, ids);
+        }
+        const selection = Array.from(groups, ([guideId, ruleIds]) => ({
+            guideId,
+            ruleIds,
+        }));
 
         let outcome: MaybePromise<EvaluationResult>;
         try {
-            outcome = adapter.evaluateMany(selection);
+            outcome = adapter.evaluate(selection);
         } catch (error) {
             console.error(
                 '[GuideChecklist] evaluating the selected rules failed:',
@@ -1424,7 +1441,8 @@ export class GuideChecklist extends ReadOnlyComponentBase {
 
     private handleCopy(): void {
         if (this.evaluationPending || this.evaluationFailed) return;
-        const marking = this.lastEvaluation?.aggregatedMarking ?? '';
+        const targets = this.lastEvaluation?.targets ?? [];
+        const marking = targets.length === 1 ? targets[0].rendered : '';
         if (!marking) return;
 
         if (typeof navigator !== 'undefined' && navigator.clipboard) {

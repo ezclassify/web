@@ -8,7 +8,7 @@ import type {
 import {
     roleNoun,
     type Assertion,
-    type CoverageReport,
+    type CheckCoverageResult,
     type ProcessResult,
     type ValidationError,
 } from '@ezclassify/types';
@@ -106,29 +106,13 @@ export interface RollupEventDetail {
     buckets: RollupBucketDetail[];
 }
 
-//
-// The coverage pass reads each whole and each of its parts on every form
-// change: one `process()` per whole, one per part. With N parts and M wholes,
-// one keystroke can produce O(N+M) engine calls, and every call is a network
-// round-trip under a remote Context.
-//
-// We cache the result of `process(rendered, { format, context })` keyed by the
-// tuple (bucket, rendered, role, partOfRendered, format). The cache is LRU with
-// a cap of 256 entries, large enough to hold the common work of a form session
-// (typically 10-30 distinct markings x 2 roles), small enough to survive long
-// sessions without leaking memory. Cleared on session destroy and exposed as
-// `clearRollupProcessCache()` for tests.
-//
-// Each adapter gets its own partition. Two Contexts can carry the same scheme
-// over a different guide or access composition, which is exactly what decides
-// whether a marking validates. A single shared table would hand one Context's
-// answer to the other, and one Context's teardown would throw away every other
-// Context's work.
+// Coverage can read every part on each edit. Keep results per adapter because
+// two Contexts may use the same scheme with different installed components.
 interface ProcessCacheKey {
     bucket: BucketKey;
     rendered: string;
     role: 'whole' | 'part';
-    partOfRendered: string;
+    wholeMarking: string;
     format: string;
 }
 
@@ -143,10 +127,7 @@ interface AdapterPartition {
 
 const processCaches = new WeakMap<object, AdapterPartition>();
 
-// Bumped by a clear-all. Partitions are held weakly, so there is no list to walk
-// and no way to empty them one by one; a stale generation retires a partition on
-// its next use instead. Holding the adapters strongly to get that list would
-// keep a destroyed session's adapter and its results alive.
+// A generation change invalidates every partition without retaining its adapter.
 let cacheGeneration = 0;
 
 /** The cache for `adapter`, rebuilt if a clear-all has happened since. */
@@ -165,40 +146,38 @@ function partitionFor(adapter: object): AdapterPartition {
 }
 
 function cacheKey(k: ProcessCacheKey): string {
-    return `${k.bucket}\x1f${k.role}\x1f${k.format}\x1f${k.partOfRendered}\x1f${k.rendered}`;
+    return `${k.bucket}\x1f${k.role}\x1f${k.format}\x1f${k.wholeMarking}\x1f${k.rendered}`;
 }
 
 /**
- * Run `scheme.process` through the rollup LRU cache so repeated reads of the
- * same (bucket, role, rendered, partOf) tuple reuse their prior result instead
- * of re-hitting the engine or the wire.
+ * Reuse a coverage result while the bucket, role, format and both marking texts
+ * match. A whole with assertions can carry facts absent from its text, so its
+ * parts always get a fresh result.
  */
 export async function processRollupMarking(
     ctx: Pick<FormsContext, 'defaultFormat'>,
     scheme: BucketScheme,
     rendered: string,
-    context: {
+    placement: {
         role: 'whole' | 'part';
-        partOf?: { rendered: string; assertions?: Assertion[] };
+        document?: { whole: { marking: string; assertions?: Assertion[] } };
     },
 ): Promise<ProcessResult> {
-    // The text cache cannot distinguish different blocks under one banner.
-    if (context.partOf?.assertions?.length)
+    if (placement.document?.whole?.assertions?.length)
         return scheme.process(rendered, {
             outputFormat: ctx.defaultFormat,
-            context,
+            ...placement,
         });
     const key = cacheKey({
         bucket: scheme.bucket,
         rendered,
-        role: context.role,
-        partOfRendered: context.partOf?.rendered ?? '',
+        role: placement.role,
+        wholeMarking: placement.document?.whole?.marking ?? '',
         format: ctx.defaultFormat,
     });
     const partition = partitionFor(scheme.adapter);
     const hit = partition.entries.get(key);
     if (hit) {
-        // LRU: move to the end
         partition.entries.delete(key);
         partition.entries.set(key, hit);
         return hit;
@@ -208,7 +187,7 @@ export async function processRollupMarking(
     const pending = Promise.resolve(
         scheme.process(rendered, {
             outputFormat: ctx.defaultFormat,
-            context,
+            ...placement,
         }),
     )
         .then((result) => {
@@ -845,7 +824,7 @@ export function setOutputsIncomplete(
 /**
  * Per-whole coverage pass: multi-whole partitioning (binding-model §2/§7). For
  * each whole, read its parts in the part role against it, run one
- * `checkCoverage(parts, whole)` call, write the whole's computed state into
+ * `checkCoverage(whole, parts)` call, write the whole's computed state into
  * `ctx.aggregates`, and dispatch coverage events on the parts. A change to the
  * whole is checked here too: when the whole's rendered string shifts, every
  * part currently in it is re-checked and the failing ones receive a fresh
@@ -877,7 +856,7 @@ async function runPartitionCoverage(
     };
 
     const buckets: ParentBucket[] = [];
-    const reportByParent = new Map<HTMLElement, CoverageReport | null>();
+    const reportByParent = new Map<HTMLElement, CheckCoverageResult | null>();
 
     for (const [parentId, partEls] of partitions) {
         const parentEl = parentIndex.get(parentId) ?? null;
@@ -956,8 +935,8 @@ async function runPartitionCoverage(
             try {
                 const report = await Promise.resolve(
                     bucket.scheme.checkCoverage(
-                        nonEmptyChildren,
                         bucket.parentRendered,
+                        nonEmptyChildren,
                         { outputFormat: ctx.defaultFormat },
                     ),
                 );
@@ -1067,7 +1046,7 @@ function dispatchParentValidation(
         scheme: BucketScheme;
     },
     rolledUp: string,
-    report: CoverageReport | null,
+    report: CheckCoverageResult | null,
     notice: boolean,
 ): void {
     const { parentEl, parentRendered } = bucket;
@@ -1147,19 +1126,17 @@ function dispatchParentValidation(
 }
 
 /**
- * The constraint id of the error the engine gives a part that exceeds its
- * whole: the whole lacks something the part needs, or carries something the
- * part does not allow. The engine compares a part with its whole whenever the
- * whole reads as a valid marking and the part is valid on its own.
+ * The engine reports this error when a valid part exceeds its whole. The whole
+ * lacks something the part needs or carries something it forbids.
  */
-const EXCEEDS_WHOLE = '_exceeds_whole';
+const EXCEEDS_WHOLE = 'exceeds-whole';
 
 /**
  * The error of one marking that the marking it sits in does not cover, under a
  * scheme with no parts. Such a scheme has no part role for the engine to
  * compare the two in, so the engine's coverage check is asked about this one
  * marking, and what it finds missing is reported in the place the part role's
- * `_exceeds_whole` error takes under a scheme with parts.
+ * `exceeds-whole` error takes under a scheme with parts.
  *
  * Only what the covering marking lacks is this marking's finding. What it
  * carries in excess is judged against every marking in it together, so that
@@ -1170,33 +1147,40 @@ const EXCEEDS_WHOLE = '_exceeds_whole';
  * @returns No errors when nothing this marking carries is missing
  */
 function uncoveredMemberErrors(
-    report: CoverageReport,
+    report: CheckCoverageResult,
     covering: string,
 ): ValidationError[] {
     if (report.covered || report.missing.length === 0) return [];
     const labels = report.missingLabels.join(t('coverage.labelJoin'));
     return [
         {
-            constraintId: EXCEEDS_WHOLE,
+            kind: EXCEEDS_WHOLE,
+            id: EXCEEDS_WHOLE,
             message: labels
                 ? fill(t('coverage.memberMissing'), { covering, labels })
                 : fill(t('coverage.memberUncovered'), { covering }),
-            affectedConcepts: report.missing.map(({ conceptId }) => conceptId),
+            affectedConcepts: report.missing.map(
+                ({ conceptId, categoryId, value }) => ({
+                    conceptId,
+                    categoryId,
+                    value,
+                }),
+            ),
         },
     ];
 }
 
 /**
  * Per-whole part validation. Reads each part through the engine in the part
- * role with its whole as `partOf` (cached), and dispatches the general
+ * role with its cached `document.whole` and dispatches the general
  * `ezclassify:validation` event on each part, plus the coverage-specific
  * `ezclassify:coverage-error` event on each part that exceeds its whole.
  *
  * Whether a part exceeds its whole is the part's own result: the engine reports
- * it as the part's `_exceeds_whole` error. The rollup attributes nothing
- * itself, so a part under a clean whole stays clean when an unrelated whole on
- * the same page fails coverage, and a part is never faulted for a finding no
- * single part causes, which stays on the whole.
+ * it as the part's `exceeds-whole` error. The rollup attributes nothing itself,
+ * so a part under a clean whole stays clean when an unrelated whole on the same
+ * page fails coverage, and a part is never faulted for a finding no single part
+ * causes, which stays on the whole.
  *
  * A scheme with no parts has no part role. Each marking placed in another is
  * read as a whole. When both read as valid, and the engine has not already said
@@ -1216,7 +1200,7 @@ async function validateChildrenAgainstParents(
         childEls: HTMLElement[];
         childRendereds: string[];
     }>,
-    reportByParent: Map<HTMLElement, CoverageReport | null>,
+    reportByParent: Map<HTMLElement, CheckCoverageResult | null>,
     parentValid: Map<HTMLElement, boolean>,
     isCurrent: () => boolean,
 ): Promise<void> {
@@ -1238,11 +1222,13 @@ async function validateChildrenAgainstParents(
                     : bucket.parentRendered
                       ? {
                             role: 'part' as const,
-                            partOf: {
-                                rendered: bucket.parentRendered,
-                                ...(bucket.parentFacts?.length
-                                    ? { assertions: bucket.parentFacts }
-                                    : {}),
+                            document: {
+                                whole: {
+                                    marking: bucket.parentRendered,
+                                    ...(bucket.parentFacts?.length
+                                        ? { assertions: bucket.parentFacts }
+                                        : {}),
+                                },
                             },
                         }
                       : { role: 'part' as const };
@@ -1278,8 +1264,8 @@ async function validateChildrenAgainstParents(
                         uncovered = uncoveredMemberErrors(
                             await Promise.resolve(
                                 bucket.scheme.checkCoverage(
-                                    [childRendered],
                                     bucket.parentRendered,
+                                    [childRendered],
                                     { outputFormat: ctx.defaultFormat },
                                 ),
                             ),
@@ -1294,7 +1280,7 @@ async function validateChildrenAgainstParents(
                 childProcessed.set(childEl, {
                     rendered: processed.rendered,
                     exceeds: errors.filter(
-                        ({ constraintId }) => constraintId === EXCEEDS_WHOLE,
+                        ({ kind }) => kind === EXCEEDS_WHOLE,
                     ),
                 });
                 componentOf(ctx, childEl)?.updateValidationErrors?.(
@@ -1483,7 +1469,7 @@ export async function copyMarkingToClipboard(
         scheme.validate(lastValid, {
             outputFormat: format,
             ...(schemeHasParts(scheme) && showsStandalonePart(field)
-                ? { context: { role: 'part' as const } }
+                ? { role: 'part' as const }
                 : {}),
         }),
     );

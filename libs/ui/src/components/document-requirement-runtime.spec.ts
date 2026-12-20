@@ -30,12 +30,21 @@ const SCHEME = {
             { id: 'mark', label: 'Mark' },
             { id: 'tag', label: 'Tag' },
         ],
+        requirements: [
+            { id: 'tier-required', all_of: ['tier'] },
+            {
+                id: 'top-note',
+                all_of: ['note'],
+                applies_to: 'document',
+                when: 'T_TOP',
+            },
+        ],
         data: {
             categories: [
                 {
                     id: 'tier',
                     label: 'Tier',
-                    required: true,
+
                     single: true,
                     rollup: 'max',
                 },
@@ -99,15 +108,7 @@ const SCHEME = {
                 },
             ],
         },
-        whole: {
-            required_categories: [
-                {
-                    categories: ['note'],
-                    when: 'T_TOP',
-                    document_only: true,
-                },
-            ],
-        },
+
         part: {
             required: false,
             embedded: [{ pattern: '\\(([^)]+)\\)', template: '({marking}) ' }],

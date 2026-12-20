@@ -77,7 +77,7 @@ function createContext(): ContextAdapter {
             id: 'test',
             version: '1.0.0',
             name: 'Test',
-            defaultRenderFormat: 'default',
+            defaultOutputFormat: 'default',
             formats: mockRenderFormats([
                 {
                     id: 'default',

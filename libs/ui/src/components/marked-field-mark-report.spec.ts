@@ -29,7 +29,7 @@ const TEXT = [
 
 /** Laid over the engine's answer for the second part's marking. */
 const WARNING: Warning = {
-    ruleId: '_whole_unverified',
+    code: 'whole-unverified',
     kind: 'rule',
     message: 'Unable to compare with invalid marking.',
 };
@@ -62,8 +62,8 @@ async function engineContext() {
     vi.spyOn(ctx.scheme, 'scan').mockImplementation(async (...args) => {
         const result = await scan(...args);
         for (const mark of result.results) {
-            if (mark.result.valid && mark.result.rendered === 'C')
-                mark.result.warnings.push(WARNING);
+            if (mark.validation.valid && mark.validation.rendered === 'C')
+                mark.validation.warnings.push(WARNING);
         }
         return result;
     });

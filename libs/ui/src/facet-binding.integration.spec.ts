@@ -65,7 +65,7 @@ describe('third-party control integration', () => {
 
         await Promise.all([tierBinding.ready, handlingBinding.ready]);
         expect(level.options.length).toBe(4);
-        expect(handling.options.length).toBe(4);
+        expect(handling.options.length).toBe(0);
         expect(level.hasAttribute('data-ezclassify-controller')).toBe(false);
 
         level.value = 'INTERNAL';

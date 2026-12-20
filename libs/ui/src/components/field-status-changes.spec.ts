@@ -44,9 +44,10 @@ function fact(conceptId: string, categoryId: string, rule?: string): Assertion {
 /** A change a rule made, adding one concept. */
 function added(rule: string, conceptId: string, categoryId: string): Change {
     return {
+        kind: 'rule',
         ruleId: rule,
         action: 'add',
-        add: [{ conceptId, categoryId }],
+        adds: [{ conceptId, categoryId }],
         message: `Rule "${rule}": added "${conceptId}"`,
     };
 }
@@ -134,11 +135,11 @@ function engine() {
         concepts,
         categories,
         formats,
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         embeddedMarking: [
             { pattern: '\\(([^)]+)\\)', template: '({marking}) ' },
         ],
-        contextFormats: { part: ['default'] },
+        roleFormats: { part: ['default'] },
     };
     const result = {
         assertions: HOLDS,
@@ -158,7 +159,7 @@ function engine() {
             id: scheme.id,
             version: scheme.version,
             name: scheme.name,
-            defaultRenderFormat: scheme.defaultRenderFormat,
+            defaultOutputFormat: scheme.defaultOutputFormat,
             formats: mockRenderFormats(formats),
             scopes: [
                 { id: 'marking', label: 'Marking' },
@@ -178,12 +179,12 @@ function engine() {
             let m;
             while ((m = re.exec(text)) !== null)
                 results.push({
-                    start: m.index,
-                    end: m.index + m[0].length,
+                    span: { start: m.index, end: m.index + m[0].length },
+
                     marking: m[0],
                     wrapped: true,
                     inner: m[1],
-                    result,
+                    validation: result,
                 });
             return mockScanOutcome(results as ScanResult[]);
         },

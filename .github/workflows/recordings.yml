@@ -89,13 +89,29 @@ jobs:
           NPMRC
           echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/ci-npmrc" >> "$GITHUB_ENV"
 
+      - name: Resolve the qualified JavaScript SDK snapshot
+        id: sdk
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        uses: ezclassify/.github/actions/check-pr-dependencies@d71909714a08e9a2c60e0d987ecffa03419f73e8
+        with:
+          producer: ezclassify/sdk-js
+          packages: '@ezclassify/rest-client'
+          require-pins: 'false'
+          use-published-default: 'true'
+          publication-app-id: '5819382'
+          token: ${{ github.token }}
+
       - name: Install dependencies
         working-directory: web
         env:
+          REST_CLIENT_SNAPSHOT: ${{ steps.sdk.outputs.version }}
           NODE_AUTH_TOKEN: ${{ secrets.EZ_GHPKG_TOKEN || github.token }}
         run: |
+          node scripts/ci-rest-client.mjs pin
           npm run deps:relock
           npm ci
+          node scripts/ci-rest-client.mjs verify
 
       - name: Install the assembly script's packages
         # Its package-lock.json is one of the pinned orchestration paths.

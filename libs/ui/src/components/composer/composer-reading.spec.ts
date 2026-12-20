@@ -50,7 +50,16 @@ function result(
         appliedFixes: [],
         proposedFixes: [],
         ...(status
-            ? { recognition: { status, unmatched, corrections: [] } }
+            ? {
+                  recognition: {
+                      status,
+                      unmatched: unmatched.map(({ start, end, text }) => ({
+                          span: { start, end },
+                          text,
+                      })),
+                      corrections: [],
+                  },
+              }
             : {}),
     } as unknown as ProcessResult;
 }
@@ -195,13 +204,14 @@ describe('readAdditiveDraft', () => {
         const process = vi.fn<Process>(async (_text, request) =>
             result(
                 [...(request?.chosen ?? []), a('U', 'level')],
-                'NF/U',
+                'NF/U//zz',
                 'partial',
                 [{ start: 2, end: 4, text: 'zz' }],
             ),
         );
+        const write = vi.fn(async () => ({ rendered: 'NF/U' }));
         const reading = await readAdditiveDraft(
-            { process, validate },
+            { process, validate, write },
             'U zz',
             [a('S', 'level'), a('NF', 'caveat')],
             replacing,
@@ -215,10 +225,46 @@ describe('readAdditiveDraft', () => {
         expect(reading.assertions.map((x) => x.conceptId)).toEqual(['NF', 'U']);
         expect(reading.complete).toBe(false);
         expect(reading.unmatched[0].text).toBe('zz');
+        expect(write).toHaveBeenCalledExactlyOnceWith(reading.assertions);
+        expect(reading.rendered).toBe('NF/U//zz');
+        expect(reading.renderedFacts).toBe('NF/U');
+    });
+
+    it('does not render the facts again for text alone or assertions alone', async () => {
+        const write = vi.fn(async () => ({ rendered: 'S' }));
+        const level = a('S', 'level');
+        const binding = {
+            process: async (text: string) =>
+                text
+                    ? result([level], 'S//zz', 'partial', [
+                          { start: 2, end: 4, text: 'zz' },
+                      ])
+                    : result([level], 'S'),
+            validate: async () => read([level]),
+            write,
+        };
+        const draft = await readAdditiveDraft(
+            binding,
+            'S zz',
+            [],
+            replacing,
+            'default',
+        );
+        const held = await readAdditiveDraft(
+            binding,
+            '',
+            [level],
+            replacing,
+            'default',
+        );
+        expect(draft.unmatched).toEqual([{ start: 2, end: 4, text: 'zz' }]);
+        expect(held.rendered).toBe('S');
+        expect(write).not.toHaveBeenCalled();
     });
 
     it('reports the combined marking as the engine judged it, offering exactly the fixes it proved', async () => {
         const proven = {
+            resolves: ['one-level'],
             message: 'Keep SECRET.',
             rendered: 'NF/S',
             keeps: [
@@ -238,7 +284,9 @@ describe('readAdditiveDraft', () => {
                     valid: false,
                     errors: [
                         {
-                            constraintId: 'one-level',
+                            id: 'one-level',
+                            kind: 'rule',
+                            ruleId: 'one-level',
                             message: 'Choose one level.',
                         },
                     ],
@@ -253,7 +301,7 @@ describe('readAdditiveDraft', () => {
             'default',
         );
         expect(reading.valid).toBe(false);
-        expect(reading.errors.map((e) => e.constraintId)).toEqual([
+        expect(reading.errors.map((e) => e.ruleId ?? e.kind)).toEqual([
             'one-level',
         ]);
         expect(reading.proposedFixes).toEqual([proven]);

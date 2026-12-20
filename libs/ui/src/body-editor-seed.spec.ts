@@ -65,7 +65,7 @@ async function createMarkedEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -167,12 +167,11 @@ describe('the initial seed reads a body editor mark, never its body', () => {
         root.innerHTML = `<div class="field"><input type="text" id="mi-seed" data-ezclassify-controller="marked-input" value="(S) quarterly report"></div>`;
         const forms = new EzClassifyUI(asContext(engine as never), { root });
         activeForms.push(forms);
-        await wait(200);
-
-        const aggregate = levelState(forms.store);
-        expect(aggregate.assertions.some((a) => a.conceptId === 'S')).toBe(
-            true,
-        );
+        await expect
+            .poll(() =>
+                levelState(forms.store).assertions.map((a) => a.conceptId),
+            )
+            .toEqual(['S']);
     });
 
     it('commits an empty body editor once so facet subscribers get their signal', async () => {
@@ -185,9 +184,7 @@ describe('the initial seed reads a body editor mark, never its body', () => {
         forms.store.subscribe('mi-empty', (s) =>
             seen.push(s.assertions.length),
         );
-        await wait(200);
-
-        expect(seen).toContain(0);
+        await expect.poll(() => seen).toContain(0);
         expect(forms.store.get('mi-empty').assertions).toHaveLength(0);
     });
 

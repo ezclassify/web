@@ -54,7 +54,12 @@
  * so re-renders can never stack indicators.
  */
 
-import type { Assertion, AssertionRef, Change, Fix } from '@ezclassify/types';
+import type {
+    Assertion,
+    AssertionReference,
+    Change,
+    Fix,
+} from '@ezclassify/types';
 import {
     attachTooltip,
     hideTooltip,
@@ -87,7 +92,9 @@ import {
 } from './marking-tools';
 
 /** A concept in a category, as one string. */
-function refKey(ref: Pick<AssertionRef, 'categoryId' | 'conceptId'>): string {
+function refKey(
+    ref: Pick<AssertionReference, 'categoryId' | 'conceptId'>,
+): string {
     return `${ref.categoryId}\u0000${ref.conceptId}`;
 }
 
@@ -98,10 +105,10 @@ function refKey(ref: Pick<AssertionRef, 'categoryId' | 'conceptId'>): string {
  * (a spelling or order the reading went through) is known by what it says.
  */
 function effectKey(change: Change): string {
-    const refs = (list: readonly AssertionRef[] | undefined) =>
+    const refs = (list: readonly AssertionReference[] | undefined) =>
         (list ?? []).map(refKey).sort();
-    const add = refs(change.add);
-    const remove = refs(change.remove);
+    const add = refs(change.adds);
+    const remove = refs(change.removes);
     return add.length > 0 || remove.length > 0
         ? JSON.stringify(['effect', add, remove])
         : JSON.stringify(['note', change.action, change.message]);
@@ -114,7 +121,8 @@ function effectKey(change: Change): string {
  */
 function ruleAdded(assertion: Assertion): boolean {
     return (
-        assertion.sourceRule !== undefined &&
+        (assertion.sourceRule !== undefined ||
+            assertion.sourceCode !== undefined) &&
         derivedAssertion(assertion) &&
         assertion.source !== 'default' &&
         !takenFromWhole(assertion)
@@ -184,8 +192,8 @@ export function explainedChanges(
     const held = new Set(holds.map(refKey));
     const current: Change[] = [];
     for (const change of applied) {
-        const added = change.add ?? [];
-        const removed = change.remove ?? [];
+        const added = change.adds ?? [];
+        const removed = change.removes ?? [];
         if (
             !added.every((ref) => held.has(refKey(ref))) ||
             removed.some((ref) => held.has(refKey(ref)))
@@ -196,7 +204,7 @@ export function explainedChanges(
             continue;
         }
         const tierParent =
-            change.ruleId === '_tier_child_requires_parent' ? true : undefined;
+            change.kind === 'tier-child-requires-parent' ? true : undefined;
         const add = added.filter((ref) => written(ref, tierParent));
         const remove = removed.filter((ref) => written(ref));
         const touched = [...add, ...remove];
@@ -204,12 +212,12 @@ export function explainedChanges(
         current.push(
             add.length === added.length && remove.length === removed.length
                 ? change
-                : { ...change, add, remove },
+                : { ...change, adds: add, removes: remove },
         );
     }
     if (!field.showsUnwritten) return current;
     const explained = new Set(
-        current.flatMap((change) => (change.add ?? []).map(refKey)),
+        current.flatMap((change) => (change.adds ?? []).map(refKey)),
     );
     const filledIn: Change[] = [];
     for (const assertion of holds) {
@@ -227,9 +235,10 @@ export function explainedChanges(
             categoryId: assertion.categoryId,
         };
         filledIn.push({
-            ruleId: assertion.sourceRule!,
+            kind: assertion.sourceCode ?? 'rule',
+            ruleId: assertion.sourceRule,
             action: 'add',
-            add: [ref],
+            adds: [ref],
             message: fill(t('mark.added'), {
                 value: ref.conceptId,
                 category: ref.categoryId,
@@ -245,13 +254,18 @@ export function explainedChanges(
  * again makes the same ones.
  */
 function fixKey(fix: Change): string {
-    const refs = (list: readonly AssertionRef[] | undefined) =>
-        (list ?? []).map((ref) => `${ref.categoryId}:${ref.conceptId}`);
+    const refs = (list: readonly AssertionReference[] | undefined) =>
+        (list ?? []).map(({ categoryId, conceptId, value }) => [
+            categoryId,
+            conceptId,
+            value,
+        ]);
     return JSON.stringify([
+        fix.kind,
         fix.ruleId,
         fix.action,
-        refs(fix.add),
-        refs(fix.remove),
+        refs(fix.adds),
+        refs(fix.removes),
         fix.message,
     ]);
 }
@@ -281,7 +295,7 @@ export function recordAppliedFixes(
  */
 export interface ChangeWords {
     /** A concept, the way the field writes it (see written-concept.ts). */
-    value(ref: Pick<AssertionRef, 'categoryId' | 'conceptId'>): string;
+    value(ref: Pick<AssertionReference, 'categoryId' | 'conceptId'>): string;
     /** A category's label. */
     category(categoryId: string): string;
 }
@@ -326,8 +340,8 @@ export function changeLines(
     change: Change,
     words: ChangeWords = ID_WORDS,
 ): string[] {
-    const added = change.add ?? [];
-    const removed = change.remove ?? [];
+    const added = change.adds ?? [];
+    const removed = change.removes ?? [];
     if (added.length === 0 && removed.length === 0) return [change.message];
     if (
         added.length === 1 &&
@@ -436,10 +450,17 @@ export function setStatusMarkFindings(
                 id,
                 heading,
                 report.messages,
-                report.errors?.map(({ constraintId }) => constraintId),
+                report.errors?.map(({ ruleId }) => ruleId),
                 report.warnings,
                 !!apply,
-                report.fixes.map(({ fix, label }) => [fix.rendered, label]),
+                report.fixes.map(({ fix, label }) => [
+                    fix.rendered,
+                    label,
+                    report.errors
+                        ?.filter((error) => fix.resolves.includes(error.id))
+                        .map((error) => error.message),
+                ]),
+                report.links?.map((link) => link?.label),
             ]),
         );
     const changed = display(markFindings.get(mark) ?? []) !== display(findings);
@@ -464,13 +485,15 @@ function changesInCategory(
     const category = markOptions.get(mark)?.correctionCategory;
     if (!category) return changes;
     return changes.flatMap((change) => {
-        const add = (change.add ?? []).filter(
+        const add = (change.adds ?? []).filter(
             (ref) => ref.categoryId === category,
         );
-        const remove = (change.remove ?? []).filter(
+        const remove = (change.removes ?? []).filter(
             (ref) => ref.categoryId === category,
         );
-        return add.length || remove.length ? [{ ...change, add, remove }] : [];
+        return add.length || remove.length
+            ? [{ ...change, adds: add, removes: remove }]
+            : [];
     });
 }
 
@@ -759,11 +782,11 @@ function linesOf(
     mark: HTMLElement,
     unseenOnly = false,
     target?: string,
-): { text: string; rule: string; group?: StatusGroupLabel }[] {
+): { text: string; rule?: string; group?: StatusGroupLabel }[] {
     const words = markOptions.get(mark)?.words;
     const groups = markGroups.get(mark);
     const seen = new Set<string>();
-    const lines: { text: string; rule: string; group?: StatusGroupLabel }[] =
+    const lines: { text: string; rule?: string; group?: StatusGroupLabel }[] =
         [];
     const draft = draftFixesOf(mark);
     const fixes = draft?.map((change) => [effectKey(change), change] as const);
@@ -1418,6 +1441,19 @@ function attentionContent(mark: HTMLElement): HTMLElement {
             showRuleNames: true,
         });
         list.element.removeAttribute('aria-live');
+        // A link to another control closes the tools first, so the control
+        // it leads to takes focus.
+        list.element.addEventListener(
+            'click',
+            (event) => {
+                if (
+                    event.target instanceof Element &&
+                    event.target.closest('.ez-validation-errors__go')
+                )
+                    dismissStatusMarkPopover(mark);
+            },
+            true,
+        );
         list.update(
             finding.report,
             finding.apply

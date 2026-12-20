@@ -1,3 +1,4 @@
+import { textOffsets, type StringRange } from '../text-offsets';
 import { bindTextToolsEdges } from './text-caret-edge';
 import { whenLoaded } from '../context-recovery';
 import { markingTarget } from './marking-target';
@@ -13,7 +14,6 @@ import type {
     Change,
     Fix,
     RenderAssessment,
-    ScanUnmarkedSpan,
     ValidationError,
     Warning,
 } from '@ezclassify/types';
@@ -144,11 +144,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
      * as, though the author edited nothing.
      */
     private _publishedTaken = '';
-    /**
-     * Fixes the engine applied while producing the field's current marking,
-     * deduplicated by rule (Enhancement Status Indicator state). Cleared when
-     * the marking is removed or replaced.
-     */
+    /** Keep each change once until the author removes or replaces the marking. */
     private readonly appliedFixHistory = new AppliedFixHistory();
     /** What the mark held when {@link appliedFixHistory} was last written. */
     private _fixesHeld: readonly Assertion[] = [];
@@ -164,7 +160,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
     private unmarked: {
         text: string;
         document: string;
-        spans: ScanUnmarkedSpan[];
+        spans: StringRange[];
     } = { text: '', document: '', spans: [] };
     /** The scan for unmarked text that is on the wire, if any. */
     private unmarkedAsked: { text: string; document: string } | null = null;
@@ -704,7 +700,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         if (asked(this.unmarked) || asked(this.unmarkedAsked)) return;
         const seq = ++this.unmarkedSeq;
         this.unmarkedAsked = { text, document };
-        let spans: ScanUnmarkedSpan[];
+        let spans: StringRange[];
         try {
             const outcome = await Promise.resolve(
                 this.engine.scan(text, {
@@ -712,7 +708,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
                     ...(documentMarkings && { document: documentMarkings }),
                 }),
             );
-            spans = [...outcome.unmarked];
+            spans = outcome.unmarked.map(textOffsets(text));
         } catch (error) {
             // The question went unanswered. The field keeps what it showed
             // and asks again on the next edit.
@@ -741,7 +737,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
      * The spans of the live text the last answer says no part marking governs,
      * carried across edits made since.
      */
-    private unmarkedSpans(text = this.input.value): ScanUnmarkedSpan[] {
+    private unmarkedSpans(text = this.input.value): StringRange[] {
         const { text: asked, spans } = this.unmarked;
         if (spans.length === 0 || !text || this.getMarkString()) return [];
         if (asked === text) return spans;
@@ -772,6 +768,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
                 const add: Fix = {
                     message: label,
                     rendered: '',
+                    resolves: ['unmarked'],
                     keeps: [],
                     adds: [],
                     removes: [],
@@ -838,7 +835,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
      * or the open editor's draft when there is one.
      */
     refreshWhole(): void {
-        if (!this.options.resolveContext || this.destroyed) return;
+        if (!this.options.resolveMarkingPlacement || this.destroyed) return;
         if (this.picker) this.refreshPickerContext();
         else void this.syncFromInput({ wholeChanged: true });
     }
@@ -865,13 +862,13 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
      * its whole.
      */
     private markOptions<T extends object>(options: T) {
-        const context = this.options.resolveContext?.();
+        const context = this.options.resolveMarkingPlacement?.();
         // Values taken from a whole are never sent back: the engine takes them
         // again from the whole supplied here.
         const stated = withStatedAssertions<{ assertions?: Assertion[] }>(
             options,
         ) as T;
-        const withContext = context ? { ...stated, context } : stated;
+        const withContext = context ? { ...stated, ...context } : stated;
         return (
             partsOption(this.options.resolveParts, withContext) ?? withContext
         );
@@ -1046,7 +1043,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         const marking = this.wrapRendered(fix.rendered);
         this._editorAssertions = {
             marking: marking.trimEnd(),
-            assertions: this.fixedAssertions(fix, this.assertions),
+            assertions: this.fixedAssertions(fix),
         };
         this._userEdited = true;
         this.setHostValue(
@@ -1242,7 +1239,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         // until the mark reads clean again; the invalid chip and its error
         // title tell the user what to fix.
         const roundTripFailed = partErrors.some(
-            (e) => e.constraintId === '_unmatched_token',
+            (e) => e.kind === 'unmatched-token',
         );
 
         this.renderDisplay();

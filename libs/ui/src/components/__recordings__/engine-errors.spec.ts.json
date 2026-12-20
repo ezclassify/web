@@ -74,10 +74,13 @@
                     "limits": { "regionsFound": 1, "status": "complete" },
                     "results": [
                         {
-                            "end": 3,
+                            "defaultOutputFormat": "part",
                             "inner": "A",
                             "marking": "(A)",
-                            "result": {
+                            "proposedFixes": [],
+                            "role": "part",
+                            "span": { "end": 3, "start": 0 },
+                            "validation": {
                                 "appliedFixes": [],
                                 "assertions": [
                                     {
@@ -104,17 +107,14 @@
                                 "notices": [],
                                 "recognition": {
                                     "inputFormat": "part",
+                                    "scope": "marking",
                                     "status": "complete",
-                                    "surface": "marking",
                                     "unmatched": []
                                 },
                                 "rendered": "A",
                                 "valid": true,
                                 "warnings": []
                             },
-                            "role": "part",
-                            "start": 0,
-                            "type": "part",
                             "wrapped": true
                         }
                     ],
@@ -144,7 +144,6 @@
                     "id": "kind",
                     "label": "Kind",
                     "required": false,
-                    "rollup": "max",
                     "single": true
                 }
             ],
@@ -155,7 +154,41 @@
             "method": "GET",
             "statusCode": 200
         },
-        "69600a976bec660bbf4aa432d413ae32a38205b8ae842b0bca909b315eca9b84": {
+        "8876086f13b0fbc1119bb57c1abea29e7a84129511b19decd39c49756eb2afb4": {
+            "body": {
+                "defaultOutputFormat": "part",
+                "defaultPartOutputFormat": "part",
+                "defaultWholeOutputFormat": "part",
+                "description": "Error visibility test fixture.",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "error-visibility",
+                "name": "Error visibility",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "dfe65d1c756f79d43856841586f628ef60a8ba0e022044fe0e7844f06c20800c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "9b1a4be37c35f951ab2399e930b97edf3f0515b0571ff56e87a9db7c7023194f": {
+            "body": {
+                "contextId": "sbx-dfe65d1c756f79d43856841586f628ef60a8ba0e022044fe0e7844f06c20800c"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "cb4f1b5f6acac3c1d11be8870f86a05e024f1de672efdef15780c4afcc75054a": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -193,8 +226,8 @@
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "part",
+                        "scope": "marking",
                         "status": "complete",
-                        "surface": "marking",
                         "unmatched": []
                     },
                     "rendered": "A",
@@ -208,38 +241,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "8876086f13b0fbc1119bb57c1abea29e7a84129511b19decd39c49756eb2afb4": {
-            "body": {
-                "defaultRenderFormat": "part",
-                "description": "Error visibility test fixture.",
-                "embeddedMarking": [
-                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
-                ],
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "error-visibility",
-                "name": "Error visibility",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "dfe65d1c756f79d43856841586f628ef60a8ba0e022044fe0e7844f06c20800c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "9b1a4be37c35f951ab2399e930b97edf3f0515b0571ff56e87a9db7c7023194f": {
-            "body": {
-                "contextId": "sbx-dfe65d1c756f79d43856841586f628ef60a8ba0e022044fe0e7844f06c20800c"
-            },
-            "method": "PUT",
             "statusCode": 200
         },
         "f8ba8ef85398330a1bbef46017bff983f91c5a99d2b0ad6c69681491b2113e44": {

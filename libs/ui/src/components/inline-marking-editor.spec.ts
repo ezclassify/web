@@ -133,7 +133,6 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
         {
             id: 'level',
             label: 'Level',
-            required: false,
             single: true,
             rollup: 'max',
             position: 1,
@@ -141,7 +140,6 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
         {
             id: 'caveat',
             label: 'Caveat',
-            required: false,
             single: false,
             rollup: 'union',
             position: 2,
@@ -149,7 +147,6 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
         {
             id: 'branch',
             label: 'Branch',
-            required: false,
             single: true,
             rollup: 'max',
             position: 3,
@@ -157,7 +154,6 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
         {
             id: 'rel_countries',
             label: 'REL Countries',
-            required: false,
             single: false,
             rollup: 'union',
             position: 4,

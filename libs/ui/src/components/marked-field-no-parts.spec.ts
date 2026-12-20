@@ -47,7 +47,7 @@ async function createContext(withParts: boolean) {
                             {
                                 id: 'level',
                                 label: 'Level',
-                                required: false,
+
                                 single: true,
                                 rollup: 'max',
                                 position: 1,

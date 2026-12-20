@@ -9,6 +9,8 @@
  * markup), the same path every real consumer uses; this also exercises the
  * "marking" controller registration in component-factory/element-scanner.
  */
+import { whenReady } from '../../test-fixtures/when-ready';
+import { favoriteRow } from '../../test-fixtures/marking-tools';
 import { asContext } from '../../test-fixtures/as-context';
 import { expectInlineChrome } from '../../test-fixtures/field-chrome';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -34,10 +36,14 @@ import {
     openContext,
     type OpenContext,
 } from '../../test-fixtures/context-doubles';
-import { connectDemoContext } from '../../../../test-support/demo-runtime';
+import {
+    connectDemoContext,
+    demoRuntimeSettled,
+} from '../../../../test-support/demo-runtime';
 
-function wait(ms = 60): Promise<void> {
-    return new Promise((r) => setTimeout(r, ms));
+async function wait(ms = 60): Promise<void> {
+    await new Promise((r) => setTimeout(r, ms));
+    await demoRuntimeSettled();
 }
 
 /**
@@ -95,7 +101,7 @@ async function createTestEngine(
         {
             id: 'level',
             label: 'Level',
-            required: false,
+
             single: true,
             rollup: 'max',
             position: 1,
@@ -103,7 +109,7 @@ async function createTestEngine(
         {
             id: 'caveat',
             label: 'Caveat',
-            required: false,
+
             single: false,
             rollup: 'union',
             position: 2,
@@ -113,7 +119,7 @@ async function createTestEngine(
                   {
                       id: 'branch',
                       label: 'Branch',
-                      required: false,
+
                       single: true,
                       rollup: 'max',
                       position: 3,
@@ -464,7 +470,7 @@ async function createTestContext(): Promise<OpenContext> {
                                 {
                                     id: 'level',
                                     label: 'Level',
-                                    required: false,
+
                                     single: true,
                                     rollup: 'max',
                                     position: 1,
@@ -472,7 +478,7 @@ async function createTestContext(): Promise<OpenContext> {
                                 {
                                     id: 'caveat',
                                     label: 'Caveat',
-                                    required: false,
+
                                     single: false,
                                     rollup: 'union',
                                     position: 2,
@@ -558,7 +564,7 @@ async function mount(
         root,
         favorites,
     });
-    await wait();
+    await whenReady(forms);
     const input = document.getElementById('mf') as HTMLTextAreaElement;
     const field = forms.components.get(input) as MarkingField;
     expect(field).toBeInstanceOf(MarkingField);
@@ -677,7 +683,7 @@ describe('MarkingField native text input', () => {
                 root,
             },
         );
-        await wait();
+        await whenReady(forms);
         const editor = input
             .closest('.marking-field-wrap')
             ?.querySelector<HTMLTextAreaElement>('textarea.marking-field-host');
@@ -1020,7 +1026,7 @@ describe('MarkingField native text input', () => {
                 root,
             },
         );
-        await wait();
+        await whenReady(forms);
         expect(
             root.querySelectorAll('textarea.marking-field-host'),
         ).toHaveLength(1);
@@ -1035,7 +1041,7 @@ describe('MarkingField format', () => {
             asContext(await createTestEngine({ withCaveatFirstFormat: true })),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         input.focus();
         await typeIn(input, 'SECRET//NOFORN');
@@ -1049,7 +1055,7 @@ describe('MarkingField format', () => {
             asContext(await createTestEngine({ withCaveatFirstFormat: true })),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         input.focus();
         await typeIn(input, 'NOFORN//SECRET');
@@ -1089,7 +1095,7 @@ describe('MarkingField', () => {
                 root,
             },
         );
-        await wait();
+        await whenReady(forms);
         const display = root.querySelector<HTMLElement>(
             '.marking-field-display',
         )!;
@@ -1150,7 +1156,7 @@ describe('MarkingField', () => {
                 root,
             },
         );
-        await wait();
+        await whenReady(forms);
         const display = root.querySelector(
             '.marking-field-display',
         ) as HTMLDivElement;
@@ -1279,7 +1285,7 @@ describe('MarkingField', () => {
                 root,
             },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         await openPicker(input);
 
@@ -1447,7 +1453,7 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         input.focus();
 
@@ -1603,7 +1609,7 @@ describe('MarkingField', () => {
         // no underline on its internal space. setAssertions bypasses the fixture
         // tokenizer so this exercises buildTokenTree/paintToken directly.
         const { input, field } = await mount('');
-        field.setAssertions([
+        await field.setAssertions([
             {
                 conceptId: 'S',
                 categoryId: 'level',
@@ -1617,7 +1623,6 @@ describe('MarkingField', () => {
                 source: 'test',
             },
         ]);
-        await wait();
         input.dispatchEvent(new FocusEvent('blur'));
         await wait(200);
 
@@ -1661,7 +1666,7 @@ describe('MarkingField', () => {
 
     it('never puts an underline class on a structural separator between tokens or groups', async () => {
         const { input, field } = await mount('');
-        field.setAssertions([
+        await field.setAssertions([
             {
                 conceptId: 'S',
                 categoryId: 'level',
@@ -1675,7 +1680,6 @@ describe('MarkingField', () => {
                 source: 'test',
             },
         ]);
-        await wait();
         input.dispatchEvent(new FocusEvent('blur'));
         await wait(200);
 
@@ -1704,10 +1708,10 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
-        field.setAssertions([
+        await field.setAssertions([
             {
                 conceptId: 'S',
                 categoryId: 'level',
@@ -1727,7 +1731,6 @@ describe('MarkingField', () => {
                 source: 'test',
             },
         ]);
-        await wait();
         input.dispatchEvent(new FocusEvent('blur'));
         await wait(200);
 
@@ -1770,10 +1773,10 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
-        field.setAssertions([
+        await field.setAssertions([
             {
                 conceptId: 'S',
                 categoryId: 'level',
@@ -1796,7 +1799,6 @@ describe('MarkingField', () => {
                 source: 'test',
             },
         ]);
-        await wait();
         input.dispatchEvent(new FocusEvent('blur'));
         await wait(200);
 
@@ -1822,7 +1824,7 @@ describe('MarkingField', () => {
         // is actually there, or it swallows characters that belong to a
         // separator or to the next value.
         const { input, field } = await mount('');
-        field.setAssertions([
+        await field.setAssertions([
             {
                 conceptId: 'S',
                 categoryId: 'level',
@@ -1836,7 +1838,6 @@ describe('MarkingField', () => {
                 source: 'test',
             },
         ]);
-        await wait();
         input.dispatchEvent(new FocusEvent('blur'));
         await wait(200);
 
@@ -1897,7 +1898,7 @@ describe('MarkingField', () => {
                 root,
             },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         expect(input).not.toBeNull();
 
@@ -2062,11 +2063,11 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
 
-        field.setAssertions([
+        await field.setAssertions([
             {
                 conceptId: 'S',
                 categoryId: 'level',
@@ -2080,7 +2081,6 @@ describe('MarkingField', () => {
                 source: 'user',
             },
         ]);
-        await wait();
 
         // MAIN is certain/user-asserted but no field binds the 'branch'
         // category, so its label has no literal text anywhere in the
@@ -2139,7 +2139,7 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
         input.focus();
@@ -2181,7 +2181,7 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
         input.focus();
@@ -2213,13 +2213,13 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
 
         // No field of the render format binds MAIN's 'branch' category:
         // there is no text for a raw parse to ever recover it from.
-        field.setAssertions([
+        await field.setAssertions([
             {
                 conceptId: 'S',
                 categoryId: 'level',
@@ -2251,7 +2251,6 @@ describe('MarkingField', () => {
                 source: 'user',
             },
         ]);
-        await wait();
         expect(field.getRendered()).toBe('SECRET//NOFORN/SI/TK');
 
         input.focus();
@@ -2292,7 +2291,7 @@ describe('MarkingField', () => {
                 ),
                 { root },
             );
-            await wait();
+            await whenReady(forms);
             const input = document.getElementById('mf') as HTMLTextAreaElement;
             const field = forms.components.get(input) as MarkingField;
             input.focus();
@@ -2458,7 +2457,7 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
         await openPicker(input);
@@ -2495,11 +2494,11 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
 
-        field.setAssertions([
+        await field.setAssertions([
             {
                 conceptId: 'S',
                 categoryId: 'level',
@@ -2513,7 +2512,6 @@ describe('MarkingField', () => {
                 source: 'user',
             },
         ]);
-        await wait();
 
         await openPicker(input);
         await typeIn(input, input.value + ' ', 120);
@@ -2536,7 +2534,7 @@ describe('MarkingField', () => {
             ),
             { root },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
 
@@ -2612,7 +2610,7 @@ describe('MarkingField', () => {
                 root,
             },
         );
-        await wait();
+        await whenReady(forms);
 
         const fieldA = forms.components.get(inputA) as MarkingField;
         const fieldB = forms.components.get(inputB) as MarkingField;
@@ -2640,7 +2638,7 @@ describe('MarkingField', () => {
                 root,
             },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
 
@@ -2713,7 +2711,7 @@ describe('MarkingField', () => {
         });
         root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking"></textarea>`;
         forms = new EzClassifyUI(asContext(engine as never), { root });
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         input.focus();
         await typeIn(input, 'SECRET NOFORN');
@@ -2750,7 +2748,7 @@ describe('MarkingField', () => {
                 root,
             },
         );
-        await wait();
+        await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         const field = forms.components.get(input) as MarkingField;
         expect(input.getAttribute('rows')).toBe('1');
@@ -2842,16 +2840,11 @@ async function mountWithFavorites(
     forms: EzClassifyUI;
 }> {
     root.innerHTML = `<textarea id="mf-fav" data-ezclassify-controller="marking">${initialValue}</textarea>`;
-    const ready = new Promise<void>((resolve) =>
-        root.addEventListener('ezclassify:ready', () => resolve(), {
-            once: true,
-        }),
-    );
     const forms = new EzClassifyUI(asContext(await createTestContext()), {
         root,
         favorites,
     });
-    await ready;
+    await whenReady(forms);
     const input = document.getElementById('mf-fav') as HTMLTextAreaElement;
     const field = forms.components.get(input) as MarkingField;
     expect(field).toBeInstanceOf(MarkingField);
@@ -2887,32 +2880,30 @@ describe('MarkingField favorites', () => {
         expect(button).not.toBeNull();
 
         button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait();
-
-        const row = document.body.querySelector(
-            '.ez-favorites-panel__embedded .proto-dropdown-item',
-        ) as HTMLElement;
+        const row = await favoriteRow();
         expect(row.textContent).toContain('Standard secret');
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait();
-
-        expect(field.getRendered()).toBe('SECRET//NOFORN');
-        expect(
-            field
-                .getAssertions()
-                .map((a) => a.conceptId)
-                .sort(),
-        ).toEqual(['NF', 'S']);
-        expect(input.value).toBe('SECRET//NOFORN');
+        await vi.waitFor(() => {
+            expect(field.getRendered()).toBe('SECRET//NOFORN');
+            expect(
+                field
+                    .getAssertions()
+                    .map((a) => a.conceptId)
+                    .sort(),
+            ).toEqual(['NF', 'S']);
+            expect(input.value).toBe('SECRET//NOFORN');
+        });
 
         // Reopening identifies the applied Favorite as the current marking.
         button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        await wait();
-        expect(
-            document.body.querySelector(
-                '.ez-favorites-panel__embedded .proto-dropdown-item--selected',
-            )?.textContent,
-        ).toContain('Standard secret');
+        await expect
+            .poll(
+                () =>
+                    document.body.querySelector(
+                        '.ez-favorites-panel__embedded .proto-dropdown-item--selected',
+                    )?.textContent,
+            )
+            .toContain('Standard secret');
     });
 
     it.each(['Auto-fixes', 'Favorites'])(

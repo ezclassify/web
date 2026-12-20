@@ -45,7 +45,7 @@ function createMockEngine(): SchemeEngineAdapter {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 
     return {
@@ -54,8 +54,8 @@ function createMockEngine(): SchemeEngineAdapter {
             id: (scheme as any).id ?? 'test',
             version: (scheme as any).version ?? '1.0',
             name: scheme.name ?? 'Test',
-            defaultRenderFormat:
-                (scheme as any).defaultRenderFormat ?? 'default',
+            defaultOutputFormat:
+                (scheme as any).defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(scheme.formats ?? []),
             scopes: (scheme as any).scopes ?? [],
         }),
@@ -224,7 +224,12 @@ describe('HiddenAssertionField', () => {
     it('updateValidationErrors does not throw', async () => {
         await field.init(container, toCtx(engine));
         const errors: ValidationError[] = [
-            { constraintId: 'r1', message: 'Error' } as ValidationError,
+            {
+                id: 'r1',
+                kind: 'rule',
+                ruleId: 'r1',
+                message: 'Error',
+            } as ValidationError,
         ];
         expect(() => field.updateValidationErrors(errors)).not.toThrow();
     });

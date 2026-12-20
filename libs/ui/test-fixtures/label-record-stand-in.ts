@@ -22,7 +22,7 @@
  * scoped the way the engine scopes it: a form of one surface leaves out every
  * fact of the other.
  */
-import type { Assertion, AssertionRef, Change } from '@ezclassify/types';
+import type { Assertion, AssertionReference, Change } from '@ezclassify/types';
 import { mockRenderFormats } from '../src/render-format-layout-mock';
 import { mockScanOutcome } from '../src/engine-result-mock';
 
@@ -52,7 +52,6 @@ const CATEGORIES = [
     { id: 'trace', label: 'Trace', single: true, scopes: ['record'] },
 ].map((category, position) => ({
     required: false,
-    rollup: 'union',
     position,
     ...category,
 }));
@@ -77,7 +76,9 @@ const FORMATS = [
     },
 ];
 
-const ref = (a: Pick<Assertion, 'categoryId' | 'conceptId'>): AssertionRef => ({
+const ref = (
+    a: Pick<Assertion, 'categoryId' | 'conceptId'>,
+): AssertionReference => ({
     categoryId: a.categoryId,
     conceptId: a.conceptId,
 });
@@ -100,9 +101,9 @@ function writtenBy(format: string, holds: readonly Assertion[]) {
     const line = format === LINE || format === '';
     const block = format === BLOCK || format === '';
     const has = (id: string) => holds.some((a) => a.conceptId === id);
-    const emitted: AssertionRef[] = [];
-    const omitted: AssertionRef[] = [];
-    const collapsed: AssertionRef[][] = [];
+    const emitted: AssertionReference[] = [];
+    const omitted: AssertionReference[] = [];
+    const collapsed: AssertionReference[][] = [];
     for (const fact of holds) {
         const inLine = ['level', 'group', 'handling'].includes(fact.categoryId);
         const inBlock = ['signer', 'basis'].includes(fact.categoryId);
@@ -164,9 +165,10 @@ function settle(stated: readonly Assertion[], format: string) {
         holds.push(fact);
         if (named)
             appliedFixes.push({
+                kind: 'rule',
                 ruleId: rule,
                 action: 'add',
-                add: [ref(fact)],
+                adds: [ref(fact)],
                 message: `Rule "${rule}": added "${conceptId}"`,
             });
     };
@@ -191,7 +193,14 @@ function settle(stated: readonly Assertion[], format: string) {
     }
     const errors =
         has('HIGH') && has('STD')
-            ? [{ constraintId: 'high-not-std', message: 'HIGH is never STD.' }]
+            ? [
+                  {
+                      id: 'high-not-std',
+                      kind: 'rule',
+                      ruleId: 'high-not-std',
+                      message: 'HIGH is never STD.',
+                  },
+              ]
             : [];
     return {
         assertions: holds,
@@ -238,7 +247,7 @@ export function labelRecordStandIn() {
         concepts,
         categories: CATEGORIES,
         formats: FORMATS,
-        defaultRenderFormat: LINE,
+        defaultOutputFormat: LINE,
         scopes: [
             { id: 'label', label: 'Label Line' },
             { id: 'record', label: 'Record Block' },
@@ -246,6 +255,7 @@ export function labelRecordStandIn() {
         defaultScope: 'label',
     };
     const suggestions = concepts.map((c) => ({
+        kind: 'concept' as const,
         conceptId: c.id,
         categoryId: c.categories[0]!,
         label: c.id,
@@ -271,8 +281,8 @@ export function labelRecordStandIn() {
             id: scheme.id,
             version: scheme.version,
             name: scheme.name,
-            defaultRenderFormat: LINE,
-            defaultWholeRenderFormat: LINE,
+            defaultOutputFormat: LINE,
+            defaultWholeOutputFormat: LINE,
             formats: mockRenderFormats(FORMATS),
             scopes: scheme.scopes,
             defaultScope: 'label',
@@ -280,7 +290,25 @@ export function labelRecordStandIn() {
         listCategories: () => CATEGORIES,
         getConceptsInCategory: (categoryId: string) =>
             concepts.filter((c) => c.categories.includes(categoryId)),
-        process: answer,
+        process(
+            input: string | Assertion[],
+            opts?: {
+                assertions?: Assertion[];
+                outputFormat?: string;
+                outputs?: string[];
+            },
+        ) {
+            const result = answer(input, opts);
+            return {
+                ...result,
+                renders: Object.fromEntries(
+                    (opts?.outputs ?? []).map((output) => [
+                        output,
+                        writtenBy(output, result.assertions),
+                    ]),
+                ),
+            };
+        },
         validate: answer,
         render: (
             assertions: Assertion[],

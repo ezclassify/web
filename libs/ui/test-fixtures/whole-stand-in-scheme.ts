@@ -86,12 +86,13 @@ export const WHOLE_STAND_IN_SCHEME = {
             read_with_whole: true,
             required: true,
         },
+        requirements: [{ id: 'level-required', all_of: ['level'] }],
         data: {
             categories: [
                 {
                     id: 'level',
                     label: 'Level',
-                    required: true,
+
                     single: true,
                     rollup: 'max',
                 },

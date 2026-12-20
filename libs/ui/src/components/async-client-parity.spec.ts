@@ -107,7 +107,7 @@ function createProfile(): Scheme {
                 view: 'default',
             },
         ],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as Scheme;
 }
 
@@ -120,7 +120,7 @@ function createSyncEngine(scheme?: Scheme) {
             id: (p as any).id ?? 'test',
             version: (p as any).version ?? '1.0',
             name: (p as any).name ?? 'Test',
-            defaultRenderFormat: (p as any).defaultRenderFormat ?? 'default',
+            defaultOutputFormat: (p as any).defaultOutputFormat ?? 'default',
             formats: mockRenderFormats((p as any).formats ?? []),
             scopes: (p as any).scopes ?? [],
         }),
@@ -176,6 +176,7 @@ function createSyncEngine(scheme?: Scheme) {
         ),
         suggest: vi.fn(() => ({
             suggestions: p.concepts.map((c) => ({
+                kind: 'concept' as const,
                 conceptId: c.id,
                 categoryId: c.categories[0],
                 label: c.name,

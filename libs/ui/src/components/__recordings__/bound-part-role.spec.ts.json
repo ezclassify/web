@@ -2,63 +2,32 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0362e28c11759677414100b1bc0fa86d3401c43c1572ddd3b75949f5e0bf5fb9": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "rollup": "max",
-                    "single": true
-                },
-                {
-                    "id": "handling",
-                    "label": "Handling",
-                    "position": 2,
-                    "required": false,
-                    "rollup": "union",
-                    "single": false
-                },
-                {
-                    "id": "partners",
-                    "label": "Partners",
-                    "position": 3,
-                    "required": false,
-                    "rollup": "intersection",
-                    "single": false
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "2d92c4e579f1c29cc2b4fef6b2d8df1ef47aea927c500404576fa6553a284b59": {
+        "0622880bb56ebd773ee9b18db7dd371ca1045eb9513d74def0ed20db55500f9f": {
             "body": {
-                "defaultRenderFormat": "default",
-                "description": "Bound part role test fixture.",
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
                 "id": "bound-part-role",
-                "name": "Bound part role",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
+                "scheme": {
+                    "id": "bound-part-role",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
                 },
-                "roleAware": true,
+                "schemes": [
+                    {
+                        "id": "bound-part-role",
+                        "roles": ["primary"],
+                        "selector": "bound-part-role",
+                        "version": "1.0.0"
+                    }
+                ],
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "393869b57dc6d14b93542db4e39396592c282a85aae4a88a58a1b19a579ee2c2": {
+        "1e695868af909d1403eba02cbaec23b3154148d5e15776bf47ddd8aee7399193": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -79,7 +48,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "parse"
                         },
                         {
                             "categoryId": "handling",
@@ -88,42 +57,47 @@
                             "source": "parse"
                         }
                     ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "HOLD" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
                     "errors": [],
-                    "explanations": [
-                        {
-                            "category": "level",
-                            "concepts": ["LOW"],
-                            "operation": "max",
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "category": "handling",
-                            "concepts": ["HOLD"],
-                            "operation": "union",
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
+                    "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "LOW//HOLD",
+                    "renders": {},
                     "valid": true,
                     "warnings": [
                         {
+                            "code": "whole-unverified",
                             "kind": "notice",
-                            "message": "Unable to compare with whole: none given.",
-                            "ruleId": "_whole_unverified"
+                            "message": "Unable to compare with whole: none given."
                         }
                     ]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "461b0a48a8f53ce82dbd411f7d1b137b01b984b1d05d5fb2244f04534264ae23": {
+        "2a400c86456a470e8d35918433f8849ca06bd5615a8c3012e7fa896fda3c8c83": {
+            "body": {
+                "contextId": "sbx-b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "50359900c9ee527853d6bdd00e5c4414e1695b263acaa2b9e059e430e4537eb1": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -155,50 +129,141 @@
                     ],
                     "errors": [
                         {
-                            "affectedConcepts": ["LOW", "HOLD"],
-                            "constraintId": "_invalid_contributor",
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "HOLD"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
                             "categoryId": "partners",
-                            "constraintId": "whole-hold-needs-partner",
-                            "message": "Contributor 1: HOLD needs a partner on the whole."
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: HOLD needs a partner on the whole.",
+                            "ruleId": "whole-hold-needs-partner"
                         },
                         {
                             "categoryId": "partners",
-                            "constraintId": "whole-hold-needs-partner",
-                            "message": "HOLD needs a partner on the whole."
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "HOLD needs a partner on the whole.",
+                            "ruleId": "whole-hold-needs-partner"
                         }
                     ],
                     "explanations": [
                         {
-                            "category": "level",
+                            "categoryId": "level",
                             "concepts": ["LOW"],
-                            "operation": "max",
                             "reason": "Selected the highest severity."
                         },
                         {
-                            "category": "handling",
+                            "categoryId": "handling",
                             "concepts": ["HOLD"],
-                            "operation": "union",
                             "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "LOW//HOLD",
                     "valid": false,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "46b646151c59154645dca4f226b11a2ceaec2d8cab20bf20ac469c343e194aaf": {
+        "6fb9917ce95771ad42c99a7df5fee6212324e1f9d465f553bdcaef6f88b5a3ae": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultPartOutputFormat": "default",
+                "defaultWholeOutputFormat": "default",
+                "description": "Bound part role test fixture.",
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "bound-part-role",
+                "name": "Bound part role",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": true,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "70a26239f950be0d709750d1b99bea5aeeafb79e64673b63a97598098fc42ac6": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "handling",
+                    "label": "Handling",
+                    "position": 2,
+                    "required": false,
+                    "single": false
+                },
+                {
+                    "id": "partners",
+                    "label": "Partners",
+                    "position": 3,
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "950b75c82f63b877e6bdadffdf26d1bd33c7231c4692befd9e369bab8722c642": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "handling", "partners"],
+                    "categorySeparators": {
+                        "handling": "/",
+                        "level": "/",
+                        "partners": ", "
+                    },
+                    "categoryViews": {
+                        "handling": "default",
+                        "level": "default",
+                        "partners": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "handling": "//", "partners": "//" },
+                    "surface": "marking"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "997891de75d00b59c1e9284dedb9d474f7e2f8c74362334e0917ef79b855ff12": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -245,8 +310,8 @@
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
+                        "scope": "marking",
                         "status": "complete",
-                        "surface": "marking",
                         "unmatched": []
                     },
                     "rendered": "LOW//HOLD",
@@ -254,58 +319,70 @@
                     "valid": true,
                     "warnings": [
                         {
+                            "code": "whole-unverified",
                             "kind": "notice",
-                            "message": "Unable to compare with whole: none given.",
-                            "ruleId": "_whole_unverified"
+                            "message": "Unable to compare with whole: none given."
                         }
                     ]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "540b4534a2d23193bff64f3ef943fb83a39de9434493d31223c3adccc780f92a": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "55ee2109e3cb04a1b82734bb12a46350c41cbd9998b8f17ec78b9d4d10e894ce": {
+        "b25fc65a1948e8b0c8a29162400e3ecc9b9b28b84c46af20c3e48c8a67e80993": {
             "body": [
                 {
-                    "categoryOrder": ["level", "handling", "partners"],
-                    "categorySeparators": {
-                        "handling": "/",
-                        "level": "/",
-                        "partners": ", "
-                    },
-                    "categoryViews": {
-                        "handling": "default",
-                        "level": "default",
-                        "partners": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "handling": "//", "partners": "//" },
-                    "surface": "marking"
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "LOW",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["handling"],
+                    "id": "HOLD",
+                    "name": "HOLD",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "HOLD" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["partners"],
+                    "id": "ALPHA",
+                    "name": "ALPHA",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "ALPHA" }
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "6646ce85ff9ecfbe4c17e39bf4f7309881ce3148463bb12dd9bd79db9b858202": {
+        "cf7ae355a39248b40f2c35a6272809f7d7851f100cb4c2d9987e9f396f649943": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e8631df081c3d3bba94739cf43c957e15572ed8412f526bb4296d3600d34fb68": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -326,7 +403,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
@@ -335,56 +412,39 @@
                             "source": "parse"
                         }
                     ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" },
-                            { "categoryId": "handling", "conceptId": "HOLD" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
                     "errors": [],
-                    "inputWasValid": true,
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["HOLD"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
                     "notices": [],
-                    "proposedFixes": [],
                     "rendered": "LOW//HOLD",
-                    "renders": {},
                     "valid": true,
                     "warnings": [
                         {
+                            "code": "whole-unverified",
                             "kind": "notice",
-                            "message": "Unable to compare with whole: none given.",
-                            "ruleId": "_whole_unverified"
+                            "message": "Unable to compare with whole: none given."
                         }
                     ]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "743449138b5557836d9e814db795be697a67bc9138e43cfd2455f2bfe5fa83fa": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "8355b6ef1101592d0364ac570ef407cb2be8a463c3cd68bf04c5e84b7ecb3f46": {
-            "body": {
-                "contextId": "sbx-6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "c0f86effe23c2207545fd306e6fcede044e90173f4925cca8e9b5093230f18e8": {
+        "ec7b2095631d679e04d36c1a819faefb02d9c25d455c543655ae02db499d81d8": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -424,72 +484,16 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "e386b61b87b38f56a5166591a7bb978187856f522d2f3728882b48085aa5ac3f": {
-            "body": {
-                "id": "bound-part-role",
-                "scheme": {
-                    "id": "bound-part-role",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "bound-part-role",
-                        "roles": ["primary"],
-                        "selector": "bound-part-role",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
+        "fd9b27883e4c8e3e848ecb63fea32a4fead608600e175628364470e7542e5200": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "ff5f0125dd0fb895bd9b621719599c299ef2fff1f09bce19cdada349f707c8e6": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "LOW",
-                    "name": "LOW",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "LOW" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["handling"],
-                    "id": "HOLD",
-                    "name": "HOLD",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "HOLD" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["partners"],
-                    "id": "ALPHA",
-                    "name": "ALPHA",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "ALPHA" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "6430eb22ca55bab4ed86261037186afa459a43edbaf0f971420ca067b60ce569",
+                "x-ezclassify-resolved-composition": "b9a4fe69a7fee5d2f985e1bfa14234f66819cd01ce838325e6f9ff252c177d0c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

@@ -34,6 +34,16 @@ async function evidencePath(name: string): Promise<string> {
     return path.join(directory, name);
 }
 
+/**
+ * A guided flow over an in-page scheme, from the library's test fixtures. The
+ * example's dev server serves it from the workspace, so these checks run the
+ * library's current source in a real browser.
+ */
+const GUIDED_FLOW_PAGE = path.resolve(
+    import.meta.dirname,
+    '../../libs/ui/test-fixtures/guided-flow-page.ts',
+);
+
 /** What the page sent and saw, for the assertions at the end. */
 interface Observed {
     /** Wire requests still waiting for an answer. */
@@ -834,5 +844,149 @@ test.describe('README document form beside monospace fields', () => {
 
         expect(observed.failures).toEqual([]);
         expect(observed.errors).toEqual([]);
+    });
+});
+
+test.describe('README document form on a short viewport', () => {
+    test.use({ viewport: { width: 390, height: 260 } });
+
+    test('keeps the status list inside the viewport and scrolls it to its last item', async ({
+        page,
+    }, info) => {
+        test.skip(
+            info.project.name !== 'vanilla-example',
+            'Shared UI placement behavior',
+        );
+        const observed = observe(page);
+        await page.goto('/');
+        const mark = page
+            .locator('.ez-field-chrome .ez-status-mark--error')
+            .first();
+        await expect(mark).toBeVisible({ timeout: 60_000 });
+        await settle(observed);
+        await mark.scrollIntoViewIfNeeded();
+        await mark.click();
+        const tools = page.locator('.ez-tooltip--tools:visible');
+        await expect(tools).toHaveCount(1);
+        await settle(observed);
+
+        const placement = await tools.evaluate((tip) => {
+            const section = tip.querySelector<HTMLElement>(
+                '.ez-marking-tools__section:not([hidden])',
+            )!;
+            const box = tip.getBoundingClientRect();
+            const overflowing = section.scrollHeight > section.clientHeight;
+            section.scrollTop = section.scrollHeight;
+            const items = section.querySelectorAll<HTMLElement>(
+                'button, [role="status"], li',
+            );
+            const last = items[items.length - 1]!.getBoundingClientRect();
+            const shown = section.getBoundingClientRect();
+            return {
+                top: box.top,
+                bottom: box.bottom,
+                viewport: window.innerHeight,
+                overflowing,
+                lastTop: last.top,
+                lastBottom: last.bottom,
+                sectionTop: shown.top,
+                sectionBottom: shown.bottom,
+            };
+        });
+        // The list is taller than the room beside the field: it stays inside
+        // the viewport and scrolls within itself instead.
+        expect(placement.overflowing).toBe(true);
+        expect(placement.top).toBeGreaterThanOrEqual(0);
+        expect(placement.bottom).toBeLessThanOrEqual(placement.viewport);
+        // Scrolled to its end, the last item is fully in view.
+        expect(placement.lastTop).toBeGreaterThanOrEqual(placement.sectionTop);
+        expect(placement.lastBottom).toBeLessThanOrEqual(
+            placement.sectionBottom + 0.5,
+        );
+        await page.keyboard.press('Escape');
+        await settle(observed);
+        expect(observed.failures).toEqual([]);
+        expect(observed.errors).toEqual([]);
+    });
+});
+
+test.describe('A guided flow at rest', () => {
+    test.use({ viewport: { width: 1280, height: 900 } });
+
+    test("opens on a later step's dot pressed with the mouse, and says so", async ({
+        page,
+    }, info) => {
+        test.skip(
+            info.project.name !== 'vanilla-example',
+            'Shared UI pointer behavior',
+        );
+        await page.goto('/');
+        await expect(page.locator('.marking-field-wrap').first()).toBeVisible({
+            timeout: 60_000,
+        });
+        const fixture = GUIDED_FLOW_PAGE;
+        await page.evaluate(async (url) => {
+            const { mountGuidedFlow } = await import(url);
+            await mountGuidedFlow();
+        }, `/@fs${fixture}`);
+        const flow = page.locator('#guided-flow-check');
+        const frame = flow.locator('.ez-decision-flow');
+        const dot = (category: string) =>
+            flow.locator(
+                `.ez-decision-flow__step-dot[data-category-id="${category}"]`,
+            );
+        await expect(dot('impact')).toBeVisible();
+        await expect(frame).not.toHaveAttribute('data-open', '');
+        await expect(flow.locator('.ez-decision-flow__step')).toBeHidden();
+
+        await dot('impact').click();
+
+        await expect(frame).toHaveAttribute('data-open', '');
+        await expect(
+            flow.locator('.ez-decision-flow__question-label'),
+        ).toHaveText('2 of 2 · Impact');
+        await expect(dot('impact')).toHaveAttribute('aria-current', 'step');
+        // The announcement names the step the flow shows.
+        await expect(
+            page.locator('[aria-live]').filter({ hasText: 'Step 2: Impact' }),
+        ).toHaveCount(1);
+        await expect(
+            page.locator('[aria-live]').filter({ hasText: /^Step 1:/ }),
+        ).toHaveCount(0);
+    });
+});
+
+test.describe('A guided flow at rest, by touch', () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+    test("shows a dot's label on the first tap and goes to its step on the second", async ({
+        page,
+    }, info) => {
+        test.skip(
+            info.project.name !== 'vanilla-example',
+            'Shared UI touch behavior',
+        );
+        await page.goto('/');
+        await expect(page.locator('.marking-field-wrap').first()).toBeVisible({
+            timeout: 60_000,
+        });
+        await page.evaluate(async (url) => {
+            const { mountGuidedFlow } = await import(url);
+            await mountGuidedFlow();
+        }, `/@fs${GUIDED_FLOW_PAGE}`);
+        const flow = page.locator('#guided-flow-check');
+        const impact = flow.locator(
+            '.ez-decision-flow__step-dot[data-category-id="impact"]',
+        );
+        await expect(impact).toBeVisible();
+        await impact.tap();
+        await expect(
+            flow.locator('.ez-decision-flow__dot-preview'),
+        ).toBeVisible();
+        await expect(impact).toHaveAttribute('data-previewing', '');
+        await impact.tap();
+        await expect(
+            flow.locator('.ez-decision-flow__question-label'),
+        ).toHaveText('2 of 2 · Impact');
     });
 });

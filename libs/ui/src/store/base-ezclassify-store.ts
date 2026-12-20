@@ -1,3 +1,4 @@
+import type { MarkingPlacement } from '../scheme-parts';
 /**
  * Shared base for the framework `EzClassifyStore` adapters.
  *
@@ -40,18 +41,14 @@
  */
 
 import { acceptedValue, judgedAsHeld, keepsSource } from '../loaded-value';
-import { contextUnderScheme } from '../scheme-parts';
+import { defaultSurfaceOf, resolveOutput } from '../format-resolver';
+import { placementUnderScheme } from '../scheme-parts';
 import {
     isNotLoaded,
     recoveringSurface,
     type Recovery,
 } from '../context-recovery';
-import type {
-    Assertion,
-    ProcessingContext,
-    Suggestion,
-    Warning,
-} from '@ezclassify/types';
+import type { Assertion, ConceptSuggestion, Warning } from '@ezclassify/types';
 import {
     assertionFactKey,
     assertionOriginKey,
@@ -1324,7 +1321,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                         {
                             outputFormat: this.formatFor(id),
                             signal: publish.signal,
-                            ...(whole ? { context: whole } : {}),
+                            ...whole,
                         },
                     ),
                 );
@@ -1514,13 +1511,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const changed = changedCategories(previous, state.assertions);
         if (!changed.size) return;
         const rejected = new Set(
-            state.errors.flatMap((e) => e.affectedConcepts ?? []),
+            state.errors.flatMap((e) =>
+                (e.affectedConcepts ?? []).map(assertionFactKey),
+            ),
         );
         const fields = new Set(
             state.assertions
                 .filter(
                     (a) =>
-                        rejected.has(a.conceptId) &&
+                        rejected.has(assertionFactKey(a)) &&
                         !changed.has(a.categoryId) &&
                         (composition.kind === 'assertions' ||
                             !this.isDefaultScope(id, a.categoryId)) &&
@@ -1533,7 +1532,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             state.assertions.some(
                 (a) =>
                     fields.has(a.categoryId) &&
-                    (!rejected.has(a.conceptId) || takenFromWhole(a)),
+                    (!rejected.has(assertionFactKey(a)) || takenFromWhole(a)),
             )
         )
             return;
@@ -1708,16 +1707,8 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         scoped: Assertion[],
     ): MarkingRead {
         const whole = this.wholeContextOf(id);
-        const { engine } = this.bucketOf(id);
         const processText = (text: string) =>
-            engine.process(text, {
-                ...(scoped.length ? { assertions: scoped } : {}),
-                outputFormat: this.formatFor(id),
-                ...this.outputsFor(id),
-                ...this.partsFor(id),
-                ...(whole ? { context: whole } : {}),
-                signal: publish.signal,
-            });
+            this.processMarking(id, text, publish, whole, scoped);
         return {
             // The marking holds what the engine settles the text on, judged
             // as that value (see judgedAsHeld). A superseded publish is
@@ -1750,7 +1741,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 if (this.isNewest(id, publish.sequence)) {
                     this.noteStandIn(
                         id,
-                        whole?.partOf !== undefined,
+                        whole?.document?.whole !== undefined,
                         defaultScope,
                     );
                 }
@@ -1768,15 +1759,13 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         // A part's values taken from its whole are not sent back: the engine
         // takes them again from the whole as it stands now.
         const whole = this.wholeContextOf(id);
-        const { engine } = this.bucketOf(id);
         const processFacts = (assertions: Assertion[]) =>
-            engine.process(withoutTakenFromWhole(assertions), {
-                outputFormat: this.formatFor(id),
-                ...this.outputsFor(id),
-                ...this.partsFor(id),
-                ...(whole ? { context: whole } : {}),
-                signal: publish.signal,
-            });
+            this.processMarking(
+                id,
+                withoutTakenFromWhole(assertions),
+                publish,
+                whole,
+            );
         return {
             // A repair the engine made is the marking now, and the marking is
             // judged as it stands (see judgedAsHeld).
@@ -1793,7 +1782,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 if (this.isNewest(id, publish.sequence)) {
                     this.noteStandIn(
                         id,
-                        whole?.partOf !== undefined,
+                        whole?.document?.whole !== undefined,
                         state.assertions,
                         submitted,
                     );
@@ -2355,13 +2344,13 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (bucket.format) return bucket.format;
             if (bucket.wholeFormat === undefined) {
                 bucket.wholeFormat =
-                    bucket.engine.getSchemeMeta().defaultRenderFormat ?? null;
+                    bucket.engine.getSchemeMeta().defaultOutputFormat ?? null;
             }
             return bucket.wholeFormat ?? undefined;
         }
         if (bucket.partFormat === undefined) {
             bucket.partFormat =
-                bucket.engine.getSchemeMeta().defaultPartRenderFormat ?? null;
+                bucket.engine.getSchemeMeta().defaultPartOutputFormat ?? null;
         }
         return bucket.partFormat ?? bucket.format;
     }
@@ -2372,19 +2361,68 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * list, so the engine judges what the document requires of it. Nothing for
      * a marking that is no document's whole, which is judged on its own.
      */
-    private partsFor(id: string): { parts?: string[] } {
+    private partsFor(id: string): { document?: { parts: string[] } } {
         const parts = this.documentPartsResolver?.(id);
         this.judgedAsDocument.set(id, parts !== undefined);
-        return parts ? { parts: [...parts] } : {};
+        return parts ? { document: { parts: [...parts] } } : {};
     }
 
     /**
-     * The `outputs` option for a publish to `id`: the outputs its views hold,
-     * or nothing when none does, so the engine writes no output nobody reads.
+     * A fix must read back with every retained scope. When the field writes
+     * only one output of a whole that holds other scopes, let the engine prove
+     * fixes in its automatic whole output. Ask for the field's own writing in
+     * the same read, alongside the outputs held by other views.
      */
-    private outputsFor(id: string): { outputs?: string[] } {
+    private processMarking(
+        id: string,
+        input: string | Assertion[],
+        publish: PublishTicket,
+        placement: MarkingPlacement | undefined,
+        scoped: Assertion[] = [],
+    ): EzClassifyStoreProcessResult | Promise<EzClassifyStoreProcessResult> {
+        const { engine } = this.bucketOf(id);
+        const format = this.formatFor(id);
         const held = this.outputRequests.get(id);
-        return held ? { outputs: [...held.keys()] } : {};
+        const outputs = new Set(held?.keys());
+        const facts = typeof input === 'string' ? scoped : input;
+        let fieldOutput: string | undefined;
+        if (
+            !placement &&
+            format &&
+            facts.some((fact) => !this.isDefaultScope(id, fact.categoryId))
+        ) {
+            const { formats = [], defaultOutputFormat } =
+                engine.getSchemeMeta();
+            fieldOutput = resolveOutput(
+                formats,
+                format,
+                defaultSurfaceOf(formats, defaultOutputFormat),
+            );
+        }
+        const forView = fieldOutput && outputs.has(fieldOutput);
+        if (fieldOutput) outputs.add(fieldOutput);
+        const answer = engine.process(input, {
+            ...(scoped.length ? { assertions: scoped } : {}),
+            ...(fieldOutput ? {} : { outputFormat: format }),
+            ...(outputs.size ? { outputs: [...outputs] } : {}),
+            ...this.partsFor(id),
+            ...placement,
+            signal: publish.signal,
+        });
+        if (!fieldOutput) return answer;
+        const showField = (result: EzClassifyStoreProcessResult) => {
+            const { [fieldOutput]: written, ...others } = result.renders;
+            return {
+                ...result,
+                rendered: written.rendered,
+                assessment: written.assessment,
+                displayColor: written.displayColor,
+                renders: forView ? result.renders : others,
+            };
+        };
+        return answer instanceof Promise
+            ? answer.then(showField)
+            : showField(answer);
     }
 
     /**
@@ -2395,13 +2433,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * with no declared scopes simply yields an empty `byCategory`, routing
      * everything to the default scope by data.
      *
-     * A category is default-scope when it declares no explicit `scopes`, or
-     * when its explicit scopes include the scheme's default scope. Otherwise it
-     * is an alternate-scope category and its assertions bypass the banner
-     * projection. This mirrors the engine's suggest-side rule
-     * (build-suggestions.ts): an unscoped category belongs to the default
-     * scope; an explicitly scoped category belongs to exactly the scopes it
-     * names.
+     * A category belongs to the scopes it names, or to the scheme's default
+     * scope when it names none. The default view omits assertions from
+     * categories that belong only to other scopes.
      */
     private resolveScopeIndex(id: string): ScopeIndex {
         const bucket = this.bucketOf(id);
@@ -2620,7 +2654,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const controller = new AbortController();
         this.facetAborts.set(markingId, controller);
 
-        let suggestResultsPerCategory: (Suggestion[] | null)[];
+        let suggestResultsPerCategory: (ConceptSuggestion[] | null)[];
         try {
             const loading = this.contextLoadFor(markingId);
             if (loading) {
@@ -2705,7 +2739,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         categoryIds: string[],
         committed: EzClassifyState,
         signal: AbortSignal,
-    ): Promise<(Suggestion[] | null)[]> {
+    ): Promise<(ConceptSuggestion[] | null)[]> {
         // A marking in no bucket has no rules to offer options by.
         if (this.bucketKeyOf(markingId) === undefined)
             return categoryIds.map(() => null);
@@ -2731,7 +2765,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 if (group) group.push(categoryId);
                 else byScope.set(scope, [categoryId]);
             }
-            const answers = new Map<string, Suggestion[] | null>();
+            const answers = new Map<string, ConceptSuggestion[] | null>();
             await Promise.all(
                 Array.from(byScope, async ([scope, group]) => {
                     try {
@@ -2741,7 +2775,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                                 group,
                                 {
                                     outputFormat: format,
-                                    surface: scope,
+                                    scope,
                                     signal,
                                 },
                             ),
@@ -2759,7 +2793,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                                 result === undefined
                                     ? null
                                     : result.suggestions.filter(
-                                          (s) => s.categoryId === categoryId,
+                                          (s): s is ConceptSuggestion =>
+                                              s.kind === 'concept' &&
+                                              s.categoryId === categoryId,
                                       ),
                             );
                         }
@@ -2784,12 +2820,13 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                     const result = await Promise.resolve(
                         engine.suggest!(contextAssertions, {
                             outputFormat: format,
-                            surface: scopeOf(categoryId),
+                            scope: scopeOf(categoryId),
                             signal,
                         }),
                     );
                     return result.suggestions.filter(
-                        (s) => s.categoryId === categoryId,
+                        (s): s is ConceptSuggestion =>
+                            s.kind === 'concept' && s.categoryId === categoryId,
                     );
                 } catch {
                     return null;
@@ -2809,7 +2846,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * for its whole are taken from this value again on every read, so a list
      * the whole has since changed is never carried forward.
      */
-    private wholeContext(wholeId: string): ProcessingContext | undefined {
+    private wholeContext(wholeId: string): MarkingPlacement | undefined {
         const state = this.markings.get(wholeId)?.cell.get();
         if (!state || (!state.rendered && !state.assertions.length))
             return undefined;
@@ -2818,9 +2855,11 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             (!state.recognition || state.recognition.status === 'complete');
         return {
             role: 'part',
-            partOf: {
-                rendered: state.rendered,
-                ...(canonical ? { assertions: state.assertions } : {}),
+            document: {
+                whole: {
+                    marking: state.rendered,
+                    ...(canonical ? { assertions: state.assertions } : {}),
+                },
             },
         };
     }
@@ -2832,16 +2871,16 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * whole is unresolved rather than judged by the whole rules, and so is one
      * with no whole on the page.
      */
-    private wholeContextOf(id: string): ProcessingContext | undefined {
+    private wholeContextOf(id: string): MarkingPlacement | undefined {
         const wholeId = this.partOfByMarking.get(id);
-        const declared: ProcessingContext | undefined = wholeId
+        const declared: MarkingPlacement | undefined = wholeId
             ? (this.wholeContext(wholeId) ?? { role: 'part' })
             : this.standaloneParts.has(id)
               ? { role: 'part' }
               : undefined;
         const bucket = this.bucketKeyOf(id);
         return declared && bucket !== undefined
-            ? this.contextIn(this.resolveBucket(bucket), declared)
+            ? this.placementIn(this.resolveBucket(bucket), declared)
             : declared;
     }
 
@@ -2849,19 +2888,19 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * A part context as the bucket's scheme reads it: as declared when the
      * scheme has parts, none when it has no parts, so a marking placed in a
      * whole and that whole's rollup are read as wholes (see
-     * `contextUnderScheme`).
+     * `placementUnderScheme`).
      */
-    private contextIn(
+    private placementIn(
         bucket: ResolvedBucket,
-        declared: ProcessingContext,
-    ): ProcessingContext | undefined {
+        declared: MarkingPlacement,
+    ): MarkingPlacement | undefined {
         let scheme: { readonly hasParts?: boolean } | undefined;
         try {
             scheme = bucket.engine.getScheme?.();
         } catch {
             // An engine that cannot say yet is asked as declared.
         }
-        return contextUnderScheme(scheme, declared);
+        return placementUnderScheme(scheme, declared);
     }
 
     /**
@@ -3390,7 +3429,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                   // read by the part rules, as each one is on its own (see
                   // wholeContextOf), never as wholes. Only a scheme with no
                   // parts reads them as wholes.
-                  this.contextIn(
+                  this.placementIn(
                       this.resolveBucket(bucket),
                       this.wholeContext(wholeId) ?? { role: 'part' },
                   ),
@@ -3592,7 +3631,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     private rollupResult(
         bucket: ResolvedBucket,
         contributors: Assertion[][],
-        whole?: ProcessingContext,
+        whole?: MarkingPlacement,
     ): EzClassifyState | null | Promise<EzClassifyState | null> {
         if (contributors.length === 0) {
             return EMPTY_EZCLASSIFY_STATE;
@@ -3605,7 +3644,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         );
         const opts = {
             ...(bucket.format ? { outputFormat: bucket.format } : {}),
-            ...(whole ? { context: whole } : {}),
+            ...whole,
         };
         let result:
             | EzClassifyStoreAggregateResult

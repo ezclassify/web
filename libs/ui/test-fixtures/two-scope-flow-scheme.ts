@@ -44,19 +44,24 @@ export const TWO_SCOPE_FLOW_SCHEME = {
             { id: 'label', label: 'Label Line' },
             { id: 'origin', label: 'Origin Block' },
         ],
+        requirements: [
+            { id: 'level-required', all_of: ['level'] },
+            { id: 'origin-type-required', all_of: ['origin_type'] },
+            { id: 'release-type-required', all_of: ['release_type'] },
+        ],
         data: {
             categories: [
                 {
                     id: 'level',
                     label: 'Level',
-                    required: true,
+
                     single: true,
                     rollup: 'max',
                 },
                 {
                     id: 'origin_type',
                     label: 'Decision Type',
-                    required: true,
+
                     single: true,
                     rollup: 'max',
                     scopes: ['origin'],
@@ -64,7 +69,7 @@ export const TWO_SCOPE_FLOW_SCHEME = {
                 {
                     id: 'decided_by',
                     label: 'Decided By',
-                    required: false,
+
                     single: true,
                     rollup: 'union',
                     scopes: ['origin'],
@@ -72,7 +77,7 @@ export const TWO_SCOPE_FLOW_SCHEME = {
                 {
                     id: 'source_type',
                     label: 'Source',
-                    required: false,
+
                     single: true,
                     rollup: 'max',
                     scopes: ['origin'],
@@ -80,7 +85,7 @@ export const TWO_SCOPE_FLOW_SCHEME = {
                 {
                     id: 'reason',
                     label: 'Reason',
-                    required: false,
+
                     single: false,
                     rollup: 'union',
                     sort: 'position',
@@ -89,7 +94,7 @@ export const TWO_SCOPE_FLOW_SCHEME = {
                 {
                     id: 'release_type',
                     label: 'Release',
-                    required: true,
+
                     single: true,
                     rollup: 'max',
                     scopes: ['origin'],
@@ -97,7 +102,7 @@ export const TWO_SCOPE_FLOW_SCHEME = {
                 {
                     id: 'exempt_code',
                     label: 'Exemption Code',
-                    required: false,
+
                     single: false,
                     rollup: 'union',
                     sort: 'position',

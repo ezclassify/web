@@ -21,7 +21,7 @@
  */
 
 import type {
-    AssertionRef,
+    AssertionReference,
     SchemeMetaView,
     SchemePublicView,
 } from '@ezclassify/types';
@@ -48,9 +48,9 @@ export type WritingMeta = Pick<
     | 'formats'
     | 'scopes'
     | 'defaultScope'
-    | 'defaultRenderFormat'
-    | 'defaultPartRenderFormat'
-    | 'defaultWholeRenderFormat'
+    | 'defaultOutputFormat'
+    | 'defaultPartOutputFormat'
+    | 'defaultWholeOutputFormat'
 >;
 
 /** A field and the scheme it writes in. */
@@ -210,7 +210,7 @@ export function inWrittenOrder(
  */
 export function writtenConcept(
     writing: ConceptWriting,
-    ref: Pick<AssertionRef, 'categoryId' | 'conceptId'>,
+    ref: Pick<AssertionReference, 'categoryId' | 'conceptId'>,
 ): string {
     const { scheme, meta, field } = writing;
     const concept = scheme.concepts.find((c) => c.id === ref.conceptId);

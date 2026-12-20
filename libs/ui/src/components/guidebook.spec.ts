@@ -87,7 +87,7 @@ describe('Guidebook', () => {
             categories: view.categories.map((category) => ({
                 ...category,
                 items: category.items.map((item) =>
-                    item.id === first.id
+                    item.rule.ruleId === first.rule.ruleId
                         ? { ...item, matcherLabels: ['Grid reference'] }
                         : item,
                 ),
@@ -101,7 +101,7 @@ describe('Guidebook', () => {
         await demoRuntimeSettled();
 
         const entry = container.querySelector<HTMLElement>(
-            `.ez-guidebook__entry[data-item-id="${first.id}"]`,
+            `.ez-guidebook__entry[data-item-id="${first.rule.ruleId}"]`,
         )!;
         expect(
             [...entry.querySelectorAll('.ez-guidebook__matcher')].map(
@@ -128,7 +128,7 @@ describe('Guidebook', () => {
                             ),
                     )
                     .map((el) => el.dataset.itemId),
-            ).toEqual([first.id]),
+            ).toEqual([first.rule.ruleId]),
         );
     });
 

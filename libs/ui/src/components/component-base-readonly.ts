@@ -1,3 +1,4 @@
+import type { MarkingPlacement } from '../scheme-parts';
 /**
  * Lightweight base for read-only form components.
  *
@@ -20,9 +21,8 @@ import {
     type SchemePublicView,
     type CategoryView,
     type ValidationError,
-    type ProcessingContext,
     type SchemeMetaView,
-    type AssertionRef,
+    type AssertionReference,
     type Change,
     type Fix,
     type ProcessResult,
@@ -41,6 +41,7 @@ import type {
     SuggestOptions,
     ValidateOptions,
 } from '../adapter-options';
+import { fixesForErrors, withWholeFindings } from './field-findings';
 import { COMPONENT_CSS } from './component-utils';
 import { revealClearOfPinned } from './composer/composer-placement';
 import { injectDefaultStyles } from '../styles';
@@ -52,6 +53,8 @@ import {
     placeUnderField,
     readFailureReport,
     ruleErrorsFrom,
+    withErrorLinks,
+    type FindingLink,
     type RuleErrorReport,
 } from './rule-errors';
 import {
@@ -250,12 +253,12 @@ export interface ComponentInstance {
      * undefined.
      *
      * `null`: engine has no suggest; the component should show all concepts.
-     * `[]`: engine ran; all concepts in this category are gated; show only
-     * selected. Non-empty array, the engine-approved addable set for this
-     * category.
+     * `[]`: engine ran; a conflict with the marking rules out every concept in
+     * this category; show only selected. Non-empty array, the engine-approved
+     * addable set for this category.
      */
     applyAllowableOptions?(
-        options: import('@ezclassify/types').Suggestion[] | null,
+        options: import('@ezclassify/types').ConceptSuggestion[] | null,
     ): void;
 }
 
@@ -302,11 +305,8 @@ export interface ComponentOptions {
     scopes?: readonly string[];
     onChange?: (assertions: Assertion[], rendered: string) => void;
     /**
-     * Id of the parent field that holds the complete marking this component is
-     * one category facet of. When set, the component is treated as a facet of a
-     * larger marking and does NOT render its own validation surface, the host
-     * renders validation once against the parent marking. Wired from the
-     * `data-ezclassify-facet-of` attribute on the host element.
+     * The id named by `data-ezclassify-facet-of`. This component edits one
+     * category of that marking. Its host displays the validation result.
      */
     facetOf?: string;
     /** The store's current judgment on the whole this facet edits. @internal */
@@ -418,10 +418,10 @@ export interface ComponentOptions {
      */
     colorCoding?: boolean;
     /**
-     * Returns the current ProcessingContext at call time. Set by forms layer
-     * for part-of fields.
+     * Returns the current MarkingPlacement at call time. Set by forms layer for
+     * part-of fields.
      */
-    resolveContext?: () => ProcessingContext | undefined;
+    resolveMarkingPlacement?: () => MarkingPlacement | undefined;
     /**
      * Returns, at call time, the current markings of the parts this field's
      * whole marking has to cover, or `undefined` while no field names the whole
@@ -490,6 +490,13 @@ export interface ComponentOptions {
      * them shows (see `writesCategory`).
      */
     shownElsewhere?: (categoryId: string) => boolean;
+    /**
+     * The control that writes a category, when another control of the page
+     * does. An error about that category carries a link that brings the author
+     * there. Set by the runtime for a field of a whole whose other categories
+     * other fields write.
+     */
+    linkCategory?: (categoryId: string) => FindingLink | undefined;
     /**
      * The scope this field's calls state when it lists none. Set by the runtime
      * for the field that writes a whole's default scope: while another field
@@ -570,7 +577,7 @@ export abstract class ReadOnlyComponentBase
      * for schemes that declare no display color at all.
      */
     protected displayColor?: ConceptColor;
-    private _resolveContext?: () => ProcessingContext | undefined;
+    private _resolveMarkingPlacement?: () => MarkingPlacement | undefined;
     private _resolveParts?: () => readonly string[] | undefined;
     /** Why the held marking cannot be submitted, independent of an open draft. */
     protected valueValidationMessage = '';
@@ -601,7 +608,7 @@ export abstract class ReadOnlyComponentBase
      * assessment of the last reading: a scheme that suppresses a fact from
      * print still holds it.
      */
-    protected unprinted: readonly AssertionRef[] = [];
+    protected unprinted: readonly AssertionReference[] = [];
     /**
      * The form the held value was last written in, and what writing it did,
      * from the last reading. See {@link writtenFact}.
@@ -650,7 +657,7 @@ export abstract class ReadOnlyComponentBase
         this.formatId =
             options?.formatId ??
             (options?.holdsPart
-                ? schemeMeta.defaultPartRenderFormat
+                ? schemeMeta.defaultPartOutputFormat
                 : undefined) ??
             this.resolveDefaultFormatId(schemeMeta);
         // A text field writes the scopes it lists: in the format it names,
@@ -676,8 +683,8 @@ export abstract class ReadOnlyComponentBase
         this.colorFrom = schemeMeta.colorFrom;
         // A scheme with no parts has no part role to read the marking in,
         // whatever context its place declares.
-        this._resolveContext = schemeHasParts(this.scheme)
-            ? options?.resolveContext
+        this._resolveMarkingPlacement = schemeHasParts(this.scheme)
+            ? options?.resolveMarkingPlacement
             : undefined;
         this._resolveParts = options?.resolveParts;
 
@@ -886,10 +893,7 @@ export abstract class ReadOnlyComponentBase
                 ? status !== 'complete'
                 : status !== undefined && status !== 'complete';
         this.unreadText = unreadFragments(reading.recognition);
-        this.unreadSpans = unreadRuns(
-            reading.recognition,
-            this._lastRendered.length,
-        );
+        this.unreadSpans = unreadRuns(reading.recognition, this._lastRendered);
         this.unprinted = reading.assessment?.omitted ?? [];
         this.heldForm = { ...form, assessment: reading.assessment };
     }
@@ -931,7 +935,7 @@ export abstract class ReadOnlyComponentBase
      * collapsed. Undefined for a fact the marking writes.
      */
     protected unwrittenFact(): (
-        ref: Pick<AssertionRef, 'categoryId' | 'conceptId'>,
+        ref: Pick<AssertionReference, 'categoryId' | 'conceptId'>,
     ) => UnwrittenFact | undefined {
         return unwrittenFactLookup(
             this.shownForms(),
@@ -1076,7 +1080,7 @@ export abstract class ReadOnlyComponentBase
         const surface = this.statedSurface();
         return this.processInput(
             input,
-            surface ? { ...options, surface } : options,
+            surface ? { ...options, scope: surface } : options,
             includeParts,
         );
     }
@@ -1095,7 +1099,7 @@ export abstract class ReadOnlyComponentBase
     protected callWholeProcess(assertions: readonly Assertion[]) {
         return this.processInput('', {
             assertions: [...assertions],
-            context: this.getProcessingContext(),
+            ...this.getMarkingPlacement(),
         });
     }
 
@@ -1130,27 +1134,7 @@ export abstract class ReadOnlyComponentBase
         const shown = this.findingsWrittenHere(result);
         const whole = this.options.resolveWholeFindings?.(shown.assertions);
         if (!whole?.errors.length) return shown;
-        const sign = (error: ValidationError) =>
-            `${error.constraintId}\u0000${error.categoryId ?? ''}\u0000${error.message}`;
-        const seen = new Set(shown.errors.map(sign));
-        const added = whole.errors.filter((error) => !seen.has(sign(error)));
-        if (!added.length) return shown;
-        const fixes =
-            'proposedFixes' in shown ? shown.proposedFixes : undefined;
-        const known = new Set((fixes ?? []).map((fix) => JSON.stringify(fix)));
-        return {
-            ...shown,
-            errors: [...shown.errors, ...added],
-            valid: false,
-            ...(fixes && {
-                proposedFixes: [
-                    ...fixes,
-                    ...whole.proposedFixes.filter(
-                        (fix) => !known.has(JSON.stringify(fix)),
-                    ),
-                ],
-            }),
-        };
+        return withWholeFindings(shown, whole);
     }
 
     /**
@@ -1167,16 +1151,13 @@ export abstract class ReadOnlyComponentBase
         const writes = this.options.writesCategory;
         if (!writes) return this.findingsLeftHere(result);
         if (result.errors.length === 0) return result;
-        const conceptWritten = (id: string) =>
-            this.scheme.concepts
-                .find((concept) => concept.id === id)
-                ?.categories.some(writes) ?? false;
         const errors = result.errors.filter((error) =>
             error.categoryId !== undefined
                 ? writes(error.categoryId)
                 : error.affectedConcepts?.length
-                  ? error.affectedConcepts.some(conceptWritten)
-                  : error.constraintId === '_unmatched_token',
+                  ? error.affectedConcepts.some((ref) => writes(ref.categoryId))
+                  : error.kind === 'unmatched-token' ||
+                    error.kind === 'required-category',
         );
         if (errors.length === result.errors.length) return result;
         const fixes =
@@ -1188,7 +1169,9 @@ export abstract class ReadOnlyComponentBase
             ...result,
             errors,
             valid: errors.length === 0,
-            ...(proposedFixes && { proposedFixes }),
+            ...(proposedFixes && {
+                proposedFixes: fixesForErrors(proposedFixes, errors),
+            }),
         };
     }
 
@@ -1217,7 +1200,9 @@ export abstract class ReadOnlyComponentBase
             ...result,
             errors,
             valid: errors.length === 0,
-            ...(proposedFixes && { proposedFixes }),
+            ...(proposedFixes && {
+                proposedFixes: fixesForErrors(proposedFixes, errors),
+            }),
         };
     }
 
@@ -1230,7 +1215,7 @@ export abstract class ReadOnlyComponentBase
         const surface = this.statedSurface();
         const withParts = partsOption(
             this._resolveParts,
-            surface ? { ...options, surface } : options,
+            surface ? { ...options, scope: surface } : options,
         );
         const result = this.engine.validate(input, withParts);
         return result instanceof Promise
@@ -1249,7 +1234,7 @@ export abstract class ReadOnlyComponentBase
         return Promise.resolve(
             this.callValidate(value, {
                 outputFormat: this.formatId,
-                context: this.getProcessingContext(),
+                ...this.getMarkingPlacement(),
             }),
         );
     }
@@ -1311,11 +1296,11 @@ export abstract class ReadOnlyComponentBase
     }
 
     /**
-     * Get the current processing context (resolved at call time for fresh whole
-     * value).
+     * Resolve the role and document on each read so a part sees its whole's
+     * latest value.
      */
-    protected getProcessingContext(): ProcessingContext | undefined {
-        return this._resolveContext?.();
+    protected getMarkingPlacement(): MarkingPlacement | undefined {
+        return this._resolveMarkingPlacement?.();
     }
 
     /**
@@ -1411,33 +1396,79 @@ export abstract class ReadOnlyComponentBase
                 ? { ...NO_RULE_ERRORS, messages: [...messages] }
                 : NO_RULE_ERRORS;
 
-        const localConcepts = new Set(
-            this.scheme.concepts
-                .filter((concept) => concept.categories.includes(category))
-                .map(({ id }) => id),
-        );
         const fixes = state.proposedFixes ?? [];
-        const fixesTouchFacet = fixes.some((fix) =>
-            [...fix.adds, ...fix.removes].some(
-                (ref) => ref.categoryId === category,
+        const resolvedHere = new Set(
+            fixes.flatMap((fix) =>
+                [...fix.adds, ...fix.removes].some(
+                    (ref) => ref.categoryId === category,
+                )
+                    ? fix.resolves
+                    : [],
             ),
         );
         const errors = state.errors.filter(
             (error) =>
                 error.categoryId === category ||
-                error.affectedConcepts?.some((id) => localConcepts.has(id)) ||
-                // With one error, a runtime fix touching this category
-                // identifies it as another place the author can resolve it.
-                (state.errors.length === 1 && fixesTouchFacet),
+                error.affectedConcepts?.some(
+                    (ref) => ref.categoryId === category,
+                ) ||
+                resolvedHere.has(error.id),
         );
-        const report = ruleErrorsFrom(errors, fixes);
+        const ids = new Set(errors.map((error) => error.id));
+        const report = ruleErrorsFrom(
+            errors,
+            fixes.filter((fix) => fix.resolves.some((id) => ids.has(id))),
+        );
         return {
             ...report,
             messages: [...new Set([...report.messages, ...messages])],
         };
     }
 
+    /**
+     * The control that writes a category, when this one does not: a link beside
+     * an error about it (see `ComponentOptions.linkCategory`).
+     */
+    protected findingLink(categoryId: string): FindingLink | undefined {
+        return this.options.linkCategory?.(categoryId);
+    }
+
+    /**
+     * The report the field shows last: its errors, each with the link it
+     * carries (see `withErrorLinks`).
+     */
+    protected shownReport: RuleErrorReport = NO_RULE_ERRORS;
+
+    /** The report the field shows last, before its links were resolved. */
+    private reportToLink: RuleErrorReport = NO_RULE_ERRORS;
+
+    /**
+     * Resolve the shown errors' links again, for a field whose way to a
+     * category has changed since its report was shown, and show the report
+     * again when a link now names or reaches another control.
+     */
+    protected relinkRuleErrors(): void {
+        const relinked = withErrorLinks(this.reportToLink, (category) =>
+            this.findingLink(category),
+        ).links;
+        const shown = this.shownReport.links;
+        const length = Math.max(relinked?.length ?? 0, shown?.length ?? 0);
+        for (let i = 0; i < length; i++) {
+            const was = shown?.[i];
+            const now = relinked?.[i];
+            if (was?.label !== now?.label || was?.to !== now?.to) {
+                this.showRuleErrors(this.reportToLink);
+                return;
+            }
+        }
+    }
+
     private showRuleErrors(report: RuleErrorReport): void {
+        this.reportToLink = report;
+        report = withErrorLinks(report, (category) =>
+            this.findingLink(category),
+        );
+        this.shownReport = report;
         this.valueValidationMessage = report.messages.join(' ');
         // A warning never makes the field invalid; it has its own marker.
         this.container.toggleAttribute(
@@ -1624,7 +1655,7 @@ export abstract class ReadOnlyComponentBase
      * default.
      */
     protected resolveDefaultFormatId(meta: SchemeMetaView): string {
-        return meta.defaultRenderFormat ?? '';
+        return meta.defaultOutputFormat ?? '';
     }
 
     /**
@@ -1797,13 +1828,18 @@ export function documentParts(
  * @param resolveParts - The field's part resolver, if it is a whole
  * @param options - The process or validate options the call would send anyway
  */
-export function partsOption<T extends object>(
+export function partsOption<
+    T extends object & { document?: MarkingPlacement['document'] },
+>(
     resolveParts: (() => readonly string[] | undefined) | undefined,
     options: T | undefined,
-): T | (T & { parts: string[] }) | undefined {
+): T | (T & { document: { parts: string[] } }) | undefined {
     const parts = documentParts(resolveParts);
     if (!parts) return options;
-    return { ...(options ?? ({} as T)), parts };
+    return {
+        ...(options ?? ({} as T)),
+        document: { ...options?.document, parts },
+    };
 }
 
 /**

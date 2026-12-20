@@ -81,7 +81,7 @@ async function createMarkedContext() {
                             {
                                 id: 'level',
                                 label: 'Level',
-                                required: false,
+
                                 single: true,
                                 rollup: 'max',
                                 position: 1,
@@ -265,6 +265,20 @@ describe('marked-textarea keeps every keystroke, popup does not steal', () => {
     });
 });
 
+async function mountMarkedInput(level: 'S' | 'U', title: string) {
+    const engine = await createMarkedEngine();
+    root.innerHTML = `<input type="text" id="mi" data-ezclassify-controller="marked-input" value="(${level}) ${title}">`;
+    const forms = new EzClassifyUI(asContext(engine as never), { root });
+    activeForms.push(forms);
+    await vi.waitFor(() => {
+        expect(root.querySelector('.marked-input-chip')).not.toBeNull();
+        expect(
+            levelState(forms.store).assertions.map((a) => a.conceptId),
+        ).toContain(level);
+    });
+    return forms;
+}
+
 describe('MarkedInput: a long value wraps instead of scrolling', () => {
     it('the host and display share identical wrap CSS and never mirror scrollLeft', async () => {
         // The host is a wrapping, auto-growing <textarea> (see the class doc
@@ -275,11 +289,10 @@ describe('MarkedInput: a long value wraps instead of scrolling', () => {
         // counts; it proves the two layers are STILL configured to wrap
         // identically (same technique MarkingField's paint uses) by reading
         // the source CSS, and that scrollLeft is never written.
-        const engine = await createMarkedEngine();
-        root.innerHTML = `<input type="text" id="mi" data-ezclassify-controller="marked-input" value="(U) a very long title that overflows the field width">`;
-        const forms = new EzClassifyUI(asContext(engine as never), { root });
-        activeForms.push(forms);
-        await wait(80);
+        await mountMarkedInput(
+            'U',
+            'a very long title that overflows the field width',
+        );
 
         const input = root.querySelector<HTMLTextAreaElement>(
             '#mi + textarea, #mi ~ .marked-input-native',
@@ -315,48 +328,36 @@ describe('MarkedInput: a long value wraps instead of scrolling', () => {
 
 describe('MarkedInput: corrupted mark surfaces as invalid, never a silent downgrade', () => {
     it('flags a mark with an unrecognized token and keeps the prior published state', async () => {
-        const engine = await createMarkedEngine();
-        root.innerHTML = `<input type="text" id="mi" data-ezclassify-controller="marked-input" value="(S) classified title">`;
-        const forms = new EzClassifyUI(asContext(engine as never), { root });
-        activeForms.push(forms);
-        await wait(80);
+        const forms = await mountMarkedInput('S', 'classified title');
 
-        expect(
-            levelState(forms.store).assertions.some((a) => a.conceptId === 'S'),
-        ).toBe(true);
-
-        // A keystroke lands inside the token: "(Sx)". The engine parses this
-        // to zero assertions WITHOUT reporting an error.
+        // The unread token cannot replace the published level.
         const input = root.querySelector<HTMLTextAreaElement>(
             '#mi + textarea, #mi ~ .marked-input-native',
         )!;
         input.value = '(Sx) classified title';
         input.dispatchEvent(new Event('input', { bubbles: true }));
-        await wait(80);
-
-        // Invalid affordance is rendered ...
-        const chip = root.querySelector('.marked-input-chip');
-        expect(chip?.classList.contains('marked-input-chip--invalid')).toBe(
-            true,
-        );
-        // Its hover feedback still names the token the Runtime could not read.
-        chip!.dispatchEvent(new MouseEvent('mouseenter'));
-        await wait(350);
-        expect(
-            document.querySelector('.ez-tooltip:not([hidden])')?.textContent,
-        ).toMatch(/"sx"/i);
-        // ... and the published state did NOT silently downgrade.
+        const chip = await vi.waitFor(() => {
+            const marked = root.querySelector(
+                '.marked-input-chip.marked-input-chip--invalid',
+            );
+            expect(marked).not.toBeNull();
+            return marked!;
+        });
+        chip.dispatchEvent(new MouseEvent('mouseenter'));
+        await expect
+            .poll(
+                () =>
+                    document.querySelector('.ez-tooltip:not([hidden])')
+                        ?.textContent,
+            )
+            .toMatch(/"sx"/i);
         expect(
             levelState(forms.store).assertions.some((a) => a.conceptId === 'S'),
         ).toBe(true);
     });
 
     it('a valid mark renders without the invalid class', async () => {
-        const engine = await createMarkedEngine();
-        root.innerHTML = `<input type="text" id="mi" data-ezclassify-controller="marked-input" value="(U) memo">`;
-        const forms = new EzClassifyUI(asContext(engine as never), { root });
-        activeForms.push(forms);
-        await wait(80);
+        await mountMarkedInput('U', 'memo');
 
         const chip = root.querySelector('.marked-input-chip');
         expect(chip).toBeTruthy();
@@ -368,11 +369,7 @@ describe('MarkedInput: corrupted mark surfaces as invalid, never a silent downgr
 
 describe('MarkedInput: text selection survives and is visible', () => {
     it('select-all is not collapsed and does not force-open the picker', async () => {
-        const engine = await createMarkedEngine();
-        root.innerHTML = `<input type="text" id="mi" data-ezclassify-controller="marked-input" value="(U) hello world">`;
-        const forms = new EzClassifyUI(asContext(engine as never), { root });
-        activeForms.push(forms);
-        await wait(80);
+        await mountMarkedInput('U', 'hello world');
 
         const input = root.querySelector<HTMLTextAreaElement>(
             '#mi + textarea, #mi ~ .marked-input-native',
@@ -399,11 +396,7 @@ describe('MarkedInput: text selection survives and is visible', () => {
     });
 
     it('a collapsed caret inside the chip still opens the picker', async () => {
-        const engine = await createMarkedEngine();
-        root.innerHTML = `<input type="text" id="mi" data-ezclassify-controller="marked-input" value="(U) hello">`;
-        const forms = new EzClassifyUI(asContext(engine as never), { root });
-        activeForms.push(forms);
-        await wait(80);
+        await mountMarkedInput('U', 'hello');
 
         const input = root.querySelector<HTMLTextAreaElement>(
             '#mi + textarea, #mi ~ .marked-input-native',
@@ -424,11 +417,7 @@ describe('MarkedInput: text selection survives and is visible', () => {
 
 describe('MarkedInput: printable keystroke inside the mark routes to the picker', () => {
     it('prevents the raw edit and opens the picker instead', async () => {
-        const engine = await createMarkedEngine();
-        root.innerHTML = `<input type="text" id="mi" data-ezclassify-controller="marked-input" value="(S) title">`;
-        const forms = new EzClassifyUI(asContext(engine as never), { root });
-        activeForms.push(forms);
-        await wait(80);
+        await mountMarkedInput('S', 'title');
 
         const input = root.querySelector<HTMLTextAreaElement>(
             '#mi + textarea, #mi ~ .marked-input-native',
@@ -704,7 +693,9 @@ describe('MarkedTextArea uses the scan’s evidence for wrapped text', () => {
         ]);
         expect(segments[1].entryId).toBeUndefined();
         expect(ta.checkValidity()).toBe(false);
-        expect(segments[1].errors[0]).toContain('Unrecognized marking');
+        expect(segments[1].errors[0]).toBe(
+            'The input does not read as a marking.',
+        );
         expect(
             root.querySelector('.marked-textarea-chip--invalid')?.textContent,
         ).toBe('(DRAXT)');
@@ -768,10 +759,10 @@ describe('MarkedTextArea shows the part marks the engine reads', () => {
         // The engine reads the mid-line "(U)" in both operations.
         const scanned = (
             (await engine.scan(text)) as {
-                results: { marking: string; start: number }[];
+                results: { marking: string; span: { start: number } }[];
             }
         ).results;
-        expect(scanned.map((r) => [r.marking, r.start])).toEqual([
+        expect(scanned.map((r) => [r.marking, r.span.start])).toEqual([
             ['(S)', 0],
             ['(U)', 16],
         ]);

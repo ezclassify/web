@@ -55,7 +55,7 @@ function createMockEngine(overrides: Record<string, any> = {}) {
             id: scheme.id ?? 'test',
             version: scheme.version ?? '1.0',
             name: scheme.name ?? 'Test',
-            defaultRenderFormat: scheme.defaultRenderFormat ?? 'default',
+            defaultOutputFormat: scheme.defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(scheme.formats),
             scopes: scheme.scopes ?? [],
             vocabulary: scheme.vocabulary,
@@ -275,7 +275,7 @@ describe('coveredCategoriesOf', () => {
             getSchemeMeta: () =>
                 ({
                     formats: outputs,
-                    defaultRenderFormat: 'sensitivity/full',
+                    defaultOutputFormat: 'sensitivity/full',
                 }) as never,
             getFormatCoverage: vi.fn((id?: string) => {
                 const categories = id === undefined ? undefined : written[id];
@@ -393,9 +393,9 @@ describe("a scope's default output", () => {
                 { id: 'record', label: 'Record' },
             ],
             defaultScope: 'label',
-            defaultRenderFormat: 'label/full',
-            defaultPartRenderFormat: 'label/short',
-            defaultWholeRenderFormat: 'label/full',
+            defaultOutputFormat: 'label/full',
+            defaultPartOutputFormat: 'label/short',
+            defaultWholeOutputFormat: 'label/full',
         } as never;
         expect(viewOutputOf(meta, ['record'], false)).toBe('record/block');
         expect(viewOutputOf(meta, ['record', 'label'], true)).toBe(

@@ -148,7 +148,7 @@ export class MarkingField extends ComposerFieldBase {
             )[0] ??
             defaultSurfaceOf(
                 this.schemeMeta.formats ?? [],
-                this.schemeMeta.defaultRenderFormat,
+                this.schemeMeta.defaultOutputFormat,
             )
         );
     }
@@ -741,7 +741,7 @@ export class MarkingField extends ComposerFieldBase {
             return;
         }
         this.beginUserEdit();
-        this.reprocessEdit(this.fixedAssertions(fix, this.assertions));
+        this.reprocessEdit(this.fixedAssertions(fix));
     }
 
     /**

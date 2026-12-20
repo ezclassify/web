@@ -3,15 +3,14 @@
  * reports, under the field, then the ways to fix the marking as one list of
  * one-click buttons.
  *
- * The engine owns remedies. It reports a failure as a `ValidationError` and
- * each way to make the whole marking valid as a `Fix` in `proposedFixes`: the
- * marking that results, which of the author's concepts it keeps, what it adds
- * and what it removes, and a message that says so. A fix answers every error on
- * the list, so the errors and the fixes are two lists, and two fixes that end
- * in the same marking are offered once. The button reads the fix's own message;
- * pressing it states the kept and added concepts as the author's marking, in
- * one write. This module never works out a remedy of its own, so a field shows
- * a button exactly when the engine proposed one.
+ * A proposed fix names the errors it clears in the same result. Other errors
+ * can remain. Show each distinct resulting marking once, using the engine's
+ * message as its label. Applying the fix states all kept and added facts,
+ * including their captured values, in one write.
+ *
+ * An error about a category that another control writes, such as a step of a
+ * guided flow or another field of the same form, also carries a link to that
+ * control, which the owner supplies (see {@link withErrorLinks}).
  *
  * The engine's warnings for the value follow the errors. A warning is something
  * the author should know that does not make the marking wrong, such as a part
@@ -38,6 +37,19 @@ export interface RuleErrorFix {
     readonly label: string;
 }
 
+/** A way to the control that writes what an error is about. */
+export interface FindingLink {
+    /** The button's words, such as "Go to Classified By". */
+    readonly label: string;
+    /** Bring the author to the control. */
+    readonly go: () => void;
+    /**
+     * The category the control writes, so an owner that already links to it on
+     * the same line can leave this link out.
+     */
+    readonly to?: string;
+}
+
 /**
  * What a field shows for its value: the engine errors, the warnings, then the
  * fix paths.
@@ -47,8 +59,14 @@ export interface RuleErrorReport {
     readonly messages: readonly string[];
     /** Adapter errors, with rule identifiers for the details view. */
     readonly errors?: readonly ValidationError[];
-    /** Each distinct way to a valid marking. */
+    /** One fix per distinct resulting marking. */
     readonly fixes: readonly RuleErrorFix[];
+    /**
+     * The link each message carries, index for index with `messages`: the
+     * control that writes what it is about, when not this one. Absent when
+     * there is none.
+     */
+    readonly links?: readonly (FindingLink | undefined)[];
     /** One message per engine warning, in the engine's order. */
     readonly warnings: readonly string[];
 }
@@ -114,6 +132,49 @@ export function ruleErrorsFrom(
     };
 }
 
+export function errorCategories(error: ValidationError): string[] {
+    if (error.categoryId) return [error.categoryId];
+    return [...new Set(error.affectedConcepts?.map((ref) => ref.categoryId))];
+}
+
+/**
+ * Give each error whose category another control writes a link to that control.
+ * The report's fixes are unchanged.
+ *
+ * @param link - The control that writes a category, when not this one
+ */
+export function withErrorLinks(
+    report: RuleErrorReport,
+    link: (categoryId: string) => FindingLink | undefined,
+): RuleErrorReport {
+    const errors = report.errors ?? [];
+    if (errors.length === 0) return report;
+    const links = report.messages.map((message, index) => {
+        const error = errors[index];
+        if (!error || error.message !== message) return undefined;
+        return errorCategories(error)
+            .map(link)
+            .find((found) => found !== undefined);
+    });
+    return links.some(Boolean) ? { ...report, links } : report;
+}
+
+/** A link as a quiet button beside its error. */
+export function buildFindingLink(
+    doc: Document,
+    { label, go }: FindingLink,
+): HTMLButtonElement {
+    const button = doc.createElement('button');
+    button.type = 'button';
+    button.className = 'ez-validation-errors__go';
+    button.textContent = label;
+    button.addEventListener('click', (event) => {
+        event.preventDefault();
+        go();
+    });
+    return button;
+}
+
 /**
  * The report for a value the field could not read at all: the runtime (or the
  * connection to it) failed instead of answering. The field still mounts and
@@ -124,45 +185,13 @@ export function readFailureReport(): RuleErrorReport {
     return { messages: [t('composer.unverified')], fixes: [], warnings: [] };
 }
 
-/**
- * The author's marking once a fix is applied: the concepts it keeps and the
- * ones it adds, stated by the author. The caller stores them in one write and
- * lets the engine work out everything it derives from them. Repeated kept
- * references expand once, retaining every matching current value.
- *
- * @param fix - The fix the user pressed
- * @param current - The facts the proposed remedy was offered for; kept capture
- *   values stay intact
- * @returns A new assertion set
- */
-export function fixAssertions(
-    fix: Fix,
-    current: readonly Assertion[],
-): Assertion[] {
-    const stated = (ref: Fix['keeps'][number], value?: string): Assertion => ({
-        conceptId: ref.conceptId,
-        categoryId: ref.categoryId,
-        ...(value !== undefined ? { value } : {}),
+/** State the exact values the fix keeps and adds, in the engine's order. */
+export function fixAssertions(fix: Fix): Assertion[] {
+    return [...fix.keeps, ...fix.adds].map((ref) => ({
+        ...ref,
         confidence: 'certain',
         source: 'user',
-    });
-    const expanded = new Set<string>();
-    return [
-        ...fix.keeps.flatMap((ref) => {
-            const key = JSON.stringify([ref.categoryId, ref.conceptId]);
-            if (expanded.has(key)) return [];
-            expanded.add(key);
-            const kept = current.filter(
-                (assertion) =>
-                    assertion.conceptId === ref.conceptId &&
-                    assertion.categoryId === ref.categoryId,
-            );
-            return kept.length > 0
-                ? kept.map((assertion) => stated(ref, assertion.value))
-                : [stated(ref)];
-        }),
-        ...fix.adds.map((ref) => stated(ref)),
-    ];
+    }));
 }
 
 /** The field's inline chrome follows its keyboard hint and its findings. */
@@ -204,7 +233,7 @@ export function placeUnderField(
     anchor.insertAdjacentElement('afterend', list);
 }
 
-let nextHeadingId = 0;
+let nextFixId = 0;
 
 /**
  * Render a scheme rule identifier. Internal adapter errors have no rule to look
@@ -214,7 +243,7 @@ export function ruleAttribution(
     doc: Document,
     rule: string | undefined,
 ): HTMLElement | null {
-    if (!rule || rule.startsWith('_')) return null;
+    if (!rule) return null;
     const name = doc.createElement('div');
     name.className = 'ez-status-list__rule';
     name.textContent = t('mark.rule').replace('{rule}', () => rule);
@@ -228,11 +257,12 @@ export function buildRuleFixes(
     onApply: (fix: Fix, pointerType?: string) => void,
     returnFocus?: (pointerType?: string) => void,
     headingText = t('fix.heading'),
+    messages?: ReadonlyMap<string, HTMLElement>,
 ): HTMLElement {
     adoptStylesOnce(ruleErrorsCss, doc);
     const heading = doc.createElement('div');
     heading.className = 'ez-validation-errors__fixes-heading';
-    heading.id = `ez-fix-heading-${++nextHeadingId}`;
+    heading.id = `ez-fix-heading-${++nextFixId}`;
     heading.textContent = headingText;
     const group = doc.createElement('div');
     group.className = 'ez-validation-errors__fixes';
@@ -242,6 +272,23 @@ export function buildRuleFixes(
         button.type = 'button';
         button.className = 'ez-validation-errors__fix';
         button.textContent = label;
+        // Focus can go straight to a fix. Read the errors it clears from the
+        // same report, leaving other errors and the button's own words out.
+        if (messages?.size) {
+            const ids: string[] = [];
+            for (const id of fix.resolves) {
+                const message = messages.get(id);
+                if (
+                    !message ||
+                    message.textContent?.replace(/\.$/, '') === label
+                )
+                    continue;
+                message.id ||= `ez-fix-message-${++nextFixId}`;
+                ids.push(message.id);
+            }
+            if (ids.length)
+                button.setAttribute('aria-describedby', ids.join(' '));
+        }
         let pointerType = 'keyboard';
         button.addEventListener('pointerdown', (event) => {
             pointerType = event.pointerType;
@@ -333,10 +380,15 @@ export class RuleErrorList {
             report.messages,
             report.warnings,
             this.options?.showRuleNames &&
-                report.errors?.map((error) => error.constraintId),
+                report.errors?.map((error) => [error.id, error.ruleId]),
             // The marking each button writes, not only its words: two
             // results can word the same change over different values.
-            report.fixes.map((f) => [f.label, f.fix.rendered]),
+            report.fixes.map(({ label, fix }) => [
+                label,
+                fix.rendered,
+                this.options?.showRuleNames && fix.resolves,
+            ]),
+            report.links?.map((link) => link?.label),
         ]);
         const showFixes =
             onApply !== null &&
@@ -354,10 +406,12 @@ export class RuleErrorList {
         if (!changed) return;
         this.shown = shown;
         const doc = this.element.ownerDocument;
+        const messages = new Map<string, HTMLElement>();
         const row = (
             text: string,
             warning: boolean,
-            ruleId?: string,
+            error?: ValidationError,
+            link?: FindingLink,
         ): HTMLElement => {
             const item = doc.createElement('div');
             item.className = warning
@@ -367,18 +421,25 @@ export class RuleErrorList {
             message.className = 'ez-validation-errors__message';
             message.textContent = text;
             item.appendChild(message);
-            const rule = ruleAttribution(doc, ruleId);
+            if (error) messages.set(error.id, message);
+            const rule = ruleAttribution(doc, error?.ruleId);
             if (rule) item.appendChild(rule);
+            if (link) {
+                const actions = doc.createElement('div');
+                actions.className = 'ez-validation-errors__actions';
+                actions.appendChild(buildFindingLink(doc, link));
+                item.appendChild(actions);
+            }
             return item;
         };
         const rules = this.options?.showRuleNames
             ? [...(report.errors ?? [])]
             : [];
         const children: HTMLElement[] = [
-            ...report.messages.map((text) => {
+            ...report.messages.map((text, index) => {
                 const i = rules.findIndex((error) => error.message === text);
                 const rule = i < 0 ? undefined : rules.splice(i, 1)[0];
-                return row(text, false, rule?.constraintId);
+                return row(text, false, rule, report.links?.[index]);
             }),
             ...report.warnings.map((text) => row(text, true)),
         ];
@@ -398,6 +459,7 @@ export class RuleErrorList {
                     },
                     this.returnFocus,
                     this.options?.fixesHeading,
+                    messages,
                 ),
             );
         }

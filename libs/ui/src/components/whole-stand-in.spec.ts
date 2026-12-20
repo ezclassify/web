@@ -2,7 +2,7 @@
  * A part that writes one word for a list it shares with its whole.
  *
  * Read against its whole, such a part holds the whole's values in that list
- * with `source: 'context'`, so the engine's rules judge the real list. The part
+ * with `source: 'whole'`, so the engine's rules judge the real list. The part
  * did not write them. The fields that edit a part (MarkedInput, MarkedTextArea
  * and the InlineMarkingEditor both open) treat them as context:
  *
@@ -126,7 +126,7 @@ function ids(assertions: readonly Assertion[], categoryId: string): string[] {
         .sort();
 }
 
-const TAKEN = ['ALPHA:context', 'BRAVO:context'];
+const TAKEN = ['ALPHA:whole', 'BRAVO:whole'];
 
 type FieldKind = 'marked-input' | 'marked-textarea';
 
@@ -409,7 +409,7 @@ describe('nothing taken from a whole is read back', () => {
             expect(host.value).toBe('(H//SHARE) Quarterly notes');
             expect(reads(seen).length).toBeGreaterThan(0);
             const sent = reads(seen).filter(({ assertions }) =>
-                assertions.some((one) => one.source === 'context'),
+                assertions.some((one) => one.source === 'whole'),
             );
             expect(sent.map(({ call }) => call)).toEqual([]);
         },
@@ -431,7 +431,7 @@ describe('nothing taken from a whole is read back', () => {
         const written = seen
             .filter(({ call }) => call === 'render')
             .filter(({ assertions }) =>
-                assertions.some((one) => one.source === 'context'),
+                assertions.some((one) => one.source === 'whole'),
             );
         expect(written.length).toBeGreaterThan(0);
         for (const { wrote } of written) {
@@ -458,7 +458,7 @@ describe('nothing taken from a whole is read back', () => {
             ).toEqual([]);
             expect(
                 partners(fieldAssertions(host)).map((one) => one.split(':')[1]),
-            ).toEqual(['context', 'context']);
+            ).toEqual(['whole', 'whole']);
         },
     );
 
@@ -623,7 +623,7 @@ describe('MarkingField: an editable field that holds a part', () => {
 describe('InlineMarkingEditor: a part read against its whole', () => {
     const whole = () => ({
         role: 'part' as const,
-        partOf: { rendered: STAND_IN_WHOLE },
+        document: { whole: { marking: STAND_IN_WHOLE } },
     });
 
     async function openEditorOn(
@@ -644,7 +644,7 @@ describe('InlineMarkingEditor: a part read against its whole', () => {
             initial,
             {
                 formatId: 'portion',
-                resolveContext: whole,
+                resolveMarkingPlacement: whole,
                 assertions: seed,
                 root,
                 onChange: (rendered, assertions) =>
@@ -664,7 +664,7 @@ describe('InlineMarkingEditor: a part read against its whole', () => {
             await wholeStandInContext()
         ).scheme.process('L//SHARE', {
             outputFormat: 'portion',
-            context: whole(),
+            ...whole(),
         })) as { assertions: Assertion[] };
         expect(partners(read.assertions)).toEqual(TAKEN);
         return read.assertions;
@@ -706,7 +706,7 @@ describe('InlineMarkingEditor: a part read against its whole', () => {
         expect(partners(held).map((one) => one.split(':')[0])).toEqual([
             'CHARLIE',
         ]);
-        expect(held.some((one) => one.source === 'context')).toBe(false);
+        expect(held.some((one) => one.source === 'whole')).toBe(false);
     });
 });
 
@@ -754,7 +754,8 @@ describe('a whole that stops sharing: the store reads its part again (R-1)', () 
             await wholeStandInContext()
         ).scheme.process('L//SHARE', {
             outputFormat: 'portion',
-            context: { role: 'part', partOf: { rendered: STAND_IN_WHOLE } },
+            role: 'part',
+            document: { whole: { marking: STAND_IN_WHOLE } },
         })) as { assertions: Assertion[] };
         expect(partners(read.assertions)).toEqual(TAKEN);
         await store.publishAssertions('p', read.assertions);
@@ -771,8 +772,8 @@ describe('a whole that stops sharing: the store reads its part again (R-1)', () 
         store.setPartOf('p', 'doc');
         await store.publishRendered('p', 'JOINT H//SHARE');
         expect(owners(store.get('p').assertions)).toEqual([
-            'NORTH:context',
-            'SOUTH:context',
+            'NORTH:whole',
+            'SOUTH:whole',
         ]);
         expect(store.get('p').valid).toBe(true);
 
@@ -797,11 +798,9 @@ describe('a whole that stops sharing: the store reads its part again (R-1)', () 
     ];
 
     /** The engine's refusals of a part's stand-ins for want of a valid whole. */
-    const needsWhole = (
-        errors: readonly { constraintId: string; message: string }[],
-    ) =>
+    const needsWhole = (errors: readonly { kind: string; message: string }[]) =>
         errors
-            .filter((one) => one.constraintId === '_stand_in_requires_whole')
+            .filter((one) => one.kind === 'stand-in-requires-whole')
             .map((one) => one.message);
 
     it.each([
@@ -833,8 +832,8 @@ describe('a whole that stops sharing: the store reads its part again (R-1)', () 
             expect(part.valid).toBe(true);
             expect(part.errors).toEqual([]);
             expect(owners(part.assertions)).toEqual([
-                'NORTH:context',
-                'SOUTH:context',
+                'NORTH:whole',
+                'SOUTH:whole',
             ]);
             expect(partners(part.assertions)).toEqual(TAKEN);
             store.destroy();
@@ -864,8 +863,8 @@ describe('a whole that stops sharing: the store reads its part again (R-1)', () 
             [part] = partStates(host);
             expect(part.valid).toBe(true);
             expect(owners(part.assertions)).toEqual([
-                'NORTH:context',
-                'SOUTH:context',
+                'NORTH:whole',
+                'SOUTH:whole',
             ]);
             expect(host.value).toBe('(JOINT H//SHARE) Quarterly notes');
             expect(shownErrors(host)).toBe('');
@@ -909,7 +908,7 @@ describe.each([
         partners: ['ALPHA:parse', 'BRAVO:parse'],
     },
 ])('the short joint form $mark under a matching whole', (form) => {
-    const TAKEN_OWNERS = ['NORTH:context', 'SOUTH:context'];
+    const TAKEN_OWNERS = ['NORTH:whole', 'SOUTH:whole'];
 
     /** The whole's rollup over its parts, as the store holds it. */
     function expectRollup(level: 'HIGH' | 'LOW'): void {
@@ -1012,7 +1011,7 @@ describe('statedAssertions', () => {
             conceptId: 'ALPHA',
             categoryId: 'partners',
             confidence: 'certain',
-            source: 'context',
+            source: 'whole',
         };
         const written: Assertion = {
             conceptId: 'SHARE',
@@ -1156,7 +1155,7 @@ describe('a marking its format cannot write', () => {
             'L',
             {
                 formatId: 'portion',
-                resolveContext: () => ({ role: 'part' }),
+                resolveMarkingPlacement: () => ({ role: 'part' }),
                 root,
                 onChange: (rendered) => changes.push(rendered),
             },

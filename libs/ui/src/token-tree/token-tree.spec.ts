@@ -25,7 +25,7 @@ import type {
  */
 type TokenTreeFixture = Pick<SchemePublicView, 'concepts' | 'categories'> & {
     formats: RenderFormatLayout[];
-    defaultRenderFormat: string;
+    defaultOutputFormat: string;
 };
 
 function createFormat(
@@ -72,7 +72,7 @@ function createProfile(
         concepts: [],
         categories: [],
         formats: [createFormat([])],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         ...overrides,
     };
 }
@@ -87,7 +87,7 @@ function createCategory(overrides: Partial<CategoryView> = {}): CategoryView {
         label: 'F1',
         required: false,
         single: false,
-        rollup: 'max',
+
         ...overrides,
     };
 }
@@ -474,14 +474,14 @@ describe('token-tree', () => {
                     }),
                 ],
                 categories: [createCategory({ id: 'f1', label: 'F1' })],
-                defaultRenderFormat: 'default',
+                defaultOutputFormat: 'default',
                 formats: [createFormat(['f1'])],
             });
 
             const assertions = [
                 createAssertion({ conceptId: 'c1', categoryId: 'f1' }),
             ];
-            // No formatId passed, uses defaultRenderFormat
+            // No formatId passed, uses defaultOutputFormat
             const tree = buildTokenTree(assertions, scheme, scheme);
 
             expect(tree.groups).toHaveLength(1);

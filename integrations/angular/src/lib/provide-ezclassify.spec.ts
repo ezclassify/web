@@ -36,12 +36,13 @@ const MINIMAL_SCHEME = {
         scopes: [{ id: 'marking', label: 'Marking' }],
         name: 'Provision Test',
         description: '',
+        requirements: [{ id: 'level-required', all_of: ['level'] }],
         data: {
             categories: [
                 {
                     id: 'level',
                     label: 'Level',
-                    required: true,
+
                     single: true,
                     rollup: 'max',
                     position: 0,

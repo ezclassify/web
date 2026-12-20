@@ -63,7 +63,7 @@ export function resolveOutput(
  *
  * @param outputs - The outputs the scheme lists, as `formats` in its metadata
  *   or `formats` on its public view
- * @param defaultOutput - The scheme's `defaultRenderFormat`
+ * @param defaultOutput - The scheme's `defaultOutputFormat`
  * @returns The scope id, or undefined when the scheme lists no default output
  */
 export function defaultSurfaceOf(
@@ -86,7 +86,7 @@ export function defaultSurfaceOf(
  * @param outputs - The outputs the scheme lists, as `formats` in its metadata
  * @param scope - The scope id of the surface
  * @param role - The role of the marking written
- * @param defaultOutput - The scheme's `defaultRenderFormat`
+ * @param defaultOutput - The scheme's `defaultOutputFormat`
  * @returns The output's id, or undefined
  */
 export function defaultOutputOf(
@@ -124,9 +124,9 @@ export function viewOutputOf(
         | 'formats'
         | 'scopes'
         | 'defaultScope'
-        | 'defaultRenderFormat'
-        | 'defaultPartRenderFormat'
-        | 'defaultWholeRenderFormat'
+        | 'defaultOutputFormat'
+        | 'defaultPartOutputFormat'
+        | 'defaultWholeOutputFormat'
     >,
     scopes: readonly string[],
     part: boolean,
@@ -140,49 +140,36 @@ export function viewOutputOf(
                   meta.formats ?? [],
                   first,
                   role,
-                  meta.defaultRenderFormat,
+                  meta.defaultOutputFormat,
               );
     return (
         scoped ??
-        (part ? meta.defaultPartRenderFormat : meta.defaultWholeRenderFormat) ??
-        meta.defaultRenderFormat ??
+        (part ? meta.defaultPartOutputFormat : meta.defaultWholeOutputFormat) ??
+        meta.defaultOutputFormat ??
         ''
     );
 }
 
-/** One surface a field asks the engine what it offers on. */
-export interface SuggestionSurface {
-    /** The output the answer is written for. */
+export interface SuggestionTarget {
     outputFormat: string;
-    /** The scope id of the surface; absent for the whole marking. */
-    surface?: string;
+    scope?: string;
 }
 
 /**
- * Where a field asks what it offers: on its own surface in its own format, or,
- * for a field across several scopes, on each listed scope in that scope's own
- * output (see {@link viewOutputOf}). The scheme offers a scope's categories on
- * that scope's surface, so a field across scopes asks each of them.
- *
- * @param meta - The scheme's metadata
- * @param formatId - The field's format
- * @param scope - The field's one scope, if it lists exactly one
- * @param scopes - The scope ids the field lists
- * @param part - Whether the field shows a part
+ * A field asks about its own scope, defaulting to the scheme's. A combined
+ * editor asks about the complete marking so every step sees the same choices.
  */
-export function suggestionSurfaces(
+export function suggestionTarget(
     meta: Parameters<typeof viewOutputOf>[0],
     formatId: string,
     scope: string | undefined,
     scopes: readonly string[] | undefined,
-    part: boolean,
-): SuggestionSurface[] {
-    if (!scopes || scopes.length < 2)
-        return [{ outputFormat: formatId, surface: scope }];
-    return inDeclarationOrder(scopes, meta).map((listed) => ({
-        outputFormat: viewOutputOf(meta, [listed], part),
-        surface: listed,
-    }));
+): SuggestionTarget {
+    if (scopes && scopes.length > 1) return { outputFormat: formatId };
+    return {
+        outputFormat: formatId,
+        scope: scope ?? scopes?.[0] ?? meta.defaultScope,
+    };
 }
 
 /**
@@ -384,7 +371,7 @@ export function coveredCategoriesOf(
     const output = resolveOutput(
         outputs,
         spelling,
-        surface ?? defaultSurfaceOf(outputs, meta.defaultRenderFormat),
+        surface ?? defaultSurfaceOf(outputs, meta.defaultOutputFormat),
     );
     return output === undefined
         ? undefined

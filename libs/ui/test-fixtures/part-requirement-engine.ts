@@ -18,7 +18,7 @@ import type {
     Assertion,
     ScanDocumentMarkings,
     ScanOutcome,
-    ScanUnmarkedSpan,
+    TextSpan,
 } from '@ezclassify/types';
 import { mockProcessResult } from '../src/engine-result-mock';
 import { mockRenderFormats } from '../src/render-format-layout-mock';
@@ -103,7 +103,8 @@ function read(input: string | readonly Assertion[]) {
             ? []
             : [
                   {
-                      constraintId: '_unmatched_token',
+                      id: 'unmatched-token',
+                      kind: 'unmatched-token',
                       message:
                           'The marking has a value the scheme does not know.',
                       severity: 'error',
@@ -124,8 +125,8 @@ function read(input: string | readonly Assertion[]) {
 }
 
 /** The paragraphs of `text`: the runs between blank lines, without their edges. */
-function paragraphs(text: string): ScanUnmarkedSpan[] {
-    const spans: ScanUnmarkedSpan[] = [];
+function paragraphs(text: string): TextSpan[] {
+    const spans: TextSpan[] = [];
     const breaks = /\n[ \t]*\n/g;
     let start = 0;
     const push = (from: number, to: number) => {
@@ -155,8 +156,8 @@ function unmarkedIn(
     form: PartRequirementForm,
     text: string,
     document: ScanDocumentMarkings | undefined,
-): ScanUnmarkedSpan[] {
-    const marked = (span: ScanUnmarkedSpan) =>
+): TextSpan[] {
+    const marked = (span: TextSpan) =>
         text.slice(span.start, span.end).startsWith('[');
     const anyPart =
         paragraphs(text).some(marked) || (document?.parts?.length ?? 0) > 0;
@@ -207,8 +208,8 @@ export function partRequirementEngine(
         rank: position,
     }));
     const categories = [
-        { id: 'level', label: 'Level', single: true, rollup: 'max' },
-        { id: 'tag', label: 'Tag', single: false, rollup: 'union' },
+        { id: 'level', label: 'Level', single: true },
+        { id: 'tag', label: 'Tag', single: false },
     ].map((category, position) => ({ required: false, position, ...category }));
     const formats = [
         {
@@ -226,7 +227,7 @@ export function partRequirementEngine(
         concepts,
         categories,
         formats,
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         hasParts,
         hasWholeCategoryRequirements: false,
         vocabulary: {
@@ -241,7 +242,7 @@ export function partRequirementEngine(
                   ],
               }
             : {}),
-        ...(hasParts ? { contextFormats: { part: ['default'] } } : {}),
+        ...(hasParts ? { roleFormats: { part: ['default'] } } : {}),
     };
     const engine = {
         calls,
@@ -250,7 +251,7 @@ export function partRequirementEngine(
             id: scheme.id,
             version: scheme.version,
             name: scheme.name,
-            defaultRenderFormat: scheme.defaultRenderFormat,
+            defaultOutputFormat: scheme.defaultOutputFormat,
             formats: mockRenderFormats(formats),
         }),
         listCategories: () => categories,
@@ -286,12 +287,12 @@ export function partRequirementEngine(
             answer('scan', [text, opts], (): ScanOutcome => {
                 const results = hasParts
                     ? [...text.matchAll(MARK)].map((m) => ({
-                          start: m.index,
-                          end: m.index + m[0].length,
+                          span: { start: m.index, end: m.index + m[0].length },
+
                           marking: m[0],
                           wrapped: true,
                           inner: m[1],
-                          result: read(m[1]),
+                          validation: read(m[1]),
                       }))
                     : [];
                 return {

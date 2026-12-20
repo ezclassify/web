@@ -39,7 +39,7 @@ describe('renderTagChips', () => {
                     singular: 'Handbook',
                     plural: 'Handbooks',
                 },
-                defaultRenderFormat: 'default',
+                defaultOutputFormat: 'default',
                 labelPresets: [],
                 hasParts: true,
                 hasWholeCategoryRequirements: false,
@@ -61,7 +61,7 @@ describe('renderTagChips', () => {
                 ],
             },
             schemeMeta: {
-                defaultRenderFormat: 'default',
+                defaultOutputFormat: 'default',
                 formats: [
                     {
                         id: 'default',
@@ -137,7 +137,7 @@ describe('renderTagChips', () => {
                     singular: 'Handbook',
                     plural: 'Handbooks',
                 },
-                defaultRenderFormat: 'default',
+                defaultOutputFormat: 'default',
                 labelPresets: [],
                 hasParts: true,
                 hasWholeCategoryRequirements: false,
@@ -153,7 +153,7 @@ describe('renderTagChips', () => {
                 ],
             },
             schemeMeta: {
-                defaultRenderFormat: 'default',
+                defaultOutputFormat: 'default',
                 formats: [
                     {
                         id: 'default',
@@ -203,7 +203,7 @@ function concept(id: string, label: string, categories: string[]): ConceptView {
 }
 
 function category(id: string): CategoryView {
-    return { id, label: id, rollup: 'max' };
+    return { id, label: id, required: false };
 }
 
 function assertion(conceptId: string, categoryId: string): Assertion {

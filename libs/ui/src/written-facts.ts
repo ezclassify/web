@@ -17,7 +17,7 @@
  * writes it, so that is not taken as evidence either.
  */
 
-import type { AssertionRef, RenderAssessment } from '@ezclassify/types';
+import type { AssertionReference, RenderAssessment } from '@ezclassify/types';
 import { scopesOfCategory, type ScopeSource } from './scopes';
 
 /** One form a field shows its marking in, and what writing that form did. */
@@ -43,7 +43,7 @@ export interface WrittenFactSource extends ScopeSource {
     formats?: ReadonlyArray<{ id: string; surface?: string }>;
 }
 
-type FactRef = Pick<AssertionRef, 'categoryId' | 'conceptId'>;
+type FactRef = Pick<AssertionReference, 'categoryId' | 'conceptId'>;
 
 const keyOf = (ref: FactRef) => `${ref.categoryId}\u0000${ref.conceptId}`;
 const pick = (ref: FactRef): FactRef => ({
@@ -60,7 +60,7 @@ export interface UnwrittenFact {
     /** The render combined this assertion with another assertion. */
     collapsed?: true;
     /** The written value the fact collapsed into, when it collapsed. */
-    into?: Pick<AssertionRef, 'categoryId' | 'conceptId'>;
+    into?: Pick<AssertionReference, 'categoryId' | 'conceptId'>;
 }
 
 /**

@@ -8,7 +8,7 @@
 import type {
     Assertion,
     Fix,
-    Suggestion,
+    ConceptSuggestion,
     ValidationError,
 } from '@ezclassify/types';
 import type {
@@ -72,7 +72,9 @@ function reading(
             ? []
             : [
                   {
-                      constraintId: 'required',
+                      id: 'required',
+                      kind: 'rule',
+                      ruleId: 'required',
                       message: 'Choose a level.',
                       categoryId: 'level',
                   },
@@ -140,17 +142,19 @@ export class FakePort implements ComposerPort {
      */
     fixedErrors: ValidationError[] = [
         {
-            constraintId: 'caveat-rule',
+            id: 'caveat-rule',
+            kind: 'rule',
+            ruleId: 'caveat-rule',
             message: 'This caveat is not allowed here.',
             categoryId: 'caveat',
         },
     ];
     /** Rows `gated()` reports for any query. */
-    gatedRows: Suggestion[] = [];
+    gatedRows: ConceptSuggestion[] = [];
     /** Why the engine cannot write any set handed to `render`. */
     refuseRender: readonly string[] | undefined;
 
-    async gated(): Promise<Suggestion[]> {
+    async gated(): Promise<ConceptSuggestion[]> {
         return this.gatedRows;
     }
 
@@ -162,7 +166,12 @@ export class FakePort implements ComposerPort {
             for (const a of assertions) merged = this.add(merged, a);
             assertions = merged;
         }
-        const r = reading(assertions, parsed.unmatched, text);
+        const r = {
+            ...reading(assertions, parsed.unmatched, text),
+            ...(base?.length && parsed.unmatched.length
+                ? { renderedFacts: render(assertions) }
+                : {}),
+        };
         if (this.fixes.length === 0) return r;
         return {
             ...r,
@@ -177,8 +186,11 @@ export class FakePort implements ComposerPort {
             ? { ...written, rendered: '', refusal: this.refuseRender }
             : written;
     }
-    async suggestions(_live?: readonly Assertion[]): Promise<Suggestion[]> {
+    async suggestions(
+        _live?: readonly Assertion[],
+    ): Promise<ConceptSuggestion[]> {
         return CONCEPTS.map((c) => ({
+            kind: 'concept' as const,
             conceptId: c.id,
             categoryId: c.category,
             label: c.label,

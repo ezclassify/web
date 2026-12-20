@@ -44,7 +44,7 @@ function createMockProfile(): SchemePublicView {
             },
         ],
         scopes: [],
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
     } as unknown as SchemePublicView;
 }
 
@@ -56,7 +56,7 @@ function createMockEngine(): SchemeEngineAdapter {
             id: (p as any).id ?? 'test',
             version: (p as any).version ?? '1.0',
             name: p.name ?? 'Test',
-            defaultRenderFormat: (p as any).defaultRenderFormat ?? 'default',
+            defaultOutputFormat: (p as any).defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(p.formats ?? []),
             scopes: (p as any).scopes ?? [],
         }),

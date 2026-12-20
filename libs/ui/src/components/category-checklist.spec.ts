@@ -1,4 +1,5 @@
 import { afterEach, describe, it, expect, beforeEach, vi } from 'vitest';
+import { OPTION_HINT_CUE, optionHintOf } from './option-hint';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -9,7 +10,7 @@ import {
 import type {
     SchemeEngineAdapter,
     Assertion,
-    Suggestion,
+    ConceptSuggestion,
 } from '@ezclassify/types';
 import type { SchemePublicView } from '@ezclassify/types';
 import { schemeOnlyContext } from '../../test-fixtures/context-doubles';
@@ -24,7 +25,7 @@ function createMockEngine(
         id: 'test-checklist',
         name: 'Test Checklist Scheme',
         version: '1.0.0',
-        defaultRenderFormat: 'default',
+        defaultOutputFormat: 'default',
         categories: [
             {
                 id: 'items',
@@ -121,7 +122,7 @@ function createMockEngine(
             id: scheme.id ?? 'test',
             version: scheme.version ?? '1.0',
             name: scheme.name ?? 'Test',
-            defaultRenderFormat: scheme.defaultRenderFormat ?? 'default',
+            defaultOutputFormat: scheme.defaultOutputFormat ?? 'default',
             formats: mockRenderFormats(scheme.formats ?? []),
             scopes: scheme.scopes ?? [],
         }),
@@ -311,11 +312,12 @@ describe('CategoryChecklist', () => {
         expect(document.activeElement).toBe(boxes()[0]);
     });
 
-    const suggestions = (ids: string[]): Suggestion[] =>
+    const suggestions = (ids: string[]): ConceptSuggestion[] =>
         engine
             .getScheme()
             .concepts.filter((concept) => ids.includes(concept.id))
             .map((concept) => ({
+                kind: 'concept' as const,
                 conceptId: concept.id,
                 categoryId: 'items',
                 label: concept.name,
@@ -329,6 +331,45 @@ describe('CategoryChecklist', () => {
     const allow = (ids: string[]) =>
         checklist.applyAllowableOptions(suggestions(ids));
     const visibleChoices = () => boxes().map((box) => box.dataset.conceptId);
+
+    it('offers an item that would bring a requirement, with what it would also need as its description', async () => {
+        await init();
+        checklist.applyAllowableOptions(
+            suggestions(['item-a', 'item-b']).map((row) =>
+                row.conceptId === 'item-b'
+                    ? {
+                          ...row,
+                          requires: [
+                              { conceptId: 'item-c', display: 'Item C' },
+                          ],
+                      }
+                    : row,
+            ),
+        );
+        expect(visibleChoices()).toEqual(['item-a', 'item-b']);
+        const box = boxes()[1];
+        expect(box.disabled).toBe(false);
+        const item = box.closest('.category-checklist-item')!;
+        expect(optionHintOf(item)).toBe('Also needs Item C');
+        const note = item.querySelector('.ez-option-hint')!;
+        expect(note.hasAttribute('hidden')).toBe(true);
+        expect(box.getAttribute('aria-describedby')?.split(' ')[0]).toBe(
+            note.id,
+        );
+        expect(
+            item
+                .querySelector('.category-checklist-label')!
+                .classList.contains(OPTION_HINT_CUE),
+        ).toBe(true);
+        expect(
+            optionHintOf(boxes()[0].closest('.category-checklist-item')!),
+        ).toBeUndefined();
+        // The note never blocks the choice.
+        box.click();
+        expect(checklist.getAssertions().map((a) => a.conceptId)).toContain(
+            'item-b',
+        );
+    });
 
     it('offers an item the Runtime adds beside a checked choice and removes it when unchecked', async () => {
         vi.mocked(engine.suggest).mockImplementation((input) => ({
@@ -373,7 +414,7 @@ describe('CategoryChecklist', () => {
                 {
                     conceptId: 'item-b',
                     categoryId: 'items',
-                    source: 'context',
+                    source: 'whole',
                     confidence: 'certain',
                 },
             ],
@@ -1098,9 +1139,10 @@ describe('CategoryChecklist', () => {
     it('clears old corrections even if the Runtime fills the category again', async () => {
         const process = vi.mocked(engine.process).getMockImplementation()!;
         const initialFix = {
+            kind: 'rule',
             ruleId: 'old-addition',
             action: 'add',
-            add: [{ conceptId: 'item-a', categoryId: 'items' }],
+            adds: [{ conceptId: 'item-a', categoryId: 'items' }],
             message: 'The rule added Alpha',
         } as const;
         const defaultItem = {
