@@ -970,6 +970,35 @@ const LONG_PRESS_MOVE_CANCEL_PX = 10;
 /** How long the pointer rests on a target before its tooltip shows. */
 const HOVER_INTENT_MS = 300;
 
+/** Containers whose controls show no tooltip on focus until the author acts. */
+const quietContainers = new WeakSet<Element>();
+
+/**
+ * Let focus that the page moves into `container` on the author's behalf, such
+ * as following a link to a control, show no tooltip. The author's next key
+ * press or pointer press ends it, so focus they move themselves shows one
+ * again. Hover shows one throughout.
+ */
+export function quietFocusUntilInput(container: HTMLElement): void {
+    if (quietContainers.has(container)) return;
+    quietContainers.add(container);
+    const doc = container.ownerDocument;
+    const wake = () => {
+        quietContainers.delete(container);
+        doc.removeEventListener('keydown', wake, true);
+        doc.removeEventListener('pointerdown', wake, true);
+    };
+    doc.addEventListener('keydown', wake, true);
+    doc.addEventListener('pointerdown', wake, true);
+}
+
+function focusIsQuiet(target: Element): boolean {
+    for (let at: Element | null = target; at; at = at.parentElement) {
+        if (quietContainers.has(at)) return true;
+    }
+    return false;
+}
+
 /**
  * How long a tooltip stays once the pointer leaves its target or the tooltip
  * itself: long enough for the pointer to cross the gap between them.
@@ -978,8 +1007,9 @@ const LEAVE_DELAY_MS = 300;
 
 /**
  * Attach tooltip behavior to an element. Shows on hover and focus, hides on
- * leave/blur/Escape. Waits for content to be available before showing
- * (async-safe for lazy-loaded descriptions).
+ * leave/blur/Escape. Focus the page moves on the author's behalf can be kept
+ * quiet (see {@link quietFocusUntilInput}). Waits for content to be available
+ * before showing (async-safe for lazy-loaded descriptions).
  *
  * The tooltip can be hovered: once the pointer leaves the target it stays for a
  * short delay, and while the pointer is on the tooltip it stays, so a control
@@ -1161,7 +1191,7 @@ export function attachTooltip(
                 target,
                 clearBox(placement?.()?.clearOf)?.anchor ?? target,
             );
-        show();
+        if (!focusIsQuiet(target)) show();
     };
     target.addEventListener('mouseenter', show);
     target.addEventListener('mouseleave', leave);

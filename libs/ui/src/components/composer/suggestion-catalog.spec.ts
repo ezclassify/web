@@ -57,6 +57,21 @@ describe('SuggestionCatalog', () => {
         expect(catalog.rows()).toEqual([row('a'), row('a', 'owner'), row('b')]);
     });
 
+    it('takes what the live answer says of a row the base catalog also holds', async () => {
+        const needs = (requires?: string[]) =>
+            ({ ...row('a'), ...(requires ? { requires } : {}) }) as Suggestion;
+        const catalog = new SuggestionCatalog(
+            async (live) => (live ? [needs()] : [needs(['l', 'h']), row('b')]),
+            vi.fn(),
+        );
+        await catalog.load();
+        expect(catalog.rows()).toEqual([needs(['l', 'h']), row('b')]);
+        await catalog.refresh([fact('h')]);
+        expect(catalog.rows()).toEqual([needs(), row('b')]);
+        await catalog.refresh([]);
+        expect(catalog.rows()).toEqual([needs(['l', 'h']), row('b')]);
+    });
+
     it('uses an incoming hierarchy as returned, including its root rows', async () => {
         const root = { ...row('root'), depth: 0 };
         const child = { ...row('child'), depth: 1 };

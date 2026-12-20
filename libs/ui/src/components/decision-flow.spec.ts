@@ -3130,6 +3130,61 @@ describe('DecisionFlow: compact layout', () => {
         expect(elsewhere).not.toHaveBeenCalled();
     });
 
+    it("leads an error to its step without opening the focused option's tooltip; the author's own focus and hover open it", async () => {
+        const engine = createMockEngine();
+        // Every Impact option would also need a full scope.
+        (engine.suggest as any).mockReturnValue({
+            suggestions: createStepProfile().concepts.map((c) => ({
+                conceptId: c.id,
+                categoryId: c.categories[0],
+                label: c.views?.default ?? c.name,
+                name: c.name,
+                group: c.categories[0],
+                ...(c.categories[0] === 'impact'
+                    ? { requires: ['SCOPE_FULL'], requiresDisplay: ['S:F'] }
+                    : {}),
+            })),
+        });
+        await flow.init(container, toCtx(engine));
+        await enterFlow(container);
+        flow.updateValidationErrors([
+            {
+                constraintId: 'needs-impact',
+                categoryId: 'impact',
+                message: 'Impact is required.',
+            },
+        ]);
+        openFieldTools(container)!
+            .querySelector<HTMLButtonElement>('.ez-validation-errors__go')!
+            .click();
+        await settle();
+        expect(title()).toBe('2 of 2 · Impact');
+        const option = (id: string) =>
+            container.querySelector<HTMLButtonElement>(
+                `.ez-decision-flow__option[data-concept-id="${id}"]`,
+            )!;
+        const shown = () =>
+            document.querySelector<HTMLElement>('.ez-tooltip:not([hidden])');
+        const dwell = () => new Promise((r) => setTimeout(r, 400));
+        expect(document.activeElement).toBe(option('IMPACT_LOW'));
+        await dwell();
+        expect(shown()).toBeNull();
+
+        option('IMPACT_HIGH').dispatchEvent(new MouseEvent('mouseenter'));
+        await dwell();
+        expect(shown()?.textContent).toContain('Also needs S:F');
+        option('IMPACT_HIGH').dispatchEvent(new MouseEvent('mouseleave'));
+        await dwell();
+        expect(shown()).toBeNull();
+
+        option('IMPACT_LOW').dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+        );
+        expect(document.activeElement).toBe(option('IMPACT_HIGH'));
+        await dwell();
+        expect(shown()?.textContent).toContain('Also needs S:F');
+    });
+
     it('leads an error about a category it does not write to the control the page names, and says only what is wrong when none does', async () => {
         const elsewhere = vi.fn();
         let named = true;

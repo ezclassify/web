@@ -53,12 +53,18 @@ export class SuggestionCatalog {
         return this.offered ?? (this.pending ? this.base : null);
     }
 
-    /** A live hierarchy replaces its category's initial choices as a unit. */
+    /**
+     * The base catalog, with the live answer's word on every row it also holds,
+     * then the rows only the live answer has. What a row says, such as what
+     * choosing it would also need, depends on the marking it was asked beside.
+     * A live hierarchy replaces its category's initial choices as a unit.
+     */
     rows(): Suggestion[] {
         if (this.offered === null) return [...this.base];
-        const base = this.base.filter(
-            (row) => !this.hierarchies.has(row.categoryId),
-        );
+        const live = new Map(this.offered.map((row) => [keyOf(row), row]));
+        const base = this.base
+            .filter((row) => !this.hierarchies.has(row.categoryId))
+            .map((row) => live.get(keyOf(row)) ?? row);
         const known = new Set(base.map(keyOf));
         return [
             ...base,

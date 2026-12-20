@@ -115,6 +115,7 @@ import {
     requirementHint,
 } from './choice-options';
 import { attachOptionHint } from './option-hint';
+import { quietFocusUntilInput } from './tooltip-manager';
 import {
     buildFindingLink,
     errorCategories,
@@ -3443,9 +3444,14 @@ export class DecisionFlow extends ComponentBase {
         return problems;
     }
 
-    /** Bring the author to a step: open the flow there, or move to it. */
+    /**
+     * Bring the author to a step: open the flow there, or move to it. The
+     * option it focuses shows no tooltip until the author next presses a key or
+     * the pointer.
+     */
     private goToStepOf(step: StepDef): void {
         if (this._destroyed) return;
+        quietFocusUntilInput(this.flowEl);
         if (this.open) this.goToStep(this.steps.indexOf(step));
         else this.setOpen(true, step);
     }

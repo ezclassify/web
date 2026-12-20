@@ -295,6 +295,23 @@ describe(
             expect(si.getAttribute('aria-describedby')?.split(' ')).toContain(
                 note.id,
             );
+            // Every marking owes a level, so only an option that narrows the
+            // levels it may have says so.
+            await goTo(form.flow, 'dissemination');
+            const notes = () =>
+                Object.fromEntries(
+                    options(form.flow).map((o) => [
+                        o.dataset.conceptId,
+                        optionHintOf(o),
+                    ]),
+                );
+            expect(notes()).toEqual({
+                'ORCON': 'Also needs CONFIDENTIAL / SECRET / TOP SECRET',
+                'NOFORN': undefined,
+                'REL-TO': undefined,
+                'RELIDO': undefined,
+                'DISPLAY-ONLY': undefined,
+            });
 
             await choose(form.flow, 'classification', 'TOP_SECRET');
             expect(form.doc.value).toBe('TOP SECRET');
@@ -321,6 +338,10 @@ describe(
                 (message) => message.textContent,
             );
             expect(problems).toContain(RELEASE_RULE);
+            // With the level chosen, no dissemination option needs anything
+            // more: any of them pays what the whole owes.
+            await goTo(form.flow, 'dissemination');
+            expect(Object.values(notes())).toEqual(Array(5).fill(undefined));
         });
 
         it('keeps the level when the next choice still leaves the whole owing a release choice', async () => {
