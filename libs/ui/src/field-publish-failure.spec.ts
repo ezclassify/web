@@ -8,6 +8,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EzClassifyUI } from './ezclassify-ui';
+import { VanillaEzClassifyStore } from './store/ezclassify-store';
 import { asContext } from '../test-fixtures/as-context';
 import { createUnverifiableContext } from '../test-fixtures/unverifiable-context';
 import { textareaEditor } from '../test-fixtures/textarea-editor';
@@ -240,6 +241,49 @@ describe.each(['marking', 'tags', 'marked-input', 'marked-textarea'] as const)(
         });
     },
 );
+
+it('clears the unverified flag when the field receives a delayed correction', async () => {
+    // The store's other listeners see the correction before the field does.
+    const { subscribe } = VanillaEzClassifyStore.prototype;
+    let deliver: (() => void) | undefined;
+    vi.spyOn(VanillaEzClassifyStore.prototype, 'subscribe').mockImplementation(
+        function (this: VanillaEzClassifyStore, id, listener, source) {
+            return subscribe.call(
+                this,
+                id,
+                (state) => {
+                    if (
+                        source?.token === root.querySelector('#f') &&
+                        state.rendered === 'NOFORN'
+                    ) {
+                        deliver = () => listener(state);
+                    } else listener(state);
+                },
+                source,
+            );
+        },
+    );
+    const page = await mountBound('marking');
+    await enter(page, 'secret');
+    page.store.refuse = false;
+    await forms!.store.publishAssertions('doc', [
+        {
+            categoryId: 'caveat',
+            conceptId: 'NF',
+            source: 'user',
+            confidence: 'certain',
+        },
+    ]);
+    expect(page.input().value).toBe('SECRET');
+    expect(page.events).toEqual([true]);
+    expect(notSharedNotice()).toBe(NOT_SHARED);
+
+    deliver!();
+    await vi.waitFor(() => expect(page.input().value).toBe('NOFORN'));
+    expect(page.host.hasAttribute('data-ezclassify-unverified')).toBe(false);
+    expect(page.events).toEqual([true, false]);
+    expect(notSharedNotice()).toBeNull();
+});
 
 describe('a MarkedTextArea part whose publish failed', () => {
     it('keeps submission blocked when a superseded aggregate resolves without a verdict', async () => {

@@ -6256,7 +6256,12 @@ export class EzClassifyUI {
 
         const unsubState = this.store.subscribe(
             binding.markingId,
-            applyState,
+            (state) => {
+                applyState(state);
+                // A store can deliver its correction after the publish resolves.
+                // The field may now hold the committed facts for the first time.
+                this.recheckShare(host);
+            },
             boundGuide ? undefined : binding.token,
         );
         this.hydrateFromStore(binding.markingId, applyState);
