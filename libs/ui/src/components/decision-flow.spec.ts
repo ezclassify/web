@@ -3179,7 +3179,56 @@ describe('DecisionFlow: compact layout', () => {
         expect(title()).toBe('2 of 2 · Impact');
     });
 
-    it("goes to the pressed dot's step when the dots are drawn again while the press is down", async () => {
+    /**
+     * Blur the focused element whenever an edit takes it out of the document,
+     * as browsers do: they fire focusout, with no related target, on the
+     * element being removed. jsdom moves focus silently.
+     */
+    function blurOnDetach(): () => void {
+        const blurIfInside = (nodes: Iterable<Node>) => {
+            const focused = document.activeElement;
+            if (!(focused instanceof HTMLElement)) return;
+            for (const node of nodes)
+                if (node.contains(focused)) {
+                    focused.blur();
+                    return;
+                }
+        };
+        const proto = Element.prototype;
+        const node = Node.prototype;
+        const replaceChildren = proto.replaceChildren;
+        const remove = proto.remove;
+        const removeChild = node.removeChild;
+        const insertBefore = node.insertBefore;
+        proto.replaceChildren = function (this: Element, ...nodes) {
+            blurIfInside([...this.childNodes]);
+            return replaceChildren.apply(this, nodes);
+        };
+        proto.remove = function (this: Element) {
+            blurIfInside([this]);
+            return remove.call(this);
+        };
+        node.removeChild = function <T extends Node>(this: Node, child: T) {
+            blurIfInside([child]);
+            return removeChild.call(this, child) as T;
+        };
+        node.insertBefore = function <T extends Node>(
+            this: Node,
+            child: T,
+            before: Node | null,
+        ) {
+            if (child.isConnected) blurIfInside([child]);
+            return insertBefore.call(this, child, before) as T;
+        };
+        return () => {
+            proto.replaceChildren = replaceChildren;
+            proto.remove = remove;
+            node.removeChild = removeChild;
+            node.insertBefore = insertBefore;
+        };
+    }
+
+    it("keeps a pressed dot in place when a judgment lands during the press, so its click goes to the dot's step", async () => {
         await flow.init(container, toCtx(createMockEngine()));
         await settle();
         const pressed = dots().find(
@@ -3193,19 +3242,72 @@ describe('DecisionFlow: compact layout', () => {
         // Focus opens the flow on its opening step.
         pressed.focus();
         expect(title()).toBe('1 of 2 · Scope');
-        // A judgment lands before the press is released and draws the dots
-        // again, so the click reaches the flow instead of the dot.
+        // A judgment lands before the press is released.
         flow.updateValidationErrors([]);
-        expect(pressed.isConnected).toBe(false);
-        container
-            .querySelector<HTMLElement>('.ez-decision-flow')!
-            .dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        expect(pressed.isConnected).toBe(true);
+        pressed.click();
         await settle();
         expect(title()).toBe('2 of 2 · Impact');
-        expect(
-            container.querySelector<HTMLElement>('.ez-decision-flow__step')
-                ?.hidden,
-        ).toBe(false);
+        expect(step().hidden).toBe(false);
+    });
+
+    it('stays open with focus on the same dot when a judgment lands after a dot press', async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await settle();
+        const impact = () =>
+            dots().find((dot) => dot.dataset.categoryId === 'impact')!;
+        impact().focus();
+        impact().click();
+        await settle();
+        expect(title()).toBe('2 of 2 · Impact');
+        expect(document.activeElement).toBe(impact());
+        const restore = blurOnDetach();
+        try {
+            flow.updateValidationErrors([
+                {
+                    constraintId: 'required',
+                    message: 'Impact is required',
+                    categoryId: 'impact',
+                },
+            ]);
+            await settle();
+        } finally {
+            restore();
+        }
+        const frame =
+            container.querySelector<HTMLElement>('.ez-decision-flow')!;
+        expect(frame.hasAttribute('data-open')).toBe(true);
+        expect(step().hidden).toBe(false);
+        expect(title()).toBe('2 of 2 · Impact');
+        expect(document.activeElement).toBe(impact());
+    });
+
+    it("keeps focus on a missing step's button when a judgment draws the value's lines again", async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await settle();
+        const owed = [
+            {
+                constraintId: 'required',
+                message: 'Impact is required',
+                categoryId: 'impact',
+            },
+        ];
+        flow.updateValidationErrors(owed);
+        const go = () =>
+            container.querySelector<HTMLButtonElement>(
+                '.ez-decision-flow__missing-step',
+            )!;
+        go().focus();
+        await settle();
+        const restore = blurOnDetach();
+        try {
+            flow.updateValidationErrors([...owed]);
+            await settle();
+        } finally {
+            restore();
+        }
+        expect(document.activeElement).toBe(go());
+        expect(go().textContent).toBe('Impact');
     });
 
     it('leads an error to its own step while the author is on another, over any other control of the page', async () => {

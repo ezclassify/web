@@ -216,6 +216,20 @@ interface PendingText {
 }
 
 /**
+ * Make `children` the element children of `parent`, in order, moving only the
+ * ones out of place. A child already in its place is left attached, so it keeps
+ * focus and any press in progress.
+ */
+function placeChildren(parent: HTMLElement, children: HTMLElement[]): void {
+    children.forEach((child, i) => {
+        const at = parent.children[i];
+        if (at !== child) parent.insertBefore(child, at ?? null);
+    });
+    while (parent.children.length > children.length)
+        parent.lastElementChild!.remove();
+}
+
+/**
  * Sequential category stepper that walks the user through one decision per
  * category.
  */
@@ -352,8 +366,6 @@ export class DecisionFlow extends ComponentBase {
     private pointerActive = false;
     private rendering = false;
     private catalogChangedDuringPress = false;
-    /** The category of the dot a press went down on, until its click. */
-    private pressedDot: string | null = null;
     private pendingText: PendingText | null = null;
     /** The last choice did not land; its note shows until the next one does. */
     private choiceFailed = false;
@@ -379,7 +391,6 @@ export class DecisionFlow extends ComponentBase {
     private resultWriting: string | null = null;
     private readonly finishPointer = () => {
         this.pointerActive = false;
-        this.pressedDot = null;
         if (this.catalogChangedDuringPress && !this._destroyed) {
             this.catalogChangedDuringPress = false;
             this.render();
@@ -823,12 +834,6 @@ export class DecisionFlow extends ComponentBase {
         this.flowEl.addEventListener('pointerdown', (event) => {
             this.pointerActive = true;
             this.lastPointerType = event.pointerType;
-            this.pressedDot =
-                event.target instanceof Element
-                    ? (event.target.closest<HTMLElement>(
-                          '.ez-decision-flow__step-dot',
-                      )?.dataset.categoryId ?? null)
-                    : null;
             // A press on a dot or an option moves on from what the status
             // mark's list explained, even when it changes no value.
             if (!this.suiteChrome?.element.contains(event.target as Node))
@@ -852,17 +857,8 @@ export class DecisionFlow extends ComponentBase {
                     node instanceof Element &&
                     node.matches('button, input, select, textarea, a[href]'),
             );
-            // The dots were drawn again while the press was down, so its
-            // click reached the flow rather than the dot. The press still goes
-            // to the step its dot stood for.
-            const pressed = this.pressedDot;
-            const dot = this.steps.findIndex((s) => s.categoryId === pressed);
             this.finishPointer();
             this.requestOptions();
-            if (!chrome && !control && pressed !== null && dot >= 0) {
-                this.pressDot(dot);
-                return;
-            }
             if (!chrome) {
                 this.setOpen(true);
                 // The compact summary has no native focus behavior. Opening
@@ -1744,22 +1740,11 @@ export class DecisionFlow extends ComponentBase {
 
     /** Bring each dot's state and label up to date in place, keeping focus. */
     private refreshDots(): void {
-        for (const dot of this.dotsEl.querySelectorAll<HTMLElement>(
+        for (const dot of this.dotsEl.querySelectorAll<HTMLButtonElement>(
             '.ez-decision-flow__step-dot',
         )) {
             const index = Number(dot.dataset.index);
-            const step = this.steps[index];
-            if (!step) continue;
-            dot.dataset.state = this.stepState(step);
-            dot.toggleAttribute('data-inferred', this.onlyDerived(step));
-            this.markCurrent(dot, index);
-            dot.setAttribute(
-                'aria-label',
-                t('flow.stepOf')
-                    .replace('{n}', () => String(index + 1))
-                    .replace('{total}', () => String(this.steps.length))
-                    .replace('{label}', () => this.dotLabel(step)),
-            );
+            if (this.steps[index]) this.updateDot(dot, index);
         }
     }
 
@@ -1799,7 +1784,6 @@ export class DecisionFlow extends ComponentBase {
 
     /** The author pressed the dot of step `i`: open the flow there. */
     private pressDot(i: number): void {
-        this.pressedDot = null;
         // A finger has no hover: its first tap shows the dot's label and a
         // second tap on the same dot goes there.
         if (this.lastPointerType === 'touch' && this.previewIndex !== i) {
@@ -1828,45 +1812,100 @@ export class DecisionFlow extends ComponentBase {
      */
     private renderProgress(): void {
         const steps = this.steps;
-        this.dotsEl.replaceChildren();
         if (this.dotFocus < 0 || this.dotFocus >= steps.length)
             this.dotFocus = this.currentStep;
-        const groups: { scope?: string; steps: number[] }[] = [];
+        // Each step keeps its dot while it stays on offer, so a dot the author
+        // is pressing or has focused is never replaced under them.
+        const existing = new Map<string, HTMLButtonElement>();
+        for (const dot of this.dotsEl.querySelectorAll<HTMLButtonElement>(
+            '.ez-decision-flow__step-dot',
+        ))
+            existing.set(dot.dataset.categoryId ?? '', dot);
+        const groups = new Map<string, HTMLElement>();
+        for (const group of this.dotsEl.querySelectorAll<HTMLElement>(
+            ':scope > .ez-decision-flow__dot-group',
+        ))
+            groups.set(group.dataset.scope ?? '', group);
+        const rows: { scope?: string; dots: HTMLButtonElement[] }[] = [];
         steps.forEach((step, i) => {
-            const last = groups[groups.length - 1];
+            const dot = existing.get(step.categoryId) ?? this.dot(step);
+            this.updateDot(dot, i);
+            const last = rows[rows.length - 1];
             if (this.multiScope && last && last.scope !== step.scope)
-                groups.push({ scope: step.scope, steps: [i] });
-            else if (last) last.steps.push(i);
-            else groups.push({ scope: step.scope, steps: [i] });
+                rows.push({ scope: step.scope, dots: [dot] });
+            else if (last) last.dots.push(dot);
+            else rows.push({ scope: step.scope, dots: [dot] });
         });
-        for (const group of groups) {
-            let target: HTMLElement = this.dotsEl;
-            if (this.multiScope && group.scope) {
-                const label = scopeLabel(group.scope, this.schemeMeta);
-                target = document.createElement('span');
-                target.className = 'ez-decision-flow__dot-group';
-                target.setAttribute('role', 'group');
-                target.setAttribute('aria-label', label);
-                target.dataset.scope = group.scope;
+        const top: HTMLElement[] = [];
+        for (const row of rows) {
+            if (this.multiScope && row.scope) {
+                let group = groups.get(row.scope);
+                if (!group) {
+                    group = document.createElement('span');
+                    group.className = 'ez-decision-flow__dot-group';
+                    group.setAttribute('role', 'group');
+                    group.dataset.scope = row.scope;
+                    groups.set(row.scope, group);
+                }
                 // The scopes' dots share one row, a gap between scopes. The
                 // scope's name is the group's accessible name, its dots'
                 // labels and its value's caption, not a word in the row.
-                this.dotsEl.appendChild(target);
-            }
-            for (const i of group.steps) target.appendChild(this.dot(i));
+                group.setAttribute(
+                    'aria-label',
+                    scopeLabel(row.scope, this.schemeMeta),
+                );
+                placeChildren(group, row.dots);
+                top.push(group);
+            } else top.push(...row.dots);
         }
+        placeChildren(this.dotsEl, top);
     }
 
-    private dot(i: number): HTMLButtonElement {
-        const steps = this.steps;
-        const step = steps[i];
+    /** A new dot for `step`; {@link updateDot} gives it its place and state. */
+    private dot(step: StepDef): HTMLButtonElement {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'ez-decision-flow__step-dot';
+        dot.dataset.categoryId = step.categoryId;
+        // The handlers read the dot's place when they run: a kept dot moves
+        // as steps come and go.
+        const index = () => Number(dot.dataset.index);
+        dot.addEventListener('click', () => this.pressDot(index()));
+        dot.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'touch') this.setPreview(index());
+        });
+        dot.addEventListener('pointerleave', (event) => {
+            if (
+                event.pointerType !== 'touch' &&
+                this.previewIndex === index()
+            ) {
+                const focused = this.dotsEl.querySelector<HTMLElement>(
+                    '.ez-decision-flow__step-dot:focus',
+                );
+                this.setPreview(focused ? Number(focused.dataset.index) : null);
+            }
+        });
+        dot.addEventListener('focus', () => {
+            this.dotFocus = index();
+            // Focus a render or a jump puts back is no request to preview.
+            if (!this.jumping && !this.rendering) this.setPreview(index());
+        });
+        dot.addEventListener('blur', () => {
+            if (this.previewIndex === index()) this.setPreview(null);
+        });
+        dot.addEventListener('keydown', (event) =>
+            this.onDotKeydown(event, index()),
+        );
+        return dot;
+    }
+
+    /** Bring a dot's place, state, label and tab stop up to date. */
+    private updateDot(dot: HTMLButtonElement, i: number): void {
+        const steps = this.steps;
+        const step = steps[i];
         dot.dataset.state = this.stepState(step);
         dot.toggleAttribute('data-inferred', this.onlyDerived(step));
         dot.dataset.index = String(i);
-        dot.dataset.categoryId = step.categoryId;
         this.markCurrent(dot, i);
         dot.tabIndex = i === this.dotFocus ? 0 : -1;
         dot.setAttribute(
@@ -1876,28 +1915,6 @@ export class DecisionFlow extends ComponentBase {
                 .replace('{total}', () => String(steps.length))
                 .replace('{label}', () => this.dotLabel(step)),
         );
-        dot.addEventListener('click', () => this.pressDot(i));
-        dot.addEventListener('pointerenter', (event) => {
-            if (event.pointerType !== 'touch') this.setPreview(i);
-        });
-        dot.addEventListener('pointerleave', (event) => {
-            if (event.pointerType !== 'touch' && this.previewIndex === i) {
-                const focused = this.dotsEl.querySelector<HTMLElement>(
-                    '.ez-decision-flow__step-dot:focus',
-                );
-                this.setPreview(focused ? Number(focused.dataset.index) : null);
-            }
-        });
-        dot.addEventListener('focus', () => {
-            this.dotFocus = i;
-            // Focus a render or a jump puts back is no request to preview.
-            if (!this.jumping && !this.rendering) this.setPreview(i);
-        });
-        dot.addEventListener('blur', () => {
-            if (this.previewIndex === i) this.setPreview(null);
-        });
-        dot.addEventListener('keydown', (event) => this.onDotKeydown(event, i));
-        return dot;
     }
 
     /** Arrow keys, Home and End move between the dots. */
@@ -3094,6 +3111,37 @@ export class DecisionFlow extends ComponentBase {
      * its step, and the engine's other messages.
      */
     private renderValues(): void {
+        // The lines are drawn again whenever a judgment or a write lands, which
+        // can be while the author is on one of their step buttons. That focus
+        // goes to the same step's button in the new lines, or to the open
+        // step, and its loss is no sign the author left the flow.
+        const focused = document.activeElement;
+        const focusedStep =
+            focused instanceof HTMLElement && this.valuesEl.contains(focused)
+                ? (focused.dataset.categoryId ?? '')
+                : null;
+        const rendering = this.rendering;
+        this.rendering = true;
+        try {
+            this.drawValues();
+        } finally {
+            this.rendering = rendering;
+        }
+        if (
+            focusedStep === null ||
+            this.valuesEl.contains(document.activeElement)
+        )
+            return;
+        const same = [
+            ...this.valuesEl.querySelectorAll<HTMLElement>(
+                '.ez-decision-flow__missing-step',
+            ),
+        ].find((go) => go.dataset.categoryId === focusedStep);
+        if (same) same.focus({ preventScroll: true });
+        else if (this.open) this.focusCurrentStep();
+    }
+
+    private drawValues(): void {
         this.valuesEl.replaceChildren();
         if (!this.multiScope) {
             this.valuesEl.appendChild(
@@ -3439,6 +3487,7 @@ export class DecisionFlow extends ComponentBase {
                 const go = document.createElement('button');
                 go.type = 'button';
                 go.className = 'ez-decision-flow__missing-step';
+                go.dataset.categoryId = step.categoryId;
                 go.textContent = step.label;
                 go.setAttribute(
                     'aria-label',
