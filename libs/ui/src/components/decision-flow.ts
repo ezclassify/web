@@ -364,6 +364,8 @@ export class DecisionFlow extends ComponentBase {
     private locked = false;
     private stopObservingLock?: () => void;
     private pointerActive = false;
+    /** Where the press in {@link pointerActive} went down. */
+    private pressTarget: Node | null = null;
     private rendering = false;
     private catalogChangedDuringPress = false;
     private pendingText: PendingText | null = null;
@@ -391,6 +393,7 @@ export class DecisionFlow extends ComponentBase {
     private resultWriting: string | null = null;
     private readonly finishPointer = () => {
         this.pointerActive = false;
+        this.pressTarget = null;
         if (this.catalogChangedDuringPress && !this._destroyed) {
             this.catalogChangedDuringPress = false;
             this.render();
@@ -823,6 +826,15 @@ export class DecisionFlow extends ComponentBase {
             const target = event.target as Element;
             if (target.closest('.ez-decision-flow__problems')) return;
             this.requestOptions();
+            // A press opens the flow on its click, where the pressed control
+            // decides where: opening on the press's focus would lay the step
+            // out under the pointer, and the click would land on it instead.
+            if (
+                this.pointerActive &&
+                this.pressTarget &&
+                target.contains(this.pressTarget)
+            )
+                return;
             if (!this.suiteChrome?.element.contains(target)) this.setOpen(true);
         });
         this.flowEl.addEventListener('focusout', this.focusOut);
@@ -833,6 +845,7 @@ export class DecisionFlow extends ComponentBase {
         );
         this.flowEl.addEventListener('pointerdown', (event) => {
             this.pointerActive = true;
+            this.pressTarget = event.target as Node;
             this.lastPointerType = event.pointerType;
             // A press on a dot or an option moves on from what the status
             // mark's list explained, even when it changes no value.
@@ -1960,6 +1973,10 @@ export class DecisionFlow extends ComponentBase {
                       : -1;
         if (next < 0) return;
         event.preventDefault();
+        // The author is going somewhere else: an earlier choice no longer
+        // moves the flow on, or focus, when it settles.
+        ++this.choiceSequence;
+        this._restoreFocusAfterRender = false;
         const dots = [
             ...this.dotsEl.querySelectorAll<HTMLButtonElement>(
                 '.ez-decision-flow__step-dot',

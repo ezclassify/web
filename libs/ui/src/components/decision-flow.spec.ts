@@ -3228,9 +3228,11 @@ describe('DecisionFlow: compact layout', () => {
         };
     }
 
-    it("keeps a pressed dot in place when a judgment lands during the press, so its click goes to the dot's step", async () => {
+    it("opens on a pressed dot's step at its click, not on the press's focus, and keeps the dot through a judgment", async () => {
         await flow.init(container, toCtx(createMockEngine()));
         await settle();
+        const frame =
+            container.querySelector<HTMLElement>('.ez-decision-flow')!;
         const pressed = dots().find(
             (dot) => dot.dataset.categoryId === 'impact',
         )!;
@@ -3239,16 +3241,42 @@ describe('DecisionFlow: compact layout', () => {
                 pointerType: 'mouse',
             }),
         );
-        // Focus opens the flow on its opening step.
+        // The press's focus changes nothing under the pointer.
         pressed.focus();
-        expect(title()).toBe('1 of 2 · Scope');
+        expect(frame.hasAttribute('data-open')).toBe(false);
+        expect(step().hidden).toBe(true);
         // A judgment lands before the press is released.
         flow.updateValidationErrors([]);
         expect(pressed.isConnected).toBe(true);
         pressed.click();
         await settle();
+        expect(frame.hasAttribute('data-open')).toBe(true);
         expect(title()).toBe('2 of 2 · Impact');
         expect(step().hidden).toBe(false);
+    });
+
+    it('opens on keyboard focus of a dot, as a press released elsewhere leaves it', async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await settle();
+        const frame =
+            container.querySelector<HTMLElement>('.ez-decision-flow')!;
+        const impact = dots().find(
+            (dot) => dot.dataset.categoryId === 'impact',
+        )!;
+        impact.dispatchEvent(
+            Object.assign(new Event('pointerdown', { bubbles: true }), {
+                pointerType: 'mouse',
+            }),
+        );
+        impact.focus();
+        // Released outside the flow: the press is over and the flow is as it
+        // was before it.
+        document.body.dispatchEvent(new Event('pointerup', { bubbles: true }));
+        expect(frame.hasAttribute('data-open')).toBe(false);
+        impact.blur();
+        // Keyboard focus opens the flow as before.
+        dots()[0].focus();
+        expect(frame.hasAttribute('data-open')).toBe(true);
     });
 
     it('stays open with focus on the same dot when a judgment lands after a dot press', async () => {
@@ -5570,6 +5598,24 @@ describe('DecisionFlow: compact layout', () => {
             .click();
         await settle();
         expect(title()).toBe('2 of 2 · Impact');
+    });
+
+    it('stays on the step, with focus on the dots, when the author moves through the dots before a choice settles', async () => {
+        await flow.init(container, toCtx(createMockEngine()));
+        await enterFlow(container);
+        container
+            .querySelectorAll<HTMLButtonElement>('.ez-decision-flow__option')[1]
+            .click();
+        // Before the choice settles the author goes back to the dots and
+        // moves along them.
+        dots()[0].focus();
+        dots()[0].dispatchEvent(
+            new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+        );
+        expect(document.activeElement).toBe(dots()[1]);
+        await settle();
+        expect(title()).toBe('1 of 2 · Scope');
+        expect(document.activeElement).toBe(dots()[1]);
     });
 
     it.each(['deselect', 'default', 'clear'] as const)(
