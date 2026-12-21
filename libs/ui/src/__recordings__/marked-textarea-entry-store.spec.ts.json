@@ -2307,77 +2307,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "2812b310095c1682eebfb41ba18574be23e568c64971d329d2bc37367ffc2de6": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "DISTRICT_COORDINATORS",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#546e7a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["DISTRICT_COORDINATORS"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "concepts": ["FILED"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "DISTRICT COORDINATORS",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "297f972d3d7b19bd7bc50e1635764a13edd46943609e95db4d790ac7af2328cf": {
             "body": {
                 "resolution": {
@@ -2517,6 +2446,115 @@
                         }
                     ],
                     "rendered": "STATE ASSESSMENT STAFF",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2bc9515bf598bd22783d7bf8790ee51bad36ee81aff197b6465c8b2ee448a381": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "STATE ASSESSMENT STAFF",
+                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }
@@ -2936,105 +2974,6 @@
                     "rendered": "STUDENTS",
                     "renders": {},
                     "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "35e5e5ec302ef9c41d4b6f4de64de570b8af7f3f2cf971625771cc67fa60589d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STATE_ASSESSMENT_STAFF"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#ff8c00",
-                        "text": "#000000"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "STATE_ASSESSMENT_STAFF"
-                                }
-                            ],
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "exceeds-whole",
-                            "message": "This question exceeds its test: the test does not cover STATE ASSESSMENT STAFF."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [
-                        {
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "conceptName": "State Assessment Staff",
-                            "required": true,
-                            "text": "Record access according to the state assessment program’s procedures.",
-                            "type": "admonition"
-                        }
-                    ],
-                    "proposedFixes": [],
-                    "rendered": "SA",
-                    "renders": {},
-                    "valid": false,
                     "warnings": []
                 }
             },
@@ -3870,7 +3809,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "4a2320255c4a967f99f771a43d7e0ea7c4b2196732f4a59daf488b2c6a81aba4": {
+        "4a034ce4d20934a92e64542205ccd3cead7b938364d006da3fcfee92a223f6a7": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -5591,6 +5530,116 @@
             "method": "POST",
             "statusCode": 200
         },
+        "5bf32ccdf4bd7fed851c2475993722b16a6b92ddfea4afacc5c27719c7859fe0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "short",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "STATE ASSESSMENT STAFF",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "5c33224473c04f09907f772939dabb61cb3b1b05a32695e5d5c5c40497d43da3": {
             "body": {
                 "resolution": {
@@ -6936,6 +6985,115 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6db80f28ca180061ef5ec1157eaeb0a4ab13f4eeccbad7dd35887303b1638028": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["STUDENTS"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "STATE ASSESSMENT STAFF",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "6e90d2d199e43e12d4623990ea1aea8657d57393fe0d1b1552527f949084fa22": {
             "body": {
                 "resolution": {
@@ -7368,6 +7526,115 @@
             "method": "POST",
             "statusCode": 200
         },
+        "701b5cab37e9d449b376b31399ed4c624fe969037cdb5cac03f7aee70703ba90": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "STATE ASSESSMENT STAFF",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "70ca2f088d5bdc4fc5b2b21d8576fcf1c74612288f22e267cefc381ceff1095e": {
             "body": {
                 "resolution": {
@@ -7429,106 +7696,6 @@
                     "notices": [],
                     "rendered": "DISTRICT COORDINATORS",
                     "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "71945b0b427ca1e85523ecc3568072096e82a27a0d6bc8f454017150467e47d8": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STATE_ASSESSMENT_STAFF"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#ff8c00",
-                        "text": "#000000"
-                    },
-                    "errors": [
-                        {
-                            "id": "e1",
-                            "kind": "invalid-part",
-                            "message": "Question 1 does not read as a valid question marking.",
-                            "partIndex": 0
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [
-                        {
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "conceptName": "State Assessment Staff",
-                            "required": true,
-                            "text": "Record access according to the state assessment program’s procedures.",
-                            "type": "admonition"
-                        }
-                    ],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "short",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "STATE ASSESSMENT STAFF",
-                    "renders": {},
-                    "valid": false,
                     "warnings": []
                 }
             },
@@ -8848,77 +9015,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "86b94dd3117fb3b44890891825c43dd386e27ec50b35215ae0903d7f6593c444": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "DISTRICT_COORDINATORS",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#546e7a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["DISTRICT_COORDINATORS"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "concepts": ["FILED"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "DISTRICT COORDINATORS",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "88578779981e37fffdd49746b9eeb97bbfe6669972fc30a4fd4915f4baee727a": {
             "body": {
                 "resolution": {
@@ -9443,97 +9539,6 @@
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "STUDENTS"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "9070622af6724422da19cdf9866ed086e60361f21baeed27e6b80ecfc9200fa3": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "DISTRICT_COORDINATORS",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "DISTRICT_COORDINATORS"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#546e7a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "DISTRICT_COORDINATORS"
-                                }
-                            ],
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "exceeds-whole",
-                            "message": "This question exceeds its test: the test does not cover DISTRICT COORDINATORS."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "DC",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
                 }
             },
             "headers": {
@@ -10459,6 +10464,105 @@
             "method": "POST",
             "statusCode": 200
         },
+        "9602f56fabd734127bc9907b9cea4419b56ef55d7396a63b6bb172024ad2a384": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "STATE_ASSESSMENT_STAFF"
+                                }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "exceeds-whole",
+                            "message": "This question exceeds its test: the test does not cover STATE ASSESSMENT STAFF."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "rendered": "SA",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "966aca77543a834ef4becedef144a2c2b66408973c799701ccede22f44bb0308": {
             "body": {
                 "resolution": {
@@ -11209,84 +11313,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "9c8f2b121aada7eeecf17a78a90d045f37c3cc7c1a2ed0ff432003f755177d48": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "DISTRICT_COORDINATORS",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "DISTRICT_COORDINATORS"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#546e7a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "DC",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "9d5f09d7f38b3c712f5efb98f11c96e75288d966b90369c7947f2787d3441fb2": {
             "body": {
                 "resolution": {
@@ -11483,6 +11509,101 @@
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "STATE ASSESSMENT STAFF"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a1333395d68f39e1337635a117f09b1e0039a740abb2a6a891ad5c21ba7e7318": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "DISTRICT_COORDINATORS",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "DISTRICT_COORDINATORS"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#546e7a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "DISTRICT COORDINATORS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
                 }
             },
             "headers": {
@@ -13396,85 +13517,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "d6a5917e16c8bfc16c75c80c4f87b33641b3f925b03a6ff67771ea5df0fdd04f": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#ff8c00",
-                        "text": "#000000"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["STATE_ASSESSMENT_STAFF"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "concepts": ["FILED"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [
-                        {
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "conceptName": "State Assessment Staff",
-                            "required": true,
-                            "text": "Record access according to the state assessment program’s procedures.",
-                            "type": "admonition"
-                        }
-                    ],
-                    "rendered": "STATE ASSESSMENT STAFF",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "d7f1a73969accd006d29f9cead5fe9f9b4974aba113b20fcdaef001545b04844": {
             "body": {
                 "resolution": {
@@ -14872,6 +14914,97 @@
             "method": "POST",
             "statusCode": 200
         },
+        "e4b1b0f049f88fe6225eadd8e44af87a36c80fe269a78bea60cf890a66d3288d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "DISTRICT_COORDINATORS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "DISTRICT_COORDINATORS"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#546e7a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "DISTRICT_COORDINATORS"
+                                }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "exceeds-whole",
+                            "message": "This question exceeds its test: the test does not cover DISTRICT COORDINATORS."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "DC",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "e5800fae56c5bbf5a6ae4c16798dc9f56f8bf254b77f56a5b4ece71b29f7ab47": {
             "body": {
                 "resolution": {
@@ -15784,6 +15917,99 @@
                         }
                     ],
                     "proposedFixes": [],
+                    "rendered": "STATE ASSESSMENT STAFF",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "edf475be6568bf69056bf83acddc60c4841b6196bff32ad999312475e6a51249": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "short",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
                     "rendered": "STATE ASSESSMENT STAFF",
                     "renders": {},
                     "valid": true,

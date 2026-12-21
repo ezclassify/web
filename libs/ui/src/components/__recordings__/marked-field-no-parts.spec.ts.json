@@ -194,6 +194,70 @@
             "method": "PUT",
             "statusCode": 200
         },
+        "43790b493e1dc9d2cca098591b85104e9ec7ec83aa8526cd57fe1bb39b51dbf2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "parts-scheme",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "parts-scheme",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "U" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["U"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "U",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "524bc523d0ee446b02aabda326ffc104143b92898660632df3bf9a4d7c925d3f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "574db2b5b2a3ed8661f880d9a7dff5e218ce6960eb83860d51ca6eef992f6c0d": {
             "body": [
                 {
@@ -513,6 +577,19 @@
             },
             "method": "POST",
             "statusCode": 200
+        },
+        "88200d0509d02584e30f564c449b42a92c610efb215f1d648dfeb9839bdc0407": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "detail": { "field": "/document/parts" },
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "add5ff2a4accc437bd8ff06c5ab2f9dae802a185a396928eb9b3bd45b783c3fe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
         },
         "891618a51e2aa185913429a98692f369302c38f87e2d27ce3212af00af82866c": {
             "body": {

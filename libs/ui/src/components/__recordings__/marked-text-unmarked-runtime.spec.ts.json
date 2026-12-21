@@ -849,69 +849,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "287494a19bfa4fc93c8ebf50c639a64d5abc2941c6db0271a5481813cd86ba98": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "unmarked-whole",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "unmarked-whole",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "description": "Low",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "LOW",
-                            "name": "Low",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "LOW" }
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "description": "High",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "HIGH",
-                            "name": "High",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "HIGH" }
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "TAG-A",
-                            "description": "Tag A",
-                            "group": "Tag",
-                            "kind": "concept",
-                            "label": "TAG-A",
-                            "name": "Tag A",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "TAG-A" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "622d59c8255217f67bb7c32a40acbb1da6cdcee35ae8bbe6f0ab0294a68117b1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "2905aea6cad1eaf5989cedfcca28e14a89c4aca86eb22a8433e4b98b1a061d66": {
             "body": {
                 "contextId": "sbx-cdcbf85d43dd87405a480b2c89b6d09fa6959d1e1f43da780a7ecfc1be14ae79"
@@ -3387,6 +3324,123 @@
                     "notices": [],
                     "rendered": "LOW",
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "622d59c8255217f67bb7c32a40acbb1da6cdcee35ae8bbe6f0ab0294a68117b1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c2df63340a2f8b3402f48f4d371594b52f7867ed3e07ac7460f764e2c51f72a4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "part-coverage",
+                            "message": "The header does not cover LOW, which a clause carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "keeps": [],
+                            "message": "Add LOW.",
+                            "removes": [],
+                            "rendered": "LOW",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "LOW",
+                                    "description": "Low",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "LOW",
+                                    "name": "Low",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "LOW" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "HIGH",
+                                    "description": "High",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "HIGH",
+                                    "name": "High",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "HIGH" }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "tag": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "tag",
+                                    "conceptId": "TAG-A",
+                                    "description": "Tag A",
+                                    "group": "Tag",
+                                    "kind": "concept",
+                                    "label": "TAG-A",
+                                    "name": "Tag A",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "TAG-A" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
                     "warnings": []
                 }
             },

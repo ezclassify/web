@@ -162,19 +162,24 @@ describe('a field holding the authority block of a CAPCO whole, from the demo ru
         expect(record.value).toBe(BLOCK);
     });
 
-    it('keeps its value when the banner commits right after it', async () => {
-        const { ui, doc, record, title } = await mount();
-        await type(title, '(S) Title');
-        await commit(doc, 'SECRET');
-        await commit(record, BLOCK, 0);
-        await commit(doc, 'CONFIDENTIAL');
-        await commit(doc, 'SECRET');
-        expect(record.value).toBe(BLOCK);
-        // The banner's level, the default owner it implies, and the block.
-        expect(wholeConcepts(ui)).toEqual(
-            ['SECRET', 'USA', ...AUTHORITY].sort(),
-        );
-    });
+    // Mounting and five edits each wait out the field debounces.
+    it(
+        'keeps its value when the banner commits right after it',
+        { timeout: 15_000 },
+        async () => {
+            const { ui, doc, record, title } = await mount();
+            await type(title, '(S) Title');
+            await commit(doc, 'SECRET');
+            await commit(record, BLOCK, 0);
+            await commit(doc, 'CONFIDENTIAL');
+            await commit(doc, 'SECRET');
+            expect(record.value).toBe(BLOCK);
+            // The banner's level, the default owner it implies, and the block.
+            expect(wholeConcepts(ui)).toEqual(
+                ['SECRET', 'USA', ...AUTHORITY].sort(),
+            );
+        },
+    );
 
     it('keeps a stored value when the form opens with stored values for both fields', async () => {
         const { ui, record } = await mount({
