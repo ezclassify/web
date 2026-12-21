@@ -59,6 +59,31 @@ function mount(
     root.appendChild(view.note);
 }
 
+async function longCategory(size = 280) {
+    const suggestions = await port.suggestions();
+    const categories = port.categories();
+    port.categories = () => [
+        ...categories,
+        {
+            id: 'last',
+            label: 'Last',
+            single: false,
+            required: false,
+        },
+    ];
+    port.suggestions = async () => [
+        ...suggestions,
+        ...Array.from({ length: size - 3 }, (_, index) => ({
+            ...suggestions[2],
+            label: `Item ${index}`,
+            name: `Item ${index}`,
+            views: { default: `Item ${index}` },
+            conceptId: `item-${index}`,
+        })),
+        { ...suggestions[3], categoryId: 'last' },
+    ];
+}
+
 async function type(text: string) {
     typeText(input, text);
     await wait();
@@ -1678,6 +1703,21 @@ describe('the sheet bar', () => {
         expect(port.stored).toHaveLength(0);
     });
 
+    it('keeps the phone editor focused on return from a large category', async () => {
+        asPhone();
+        await longCategory();
+        mount();
+        await view.open('api');
+        rows()
+            .find((r) => r.dataset.kind === 'browse')!
+            .click();
+        await wait();
+        expect(rowLabels()).toHaveLength(280);
+        press(sheetInput(), 'Escape');
+        expect(document.activeElement).toBe(sheetInput());
+        expect(activeRow(sheetInput())?.dataset.kind).toBe('browse');
+    });
+
     it('scrolls the outer area when jumping categories in a compact phone sheet', async () => {
         asPhone();
         const height = window.innerHeight;
@@ -1898,25 +1938,7 @@ describe('category navigation', () => {
         )!;
 
     it('jumps past a long category in both directions without filtering or writing', async () => {
-        const suggestions = await port.suggestions();
-        const categories = port.categories();
-        port.categories = () => [
-            ...categories,
-            {
-                id: 'last',
-                label: 'Last',
-                single: false,
-                required: false,
-            },
-        ];
-        port.suggestions = async () => [
-            ...suggestions.filter((s) => s.categoryId === 'level'),
-            ...Array.from({ length: 280 }, (_, index) => ({
-                ...suggestions[2],
-                conceptId: `item-${index}`,
-            })),
-            { ...suggestions[3], categoryId: 'last' },
-        ];
+        await longCategory();
         mount();
         input.focus();
         await view.open('keyboard');
@@ -1936,11 +1958,118 @@ describe('category navigation', () => {
         expect(activeRow(input)?.dataset.categoryId).toBe('caveat');
         press(input, 'ArrowUp', { altKey: true });
         expect(activeRow(input)?.dataset.categoryId).toBe('level');
-        expect(rows()).toHaveLength(283);
+        expect(rows()).toHaveLength(4);
+        expect(rows()[2].textContent).toContain('Browse Caveat (280)');
         expect(controller.snapshot().scope).toBeNull();
         expect(document.activeElement).toBe(input);
         expect(input.value).toBe('');
         expect(port.stored).toHaveLength(0);
+    });
+
+    it('opens a large category with Enter and returns focus to Browse with Escape', async () => {
+        await longCategory();
+        mount();
+        input.focus();
+        await view.open('keyboard');
+        press(input, 'ArrowDown', { altKey: true });
+        expect(activeRow(input)?.dataset.kind).toBe('browse');
+        press(input, 'Enter');
+        await wait();
+        expect(rowLabels()).toHaveLength(280);
+        expect(input.getAttribute('aria-keyshortcuts')).toContain('Escape');
+        press(input, 'ArrowDown');
+        expect(activeRow(input)).toBe(rowFor('NOFORN'));
+        press(input, 'Escape');
+        expect(activeRow(input)?.dataset.kind).toBe('browse');
+        expect(document.activeElement).toBe(input);
+        expect(rows()).toHaveLength(4);
+        expect(port.stored).toHaveLength(0);
+    });
+
+    it('keeps a selected value beside Browse and lets a pointer return to it', async () => {
+        await longCategory(13);
+        port.value = {
+            rendered: 'SECRET//NOFORN',
+            assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[2])],
+        };
+        mount();
+        input.focus();
+        await view.open('keyboard');
+        expect(rowFor('NOFORN')?.getAttribute('aria-selected')).toBe('true');
+        const browse = rows().find((r) => r.dataset.kind === 'browse')!;
+        expect(browse.textContent).toContain('Browse Caveat (13)');
+        browse.click();
+        await wait();
+        expect(rowLabels()).toHaveLength(13);
+        view.list
+            .querySelector<HTMLButtonElement>('.ez-composer__show-all')!
+            .click();
+        expect(activeRow(input)?.dataset.kind).toBe('browse');
+        rowFor('NOFORN')!.click();
+        await wait();
+        expect(controller.draftText).toBe('SECRET');
+        expect(port.stored).toHaveLength(0);
+    });
+
+    it.each([
+        ['ArrowUp', 'level'],
+        ['ArrowDown', 'last'],
+    ])(
+        'uses the nearest category on %s when a filled category drops out',
+        async (key, destination) => {
+            await longCategory(13);
+            const categories = port.categories();
+            port.categories = () =>
+                categories.map((c) => ({ ...c, single: c.id === 'caveat' }));
+            mount();
+            input.focus();
+            await type('NOFORN//');
+            controller.scopeTo('caveat');
+            press(input, key, { altKey: true });
+            expect(activeRow(input)?.dataset.categoryId).toBe(destination);
+            expect(input.value).toBe('NOFORN//');
+        },
+    );
+
+    it('keeps a way back to all categories during a scoped search', async () => {
+        await longCategory(13);
+        mount();
+        input.focus();
+        await view.open('keyboard');
+        rows()
+            .find((r) => r.dataset.kind === 'browse')!
+            .click();
+        await wait();
+        await type('SECRET//NOF');
+        expect(activeRow(input)).toBe(rowFor('NOFORN'));
+        const back = openSurface()!.querySelector<HTMLButtonElement>(
+            '.ez-composer__needs button',
+        )!;
+        expect(back.textContent).toBe('Show all');
+        back.click();
+        expect(controller.snapshot().scope).toBeNull();
+        expect(controller.draftText).toBe('SECRET//NOF');
+        expect(port.stored).toHaveLength(0);
+    });
+
+    it('finds a choice in a collapsed category by typing in the overview', async () => {
+        await longCategory();
+        mount();
+        input.focus();
+        await view.open('keyboard');
+        await type('NOF');
+        expect(activeRow(input)).toBe(rowFor('NOFORN'));
+        press(input, 'Enter');
+        await wait();
+        expect(controller.draftText).toBe('NOFORN');
+        expect(port.stored).toHaveLength(0);
+    });
+
+    it('shows all twelve choices of a small category', async () => {
+        await longCategory(12);
+        mount();
+        await controller.open();
+        expect(rowLabels()).toHaveLength(15);
     });
 
     it('puts previous/next buttons on each heading and scrolls to the natural group start', async () => {

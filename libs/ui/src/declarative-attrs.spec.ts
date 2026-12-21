@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type {
     SchemeEngineAdapter,
     Assertion,
+    RenderResult,
     ValidationError,
     SuggestResult,
 } from '@ezclassify/types';
@@ -11,7 +12,6 @@ import { mockRenderFormats } from './render-format-layout-mock';
 import { asContext } from '../test-fixtures/as-context';
 import { SOLE_BUCKET } from './store/store-shared';
 
-// We need to mock CSS imports before importing EzClassifyUI
 vi.mock('./components/tag-input.css?inline', () => ({
     default: '',
 }));
@@ -82,6 +82,22 @@ const testProfile: SchemePublicView = {
     wizardQuestions: [],
 } as unknown as SchemePublicView;
 
+function written(assertions: Assertion[], rendered: string): RenderResult {
+    return {
+        rendered,
+        assessment: {
+            emitted: assertions.map(({ categoryId, conceptId }) => ({
+                categoryId,
+                conceptId,
+            })),
+            omitted: [],
+            collapsed: [],
+            conflicts: [],
+            unrepresentable: [],
+        },
+    };
+}
+
 function createMockEngine(): SchemeEngineAdapter {
     return {
         getScheme: () => testProfile,
@@ -107,16 +123,7 @@ function createMockEngine(): SchemeEngineAdapter {
                     return c?.views['default'] ?? a.conceptId;
                 })
                 .join('');
-            return {
-                rendered,
-                assessment: {
-                    notices: [],
-                    errors: [],
-                    valid: true,
-                    complete: true,
-                    appliedFixes: [],
-                },
-            };
+            return written(assertions, rendered);
         }),
         process: vi.fn(
             (
@@ -1082,26 +1089,19 @@ describe('Declarative attribute system (EzClassifyUI)', () => {
             wrapper.appendChild(input);
             document.body.appendChild(wrapper);
 
-            const renderSpy = vi.spyOn(engine, 'render').mockImplementation(
-                (assertions: Assertion[], format?: string) =>
-                    ({
-                        rendered:
+            const renderSpy = vi
+                .spyOn(engine, 'render')
+                .mockImplementation(
+                    (assertions: Assertion[], format?: string) =>
+                        written(
+                            assertions,
                             format === 'short'
                                 ? assertions
                                       .map((a) => a.conceptId.toLowerCase())
                                       .join('')
                                 : assertions.map((a) => a.conceptId).join(''),
-                        assessment: {
-                            notices: [],
-                            errors: [],
-                            valid: true,
-                            complete: true,
-                            appliedFixes: [],
-                            conflicts: [],
-                            unrepresentable: [],
-                        },
-                    }) as unknown as ReturnType<SchemeEngineAdapter['render']>,
-            );
+                        ),
+                );
 
             const forms = await createForms({ root: document.body });
             await new Promise((resolve) => setTimeout(resolve, 0));

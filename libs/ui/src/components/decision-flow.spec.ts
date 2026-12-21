@@ -146,8 +146,7 @@ function createStepProfile(): SchemePublicView {
     } as unknown as SchemePublicView;
 }
 
-function createMockEngine(): SchemeEngineAdapter {
-    const p = createStepProfile();
+function createMockEngine(p = createStepProfile()): SchemeEngineAdapter {
     return withSuggestFor({
         getScheme: () => p,
         getSchemeMeta: () => ({
@@ -558,6 +557,222 @@ describe('DecisionFlow', () => {
         await enterFlow(container);
         const dots = container.querySelectorAll('.ez-decision-flow__step-dot');
         expect(dots.length).toBe(2);
+    });
+
+    describe('searching a large step', () => {
+        afterEach(() => {
+            component.destroy();
+            container.remove();
+        });
+
+        const mount = async (
+            single: boolean,
+            count = 13,
+            withValue = false,
+        ) => {
+            const profile = createStepProfile();
+            profile.categories[0] = { ...profile.categories[0], single };
+            for (let n = 4; n <= count; n++) {
+                profile.concepts.push({
+                    ...profile.concepts[0],
+                    id: `SCOPE_${n}`,
+                    name: `Region ${n}`,
+                    views: { default: `R${n}` },
+                    position: n,
+                });
+            }
+            if (withValue)
+                profile.concepts[0].textInput = {
+                    label: 'Details',
+                    required: true,
+                };
+            engine = createMockEngine(profile);
+            const answer = await engine.suggest([]);
+            vi.mocked(engine.suggest).mockReturnValue({
+                ...answer,
+                suggestions: answer.suggestions.filter(
+                    (row) =>
+                        row.kind !== 'concept' ||
+                        row.conceptId !== 'SCOPE_PARTIAL',
+                ),
+            });
+            await component.init(container, toCtx(engine));
+            await enterFlow(container);
+        };
+        const search = () =>
+            container.querySelector<HTMLInputElement>('input[type="search"]')!;
+        const filter = (value: string) => {
+            search().focus();
+            search().value = value;
+            search().dispatchEvent(new Event('input', { bubbles: true }));
+        };
+        const shown = () => [
+            ...container.querySelectorAll<HTMLButtonElement>(
+                '.ez-decision-flow__option:not([hidden])',
+            ),
+        ];
+        const key = (key: string) =>
+            document.activeElement!.dispatchEvent(
+                new KeyboardEvent('keydown', {
+                    key,
+                    bubbles: true,
+                    cancelable: true,
+                }),
+            );
+
+        it('keeps twelve buttons inline', async () => {
+            await mount(false, 12);
+            expect(shown()).toHaveLength(12);
+            expect(search()).toBeNull();
+        });
+
+        it('leaves a blocked result available for explanation without selecting it', async () => {
+            await mount(false);
+            filter('l');
+            expect(shown()).toHaveLength(2);
+            key('Enter');
+            expect(
+                document.activeElement?.getAttribute('data-concept-id'),
+            ).toBe('SCOPE_FULL');
+            expect(component.getAssertions()).toEqual([]);
+            filter('Partial');
+            expect(shown()).toHaveLength(1);
+            expect(shown()[0].getAttribute('aria-disabled')).toBe('true');
+            key('ArrowDown');
+            expect(document.activeElement).toBe(shown()[0]);
+            key('ArrowUp');
+            expect(document.activeElement).toBe(search());
+            key('Enter');
+            expect(component.getAssertions()).toEqual([]);
+        });
+
+        it('returns focus to search if the selected button leaves the filtered list on refresh', async () => {
+            await mount(false);
+            filter('r12');
+            key('Enter');
+            await settle();
+            filter('missing');
+            shown()[0].focus();
+            component.setAssertions([]);
+            await settle();
+            expect(shown()).toHaveLength(0);
+            expect(document.activeElement).toBe(search());
+        });
+
+        it('keeps a pending value box editable while searching for another choice', async () => {
+            await mount(false, 13, true);
+            shown()[0].click();
+            await settle();
+            const entry = container.querySelector<HTMLInputElement>(
+                '.ez-decision-flow__text-field',
+            )!;
+            expect(document.activeElement).toBe(entry);
+            filter('R13');
+            expect(shown()).toHaveLength(2);
+            expect(entry.isConnected).toBe(true);
+            expect(entry.closest('[hidden]')).toBeNull();
+            entry.focus();
+            expect(document.activeElement).toBe(entry);
+        });
+
+        it('filters names and written labels locally and advances after a single choice', async () => {
+            await mount(true);
+            const calls = vi.mocked(engine.process).mock.calls.length;
+            expect(search().getAttribute('aria-label')).toBe('Search Scope');
+            expect(search().placeholder).toBe('Search 13 choices');
+            filter('region 13');
+            expect(shown().map((button) => button.textContent)).toEqual([
+                'R13',
+            ]);
+            filter('r12');
+            expect(shown().map((button) => button.textContent)).toEqual([
+                'R12',
+            ]);
+            expect(engine.process).toHaveBeenCalledTimes(calls);
+            expect(key('Enter')).toBe(false);
+            await settle();
+            expect(component.getAssertions().map((a) => a.conceptId)).toEqual([
+                'SCOPE_12',
+            ]);
+            expect(shown()[0].dataset.categoryId).toBe('impact');
+            expect(search()).toBeNull();
+        });
+
+        it('keeps a single Tab stop among matches, preserves the query and lets the author uncheck a choice', async () => {
+            await mount(false);
+            filter('region 1');
+            expect(shown()).toHaveLength(4);
+            expect(
+                shown().filter((button) => button.tabIndex === 0),
+            ).toHaveLength(1);
+            expect(key('Tab')).toBe(true);
+            key('ArrowDown');
+            expect(document.activeElement).toBe(shown()[0]);
+            key('ArrowUp');
+            expect(document.activeElement).toBe(search());
+            key('ArrowDown');
+            key('ArrowRight');
+            expect(document.activeElement).toBe(shown()[1]);
+            shown()[1].click();
+            await settle();
+            expect(search().value).toBe('region 1');
+            expect(document.activeElement?.getAttribute('aria-checked')).toBe(
+                'true',
+            );
+            key('Escape');
+            expect(document.activeElement).toBe(search());
+            expect(shown()).toHaveLength(13);
+            expect(shown()[0].getAttribute('aria-checked')).toBe('true');
+            shown()[0].click();
+            await settle();
+            expect(component.getAssertions()).toHaveLength(0);
+        });
+
+        it('does not change the marking on a miss, and Escape restores the choices', async () => {
+            await mount(false);
+            filter('missing');
+            expect(shown()).toHaveLength(0);
+            expect(
+                container.querySelector(
+                    '.ez-decision-flow__question [role="status"]',
+                )?.textContent,
+            ).toBe('No matches');
+            key('ArrowDown');
+            expect(key('Enter')).toBe(false);
+            expect(document.activeElement).toBe(search());
+            expect(component.getAssertions()).toHaveLength(0);
+            key('Escape');
+            expect(search().value).toBe('');
+            expect(shown()).toHaveLength(13);
+        });
+
+        it('keeps selected choices available without counting them as matches', async () => {
+            await mount(false);
+            filter('r12');
+            key('Enter');
+            await settle();
+            filter('r13');
+            expect(shown().map((button) => button.textContent)).toEqual([
+                'R12',
+                'R13',
+            ]);
+            key('Enter');
+            await settle();
+            expect(component.getAssertions().map((a) => a.conceptId)).toEqual([
+                'SCOPE_12',
+                'SCOPE_13',
+            ]);
+            filter('missing');
+            key('Enter');
+            await settle();
+            expect(component.getAssertions()).toHaveLength(2);
+            shown()[0].click();
+            await settle();
+            expect(component.getAssertions().map((a) => a.conceptId)).toEqual([
+                'SCOPE_13',
+            ]);
+            expect(document.activeElement).toBe(search());
+        });
     });
 
     /** What the page's live regions hold now. */
