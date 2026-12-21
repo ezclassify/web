@@ -65,6 +65,7 @@ export class DecisionFlowForm {
         readonly whole: HTMLInputElement,
         private readonly engine: ContextSchemeEngineAdapter,
         private readonly store: EzClassifyStore,
+        private readonly readParts: () => string[],
     ) {
         this.markingId = whole.id;
         this.meta = engine.getSchemeMeta();
@@ -184,11 +185,8 @@ export class DecisionFlowForm {
     private showNative = (_show: boolean): void => {};
     private onCommit = (_state: EzClassifyState): void => {};
 
-    seed(
-        facets?: ReadonlyMap<string, Assertion[]>,
-        parts?: string[],
-    ): Promise<void> {
-        return this.read(this.fields, facets ?? new Map(), parts);
+    seed(facets?: ReadonlyMap<string, Assertion[]>): Promise<void> {
+        return this.read(this.fields, facets ?? new Map(), this.readParts());
     }
 
     /**
@@ -257,7 +255,7 @@ export class DecisionFlowForm {
     }
 
     syncNative(): Promise<void> {
-        return this.read(this.fields);
+        return this.read(this.fields, undefined, this.readParts());
     }
 
     private clearInvalid(): void {
@@ -335,6 +333,7 @@ export class DecisionFlowForm {
             const categoryIds = this.categories
                 .map(({ id }) => id)
                 .filter(covers);
+            let seed = facts;
             if (initialFacets) {
                 // Scoped native text owns its categories. Retain any other
                 // facts the existing whole can supply, plus opted-in native facets.
@@ -363,18 +362,23 @@ export class DecisionFlowForm {
                 )
                     .concat(facts)
                     .filter(({ categoryId }) => !initialFacets.has(categoryId));
-                const seed = baseline.concat(
-                    [...initialFacets.values()].flat(),
-                );
-                const restored = parts?.length
-                    ? await this.restoreInferences(seed, parts)
-                    : seed;
-                if (!current()) return;
+                seed = baseline.concat([...initialFacets.values()].flat());
+            } else if (parts?.length) {
+                seed = this.store
+                    .get(this.markingId)
+                    .assertions.filter(({ categoryId }) => !covers(categoryId))
+                    .concat(facts);
+            }
+            const restored = parts?.length
+                ? await this.restoreInferences(seed, parts)
+                : seed;
+            if (!current()) return;
+            if (initialFacets)
                 await this.store.seedAssertions(this.markingId, restored);
-            } else
+            else
                 await this.store.publishAssertions(
                     this.markingId,
-                    facts,
+                    restored.filter(({ categoryId }) => covers(categoryId)),
                     undefined,
                     { categories: categoryIds },
                 );

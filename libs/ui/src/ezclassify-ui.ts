@@ -1428,7 +1428,7 @@ export class EzClassifyUI {
         if (flow) {
             const facets = this.nativeFacetSeeds.get(id);
             this.nativeFacetSeeds.delete(id);
-            return flow.seed(facets, this.partMarkingsOf(id, undefined, true));
+            return flow.seed(facets);
         }
 
         const assertions = this.bodyEditorMark(host);
@@ -4416,6 +4416,7 @@ export class EzClassifyUI {
                         whole,
                         schemeEngineOf(resolvedWhole, whole),
                         this.store,
+                        () => this.partMarkingsOf(whole.id, undefined, true),
                     );
                 } catch (error) {
                     this.logInitFailure(el, controller, error);
@@ -4623,13 +4624,13 @@ export class EzClassifyUI {
         const crossSurface = !!fieldScheme?.hasWholeCategoryRequirements;
         if (readsParts && holdsPart(el)) componentOpts.holdsPart = true;
 
-        // A field that holds a whole marking judges it against the parts that
-        // name it: every process call carries their current markings (see
-        // ComponentOptions.resolveParts). A facet is one category of a marking,
-        // not the whole, so it never does.
-        // A facet's composer judges its draft with what the rest of its
-        // marking holds (see ComponentOptions.resolveFacetSiblings).
+        // A facet judges its draft with the rest of the marking and its
+        // parts. A value inferred from a part may be absent from the whole's
+        // text, even when the store has already settled it.
         if (facetOfId && facetCategory && storeEligible) {
+            if (readsParts && !holdsPart(el))
+                componentOpts.resolveParts = () =>
+                    this.documentPartsOf(facetOfId);
             componentOpts.resolveFacetJudgment = () =>
                 this.store.get(facetOfId);
             componentOpts.resolveFacetSiblings = () =>
