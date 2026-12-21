@@ -548,10 +548,8 @@ export class DecisionFlow extends ComponentBase {
     /** Parts can change the choices without changing the whole's stated facts. */
     override refreshParts(): void {
         super.refreshParts();
-        if (this.catalog && this.catalog.useContext(this.optionsKey())) {
-            this.offeredCategories = null;
+        if (this.catalog && this.catalog.useContext(this.optionsKey()))
             this.requestOptions();
-        }
     }
 
     private optionsKey(): string {
@@ -855,8 +853,9 @@ export class DecisionFlow extends ComponentBase {
         }
         ++this.optionsSequence;
         ++this.pickSequence;
-        const contextKey = this.optionsKey();
-        if (this.catalog.useContext(contextKey)) this.offeredCategories = null;
+        // Forget choices for the prior document immediately. Keep its step
+        // dots until the engine answers so focus survives a part settling.
+        this.catalog.useContext(this.optionsKey());
         this.catalog.invalidateLive();
         // A pending value-taking choice in a single-choice step gives way when
         // the marking states another choice there.
