@@ -1,4 +1,5 @@
 import type { Assertion, ContextSchemeEngineAdapter } from '@ezclassify/types';
+import { assertionFactKey, assertionSetsEqual } from './assertion-identity';
 import { isMarkingComposing } from './store/base-ezclassify-store';
 import {
     assertWritesScopes,
@@ -183,8 +184,76 @@ export class DecisionFlowForm {
     private showNative = (_show: boolean): void => {};
     private onCommit = (_state: EzClassifyState): void => {};
 
-    seed(facets?: ReadonlyMap<string, Assertion[]>): Promise<void> {
-        return this.read(this.fields, facets ?? new Map());
+    seed(
+        facets?: ReadonlyMap<string, Assertion[]>,
+        parts?: string[],
+    ): Promise<void> {
+        return this.read(this.fields, facets ?? new Map(), parts);
+    }
+
+    /**
+     * Saved text has no provenance. An automatic value in another scope can
+     * read back as stated and then outlive the part that supplied it. Restore
+     * its origin only if the engine offers no choices and derives exactly the
+     * saved values without that input. Keep the text's facts on any doubt.
+     */
+    private async restoreInferences(
+        seed: Assertion[],
+        parts: string[],
+    ): Promise<Assertion[]> {
+        if (!parts.length || !this.meta.defaultScope) return seed;
+        const main = writesCategoryOf(
+            [this.meta.defaultScope],
+            this.categories,
+            this.meta,
+        );
+        const candidates = [
+            ...new Set(
+                seed
+                    .filter((a) => a.source === 'parse' && !main(a.categoryId))
+                    .map((a) => a.categoryId),
+            ),
+        ];
+        if (!candidates.length) return seed;
+        const document = { parts };
+        try {
+            const answer = await this.engine.process(seed, {
+                document,
+                suggestFor: candidates,
+            });
+            const hidden = new Set(
+                candidates.filter(
+                    (id) =>
+                        answer.suggestionsFor?.[id]?.suggestions.length === 0,
+                ),
+            );
+            if (!hidden.size || this.disposed) return seed;
+            const rest = seed.filter((a) => !hidden.has(a.categoryId));
+            const proof = await this.engine.process(rest, {
+                document,
+                suggestFor: [...hidden],
+            });
+            const saved = seed.filter((a) => hidden.has(a.categoryId));
+            const derived = proof.assertions.filter((a) =>
+                hidden.has(a.categoryId),
+            );
+            if (
+                saved.some((a) => a.source !== 'parse') ||
+                derived.some((a) => a.source !== 'infer') ||
+                [...hidden].some(
+                    (id) =>
+                        proof.suggestionsFor?.[id]?.suggestions.length !== 0,
+                ) ||
+                !assertionSetsEqual(derived, saved)
+            )
+                return seed;
+            const restored = new Map(
+                derived.map((a) => [assertionFactKey(a), a]),
+            );
+            return seed.map((a) => restored.get(assertionFactKey(a)) ?? a);
+        } catch {
+            return seed;
+        }
     }
 
     syncNative(): Promise<void> {
@@ -217,6 +286,7 @@ export class DecisionFlowForm {
     private async read(
         changed: typeof this.fields,
         initialFacets?: ReadonlyMap<string, Assertion[]>,
+        parts?: string[],
     ): Promise<void> {
         if (this.disposed) return;
         for (const { native } of changed) this.dirty.add(native);
@@ -293,10 +363,14 @@ export class DecisionFlowForm {
                 )
                     .concat(facts)
                     .filter(({ categoryId }) => !initialFacets.has(categoryId));
-                await this.store.seedAssertions(
-                    this.markingId,
-                    baseline.concat([...initialFacets.values()].flat()),
+                const seed = baseline.concat(
+                    [...initialFacets.values()].flat(),
                 );
+                const restored = parts?.length
+                    ? await this.restoreInferences(seed, parts)
+                    : seed;
+                if (!current()) return;
+                await this.store.seedAssertions(this.markingId, restored);
             } else
                 await this.store.publishAssertions(
                     this.markingId,

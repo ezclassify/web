@@ -1540,9 +1540,12 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                 (result) =>
                     result.suggestions.filter((row) => row.kind === 'concept'),
             );
-        const alone = part
-            ? categories.map((c) => c.id)
-            : categories.filter((c) => c.single).map((c) => c.id);
+        // With no stated choices a replacement and an addition are the same
+        // question. One process call covers every category with its parts.
+        const alone =
+            part || live.length === 0
+                ? categories.map((c) => c.id)
+                : categories.filter((c) => c.single).map((c) => c.id);
         const settled = await Promise.resolve(
             this.callProcess('', {
                 ...options,

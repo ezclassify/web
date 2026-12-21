@@ -41,6 +41,7 @@ import type { MarkingPlacement } from '../scheme-parts';
  */
 
 import { acceptedValue, judgedAsHeld, keepsSource } from '../loaded-value';
+import { validApartFromCoverage } from '../coverage-findings';
 import { defaultSurfaceOf, resolveOutput } from '../format-resolver';
 import { placementUnderScheme } from '../scheme-parts';
 import {
@@ -52,6 +53,7 @@ import type { Assertion, ConceptSuggestion, Warning } from '@ezclassify/types';
 import {
     assertionFactKey,
     assertionOriginKey,
+    assertionSetsEqual,
     takenFromWhole,
     withoutTakenFromWhole,
 } from '../assertion-identity';
@@ -175,22 +177,6 @@ function aggregateDigest(aggregate: EzClassifyAggregate): string {
 
 function isEmptyState(state: EzClassifyState): boolean {
     return state.rendered === '' && state.assertions.length === 0;
-}
-
-/**
- * Compare assertion sets by their authored semantic fields. Ordering is not
- * significant, and engine-added provenance does not make a committed marking a
- * correction. A changed category, concept, or captured value does.
- */
-function assertionSetsEqual(left: Assertion[], right: Assertion[]): boolean {
-    if (left.length !== right.length) return false;
-    const signatures = (assertions: Assertion[]): string[] =>
-        assertions.map(assertionFactKey).sort();
-    const leftSignatures = signatures(left);
-    const rightSignatures = signatures(right);
-    return leftSignatures.every(
-        (signature, index) => signature === rightSignatures[index],
-    );
 }
 
 /**
@@ -2579,7 +2565,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const wholeReading = (value: EzClassifyState) =>
             JSON.stringify([
                 value.rendered,
-                value.valid,
+                validApartFromCoverage(value),
                 value.recognition?.status,
                 value.assertions,
             ]);
@@ -2912,7 +2898,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (!state || (!state.rendered && !state.assertions.length))
             return undefined;
         const canonical =
-            state.valid &&
+            validApartFromCoverage(state) &&
             (!state.recognition || state.recognition.status === 'complete');
         return {
             role: 'part',

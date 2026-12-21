@@ -12,6 +12,25 @@ export function assertionFactKey(
 }
 
 /**
+ * Compare assertion sets by their authored semantic fields. Ordering is not
+ * significant, and engine-added provenance does not make a committed marking a
+ * correction. A changed category, concept, or captured value does.
+ */
+export function assertionSetsEqual(
+    left: Assertion[],
+    right: Assertion[],
+): boolean {
+    if (left.length !== right.length) return false;
+    const signatures = (assertions: Assertion[]): string[] =>
+        assertions.map(assertionFactKey).sort();
+    const leftSignatures = signatures(left);
+    const rightSignatures = signatures(right);
+    return leftSignatures.every(
+        (signature, index) => signature === rightSignatures[index],
+    );
+}
+
+/**
  * Whether the engine took this value from the whole a part is read against.
  *
  * A scheme can let a part write one word for a list it shares with its whole (a

@@ -514,7 +514,7 @@ coverage finding from exactly one place:
 
 ### A whole is processed with its parts
 
-The engine takes the part markings a whole has to cover as `parts` on
+The engine takes the part markings a whole has to cover as `document.parts` on
 `process`. When they are present it judges the whole against them and every
 fix it proposes, so a raise never lands below what a part needs.
 
@@ -522,22 +522,23 @@ fix it proposes, so a raise never lands below what a part needs.
   the current markings of the same contributors the store rolls up for that
   whole (every registered part of it), at call time:
   the store's committed value for a part the store holds, the field's
-  rendering for any other. Blank parts are left out; none at all means no
-  `parts` key.
+  rendering for any other. A form with part fields sends `[]` while they
+  are all blank. A standalone whole omits `document.parts`.
 - `ComponentBase.callProcess`, MarkedInput's reads of its own mark and its
   inline editor add them to every `process` call, so the rule errors and the
   fix paths under the field already account for the parts.
-- The runtime subscribes the field to the whole's rollup and calls its
-  `refreshParts()` when a part commits, and once when it mounts. The field
-  reads its value again and shows what that finds; the value itself is not
-  rewritten or republished. An empty whole is judged as soon as a part is
-  marked, so it is offered the level the parts need.
+- The store reads the whole again when its settled part markings change.
+  A scheme can infer different facts even when the whole's text stays the
+  same. A field also refreshes its choices on `refreshParts()`.
 - Such a field reports `coversParts: true`, which is how the rollup knows to
   leave coverage to it.
 - MarkedTextArea never sends a whole's parts. Its marks are parts, and
   judging each paragraph against the others would be wrong.
-- A facet is one category of a marking, not the whole, and never receives
-  parts.
+- The store asks for a whole's active facet choices in the same `process`
+  call with `suggestFor`. A facet mounted later gets its options from a
+  read with the whole's facts across scopes and the same parts.
+- A picker displays inferred values as read-only when the engine offers
+  no choice for them. It leaves stated values available for correction.
 
 ### A part reads whatever state its whole is in
 
@@ -558,7 +559,8 @@ It only means the part cannot be compared with the whole.
   listeners and the whole field reads again.
 - Each part subscribes to its whole. When the whole's value or validity
   changes, the field judges its value again without rewriting or republishing
-  it. `resolveMarkingPlacement` supplies the current whole's text, preferring
+  it. Coverage findings alone leave the facts available to parts unchanged.
+  `resolveMarkingPlacement` supplies the current whole's text, preferring
   a newer store commit while the host catches up. When the whole spans
   scopes, the field also sends the matching valid assertions so facts outside
   the rendered scope reach the engine.

@@ -1789,6 +1789,12 @@ export class DecisionFlow extends ComponentBase {
      * move between them, and Enter, Space or a press jumps to the step.
      */
     private renderProgress(): void {
+        // A part can settle while the pointer is down and briefly leave the
+        // flow with no steps. Keep the pressed dot through its click.
+        if (this.pressTarget && this.dotsEl.contains(this.pressTarget)) {
+            this.renderAfterPress = true;
+            return;
+        }
         const steps = this.steps;
         if (this.dotFocus < 0 || this.dotFocus >= steps.length)
             this.dotFocus = this.currentStep;
@@ -1848,7 +1854,10 @@ export class DecisionFlow extends ComponentBase {
         // The handlers read the dot's place when they run: a kept dot moves
         // as steps come and go.
         const index = () => Number(dot.dataset.index);
-        dot.addEventListener('click', () => this.pressDot(index()));
+        dot.addEventListener('click', () => {
+            const at = this.steps.indexOf(step);
+            if (at !== -1) this.pressDot(at);
+        });
         dot.addEventListener('pointerenter', (event) => {
             if (event.pointerType !== 'touch') this.setPreview(index());
         });

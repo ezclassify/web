@@ -211,7 +211,7 @@ import {
 } from './store/base-ezclassify-store';
 import { clearWholeReadGate, setWholeReadGate } from './whole-read-gate';
 import { createEzClassifyFacetBinding } from './facet-binding';
-import { comparesWithParts } from './coverage-findings';
+import { validApartFromCoverage } from './coverage-findings';
 import { t } from './i18n';
 import { MarkingUndo, valueSignature } from './components/marking-undo';
 import {
@@ -1428,7 +1428,7 @@ export class EzClassifyUI {
         if (flow) {
             const facets = this.nativeFacetSeeds.get(id);
             this.nativeFacetSeeds.delete(id);
-            return flow.seed(facets);
+            return flow.seed(facets, this.partMarkingsOf(id, undefined, true));
         }
 
         const assertions = this.bodyEditorMark(host);
@@ -2448,10 +2448,7 @@ export class EzClassifyUI {
             (state.recognition && state.recognition.status !== 'complete')
         )
             return;
-        return (
-            state.valid ||
-            (state.errors.length > 0 && state.errors.every(comparesWithParts))
-        );
+        return validApartFromCoverage(state);
     }
 
     /** @internal Facts a rendered banner alone cannot convey to its parts. */
@@ -2463,7 +2460,7 @@ export class EzClassifyUI {
             return;
         const state = this.store.get(el.id);
         if (
-            !state.valid ||
+            !validApartFromCoverage(state) ||
             state.rendered.trim() !== rendered ||
             (state.recognition && state.recognition.status !== 'complete') ||
             !state.assertions.length ||
@@ -2503,20 +2500,9 @@ export class EzClassifyUI {
     }
 
     /**
-     * The current markings of the parts that name `wholeId`: the same
-     * contributors the rollup compares with that whole. A part the store holds
-     * is read from its committed state, the value the store rolls up, unless
-     * its field holds an uncommitted draft; a part the store has not committed
-     * yet is left out until it has, and the rollup notification that follows
-     * reads the whole again. Any other part is read the way the rollup reads it
-     * (see rollup.elementRendered). Blank markings (a part not marked yet) are
-     * left out.
-     */
-    /**
-     * The markings of a whole's parts, blank ones included, or `undefined` when
-     * no field names the whole as its part. A whole with part fields is a
-     * document even before any part is marked (see
-     * `ComponentOptions.resolveParts`).
+     * The markings of a whole's nonempty parts, or `undefined` when no field
+     * names the whole as its part. A whole with part fields is a document even
+     * before any part is marked (see `ComponentOptions.resolveParts`).
      *
      * @param wholeId - The whole's marking id
      */
@@ -2528,9 +2514,14 @@ export class EzClassifyUI {
         return this.partMarkingsOf(wholeId);
     }
 
+    /**
+     * During seeding all hosts start together, so read the marks they were
+     * served with. After that the store supplies the committed values.
+     */
     private partMarkingsOf(
         wholeId: string,
         include: (el: HTMLElement) => boolean = () => true,
+        seeding = false,
     ): string[] {
         const contributors = rollup
             .partitionContributorsByParent(this)
@@ -2539,6 +2530,7 @@ export class EzClassifyUI {
             .filter(include)
             .map((el) => {
                 if (
+                    !seeding &&
                     el.id &&
                     this.validMarkingIds.has(el.id) &&
                     !this.holdsDraft(el)

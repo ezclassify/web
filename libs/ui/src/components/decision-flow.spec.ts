@@ -3461,6 +3461,34 @@ describe('DecisionFlow: compact layout', () => {
         }
     });
 
+    it('keeps the first step under a press while a part settles', async () => {
+        let parts: string[] = [];
+        await flow.init(container, toCtx(createMockEngine()), {
+            resolveParts: () => parts,
+        });
+        await settle();
+        const pressed = dots()[0];
+        pressed.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+        pressed.focus();
+        parts = ['A'];
+        flow.refreshParts();
+        flow.applyStoreState({
+            rendered: '',
+            renders: {},
+            assertions: [],
+            valid: true,
+            errors: [],
+        });
+        expect(pressed.isConnected).toBe(true);
+        pressed.dispatchEvent(new Event('pointerup', { bubbles: true }));
+        pressed.click();
+        await settle();
+        expect(step().hidden).toBe(false);
+        expect(
+            step().querySelector('.ez-decision-flow__option'),
+        ).not.toBeNull();
+    });
+
     it("opens on a pressed dot's step at its click, not on the press's focus, and keeps the dot through a judgment", async () => {
         await flow.init(container, toCtx(createMockEngine()));
         await settle();

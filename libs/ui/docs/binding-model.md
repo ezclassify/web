@@ -918,9 +918,16 @@ kept. A runtime torn down over hosts that stay on the page, as under StrictMode
 or a remount, releases nothing: the next runtime seeds the same hosts under the
 same edits.
 
-A seed costs one engine call. Edits to default-scope categories over a rendered
-baseline that has not been read yet cost one more, once: the reading is kept for
-the next change.
+A marking host sends one initial read. A document reads again once its
+parts settle if their markings have changed. A combined flow reopening
+saved text can also check whether the scheme supplies values printed in
+another scope. The flow restores their inferred origin only when the engine
+offers no choices and independently derives the exact saved values from
+the rest of the document. A mismatched value stays editable.
+
+An edit to a default-scope category over a rendered baseline costs one
+additional read if the baseline has yet to be read. The store keeps that
+reading for the next change.
 
 ### 5.1 Lifecycle: `ezclassify:ready`
 

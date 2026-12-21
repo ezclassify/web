@@ -123,6 +123,7 @@ interface ProcessOpts {
     outputs?: string[];
     scope?: string;
     document?: { parts?: string[] };
+    suggestFor?: string[];
     evaluateConditions?: string[];
     role?: string;
 }
@@ -293,6 +294,14 @@ function judge(
             ? fixes
             : [],
         notices: [],
+        ...(opts?.suggestFor && {
+            suggestionsFor: Object.fromEntries(
+                opts.suggestFor.map((id) => [
+                    id,
+                    { suggestions: [], warnings: [] },
+                ]),
+            ),
+        }),
         renders: Object.fromEntries(
             (opts?.outputs ?? []).map((output) => [
                 output,

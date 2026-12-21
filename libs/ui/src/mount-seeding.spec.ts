@@ -6,6 +6,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { EzClassifyUI } from './ezclassify-ui';
+import type { MarkingPlacement } from './scheme-parts';
 import { VanillaEzClassifyStore } from './store/ezclassify-store';
 import { loadMultiScopeRegression } from '../test-fixtures/load-multi-scope-regression';
 import { asContext } from '../test-fixtures/as-context';
@@ -34,14 +35,14 @@ afterEach(() => {
 /** A store that counts the seeds it is sent, and the reads it sends. */
 async function countingStore() {
     const engine = await loadMultiScopeRegression();
-    let reads = 0;
+    const reads: MarkingPlacement[] = [];
     const counted = new Proxy(engine, {
         get(target, key, receiver) {
             const value = Reflect.get(target, key, receiver);
             if (typeof value !== 'function') return value;
             if (key === 'process')
                 return (...args: unknown[]) => {
-                    reads++;
+                    reads.push((args[1] as MarkingPlacement) ?? {});
                     return Reflect.apply(value, target, args);
                 };
             return value.bind(target);
@@ -65,7 +66,7 @@ async function countingStore() {
         count(id);
         return seedAssertions(id, assertions);
     };
-    return { engine, store, seeds, reads: () => reads };
+    return { engine, store, seeds, reads };
 }
 
 const ready = (root: HTMLElement) =>
@@ -118,11 +119,19 @@ describe('seeding marking hosts on mount', () => {
             ...entries,
         ]);
         expect([...seeds.values()].every((n) => n === 1)).toBe(true);
-        // One read per host, and one more for each part of `document` against
-        // the whole's committed value: the parts' first reads went out with
-        // the whole's. No field publishes on mount.
+        // Hosts start together. Parts read again with the committed whole,
+        // then the document reads once with all its settled parts. Finding
+        // a coverage error leaves the facts the parts read unchanged.
         const parts = hosts.filter((id) => id !== 'document' && id !== 'cover');
-        expect(reads()).toBe(hosts.length + parts.length);
+        expect(reads.filter((r) => r.role === 'part')).toHaveLength(
+            2 * parts.length,
+        );
+        expect(
+            reads.flatMap((r) =>
+                r.document?.parts ? [r.document.parts.length] : [],
+            ),
+        ).toEqual([0, parts.length]);
+        expect(reads).toHaveLength(hosts.length + parts.length + 1);
     });
 
     it('seeds a host mounted after the initial sweep once, the same way', async () => {
