@@ -41,12 +41,6 @@
     margin-bottom: 0.25rem;
 }
 
-.ez-access-handbook__overview-desc {
-    font-size: calc(1em * 0.8125);
-    color: var(--ez-color-text, var(--_ez-default-color-text, #333));
-    white-space: pre-line;
-}
-
 /* ── Search ──────────────────────────────────────────────── */
 .ez-access-handbook__search {
     padding: 0.5rem 0.75rem;
@@ -78,17 +72,7 @@
     flex-direction: column;
 }
 
-/* ── Rule group (always / conditional) ───────────────────── */
-.ez-access-handbook__group {
-    border-bottom: 1px solid
-        var(--ez-color-border, var(--_ez-default-color-border, #d1d5db));
-}
-
-.ez-access-handbook__group:last-child {
-    border-bottom: none;
-}
-
-.ez-access-handbook__group--hidden {
+.ez-access-handbook__body[hidden] {
     display: none;
 }
 
@@ -147,6 +131,7 @@
 
 /* ── Rule entry ──────────────────────────────────────────── */
 .ez-access-handbook__entry {
+    overflow-wrap: anywhere;
     padding: 0.5rem 0.75rem 0.5rem 1.75rem;
     border-bottom: 1px solid
         var(--ez-color-border, var(--_ez-default-color-border, #d1d5db));
@@ -154,12 +139,6 @@
 
 .ez-access-handbook__entry:last-child {
     border-bottom: none;
-}
-
-.ez-access-handbook__entry:focus-visible {
-    outline: 2px solid
-        var(--ez-color-primary, var(--_ez-default-color-primary, #3b82f6));
-    outline-offset: -2px;
 }
 
 .ez-access-handbook__entry--hidden {
@@ -172,44 +151,9 @@
     margin-bottom: 0.1875rem;
 }
 
-.ez-access-handbook__section-label {
-    font-weight: 600;
-    font-size: calc(1em * 0.6875);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--ez-color-muted, #555);
-    margin-top: 0.375rem;
-    margin-bottom: 0.125rem;
-}
-
 .ez-access-handbook__section-text {
     font-size: calc(1em * 0.8125);
     color: var(--ez-color-text, var(--_ez-default-color-text, #333));
-}
-
-/* User attribute chips */
-.ez-access-handbook__attributes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    margin-top: 0.25rem;
-}
-
-.ez-access-handbook__attribute {
-    font-size: calc(1em * 0.6875);
-    padding: 0.0625rem 0.375rem;
-    border-radius: 0.1875rem;
-    background: var(--ez-color-surface, #f5f5f5);
-    color: var(--ez-color-muted, #555);
-    border: 1px solid
-        var(--ez-color-border, var(--_ez-default-color-border, #d1d5db));
-    font-family: monospace;
-}
-
-@media (forced-colors: active) {
-    .ez-access-handbook__attribute {
-        border: 1px solid;
-    }
 }
 
 /* ── Empty states ────────────────────────────────────────── */

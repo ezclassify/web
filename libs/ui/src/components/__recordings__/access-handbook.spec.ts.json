@@ -42,7 +42,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "d38098e113427f1e8ebbca83e92ffe6a48169fe8addf95af439a29a96721fe04",
+                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -80,7 +80,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "d38098e113427f1e8ebbca83e92ffe6a48169fe8addf95af439a29a96721fe04",
+                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -97,29 +97,28 @@
                         },
                         "attributesNeeded": ["clearance"],
                         "dependsOn": [],
+                        "description": "Your clearance must cover the protection level of this file.",
                         "name": "Protection clearance",
                         "overrides": [],
-                        "requirementText": "clearance >= data.level",
                         "rule": {
                             "artifact": {
                                 "id": "cedar-valley-protection-access",
                                 "kind": "access",
                                 "version": "1.0.0"
                             },
-                            "ruleDigest": "sha256:695046be33d972bc212bb29fe1295cfa937710c86e750c912a8c0a1b35b913f0",
+                            "ruleDigest": "sha256:fbee98c8e10ea3ed8050d220059274e1fdc0624020db74a94f73a1bd6f2eba4f",
                             "ruleId": "protection-clearance"
                         },
                         "scheme": {
                             "id": "cedar-valley-protection",
                             "kind": "scheme",
                             "version": "1.0.0"
-                        },
-                        "whenText": "data.level min rank 1"
+                        }
                     }
                 ]
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "d38098e113427f1e8ebbca83e92ffe6a48169fe8addf95af439a29a96721fe04",
+                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -188,7 +187,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "d38098e113427f1e8ebbca83e92ffe6a48169fe8addf95af439a29a96721fe04",
+                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -292,7 +291,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "d38098e113427f1e8ebbca83e92ffe6a48169fe8addf95af439a29a96721fe04",
+                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -309,7 +308,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "d38098e113427f1e8ebbca83e92ffe6a48169fe8addf95af439a29a96721fe04",
+                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -432,7 +431,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "d38098e113427f1e8ebbca83e92ffe6a48169fe8addf95af439a29a96721fe04",
+                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -466,7 +465,7 @@
         "8cb9ebecb82314273ded7ee0c96d5c45ae7a6a841594e7a185f2c03d216dbccc": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "d38098e113427f1e8ebbca83e92ffe6a48169fe8addf95af439a29a96721fe04",
+                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -475,7 +474,7 @@
         "90ee1759b34bb7be96576d6a6fd7fd0bafb270fcbb4110706d5d842e2a7205ae": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "d38098e113427f1e8ebbca83e92ffe6a48169fe8addf95af439a29a96721fe04",
+                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

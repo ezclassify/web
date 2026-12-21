@@ -35,7 +35,7 @@ function makeRule(
             ruleId: 'r1',
         },
         name: 'Rule One',
-        requirementText: 'User must have clearance.',
+        description: 'Readers need clearance.',
         attributesNeeded: ['clearance'],
         dependsOn: [],
         overrides: [],
@@ -106,13 +106,6 @@ function makeAccessEngine(rules: AccessRuleDescription[]): AccessEngineAdapter {
         schemeId: 'test',
         describeAllAccessRules: vi.fn(() => rules),
         describeAccessMarking: vi.fn(() => undefined),
-        describeApplicableRules: vi.fn(() => ({
-            rules: [],
-            combinedRequirementText: '',
-            combinedAttributesNeeded: [],
-            lines: [],
-        })),
-        check: vi.fn(() => ({ granted: true, rules: [] })),
     } as unknown as AccessEngineAdapter;
 }
 
@@ -257,37 +250,61 @@ describe('AccessHandbook', () => {
         });
     });
 
-    it('renders group headers for always and conditional rules', async () => {
-        const rules = [
-            makeRule({
-                name: 'Always rule',
-                whenText: undefined,
-            }),
-            makeRule({
-                name: 'Conditional rule',
-                rule: {
-                    artifact: {
-                        id: 'access-test',
-                        kind: 'access',
-                        version: '1.0.0',
+    it('shows rule names in policy order and searches reader descriptions when supplied', async () => {
+        await component.init(
+            container,
+            await makeContext([
+                makeRule({ name: 'Level' }),
+                makeRule({
+                    rule: {
+                        ...makeRule().rule,
+                        ruleId: 'r2',
+                        ruleDigest: 'sha256:r2',
                     },
-                    ruleDigest: 'sha256:r2',
-                    ruleId: 'r2',
-                },
-                whenText: 'When TOP SECRET',
-            }),
-        ];
-        const ctx = await makeContext(rules);
-        await component.init(container, ctx);
+                    name: 'Team membership',
+                    description: undefined,
+                    attributesNeeded: ['user.teams'],
+                }),
+            ]),
+            { expandAll: true },
+        );
         await demoRuntimeSettled();
 
-        const headers = container.querySelectorAll<HTMLButtonElement>(
-            '.ez-access-handbook__group-header',
+        const entries = Array.from(
+            container.querySelectorAll('[role="article"]'),
         );
-        expect(headers.length).toBe(2);
+        expect(
+            entries.map((entry) => entry.getAttribute('aria-label')),
+        ).toEqual(['Level', 'Team membership']);
+        expect(
+            entries[0].querySelector('.ez-access-handbook__section-text')
+                ?.textContent,
+        ).toBe('Readers need clearance.');
+        expect(entries[1].textContent).toBe('Team membership');
+        const search = container.querySelector('input')!;
+        search.value = 'NEED CLEARANCE';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        expect(
+            entries[0].classList.contains('ez-access-handbook__entry--hidden'),
+        ).toBe(false);
+        expect(
+            entries[1].classList.contains('ez-access-handbook__entry--hidden'),
+        ).toBe(true);
+        search.value = 'user.teams';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        expect(
+            container.querySelector<HTMLElement>('.ez-access-handbook__body')!
+                .hidden,
+        ).toBe(true);
+        search.value = '';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        expect(
+            container.querySelector<HTMLElement>('.ez-access-handbook__body')!
+                .hidden,
+        ).toBe(false);
     });
 
-    it('filters colliding rule IDs by qualified artifact identity', async () => {
+    it('filters rules with colliding IDs independently', async () => {
         const baseRule = makeRule({ name: 'Base access rule' });
         const layerRule = makeRule({
             access: {

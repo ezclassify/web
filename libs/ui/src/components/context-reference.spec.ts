@@ -119,11 +119,11 @@ function remoteCtx(opts: {
                             },
                         },
                         name: 'Remote Rule',
+                        description: 'Applies when both findings are present.',
                         outcomeText: 'apply X',
-                        isComputed: false,
+                        isComputed: true,
                         matcherLabels: [],
                         dependsOn: [],
-
                         overrides: [],
                     },
                 ],
@@ -141,7 +141,7 @@ function remoteCtx(opts: {
         access: { kind: 'access', id: 'a-remote', version: '1.0.0' },
         scheme: { kind: 'scheme', id: 'test-async', version: '1.0' },
         name: 'Remote Access Rule',
-        requirementText: 'Requires clearance',
+        description: 'Requires clearance',
         attributesNeeded: ['clearance'],
         dependsOn: [],
         overrides: [],
@@ -341,6 +341,13 @@ describe('ContextReference', () => {
                 '#ez-context-ref-panel-guidebook',
             );
             expect(guidePanel?.textContent).toContain('Remote Rule');
+            expect(guidePanel?.textContent).toContain(
+                'Applies when both findings are present.',
+            );
+            expect(
+                guidePanel?.querySelector('.ez-guidebook__computed-badge')
+                    ?.textContent,
+            ).toBe('auto');
         });
     });
 

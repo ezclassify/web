@@ -16,11 +16,9 @@ it('searches a large policy without recomputing every rule reference', async () 
             },
         },
         name: `Rule ${index}`,
-        requirementText: 'Requirement',
         attributesNeeded: [],
         dependsOn: [],
         overrides: [],
-        lines: [],
     }));
     const scheme = {
         getScheme: () => ({
