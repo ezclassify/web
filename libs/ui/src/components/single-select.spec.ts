@@ -429,6 +429,12 @@ describe('SingleSelect', () => {
             container.querySelector<HTMLSelectElement>('.select-dropdown')!;
         expect(select.options).toHaveLength(1);
         expect(select.selectedOptions[0].textContent).toBe('L1 (inferred)');
+        expect(select.disabled).toBe(true);
+        expect(
+            container
+                .querySelector('.ez-clear-button')
+                ?.getAttribute('aria-disabled'),
+        ).toBe('true');
         component.applyAllowableOptions([
             {
                 kind: 'concept',
@@ -437,6 +443,7 @@ describe('SingleSelect', () => {
             } as ConceptSuggestion,
         ]);
         expect(select.options[1].value).toBe('level-1');
+        expect(select.disabled).toBe(false);
         component.destroy();
     });
 

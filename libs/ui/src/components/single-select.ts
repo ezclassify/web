@@ -110,6 +110,7 @@ export class SingleSelect extends ComponentBase {
     private isDropdownMode = true;
     /** The native <select> element used in dropdown mode. */
     private dropdownEl: HTMLSelectElement | null = null;
+    private disabledByInference = false;
     private releaseNativeDropdown: (() => void) | null = null;
     private dropdownPlaceholder = '';
     private nativeDefaultValue = '';
@@ -158,6 +159,12 @@ export class SingleSelect extends ComponentBase {
     private _labelIdPrefix = Math.random().toString(36).slice(2, 8);
 
     protected override hasClearValue(): boolean {
+        if (
+            this.primaryCategory &&
+            this.inferredConceptId() &&
+            !this.selectedConceptId()
+        )
+            return false;
         return super.hasClearValue() || this.pendingText !== null;
     }
 
@@ -385,6 +392,7 @@ export class SingleSelect extends ComponentBase {
             this.releaseNativeDropdown = () => {
                 select.removeEventListener('change', onChange);
                 form?.removeEventListener('reset', onReset);
+                if (this.disabledByInference) select.disabled = false;
                 if (!hadClass) select.classList.remove(styleClass);
                 if (!hadClassAttribute && !select.className)
                     select.removeAttribute('class');
@@ -666,6 +674,19 @@ export class SingleSelect extends ComponentBase {
         // An inferred value uses the placeholder so choosing its real native
         // option is an observable change and can state it explicitly.
         this.dropdownEl.value = explicit ?? '';
+        // Leave a host's own disabled state in place when choices return.
+        const fixed = !!inferred && visible.length === 0;
+        this.dropdownEl.parentElement?.classList.toggle(
+            'select-dropdown-field--derived',
+            fixed,
+        );
+        if (fixed && !this.dropdownEl.disabled) {
+            this.disabledByInference = true;
+            this.dropdownEl.disabled = true;
+        } else if (!fixed && this.disabledByInference) {
+            this.dropdownEl.disabled = false;
+            this.disabledByInference = false;
+        }
 
         const entry =
             visible.find((concept) => concept.conceptId === explicit) ??

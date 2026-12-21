@@ -74,7 +74,12 @@ describe('A document-derived value in another scope', () => {
             const picker = form.querySelector('select')!;
             expect(picker.options[0].textContent).toContain('ALICE');
             expect(picker.options).toHaveLength(1);
+            expect(picker.disabled).toBe(true);
         });
+        const native = form.querySelector('select')!;
+        ui?.destroy();
+        ui = undefined;
+        expect(native.disabled).toBe(false);
     });
 
     it('restores the saved signer on reset and keeps typed text explicit', async () => {
