@@ -117,7 +117,18 @@ describe('engine requests under any answer order', () => {
         expect(shuffled.values).toEqual(inOrder.values);
         expect(shuffled.rollup).toBe(inOrder.rollup);
         expect(inOrder.rollup).not.toBe('');
-        // The body keeps its part marks.
+        // The body keeps its prose. A document read receives marks alone.
+        const parts = inOrder.requests
+            .filter((request) => request.startsWith('process '))
+            .flatMap(
+                (request) =>
+                    JSON.parse(request.slice('process '.length))[1]?.document
+                        ?.parts ?? [],
+            );
+        expect(parts).toContain('DC');
+        expect(
+            parts.some((mark: string) => /First\.|Second\.|Title/.test(mark)),
+        ).toBe(false);
         expect(inOrder.values).toContain('body=(DC) First.\n(ST) Second.');
     }, 30_000);
 

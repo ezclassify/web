@@ -2537,14 +2537,24 @@ export class EzClassifyUI {
             .get(wholeId);
         return (contributors ?? [])
             .filter(include)
-            .map((el) =>
-                (el.id &&
-                this.validMarkingIds.has(el.id) &&
-                !this.holdsDraft(el)
-                    ? this.store.get(el.id).rendered
-                    : rollup.elementRendered(this, el)
-                ).trim(),
-            )
+            .map((el) => {
+                if (
+                    el.id &&
+                    this.validMarkingIds.has(el.id) &&
+                    !this.holdsDraft(el)
+                )
+                    return this.store.get(el.id).rendered.trim();
+                // A body editor's native value is prose. Its marks come from
+                // the mounted input or the textarea's individual entries,
+                // even while the editor is mounting or being torn down.
+                const controller = el.getAttribute(
+                    'data-ezclassify-controller',
+                );
+                if (controller === 'marked-textarea') return '';
+                if (controller === 'marked-input')
+                    return this.mounted.get(el)?.getRendered().trim() ?? '';
+                return rollup.elementRendered(this, el).trim();
+            })
             .filter(Boolean);
     }
 
