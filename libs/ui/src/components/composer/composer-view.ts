@@ -248,6 +248,14 @@ export function middleEllipsis(
     return `${head} \u2026`;
 }
 
+const CATEGORY_SHORTCUTS = 'Alt+ArrowUp Alt+ArrowDown';
+
+function rowCategory(row?: ComposerRow): string | undefined {
+    if (row?.kind === 'concept') return row.suggestion.categoryId;
+    if (row?.kind === 'browse') return row.categoryId;
+    return undefined;
+}
+
 /** See the module comment. */
 export class ComposerView {
     readonly announcer: HTMLDivElement;
@@ -310,6 +318,7 @@ export class ComposerView {
     private pressInSurface = false;
     private blurTimer: ReturnType<typeof setTimeout> | null = null;
     private lastQuery = '';
+    private lastScope: string | null = null;
     private pointerRowAnchor: { id: string; offset: number } | null = null;
     private destroyed = false;
     private chromeSuspended = false;
@@ -973,6 +982,7 @@ export class ComposerView {
                 if (
                     open &&
                     this.sheet &&
+                    !this.controller.snapshot().scope &&
                     this.surface.contains(document.activeElement) &&
                     (!this.opts.parkOnCleanSheetEscape ||
                         this.controller.isDirty())
@@ -1039,10 +1049,10 @@ export class ComposerView {
 
     /**
      * The sheet's Cancel: the whole Escape ladder in one tap. Close, revert the
-     * draft (the second Escape), then hand off to the field the way an Escape
-     * with nothing left to do does, so an editor the field opened for this edit
-     * is taken down with whatever it inserted. Closing first means the blur
-     * that follows commits an already clean draft.
+     * draft, then hand off to the field the way an Escape with nothing left to
+     * do does, so an editor the field opened for this edit is taken down with
+     * whatever it inserted. Closing first means the blur that follows commits
+     * an already clean draft.
      */
     private cancelSheet(): void {
         if (this.destroyed) return;
@@ -1321,7 +1331,7 @@ export class ComposerView {
         input.setAttribute('aria-expanded', 'false');
         // The field owns the category shortcuts; the arrows in the list are
         // only their pointer equivalents.
-        input.setAttribute('aria-keyshortcuts', 'Alt+ArrowUp Alt+ArrowDown');
+        input.setAttribute('aria-keyshortcuts', CATEGORY_SHORTCUTS);
     }
 
     private paint(s: ComposerSnapshot, spellingEdit = false): void {
@@ -1329,6 +1339,14 @@ export class ComposerView {
         const input = this.opts.input;
         // Mirror the draft into whichever input is not being typed in.
         for (const el of [input, this.sheetInput]) {
+            if (s.scope !== this.lastScope) {
+                el.setAttribute(
+                    'aria-keyshortcuts',
+                    s.scope
+                        ? `${CATEGORY_SHORTCUTS} Escape`
+                        : CATEGORY_SHORTCUTS,
+                );
+            }
             if (el.value !== s.text && document.activeElement !== el) {
                 el.value = s.text;
             }
@@ -1805,15 +1823,19 @@ export class ComposerView {
     private paintNeeds(s: ComposerSnapshot): void {
         const box = this.needs;
         box.replaceChildren();
-        if (s.needs.length === 0) {
-            box.hidden = true;
-            return;
+        // A search or an empty category has no heading with a way back.
+        const showAll =
+            s.scope &&
+            (s.mode === 'ranked' ||
+                !s.rows.some((row) => rowCategory(row) === s.scope)) &&
+            !s.needs.some((n) => n.categoryId === s.scope);
+        box.hidden = !showAll && s.needs.length === 0;
+        if (s.needs.length) {
+            const caption = document.createElement('span');
+            caption.className = 'ez-composer__needs-caption';
+            caption.textContent = t('composer.needs');
+            box.appendChild(caption);
         }
-        box.hidden = false;
-        const caption = document.createElement('span');
-        caption.className = 'ez-composer__needs-caption';
-        caption.textContent = t('composer.needs');
-        box.appendChild(caption);
         for (const need of s.needs) {
             const chip = this.chipButton(
                 need.label,
@@ -1831,7 +1853,7 @@ export class ComposerView {
             );
             box.appendChild(chip);
         }
-        if (s.scope && !s.needs.some((n) => n.categoryId === s.scope)) {
+        if (showAll) {
             box.appendChild(
                 this.chipButton(
                     t('composer.showAll'),
@@ -1857,11 +1879,7 @@ export class ComposerView {
         const scroll = this.scroller;
         const viewport = scroll.getBoundingClientRect();
         const current = headings();
-        let category =
-            from ??
-            (active?.kind === 'concept'
-                ? active.suggestion.categoryId
-                : before.scope);
+        let category = from ?? rowCategory(active) ?? before.scope;
         const activeElement = active
             ? document.getElementById(this.optionId(active))
             : null;
@@ -1887,27 +1905,22 @@ export class ComposerView {
         this.controller.scopeTo(null);
         const all = headings();
         if (!all.length) return;
-        const index = all.findIndex((h) => h.dataset.categoryId === category);
-        const target =
-            all[
-                Math.max(
-                    0,
-                    Math.min(
-                        all.length - 1,
-                        index < 0
-                            ? delta > 0
-                                ? 0
-                                : all.length - 1
-                            : index + delta,
-                    ),
-                )
-            ];
         const snapshot = this.controller.snapshot();
+        // After a separator the overview omits filled single-choice
+        // categories. Keep the one we left as the point of departure.
+        const visible = new Map(all.map((h) => [h.dataset.categoryId, h]));
+        const order = snapshot.categories.filter(
+            (c) => c.id === category || visible.has(c.id),
+        );
+        const index = order.findIndex((c) => c.id === category);
+        const next =
+            index < 0 ? (delta > 0 ? 0 : order.length - 1) : index + delta;
+        const target =
+            visible.get(order[next]?.id) ??
+            (delta > 0 ? all[all.length - 1] : all[0]);
         this.controller.setActive(
             snapshot.rows.findIndex(
-                (row) =>
-                    row.kind === 'concept' &&
-                    row.suggestion.categoryId === target.dataset.categoryId,
+                (row) => rowCategory(row) === target.dataset.categoryId,
             ),
         );
         scroll.scrollTop +=
@@ -1986,7 +1999,7 @@ export class ComposerView {
                             row.ranked?.matchedSpelling ?? '',
                         ].join(':'),
                     );
-                } else if (row.kind === 'more') {
+                } else if (row.kind === 'more' || row.kind === 'browse') {
                     parts.push(`${row.id}:${row.count}`);
                 } else if (row.kind === 'correction') {
                     parts.push(
@@ -2004,8 +2017,11 @@ export class ComposerView {
 
     private paintList(s: ComposerSnapshot): void {
         const query = s.token.query;
-        const queryChanged = query !== this.lastQuery;
+        const resetScroll =
+            query !== this.lastQuery || s.scope !== this.lastScope;
         this.lastQuery = query;
+        if (s.scope !== this.lastScope) this.pointerRowAnchor = null;
+        this.lastScope = s.scope;
         const activeRow = s.activeIndex >= 0 ? s.rows[s.activeIndex] : null;
         const signature = this.listSignature(s);
         if (signature === this.lastListSignature) {
@@ -2020,7 +2036,7 @@ export class ComposerView {
         this.list.dataset.mode = s.mode;
         const categoryCount = s.scope
             ? s.categories.length
-            : s.groups.filter((g) => g.rows[0]?.kind === 'concept').length;
+            : s.groups.filter((g) => rowCategory(g.rows[0])).length;
         let categoryIndex = 0;
         for (const group of s.groups) {
             if (group.rows.length === 0) continue;
@@ -2055,9 +2071,8 @@ export class ComposerView {
                 labelledBy.unshift(scope.id);
             }
             heading.append(title);
-            const first = group.rows[0];
-            if (s.mode === 'browse' && first.kind === 'concept') {
-                const categoryId = first.suggestion.categoryId;
+            const categoryId = rowCategory(group.rows[0]);
+            if (s.mode === 'browse' && categoryId) {
                 heading.dataset.categoryId = categoryId;
                 const index = s.scope
                     ? s.categories.findIndex((c) => c.id === categoryId)
@@ -2065,6 +2080,15 @@ export class ComposerView {
                 const nav = document.createElement('span');
                 nav.className = 'ez-composer__category-arrows';
                 nav.setAttribute('aria-hidden', 'true');
+                if (s.scope) {
+                    nav.append(
+                        this.chipButton(
+                            t('composer.showAll'),
+                            'ez-composer__show-all',
+                            () => this.controller.scopeTo(null),
+                        ),
+                    );
+                }
                 nav.append(
                     this.categoryArrow(categoryId, -1, index === 0),
                     this.categoryArrow(
@@ -2082,9 +2106,9 @@ export class ComposerView {
             }
             this.list.appendChild(g);
         }
-        this.list.scrollTop = queryChanged ? 0 : saved;
+        this.list.scrollTop = resetScroll ? 0 : saved;
         this.scroller.scrollTop =
-            queryChanged && !this.pointerRowAnchor ? 0 : savedOuter;
+            resetScroll && !this.pointerRowAnchor ? 0 : savedOuter;
     }
 
     /** Move the active marker to `row` on the rows already rendered. */
@@ -2206,6 +2230,19 @@ export class ComposerView {
                 el.append(
                     this.checkSlot(false),
                     this.span('ez-composer__primary', row.label),
+                );
+                break;
+            case 'browse':
+                el.dataset.categoryId = row.categoryId;
+                el.setAttribute('aria-selected', 'false');
+                el.append(
+                    this.checkSlot(false),
+                    this.span(
+                        'ez-composer__more',
+                        t('composer.browse')
+                            .replace('{category}', row.label)
+                            .replace('{count}', String(row.count)),
+                    ),
                 );
                 break;
             case 'more':

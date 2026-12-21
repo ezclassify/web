@@ -199,6 +199,23 @@
     gap: 0.25rem;
 }
 
+.ez-decision-flow__options--compact {
+    box-sizing: border-box;
+    max-block-size: 7rem;
+    overflow-y: auto;
+    padding: 0.25rem;
+    scroll-padding: 0.25rem;
+}
+.ez-decision-flow__options--compact .ez-decision-flow__option[hidden] {
+    display: none;
+}
+.ez-decision-flow__search {
+    margin-block-end: 0.25rem;
+}
+.ez-decision-flow__no-match {
+    color: var(--ez-color-muted, #6b7280);
+}
+
 /* An option reads as the marking writes it, which can be a sentence. One too
    long for the row takes a row of its own, as wide as the step, and its text
    wraps from the start edge. */
@@ -273,6 +290,7 @@
     font-size: calc(1em * 0.75);
     color: var(--ez-color-muted, #6b7280);
 }
+.ez-decision-flow__search,
 .ez-decision-flow__text-field {
     width: 100%;
     min-height: 2rem;
@@ -292,6 +310,7 @@
     font-size: 1em;
     box-sizing: border-box;
 }
+.ez-decision-flow__search:focus,
 .ez-decision-flow__text-field:focus {
     outline: 2px solid
         var(--ez-color-primary, var(--_ez-default-color-primary, #fdb827));
@@ -466,6 +485,13 @@
 }
 
 @media (pointer: coarse) {
+    .ez-decision-flow__options--compact {
+        max-block-size: 9.25rem;
+    }
+    .ez-decision-flow__search {
+        min-height: 2.75rem;
+    }
+    .ez-decision-flow__search,
     .ez-decision-flow__text-field {
         font-size: max(1em, 16px);
     }

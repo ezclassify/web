@@ -25,7 +25,9 @@ import { focusTextCaretNeighbor } from './text-caret-edge';
  * written-concept.ts), with the concept's name and definition in its tooltip
  * and description. One the marking's current choices rule out stays in its
  * place, unavailable, and says why. A value-taking option reads as its
- * concept's name and, once chosen, becomes the box its value is typed in.
+ * concept's name and, once chosen, becomes the box its value is typed in. A
+ * large group of buttons puts chosen options first and lets the author search
+ * the step by name or written form. Filtering never edits the marking.
  *
  * The dots are the navigation: each one jumps to its step, and says at a glance
  * whether the step is answered, missing an answer the engine asks for, or
@@ -99,6 +101,7 @@ import {
     statedCapture,
 } from './text-input-attributes';
 import { createChoiceButton } from './choice-button';
+import { COMPACT_CHOICE_THRESHOLD } from './choice-list';
 import choiceButtonCss from './choice-button.css?inline';
 import { focusGridRows, focusGridNeighbor } from './focus-grid';
 import {
@@ -341,6 +344,8 @@ export class DecisionFlow extends ComponentBase {
      * multi-select toggles.
      */
     private _lastFocusConceptId = '';
+    /** Search belongs to the open step, independent of its answer. */
+    private optionSearch: HTMLInputElement | null = null;
     /** All steps share the engine's answer about this marking. */
     private catalog!: SuggestionCatalog;
     private pickerPort!: ComposerPort;
@@ -1367,22 +1372,26 @@ export class DecisionFlow extends ComponentBase {
                     'ez-decision-flow__text-field',
                 ) ?? false;
 
-            const selection = prevWasTextField
-                ? [
-                      (prevFocused as HTMLInputElement).selectionStart,
-                      (prevFocused as HTMLInputElement).selectionEnd,
-                  ]
-                : null;
+            const wasSearching =
+                prevFocused && prevFocused === this.optionSearch;
+            const selection =
+                prevWasTextField || wasSearching
+                    ? [
+                          (prevFocused as HTMLInputElement).selectionStart,
+                          (prevFocused as HTMLInputElement).selectionEnd,
+                      ]
+                    : null;
             const restoreTextFocus = () => {
                 const fields = Array.from(
                     this.flowEl.querySelectorAll<HTMLInputElement>(
                         '.ez-decision-flow__text-field',
                     ),
                 );
-                const field =
-                    fields.find(
-                        (input) => input.dataset.conceptId === prevConceptId,
-                    ) ?? fields[0];
+                const field = wasSearching
+                    ? this.optionSearch
+                    : (fields.find(
+                          (input) => input.dataset.conceptId === prevConceptId,
+                      ) ?? fields[0]);
                 field?.focus();
                 if (
                     field &&
@@ -1421,7 +1430,7 @@ export class DecisionFlow extends ComponentBase {
                 const step = this.steps[this.currentStep];
                 if (destination) {
                     this.focusCurrentStep();
-                } else if (prevWasTextField) {
+                } else if (prevWasTextField || wasSearching) {
                     if (!restoreTextFocus()) this.focusCurrentStep();
                 } else if (step && this.isTextInputStep(step)) {
                     if (!restoreTextFocus()) this.focusCurrentStep();
@@ -1440,7 +1449,8 @@ export class DecisionFlow extends ComponentBase {
                     // A blocked button still accepts focus to explain its
                     // reason. Keep this same-step target while live options
                     // refresh; destination focus separately skips blocks.
-                    if (target && !target.matches(':disabled')) target.focus();
+                    if (target && !target.matches(':disabled, [hidden]'))
+                        target.focus();
                     else this.focusCurrentStep();
                 } else {
                     // Checkbox group: restore to the last-interacted option, or the first
@@ -1454,7 +1464,8 @@ export class DecisionFlow extends ComponentBase {
                     // A blocked button still accepts focus to explain its
                     // reason. Keep this same-step target while live options
                     // refresh; destination focus separately skips blocks.
-                    if (target && !target.matches(':disabled')) target.focus();
+                    if (target && !target.matches(':disabled, [hidden]'))
+                        target.focus();
                     else this.focusCurrentStep();
                 }
             } else if (focusedInComponent) {
@@ -1497,8 +1508,8 @@ export class DecisionFlow extends ComponentBase {
                         clear.focus();
                     else if (field) field.focus();
                     else this.focusCurrentStep();
-                } else if (prevWasTextField) {
-                    restoreTextFocus();
+                } else if (prevWasTextField || wasSearching) {
+                    if (!restoreTextFocus()) this.focusCurrentStep();
                 } else if (prevConceptId) {
                     const restored =
                         this.flowEl.querySelector<HTMLElement>(
@@ -1510,7 +1521,9 @@ export class DecisionFlow extends ComponentBase {
                         this.flowEl.querySelector<HTMLElement>(
                             '[role="checkbox"]',
                         );
-                    restored?.focus();
+                    if (restored && !restored.matches(':disabled, [hidden]'))
+                        restored.focus();
+                    else this.focusCurrentStep();
                 }
             }
             // Rebuilding the focused dot must not erase its keyboard preview.
@@ -2047,7 +2060,11 @@ export class DecisionFlow extends ComponentBase {
             this.render();
             return;
         }
-        if (open && this._currentCategoryId !== previousCategory)
+        if (
+            open
+                ? this._currentCategoryId !== previousCategory
+                : this.optionSearch?.value
+        )
             this.renderStep();
         this.refreshDots();
         this.renderValues();
@@ -2082,7 +2099,7 @@ export class DecisionFlow extends ComponentBase {
     private focusCurrentStep(): boolean {
         const options = [
             ...this.stepEl.querySelectorAll<HTMLButtonElement>(
-                '[aria-pressed]:not(:disabled):not([aria-disabled="true"]), [role="checkbox"]:not(:disabled):not([aria-disabled="true"])',
+                '.ez-decision-flow__option:not([hidden]):not(:disabled):not([aria-disabled="true"])',
             ),
         ];
         const selected = options.find(
@@ -2097,9 +2114,10 @@ export class DecisionFlow extends ComponentBase {
                       '.ez-decision-flow__text-field:not(:disabled)',
                   )
             : options.length === 0
-              ? this.stepEl.querySelector<HTMLInputElement>(
+              ? (this.optionSearch ??
+                this.stepEl.querySelector<HTMLInputElement>(
                     '.ez-decision-flow__text-field:not(:disabled)',
-                )
+                ))
               : null;
         if (input) {
             if (selected) this.rememberStepOption(selected);
@@ -2114,10 +2132,16 @@ export class DecisionFlow extends ComponentBase {
 
     /** The step under the header: its title, its options and the arrows. */
     private renderStep(): void {
+        const query =
+            this.open &&
+            this.optionSearch?.dataset.categoryId === this._currentCategoryId
+                ? this.optionSearch.value
+                : '';
+        this.optionSearch = null;
         this.renderTitle();
         this.stepEl.replaceChildren(this.titleEl);
         this.renderNavigation('start');
-        this.renderCurrentStep();
+        this.renderCurrentStep(query);
         this.renderNavigation('end');
         this.stepEl.hidden = !this.open;
         this.fitFormats();
@@ -2133,14 +2157,15 @@ export class DecisionFlow extends ComponentBase {
             : '';
     }
 
-    private renderCurrentStep(): void {
+    private renderCurrentStep(query: string): void {
         const step = this.steps[this.currentStep];
         if (!step) return;
 
         const q = document.createElement('div');
         q.className = 'ez-decision-flow__question';
 
-        if (!step.single && !this.isTextInputStep(step)) {
+        const textStep = this.isTextInputStep(step);
+        if (!step.single && !textStep) {
             const hint = document.createElement('div');
             // Said to assistive technology; the toggles' check marks show it.
             hint.className = 'ez-decision-flow__question-desc ez-sr-only';
@@ -2155,26 +2180,35 @@ export class DecisionFlow extends ComponentBase {
             `df-label-${step.categoryId}`,
         );
 
-        if (this.isTextInputStep(step)) {
-            optionsEl.setAttribute('role', 'group');
-            this.renderTextInputOptions(step, optionsEl);
-        } else if (step.single) {
-            optionsEl.setAttribute('role', 'group');
-            this.renderToggleOptions(step, optionsEl);
+        optionsEl.setAttribute('role', 'group');
+        const choices = this.stepOptions(step);
+        const compact = !textStep && choices.length > COMPACT_CHOICE_THRESHOLD;
+        if (compact) {
+            const chosen = this.chosenIn(step);
+            choices.sort(
+                (a, b) =>
+                    Number(chosen.has(b.concept.id)) -
+                    Number(chosen.has(a.concept.id)),
+            );
+        }
+        // Even a chosen descendant stays beside its parent.
+        const options = orderChoiceOptions(choices, this.scheme.concepts);
+        if (textStep) {
+            this.renderTextInputOptions(step, optionsEl, options);
         } else {
-            optionsEl.setAttribute('role', 'group');
-            this.renderCheckboxOptions(step, optionsEl);
+            if (step.single) this.renderToggleOptions(step, optionsEl, options);
+            else this.renderCheckboxOptions(step, optionsEl, options);
+            if (compact)
+                this.renderOptionSearch(q, step, optionsEl, options, query);
         }
 
         q.appendChild(optionsEl);
         // The reason line outlives a render, so a reason showing keeps showing
         // while its option is still ruled out.
         const blocked = new Set(
-            this.isTextInputStep(step)
+            textStep
                 ? []
-                : this.stepOptions(step)
-                      .filter((o) => o.blocked)
-                      .map((o) => o.concept.id),
+                : options.filter((o) => o.blocked).map((o) => o.concept.id),
         );
         this.explanation.resetIfChanged(
             JSON.stringify([this.factsKey(), step.categoryId]),
@@ -2194,6 +2228,84 @@ export class DecisionFlow extends ComponentBase {
             q.appendChild(note);
         }
         this.stepEl.appendChild(q);
+    }
+
+    /** Keep held choices and open value boxes available beside the matches. */
+    private renderOptionSearch(
+        question: HTMLElement,
+        step: StepDef,
+        group: HTMLElement,
+        options: readonly StepOption[],
+        query: string,
+    ): void {
+        const search = document.createElement('input');
+        this.optionSearch = search;
+        search.className = 'ez-decision-flow__search';
+        search.type = 'search';
+        search.dataset.categoryId = step.categoryId;
+        search.disabled = this.locked;
+        search.autocomplete = 'off';
+        search.setAttribute(
+            'aria-label',
+            fill(t('flow.search'), { category: step.label }),
+        );
+        search.value = query;
+        const status = document.createElement('div');
+        status.setAttribute('role', 'status');
+        question.append(search, status);
+        group.classList.add('ez-decision-flow__options--compact');
+        const names = new Map(
+            options.map(({ concept }) => [
+                concept.id,
+                concept.name.toLocaleLowerCase(),
+            ]),
+        );
+        const choices = [
+            ...group.querySelectorAll<HTMLButtonElement>(
+                '.ez-decision-flow__option',
+            ),
+        ].map((button) => ({
+            button,
+            name: names.get(button.dataset.conceptId ?? '') ?? '',
+            label: (button.textContent ?? '').toLocaleLowerCase(),
+            held:
+                button.parentElement !== group ||
+                button.matches('[aria-checked="true"], [aria-pressed="true"]'),
+        }));
+        search.placeholder = fill(t('flow.searchChoices'), {
+            count: String(choices.length),
+        });
+        const filter = () => {
+            const text = search.value.trim().toLocaleLowerCase();
+            const matches: HTMLButtonElement[] = [];
+            for (const { button, name, label, held } of choices) {
+                const match = name.includes(text) || label.includes(text);
+                button.hidden = !held && !match;
+                button.toggleAttribute('data-search-match', match);
+                if (match) matches.push(button);
+            }
+            const usable = matches.filter(
+                (button) =>
+                    !button.disabled && !button.hasAttribute('data-blocked'),
+            );
+            const stop =
+                usable.find((button) => button.tabIndex === 0) ??
+                usable[0] ??
+                matches.find((button) => !button.disabled) ??
+                choices.find(({ button }) => !button.hidden && !button.disabled)
+                    ?.button;
+            for (const { button } of choices)
+                button.tabIndex = button === stop ? 0 : -1;
+            status.className = matches.length
+                ? 'ez-sr-only'
+                : 'ez-decision-flow__no-match';
+            status.textContent = matches.length
+                ? fill(t('flow.matches'), { count: String(matches.length) })
+                : t('flow.noMatch');
+            group.scrollTop = 0;
+        };
+        search.addEventListener('input', filter);
+        filter();
     }
 
     /**
@@ -2252,11 +2364,14 @@ export class DecisionFlow extends ComponentBase {
      * Pressing an unpressed option chooses it in place of the step's other
      * choice and moves on; pressing the pressed one un-chooses it and stays.
      */
-    private renderToggleOptions(step: StepDef, optionsEl: HTMLElement): void {
+    private renderToggleOptions(
+        step: StepDef,
+        optionsEl: HTMLElement,
+        options: readonly StepOption[],
+    ): void {
         const chosen = this.chosenIn(step);
         const inferred = this.inferredIn(step);
         const selected = [...chosen][0];
-        const options = this.stepOptions(step);
         const first = options.find((o) => !o.blocked && !o.readOnly)?.concept
             .id;
 
@@ -2355,8 +2470,7 @@ export class DecisionFlow extends ComponentBase {
      * back only because they conflict with what the marking holds, which show
      * blocked with the reason. An option under a parent concept stays out until
      * one of its parents is chosen, and one outside the step's scope never
-     * shows. Roots and siblings keep their position order, with each available
-     * descendant immediately following its parent.
+     * shows.
      */
     private stepOptions(step: StepDef): StepOption[] {
         const visible = this.visibleConcepts(step);
@@ -2368,49 +2482,41 @@ export class DecisionFlow extends ComponentBase {
             !rows.has(id) &&
             !this.draftFor(step.categoryId, id);
         if (!this.offeredCategories?.has(step.categoryId))
-            return orderChoiceOptions(
-                visible.map((concept) => ({
-                    concept,
-                    blocked: false,
-                    readOnly: readOnly(concept.id),
-                })),
-                this.scheme.concepts,
-            );
+            return visible.map((concept) => ({
+                concept,
+                blocked: false,
+                readOnly: readOnly(concept.id),
+            }));
         const held = new Set(this.assertions.map((a) => a.conceptId));
         const hints = this.optionHints(step);
         // Only the document's picker knows which choices apply to its parts.
         // A missing row there does not imply an explainable conflict.
         const document = this.options.resolveParts?.() !== undefined;
-        return orderChoiceOptions(
-            step.concepts.flatMap<StepOption>((concept) => {
-                if (origins.get(concept.id) === 'inherited') return [];
-                if (offered.has(concept.id))
-                    return [
-                        {
-                            concept,
-                            blocked: false,
-                            readOnly: readOnly(concept.id),
-                            hint: origins.has(concept.id)
-                                ? undefined
-                                : hints.get(concept.id),
-                        },
-                    ];
-                if (document) return [];
-                const view = this.scheme.concepts.find(
-                    (c) => c.id === concept.id,
-                );
-                const parents = view?.parents ?? [];
-                const inScope =
-                    !step.scope ||
-                    !view?.scopes ||
-                    view.scopes.includes(step.scope);
-                return inScope &&
-                    (parents.length === 0 || parents.some((p) => held.has(p)))
-                    ? [{ concept, blocked: true }]
-                    : [];
-            }),
-            this.scheme.concepts,
-        );
+        return step.concepts.flatMap<StepOption>((concept) => {
+            if (origins.get(concept.id) === 'inherited') return [];
+            if (offered.has(concept.id))
+                return [
+                    {
+                        concept,
+                        blocked: false,
+                        readOnly: readOnly(concept.id),
+                        hint: origins.has(concept.id)
+                            ? undefined
+                            : hints.get(concept.id),
+                    },
+                ];
+            if (document) return [];
+            const view = this.scheme.concepts.find((c) => c.id === concept.id);
+            const parents = view?.parents ?? [];
+            const inScope =
+                !step.scope ||
+                !view?.scopes ||
+                view.scopes.includes(step.scope);
+            return inScope &&
+                (parents.length === 0 || parents.some((p) => held.has(p)))
+                ? [{ concept, blocked: true }]
+                : [];
+        });
     }
 
     /**
@@ -2516,8 +2622,9 @@ export class DecisionFlow extends ComponentBase {
     private renderTextInputOptions(
         step: StepDef,
         optionsEl: HTMLElement,
+        options: readonly StepOption[],
     ): void {
-        const fields = this.stepOptions(step).filter(
+        const fields = options.filter(
             ({ concept, blocked }) => concept.textInput && !blocked,
         );
         const named = fields.length > 1;
@@ -2880,10 +2987,13 @@ export class DecisionFlow extends ComponentBase {
         return this.readChoice(before);
     }
 
-    private renderCheckboxOptions(step: StepDef, optionsEl: HTMLElement): void {
+    private renderCheckboxOptions(
+        step: StepDef,
+        optionsEl: HTMLElement,
+        options: readonly StepOption[],
+    ): void {
         const selectedIds = this.chosenIn(step);
         const inferred = this.inferredIn(step);
-        const options = this.stepOptions(step);
         const stop =
             options.find(
                 ({ concept, readOnly }) =>
@@ -3231,9 +3341,55 @@ export class DecisionFlow extends ComponentBase {
             }
             return;
         }
+        const search = this.optionSearch;
+        if (
+            event.key === 'Escape' &&
+            search?.value &&
+            (target === search || target.matches('.ez-decision-flow__option'))
+        ) {
+            event.preventDefault();
+            event.stopPropagation();
+            search.value = '';
+            search.dispatchEvent(new Event('input'));
+            search.focus();
+            return;
+        }
+        if (
+            target === search &&
+            !['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)
+        )
+            return;
+        if (target === search) {
+            event.preventDefault();
+            event.stopPropagation();
+            const matches = this.stepEl.querySelectorAll<HTMLButtonElement>(
+                '.ez-decision-flow__option[data-search-match]',
+            );
+            if (event.key === 'ArrowUp') {
+                this.dotsEl
+                    .querySelector<HTMLElement>('[aria-current="step"]')
+                    ?.focus();
+            } else if (
+                event.key === 'Enter' &&
+                search.value.trim() &&
+                matches.length === 1 &&
+                !matches[0].matches(':disabled, [aria-disabled="true"]')
+            ) {
+                matches[0].click();
+            } else if (matches.length || event.key === 'ArrowDown') {
+                this.stepEl
+                    .querySelector<HTMLButtonElement>(
+                        '.ez-decision-flow__option[tabindex="0"]',
+                    )
+                    ?.focus();
+            }
+            return;
+        }
+        // A blocked match can hold focus to explain itself. Arrows still
+        // leave that button, skipping other blocked choices.
         const options = [
             ...this.stepEl.querySelectorAll<HTMLButtonElement>(
-                '.ez-decision-flow__option:not(:disabled):not([aria-disabled="true"])',
+                '.ez-decision-flow__option:not([hidden]):not(:disabled):is(:focus, :not([aria-disabled="true"]))',
             ),
         ];
         const previous = this.stepEl.querySelector<HTMLButtonElement>(
@@ -3303,13 +3459,13 @@ export class DecisionFlow extends ComponentBase {
         if (target === previous && event.key === 'ArrowRight') {
             event.preventDefault();
             event.stopPropagation();
-            options[0]?.focus();
+            (search ?? options[0])?.focus();
             return;
         }
         if (target === next && event.key === 'ArrowLeft') {
             event.preventDefault();
             event.stopPropagation();
-            options.at(-1)?.focus();
+            (options.at(-1) ?? search)?.focus();
             return;
         }
         const optionIndex = options.indexOf(target as HTMLButtonElement);
@@ -3347,9 +3503,11 @@ export class DecisionFlow extends ComponentBase {
                 });
             } else if (event.key === 'ArrowUp') {
                 destination =
+                    search ??
                     this.dotsEl.querySelector<HTMLElement>(
                         '[aria-current="step"]',
-                    ) ?? undefined;
+                    ) ??
+                    undefined;
             }
         }
         if (destination?.matches('.ez-decision-flow__option'))

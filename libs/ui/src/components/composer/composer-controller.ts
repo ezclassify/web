@@ -23,8 +23,10 @@
  * | Enter with no active row                 | commit the result                            |
  * | Blur                                     | commit the result, close                     |
  * | Tab with no active row                   | nothing here; focus leaves, so blur commits  |
- * | First Escape                             | close the list, keep the draft               |
- * | Second Escape                            | revert the draft to the committed value      |
+ * | Enter, Tab, click or tap on Browse       | open that category without editing           |
+ * | Escape inside a category                 | return to the category list                  |
+ * | Escape in the category list              | close the list, keep the draft               |
+ * | Escape with the list closed              | revert the draft to the committed value      |
  *
  * Commit stores the reading only when it accounts for every character typed.
  * Anything else keeps the draft visible, marks it invalid and stores nothing:
@@ -50,6 +52,7 @@ import type {
     Warning,
 } from '@ezclassify/types';
 import { SuggestionCatalog } from './suggestion-catalog';
+import { COMPACT_CHOICE_THRESHOLD } from '../choice-list';
 import { requirementHint } from '../choice-options';
 import { takenFromWhole } from '../../assertion-identity';
 import { t } from '../../i18n';
@@ -259,7 +262,11 @@ export type ComposerTextEdit = 'paste' | 'replace-all' | 'undo' | 'redo';
 /** What an accepted concept row does to the draft. */
 export type ComposerRowAction = 'add' | 'remove' | 'replace' | 'confirm';
 
-/** A row in the list. Every navigable row has a stable id. */
+/**
+ * A row in the list. Every navigable row has a stable id. A Browse row opens a
+ * large category. Its checked choices stay in the overview, and a search still
+ * finds all of its choices.
+ */
 export type ComposerRow =
     | {
           readonly kind: 'concept';
@@ -293,6 +300,13 @@ export type ComposerRow =
           readonly id: string;
           readonly fix: Fix;
           readonly label: string;
+      }
+    | {
+          readonly kind: 'browse';
+          readonly id: string;
+          readonly categoryId: string;
+          readonly label: string;
+          readonly count: number;
       }
     | { readonly kind: 'more'; readonly id: string; readonly count: number };
 
@@ -644,8 +658,9 @@ export class ComposerController {
             this.catalog = this.suggestionCatalog.rows();
             this.reconcileScope();
             this.emit(
-                previous?.mode === 'browse' && active?.kind === 'concept'
-                    ? active.suggestion
+                previous?.mode === 'browse' &&
+                    (active?.kind === 'concept' || active?.kind === 'browse')
+                    ? active
                     : undefined,
             );
         },
@@ -705,15 +720,21 @@ export class ComposerController {
         return this.snapshotCache;
     }
 
-    private emit(active?: ConceptSuggestion, spellingEdit = false): void {
+    private emit(
+        active?:
+            | { kind: 'concept'; suggestion: ConceptSuggestion }
+            | { kind: 'browse'; categoryId: string },
+        spellingEdit = false,
+    ): void {
         this.snapshotCache = null;
         let snap = this.snapshot();
         if (active) {
-            this.activeIndex = snap.rows.findIndex(
-                (row) =>
-                    row.kind === 'concept' &&
-                    row.suggestion.categoryId === active.categoryId &&
-                    row.suggestion.conceptId === active.conceptId,
+            this.activeIndex = snap.rows.findIndex((row) =>
+                active.kind === 'browse'
+                    ? row.kind === 'browse' &&
+                      row.categoryId === active.categoryId
+                    : row.kind === 'concept' &&
+                      keyOf(row.suggestion) === keyOf(active.suggestion),
             );
             snap = { ...snap, activeIndex: this.activeIndex };
             this.snapshotCache = snap;
@@ -1471,11 +1492,28 @@ export class ComposerController {
             );
             for (const id of order) {
                 if (filled.has(id) && this.scope !== id) continue;
+                const label = labels.get(id)!;
+                const choices = byGroup.get(id)!;
+                let rows = choices;
+                if (!this.scope && choices.length > COMPACT_CHOICE_THRESHOLD) {
+                    rows = choices.filter(
+                        (r) => r.kind === 'concept' && r.checked,
+                    );
+                    if (rows.length < choices.length) {
+                        rows.unshift({
+                            kind: 'browse',
+                            id: `browse-${idPart(id)}`,
+                            categoryId: id,
+                            label,
+                            count: choices.length,
+                        });
+                    }
+                }
                 groups.push({
                     id: `g-${idPart(id)}`,
-                    label: labels.get(id)!,
+                    label,
                     scope: scopes.get(id),
-                    rows: byGroup.get(id)!,
+                    rows,
                 });
             }
         }
@@ -1854,12 +1892,18 @@ export class ComposerController {
      * value.
      */
     scopeTo(categoryId: string | null): void {
+        const previous = this.scope;
         this.scope = categoryId;
         this.browsing = true;
         this.showMore = false;
         this.activeIndex = -1;
         this.navigated = false;
-        this.emit();
+        this.emit(
+            !categoryId && previous
+                ? { kind: 'browse', categoryId: previous }
+                : undefined,
+        );
+        if (categoryId) this.announceReading();
     }
 
     /** The row the keyboard would act on, if any. */
@@ -1899,14 +1943,15 @@ export class ComposerController {
     }
 
     /**
-     * Escape. First press closes the list and keeps the draft. A press with the
-     * list already closed reverts a dirty or invalid draft to the committed
-     * value. Returns false when there was nothing to do, so the key can reach
-     * an enclosing dialog.
+     * Escape leaves a category before closing the list. A press with the list
+     * already closed reverts a dirty or invalid draft to the committed value.
+     * Returns false when there was nothing to do, so the key can reach an
+     * enclosing dialog.
      */
     escape(): boolean {
         if (this._open) {
-            this.close();
+            if (this.scope) this.scopeTo(null);
+            else this.close();
             return true;
         }
         if (this.isDirty() || this.invalid) {
@@ -1945,6 +1990,9 @@ export class ComposerController {
     /** @returns Whether a fix was applied, and so has a marking to commit. */
     private async activateNow(row: ComposerRow): Promise<boolean> {
         switch (row.kind) {
+            case 'browse':
+                this.scopeTo(row.categoryId);
+                return false;
             case 'more':
                 this.showMore = true;
                 this.activeIndex = -1;
@@ -2375,7 +2423,9 @@ export class ComposerController {
             this.announceTimer = null;
             if (!this._open) return;
             const snap = this.snapshot();
-            const count = snap.rows.filter((r) => r.kind === 'concept').length;
+            const count = snap.rows.filter(
+                (r) => r.kind === 'concept' || r.kind === 'browse',
+            ).length;
             const parts = [
                 count === 1
                     ? t('a11y.composer.countOne')

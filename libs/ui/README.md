@@ -778,8 +778,6 @@ otherwise its exact text stays available with validation feedback. The visible e
 Labels and `input.focus()` reach that editor. Destroying the enhancement restores
 the original control with its current value.
 
-## Browse marking categories
-
 A MarkedTextArea exposes each part through a stable store entry ID. Edit an
 entry to update only its marking token; add/remove IDs through the store's
 optional ordered-entry capability. Body prose stays with its source span, and
@@ -787,20 +785,30 @@ ambiguous parent updates preserve the text. See
 [variable entries in a marked body](https://github.com/ezclassify/web/blob/main/libs/ui/docs/binding-model.md#variable-entries-in-a-marked-body)
 for membership, removal, concurrency and custom-store behavior.
 
+## Browse marking categories
+
 The shared picker used by `marking`, `tags`, `marked-input` and `marked-textarea`
 lists categories in the active format's declared order. Categories omitted from
-that order follow in scheme order. Required choices remain visible in the Needs
-strip; they do not reorder the browse list.
+that order follow in scheme order. Required choices appear in the Needs strip
+without changing the browse order.
+
+Categories with more than 12 choices show a **Browse** row with a count.
+Checked choices remain visible. Select **Browse** or press Enter on that row
+to open the category. Press Escape or choose **Show all** to return to the
+overview. Typing in the overview searches across categories, including those
+you haven't opened.
 
 Use the small up/down arrows on each pinned category heading to jump to the
-previous or next available category. The full list stays present, so you can
-also scroll normally. Category names and eligibility come from the scheme.
+previous or next available category. Category names and eligibility come from the scheme.
 The same controls are available in the phone sheet.
 
 With suggestions open, **Option+Up/Down (⌥↑↓) on macOS**, or **Alt+Up/Down** on
 Windows and Linux, jumps between categories. Focus stays in the marking field.
-These shortcuts and the heading arrows do not change or save the marking.
-The field's normal Tab, Enter and Escape behavior is unchanged.
+These shortcuts and the heading arrows leave the marking unchanged.
+
+In Decision Flow, steps with more than 12 choices have a search field above
+a scrollable list. Filter by name or label. Selected choices stay visible as
+you type. Press Escape to clear the search.
 
 ## Rule errors
 
