@@ -408,6 +408,45 @@ describe('SingleSelect', () => {
         component.destroy();
     });
 
+    it('shows an inferred value without offering to state it until the engine offers the choice', async () => {
+        await component.init(container, toCtx(engine));
+        component.applyStoreState({
+            rendered: 'L1',
+            renders: {},
+            valid: true,
+            errors: [],
+            assertions: [
+                mockAssertion({
+                    conceptId: 'level-1',
+                    categoryId: 'level',
+                    source: 'infer',
+                    confidence: 'inferred',
+                }),
+            ],
+        });
+        component.applyAllowableOptions([]);
+        const select =
+            container.querySelector<HTMLSelectElement>('.select-dropdown')!;
+        expect(select.options).toHaveLength(1);
+        expect(select.selectedOptions[0].textContent).toBe('L1 (inferred)');
+        expect(select.disabled).toBe(true);
+        expect(
+            container
+                .querySelector('.ez-clear-button')
+                ?.getAttribute('aria-disabled'),
+        ).toBe('true');
+        component.applyAllowableOptions([
+            {
+                kind: 'concept',
+                categoryId: 'level',
+                conceptId: 'level-1',
+            } as ConceptSuggestion,
+        ]);
+        expect(select.options[1].value).toBe('level-1');
+        expect(select.disabled).toBe(false);
+        component.destroy();
+    });
+
     it('uses the Runtime replacement rows and does not expand a selected-only answer', async () => {
         await component.init(container, toCtx(engine), { initialValue: 'L1' });
         const store = new VanillaEzClassifyStore(engine);

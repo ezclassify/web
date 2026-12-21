@@ -168,12 +168,21 @@ describe('the wire activity of a report form, from the demo runtime', () => {
         await settle();
         // The field reads its text, offers its options and judges what it
         // holds (6); the store commits the banner as its document and
-        // evaluates the block's condition (2); the decision flow judges the
-        // authority scope, asks for choices across scopes and writes its step
-        // (4); the store rolls up the level and reads the blank portion
-        // against the new banner (2); the computed banner reads its empty
-        // portion against it (1). The facets' refresh is one of these calls.
-        expect(distinct(calls, from).size).toBe(15);
+        // evaluates the block's condition (2). The flow judges the authority
+        // scope with the parts, checks fixes against the whole, asks for
+        // replacement and additive choices and writes its step (5). The
+        // rollups and portion fields account for three more reads.
+        expect(distinct(calls, from).size).toBe(16);
+        expect(calls.slice(from)).toContainEqual({
+            method: 'process',
+            args: [
+                '',
+                expect.objectContaining({
+                    scope: 'authority',
+                    document: { parts: [] },
+                }),
+            ],
+        });
 
         from = calls.length;
         await publishFacetSelection(ui.store, 'doc', 'authority_type', [

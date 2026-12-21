@@ -230,10 +230,8 @@ export interface ComponentInstance {
      */
     readonly authorsWhole?: boolean;
     /**
-     * Whether this field judges its whole against the parts that name it (the
-     * runtime gave it `resolveParts`). Such a field reports what the whole is
-     * missing and offers the fixes itself, so the runtime adds no coverage
-     * notice or correction action of its own beside it.
+     * Whether this field reports missing coverage and offers the fixes itself.
+     * The runtime adds no coverage notice or correction action beside it.
      */
     readonly coversParts?: boolean;
     /**
@@ -423,15 +421,11 @@ export interface ComponentOptions {
      */
     resolveMarkingPlacement?: () => MarkingPlacement | undefined;
     /**
-     * Returns, at call time, the current markings of the parts this field's
-     * whole marking has to cover, or `undefined` while no field names the whole
-     * with `data-ezclassify-part-of`. Set by the runtime for a field bound to a
-     * whole. Each process call then carries them as `parts`, so the engine
-     * judges the whole against them and every fix it proposes lands no lower
-     * than the parts need. Blank markings are left out. A whole with part
-     * fields that are all still blank is a document with no parts yet and sends
-     * `parts: []`; a whole with no part fields is a marking on its own and
-     * sends no `parts`.
+     * Reads the part markings for a whole and its facets. Each process call
+     * sends the nonblank markings in `document.parts` so the engine can check
+     * coverage and propose fixes. If every linked part field is blank, the list
+     * is empty. If no field names this whole with `data-ezclassify-part-of`,
+     * the resolver returns `undefined` and the request omits the list.
      */
     resolveParts?: () => readonly string[] | undefined;
     /**
@@ -1254,12 +1248,9 @@ export abstract class ReadOnlyComponentBase
         );
     }
 
-    /**
-     * Whether this field judges its whole against the parts supplied by
-     * `resolveParts`.
-     */
+    /** A facet uses parts to settle its category. The whole reports coverage. */
     get coversParts(): boolean {
-        return this._resolveParts !== undefined;
+        return !this.options.facetOf && this._resolveParts !== undefined;
     }
 
     /** Whether the parts this field covers have any marking right now. */

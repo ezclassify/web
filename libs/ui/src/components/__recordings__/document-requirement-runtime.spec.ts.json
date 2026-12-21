@@ -1065,6 +1065,79 @@
             "method": "GET",
             "statusCode": 200
         },
+        "7fc1f577ec4a1a39918cd2ca30c97d522ab90ed02f9eac9178d2c64e55464059": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "document-note",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "document-note",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "note": { "suggestions": [], "warnings": [] },
+                        "tier": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "tier",
+                                    "conceptId": "T_LOW",
+                                    "description": "Low",
+                                    "group": "Tier",
+                                    "kind": "concept",
+                                    "label": "LOW",
+                                    "name": "Low",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "LOW" }
+                                },
+                                {
+                                    "categoryId": "tier",
+                                    "conceptId": "T_TOP",
+                                    "description": "Top",
+                                    "group": "Tier",
+                                    "kind": "concept",
+                                    "label": "TOP",
+                                    "name": "Top",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "TOP" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "6527c3eabeabe64d6477f5683751c71bdcf4f9e184d637ff976f88690caf3600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "822ae5a8c636f3ae02e7df92ac11620a6bab337fb705cb930a625753c4b20e9d": {
             "body": {
                 "resolution": {
@@ -1101,45 +1174,6 @@
                     "rendered": "",
                     "renders": {},
                     "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "6527c3eabeabe64d6477f5683751c71bdcf4f9e184d637ff976f88690caf3600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "91770dcefcf0d1fc09636df4508007d2eca1b30587e2ad3029eba832976132d0": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "document-note",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "document-note",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "note",
-                            "conceptId": "N_RED",
-                            "description": "Red",
-                            "group": "Note",
-                            "kind": "concept",
-                            "label": "RED TAG",
-                            "name": "Red",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "RED TAG" }
-                        }
-                    ],
                     "warnings": []
                 }
             },
@@ -1884,6 +1918,107 @@
             "method": "POST",
             "statusCode": 200
         },
+        "c18df27eed80696d8ef5ec382b630ec22a55e5de4f5c9e523ec5d02cbd792213": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "document-note",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "document-note",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tier", "conceptId": "T_LOW" }
+                            ],
+                            "categoryId": "tier",
+                            "id": "e1",
+                            "kind": "part-coverage",
+                            "message": "The whole does not cover LOW, which a part carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "tier",
+                            "concepts": ["T_LOW"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "tier", "conceptId": "T_LOW" }
+                            ],
+                            "keeps": [],
+                            "message": "Add LOW.",
+                            "removes": [],
+                            "rendered": "LOW",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "note": { "suggestions": [], "warnings": [] },
+                        "tier": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "tier",
+                                    "conceptId": "T_LOW",
+                                    "description": "Low",
+                                    "group": "Tier",
+                                    "kind": "concept",
+                                    "label": "LOW",
+                                    "name": "Low",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "LOW" }
+                                },
+                                {
+                                    "categoryId": "tier",
+                                    "conceptId": "T_TOP",
+                                    "description": "Top",
+                                    "group": "Tier",
+                                    "kind": "concept",
+                                    "label": "TOP",
+                                    "name": "Top",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "TOP" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "6527c3eabeabe64d6477f5683751c71bdcf4f9e184d637ff976f88690caf3600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "c1a2f021161f411284f13bc7c7974122667d5f0d86490004d049d3c4ea922f93": {
             "body": {
                 "resolution": {
@@ -1995,6 +2130,145 @@
                     "proposedFixes": [],
                     "rendered": "TOP",
                     "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "6527c3eabeabe64d6477f5683751c71bdcf4f9e184d637ff976f88690caf3600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "cdff777c293a727a2ba2b5466110cb1877e615d9e92c8c69ab28eb04b65436e6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "document-note",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "document-note",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "note": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "note",
+                                    "conceptId": "N_RED",
+                                    "description": "Red",
+                                    "group": "Note",
+                                    "kind": "concept",
+                                    "label": "RED TAG",
+                                    "name": "Red",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "RED TAG" }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "tier": { "suggestions": [], "warnings": [] }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "6527c3eabeabe64d6477f5683751c71bdcf4f9e184d637ff976f88690caf3600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ce7de1502cf8047a2f86fdbec1d2bc2ceb547a914836c2352d99276fc32c0ae3": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "document-note",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "document-note",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tier", "conceptId": "T_LOW" }
+                            ],
+                            "categoryId": "tier",
+                            "id": "e1",
+                            "kind": "part-coverage",
+                            "message": "The whole does not cover LOW, which a part carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "tier",
+                            "concepts": ["T_LOW"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "note": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "note",
+                                    "conceptId": "N_RED",
+                                    "description": "Red",
+                                    "group": "Note",
+                                    "kind": "concept",
+                                    "label": "RED TAG",
+                                    "name": "Red",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "RED TAG" }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "tier": { "suggestions": [], "warnings": [] }
+                    },
                     "valid": false,
                     "warnings": []
                 }

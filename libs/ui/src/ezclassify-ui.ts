@@ -211,7 +211,7 @@ import {
 } from './store/base-ezclassify-store';
 import { clearWholeReadGate, setWholeReadGate } from './whole-read-gate';
 import { createEzClassifyFacetBinding } from './facet-binding';
-import { comparesWithParts } from './coverage-findings';
+import { validApartFromCoverage } from './coverage-findings';
 import { t } from './i18n';
 import { MarkingUndo, valueSignature } from './components/marking-undo';
 import {
@@ -2448,10 +2448,7 @@ export class EzClassifyUI {
             (state.recognition && state.recognition.status !== 'complete')
         )
             return;
-        return (
-            state.valid ||
-            (state.errors.length > 0 && state.errors.every(comparesWithParts))
-        );
+        return validApartFromCoverage(state);
     }
 
     /** @internal Facts a rendered banner alone cannot convey to its parts. */
@@ -2463,7 +2460,7 @@ export class EzClassifyUI {
             return;
         const state = this.store.get(el.id);
         if (
-            !state.valid ||
+            !validApartFromCoverage(state) ||
             state.rendered.trim() !== rendered ||
             (state.recognition && state.recognition.status !== 'complete') ||
             !state.assertions.length ||
@@ -2503,20 +2500,9 @@ export class EzClassifyUI {
     }
 
     /**
-     * The current markings of the parts that name `wholeId`: the same
-     * contributors the rollup compares with that whole. A part the store holds
-     * is read from its committed state, the value the store rolls up, unless
-     * its field holds an uncommitted draft; a part the store has not committed
-     * yet is left out until it has, and the rollup notification that follows
-     * reads the whole again. Any other part is read the way the rollup reads it
-     * (see rollup.elementRendered). Blank markings (a part not marked yet) are
-     * left out.
-     */
-    /**
-     * The markings of a whole's parts, blank ones included, or `undefined` when
-     * no field names the whole as its part. A whole with part fields is a
-     * document even before any part is marked (see
-     * `ComponentOptions.resolveParts`).
+     * The markings of a whole's nonempty parts, or `undefined` when no field
+     * names the whole as its part. A whole with part fields is a document even
+     * before any part is marked (see `ComponentOptions.resolveParts`).
      *
      * @param wholeId - The whole's marking id
      */
@@ -2528,23 +2514,39 @@ export class EzClassifyUI {
         return this.partMarkingsOf(wholeId);
     }
 
+    /**
+     * During seeding all hosts start together, so read the marks they were
+     * served with. After that the store supplies the committed values.
+     */
     private partMarkingsOf(
         wholeId: string,
         include: (el: HTMLElement) => boolean = () => true,
+        seeding = false,
     ): string[] {
         const contributors = rollup
             .partitionContributorsByParent(this)
             .get(wholeId);
         return (contributors ?? [])
             .filter(include)
-            .map((el) =>
-                (el.id &&
-                this.validMarkingIds.has(el.id) &&
-                !this.holdsDraft(el)
-                    ? this.store.get(el.id).rendered
-                    : rollup.elementRendered(this, el)
-                ).trim(),
-            )
+            .map((el) => {
+                if (
+                    !seeding &&
+                    el.id &&
+                    this.validMarkingIds.has(el.id) &&
+                    !this.holdsDraft(el)
+                )
+                    return this.store.get(el.id).rendered.trim();
+                // A body editor's native value is prose. Its marks come from
+                // the mounted input or the textarea's individual entries,
+                // even while the editor is mounting or being torn down.
+                const controller = el.getAttribute(
+                    'data-ezclassify-controller',
+                );
+                if (controller === 'marked-textarea') return '';
+                if (controller === 'marked-input')
+                    return this.mounted.get(el)?.getRendered().trim() ?? '';
+                return rollup.elementRendered(this, el).trim();
+            })
             .filter(Boolean);
     }
 
@@ -4414,6 +4416,7 @@ export class EzClassifyUI {
                         whole,
                         schemeEngineOf(resolvedWhole, whole),
                         this.store,
+                        () => this.partMarkingsOf(whole.id, undefined, true),
                     );
                 } catch (error) {
                     this.logInitFailure(el, controller, error);
@@ -4621,13 +4624,13 @@ export class EzClassifyUI {
         const crossSurface = !!fieldScheme?.hasWholeCategoryRequirements;
         if (readsParts && holdsPart(el)) componentOpts.holdsPart = true;
 
-        // A field that holds a whole marking judges it against the parts that
-        // name it: every process call carries their current markings (see
-        // ComponentOptions.resolveParts). A facet is one category of a marking,
-        // not the whole, so it never does.
-        // A facet's composer judges its draft with what the rest of its
-        // marking holds (see ComponentOptions.resolveFacetSiblings).
+        // A facet judges its draft with the rest of the marking and its
+        // parts. A value inferred from a part may be absent from the whole's
+        // text, even when the store has already settled it.
         if (facetOfId && facetCategory && storeEligible) {
+            if (readsParts && !holdsPart(el))
+                componentOpts.resolveParts = () =>
+                    this.documentPartsOf(facetOfId);
             componentOpts.resolveFacetJudgment = () =>
                 this.store.get(facetOfId);
             componentOpts.resolveFacetSiblings = () =>

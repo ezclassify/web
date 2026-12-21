@@ -132,25 +132,21 @@ for (const remote of [false, true]) {
             editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
             await settle();
             // The field reads its text, offers its options and judges what it
-            // holds (6); the store commits the whole and evaluates its named
-            // condition (2); the decision flow judges the record scope (the
-            // header scope's judgment is the field's own) and the whole,
-            // asks once for options and writes its step (4); the store
-            // rolls up the level and reads the part fields against the new
-            // whole (2); the facets refresh (1) and the computed banner reads
-            // its empty part against the whole (1). Nothing judges a view's
-            // text again, and nothing writes what the commit already wrote.
+            // holds (6). The store commits the whole with its facet choices
+            // and evaluates the named condition (2). The flow judges the
+            // record scope and whole, asks for replacement and additive
+            // options and writes its step (5). The rollups and part fields
+            // account for the remaining three reads.
             expect(distinct(engine, from).size).toBe(16);
 
             from = engine.calls.length;
             await publishFacetSelection(ui.store, 'doc', 'signer', ['ALICE']);
             await settle();
-            // The store commits the whole and evaluates its condition (2), the
-            // marking is written in the two scopes' formats (2), the decision
-            // flow judges both scopes and the whole and asks once for
-            // options (4), the store rolls up the level and reads the parts
-            // against the whole (2), and the facets refresh (2).
-            expect(distinct(engine, from).size).toBe(12);
+            // The store reads the document with its facets and its condition
+            // (2), writes the two scopes (2), judges both scopes and the whole
+            // with replacement and additive choices (5), then refreshes the
+            // level and its parts (2).
+            expect(distinct(engine, from).size).toBe(11);
 
             from = engine.calls.length;
             body.focus();

@@ -110,6 +110,7 @@ export class SingleSelect extends ComponentBase {
     private isDropdownMode = true;
     /** The native <select> element used in dropdown mode. */
     private dropdownEl: HTMLSelectElement | null = null;
+    private disabledByInference = false;
     private releaseNativeDropdown: (() => void) | null = null;
     private dropdownPlaceholder = '';
     private nativeDefaultValue = '';
@@ -158,6 +159,12 @@ export class SingleSelect extends ComponentBase {
     private _labelIdPrefix = Math.random().toString(36).slice(2, 8);
 
     protected override hasClearValue(): boolean {
+        if (
+            this.primaryCategory &&
+            this.inferredConceptId() &&
+            !this.selectedConceptId()
+        )
+            return false;
         return super.hasClearValue() || this.pendingText !== null;
     }
 
@@ -385,6 +392,7 @@ export class SingleSelect extends ComponentBase {
             this.releaseNativeDropdown = () => {
                 select.removeEventListener('change', onChange);
                 form?.removeEventListener('reset', onReset);
+                if (this.disabledByInference) select.disabled = false;
                 if (!hadClass) select.classList.remove(styleClass);
                 if (!hadClassAttribute && !select.className)
                     select.removeAttribute('class');
@@ -566,6 +574,14 @@ export class SingleSelect extends ComponentBase {
         return [...origins].find(([, origin]) => origin === 'inferred')?.[0];
     }
 
+    /** A value derived by the scheme is editable only if also offered. */
+    private inferredOnly(conceptId: string): boolean {
+        return (
+            !this.availability.canChoose(this.primaryCategory.id, conceptId) &&
+            this.inferredConceptId() === conceptId
+        );
+    }
+
     private selectedConceptId(): string | undefined {
         const origins = choiceOrigins(this.assertions, this.primaryCategory.id);
         return (
@@ -607,14 +623,15 @@ export class SingleSelect extends ComponentBase {
      */
     private renderDropdown(): void {
         if (!this.dropdownEl) return;
-        const visible = this._visibleConcepts;
-        const hints = this.visibleHints();
         const explicit = this.selectedConceptId();
-        const inferred = explicit
-            ? undefined
-            : this.cardConcepts.find(
-                  (entry) => entry.conceptId === this.inferredConceptId(),
-              );
+        const inferredId = explicit ? undefined : this.inferredConceptId();
+        const inferred = this.cardConcepts.find(
+            (entry) => entry.conceptId === inferredId,
+        );
+        const visible = this.visibleChoices()
+            .filter((choice) => !choice.readOnly)
+            .map(({ concept }) => concept);
+        const hints = this.visibleHints();
         const existingValues = Array.from(this.dropdownEl.options)
             .slice(1)
             .map((option) => option.value);
@@ -657,6 +674,19 @@ export class SingleSelect extends ComponentBase {
         // An inferred value uses the placeholder so choosing its real native
         // option is an observable change and can state it explicitly.
         this.dropdownEl.value = explicit ?? '';
+        // Leave a host's own disabled state in place when choices return.
+        const fixed = !!inferred && visible.length === 0;
+        this.dropdownEl.parentElement?.classList.toggle(
+            'select-dropdown-field--derived',
+            fixed,
+        );
+        if (fixed && !this.dropdownEl.disabled) {
+            this.disabledByInference = true;
+            this.dropdownEl.disabled = true;
+        } else if (!fixed && this.disabledByInference) {
+            this.dropdownEl.disabled = false;
+            this.disabledByInference = false;
+        }
 
         const entry =
             visible.find((concept) => concept.conceptId === explicit) ??
@@ -701,6 +731,8 @@ export class SingleSelect extends ComponentBase {
             card.className = 'select-card';
             card.toggleAttribute('data-inferred', isInferred);
             card.setAttribute('role', 'radio');
+            if (isInferred && this.inferredOnly(entry.conceptId))
+                card.setAttribute('aria-disabled', 'true');
             card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
             // Roving tabindex: follow the explicit focus position when set; otherwise
             // land on the selected card so a keyboard user tabs directly to their
@@ -915,7 +947,11 @@ export class SingleSelect extends ComponentBase {
         const existing = target.querySelector<HTMLInputElement>(
             '.select-card-text-field',
         );
+        const readOnly =
+            this.inferredOnly(entry.conceptId) ||
+            !!this.enhancedInput?.matches(':disabled, [readonly]');
         if (existing?.dataset.conceptId === entry.conceptId) {
+            existing.readOnly = readOnly;
             const value =
                 this.pendingText?.conceptId === entry.conceptId
                     ? this.pendingText.value
@@ -1036,9 +1072,7 @@ export class SingleSelect extends ComponentBase {
             }
         });
         textField.addEventListener('blur', validateField);
-        textField.readOnly = !!this.enhancedInput?.matches(
-            ':disabled, [readonly]',
-        );
+        textField.readOnly = readOnly;
         inputWrap.append(textField, errorEl);
         addTextClear(textField);
         if (
@@ -1092,6 +1126,7 @@ export class SingleSelect extends ComponentBase {
         if (
             !entry ||
             this._destroyed ||
+            this.inferredOnly(entry.conceptId) ||
             this.enhancedInput?.matches(':disabled, [readonly]')
         )
             return;

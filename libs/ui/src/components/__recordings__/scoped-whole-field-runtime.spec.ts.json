@@ -69,7 +69,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -149,116 +149,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "02ca132dba797779451d2c6fe48034edc0d232be31bf8cbd8b5eae5c06a684ca": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "capco-demo",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "capco-operations-demo-guide",
-                            "kind": "guide",
-                            "version": "2026.1.0"
-                        },
-                        {
-                            "id": "capco-intel-demo-guide",
-                            "kind": "guide",
-                            "version": "2025.4.0"
-                        },
-                        {
-                            "id": "capco-demo-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "capco-demo",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "capco-demo",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "owner_producer",
-                            "conceptId": "USA",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "classification",
-                            "conceptId": "SECRET",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "classification",
-                                "conceptId": "SECRET"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "owner_producer",
-                                "conceptId": "USA"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#c8102e",
-                        "text": "#ffffff"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "classification",
-                                    "conceptId": "SECRET"
-                                }
-                            ],
-                            "categoryId": "classification",
-                            "id": "e1",
-                            "kind": "exceeds-whole",
-                            "message": "This portion exceeds its banner: the banner does not cover SECRET."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "classification/portion",
-                        "role": "part",
-                        "scope": "classification",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -421,7 +312,116 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "08edc6447009b47ed2ea61c691318ee91588d9f44d68231f03d5b3153b157413": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET"
+                                }
+                            ],
+                            "categoryId": "classification",
+                            "id": "e1",
+                            "kind": "exceeds-whole",
+                            "message": "This portion exceeds its banner: the banner does not cover SECRET."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "classification/portion",
+                        "role": "part",
+                        "scope": "classification",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SECRET",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -517,7 +517,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -597,7 +597,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -720,7 +720,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -947,7 +947,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1073,7 +1073,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1215,7 +1215,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1517,7 +1517,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1645,7 +1645,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1947,7 +1947,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2092,7 +2092,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2355,7 +2355,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2452,7 +2452,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2532,7 +2532,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2596,7 +2596,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2828,7 +2828,183 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "22ef2530f5942dd32ae85033295064a0856bb9eb55182b15b399ccedf670b9fa": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "A classification level is required.",
+                            "ruleId": "classification-level-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "aem": { "suggestions": [], "warnings": [] },
+                        "authority_type": { "suggestions": [], "warnings": [] },
+                        "classification": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "UNCLASSIFIED",
+                                    "description": "Unclassified",
+                                    "group": "Classification Level",
+                                    "kind": "concept",
+                                    "label": "UNCLASSIFIED",
+                                    "name": "Unclassified",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "UNCLASSIFIED",
+                                        "banner_abbreviation": "UNCLASSIFIED",
+                                        "default": "U"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "CONFIDENTIAL",
+                                    "description": "Confidential",
+                                    "group": "Classification Level",
+                                    "kind": "concept",
+                                    "label": "CONFIDENTIAL",
+                                    "name": "Confidential",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "CONFIDENTIAL",
+                                        "banner_abbreviation": "CONFIDENTIAL",
+                                        "default": "C"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET",
+                                    "description": "Secret",
+                                    "group": "Classification Level",
+                                    "kind": "concept",
+                                    "label": "SECRET",
+                                    "name": "Secret",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "SECRET",
+                                        "banner_abbreviation": "SECRET",
+                                        "default": "S"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "TOP_SECRET",
+                                    "description": "Top Secret",
+                                    "group": "Classification Level",
+                                    "kind": "concept",
+                                    "label": "TOP SECRET",
+                                    "name": "Top Secret",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "TOP SECRET",
+                                        "banner_abbreviation": "TOP SECRET",
+                                        "default": "TS"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "classified_by": { "suggestions": [], "warnings": [] },
+                        "declass_event_date": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_code": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_limit": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_portions": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_type": { "suggestions": [], "warnings": [] },
+                        "derivative_source_type": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "display_only_countries": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "dissemination": { "suggestions": [], "warnings": [] },
+                        "owner_producer": { "suggestions": [], "warnings": [] },
+                        "reason_code": { "suggestions": [], "warnings": [] },
+                        "rel_to_countries": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "sci_controls": { "suggestions": [], "warnings": [] },
+                        "source_list": { "suggestions": [], "warnings": [] }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2986,7 +3162,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3074,7 +3250,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3376,7 +3552,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3472,7 +3648,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3535,7 +3711,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3767,7 +3943,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3878,7 +4054,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4014,7 +4190,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4142,7 +4318,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4346,7 +4522,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4474,7 +4650,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4670,25 +4846,6 @@
                                         "default": "50X",
                                         "portion": "50X"
                                     }
-                                },
-                                {
-                                    "categoryId": "declass_type",
-                                    "conceptId": "DECLASS_NA_AEA",
-                                    "description": "Not Applicable",
-                                    "group": "Declassification Instruction Type",
-                                    "kind": "concept",
-                                    "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                                    "name": "Not Applicable",
-                                    "order": 2,
-                                    "requires": [
-                                        { "conceptId": "RD", "display": "RD" },
-                                        { "conceptId": "FRD", "display": "FRD" }
-                                    ],
-                                    "selected": false,
-                                    "views": {
-                                        "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                                        "ism": "AEA"
-                                    }
                                 }
                             ],
                             "warnings": []
@@ -4703,7 +4860,210 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2f87f032df4f1a3e89c1f7302d8cf99c8a18ea0f1ba4080ebb4a94edcc9b8468": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "aem": { "suggestions": [], "warnings": [] },
+                        "authority_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "OCA",
+                                    "description": "Original Classification Authority",
+                                    "group": "Classification Authority Type",
+                                    "kind": "concept",
+                                    "label": "OCA",
+                                    "name": "Original Classification Authority",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Original Classification Authority",
+                                        "default": "OCA",
+                                        "portion": "OCA"
+                                    }
+                                },
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE",
+                                    "description": "Derivative Classification",
+                                    "group": "Classification Authority Type",
+                                    "kind": "concept",
+                                    "label": "Derivative",
+                                    "name": "Derivative Classification",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Derivative Classification",
+                                        "default": "Derivative",
+                                        "portion": "Derivative"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "classification": { "suggestions": [], "warnings": [] },
+                        "classified_by": { "suggestions": [], "warnings": [] },
+                        "declass_event_date": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_code": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_limit": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_portions": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_DATE",
+                                    "description": "Specific Date",
+                                    "group": "Declassification Instruction Type",
+                                    "kind": "concept",
+                                    "label": "YYYYMMDD",
+                                    "name": "Specific Date",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}",
+                                        "portion": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_EVENT",
+                                    "description": "Event-Based Declassification",
+                                    "group": "Declassification Instruction Type",
+                                    "kind": "concept",
+                                    "label": "Event description (e.g. completion of a specific operation)",
+                                    "name": "Event-Based Declassification",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}",
+                                        "portion": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_25X",
+                                    "description": "25-Year Exemption",
+                                    "group": "Declassification Instruction Type",
+                                    "kind": "concept",
+                                    "label": "25X",
+                                    "name": "25-Year Exemption",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "25X",
+                                        "portion": "25X"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_50X",
+                                    "description": "50-Year Exemption",
+                                    "group": "Declassification Instruction Type",
+                                    "kind": "concept",
+                                    "label": "50X",
+                                    "name": "50-Year Exemption",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "50X",
+                                        "portion": "50X"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "derivative_source_type": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "display_only_countries": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "dissemination": { "suggestions": [], "warnings": [] },
+                        "owner_producer": { "suggestions": [], "warnings": [] },
+                        "reason_code": { "suggestions": [], "warnings": [] },
+                        "rel_to_countries": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "sci_controls": { "suggestions": [], "warnings": [] },
+                        "source_list": { "suggestions": [], "warnings": [] }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4766,7 +5126,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4910,7 +5270,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5028,7 +5388,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5232,7 +5592,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5454,7 +5814,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5552,7 +5912,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5646,6 +6006,14 @@
                     "single": true
                 },
                 {
+                    "id": "declass_portions",
+                    "label": "Portions Exempt from Automatic Declassification",
+                    "required": false,
+                    "scopes": ["authority"],
+                    "single": false,
+                    "sort": ["position"]
+                },
+                {
                     "id": "declass_exempt_code",
                     "label": "Exemption Code",
                     "required": false,
@@ -5677,7 +6045,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -5854,7 +6222,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5899,7 +6267,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5987,7 +6355,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6030,7 +6398,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -6187,7 +6555,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6309,7 +6677,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6382,7 +6750,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6559,7 +6927,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6639,7 +7007,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6853,7 +7221,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7007,7 +7375,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7103,7 +7471,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7176,7 +7544,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7185,7 +7553,7 @@
         "5c037ceca52e369fcb4c7b20bfa6484b1dbbb4b3b91cc6e835ba77be939fb99c": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -7486,7 +7854,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7593,87 +7961,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "64ff4220e73a4bfa6f2ce3bd277ef79e563f94090a9dd0c573ba1da768203073": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "capco-demo",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "capco-operations-demo-guide",
-                            "kind": "guide",
-                            "version": "2026.1.0"
-                        },
-                        {
-                            "id": "capco-intel-demo-guide",
-                            "kind": "guide",
-                            "version": "2025.4.0"
-                        },
-                        {
-                            "id": "capco-demo-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "capco-demo",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "capco-demo",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "owner_producer",
-                            "conceptId": "USA",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "classification",
-                            "conceptId": "SECRET",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#c8102e",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "owner_producer",
-                            "concepts": ["USA"],
-                            "reason": "This step applies unconditionally. Derive FGI categories from owner_producer at rollup time. Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "classification",
-                            "concepts": ["SECRET"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "SECRET",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7761,7 +8049,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7883,7 +8171,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7951,7 +8239,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8105,7 +8393,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8117,7 +8405,7 @@
                 { "id": "authority", "label": "Classification Authority Block" }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -8213,7 +8501,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8387,7 +8675,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8467,7 +8755,237 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7a1f531b478e7169e987b1bce071ad3be422ba55327a3fbd65f7e0afc2f29e07": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "A classification level is required.",
+                            "ruleId": "classification-level-required"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "owner_producer",
+                                    "conceptId": "USA"
+                                }
+                            ],
+                            "categoryId": "owner_producer",
+                            "id": "e2",
+                            "kind": "part-coverage",
+                            "message": "The banner does not cover USA (Owner/Producer Country), which a portion carries."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET"
+                                }
+                            ],
+                            "categoryId": "classification",
+                            "id": "e3",
+                            "kind": "part-coverage",
+                            "message": "The banner does not cover SECRET, which a portion carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owner_producer",
+                            "concepts": ["USA"],
+                            "reason": "This step applies unconditionally. Derive FGI categories from owner_producer at rollup time. Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "classification",
+                            "concepts": ["SECRET"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET"
+                                }
+                            ],
+                            "displayColor": {
+                                "background": "#c8102e",
+                                "text": "#ffffff"
+                            },
+                            "keeps": [],
+                            "message": "Add SECRET.",
+                            "removes": [],
+                            "rendered": "SECRET",
+                            "resolves": ["e1", "e2", "e3"]
+                        }
+                    ],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "aem": { "suggestions": [], "warnings": [] },
+                        "authority_type": { "suggestions": [], "warnings": [] },
+                        "classification": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "UNCLASSIFIED",
+                                    "description": "Unclassified",
+                                    "group": "Classification Level",
+                                    "kind": "concept",
+                                    "label": "UNCLASSIFIED",
+                                    "name": "Unclassified",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "UNCLASSIFIED",
+                                        "banner_abbreviation": "UNCLASSIFIED",
+                                        "default": "U"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "CONFIDENTIAL",
+                                    "description": "Confidential",
+                                    "group": "Classification Level",
+                                    "kind": "concept",
+                                    "label": "CONFIDENTIAL",
+                                    "name": "Confidential",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "CONFIDENTIAL",
+                                        "banner_abbreviation": "CONFIDENTIAL",
+                                        "default": "C"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET",
+                                    "description": "Secret",
+                                    "group": "Classification Level",
+                                    "kind": "concept",
+                                    "label": "SECRET",
+                                    "name": "Secret",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "SECRET",
+                                        "banner_abbreviation": "SECRET",
+                                        "default": "S"
+                                    }
+                                },
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "TOP_SECRET",
+                                    "description": "Top Secret",
+                                    "group": "Classification Level",
+                                    "kind": "concept",
+                                    "label": "TOP SECRET",
+                                    "name": "Top Secret",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "TOP SECRET",
+                                        "banner_abbreviation": "TOP SECRET",
+                                        "default": "TS"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "classified_by": { "suggestions": [], "warnings": [] },
+                        "declass_event_date": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_code": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_limit": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_portions": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_type": { "suggestions": [], "warnings": [] },
+                        "derivative_source_type": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "display_only_countries": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "dissemination": { "suggestions": [], "warnings": [] },
+                        "owner_producer": { "suggestions": [], "warnings": [] },
+                        "reason_code": { "suggestions": [], "warnings": [] },
+                        "rel_to_countries": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "sci_controls": { "suggestions": [], "warnings": [] },
+                        "source_list": { "suggestions": [], "warnings": [] }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8563,7 +9081,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8631,7 +9149,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8833,7 +9351,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -9081,25 +9599,6 @@
                                         "default": "50X",
                                         "portion": "50X"
                                     }
-                                },
-                                {
-                                    "categoryId": "declass_type",
-                                    "conceptId": "DECLASS_NA_AEA",
-                                    "description": "Not Applicable",
-                                    "group": "Declassification Instruction Type",
-                                    "kind": "concept",
-                                    "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                                    "name": "Not Applicable",
-                                    "order": 2,
-                                    "requires": [
-                                        { "conceptId": "RD", "display": "RD" },
-                                        { "conceptId": "FRD", "display": "FRD" }
-                                    ],
-                                    "selected": false,
-                                    "views": {
-                                        "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                                        "ism": "AEA"
-                                    }
                                 }
                             ],
                             "warnings": []
@@ -9146,7 +9645,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -9256,7 +9755,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -9322,7 +9821,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -9452,7 +9951,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -9739,7 +10238,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -10099,7 +10598,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -10228,32 +10727,13 @@
                             "order": 2,
                             "selected": false,
                             "views": { "default": "50X", "portion": "50X" }
-                        },
-                        {
-                            "categoryId": "declass_type",
-                            "conceptId": "DECLASS_NA_AEA",
-                            "description": "Not Applicable",
-                            "group": "Declassification Instruction Type",
-                            "kind": "concept",
-                            "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                            "name": "Not Applicable",
-                            "order": 2,
-                            "requires": [
-                                { "conceptId": "RD", "display": "RD" },
-                                { "conceptId": "FRD", "display": "FRD" }
-                            ],
-                            "selected": false,
-                            "views": {
-                                "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                                "ism": "AEA"
-                            }
                         }
                     ],
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -10430,7 +10910,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -10693,7 +11173,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -10789,7 +11269,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -10963,7 +11443,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -11043,7 +11523,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -11245,7 +11725,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -11412,7 +11892,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -11485,7 +11965,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -11707,7 +12187,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -11911,7 +12391,247 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "99650d4f1e79dcf55ce55205da15f06612db64181e7b6f5e57dbd9d7e36fe57f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET"
+                                }
+                            ],
+                            "categoryId": "classification",
+                            "id": "e1",
+                            "kind": "part-coverage",
+                            "message": "The banner does not cover S, which a portion carries."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "owner_producer",
+                                    "conceptId": "USA"
+                                }
+                            ],
+                            "categoryId": "owner_producer",
+                            "id": "e2",
+                            "kind": "part-coverage",
+                            "message": "The banner does not cover USA (Owner/Producer Country), which a portion carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owner_producer",
+                            "concepts": ["USA"],
+                            "reason": "This step applies unconditionally. Derive FGI categories from owner_producer at rollup time. Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "classification",
+                            "concepts": ["SECRET"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "aem": { "suggestions": [], "warnings": [] },
+                        "authority_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "OCA",
+                                    "description": "Original Classification Authority",
+                                    "group": "Classification Authority Type",
+                                    "kind": "concept",
+                                    "label": "OCA",
+                                    "name": "Original Classification Authority",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Original Classification Authority",
+                                        "default": "OCA",
+                                        "portion": "OCA"
+                                    }
+                                },
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE",
+                                    "description": "Derivative Classification",
+                                    "group": "Classification Authority Type",
+                                    "kind": "concept",
+                                    "label": "Derivative",
+                                    "name": "Derivative Classification",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "banner": "Derivative Classification",
+                                        "default": "Derivative",
+                                        "portion": "Derivative"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "classification": { "suggestions": [], "warnings": [] },
+                        "classified_by": { "suggestions": [], "warnings": [] },
+                        "declass_event_date": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_code": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_exempt_limit": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_portions": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "declass_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_DATE",
+                                    "description": "Specific Date",
+                                    "group": "Declassification Instruction Type",
+                                    "kind": "concept",
+                                    "label": "YYYYMMDD",
+                                    "name": "Specific Date",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}",
+                                        "portion": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_EVENT",
+                                    "description": "Event-Based Declassification",
+                                    "group": "Declassification Instruction Type",
+                                    "kind": "concept",
+                                    "label": "Event description (e.g. completion of a specific operation)",
+                                    "name": "Event-Based Declassification",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "{value}",
+                                        "ism": "{value}",
+                                        "portion": "{value}"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_25X",
+                                    "description": "25-Year Exemption",
+                                    "group": "Declassification Instruction Type",
+                                    "kind": "concept",
+                                    "label": "25X",
+                                    "name": "25-Year Exemption",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "25X",
+                                        "portion": "25X"
+                                    }
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_50X",
+                                    "description": "50-Year Exemption",
+                                    "group": "Declassification Instruction Type",
+                                    "kind": "concept",
+                                    "label": "50X",
+                                    "name": "50-Year Exemption",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "50X",
+                                        "portion": "50X"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "derivative_source_type": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "display_only_countries": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "dissemination": { "suggestions": [], "warnings": [] },
+                        "owner_producer": { "suggestions": [], "warnings": [] },
+                        "reason_code": { "suggestions": [], "warnings": [] },
+                        "rel_to_countries": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "sci_controls": { "suggestions": [], "warnings": [] },
+                        "source_list": { "suggestions": [], "warnings": [] }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -11979,7 +12699,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -12161,7 +12881,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -12279,7 +12999,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -12666,7 +13386,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -12909,108 +13629,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "a7db32fca71e972d1280f7c9f142c2cdae007c53bcf262a96728d95836b142f3": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "capco-demo",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "capco-operations-demo-guide",
-                            "kind": "guide",
-                            "version": "2026.1.0"
-                        },
-                        {
-                            "id": "capco-intel-demo-guide",
-                            "kind": "guide",
-                            "version": "2025.4.0"
-                        },
-                        {
-                            "id": "capco-demo-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "capco-demo",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "capco-demo",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "owner_producer",
-                            "conceptId": "USA",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "classification",
-                            "conceptId": "SECRET",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "classification",
-                                "conceptId": "SECRET"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "owner_producer",
-                                "conceptId": "USA"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#c8102e",
-                        "text": "#ffffff"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "classification",
-                                    "conceptId": "SECRET"
-                                }
-                            ],
-                            "categoryId": "classification",
-                            "id": "e1",
-                            "kind": "exceeds-whole",
-                            "message": "This portion exceeds its banner: the banner does not cover SECRET."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "S",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -13100,7 +13719,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -13277,161 +13896,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "aade990958d4709c9f7db178732c73e1675a4a47bae17a1677b6b2dc75ad3b75": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "capco-demo",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "capco-operations-demo-guide",
-                            "kind": "guide",
-                            "version": "2026.1.0"
-                        },
-                        {
-                            "id": "capco-intel-demo-guide",
-                            "kind": "guide",
-                            "version": "2025.4.0"
-                        },
-                        {
-                            "id": "capco-demo-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "capco-demo",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "capco-demo",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "authority_type",
-                            "conceptId": "OCA",
-                            "description": "Original Classification Authority",
-                            "group": "Classification Authority Type",
-                            "kind": "concept",
-                            "label": "OCA",
-                            "name": "Original Classification Authority",
-                            "order": 2,
-                            "selected": false,
-                            "views": {
-                                "banner": "Original Classification Authority",
-                                "default": "OCA",
-                                "portion": "OCA"
-                            }
-                        },
-                        {
-                            "categoryId": "authority_type",
-                            "conceptId": "DERIVATIVE",
-                            "description": "Derivative Classification",
-                            "group": "Classification Authority Type",
-                            "kind": "concept",
-                            "label": "Derivative",
-                            "name": "Derivative Classification",
-                            "order": 2,
-                            "selected": false,
-                            "views": {
-                                "banner": "Derivative Classification",
-                                "default": "Derivative",
-                                "portion": "Derivative"
-                            }
-                        },
-                        {
-                            "categoryId": "declass_type",
-                            "conceptId": "DECLASS_DATE",
-                            "description": "Specific Date",
-                            "group": "Declassification Instruction Type",
-                            "kind": "concept",
-                            "label": "YYYYMMDD",
-                            "name": "Specific Date",
-                            "order": 2,
-                            "selected": false,
-                            "views": {
-                                "default": "{value}",
-                                "ism": "{value}",
-                                "portion": "{value}"
-                            }
-                        },
-                        {
-                            "categoryId": "declass_type",
-                            "conceptId": "DECLASS_EVENT",
-                            "description": "Event-Based Declassification",
-                            "group": "Declassification Instruction Type",
-                            "kind": "concept",
-                            "label": "Event description (e.g. completion of a specific operation)",
-                            "name": "Event-Based Declassification",
-                            "order": 2,
-                            "selected": false,
-                            "views": {
-                                "default": "{value}",
-                                "ism": "{value}",
-                                "portion": "{value}"
-                            }
-                        },
-                        {
-                            "categoryId": "declass_type",
-                            "conceptId": "DECLASS_25X",
-                            "description": "25-Year Exemption",
-                            "group": "Declassification Instruction Type",
-                            "kind": "concept",
-                            "label": "25X",
-                            "name": "25-Year Exemption",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "25X", "portion": "25X" }
-                        },
-                        {
-                            "categoryId": "declass_type",
-                            "conceptId": "DECLASS_50X",
-                            "description": "50-Year Exemption",
-                            "group": "Declassification Instruction Type",
-                            "kind": "concept",
-                            "label": "50X",
-                            "name": "50-Year Exemption",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "50X", "portion": "50X" }
-                        },
-                        {
-                            "categoryId": "declass_type",
-                            "conceptId": "DECLASS_NA_AEA",
-                            "description": "Not Applicable",
-                            "group": "Declassification Instruction Type",
-                            "kind": "concept",
-                            "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                            "name": "Not Applicable",
-                            "order": 2,
-                            "requires": [
-                                { "conceptId": "RD", "display": "RD" },
-                                { "conceptId": "FRD", "display": "FRD" }
-                            ],
-                            "selected": false,
-                            "views": {
-                                "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                                "ism": "AEA"
-                            }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -13559,7 +14024,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -13647,7 +14112,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -14264,9 +14729,39 @@
                     "position": 0,
                     "rank": 801,
                     "views": {
-                        "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
+                        "default": "Atomic Energy Act exception",
                         "ism": "AEA"
                     }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["declass_portions"],
+                    "citation": "2016 IC Markings System Register and Manual, pp. 31–33",
+                    "id": "NA_RD",
+                    "name": "RD",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "RD" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["declass_portions"],
+                    "citation": "2016 IC Markings System Register and Manual, pp. 31–33",
+                    "id": "NA_FRD",
+                    "name": "FRD",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "FRD" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["declass_portions"],
+                    "citation": "2016 IC Markings System Register and Manual, pp. 31–33",
+                    "id": "NA_NSI",
+                    "name": "See source list for NSI portions.",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "See source list for NSI portions." }
                 },
                 {
                     "aliases": [],
@@ -14473,7 +14968,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -14700,7 +15195,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -14867,7 +15362,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -15027,7 +15522,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -15217,7 +15712,87 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b332e93971d62df46fa0a0909087fe5fe68ee8728b0075b5f92414bd738e50c7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "owner_producer",
+                            "concepts": ["USA"],
+                            "reason": "This step applies unconditionally. Derive FGI categories from owner_producer at rollup time. Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "classification",
+                            "concepts": ["SECRET"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECRET",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -15260,7 +15835,7 @@
                 "result": { "suggestions": [], "warnings": [] }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -15303,7 +15878,7 @@
                 "result": { "suggestions": [], "warnings": [] }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -15371,7 +15946,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -15658,7 +16233,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -15746,7 +16321,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -15834,7 +16409,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -15934,7 +16509,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -16030,7 +16605,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -16283,7 +16858,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -16421,7 +16996,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -16578,7 +17153,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -16704,7 +17279,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -16822,7 +17397,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -17122,7 +17697,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -17167,7 +17742,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -17327,7 +17902,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -17457,7 +18032,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -17525,7 +18100,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -17621,7 +18196,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -17758,7 +18333,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -17967,6 +18542,7 @@
                         "derivative_source_type",
                         "reason_code",
                         "declass_type",
+                        "declass_portions",
                         "declass_exempt_code",
                         "declass_exempt_limit",
                         "source_list"
@@ -18038,7 +18614,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -18212,7 +18788,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -18280,7 +18856,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -18389,7 +18965,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -18575,7 +19151,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -18663,7 +19239,108 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e1f977a1e5672c81df13a5efba55c38ae690320c60e582a43064e13df2790abc": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET"
+                                }
+                            ],
+                            "categoryId": "classification",
+                            "id": "e1",
+                            "kind": "exceeds-whole",
+                            "message": "This portion exceeds its banner: the banner does not cover SECRET."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "S",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -18789,7 +19466,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -19074,25 +19751,6 @@
                                         "default": "50X",
                                         "portion": "50X"
                                     }
-                                },
-                                {
-                                    "categoryId": "declass_type",
-                                    "conceptId": "DECLASS_NA_AEA",
-                                    "description": "Not Applicable",
-                                    "group": "Declassification Instruction Type",
-                                    "kind": "concept",
-                                    "label": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                                    "name": "Not Applicable",
-                                    "order": 2,
-                                    "requires": [
-                                        { "conceptId": "RD", "display": "RD" },
-                                        { "conceptId": "FRD", "display": "FRD" }
-                                    ],
-                                    "selected": false,
-                                    "views": {
-                                        "default": "N/A to RD/FRD/TFNI portions. See source list for NSI portions.",
-                                        "ism": "AEA"
-                                    }
                                 }
                             ],
                             "warnings": []
@@ -19139,7 +19797,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -19265,7 +19923,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -19361,7 +20019,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -19538,7 +20196,236 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f3cbcd9be5b5b1bca4fb32192970760de9e2557d9efe5eed950b68a2b7f97dc0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "adds": [
+                                {
+                                    "categoryId": "authority_type",
+                                    "conceptId": "DERIVATIVE"
+                                }
+                            ],
+                            "kind": "rule",
+                            "message": "Rule \"source-identifies-derivative-authority\": added \"DERIVATIVE\" to category \"authority_type\"",
+                            "ruleId": "source-identifies-derivative-authority",
+                            "triggerConceptIds": ["DECLASS_DATE"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "classified_by",
+                            "conceptId": "CLASSIFIED_BY_TEXT",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "John Smith"
+                        },
+                        {
+                            "categoryId": "derivative_source_type",
+                            "conceptId": "MULTIPLE_SOURCES",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "declass_type",
+                            "conceptId": "DECLASS_DATE",
+                            "confidence": "certain",
+                            "source": "parse",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "authority_type",
+                            "conceptId": "DERIVATIVE",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "source-identifies-derivative-authority"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classified_by",
+                                "conceptId": "CLASSIFIED_BY_TEXT",
+                                "value": "John Smith"
+                            },
+                            {
+                                "categoryId": "derivative_source_type",
+                                "conceptId": "MULTIPLE_SOURCES"
+                            },
+                            {
+                                "categoryId": "declass_type",
+                                "conceptId": "DECLASS_DATE",
+                                "value": "2050-12-31"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "authority_type",
+                                "conceptId": "DERIVATIVE"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "A classification level is required.",
+                            "ruleId": "classification-level-required"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "owner_producer",
+                                    "conceptId": "USA"
+                                }
+                            ],
+                            "categoryId": "owner_producer",
+                            "id": "e2",
+                            "kind": "part-coverage",
+                            "message": "The banner does not cover USA (Owner/Producer Country), which a portion carries."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET"
+                                }
+                            ],
+                            "categoryId": "classification",
+                            "id": "e3",
+                            "kind": "part-coverage",
+                            "message": "The banner does not cover SECRET, which a portion carries."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owner_producer",
+                            "concepts": ["USA"],
+                            "reason": "This step applies unconditionally. Derive FGI categories from owner_producer at rollup time. Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "classification",
+                            "concepts": ["SECRET"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET"
+                                }
+                            ],
+                            "displayColor": {
+                                "background": "#c8102e",
+                                "text": "#ffffff"
+                            },
+                            "keeps": [
+                                {
+                                    "categoryId": "classified_by",
+                                    "conceptId": "CLASSIFIED_BY_TEXT",
+                                    "value": "John Smith"
+                                },
+                                {
+                                    "categoryId": "derivative_source_type",
+                                    "conceptId": "MULTIPLE_SOURCES"
+                                },
+                                {
+                                    "categoryId": "declass_type",
+                                    "conceptId": "DECLASS_DATE",
+                                    "value": "2050-12-31"
+                                }
+                            ],
+                            "message": "Add SECRET.",
+                            "removes": [],
+                            "rendered": "SECRET\nClassified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231",
+                            "resolves": ["e1", "e2", "e3"]
+                        }
+                    ],
+                    "rendered": "Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231",
+                    "renders": {
+                        "classification/banner_abbreviation": {
+                            "assessment": {
+                                "collapsed": [],
+                                "conflicts": [],
+                                "emitted": [],
+                                "omitted": [
+                                    {
+                                        "categoryId": "classified_by",
+                                        "conceptId": "CLASSIFIED_BY_TEXT",
+                                        "value": "John Smith"
+                                    },
+                                    {
+                                        "categoryId": "derivative_source_type",
+                                        "conceptId": "MULTIPLE_SOURCES"
+                                    },
+                                    {
+                                        "categoryId": "declass_type",
+                                        "conceptId": "DECLASS_DATE",
+                                        "value": "2050-12-31"
+                                    },
+                                    {
+                                        "categoryId": "authority_type",
+                                        "conceptId": "DERIVATIVE"
+                                    }
+                                ],
+                                "unrepresentable": []
+                            },
+                            "rendered": ""
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -19636,7 +20523,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -19843,7 +20730,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -20096,7 +20983,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -20176,7 +21063,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -20366,7 +21253,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -20474,7 +21361,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "e252638717b04565bda24a01e892902af89bdaab4edec1e2f72fa28634662fdf",
+                "x-ezclassify-resolved-composition": "8b12741e70312ef0a64636c478f58104f76706e9275c13d393be408ea15fcb76",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

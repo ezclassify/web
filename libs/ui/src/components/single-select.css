@@ -357,6 +357,16 @@
 .select-dropdown-field:has(> select:open)::after {
     transform: translateY(-25%) rotate(225deg);
 }
+.select-dropdown-field.select-dropdown-field--derived {
+    --select-chevron-slot: 0px;
+}
+.select-dropdown-field--derived::after,
+.select-dropdown-field--derived .ez-clear-button[data-mode='clear'] {
+    display: none;
+}
+.select-dropdown-field--derived > select {
+    cursor: default;
+}
 .select-dropdown {
     appearance: none;
     flex: 1;

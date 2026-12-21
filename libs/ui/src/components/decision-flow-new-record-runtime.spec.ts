@@ -85,11 +85,23 @@ async function settle() {
     await demoRuntimeSettled();
 }
 
-async function mount(contextId: string) {
+async function mount(
+    contextId: string,
+    saved?: { marking: string; block: string; summary: string },
+) {
     Element.prototype.scrollIntoView = vi.fn();
     const client = await connectDemoContext({ contextId });
     document.body.innerHTML = FORM;
     const root = document.querySelector<HTMLElement>('#root')!;
+    if (saved) {
+        root.querySelector<HTMLInputElement>('#doc')!.value = saved.marking;
+        root.querySelector<HTMLInputElement>('#guided-level')!.value =
+            saved.marking;
+        root.querySelector<HTMLTextAreaElement>('#guided-block')!.value =
+            saved.block;
+        root.querySelector<HTMLTextAreaElement>('#summary')!.value =
+            saved.summary;
+    }
     const ready = new Promise<void>((resolve) =>
         root.addEventListener('ezclassify:ready', () => resolve(), {
             once: true,
@@ -262,6 +274,91 @@ describe(
                     )
                     .map((option) => option.dataset.conceptId),
             ).toEqual(['RD']);
+        });
+
+        it('shows the instruction the document determines and follows changes to its portions', async () => {
+            const form = await mount('capco-demo');
+            await choose(form.flow, 'classification', 'SECRET');
+            await goTo(form.flow, 'declass_type');
+            const choices = () =>
+                options(form.flow).map((option) => option.dataset.conceptId);
+            expect(choices()).toContain('DECLASS_DATE');
+            expect(choices()).not.toContain('DECLASS_NA_AEA');
+
+            await choose(form.flow, 'dissemination', 'NOFORN');
+            await type(form.summary, '(S//RD//NF) Summary');
+            // The part determines the instruction before the author corrects
+            // the whole to cover it.
+            expect(form.doc.value).toBe('SECRET//NOFORN');
+            await goTo(form.flow, 'declass_type');
+            expect(choices()).toEqual(['DECLASS_NA_AEA']);
+            expect(options(form.flow)[0].disabled).toBe(true);
+            await choose(form.flow, 'aem', 'RD');
+            expect(form.block.value).toContain(
+                'Declassify On: N/A to RD portions.',
+            );
+            await goTo(form.flow, 'declass_type');
+            expect(choices()).toEqual(['DECLASS_NA_AEA']);
+            expect(options(form.flow)[0].disabled).toBe(true);
+            await goTo(form.flow, 'declass_portions');
+            expect(choices()).toEqual(['NA_RD']);
+            expect(options(form.flow)[0].disabled).toBe(true);
+
+            await type(form.summary, '(S//RD//NF) Summary\n(S//NF) Conclusion');
+            expect(form.block.value).toContain(
+                'See source list for NSI portions.',
+            );
+            await type(form.summary, '(S//RD//NF) Summary');
+            expect(form.block.value).not.toContain('See source list');
+            expect(form.doc.value).toBe('SECRET//RD//NOFORN');
+        });
+
+        it('reopens a document and drops its automatic instruction once the controls are removed', async () => {
+            const form = await mount('capco-demo', {
+                marking: 'SECRET//RD//NOFORN',
+                block: 'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: N/A to RD portions.',
+                summary: '(S//RD//NF) Summary',
+            });
+            expect(form.block.value).toContain('N/A to RD portions.');
+            expect(form.ui.store.get('doc').assertions).toContainEqual(
+                expect.objectContaining({
+                    conceptId: 'NA_RD',
+                    source: 'infer',
+                }),
+            );
+            await type(form.summary, '(S//NF) Summary');
+            await choose(form.flow, 'aem', 'RD');
+            expect(form.doc.value).toBe('SECRET//NOFORN');
+            expect(form.block.value).not.toContain('N/A');
+            expect(form.block.value).toContain('Classified By: John Smith');
+            await goTo(form.flow, 'declass_type');
+            expect(
+                options(form.flow).map((option) => option.dataset.conceptId),
+            ).toContain('DECLASS_DATE');
+        });
+
+        it('keeps a saved instruction available for correction when the document does not imply it', async () => {
+            const form = await mount('capco-demo', {
+                marking: 'SECRET//NOFORN',
+                block: 'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: N/A to RD portions.',
+                summary: '(S//NF) Summary',
+            });
+            const state = form.ui.store.get('doc');
+            expect(state.assertions).toContainEqual(
+                expect.objectContaining({
+                    conceptId: 'NA_RD',
+                    source: 'parse',
+                }),
+            );
+            expect(state.valid).toBe(false);
+            await goTo(form.flow, 'declass_portions');
+            const saved = options(form.flow).find(
+                (option) => option.dataset.conceptId === 'NA_RD',
+            );
+            expect(saved?.disabled).toBe(false);
+            saved!.click();
+            await settle();
+            expect(form.block.value).not.toContain('N/A');
         });
 
         it('offers levels first, explains what later choices would need and links the release error to its step', async () => {

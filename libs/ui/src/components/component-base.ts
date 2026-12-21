@@ -1531,14 +1531,21 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     ): Promise<ConceptSuggestion[]> {
         const context = this.getMarkingPlacement();
         const part = context?.role === 'part' || !!context?.document?.whole;
-        if (live.length === 0 && !part)
+        if (
+            live.length === 0 &&
+            !part &&
+            this.options.resolveParts?.() === undefined
+        )
             return Promise.resolve(this.callSuggest([], options)).then(
                 (result) =>
                     result.suggestions.filter((row) => row.kind === 'concept'),
             );
-        const alone = part
-            ? categories.map((c) => c.id)
-            : categories.filter((c) => c.single).map((c) => c.id);
+        // With no stated choices a replacement and an addition are the same
+        // question. One process call covers every category with its parts.
+        const alone =
+            part || live.length === 0
+                ? categories.map((c) => c.id)
+                : categories.filter((c) => c.single).map((c) => c.id);
         const settled = await Promise.resolve(
             this.callProcess('', {
                 ...options,

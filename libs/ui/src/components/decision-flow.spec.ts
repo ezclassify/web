@@ -3461,6 +3461,44 @@ describe('DecisionFlow: compact layout', () => {
         }
     });
 
+    it.each(['before', 'after'])(
+        'keeps the first step when a part settles %s the click',
+        async (when) => {
+            let parts: string[] = [];
+            await flow.init(container, toCtx(createMockEngine()), {
+                resolveParts: () => parts,
+            });
+            await settle();
+            const pressed = dots()[0];
+            pressed.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+            pressed.focus();
+            const click = () => {
+                pressed.dispatchEvent(
+                    new Event('pointerup', { bubbles: true }),
+                );
+                pressed.click();
+            };
+            if (when === 'after') click();
+            parts = ['A'];
+            flow.refreshParts();
+            flow.applyStoreState({
+                rendered: '',
+                renders: {},
+                assertions: [],
+                valid: true,
+                errors: [],
+            });
+            expect(pressed.isConnected).toBe(true);
+            if (when === 'before') click();
+            await settle();
+            expect(document.activeElement).toBe(pressed);
+            expect(step().hidden).toBe(false);
+            expect(
+                step().querySelector('.ez-decision-flow__option'),
+            ).not.toBeNull();
+        },
+    );
+
     it("opens on a pressed dot's step at its click, not on the press's focus, and keeps the dot through a judgment", async () => {
         await flow.init(container, toCtx(createMockEngine()));
         await settle();
@@ -3774,6 +3812,50 @@ describe('DecisionFlow: compact layout', () => {
             document.getElementById(partial.getAttribute('aria-describedby')!)
                 ?.textContent,
         ).toBe('Scope: Partial.');
+    });
+
+    it('asks again for document choices when only a part changes and keeps absent options out of the step', async () => {
+        const engine = createMockEngine();
+        let parts = ['A'];
+        vi.mocked(engine.suggest).mockImplementation((_, options) => {
+            const document = (options as { document?: { parts: string[] } })
+                ?.document;
+            const conceptId = document?.parts.includes('A')
+                ? 'SCOPE_FULL'
+                : 'SCOPE_NONE';
+            return {
+                warnings: [],
+                suggestions: [
+                    {
+                        kind: 'concept',
+                        categoryId: 'scope',
+                        conceptId,
+                        name: conceptId,
+                        label: conceptId,
+                        description: '',
+                        views: {},
+                        selected: false,
+                        group: 'scope',
+                        order: 0,
+                    },
+                ],
+            };
+        });
+        await flow.init(container, toCtx(engine), {
+            resolveParts: () => parts,
+        });
+        await enterFlow(container);
+        const shown = () =>
+            Array.from(
+                container.querySelectorAll<HTMLElement>(
+                    '.ez-decision-flow__option',
+                ),
+                (node) => node.dataset.conceptId,
+            );
+        await vi.waitFor(() => expect(shown()).toEqual(['SCOPE_FULL']));
+        parts = ['B'];
+        flow.refreshParts();
+        await vi.waitFor(() => expect(shown()).toEqual(['SCOPE_NONE']));
     });
 
     it('shows an option the current choices rule out in its place, unavailable, with the reason, and never takes it', async () => {
@@ -7486,6 +7568,22 @@ describe('DecisionFlow: steps in written order', () => {
         )!;
         expect(usa.classList).toContain('ez-decision-flow__option--inferred');
         expect(usa.getAttribute('aria-pressed')).toBe('false');
+        expect(usa.hasAttribute('disabled')).toBe(false);
+    });
+
+    it('shows a derived step read-only when the scheme offers no choices', async () => {
+        await mount(['owner', 'level'], [defaultOwner], undefined, {
+            unoffered: ['owner'],
+        });
+        await open();
+        const held = host.querySelector<HTMLButtonElement>(
+            '.ez-decision-flow__option[data-concept-id="USA"]',
+        )!;
+        expect(held.disabled).toBe(true);
+        const before = flow.getAssertions();
+        expect(before).toMatchObject([{ conceptId: 'USA', source: 'default' }]);
+        held.click();
+        expect(flow.getAssertions()).toEqual(before);
     });
 });
 

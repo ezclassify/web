@@ -18,7 +18,10 @@ import { getMountHost } from '../mount-host-registry';
 import { ComponentBase, type ComponentOptions } from './component-base';
 import { createAnnouncer, announce } from './component-utils';
 import type { ConceptView, ConceptSuggestion } from '@ezclassify/types';
-import type { ComponentEngineSource } from './component-base-readonly';
+import {
+    documentParts,
+    type ComponentEngineSource,
+} from './component-base-readonly';
 import categoryChecklistCss from './category-checklist.css?inline';
 import {
     focusableFieldActions,
@@ -103,6 +106,11 @@ export class CategoryChecklist extends ComponentBase {
         void this.refreshAvailability();
     }
 
+    override refreshParts(): void {
+        super.refreshParts();
+        if (!this._destroyed) void this.refreshAvailability();
+    }
+
     /** Ask the Runtime what it offers alongside the current checked choices. */
     private refreshAvailability(): Promise<void> {
         const needsLive =
@@ -114,7 +122,11 @@ export class CategoryChecklist extends ComponentBase {
         ];
         return this.availability.refresh(
             needsLive
-                ? JSON.stringify([live, this.getMarkingPlacement()])
+                ? JSON.stringify([
+                      live,
+                      this.getMarkingPlacement(),
+                      documentParts(this.options.resolveParts),
+                  ])
                 : null,
             () => this.composerSuggestions(live),
             () => this.render(),
@@ -417,7 +429,11 @@ export class CategoryChecklist extends ComponentBase {
         this.updateCount(available);
 
         // Keep the existing inputs when only their checked state changes.
-        const boxes = this.checkboxes();
+        const boxes = Array.from(
+            this.listEl.querySelectorAll<HTMLInputElement>(
+                '.category-checklist-checkbox',
+            ),
+        );
         if (
             this.listEl.children.length > 0 &&
             !this.filterText &&
@@ -431,7 +447,11 @@ export class CategoryChecklist extends ComponentBase {
             )
         ) {
             boxes.forEach((box, index) =>
-                this.updateChoiceState(box, available[index].origin),
+                this.updateChoiceState(
+                    box,
+                    available[index].origin,
+                    available[index].readOnly,
+                ),
             );
             this.updateTabStop();
         } else {
@@ -442,7 +462,9 @@ export class CategoryChecklist extends ComponentBase {
     private updateChoiceState(
         checkbox: HTMLInputElement,
         origin: ChoiceOrigin | undefined,
+        readOnly: boolean,
     ): void {
+        checkbox.disabled = readOnly;
         checkbox.checked = origin === 'stated';
         const item = checkbox.closest('.category-checklist-item');
         item?.classList.toggle(
@@ -473,7 +495,8 @@ export class CategoryChecklist extends ComponentBase {
             const state = this.bulkState(choices);
             this.bulkToggle.update(
                 state,
-                (state === 'none' && choices.length === 0) ||
+                (state === 'none' &&
+                    choices.every((choice) => choice.readOnly)) ||
                     !!this.enhancedInput?.matches(':disabled, [readonly]'),
             );
         }
@@ -486,7 +509,9 @@ export class CategoryChecklist extends ComponentBase {
             ...choiceOrigins(this.assertions, this.categoryId).values(),
         ].includes('stated');
         if (!hasSelection) return 'none';
-        return choices.every(({ origin }) => origin === 'stated')
+        return choices.every(
+            ({ origin, readOnly }) => readOnly || origin === 'stated',
+        )
             ? 'all'
             : 'some';
     }
@@ -742,7 +767,7 @@ export class CategoryChecklist extends ComponentBase {
                     cue: label,
                     visible: this.shouldShowTooltip(),
                 });
-            this.updateChoiceState(checkbox, origin);
+            this.updateChoiceState(checkbox, origin, choice.readOnly);
             column.appendChild(item);
         }
     }
@@ -750,7 +775,9 @@ export class CategoryChecklist extends ComponentBase {
     /** Select all currently-visible (allowed) concepts */
     private selectAll(): void {
         this.beginUserEdit();
-        const available = this.availableChoices();
+        const available = this.availableChoices().filter(
+            (choice) => !choice.readOnly,
+        );
         const additions = available.filter(({ origin }) => origin !== 'stated');
         const replacing = new Set(additions.map(({ concept }) => concept.id));
         const held = new Map(
