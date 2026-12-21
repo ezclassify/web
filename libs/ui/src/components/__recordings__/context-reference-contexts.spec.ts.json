@@ -818,7 +818,6 @@
                         "dependsOn": [],
                         "name": "Level",
                         "overrides": [],
-                        "requirementText": "level >= data.level",
                         "rule": {
                             "artifact": {
                                 "id": "ref-scheme-1-access-rules",
@@ -1281,7 +1280,6 @@
                         "dependsOn": [],
                         "name": "Level",
                         "overrides": [],
-                        "requirementText": "level >= data.level",
                         "rule": {
                             "artifact": {
                                 "id": "ref-scheme-1-access-rules",

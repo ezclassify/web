@@ -5,7 +5,7 @@
         "0f602a6e6c9c5f841024700792ab9e2da64c8974d15356742c90ff071b665570": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -193,7 +193,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -610,7 +610,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -762,7 +762,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -829,7 +829,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1207,7 +1207,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1307,7 +1307,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1557,7 +1557,7 @@
         "c8da5c0a1c75e2dde1d0dd7c2337127f712dd4fe5c8b3370ade50513cab9a147": {
             "body": { "crosswalks": [] },
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1630,24 +1630,23 @@
                         },
                         "attributesNeeded": ["clearance"],
                         "dependsOn": [],
+                        "description": "Your clearance must cover the protection level of this file.",
                         "name": "Protection clearance",
                         "overrides": [],
-                        "requirementText": "clearance >= data.level",
                         "rule": {
                             "artifact": {
                                 "id": "cedar-valley-access",
                                 "kind": "access",
                                 "version": "1.0.0"
                             },
-                            "ruleDigest": "sha256:695046be33d972bc212bb29fe1295cfa937710c86e750c912a8c0a1b35b913f0",
+                            "ruleDigest": "sha256:fbee98c8e10ea3ed8050d220059274e1fdc0624020db74a94f73a1bd6f2eba4f",
                             "ruleId": "protection-clearance"
                         },
                         "scheme": {
                             "id": "cedar-valley",
                             "kind": "scheme",
                             "version": "1.0.0"
-                        },
-                        "whenText": "data.level min rank 1"
+                        }
                     },
                     {
                         "access": {
@@ -1657,16 +1656,16 @@
                         },
                         "attributesNeeded": ["sensitive_content_permissions"],
                         "dependsOn": [],
+                        "description": "You need permission for every kind of sensitive content marked on this file.",
                         "name": "Sensitive content permissions",
                         "overrides": [],
-                        "requirementText": "sensitive_content_permissions is superset of data.sensitive_content",
                         "rule": {
                             "artifact": {
                                 "id": "cedar-valley-access",
                                 "kind": "access",
                                 "version": "1.0.0"
                             },
-                            "ruleDigest": "sha256:74d137e529c87e027c3e3ca8077c6297a0ee431cf89718a256c3d433708ed8b8",
+                            "ruleDigest": "sha256:7556a5fe18e741764e91afd4a4465cb07635b54edb0a10e9e40b630d7ac783c1",
                             "ruleId": "sensitive-content-permissions"
                         },
                         "scheme": {
@@ -1683,16 +1682,16 @@
                         },
                         "attributesNeeded": ["school_memberships"],
                         "dependsOn": [],
+                        "description": "You must belong to at least one school listed on this file.",
                         "name": "Permitted school",
                         "overrides": [],
-                        "requirementText": "school_memberships includes data.permitted_schools",
                         "rule": {
                             "artifact": {
                                 "id": "cedar-valley-access",
                                 "kind": "access",
                                 "version": "1.0.0"
                             },
-                            "ruleDigest": "sha256:f837bf2bb92ad5ac7b5fb778a22ea4bb0a56d943849dc0db106672f1bc20d575",
+                            "ruleDigest": "sha256:b2de53e3433152668a490a743729dbcfb50759fd8629abb1e74f5d26e1fe436d",
                             "ruleId": "permitted-school"
                         },
                         "scheme": {
@@ -1709,16 +1708,16 @@
                         },
                         "attributesNeeded": ["recipient_organizations"],
                         "dependsOn": [],
+                        "description": "Your organization must be an approved recipient of this file.",
                         "name": "Recipient organization",
                         "overrides": [],
-                        "requirementText": "recipient_organizations includes data.allow_sharing_with",
                         "rule": {
                             "artifact": {
                                 "id": "cedar-valley-access",
                                 "kind": "access",
                                 "version": "1.0.0"
                             },
-                            "ruleDigest": "sha256:27fbd9ad171183f5c4963e6a6ca49cd6f60634435dab0d4329bce0c3d0a2d232",
+                            "ruleDigest": "sha256:8e7058f923441033f5637ec93408c0b3e0d2b7176610b4915e73c0c26cdcfb2e",
                             "ruleId": "recipient-organization"
                         },
                         "scheme": {
@@ -1730,7 +1729,7 @@
                 ]
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1912,7 +1911,7 @@
         "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "a1406a652f6e6433f9da9e697745f409d78ab680dc3d02d58d9deb0cdad2a155",
+                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

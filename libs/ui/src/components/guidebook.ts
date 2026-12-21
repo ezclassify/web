@@ -3,7 +3,7 @@
  *
  * A browsable reference panel that displays all rules from one or more loaded
  * guides, grouped by category. For each rule it shows the name, matcher labels,
- * outcome, and rationale. Compound rules show their activation conditions and
+ * outcome, and rationale. Computed rules carry an automatic badge and show
  * which rules they override. Each guide leads with its document's overall
  * marking when it carries one.
  *
@@ -61,8 +61,7 @@ export interface GuidebookOptions extends ComponentOptions {
     showOutcomes?: boolean;
     /** Show rationale text (default: true). */
     showRationale?: boolean;
-    /** Show when conditions on compound rules (default: true). */
-    showConditions?: boolean;
+
     /**
      * Pre-built guide view data. Accepts a single view or multiple. When
      * provided, this takes precedence over any engine-side guide retrieval.
@@ -93,7 +92,7 @@ type GuideEngineHandle = {
 
 /**
  * Browsable reference panel showing all guide rules with matcher labels,
- * outcomes, and conditions.
+ * outcomes, and descriptions.
  */
 export class Guidebook extends ReadOnlyComponentBase {
     /**
@@ -506,7 +505,6 @@ export class Guidebook extends ReadOnlyComponentBase {
         const showMatcherLabels = opts.showMatcherLabels !== false;
         const showOutcomes = opts.showOutcomes !== false;
         const showRationale = opts.showRationale !== false;
-        const showConditions = opts.showConditions !== false;
 
         const el = document.createElement('div');
         el.className = `${ROOT_CLASS}__entry`;
@@ -559,13 +557,6 @@ export class Guidebook extends ReadOnlyComponentBase {
                 tags.appendChild(tag);
             }
             el.appendChild(tags);
-        }
-
-        if (showConditions && rule.whenText) {
-            const when = document.createElement('div');
-            when.className = `${ROOT_CLASS}__condition`;
-            when.textContent = `When: ${rule.whenText}`;
-            el.appendChild(when);
         }
 
         if (showRationale && rule.rationale) {

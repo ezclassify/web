@@ -291,13 +291,6 @@
     margin-top: 0.25rem;
 }
 
-.ez-guidebook__condition {
-    font-size: calc(1em * 0.8125);
-    color: var(--ez-color-muted);
-    margin-top: 0.25rem;
-    font-style: italic;
-}
-
 .ez-guidebook__overrides {
     font-size: calc(1em * 0.8125);
     color: var(--ez-color-muted);
