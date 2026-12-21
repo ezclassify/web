@@ -545,11 +545,28 @@ export class DecisionFlow extends ComponentBase {
         return loading;
     }
 
+    /** Parts can change the choices without changing the whole's stated facts. */
+    override refreshParts(): void {
+        super.refreshParts();
+        if (this.catalog && this.catalog.useContext(this.optionsKey())) {
+            this.offeredCategories = null;
+            this.requestOptions();
+        }
+    }
+
+    private optionsKey(): string {
+        return JSON.stringify([
+            this.getMarkingPlacement(),
+            documentParts(this.options.resolveParts),
+        ]);
+    }
+
     private async loadOptions(paint: boolean): Promise<void> {
         const sequence = ++this.optionsSequence;
-        const contextKey = JSON.stringify(this.getMarkingPlacement()) ?? '';
+        const contextKey = this.optionsKey();
         const live = statedAssertions(this.assertions);
         await this.catalog.load(contextKey);
+        if (this._destroyed || sequence !== this.optionsSequence) return;
         await this.catalog.refresh(live);
         if (this._destroyed || sequence !== this.optionsSequence) return;
         const rows = this.catalog.currentRows();
@@ -838,7 +855,7 @@ export class DecisionFlow extends ComponentBase {
         }
         ++this.optionsSequence;
         ++this.pickSequence;
-        const contextKey = JSON.stringify(this.getMarkingPlacement()) ?? '';
+        const contextKey = this.optionsKey();
         if (this.catalog.useContext(contextKey)) this.offeredCategories = null;
         this.catalog.invalidateLive();
         // A pending value-taking choice in a single-choice step gives way when
@@ -1096,21 +1113,16 @@ export class DecisionFlow extends ComponentBase {
         const scopes: (string | undefined)[] = this.multiScope
             ? this.stepScopes
             : [this.options.scope];
-        const wholeScope = this.schemeMeta.defaultScope ?? scopes[0];
         try {
             const results: ProcessResult[] = await Promise.all(
                 scopes.map((scope) =>
                     Promise.resolve(
-                        this.callProcess(
-                            '',
-                            {
-                                outputFormat: this.outputFor(scope),
-                                assertions: stated,
-                                ...this.getMarkingPlacement(),
-                                ...(scope ? { scope } : {}),
-                            },
-                            !this.multiScope || scope === wholeScope,
-                        ),
+                        this.callProcess('', {
+                            outputFormat: this.outputFor(scope),
+                            assertions: stated,
+                            ...this.getMarkingPlacement(),
+                            ...(scope ? { scope } : {}),
+                        }),
                     ),
                 ),
             );
@@ -2237,11 +2249,10 @@ export class DecisionFlow extends ComponentBase {
         const inferred = this.inferredIn(step);
         const selected = [...chosen][0];
         const options = this.stepOptions(step);
-        const first = options.find((o) => !o.blocked)?.concept.id;
+        const first = options.find((o) => !o.blocked && !o.readOnly)?.concept
+            .id;
 
-        for (const { concept, blocked, hint } of options) {
-            // An option the marking holds only by derivation is not pressed:
-            // pressing it makes it the author's own choice.
+        for (const { concept, blocked, hint, readOnly } of options) {
             const pressed =
                 concept.id === selected && !inferred.has(concept.id);
             const btn = createChoiceButton(this.container.ownerDocument, {
@@ -2252,7 +2263,7 @@ export class DecisionFlow extends ComponentBase {
                     categoryId: step.categoryId,
                 },
                 selected: pressed,
-                disabled: this.locked,
+                disabled: this.locked || readOnly,
                 blocked,
                 tabIndex:
                     concept.id === selected ||
@@ -2342,17 +2353,26 @@ export class DecisionFlow extends ComponentBase {
     private stepOptions(step: StepDef): StepOption[] {
         const visible = this.visibleConcepts(step);
         const offered = new Set(visible.map((c) => c.id));
+        const rows = this.optionsIn(step);
+        const origins = choiceOrigins(this.assertions, step.categoryId);
+        const readOnly = (id: string) =>
+            origins.get(id) === 'inferred' &&
+            !rows.has(id) &&
+            !this.draftFor(step.categoryId, id);
         if (!this.offeredCategories?.has(step.categoryId))
             return orderChoiceOptions(
                 visible.map((concept) => ({
                     concept,
                     blocked: false,
+                    readOnly: readOnly(concept.id),
                 })),
                 this.scheme.concepts,
             );
         const held = new Set(this.assertions.map((a) => a.conceptId));
-        const origins = choiceOrigins(this.assertions, step.categoryId);
         const hints = this.optionHints(step);
+        // Only the document's picker knows which choices apply to its parts.
+        // A missing row there does not imply an explainable conflict.
+        const document = this.options.resolveParts?.() !== undefined;
         return orderChoiceOptions(
             step.concepts.flatMap<StepOption>((concept) => {
                 if (origins.get(concept.id) === 'inherited') return [];
@@ -2361,11 +2381,13 @@ export class DecisionFlow extends ComponentBase {
                         {
                             concept,
                             blocked: false,
+                            readOnly: readOnly(concept.id),
                             hint: origins.has(concept.id)
                                 ? undefined
                                 : hints.get(concept.id),
                         },
                     ];
+                if (document) return [];
                 const view = this.scheme.concepts.find(
                     (c) => c.id === concept.id,
                 );
@@ -2487,12 +2509,15 @@ export class DecisionFlow extends ComponentBase {
         step: StepDef,
         optionsEl: HTMLElement,
     ): void {
-        const concepts = this.visibleConcepts(step).filter((c) => c.textInput);
-        const named = concepts.length > 1;
-        for (const concept of concepts) {
+        const fields = this.stepOptions(step).filter(
+            ({ concept, blocked }) => concept.textInput && !blocked,
+        );
+        const named = fields.length > 1;
+        for (const { concept, readOnly } of fields) {
             const { input, after } = step.single
                 ? this.valueField(step, concept, false)
                 : this.linesField(step, concept);
+            if (readOnly) input.readOnly = true;
             const wrap = document.createElement('div');
             wrap.className = 'ez-decision-flow__text-field-wrap';
             if (named) {
@@ -2853,18 +2878,17 @@ export class DecisionFlow extends ComponentBase {
         const options = this.stepOptions(step);
         const stop =
             options.find(
-                ({ concept }) => concept.id === this._lastFocusConceptId,
+                ({ concept, readOnly }) =>
+                    concept.id === this._lastFocusConceptId && !readOnly,
             ) ??
             options.find(
                 ({ concept }) =>
                     selectedIds.has(concept.id) && !inferred.has(concept.id),
             ) ??
-            options.find(({ blocked }) => !blocked) ??
+            options.find((o) => !o.blocked && !o.readOnly) ??
             options[0];
 
-        for (const { concept, blocked, hint } of options) {
-            // An option the marking holds only by derivation is not checked:
-            // pressing it makes it the author's own choice.
+        for (const { concept, blocked, hint, readOnly } of options) {
             const isChecked =
                 selectedIds.has(concept.id) && !inferred.has(concept.id);
             const btn = createChoiceButton(this.container.ownerDocument, {
@@ -2875,7 +2899,7 @@ export class DecisionFlow extends ComponentBase {
                     categoryId: step.categoryId,
                 },
                 selected: isChecked,
-                disabled: this.locked,
+                disabled: this.locked || readOnly,
                 blocked,
                 tabIndex: concept.id === stop?.concept.id ? 0 : -1,
                 className:
@@ -3709,6 +3733,8 @@ const ADVANCE_SETTLE_ROUNDS = 3;
 /** One option a step shows. */
 interface StepOption {
     readonly concept: ConceptDef;
+    /** Derived by the engine and unavailable as an explicit choice. */
+    readonly readOnly?: boolean;
     /** Ruled out by what the marking holds; drawn with its reason. */
     readonly blocked: boolean;
     /** What choosing it would also need; it stays selectable. */

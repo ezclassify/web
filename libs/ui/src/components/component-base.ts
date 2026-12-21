@@ -1531,7 +1531,11 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     ): Promise<ConceptSuggestion[]> {
         const context = this.getMarkingPlacement();
         const part = context?.role === 'part' || !!context?.document?.whole;
-        if (live.length === 0 && !part)
+        if (
+            live.length === 0 &&
+            !part &&
+            this.options.resolveParts?.() === undefined
+        )
             return Promise.resolve(this.callSuggest([], options)).then(
                 (result) =>
                     result.suggestions.filter((row) => row.kind === 'concept'),

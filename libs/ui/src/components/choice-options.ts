@@ -35,6 +35,7 @@ export interface ChoiceOption<T> {
     concept: T;
     origin: ChoiceOrigin | undefined;
     blocked: boolean;
+    readOnly: boolean;
     depth: number | undefined;
     /** What choosing it would also need (see {@link requirementHint}). */
     hint: string | undefined;
@@ -88,6 +89,16 @@ export class ChoiceAvailability {
 
     get hasBaseline(): boolean {
         return this.baseline !== null;
+    }
+
+    /**
+     * A held value remains visible even when the engine omits it from the
+     * choices.
+     */
+    canChoose(categoryId: string, conceptId: string): boolean {
+        if (this.baseline === null) return true;
+        const row = this.baseline.get(categoryId)?.get(conceptId);
+        return !!row && !row.gated;
     }
 
     updateBaseline(rows: readonly ConceptSuggestion[] | null): boolean {
@@ -167,6 +178,8 @@ export class ChoiceAvailability {
             available.set(id, {
                 concept,
                 origin,
+                readOnly:
+                    origin === 'inferred' && !this.canChoose(categoryId, id),
                 blocked:
                     !held &&
                     ((options.restrictBeside &&

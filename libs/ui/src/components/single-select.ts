@@ -566,6 +566,14 @@ export class SingleSelect extends ComponentBase {
         return [...origins].find(([, origin]) => origin === 'inferred')?.[0];
     }
 
+    /** A value derived by the scheme is editable only if also offered. */
+    private inferredOnly(conceptId: string): boolean {
+        return (
+            !this.availability.canChoose(this.primaryCategory.id, conceptId) &&
+            this.inferredConceptId() === conceptId
+        );
+    }
+
     private selectedConceptId(): string | undefined {
         const origins = choiceOrigins(this.assertions, this.primaryCategory.id);
         return (
@@ -607,14 +615,15 @@ export class SingleSelect extends ComponentBase {
      */
     private renderDropdown(): void {
         if (!this.dropdownEl) return;
-        const visible = this._visibleConcepts;
-        const hints = this.visibleHints();
         const explicit = this.selectedConceptId();
-        const inferred = explicit
-            ? undefined
-            : this.cardConcepts.find(
-                  (entry) => entry.conceptId === this.inferredConceptId(),
-              );
+        const inferredId = explicit ? undefined : this.inferredConceptId();
+        const inferred = this.cardConcepts.find(
+            (entry) => entry.conceptId === inferredId,
+        );
+        const visible = this.visibleChoices()
+            .filter((choice) => !choice.readOnly)
+            .map(({ concept }) => concept);
+        const hints = this.visibleHints();
         const existingValues = Array.from(this.dropdownEl.options)
             .slice(1)
             .map((option) => option.value);
@@ -701,6 +710,8 @@ export class SingleSelect extends ComponentBase {
             card.className = 'select-card';
             card.toggleAttribute('data-inferred', isInferred);
             card.setAttribute('role', 'radio');
+            if (isInferred && this.inferredOnly(entry.conceptId))
+                card.setAttribute('aria-disabled', 'true');
             card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
             // Roving tabindex: follow the explicit focus position when set; otherwise
             // land on the selected card so a keyboard user tabs directly to their
@@ -915,7 +926,11 @@ export class SingleSelect extends ComponentBase {
         const existing = target.querySelector<HTMLInputElement>(
             '.select-card-text-field',
         );
+        const readOnly =
+            this.inferredOnly(entry.conceptId) ||
+            !!this.enhancedInput?.matches(':disabled, [readonly]');
         if (existing?.dataset.conceptId === entry.conceptId) {
+            existing.readOnly = readOnly;
             const value =
                 this.pendingText?.conceptId === entry.conceptId
                     ? this.pendingText.value
@@ -1036,9 +1051,7 @@ export class SingleSelect extends ComponentBase {
             }
         });
         textField.addEventListener('blur', validateField);
-        textField.readOnly = !!this.enhancedInput?.matches(
-            ':disabled, [readonly]',
-        );
+        textField.readOnly = readOnly;
         inputWrap.append(textField, errorEl);
         addTextClear(textField);
         if (
@@ -1092,6 +1105,7 @@ export class SingleSelect extends ComponentBase {
         if (
             !entry ||
             this._destroyed ||
+            this.inferredOnly(entry.conceptId) ||
             this.enhancedInput?.matches(':disabled, [readonly]')
         )
             return;

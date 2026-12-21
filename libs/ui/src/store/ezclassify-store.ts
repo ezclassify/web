@@ -105,6 +105,8 @@ export interface EzClassifyStoreEngine {
              * ones its views hold (see {@link EzClassifyStore.requestOutput}).
              */
             outputs?: string[];
+            /** Document pickers ask for options in the same read as their parts. */
+            suggestFor?: string[];
             role?: MarkingPlacement['role'];
             document?: MarkingPlacement['document'];
             signal?: AbortSignal;
@@ -290,6 +292,8 @@ export interface EzClassifyStoreProcessResult {
     assessment: RenderAssessment;
     /** The outputs the publish named in `outputs`, and only those. */
     renders: RenderResultsByFormat;
+    /** The category options requested in this reading of the document. */
+    suggestionsFor?: ProcessResult['suggestionsFor'];
     assertions: Assertion[];
     valid: boolean;
     errors: ValidationError[];
@@ -721,7 +725,7 @@ export interface EzClassifyStore extends Partial<MarkingEntriesStore> {
     setDocumentParts?(
         resolve: ((wholeId: string) => readonly string[] | undefined) | null,
     ): void;
-    /** @internal Judge a committed whole again once it became or left a document. */
+    /** @internal Judge a committed whole again when its parts change. */
     documentChanged?(id: string): void;
     /** @internal Recognize a native field that can consume the store's own rendering. */
     usesRenderedFormat?(id: string, formatId: string): boolean;
@@ -807,14 +811,11 @@ export interface EzClassifyStore extends Partial<MarkingEntriesStore> {
      *
      * Each subscribed category is answered as if its own assertions were not
      * chosen yet, so a single-select category that already holds a committed
-     * concept still surfaces the alternatives to it. An engine that implements
-     * `suggestForCategories` answers every category of a scope in one call; one
-     * that implements only `suggest` is fanned out, one call per category.
-     *
-     * Requires `EzClassifyStoreEngine.suggest` (or `suggestForCategories`) to
-     * be implemented. Facets on engines that offer neither receive a `null`
-     * `allowableOptions` (show-all fallback; the listener is called on every
-     * commit in that case).
+     * concept still surfaces the alternatives to it. A document asks for the
+     * options in the same `process` call that reads its parts. Other markings
+     * use `suggestForCategories` once per scope, or `suggest` per category. A
+     * category the engine cannot answer receives `null` in `allowableOptions`
+     * (show-all fallback).
      */
     subscribeFacet(
         markingId: string,

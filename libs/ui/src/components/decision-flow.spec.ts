@@ -3776,6 +3776,50 @@ describe('DecisionFlow: compact layout', () => {
         ).toBe('Scope: Partial.');
     });
 
+    it('asks again for document choices when only a part changes and keeps absent options out of the step', async () => {
+        const engine = createMockEngine();
+        let parts = ['A'];
+        vi.mocked(engine.suggest).mockImplementation((_, options) => {
+            const document = (options as { document?: { parts: string[] } })
+                ?.document;
+            const conceptId = document?.parts.includes('A')
+                ? 'SCOPE_FULL'
+                : 'SCOPE_NONE';
+            return {
+                warnings: [],
+                suggestions: [
+                    {
+                        kind: 'concept',
+                        categoryId: 'scope',
+                        conceptId,
+                        name: conceptId,
+                        label: conceptId,
+                        description: '',
+                        views: {},
+                        selected: false,
+                        group: 'scope',
+                        order: 0,
+                    },
+                ],
+            };
+        });
+        await flow.init(container, toCtx(engine), {
+            resolveParts: () => parts,
+        });
+        await enterFlow(container);
+        const shown = () =>
+            Array.from(
+                container.querySelectorAll<HTMLElement>(
+                    '.ez-decision-flow__option',
+                ),
+                (node) => node.dataset.conceptId,
+            );
+        await vi.waitFor(() => expect(shown()).toEqual(['SCOPE_FULL']));
+        parts = ['B'];
+        flow.refreshParts();
+        await vi.waitFor(() => expect(shown()).toEqual(['SCOPE_NONE']));
+    });
+
     it('shows an option the current choices rule out in its place, unavailable, with the reason, and never takes it', async () => {
         const engine = createMockEngine();
         // The engine offers only None beside the marking, and says why Full
@@ -7486,6 +7530,22 @@ describe('DecisionFlow: steps in written order', () => {
         )!;
         expect(usa.classList).toContain('ez-decision-flow__option--inferred');
         expect(usa.getAttribute('aria-pressed')).toBe('false');
+        expect(usa.hasAttribute('disabled')).toBe(false);
+    });
+
+    it('shows a derived step read-only when the scheme offers no choices', async () => {
+        await mount(['owner', 'level'], [defaultOwner], undefined, {
+            unoffered: ['owner'],
+        });
+        await open();
+        const held = host.querySelector<HTMLButtonElement>(
+            '.ez-decision-flow__option[data-concept-id="USA"]',
+        )!;
+        expect(held.disabled).toBe(true);
+        const before = flow.getAssertions();
+        expect(before).toMatchObject([{ conceptId: 'USA', source: 'default' }]);
+        held.click();
+        expect(flow.getAssertions()).toEqual(before);
     });
 });
 

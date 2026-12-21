@@ -153,6 +153,11 @@ export class CategorySelector extends ComponentBase {
         void this.refreshAvailability();
     }
 
+    override refreshParts(): void {
+        super.refreshParts();
+        if (!this._destroyed) void this.refreshAvailability();
+    }
+
     /**
      * Multi-choice options are offered beside the choices already held, as in
      * the composer.
@@ -461,12 +466,10 @@ export class CategorySelector extends ComponentBase {
 
     /**
      * Apply the allowable concept set pushed from the store's facet
-     * subscription. The store runs suggest once per marking commit and calls
-     * this with the filtered results for this component's category.
+     * subscription for this component's category.
      *
-     * `null`: engine has no suggest; show all. `[]`: engine ran, nothing
-     * available for this category (a conflict rules each out); show only
-     * selected.
+     * A missing answer (`null`) shows all options. An empty answer (`[]`) keeps
+     * held values visible without offering new choices.
      */
     applyAllowableOptions(options: ConceptSuggestion[] | null): void {
         if (this.availability.updateBaseline(options)) this.render();
@@ -671,11 +674,13 @@ export class CategorySelector extends ComponentBase {
             : orderChoiceOptions(options, this.scheme.concepts);
         const remembered = this.rowFocus.get(row.category.id);
         const current = visible.find(
-            ({ concept }) => concept.id === remembered,
+            ({ concept, readOnly }) => concept.id === remembered && !readOnly,
         );
         if (remembered && !current) this.rowFocus.delete(row.category.id);
         const stop =
-            current ?? visible.find((option) => !option.blocked) ?? visible[0];
+            current ??
+            visible.find((option) => !option.blocked && !option.readOnly) ??
+            visible.find((option) => !option.readOnly);
 
         for (let colIdx = 0; colIdx < visible.length; colIdx++) {
             const { concept, origin, blocked, hint } = visible[colIdx];
@@ -697,6 +702,7 @@ export class CategorySelector extends ComponentBase {
                     categoryId: row.category.id,
                 },
                 selected: isSelected,
+                disabled: visible[colIdx].readOnly,
                 blocked,
                 inferred: isInferred,
                 tabIndex: concept.id === stop?.concept.id ? 0 : -1,

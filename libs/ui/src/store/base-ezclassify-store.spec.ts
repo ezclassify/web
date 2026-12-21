@@ -870,6 +870,116 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
         mockAssertion({ categoryId: 'banner', conceptId });
     const name = { categoryId: 'classified_by', conceptId: 'NAME' };
 
+    it('reads a newly opened document facet with the settled facts from every scope', async () => {
+        const engine = scopedEngine();
+        const read = engine.process;
+        const store = new TestStore(engine);
+        store.setDocumentParts((id) =>
+            id === 'doc' ? ['banner:X'] : undefined,
+        );
+        await store.seedAssertions('doc', [
+            banner('HIGH'),
+            mockAssertion(name),
+        ]);
+        const calls: Assertion[][] = [];
+        engine.process = async (input, options) => {
+            const result = await read(input, options);
+            if (
+                Array.isArray(input) &&
+                options?.suggestFor?.includes('authority_type') &&
+                options.document?.parts?.includes('banner:X')
+            ) {
+                calls.push(input);
+                result.suggestionsFor = {
+                    authority_type: { suggestions: [], warnings: [] },
+                };
+            }
+            return result;
+        };
+        const seen: FacetState[] = [];
+        store.subscribeFacet('doc', 'authority_type', (state) =>
+            seen.push(state),
+        );
+        await vi.waitFor(() =>
+            expect(seen.at(-1)?.allowableOptions).toEqual([]),
+        );
+        expect(calls.map(asKeys)).toEqual([
+            ['banner:HIGH', 'classified_by:NAME'],
+        ]);
+        store.destroy();
+    });
+
+    it('settles a document and its facet choices together whenever the parts change', async () => {
+        const engine = scopedEngine();
+        const read = engine.process;
+        const option = {
+            kind: 'concept',
+            categoryId: 'authority_type',
+            conceptId: 'STANDARD',
+        } as ConceptSuggestion;
+        const automatic = mockAssertion({
+            categoryId: 'authority_type',
+            conceptId: 'SPECIAL',
+            confidence: 'inferred',
+            source: 'infer',
+        });
+        const documents: string[][] = [];
+        engine.process = async (input, options) => {
+            const result = await read(input, options);
+            const parts = options?.document?.parts;
+            if (!parts) return result;
+            documents.push(parts);
+            const special = parts.includes('banner:X');
+            if (special) result.assertions.push(automatic);
+            if (options?.suggestFor?.includes('authority_type'))
+                result.suggestionsFor = {
+                    authority_type: {
+                        suggestions: special ? [] : [option],
+                        warnings: [],
+                    },
+                };
+            return result;
+        };
+        const store = new TestStore(engine);
+        store.setPartOf('part', 'doc');
+        store.setDocumentParts((id) =>
+            id === 'doc'
+                ? [store.get('part').rendered].filter(Boolean)
+                : undefined,
+        );
+        const seen: FacetState[] = [];
+        store.subscribeFacet('doc', 'authority_type', (state) =>
+            seen.push(state),
+        );
+        await store.seedAssertions('doc', [
+            banner('HIGH'),
+            mockAssertion(name),
+        ]);
+        await vi.waitFor(() =>
+            expect(seen.at(-1)?.allowableOptions).toEqual([option]),
+        );
+        await store.publishRendered('part', 'banner:X');
+        await vi.waitFor(() =>
+            expect(seen.at(-1)?.allowableOptions).toEqual([]),
+        );
+        expect(seen.at(-1)?.selectedAssertions).toEqual([automatic]);
+        expect(asKeys(store.get('doc').assertions)).toEqual([
+            'authority_type:SPECIAL',
+            'banner:HIGH',
+            'classified_by:NAME',
+        ]);
+        await store.publishRendered('part', 'banner:Y');
+        await vi.waitFor(() =>
+            expect(seen.at(-1)?.allowableOptions).toEqual([option]),
+        );
+        expect(asKeys(store.get('doc').assertions)).toEqual([
+            'banner:HIGH',
+            'classified_by:NAME',
+        ]);
+        expect(documents).toEqual([[], ['banner:X'], ['banner:Y']]);
+        store.destroy();
+    });
+
     function closedBlock(error: ValidationError) {
         const engine = scopedEngine();
         const read = engine.process.bind(engine);

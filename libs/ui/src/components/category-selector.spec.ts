@@ -1562,6 +1562,12 @@ describe('CategorySelector', () => {
         expect(local().getAttribute('aria-checked')).toBe('false');
         expect(local().getAttribute('aria-disabled')).toBeNull();
 
+        selector.applyAllowableOptions([]);
+        expect(local().disabled).toBe(true);
+        local().click();
+        expect(local().getAttribute('aria-checked')).toBe('false');
+        selector.applyAllowableOptions(null);
+        expect(local().disabled).toBe(false);
         local().click();
         await vi.waitFor(() => {
             expect(local().getAttribute('aria-checked')).toBe('true');

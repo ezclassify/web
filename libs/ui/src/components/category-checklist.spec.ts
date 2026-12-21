@@ -424,6 +424,12 @@ describe('CategoryChecklist', () => {
         expect(item().checked).toBe(false);
         expect(item().getAttribute('aria-label')).toBe('Item Alpha (inferred)');
         expect(visibleChoices()).not.toContain('item-b');
+        allow([]);
+        expect(item().disabled).toBe(true);
+        item().click();
+        expect(item().checked).toBe(false);
+        allow(['item-a']);
+        expect(item().disabled).toBe(false);
         item().focus();
         item().click();
         expect(item().checked).toBe(true);

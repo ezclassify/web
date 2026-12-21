@@ -669,8 +669,13 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     private documentPartsResolver?: (
         wholeId: string,
     ) => readonly string[] | undefined;
-    /** Whether each marking's last judgment was of a document. */
-    private readonly judgedAsDocument = new Map<string, boolean>();
+    /** Parts sent with the last reading. An empty list still denotes a document. */
+    private readonly judgedParts = new Map<string, string | undefined>();
+    /** Choices belong to one reading, including its document and every scope. */
+    private readonly documentChoices = new WeakMap<
+        EzClassifyState,
+        NonNullable<EzClassifyStoreProcessResult['suggestionsFor']>
+    >();
     /** Last canonical correction delivered to each publishing view, by marking. */
     private readonly sourceReconciliations = new Map<
         unknown,
@@ -831,18 +836,20 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     }
 
     /**
-     * Fields that name whole `id` as theirs came or went. A committed whole
-     * judged as a document when it no longer is one, or on its own when it now
-     * is one, is judged again; any other change to its parts waits for its next
-     * commit.
+     * A change to the parts can change facts the scheme infers on the whole.
+     * Compare individual marks because different parts can roll up alike.
      *
      * @internal
      */
     documentChanged(id: string): void {
-        if (this.destroyed || this.get(id) === EMPTY_EZCLASSIFY_STATE) return;
-        const judged = this.judgedAsDocument.get(id);
-        if (judged === undefined) return;
-        if (judged === (this.documentPartsResolver?.(id) !== undefined)) return;
+        if (this.destroyed || !this.judgedParts.has(id)) return;
+        const key = JSON.stringify(this.documentPartsResolver?.(id));
+        if (this.judgedParts.get(id) === key) return;
+        this.judgedParts.set(id, key);
+        if (this.get(id) === EMPTY_EZCLASSIFY_STATE) {
+            void this.refreshFacets(id, EMPTY_EZCLASSIFY_STATE);
+            return;
+        }
         void this.afterContextLoad(id, () => this.recompose(id)).catch(
             () => undefined,
         );
@@ -2194,6 +2201,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         this.partOfByMarking.clear();
         this.standInParts.clear();
         this.layers.clear();
+        this.judgedParts.clear();
         this.facetsAwaitingRefresh.clear();
         this.wholeRollupListeners.clear();
         this.wholeRollupCells.clear();
@@ -2379,7 +2387,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      */
     private partsFor(id: string): { document?: { parts: string[] } } {
         const parts = this.documentPartsResolver?.(id);
-        this.judgedAsDocument.set(id, parts !== undefined);
+        this.judgedParts.set(id, JSON.stringify(parts));
         return parts ? { document: { parts: [...parts] } } : {};
     }
 
@@ -2417,11 +2425,19 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         }
         const forView = fieldOutput && outputs.has(fieldOutput);
         if (fieldOutput) outputs.add(fieldOutput);
+        const parts = this.partsFor(id);
+        const suggestFor = parts.document
+            ? [...(this.facetEntries.get(id) ?? [])].flatMap(
+                  ([category, entry]) =>
+                      entry.listeners.size ? [category] : [],
+              )
+            : [];
         const answer = engine.process(input, {
             ...(scoped.length ? { assertions: scoped } : {}),
             ...(fieldOutput ? {} : { outputFormat: format }),
             ...(outputs.size ? { outputs: [...outputs] } : {}),
-            ...this.partsFor(id),
+            ...parts,
+            ...(suggestFor.length ? { suggestFor } : {}),
             ...placement,
             signal: publish.signal,
         });
@@ -2545,6 +2561,8 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         };
         if ('warnings' in result && Array.isArray(result.warnings))
             storeWarnings.set(state, result.warnings as Warning[]);
+        if ('suggestionsFor' in result && result.suggestionsFor)
+            this.documentChoices.set(state, result.suggestionsFor);
         return state;
     }
 
@@ -2736,7 +2754,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * fanned-out one produce the same user-visible result for the same
      * failure.
      *
-     * Prefers `suggestForCategories`, which answers a whole scope in one call
+     * A document uses the options from its own process result. A picker mounted
+     * later asks with the same parts and every scope's facts. Other markings
+     * prefer `suggestForCategories`, which answers a whole scope in one call
      * and owns the per-category exclusion itself. A form with a dozen facet
      * pickers costs a dozen round trips per commit through the `suggest`
      * fan-out and one per scope through the batch call; the resulting
@@ -2766,6 +2786,31 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             ...committed,
             assertions: withoutTakenFromWhole(committed.assertions),
         };
+        const parts = this.documentPartsResolver?.(markingId);
+        if (committed === EMPTY_EZCLASSIFY_STATE)
+            this.judgedParts.set(markingId, JSON.stringify(parts));
+        if (parts) {
+            let options = this.documentChoices.get(committed);
+            if (!options || categoryIds.some((id) => !options?.[id])) {
+                try {
+                    const read = await engine.process(state.assertions, {
+                        document: { parts: [...parts] },
+                        suggestFor: categoryIds,
+                        signal,
+                    });
+                    options = read.suggestionsFor;
+                } catch {
+                    return categoryIds.map(() => null);
+                }
+            }
+            return categoryIds.map(
+                (id) =>
+                    options?.[id]?.suggestions.filter(
+                        (s): s is ConceptSuggestion =>
+                            s.kind === 'concept' && s.categoryId === id,
+                    ) ?? null,
+            );
+        }
         const scopeIndex = this.resolveScopeIndex(markingId);
         const scopeOf = (categoryId: string): string | undefined =>
             scopeIndex.byCategory.get(categoryId) ?? scopeIndex.defaultScope;
@@ -3432,6 +3477,12 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             return;
         }
         this.heldWholeRollups.delete(wholeId);
+        this.documentChanged(wholeId);
+        // Settle any facts the new parts imply before reading them as a group.
+        if (!this.settled(wholeId)) {
+            this.heldWholeRollups.add(wholeId);
+            return;
+        }
         const controller = new AbortController();
         this.wholeRollupAborts.set(wholeId, controller);
         const bucket = this.wholeBucketKey(wholeId);
