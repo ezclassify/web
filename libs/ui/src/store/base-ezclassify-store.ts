@@ -1162,7 +1162,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * anything in flight, so it leaves its rollups and the next seed under the
      * same id starts from its own served value. A runtime torn down over hosts
      * that stay on the page releases nothing; the next runtime seeds the same
-     * hosts under the same edits. A destroyed store has nothing to release.
+     * hosts under the same edits. Releases in one turn clear each marking
+     * immediately and roll up the remaining wholes together. A destroyed store
+     * has nothing to release.
      */
     releaseSeed(id: string): void {
         if (this.destroyed) return;
@@ -2571,7 +2573,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             ]);
         const before = wholeReading(entry.cell.get());
         entry.cell.set(state);
-        this.committedMarkings.add(id);
+        // A released row has no committed value for a later seed to fall back to.
+        const released = !this.layers.has(id);
+        if (released) this.committedMarkings.delete(id);
+        else this.committedMarkings.add(id);
         this.failedMarkings.delete(id);
         const correctionSignature = reconcileSource
             ? stateSemanticSignature(state)
@@ -2594,7 +2599,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const partOfWhole = this.partOfByMarking.get(id);
         if (partOfWhole) void this.recomputeWholeRollup(partOfWhole);
         else if (!this.standaloneParts.has(id) && !this.keptOut(id))
-            void this.recomputeLevel(this.levelOfWhole(id));
+            void this.recomputeLevel(this.levelOfWhole(id), released);
         // Recompose only when contribution rules can read the changed whole.
         // Coverage diagnostics are refreshed independently by the bound views.
         if (wholeReading(state) !== before && this.hasDependentParts(id)) {
@@ -3200,23 +3205,32 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * per bucket. A level that comes out unchanged stops there; one that
      * changed asks its parent again.
      */
-    private async recomputeLevel(level: LevelId): Promise<void> {
+    private async recomputeLevel(
+        level: LevelId,
+        released = false,
+    ): Promise<void> {
         if (this.destroyed) return;
         if (level !== null && !this.collections.has(level)) return;
         const revision = (this.levelRevisions.get(level) ?? 0) + 1;
         this.levelRevisions.set(level, revision);
         this.levelAborts.get(level)?.abort();
-        this.levelAborts.delete(level);
-        // The answer that settles the last contributor computes it.
-        if (!this.levelSettled(level)) {
-            this.heldLevels.add(level);
-            return;
-        }
         this.heldLevels.delete(level);
         const controller = new AbortController();
         this.levelAborts.set(level, controller);
+        if (released) {
+            // A list can shed many hosts together. Invalidate the old rollup
+            // now, but let only the last removal gather and send its members.
+            this.markLevelHeld(level, []);
+            await Promise.resolve();
+            if (controller.signal.aborted) return;
+        }
+        // The answer that settles the last contributor computes it.
+        if (!this.levelSettled(level)) {
+            this.levelAborts.delete(level);
+            this.heldLevels.add(level);
+            return;
+        }
         const inputs = this.gatherLevel(level);
-        // Single suspension point: see rollupResult.
         const result = this.rollupLevel(inputs);
         if (isPromiseLike(result))
             this.markLevelHeld(level, inputs.sets.keys());

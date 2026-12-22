@@ -166,13 +166,10 @@ describe('the wire activity of a report form, from the demo runtime', () => {
         editor.blur();
         editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
         await settle();
-        // The field reads its text, offers its options and judges what it
-        // holds (6); the store commits the banner as its document and
-        // evaluates the block's condition (2). The flow judges the authority
-        // scope with the parts, checks fixes against the whole, asks for
-        // replacement and additive choices and writes its step (5). The
-        // rollups and portion fields account for three more reads.
-        expect(distinct(calls, from).size).toBe(16);
+        // The field makes six reads, the store two, and the rollup and
+        // part fields three. The hidden flow still checks the other scope
+        // and the whole and writes its step. Choices wait until it opens.
+        expect(distinct(calls, from).size).toBe(14);
         expect(calls.slice(from)).toContainEqual({
             method: 'process',
             args: [
@@ -189,11 +186,9 @@ describe('the wire activity of a report form, from the demo runtime', () => {
             'DERIVATIVE',
         ]);
         await settle();
-        // The store commits the banner and evaluates its condition (2), the
-        // marking is written in the two scopes' formats (2), the decision
-        // flow updates both scopes from one combined choice list. The store
-        // rolls up the level and reads the portion, and the facets refresh.
-        expect(distinct(calls, from).size).toBe(11);
+        // A facet change still updates both scopes, the document, its
+        // condition and its rollup. The hidden flow needs no choices.
+        expect(distinct(calls, from).size).toBe(9);
 
         from = calls.length;
         body.focus();

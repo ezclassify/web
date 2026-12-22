@@ -30,6 +30,7 @@ import type {
     ConceptSuggestion,
     ValidateResult,
 } from '@ezclassify/types';
+import { categoryById, conceptById } from '../../scheme-lookup';
 import type {
     ComposerCorrection,
     ComposerFragment,
@@ -252,10 +253,8 @@ export function suggestionForAssertion(
     scheme: Pick<SchemePublicView, 'concepts' | 'categories'>,
     formatId: string,
 ): ConceptSuggestion | undefined {
-    const concept = scheme.concepts.find((c) => c.id === assertion.conceptId);
-    const category = scheme.categories.find(
-        (c) => c.id === assertion.categoryId,
-    );
+    const concept = conceptById(scheme.concepts, assertion.conceptId);
+    const category = categoryById(scheme.categories, assertion.categoryId);
     if (!concept || !category) return undefined;
     const views = concept.views ?? {};
     return {

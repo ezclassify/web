@@ -12,6 +12,9 @@
  * adapter and the remote `MaybePromise` adapter themselves, so both-modes
  * support is inherited, not rebuilt here.
  *
+ * The drawer discovers crosswalks when opened and mounts each built-in panel's
+ * contents on first selection. Returning to a tab keeps its state.
+ *
  * With several Contexts the drawer shows each Context's tabs together, in the
  * order the host gave the Contexts, each tab labeled with the Context's key and
  * its id prefixed by it (`<key>-handbook`). Mounted through EzClassifyUI, the
@@ -211,10 +214,11 @@ interface CustomTabDescriptor {
     node: HTMLElement;
 }
 
-/** A built-in panel already created and mounted; reused across rebuilds. */
-interface MountedBuiltin {
+/** Every tab needs an ARIA target, even before its content is requested. */
+interface BuiltinPanel {
     panel: HTMLDivElement;
-    children: ComponentInstance[];
+    make: () => PanelChild[];
+    children?: ComponentInstance[];
 }
 
 /** A tab id spelled so it can stand in a DOM id and an ARIA id reference. */
@@ -258,7 +262,7 @@ export class ContextReference
     private adoptedStyle?: AdoptedStyles;
     private tabButtons = new Map<string, HTMLButtonElement>();
     /** Built-in panels, created lazily and kept mounted across rebuilds. */
-    private builtins = new Map<string, MountedBuiltin>();
+    private builtins = new Map<string, BuiltinPanel>();
     /**
      * Host-owned custom-tab nodes we have projected in place. We only ever
      * toggle their tabpanel role and visibility; we never move or clone them,
@@ -268,6 +272,7 @@ export class ContextReference
      */
     private projectedCustomNodes = new Set<HTMLElement>();
     private open = false;
+    private hasOpened = false;
     private tabOrder: string[] = [];
     private activeTabId: string | null = null;
     private _destroyed = false;
@@ -447,7 +452,6 @@ export class ContextReference
         );
         this.insertChrome(this.tablist);
 
-        this.loadCrosswalks();
         this.syncTabs();
         this.applyOpenState();
 
@@ -531,8 +535,8 @@ export class ContextReference
     }
 
     /** Destroy a built-in panel's components and remove the panel. */
-    private retirePanel(mounted: MountedBuiltin): void {
-        for (const child of mounted.children) {
+    private retirePanel(mounted: BuiltinPanel): void {
+        for (const child of mounted.children ?? []) {
             try {
                 child.destroy();
             } catch {
@@ -545,14 +549,19 @@ export class ContextReference
     // ── Crosswalks ──────────────────────────────────────────────────────────
 
     /**
-     * Learn which crosswalks each shown Context holds. A local Context answers
-     * at once, before the first tab strip is built; a remote one answers from
-     * the description its client cached, and its tab joins the strip when it
-     * does. A Context that cannot list its crosswalks shows none, and says why
-     * on the console.
+     * Only request crosswalks a drawer can display. A remote answer adds its
+     * tab to the strip when it arrives.
      */
     private loadCrosswalks(): void {
+        const allowlist = this.resolveTabsAllowlist(
+            this.options as ContextReferenceOptions,
+        );
         for (const shown of this.shown) {
+            if (
+                allowlist &&
+                !allowlist.includes(this.builtinId(shown, BUILTIN_CROSSWALK))
+            )
+                continue;
             const context = shown.context;
             if (!context) continue;
             const failed = (err: unknown) =>
@@ -677,6 +686,12 @@ export class ContextReference
     private syncTabs(): void {
         if (this._destroyed) return;
 
+        if (this.open && !this.hasOpened) {
+            this.hasOpened = true;
+            // A local crosswalk may be first in the requested tab order.
+            this.activeTabId = null;
+            this.loadCrosswalks();
+        }
         // Baseline: quarantine every custom node in place: hidden, stripped of
         // any stale projection id, so a suppressed or malformed custom tab can
         // never show as stray content in the surface nor collide on a DOM id.
@@ -711,6 +726,9 @@ export class ContextReference
         }
 
         // Rebuild the tablist buttons and each panel's identity/visibility.
+        const refocus =
+            this.tablist.querySelector(':focus') !== null ||
+            (this.open && !this.activeTabId && this.handle.matches(':focus'));
         this.tablist.replaceChildren();
         this.tabButtons.clear();
         this.tabOrder = entries.map((e) => e.id);
@@ -780,13 +798,14 @@ export class ContextReference
                 : (entries[0]?.id ?? null);
         this.activeTabId = nextActive;
         this.applyActiveState();
+        if (refocus && nextActive) this.tabButtons.get(nextActive)?.focus();
     }
 
     /**
      * Ensure the panel for one tab exists and carries the right identity.
-     * Built-in panels are created and mounted once, then reused. A custom tab's
-     * panel IS the host-owned node, projected in place: role and labeling are
-     * set on it, its position and ownership are left to the framework.
+     * Built-in panels keep their children once selected. A custom tab's panel
+     * IS the host-owned node, projected in place: role and labeling are set on
+     * it, its position and ownership are left to the framework.
      */
     private ensurePanel(
         entry: TabEntry,
@@ -803,22 +822,7 @@ export class ContextReference
                 panel.setAttribute('aria-labelledby', tabDomId);
                 panel.tabIndex = 0;
                 this.container.appendChild(panel);
-                const parts = entry.make!();
-                this.builtins.set(entry.id, {
-                    panel,
-                    children: parts.map((p) => p.child),
-                });
-                // One component fills the panel; several (a Context's
-                // crosswalks) each take a section of it.
-                for (const part of parts) {
-                    let into = panel;
-                    if (parts.length > 1) {
-                        into = document.createElement('div');
-                        into.className = `${TABPANEL_CLASS}-section`;
-                        panel.appendChild(into);
-                    }
-                    this.mountChild(part, into);
-                }
+                this.builtins.set(entry.id, { panel, make: entry.make! });
             }
             return;
         }
@@ -1072,6 +1076,22 @@ export class ContextReference
         );
     }
 
+    /** Mount once, keeping the reader's place between visits. */
+    private mountPanel(builtin: BuiltinPanel): void {
+        if (builtin.children) return;
+        const parts = builtin.make();
+        builtin.children = parts.map((part) => part.child);
+        for (const part of parts) {
+            let into = builtin.panel;
+            if (parts.length > 1) {
+                into = document.createElement('div');
+                into.className = `${TABPANEL_CLASS}-section`;
+                builtin.panel.appendChild(into);
+            }
+            this.mountChild(part, into);
+        }
+    }
+
     /**
      * Mount one composed reference component into a tabpanel, handing it the
      * same engine/context source this drawer was mounted with, plus the
@@ -1117,8 +1137,9 @@ export class ContextReference
             button.setAttribute('aria-selected', selected ? 'true' : 'false');
             button.tabIndex = selected ? 0 : -1;
         }
-        for (const [id, { panel }] of this.builtins) {
-            panel.hidden = id !== this.activeTabId;
+        for (const [id, builtin] of this.builtins) {
+            builtin.panel.hidden = id !== this.activeTabId;
+            if (this.open && !builtin.panel.hidden) this.mountPanel(builtin);
         }
         for (const node of this.projectedCustomNodes) {
             const id = node.getAttribute(CUSTOM_TAB_ID_ATTR);
@@ -1153,6 +1174,8 @@ export class ContextReference
         this.open = open;
         this.applyOpenState();
         if (open) {
+            if (this.hasOpened) this.applyActiveState();
+            else this.syncTabs();
             // Move focus to the active tab so a keyboard user lands inside.
             const active = this.activeTabId
                 ? this.tabButtons.get(this.activeTabId)

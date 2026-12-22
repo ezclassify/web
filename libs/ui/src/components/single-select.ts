@@ -34,6 +34,7 @@ import type {
     Fix,
     Warning,
 } from '@ezclassify/types';
+import { categoryById, conceptById } from '../scheme-lookup';
 import {
     applyTextInputAttributes,
     capturedValueProblem,
@@ -178,8 +179,9 @@ export class SingleSelect extends ComponentBase {
         const field = super.writingField();
         if (this.options.formatId !== undefined || !this.primaryCategory)
             return field;
-        const category = this.scheme.categories.find(
-            (one) => one.id === this.primaryCategory.id,
+        const category = categoryById(
+            this.scheme.categories,
+            this.primaryCategory.id,
         );
         if (!category) return field;
         const scope = fieldScopeOf(category, field, this.schemeMeta);
@@ -749,9 +751,7 @@ export class SingleSelect extends ComponentBase {
 
             // The host owns presentation, so its per-concept override precedes
             // the portable scheme default.
-            const concept = this.scheme.concepts.find(
-                (c) => c.id === entry.conceptId,
-            );
+            const concept = conceptById(this.scheme.concepts, entry.conceptId);
             const authority = resolveMarkingColor(
                 { colorFrom: this.colorFrom },
                 [
@@ -1093,9 +1093,7 @@ export class SingleSelect extends ComponentBase {
         if (baseDesc) return baseDesc;
 
         // Check label presets for a matching description (SingleSelect-specific)
-        const concept = this.scheme.concepts.find(
-            (c) => c.id === entry.conceptId,
-        );
+        const concept = conceptById(this.scheme.concepts, entry.conceptId);
         const defaultView = concept?.views['default'] ?? '';
         const match = this.scheme.labelPresets.find(
             (p) =>

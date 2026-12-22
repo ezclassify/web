@@ -21,6 +21,7 @@ import {
 } from 'vitest';
 import { openContext } from '../../test-fixtures/context-doubles';
 import { EzClassifyUI } from '../ezclassify-ui';
+import { updateRollup } from '../forms/rollup';
 import { connectDemoContext } from '../../../../test-support/demo-runtime';
 
 const wait = (ms = 80) => new Promise((r) => setTimeout(r, ms));
@@ -71,8 +72,8 @@ async function mount(field: string, partIds: string[]): Promise<HTMLElement> {
 }
 
 /** The `parts` each recorded process call sent (undefined when it sent none). */
-function partsSent(): Array<string[] | undefined> {
-    return process.mock.calls.map((args) => {
+function partsSent(calls = process.mock.calls): Array<string[] | undefined> {
+    return calls.map((args) => {
         const options = args.find(
             (a) => typeof a === 'object' && a !== null && !Array.isArray(a),
         ) as { document?: { parts?: string[] } } | undefined;
@@ -93,11 +94,14 @@ interface Field {
     setValue(value: string): void | Promise<void>;
 }
 
-async function publishParts(values: Record<string, string>): Promise<void> {
+async function publishAndSettle(values: Record<string, string>): Promise<void> {
     for (const [id, value] of Object.entries(values)) {
         await forms!.store.publishRendered(id, value);
     }
-    await wait(40);
+    await new Promise<void>((resolve) => {
+        if (forms!.whenStoreIdle(resolve)) resolve();
+    });
+    await updateRollup(forms!);
 }
 
 const WHOLE_FIELDS: Array<[string, string, string]> = [
@@ -121,7 +125,7 @@ const WHOLE_FIELDS: Array<[string, string, string]> = [
 describe.each(WHOLE_FIELDS)('%s bound to a whole', (_name, field, value) => {
     it('sends the parts it covers on its process calls, and reads again when a part changes', async () => {
         const host = await mount(field, ['p1', 'p2']);
-        await publishParts({
+        await publishAndSettle({
             p1: 'CONFIDENTIAL//FINANCIAL INFORMATION',
             p2: 'INTERNAL//OAKWOOD',
         });
@@ -137,7 +141,7 @@ describe.each(WHOLE_FIELDS)('%s bound to a whole', (_name, field, value) => {
         expect(partsSent()).toContainEqual(expected);
 
         process.mockClear();
-        await publishParts({ p2: 'RESTRICTED//SECURE ASSESSMENTS' });
+        await publishAndSettle({ p2: 'RESTRICTED//SECURE ASSESSMENTS' });
         const changed = [
             forms!.store.get('p1').rendered,
             forms!.store.get('p2').rendered,
@@ -171,7 +175,7 @@ describe('MarkedTextArea bound to a whole', () => {
             '<textarea id="host" data-ezclassify-controller="marked-textarea" data-ezclassify-bound-to="doc"></textarea>',
             ['p1', 'p2'],
         );
-        await publishParts({
+        await publishAndSettle({
             p1: 'CONFIDENTIAL//FINANCIAL INFORMATION',
             p2: 'INTERNAL//OAKWOOD',
         });
@@ -198,7 +202,7 @@ describe('a whole field owns its coverage finding', () => {
 
     it('offers the level the parts need, with no rollup notice or action beside it, and the fix applies', async () => {
         const host = await mount(FIELD, ['p1', 'p2']);
-        await publishParts({ p1: 'PUBLIC', p2: 'RESTRICTED' });
+        await publishAndSettle({ p1: 'PUBLIC', p2: 'RESTRICTED' });
         await component(host).setValue('INTERNAL//FINANCIAL INFORMATION');
         await wait(150);
 
@@ -235,7 +239,7 @@ describe('a whole field owns its coverage finding', () => {
 
     it('an empty whole is judged once its parts are marked', async () => {
         await mount(FIELD, ['p1', 'p2']);
-        await publishParts({ p1: 'CONFIDENTIAL', p2: 'RESTRICTED' });
+        await publishAndSettle({ p1: 'CONFIDENTIAL', p2: 'RESTRICTED' });
         await wait(150);
         expect(fixButton('Add RESTRICTED')).toBeDefined();
         expect(document.querySelector('.ez-coverage-action')).toBeNull();
@@ -248,7 +252,7 @@ describe('an open composer on a whole field', () => {
             '<textarea id="host" data-ezclassify-controller="marking" data-ezclassify-bound-to="doc"></textarea>',
             ['p1', 'p2'],
         );
-        await publishParts({
+        await publishAndSettle({
             p1: 'CONFIDENTIAL//FINANCIAL INFORMATION',
             p2: 'INTERNAL//OAKWOOD',
         });
@@ -258,29 +262,28 @@ describe('an open composer on a whole field', () => {
         input.value = 'internal';
         input.setSelectionRange(8, 8);
         input.dispatchEvent(new Event('input', { bubbles: true }));
-        await wait();
+        const draftParts = () =>
+            partsSent(
+                process.mock.calls.filter(([text]) => text === 'internal'),
+            );
         const parts = [
             forms!.store.get('p1').rendered,
             forms!.store.get('p2').rendered,
         ];
-        expect(partsSent()).toContainEqual(parts);
-        expect(
-            document.querySelector('.ez-composer:not([hidden])'),
-        ).not.toBeNull();
+        await vi.waitFor(() => {
+            expect(draftParts()).toContainEqual(parts);
+            expect(
+                document.querySelector('.ez-composer:not([hidden])'),
+            ).not.toBeNull();
+        });
 
         process.mockClear();
-        await publishParts({ p2: 'RESTRICTED//SECURE ASSESSMENTS' });
+        await publishAndSettle({ p2: 'RESTRICTED//SECURE ASSESSMENTS' });
         const changed = [
             forms!.store.get('p1').rendered,
             forms!.store.get('p2').rendered,
         ];
-        // The draft itself is read again (text "internal"), not only the
-        // committed value.
-        const draftCalls = process.mock.calls.filter(
-            (args) => args[0] === 'internal',
-        );
-        expect(draftCalls.length).toBeGreaterThan(0);
-        expect(partsSent()).toContainEqual(changed);
+        await vi.waitFor(() => expect(draftParts()).toContainEqual(changed));
     });
 });
 
@@ -324,13 +327,14 @@ describe('a whole that carries more than its parts allow', () => {
 
     async function judge(whole: string, part: string) {
         await mount('', ['p1']);
+        // Settle the part first so the listener observes only the whole edit.
+        await publishAndSettle({ p1: part });
         const p1 = document.getElementById('p1')!;
         const coverageErrors: Event[] = [];
         p1.addEventListener('ezclassify:coverage-error', (e) =>
             coverageErrors.push(e),
         );
-        await publishParts({ p1: part, doc: whole });
-        await wait(150);
+        await publishAndSettle({ doc: whole });
         return { p1, coverageErrors };
     }
 

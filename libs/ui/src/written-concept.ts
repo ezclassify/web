@@ -25,6 +25,7 @@ import type {
     SchemeMetaView,
     SchemePublicView,
 } from '@ezclassify/types';
+import { categoryById, conceptById } from './scheme-lookup';
 import { getPublicFormatLayout, viewForCategory } from './format-layout';
 import { viewOutputOf } from './format-resolver';
 import { inDeclarationOrder, scopesOfCategory } from './scopes';
@@ -213,11 +214,11 @@ export function writtenConcept(
     ref: Pick<AssertionReference, 'categoryId' | 'conceptId'>,
 ): string {
     const { scheme, meta, field } = writing;
-    const concept = scheme.concepts.find((c) => c.id === ref.conceptId);
+    const concept = conceptById(scheme.concepts, ref.conceptId);
     if (!concept) return ref.conceptId;
     const named = concept.name || concept.id;
     if (concept.textInput) return named;
-    const category = scheme.categories.find((c) => c.id === ref.categoryId);
+    const category = categoryById(scheme.categories, ref.categoryId);
     const scope = category ? fieldScopeOf(category, field, meta) : undefined;
     const outputs = [
         fieldOutputFor(meta, field, scope),

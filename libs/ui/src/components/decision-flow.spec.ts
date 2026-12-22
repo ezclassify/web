@@ -552,6 +552,49 @@ describe('DecisionFlow', () => {
         component = new DecisionFlow();
     });
 
+    it('loads choices for the current marking when its hidden panel opens', async () => {
+        const panel = document.createElement('section');
+        panel.hidden = true;
+        document.body.appendChild(panel);
+        panel.appendChild(container);
+        const choice = {
+            categoryId: 'scope',
+            conceptId: 'SCOPE_FULL',
+            confidence: 'certain',
+            source: 'user',
+        } as const;
+        try {
+            await component.init(container, toCtx(engine));
+            await component.setAssertions([choice]);
+            await settle();
+            expect(component.getAssertions()).toContainEqual(choice);
+            expect(engine.suggest).not.toHaveBeenCalled();
+            panel.hidden = false;
+            await settle();
+            expect(engine.suggest).toHaveBeenCalledWith(
+                [expect.objectContaining(choice)],
+                expect.anything(),
+            );
+            expect(
+                container.querySelectorAll('.ez-decision-flow__step-dot'),
+            ).toHaveLength(2);
+        } finally {
+            component.destroy();
+            panel.remove();
+        }
+    });
+
+    it('leaves no choice requests behind after a hidden flow is destroyed', async () => {
+        container.hidden = true;
+        await component.init(container, toCtx(engine));
+        component.destroy();
+        vi.mocked(engine.suggest).mockClear();
+        container.hidden = false;
+        await settle();
+        expect(engine.suggest).not.toHaveBeenCalled();
+        container.remove();
+    });
+
     it('renders step progress dots', async () => {
         await component.init(container, toCtx(engine));
         await enterFlow(container);

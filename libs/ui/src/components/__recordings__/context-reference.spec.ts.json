@@ -1404,15 +1404,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "9450229387cc1b59b21d463af5bb4c70d840b004a857687280d170b737077271": {
-            "body": { "crosswalks": [] },
-            "headers": {
-                "x-ezclassify-resolved-composition": "68bbb8a4cc84c086067a2351f5457ff95a44f83ac95af9dee8a33be856a7ea2d",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
         "9bc835b1b759b90382b52d9b2153231ce7b1ad51a693c838ca26a12874e2db7e": {
             "body": {
                 "resolution": {
@@ -1502,15 +1493,6 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "68bbb8a4cc84c086067a2351f5457ff95a44f83ac95af9dee8a33be856a7ea2d",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "9fa7d417b79e6d06dd5335f285c8ae213e4bc226e194f032d500c74643fc281a": {
-            "body": { "crosswalks": [] },
-            "headers": {
-                "x-ezclassify-resolved-composition": "0c62403f1289d427d15d07f49ae7b0072b5e61de51845944a048a458336518b8",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

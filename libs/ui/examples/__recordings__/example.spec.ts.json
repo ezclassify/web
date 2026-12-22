@@ -332,62 +332,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "ea1b6397f4fbe0f569305d81772e2662f974039493f47fef603b5573e9556204": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "forms-example",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "forms-example",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "controls",
-                            "conceptId": "CTRL-B",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "controls",
-                            "concepts": ["CTRL-B"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH/CTRL-B",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "871a019a38c7cfa27fcf2f9cf897c25065295f6b3786b25fb959292511752fb0",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "edd44acf71161a27b718c04e7f5a634afc7370a55e9dc73b88ebccb50a4edf60": {
             "body": {
                 "id": "forms-example",

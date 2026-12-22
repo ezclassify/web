@@ -805,43 +805,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "67ba45b776c9b96183b1dc87bd6505b1b756bfddc969ddb5c33915253ce5a0a3": {
-            "body": {
-                "rules": [
-                    {
-                        "access": {
-                            "id": "ref-scheme-1-access-rules",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        "attributesNeeded": ["level"],
-                        "dependsOn": [],
-                        "name": "Level",
-                        "overrides": [],
-                        "rule": {
-                            "artifact": {
-                                "id": "ref-scheme-1-access-rules",
-                                "kind": "access",
-                                "version": "1.0.0"
-                            },
-                            "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
-                            "ruleId": "level-rule"
-                        },
-                        "scheme": {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    }
-                ]
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f92de13f6ce0bb1b6305429c319ed79c3f349c0376fa4241876141cc838de032",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
         "69d902c1bf9cddbb1545433e500cde43a3e6953af37ae728a3f0a97acb1ada6e": {
             "body": [
                 {
@@ -1262,43 +1225,6 @@
             "body": [{ "id": "banner", "label": "Banner" }],
             "headers": {
                 "x-ezclassify-resolved-composition": "46946f00380438a9731afb8a0c0c2cfd86277acb4db53275a1aa26ac419a11f0",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "d15705e3127ab1a1150461bd7decb0965c388f2cd8faf9e9b6d13584740f9b5f": {
-            "body": {
-                "rules": [
-                    {
-                        "access": {
-                            "id": "ref-scheme-1-access-rules",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        "attributesNeeded": ["level"],
-                        "dependsOn": [],
-                        "name": "Level",
-                        "overrides": [],
-                        "rule": {
-                            "artifact": {
-                                "id": "ref-scheme-1-access-rules",
-                                "kind": "access",
-                                "version": "1.0.0"
-                            },
-                            "ruleDigest": "sha256:4fd9f5773510108b2fc4640163c6234942bb032a9f58e362e91827100d7204a0",
-                            "ruleId": "level-rule"
-                        },
-                        "scheme": {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    }
-                ]
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "971f9a18eab4b212337f6209c4859258adddcd85dd17d31ba219d7ee84564599",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

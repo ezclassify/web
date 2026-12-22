@@ -27,6 +27,7 @@ import {
     type EmbeddedMarkingStyle,
     type ScanDocumentMarkings,
 } from '@ezclassify/types';
+import { categoryById, conceptById } from '../scheme-lookup';
 import type {
     ComponentInstance,
     ComponentOptions,
@@ -1343,12 +1344,12 @@ export abstract class MarkedFieldBase<
 
         let cursor = 0;
         for (const { start, end, token } of spans) {
-            const concept = this.scheme.concepts.find(
-                (c) => c.id === token.conceptId,
-            );
+            if (token.conceptId === undefined) continue;
+            const concept = conceptById(this.scheme.concepts, token.conceptId);
             if (!concept) continue;
-            const category = this.scheme.categories.find(
-                (c) => c.id === token.categoryId,
+            const category = categoryById(
+                this.scheme.categories,
+                token.categoryId,
             );
             const hint = conceptHint(
                 category?.label ?? '',
