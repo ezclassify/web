@@ -192,8 +192,8 @@ export interface ComposerPort {
     /**
      * Every concept the field offers, in engine order. Asked once with no
      * `live` assertions, and again for each new draft with them: a scheme can
-     * offer a category only once something in the draft calls for it (the
-     * teams on a sharing list, say).
+     * offer a category only once something in the draft calls for it (the teams
+     * on a sharing list, say).
      */
     suggestions(live?: readonly Assertion[]): Promise<ConceptSuggestion[]>;
     /**

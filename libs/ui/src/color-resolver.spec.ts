@@ -100,7 +100,9 @@ describe('color-resolver', () => {
         ];
 
         it('resolves the real color from the driving-category assertion', () => {
-            expect(resolveMarkingColor(levelMeta, levelAssertions)).toEqual(orange);
+            expect(resolveMarkingColor(levelMeta, levelAssertions)).toEqual(
+                orange,
+            );
         });
 
         it('returns undefined when the scheme names no color driver', () => {

@@ -722,8 +722,8 @@ export function collectAssertions(node: TokenNode): Assertion[] {
  * The token tree is a SECOND derivation of the marking's structure, built from
  * the assertions rather than from the engine's renderer, and the two do not
  * agree character for character: the tree has no notion of a field's per-value
- * affix (a tag such as "ID-"), sorts a category by concept position where the format
- * may sort alphabetically, and substitutes a space for a within-category
+ * affix (a tag such as "ID-"), sorts a category by concept position where the
+ * format may sort alphabetically, and substitutes a space for a within-category
  * separator it cannot derive from a level. So the tree is used for what it
  * genuinely knows (which concept a run of characters belongs to) and never for
  * the string itself. Everything outside a matched label (separators, prefixes,
@@ -739,15 +739,15 @@ export function collectAssertions(node: TokenNode): Assertion[] {
  * uncolored, still present.
  *
  * The one piece of structure the tree does get to claim is a token's own
- * per-value affix (`each`, a tag such as "ID-" or a parenthesized value), because the
- * format writes it around ONE value rather than between two: the parentheses of
- * "(NOPOST)" belong to that value the way its letters do, and painting them
- * outside the span leaves the underline starting after the parenthesis and the
- * concept tooltip not covering it. The string stays the authority even so. The
- * affix is claimed only where the rendered text literally carries it
- * immediately against the matched label, and never back past a span already
- * painted, so a runtime that suppressed the framing or a format that writes it
- * elsewhere costs nothing but the decoration.
+ * per-value affix (`each`, a tag such as "ID-" or a parenthesized value),
+ * because the format writes it around ONE value rather than between two: the
+ * parentheses of "(NOPOST)" belong to that value the way its letters do, and
+ * painting them outside the span leaves the underline starting after the
+ * parenthesis and the concept tooltip not covering it. The string stays the
+ * authority even so. The affix is claimed only where the rendered text
+ * literally carries it immediately against the matched label, and never back
+ * past a span already painted, so a runtime that suppressed the framing or a
+ * format that writes it elsewhere costs nothing but the decoration.
  *
  * A token the written marking leaves out (`printed` says no) claims nothing: a
  * value the format suppresses must not take the text of another value that is

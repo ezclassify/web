@@ -47,9 +47,9 @@
  * Color palette: Banner colors come from CATEGORY_BACKGROUND_COLORS /
  * CATEGORY_BACKGROUND_TEXT_COLORS: fixed hex values injected as inline
  * --ez-banner-bg / --ez-banner-text custom properties. This is intentional: the
- * scheme's level colors convey meaning and must not shift with the
- * host's light/dark preference. Colors are the same in light and dark mode by
- * design. Consumers who need a different palette pass `colorMap` (concept-id →
+ * scheme's level colors convey meaning and must not shift with the host's
+ * light/dark preference. Colors are the same in light and dark mode by design.
+ * Consumers who need a different palette pass `colorMap` (concept-id →
  * {background, text}).
  *
  * Over-boundary styling uses --ez-banner-over-boundary-bg /

@@ -209,8 +209,14 @@ const client = await connectContext({
             name="part1"
             value="CONFIDENTIAL"
             data-ezclassify-controller="marking" />
-        <input name="part2" value="INTERNAL" data-ezclassify-controller="marking" />
-        <input name="part3" value="PUBLIC" data-ezclassify-controller="marking" />
+        <input
+            name="part2"
+            value="INTERNAL"
+            data-ezclassify-controller="marking" />
+        <input
+            name="part3"
+            value="PUBLIC"
+            data-ezclassify-controller="marking" />
         <div
             data-ezclassify-controller="banner"
             data-ezclassify-source="document"></div>

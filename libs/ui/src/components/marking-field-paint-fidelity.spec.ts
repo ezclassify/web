@@ -8,11 +8,11 @@
  * characters between tokens.
  *
  * The two fixtures exercise a category whose within-category separator comes
- * from the render format while its concepts nest by tier, and a category
- * whose field writes an affix around every value and sorts alphabetically. Both
- * are driven through setAssertions so the ENGINE renders the string and the
- * paint is compared against that, which is exactly the relationship the
- * invariant is about.
+ * from the render format while its concepts nest by tier, and a category whose
+ * field writes an affix around every value and sorts alphabetically. Both are
+ * driven through setAssertions so the ENGINE renders the string and the paint
+ * is compared against that, which is exactly the relationship the invariant is
+ * about.
  */
 import { asContext } from '../../test-fixtures/as-context';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';

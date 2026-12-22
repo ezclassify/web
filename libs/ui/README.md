@@ -196,7 +196,10 @@ part to `PUBLIC` to see the aggregate change to `INTERNAL`.
         name="document"
         value="CONFIDENTIAL"
         data-ezclassify-controller="marking" />
-    <input name="part1" value="CONFIDENTIAL" data-ezclassify-controller="marking" />
+    <input
+        name="part1"
+        value="CONFIDENTIAL"
+        data-ezclassify-controller="marking" />
     <input name="part2" value="INTERNAL" data-ezclassify-controller="marking" />
     <input name="part3" value="PUBLIC" data-ezclassify-controller="marking" />
     <div

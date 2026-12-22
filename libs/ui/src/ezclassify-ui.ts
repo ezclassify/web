@@ -6095,9 +6095,9 @@ export class EzClassifyUI {
      * against populated state. That is the normal ordering for any
      * conditionally rendered control: the host publishes, the host's render
      * reacts to what it published, and the controls that state calls for are
-     * born after the commit they exist to display. For example, a reviewer field and
-     * a source card can appear empty even when the store already holds
-     * both selections.
+     * born after the commit they exist to display. For example, a reviewer
+     * field and a source card can appear empty even when the store already
+     * holds both selections.
      *
      * A marking that was never committed is skipped: `EMPTY_EZCLASSIFY_STATE`
      * is the store's identity sentinel for "no publish has landed", so a virgin
