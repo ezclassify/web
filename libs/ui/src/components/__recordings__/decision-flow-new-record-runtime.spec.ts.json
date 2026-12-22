@@ -28446,6 +28446,120 @@
             "method": "POST",
             "statusCode": 200
         },
+        "51ef3aee11da1c4c96859cc50cc0962fcccb869a2a7107366a37487508f3a045": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "RD",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "NOFORN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            },
+                            { "categoryId": "aem", "conceptId": "RD" },
+                            {
+                                "categoryId": "dissemination",
+                                "conceptId": "NOFORN"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [
+                        {
+                            "conceptId": "RD",
+                            "conceptName": "Restricted Data",
+                            "required": true,
+                            "text": "(U) RESTRICTED DATA: This document contains Restricted Data as defined in the Atomic Energy Act of 1954, as amended. Unauthorized disclosure is subject to Administrative and Criminal Sanctions.",
+                            "type": "warning",
+                            "views": { "ism": "RD" }
+                        }
+                    ],
+                    "proposedFixes": [],
+                    "rendered": "S//RD//NF",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "48171ead29a40099c392e6633d83b54c9a8633b03d672c12d0319e0c400df22d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "52c9ee603c4618b466ee5a196976311a5e9f86fe99c8e2fb041dcea63812e9a3": {
             "body": {
                 "resolution": {
@@ -55811,6 +55925,154 @@
                             "message": "Unable to compare with invalid banner."
                         }
                     ]
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "48171ead29a40099c392e6633d83b54c9a8633b03d672c12d0319e0c400df22d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b1d96238f16f1ef42eca727ee2fb6443ed491f832c6c65764df688ecc7022cbc": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "capco-demo",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-operations-demo-guide",
+                            "kind": "guide",
+                            "version": "2026.1.0"
+                        },
+                        {
+                            "id": "capco-intel-demo-guide",
+                            "kind": "guide",
+                            "version": "2025.4.0"
+                        },
+                        {
+                            "id": "capco-demo-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "capco-demo",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "capco-demo",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "owner_producer",
+                            "conceptId": "USA",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "classification",
+                            "conceptId": "SECRET",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "aem",
+                            "conceptId": "RD",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissemination",
+                            "conceptId": "NOFORN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "classification",
+                                "conceptId": "SECRET"
+                            },
+                            { "categoryId": "aem", "conceptId": "RD" },
+                            {
+                                "categoryId": "dissemination",
+                                "conceptId": "NOFORN"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_producer",
+                                "conceptId": "USA"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c8102e",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "aem", "conceptId": "RD" }
+                            ],
+                            "categoryId": "aem",
+                            "id": "e1",
+                            "kind": "exceeds-whole",
+                            "message": "This portion exceeds its banner: the banner does not cover RD."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [
+                        {
+                            "conceptId": "RD",
+                            "conceptName": "Restricted Data",
+                            "required": true,
+                            "text": "(U) RESTRICTED DATA: This document contains Restricted Data as defined in the Atomic Energy Act of 1954, as amended. Unauthorized disclosure is subject to Administrative and Criminal Sanctions.",
+                            "type": "warning",
+                            "views": { "ism": "RD" }
+                        }
+                    ],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "displayColor": {
+                                "background": "#c8102e",
+                                "text": "#ffffff"
+                            },
+                            "keeps": [
+                                {
+                                    "categoryId": "classification",
+                                    "conceptId": "SECRET"
+                                },
+                                {
+                                    "categoryId": "dissemination",
+                                    "conceptId": "NOFORN"
+                                }
+                            ],
+                            "message": "Remove RD.",
+                            "removes": [
+                                { "categoryId": "aem", "conceptId": "RD" }
+                            ],
+                            "rendered": "S//NF",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "rendered": "S//RD//NF",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
                 }
             },
             "headers": {
