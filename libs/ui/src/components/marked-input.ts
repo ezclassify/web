@@ -327,6 +327,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
                 root: this.container,
                 shouldShowTooltip: () => this.shouldShowTooltip(),
                 words: this.changeWords(),
+                undoLastEdit: this.correctionUndo,
             },
             () =>
                 this.markedFavoritesHost({
@@ -1041,6 +1042,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         if (this.picker) this.finishClose();
         this.updateMarkEnd();
         const marking = this.wrapRendered(fix.rendered);
+        this.rememberCorrection();
         this._editorAssertions = {
             marking: marking.trimEnd(),
             assertions: this.fixedAssertions(fix),

@@ -2809,6 +2809,23 @@ it.each([
                     field.getAssertions().map(({ conceptId }) => conceptId),
                 )
                 .toEqual(['S']);
+            const editor = container.querySelector<HTMLTextAreaElement>(
+                '.marked-input-native',
+            )!;
+            editor.dispatchEvent(
+                new KeyboardEvent('keydown', {
+                    key: 'z',
+                    ctrlKey: true,
+                    bubbles: true,
+                    cancelable: true,
+                }),
+            );
+            await expect.poll(() => native.value).toBe('(U) Quarterly report');
+            await expect
+                .poll(() =>
+                    field.getAssertions().map(({ conceptId }) => conceptId),
+                )
+                .toEqual(['U']);
         } finally {
             resolveRead?.();
             field.destroy();
