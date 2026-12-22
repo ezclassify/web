@@ -290,51 +290,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "1b34b92bbe224407e7f99d4757f6a323b784dc4bd56da9f0742a28d4ce4928c8": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "1b55b80b4898a4558c488eb2b6d456ddd38a993ad9fb154d3860fcd7150f572d": {
             "body": {
                 "defaultOutputFormat": "default",
@@ -358,51 +313,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "20fdcb6b03d24c863b315239508e2605f0d997232f91a66803ae9d1e00b23c50": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "2368c8cdb8798e2f09026d27fd236889fb3f3b577f26c8d35cb30196a122b9ec": {
@@ -3066,51 +2976,6 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "f1ea51f6e657405cdda4f512ebed04a9c831571830467e8e42bbbbf3507ea015",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "e9fb5dfafa15dc45eb383e21a5f4228dab8cbf0b16c445395b851c962d7b33dd": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-scheme-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-scheme-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "MED",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["MED"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "MED",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "19ab28895a920eaf7500873a447132d1f3a1be35bb46e7033b06a835bf4e2872",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

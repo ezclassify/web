@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import type { RemoteContextSchemeEngineAdapter } from '@ezclassify/types';
 import { EzClassifyUI } from './ezclassify-ui';
+import { updateRollup } from './forms/rollup';
 import { MarkedTextArea } from './components/marked-text-area';
 import { MarkedInput } from './components/marked-input';
 import { asContext } from '../test-fixtures/as-context';
@@ -711,6 +712,10 @@ describe('MarkedTextArea uses the scan’s evidence for wrapped text', () => {
             expect(ta.checkValidity()).toBe(true);
             expect(comp.getSegments()[1]?.valid).toBe(true);
         });
+        await updateRollup(forms);
+        const entryId = comp.getSegments()[1]!.entryId;
+        expect(entryId).toBeDefined();
+        expect(forms.store.get(entryId!).rendered).toBe('DRAFT');
     });
 
     it('MarkedTextArea: leaves a parenthetical reference inside a line as prose', async () => {

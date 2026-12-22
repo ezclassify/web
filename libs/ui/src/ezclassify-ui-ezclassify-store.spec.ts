@@ -176,7 +176,11 @@ describe('EzClassifyUI store wireup', () => {
         await forms.recalculate();
         unsubscribe();
         root.querySelector('#part')!.remove();
-        await new Promise((resolve) => setTimeout(resolve, 50));
+        await vi.waitFor(() =>
+            expect(forms!.store.get('part').rendered).toBe(''),
+        );
+        await flush();
+        await forms.recalculate();
         await vi.waitFor(() =>
             expect(forms!.store.getWholeRollup('whole').rendered).toBe(low),
         );

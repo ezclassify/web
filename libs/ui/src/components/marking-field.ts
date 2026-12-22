@@ -22,6 +22,7 @@
  */
 
 import type { Fix } from '@ezclassify/types';
+import { categoryById, conceptById } from '../scheme-lookup';
 import type { ComponentOptions } from './component-base';
 import { ComposerFieldBase } from './composer-field-base';
 import { returnToField } from './component-base-readonly';
@@ -1041,14 +1042,13 @@ export class MarkingField extends ComposerFieldBase {
         if (token.conceptId) {
             span.dataset.conceptId = token.conceptId;
             span.dataset.categoryId = token.categoryId;
-            const category = this.scheme.categories.find(
-                (item) => item.id === token.categoryId,
+            const category = categoryById(
+                this.scheme.categories,
+                token.categoryId,
             );
             if (category) span.dataset.categoryName = category.label;
 
-            const concept = this.scheme.concepts.find(
-                (c) => c.id === token.conceptId,
-            );
+            const concept = conceptById(this.scheme.concepts, token.conceptId);
             const authority = resolveMarkingColor(
                 { colorFrom: this.colorFrom },
                 [

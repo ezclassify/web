@@ -131,22 +131,17 @@ for (const remote of [false, true]) {
             editor.blur();
             editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
             await settle();
-            // The field reads its text, offers its options and judges what it
-            // holds (6). The store commits the whole with its facet choices
-            // and evaluates the named condition (2). The flow judges the
-            // record scope and whole, asks for replacement and additive
-            // options and writes its step (5). The rollups and part fields
-            // account for the remaining three reads.
-            expect(distinct(engine, from).size).toBe(16);
+            // The field makes six reads, the store two, and the rollup and
+            // part fields three. The hidden flow still checks the other scope
+            // and the whole and writes its step. Choices wait until it opens.
+            expect(distinct(engine, from).size).toBe(14);
 
             from = engine.calls.length;
             await publishFacetSelection(ui.store, 'doc', 'signer', ['ALICE']);
             await settle();
-            // The store reads the document with its facets and its condition
-            // (2), writes the two scopes (2), judges both scopes and the whole
-            // with replacement and additive choices (5), then refreshes the
-            // level and its parts (2).
-            expect(distinct(engine, from).size).toBe(11);
+            // A facet change still updates both scopes, the document, its
+            // condition and its rollup. The hidden flow needs no choices.
+            expect(distinct(engine, from).size).toBe(9);
 
             from = engine.calls.length;
             body.focus();

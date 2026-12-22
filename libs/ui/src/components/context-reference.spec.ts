@@ -20,7 +20,10 @@ import type {
     GuideMetaView,
     AccessRuleDescription,
 } from '@ezclassify/types';
-import { ContextReference } from './context-reference';
+import {
+    ContextReference,
+    type ContextReferenceOptions,
+} from './context-reference';
 import { createAsyncMockEngine } from './async-engine-mock';
 import { schemeOnlyContext } from '../../test-fixtures/context-doubles';
 import {
@@ -263,10 +266,22 @@ describe('ContextReference', () => {
         });
 
         it('mounts the composed reference components into the panels', async () => {
-            component.init(container, await fullCtx());
+            await component.init(container, await fullCtx(), {
+                open: true,
+            } as ContextReferenceOptions);
             await demoRuntimeSettled();
             expect(container.querySelector('.ez-handbook')).toBeTruthy();
+            container
+                .querySelector<HTMLButtonElement>(
+                    '#ez-context-ref-tab-guidebook',
+                )!
+                .click();
+            await demoRuntimeSettled();
             expect(container.querySelector('.ez-guidebook')).toBeTruthy();
+            container
+                .querySelector<HTMLButtonElement>('#ez-context-ref-tab-access')!
+                .click();
+            await demoRuntimeSettled();
             await flush();
             expect(container.querySelector('.ez-access-handbook')).toBeTruthy();
         });
@@ -319,7 +334,9 @@ describe('ContextReference', () => {
             const errors = vi.spyOn(console, 'error');
             const tabs = ['handbook', 'guidebook', 'access'];
             try {
-                const initialized = component.init(container, remote);
+                const initialized = component.init(container, remote, {
+                    open: true,
+                } as ContextReferenceOptions);
                 expect(tabIds(container)).toEqual(tabs);
                 await initialized;
                 await flush();
@@ -331,10 +348,52 @@ describe('ContextReference', () => {
             }
         });
 
+        it('loads each handbook on first use and skips excluded crosswalks', async () => {
+            const remote = remoteCtx({ guides: 1, access: 'rules' });
+            const inventory = vi.spyOn(remote, 'describeCrosswalks');
+            const guide = vi.spyOn(remote.guide!, 'buildGuideViews');
+            const access = vi.spyOn(remote.access!, 'describeAllAccessRules');
+            await component.init(container, remote, {
+                tabs: ['handbook', 'guidebook', 'access'],
+            } as ContextReferenceOptions);
+            const handle = container.querySelector<HTMLButtonElement>(
+                '.ez-context-ref__handle',
+            )!;
+            expect(container.querySelector('.ez-handbook')).toBeNull();
+            handle.click();
+            expect(inventory).not.toHaveBeenCalled();
+            expect(guide).not.toHaveBeenCalled();
+            expect(access).not.toHaveBeenCalled();
+
+            const tablist = container.querySelector('[role="tablist"]')!;
+            const next = () =>
+                tablist.dispatchEvent(
+                    new KeyboardEvent('keydown', {
+                        key: 'ArrowRight',
+                        bubbles: true,
+                    }),
+                );
+            next();
+            await vi.waitFor(() => expect(guide).toHaveBeenCalledOnce());
+            expect(access).not.toHaveBeenCalled();
+            next();
+            await vi.waitFor(() => expect(access).toHaveBeenCalledOnce());
+            handle.click();
+            handle.click();
+            expect(document.activeElement?.id).toBe(
+                'ez-context-ref-tab-access',
+            );
+            await flush();
+            expect(guide).toHaveBeenCalledOnce();
+            expect(access).toHaveBeenCalledOnce();
+            expect(inventory).not.toHaveBeenCalled();
+        });
+
         it('resolves the async guide surface into its panel', async () => {
             component.init(
                 container,
                 remoteCtx({ guides: 1, access: 'rules' }),
+                { open: true, tabs: ['guidebook'] } as ContextReferenceOptions,
             );
             await flush();
             const guidePanel = container.querySelector(

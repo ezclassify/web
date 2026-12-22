@@ -800,62 +800,6 @@
             "method": "PUT",
             "statusCode": 200
         },
-        "351112dfe1d0e5325b43f16110d91ac6f9034e51d672acf0bcad0ed4841aff49": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "keep",
-                            "conceptId": "KEEP_7Y",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["CONFIDENTIAL"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "keep",
-                            "concepts": ["KEEP_7Y"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "CONFIDENTIAL\nKEEP 7 YEARS",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "13794ea8f6d5da43bbec4f5af877335037d6fa0d4cf8e0c91927a6a55b243701",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "3616e4df3bddbd76966c5ac5723f030a6cc3b9172f32002929e518dd2d1f42f4": {
             "body": {
                 "resolution": {

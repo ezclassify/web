@@ -11,6 +11,7 @@ import type {
     SchemePublicView,
     ConceptSuggestion,
 } from '@ezclassify/types';
+import { conceptById } from '../../scheme-lookup';
 import type {
     ComposerCommitted,
     ComposerDraftShape,
@@ -293,8 +294,7 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
                 }));
         },
         aliases: (conceptId) =>
-            field.scheme().concepts.find((c) => c.id === conceptId)?.aliases ??
-            [],
+            conceptById(field.scheme().concepts, conceptId)?.aliases ?? [],
         add,
         remove: (assertions, ref) =>
             removeAssertionCascade(
@@ -305,9 +305,7 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
                 field.meta(),
             ),
         conceptName: (conceptId) => {
-            const concept = field
-                .scheme()
-                .concepts.find((c) => c.id === conceptId);
+            const concept = conceptById(field.scheme().concepts, conceptId);
             return concept?.name || concept?.views?.['default'] || conceptId;
         },
         suggestionFor: (a) =>

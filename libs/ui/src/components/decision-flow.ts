@@ -95,6 +95,7 @@ import type {
     ValidationError,
     Warning,
 } from '@ezclassify/types';
+import { categoryById, conceptById } from '../scheme-lookup';
 import {
     applyTextInputAttributes,
     capturedValueProblem,
@@ -451,8 +452,20 @@ export class DecisionFlow extends ComponentBase {
         if (this.pressingOutside) return;
         this.setOpen(false);
     };
+    private revealObserver?: MutationObserver;
+
     private readonly requestOptions = () => {
         if (this._destroyed || this.rendering || this.nativeLocked) return;
+        // A hidden editor still shares the marking. Only choices can wait.
+        this.revealObserver?.disconnect();
+        const hidden = this.container.closest('[hidden]');
+        if (hidden) {
+            this.revealObserver ??= new MutationObserver(this.requestOptions);
+            this.revealObserver.observe(hidden, {
+                attributeFilter: ['hidden'],
+            });
+            return;
+        }
         void this.refreshOptions();
     };
 
@@ -674,7 +687,7 @@ export class DecisionFlow extends ComponentBase {
         );
         this._allSteps = categoryIds
             .map((catId) => {
-                const cat = this.scheme.categories.find((c) => c.id === catId);
+                const cat = categoryById(this.scheme.categories, catId);
                 const concepts = this.scheme.concepts
                     .filter((c) => c.categories.includes(catId))
                     .sort((a, b) => a.position - b.position);
@@ -1255,6 +1268,7 @@ export class DecisionFlow extends ComponentBase {
     }
 
     destroy(): void {
+        this.revealObserver?.disconnect();
         this.formatObserver?.disconnect();
         this.destroyClearButton();
         this.removeRuleErrors();
@@ -2506,7 +2520,7 @@ export class DecisionFlow extends ComponentBase {
                     },
                 ];
             if (document) return [];
-            const view = this.scheme.concepts.find((c) => c.id === concept.id);
+            const view = conceptById(this.scheme.concepts, concept.id);
             const parents = view?.parents ?? [];
             const inScope =
                 !step.scope ||
@@ -3672,8 +3686,8 @@ export class DecisionFlow extends ComponentBase {
                 .flatMap((c) => c.parents)
                 .flatMap(
                     (parent) =>
-                        this.scheme.concepts.find((c) => c.id === parent)
-                            ?.categories ?? [],
+                        conceptById(this.scheme.concepts, parent)?.categories ??
+                        [],
                 ),
         ]);
         const steps = this.steps;

@@ -54,6 +54,58 @@ function categoryIds(
         .map((c) => c.id);
 }
 
+it('reads aliases and names without rescanning the scheme for every suggestion', () => {
+    let visits = 0;
+    const first = {
+        id: 'shared',
+        name: 'Shared',
+        categories: ['level', 'sharing'],
+        aliases: ['both'],
+        views: {},
+        parents: [],
+        position: 0,
+    };
+    const view = {
+        categories,
+        concepts: [
+            {
+                ...first,
+                get id() {
+                    visits++;
+                    return 'other';
+                },
+            },
+            first,
+            { ...first, name: 'Secondary' },
+        ],
+    };
+    const port = createComposerPort({
+        shape: 'whole',
+        binding: {},
+        scheme: () => view,
+        formatId: () => 'default',
+    } as unknown as ComposerPortField);
+    const fact = {
+        categoryId: 'sharing',
+        conceptId: first.id,
+        source: 'user',
+        confidence: 'certain',
+    } as const;
+
+    expect(port.aliases?.(first.id)).toEqual(['both']);
+    const initialVisits = visits;
+    expect(port.conceptName?.(first.id)).toBe('Shared');
+    expect(port.suggestionFor?.(fact)?.group).toBe('Sharing');
+    expect(port.aliases?.('unknown')).toEqual([]);
+    expect(visits).toBe(initialVisits);
+
+    view.concepts = [{ ...first, name: 'Updated', aliases: ['new'] }];
+    view.categories = categories.map((c) => ({ ...c, label: 'Updated label' }));
+    expect(port.conceptName?.(first.id)).toBe('Updated');
+    expect(port.aliases?.(first.id)).toEqual(['new']);
+    expect(port.suggestionFor?.(fact)?.group).toBe('Updated label');
+});
+
 describe('the categories a composer port reports', () => {
     it("are those of the default surface's field and the marking's own", () => {
         expect(categoryIds('sensitivity/full')).toEqual([

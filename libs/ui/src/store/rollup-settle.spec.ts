@@ -62,6 +62,98 @@ async function rollupRequestsAnswering(order: number[]): Promise<string[]> {
     return requests;
 }
 
+describe('removing rows from a list', () => {
+    async function list(collection?: string) {
+        const harness = createLatencyEngineHarness();
+        const store = new TestStore(harness.engine);
+        if (collection) store.registerCollection(collection, null);
+        for (const id of ['a', 'b', 'c']) {
+            if (collection) store.setMembership(id, collection);
+            void store.seedRendered(id, `cat:${id}`);
+        }
+        await harness.settleAll();
+        return { harness, store };
+    }
+
+    it('rolls up only the remaining rows after filtering', async () => {
+        const { harness, store } = await list();
+        const seen: string[] = [];
+        onLevelState(store, (state) => {
+            if (!state.stale) seen.push(state.rendered);
+        });
+        store.releaseSeed('a');
+        store.releaseSeed('c');
+        expect(store.get('c').rendered).toBe('');
+        expect(levelState(store).stale).toBe(true);
+        await harness.flush();
+
+        expect(harness.pending('aggregateAssertions')).toHaveLength(1);
+        await harness.settleAll();
+        expect(seen).toEqual(['cat:b']);
+        store.destroy();
+    });
+
+    it('sends no intermediate list when every row leaves together', async () => {
+        const { harness, store } = await list();
+        for (const id of ['a', 'b', 'c']) store.releaseSeed(id);
+        await harness.flush();
+        expect(harness.pending('aggregateAssertions')).toHaveLength(0);
+        expect(store.getAggregate().byBucket.size).toBe(0);
+        store.destroy();
+    });
+
+    it('includes removals made by a collection listener before updating its parent', async () => {
+        const { harness, store } = await list('folder');
+        const before = harness.issued('aggregateAssertions');
+        onLevelState(
+            store,
+            (state) => {
+                if (state.stale) store.releaseSeed('b');
+            },
+            'folder',
+        );
+        store.releaseSeed('a');
+        expect(levelState(store).stale).toBe(true);
+        await harness.settleAll();
+
+        expect(harness.issued('aggregateAssertions') - before).toBe(2);
+        expect(levelState(store, 'folder').rendered).toBe('cat:c');
+        expect(levelState(store).rendered).toBe('cat:c');
+        store.destroy();
+    });
+
+    it('waits for a replacement row under the same id', async () => {
+        const { harness, store } = await list();
+        store.releaseSeed('a');
+        void store.seedRendered('a', 'cat:z');
+        await harness.flush();
+        expect(harness.pending('aggregateAssertions')).toHaveLength(0);
+        await harness.settleAll();
+        expect(levelState(store).rendered).toBe('cat:z cat:b cat:c');
+        store.destroy();
+    });
+
+    it('keeps the aggregate stale after a failed replacement read', async () => {
+        const { harness, store } = await list();
+        store.releaseSeed('a');
+        const replacement = store.seedRendered('a', 'cat:z').catch(() => {});
+        await harness.flush();
+        harness.pending('process')[0]!.reject(new Error('connection dropped'));
+        await replacement;
+        await harness.settleAll();
+        expect(levelState(store).stale).toBe(true);
+        store.destroy();
+    });
+
+    it('drops an unsent rollup when the store is destroyed', async () => {
+        const { harness, store } = await list();
+        store.releaseSeed('a');
+        store.destroy();
+        await harness.flush();
+        expect(harness.pending('aggregateAssertions')).toHaveLength(0);
+    });
+});
+
 describe('rollups over settled contributors', () => {
     it('marks a collection and its parent incomplete through a sole contributor read and rollup', async () => {
         const harness = createLatencyEngineHarness();

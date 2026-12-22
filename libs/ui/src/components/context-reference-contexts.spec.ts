@@ -11,7 +11,10 @@ import type {
     ContextAdapter,
     ContextCrosswalkDescriptor,
 } from '@ezclassify/types';
-import { ContextReference } from './context-reference';
+import {
+    ContextReference,
+    type ContextReferenceOptions,
+} from './context-reference';
 import { EzClassifyUI } from '../ezclassify-ui';
 import { openContext } from '../../test-fixtures/context-doubles';
 import { connectDemoContext } from '../../../../test-support/demo-runtime';
@@ -88,6 +91,10 @@ async function contextWith(options: {
     return context;
 }
 
+function toggle(host: HTMLElement): void {
+    host.querySelector<HTMLButtonElement>('.ez-context-ref__handle')!.click();
+}
+
 function tabIds(host: HTMLElement): string[] {
     return [...host.querySelectorAll<HTMLElement>('[role="tab"]')].map(
         (t) => t.dataset.tabId ?? '',
@@ -130,6 +137,8 @@ describe('ContextReference crosswalk handbook tab', () => {
                 crosswalks: [crosswalk('cv-to-county', 'To county')],
             }),
         );
+        toggle(host);
+        tab(host, 'crosswalk').click();
         await settle();
         expect(tabIds(host)).toEqual(['handbook', 'crosswalk']);
         expect(tab(host, 'crosswalk').textContent).toBe('Crosswalk');
@@ -139,6 +148,22 @@ describe('ContextReference crosswalk handbook tab', () => {
                 .querySelector('.ez-crosswalk-handbook')
                 ?.getAttribute('data-crosswalk-id'),
         ).toBe('cv-to-county');
+    });
+
+    it('focuses the first tab when the only tab arrives after opening', async () => {
+        let answer!: (c: ContextCrosswalkDescriptor[]) => void;
+        const context = await contextWith({});
+        context.describeCrosswalks = () =>
+            new Promise<ContextCrosswalkDescriptor[]>((r) => (answer = r));
+        const options: ContextReferenceOptions = { tabs: ['crosswalk'] };
+        await drawer.init(host, context, options);
+        host.querySelector<HTMLButtonElement>(
+            '.ez-context-ref__handle',
+        )!.focus();
+        toggle(host);
+        answer([crosswalk('cv-to-county', 'To county')]);
+        await settle();
+        expect(document.activeElement).toBe(tab(host, 'crosswalk'));
     });
 
     it('shows each of several crosswalks in one tab', async () => {
@@ -151,6 +176,8 @@ describe('ContextReference crosswalk handbook tab', () => {
                 ],
             }),
         );
+        toggle(host);
+        tab(host, 'crosswalk').click();
         await settle();
         expect(tab(host, 'crosswalk').textContent).toBe('Crosswalks');
         const shown = [
@@ -166,11 +193,19 @@ describe('ContextReference crosswalk handbook tab', () => {
         const context = await contextWith({});
         context.describeCrosswalks = () =>
             new Promise<ContextCrosswalkDescriptor[]>((r) => (answer = r));
+        const inventory = vi.spyOn(context, 'describeCrosswalks');
         await drawer.init(host, context);
+        expect(inventory).not.toHaveBeenCalled();
+        toggle(host);
         expect(tabIds(host)).toEqual(['handbook']);
+        expect(document.activeElement).toBe(tab(host, 'handbook'));
         answer([crosswalk('cv-to-county', 'To county')]);
         await settle();
         expect(tabIds(host)).toEqual(['handbook', 'crosswalk']);
+        expect(document.activeElement).toBe(tab(host, 'handbook'));
+        toggle(host);
+        toggle(host);
+        expect(inventory).toHaveBeenCalledOnce();
     });
 
     it('shows no crosswalk tab for a Context that holds none', async () => {
@@ -178,6 +213,7 @@ describe('ContextReference crosswalk handbook tab', () => {
             host,
             await contextWith({ guide: true, access: true }),
         );
+        toggle(host);
         expect(tabIds(host)).toEqual(['handbook', 'guidebook', 'access']);
     });
 
@@ -187,6 +223,7 @@ describe('ContextReference crosswalk handbook tab', () => {
             host,
             await contextWith({ crosswalks: new Error('route unavailable') }),
         );
+        toggle(host);
         expect(tabIds(host)).toEqual(['handbook']);
         expect(error).toHaveBeenCalledWith(
             '[ContextReference] the Context could not list its crosswalks:',
@@ -227,6 +264,7 @@ describe('ContextReference with several Contexts', () => {
 
     it("groups each Context's tabs in host order, labeled and prefixed by its key", async () => {
         await drawer.init(host, await twoContexts());
+        toggle(host);
         await settle();
         expect(tabIds(host)).toEqual([
             'records-handbook',
@@ -262,6 +300,9 @@ describe('ContextReference with several Contexts', () => {
 
     it("mounts each tab's handbook with its own Context", async () => {
         await drawer.init(host, await twoContexts());
+        toggle(host);
+        tab(host, 'county-handbook').click();
+        tab(host, 'county-crosswalk').click();
         await settle();
         const name = (id: string) =>
             panelOf(host, id).querySelector('.ez-handbook__overview-name')
@@ -288,11 +329,20 @@ describe('ContextReference with several Contexts', () => {
     });
 
     it('orders and suppresses tabs by their prefixed ids', async () => {
-        await drawer.init(host, await twoContexts(), {
+        const source = await twoContexts();
+        const excluded = vi.spyOn(
+            source.contexts.records,
+            'describeCrosswalks',
+        );
+        const options: ContextReferenceOptions = {
             tabs: ['county-crosswalk', 'records-handbook'],
-        } as never);
+        };
+        await drawer.init(host, source, options);
+        toggle(host);
         await settle();
         expect(tabIds(host)).toEqual(['county-crosswalk', 'records-handbook']);
+        expect(excluded).not.toHaveBeenCalled();
+        expect(document.activeElement).toBe(tab(host, 'county-crosswalk'));
     });
 
     it("refuses a custom tab that claims a Context's built-in id", async () => {
@@ -375,6 +425,7 @@ describe('ContextReference through EzClassifyUI', () => {
         await done;
 
         expect(errors).toEqual([]);
+        toggle(reference);
         expect(tabIds(reference)).toEqual([
             'records-handbook',
             'records-guidebook',
@@ -540,8 +591,12 @@ describe('ContextReference over the engine Context of a crosswalk', () => {
 
     it('shows the crosswalk the engine describes, in declared order', async () => {
         await drawer.init(host, await engineCrosswalkContext());
+        toggle(host);
         await vi.waitFor(() => {
             expect(tabIds(host)).toEqual(['handbook', 'crosswalk']);
+        });
+        tab(host, 'crosswalk').click();
+        await vi.waitFor(() => {
             const handbook = panelOf(
                 host,
                 'crosswalk',

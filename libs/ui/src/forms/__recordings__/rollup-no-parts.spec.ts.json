@@ -1405,52 +1405,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "851430b243e9f9a09926c4627582bdd2fca6beb8880da21937f1ffcd5025544e": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        { "id": "tlp", "kind": "scheme", "version": "2.0.0" },
-                        { "id": "tlp", "kind": "context", "version": "1.0.0" }
-                    ],
-                    "contextId": "tlp",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "tlp_level",
-                            "conceptId": "TLP_GREEN",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#000000",
-                        "text": "#33ff00"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "tlp_level",
-                            "concepts": ["TLP_GREEN"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "TLP:GREEN",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "8ccf312ba0e6e8945c55e57c4f074e56a44435afa85cdba8920b8a5823300122": {
             "body": {
                 "resolution": {

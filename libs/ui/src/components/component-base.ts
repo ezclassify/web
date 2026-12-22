@@ -20,6 +20,7 @@ import type {
     ValidationError,
     Warning,
 } from '@ezclassify/types';
+import { categoryById, conceptById } from '../scheme-lookup';
 import { buildTokenTree, type TokenTree } from '../token-tree/token-tree';
 import { attachTooltip } from './component-utils';
 import {
@@ -824,9 +825,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     ): void {
         this.beginUserEdit();
         // Single-select categories: remove existing concept before adding the new one
-        const category = this.scheme.categories.find(
-            (f) => f.id === categoryId,
-        );
+        const category = categoryById(this.scheme.categories, categoryId);
         if (category?.single) {
             this.assertions = this.assertions.filter(
                 (a) => a.categoryId !== categoryId,
@@ -1345,13 +1344,9 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         reason?: string,
     ) {
         if (!this.shouldShowTooltip()) return undefined;
-        const concept = this.scheme.concepts.find(
-            (one) => one.id === conceptId,
-        );
+        const concept = conceptById(this.scheme.concepts, conceptId);
         if (!concept) return undefined;
-        const category = this.scheme.categories.find(
-            (one) => one.id === categoryId,
-        );
+        const category = categoryById(this.scheme.categories, categoryId);
         return conceptHint(
             category?.label ?? '',
             conceptHintName(concept, this.options.tooltipConceptProperty),
