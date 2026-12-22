@@ -305,28 +305,28 @@ describe('reading the whole draft on every keystroke', () => {
     it('reads text in any order and shows the canonical result', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'noforn secret');
+        await typed(c, 'nopost sealed');
         const s = c.snapshot();
         expect(s.reading?.complete).toBe(true);
-        expect(s.reading?.rendered).toBe('SECRET//NOFORN');
+        expect(s.reading?.rendered).toBe('SEALED//NOPOST');
         expect(s.changes.map((x) => `${x.kind}:${x.label}`)).toEqual([
-            'added:NOFORN',
-            'added:SECRET',
+            'added:NOPOST',
+            'added:SEALED',
         ]);
     });
 
     it('reports an unread fragment in place and offers the closest spelling first', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRTE NOFORN ');
+        await typed(c, 'SEALDE NOPOST ');
         const s = c.snapshot();
         expect(s.reading?.complete).toBe(false);
-        expect(s.reading?.unmatched.map((f) => f.text)).toEqual(['SECRTE']);
+        expect(s.reading?.unmatched.map((f) => f.text)).toEqual(['SEALDE']);
         expect(s.groups[0].id).toBe('corrections');
         const fix = s.rows[0];
         expect(fix.kind).toBe('correction');
         await c.activate(fix);
-        expect(c.snapshot().text).toBe('SECRET NOFORN ');
+        expect(c.snapshot().text).toBe('SEALED NOPOST ');
         expect(c.snapshot().reading?.complete).toBe(true);
     });
 
@@ -352,28 +352,28 @@ describe('reading the whole draft on every keystroke', () => {
         };
         const c = controller();
         await c.open();
-        await typed(c, 'secrte nofron ');
+        await typed(c, 'sealde nopsot ');
         const corrections = c
             .snapshot()
             .rows.filter((r) => r.kind === 'correction')
             .map((r) => r.kind === 'correction' && r.suggestion.label);
-        expect(corrections).toEqual(['SECRET', 'NOFORN']);
+        expect(corrections).toEqual(['SEALED', 'NOPOST']);
     });
 
     it('a correction keeps the caret where the user was and arms nothing', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'secrte nof');
+        await typed(c, 'sealde nop');
         const fix = c.snapshot().rows.find((r) => r.kind === 'correction');
         await c.activate(fix!);
         const s = c.snapshot();
-        expect(s.text).toBe('SECRET nof');
+        expect(s.text).toBe('SEALED nop');
         expect(s.caret).toBe(s.text.length);
-        expect(s.token.query).toBe('nof');
+        expect(s.token.query).toBe('nop');
         // The token is still unread, but nothing is armed until the user
         // types again: an accept never pre-arms the next row.
         expect(s.activeIndex).toBe(-1);
-        await c.input('secret nofo', 11);
+        await c.input('sealed nopo', 11);
         await c.settle();
         expect(c.snapshot().activeIndex).toBe(0);
     });
@@ -381,20 +381,20 @@ describe('reading the whole draft on every keystroke', () => {
     it('does not flag the token still being typed as a mistake', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET NOF');
+        await typed(c, 'SEALED NOP');
         const s = c.snapshot();
         expect(s.rows.some((r) => r.kind === 'correction')).toBe(false);
-        expect(s.token.query).toBe('NOF');
+        expect(s.token.query).toBe('NOP');
     });
 
     it('names the required categories the result still needs', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'NOFORN');
+        await typed(c, 'NOPOST');
         expect(c.snapshot().needs).toEqual([
             { categoryId: 'level', label: 'Level', kind: 'required' },
         ]);
-        await typed(c, 'NOFORN SECRET');
+        await typed(c, 'NOPOST SEALED');
         expect(c.snapshot().needs).toEqual([]);
     });
 });
@@ -403,69 +403,69 @@ describe('the commit table', () => {
     it('arms the best completion for an unread token; Enter replaces only that token', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'secret nof');
+        await typed(c, 'sealed nop');
         const s = c.snapshot();
         expect(s.activeIndex).toBe(0);
         expect(c.activeRow()?.kind).toBe('concept');
         const outcome = await c.enter();
         expect(outcome).toBe('accepted');
         // The pick is written by the format, not spliced in as typed.
-        expect(c.snapshot().text).toBe('SECRET//NOFORN');
+        expect(c.snapshot().text).toBe('SEALED//NOPOST');
         expect(port.stored).toHaveLength(0);
     });
 
     it('leaves no row active after an accept, so the next Enter commits', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'secret nof');
+        await typed(c, 'sealed nop');
         await c.enter();
         expect(c.snapshot().activeIndex).toBe(-1);
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
     });
 
     it('does not arm anything for a token the parser already reads', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         expect(c.snapshot().activeIndex).toBe(-1);
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
     });
 
     it('Tab accepts the active row and keeps focus; with none active it lets focus leave', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'nof');
+        await typed(c, 'nop');
         expect(c.tab()).toBe(true);
         await c.settle();
-        expect(c.snapshot().text).toBe('NOFORN');
+        expect(c.snapshot().text).toBe('NOPOST');
         expect(c.tab()).toBe(false);
     });
 
     it('blur runs the same commit and closes', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'orcon secret');
+        await typed(c, 'orbit sealed');
         expect(await c.blur()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET//ORCON');
+        expect(port.value.rendered).toBe('SEALED//ORBIT');
         expect(c.isOpen).toBe(false);
     });
 
     it('a draft that does not read completely stores nothing and stays visible, invalid', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET zzz');
+        await typed(c, 'SEALED zzz');
         expect(await c.blur()).toBe('invalid');
         expect(port.stored).toHaveLength(0);
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
         const s = c.snapshot();
         expect(s.invalid).toBe(true);
-        expect(s.text).toBe('SECRET zzz');
+        expect(s.text).toBe('SEALED zzz');
         expect(s.problem?.fragment).toBe('zzz');
         expect(announced.at(-1)).toMatch(/Not saved/);
     });
@@ -473,7 +473,7 @@ describe('the commit table', () => {
     it('an empty draft clears the value', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const c = controller();
         await c.open();
@@ -485,16 +485,16 @@ describe('the commit table', () => {
     it('first Escape closes and keeps the draft; second reverts to the committed value', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET NOFORN');
+        await typed(c, 'SEALED NOPOST');
         expect(c.escape()).toBe(true);
         expect(c.isOpen).toBe(false);
-        expect(c.snapshot().text).toBe('SECRET NOFORN');
+        expect(c.snapshot().text).toBe('SEALED NOPOST');
         expect(c.escape()).toBe(true);
-        expect(c.snapshot().text).toBe('SECRET');
+        expect(c.snapshot().text).toBe('SEALED');
         expect(port.stored).toHaveLength(0);
         // Nothing left to do: the key goes on to whatever encloses the field.
         expect(c.escape()).toBe(false);
@@ -503,25 +503,25 @@ describe('the commit table', () => {
     it('a checked row removes its concept, keeping unread fragments', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET NOFORN zzz ');
+        await typed(c, 'SEALED NOPOST zzz ');
         const row = c
             .snapshot()
             .rows.find(
-                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NF',
+                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NP',
             );
         expect(row && row.kind === 'concept' && row.action).toBe('remove');
         await c.activate(row!);
-        expect(c.snapshot().text).toBe('SECRET zzz');
+        expect(c.snapshot().text).toBe('SEALED zzz');
     });
 
     it('an inferred fact is confirmed by its row, never removed', async () => {
-        // The engine infers NOFORN from SECRET here; removing it would only
+        // The engine infers NOPOST from SEALED here; removing it would only
         // see the engine infer it again, so its row confirms it instead.
         const read = port.read.bind(port);
         port.read = async (text, base) => {
             const r = await read(text, base);
             if (!r.assertions.some((x) => x.conceptId === 'S')) return r;
-            if (r.assertions.some((x) => x.conceptId === 'NF')) return r;
+            if (r.assertions.some((x) => x.conceptId === 'NP')) return r;
             return {
                 ...r,
                 assertions: [
@@ -532,48 +532,48 @@ describe('the commit table', () => {
         };
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ');
+        await typed(c, 'SEALED ');
         const row = c
             .snapshot()
             .rows.find(
-                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NF',
+                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NP',
             );
         expect(row?.kind === 'concept' && row.inferred).toBe(true);
         expect(row?.kind === 'concept' && row.action).toBe('confirm');
         await c.activate(row!);
-        expect(c.snapshot().text).toBe('SECRET//NOFORN');
+        expect(c.snapshot().text).toBe('SEALED//NOPOST');
     });
 
     it('a row in a filled single-choice category says it replaces, and does', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET unc');
+        await typed(c, 'SEALED unr');
         const row = c.activeRow();
         expect(row?.kind === 'concept' && row.action).toBe('replace');
-        expect(row?.kind === 'concept' && row.replaces).toBe('SECRET');
+        expect(row?.kind === 'concept' && row.replaces).toBe('SEALED');
         await c.enter();
-        expect(c.snapshot().reading?.rendered).toBe('UNCLASSIFIED');
+        expect(c.snapshot().reading?.rendered).toBe('UNRESTRICTED');
     });
 
     it('a fix row sets the draft to the marking it leaves and stores it', async () => {
         port.fixes = [
             {
                 resolves: ['caveat-rule'],
-                message: 'Remove ORCON.',
-                rendered: 'SECRET',
+                message: 'Remove ORBIT.',
+                rendered: 'SEALED',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
                 adds: [],
-                removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
             },
         ];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ORCON');
+        await typed(c, 'SEALED ORBIT');
         const fix = c.snapshot().rows.find((r) => r.kind === 'fix');
-        expect(fix?.kind === 'fix' && fix.label).toBe('Remove ORCON');
+        expect(fix?.kind === 'fix' && fix.label).toBe('Remove ORBIT');
         await c.activate(fix!);
-        expect(c.snapshot().text).toBe('SECRET');
-        expect(port.value.rendered).toBe('SECRET');
+        expect(c.snapshot().text).toBe('SEALED');
+        expect(port.value.rendered).toBe('SEALED');
         expect(c.isDirty()).toBe(false);
     });
 
@@ -581,16 +581,16 @@ describe('the commit table', () => {
         port.fixes = [
             {
                 resolves: ['caveat-rule'],
-                message: 'Remove ORCON.',
-                rendered: 'SECRET',
+                message: 'Remove ORBIT.',
+                rendered: 'SEALED',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
                 adds: [],
-                removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
             },
         ];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ORCON');
+        await typed(c, 'SEALED ORBIT');
         const fix = c.snapshot().rows.find((r) => r.kind === 'fix');
         const draft = c.snapshot().text;
         port.refuseRender = ['Cannot write this.'];
@@ -605,46 +605,46 @@ describe('the commit table', () => {
     it('a pick the engine cannot write leaves the draft and says why', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SEC');
+        await typed(c, 'SEA');
         const row = c
             .snapshot()
             .rows.find(
-                (r) => r.kind === 'concept' && r.suggestion.label === 'SECRET',
+                (r) => r.kind === 'concept' && r.suggestion.label === 'SEALED',
             );
         port.refuseRender = ['Cannot write this.'];
 
         await c.activate(row!);
 
-        expect(c.snapshot().text).toBe('SEC');
+        expect(c.snapshot().text).toBe('SEA');
         expect(c.problemText(c.snapshot().problem!)).toBe('Cannot write this.');
     });
 
     it('a pick leaves exactly the marking, and a separator typed next joins it', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SEC');
+        await typed(c, 'SEA');
         const row = c
             .snapshot()
             .rows.find(
-                (r) => r.kind === 'concept' && r.suggestion.label === 'SECRET',
+                (r) => r.kind === 'concept' && r.suggestion.label === 'SEALED',
             )!;
         await c.activate(row);
         // No trailing separator or space.
-        expect(c.snapshot().text).toBe('SECRET');
+        expect(c.snapshot().text).toBe('SEALED');
         expect(c.snapshot().caret).toBe(6);
         // The list browses: the last word of the marking is not a search.
         expect(c.snapshot().mode).toBe('browse');
-        await c.input('SECRET/', 7);
-        await c.input('SECRET//', 8);
-        expect(c.snapshot().text).toBe('SECRET//');
+        await c.input('SEALED/', 7);
+        await c.input('SEALED//', 8);
+        expect(c.snapshot().text).toBe('SEALED//');
     });
 
     it('a concept the catalog lacks stays listed, unchecked, after it is removed, and can be added back', async () => {
-        // ORCON is not in the catalog; the list shows it only because the
+        // ORBIT is not in the catalog; the list shows it only because the
         // draft holds it.
         const all = port.suggestions.bind(port);
         port.suggestions = async () =>
-            (await all()).filter((s) => s.conceptId !== 'OC');
+            (await all()).filter((s) => s.conceptId !== 'OB');
         (port as unknown as { suggestionFor: unknown }).suggestionFor = (
             a: Assertion,
         ) => {
@@ -664,45 +664,45 @@ describe('the commit table', () => {
         };
         port.value = {
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[3])],
-            rendered: 'SECRET//ORCON',
+            rendered: 'SEALED//ORBIT',
         };
         const c = controller();
         await c.open();
-        const orcon = () =>
+        const orbit = () =>
             c
                 .snapshot()
                 .rows.find(
                     (r): r is Extract<typeof r, { kind: 'concept' }> =>
-                        r.kind === 'concept' && r.suggestion.conceptId === 'OC',
+                        r.kind === 'concept' && r.suggestion.conceptId === 'OB',
                 );
-        expect(orcon()?.checked).toBe(true);
-        await c.activate(orcon()!);
-        expect(c.snapshot().text).toBe('SECRET');
+        expect(orbit()?.checked).toBe(true);
+        await c.activate(orbit()!);
+        expect(c.snapshot().text).toBe('SEALED');
         // Still listed, unchecked.
-        expect(orcon()).toBeDefined();
-        expect(orcon()?.checked).toBe(false);
-        await c.activate(orcon()!);
-        expect(c.snapshot().text).toBe('SECRET//ORCON');
+        expect(orbit()).toBeDefined();
+        expect(orbit()?.checked).toBe(false);
+        await c.activate(orbit()!);
+        expect(c.snapshot().text).toBe('SEALED//ORBIT');
     });
 
     it('a word typed after a pick keeps the space before it', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SEC');
+        await typed(c, 'SEA');
         const row = c
             .snapshot()
             .rows.find(
-                (r) => r.kind === 'concept' && r.suggestion.label === 'SECRET',
+                (r) => r.kind === 'concept' && r.suggestion.label === 'SEALED',
             )!;
         await c.activate(row);
-        await c.input('SECRET N', 8);
-        expect(c.snapshot().text).toBe('SECRET N');
+        await c.input('SEALED N', 8);
+        expect(c.snapshot().text).toBe('SEALED N');
     });
 
     it('right after a separator, the list starts at the next category, not the level already chosen', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET//');
+        await typed(c, 'SEALED//');
         const s = c.snapshot();
         expect(s.mode).toBe('browse');
         expect(s.token.query).toBe('');
@@ -726,33 +726,33 @@ describe('the commit table', () => {
             (await all()).filter((s) => s.categoryId === 'level');
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET//');
+        await typed(c, 'SEALED//');
         expect(c.snapshot().rows.filter((r) => r.kind === 'concept')).toEqual(
             [],
         );
         c.move(1);
         expect(c.activeRow()).toBeNull();
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET');
-        expect(c.snapshot().text).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
+        expect(c.snapshot().text).toBe('SEALED');
     });
 
     it('a draft that reads completely reports no search miss for its last word; the list browses', async () => {
-        // A search that finds nothing: the catalog has no row for NOFORN.
+        // A search that finds nothing: the catalog has no row for NOPOST.
         const all = port.suggestions.bind(port);
         port.suggestions = async () =>
-            (await all()).filter((s) => s.conceptId !== 'NF');
+            (await all()).filter((s) => s.conceptId !== 'NP');
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET//NOFORN');
+        await typed(c, 'SEALED//NOPOST');
         const s = c.snapshot();
         expect(s.reading?.complete).toBe(true);
-        expect(s.token.query).toBe('NOFORN');
+        expect(s.token.query).toBe('NOPOST');
         expect(s.mode).toBe('browse');
         expect(s.rows.some((r) => r.kind === 'concept')).toBe(true);
 
         // A word that does not read is still a search that missed.
-        await typed(c, 'SECRET//QQQ');
+        await typed(c, 'SEALED//QQQ');
         expect(c.snapshot().mode).toBe('ranked');
     });
 
@@ -770,16 +770,16 @@ describe('the commit table', () => {
         port.fixes = [
             {
                 resolves: ['caveat-rule'],
-                message: 'Remove ORCON.',
-                rendered: 'SECRET',
+                message: 'Remove ORBIT.',
+                rendered: 'SEALED',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
                 adds: [],
-                removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
             },
         ];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ORCON');
+        await typed(c, 'SEALED ORBIT');
         const fix = c.snapshot().rows.find((r) => r.kind === 'fix');
         await c.activate(fix!);
         await c.settle();
@@ -787,7 +787,7 @@ describe('the commit table', () => {
         expect(s.open).toBe(true);
         expect(s.mode).toBe('browse');
         expect(s.token.query).toBe('');
-        expect(s.reading?.rendered).toBe('SECRET');
+        expect(s.reading?.rendered).toBe('SEALED');
         expect(s.stale).toBe(false);
         expect(s.rows.some((r) => r.kind === 'more')).toBe(false);
     });
@@ -795,22 +795,22 @@ describe('the commit table', () => {
     it.each(['whole', 'additive'] as const)(
         'a fix in the %s shape stores what it keeps and adds, not everything its rendering shows',
         async (shape) => {
-            // The fix's rendering also shows NOFORN (the engine inferred it
-            // from SECRET), but the fix states only SECRET. Reading the
-            // rendering back as text would pin NOFORN as stated.
+            // The fix's rendering also shows NOPOST (the engine inferred it
+            // from SEALED), but the fix states only SEALED. Reading the
+            // rendering back as text would pin NOPOST as stated.
             port.fixes = [
                 {
                     resolves: ['caveat-rule'],
-                    message: 'Remove ORCON.',
-                    rendered: 'SECRET//NOFORN',
+                    message: 'Remove ORBIT.',
+                    rendered: 'SEALED//NOPOST',
                     keeps: [{ conceptId: 'S', categoryId: 'level' }],
                     adds: [],
-                    removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                    removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
                 },
             ];
             const c = controller(shape);
             await c.open();
-            await typed(c, 'SECRET ORCON');
+            await typed(c, 'SEALED ORBIT');
             const fix = c.snapshot().rows.find((r) => r.kind === 'fix');
             await c.activate(fix!);
             expect(port.stored).toHaveLength(1);
@@ -835,13 +835,13 @@ describe('the commit table', () => {
                     assertion(CONCEPTS[1]),
                     capture('Old committed analyst'),
                 ],
-                rendered: 'SECRET',
+                rendered: 'SEALED',
             };
             port.fixes = [
                 {
                     resolves: ['caveat-rule'],
-                    message: 'Remove ORCON.',
-                    rendered: 'SECRET',
+                    message: 'Remove ORBIT.',
+                    rendered: 'SEALED',
                     keeps: [
                         { conceptId: 'S', categoryId: 'level' },
                         ...['Live draft analyst', 'Second live analyst'].map(
@@ -853,13 +853,13 @@ describe('the commit table', () => {
                         ),
                     ],
                     adds: [],
-                    removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                    removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
                 },
             ];
             const read = port.read.bind(port);
             port.read = async (text, base) => {
                 const reading = await read(text, base);
-                if (!text.includes('ORCON')) return reading;
+                if (!text.includes('ORBIT')) return reading;
                 return {
                     ...reading,
                     assertions: [
@@ -873,7 +873,7 @@ describe('the commit table', () => {
             };
             const c = controller(shape);
             await c.open();
-            await typed(c, 'SECRET ORCON');
+            await typed(c, 'SEALED ORBIT');
             await c.activate(
                 c.snapshot().rows.find((row) => row.kind === 'fix')!,
             );
@@ -889,25 +889,25 @@ describe('the commit table', () => {
     );
 
     it('a fix that leaves the same rendering still stores', async () => {
-        // The committed value renders as SECRET, and so does the fix, which
+        // The committed value renders as SEALED, and so does the fix, which
         // removes a concept the rendering never showed.
         port.value = {
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[3])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         port.fixes = [
             {
                 resolves: ['caveat-rule'],
-                message: 'Remove ORCON.',
-                rendered: 'SECRET',
+                message: 'Remove ORBIT.',
+                rendered: 'SEALED',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
                 adds: [],
-                removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
             },
         ];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ');
+        await typed(c, 'SEALED ');
         const fix = c.snapshot().rows.find((r) => r.kind === 'fix');
         await c.activate(fix!);
         expect(port.stored.at(-1)?.assertions.map((a) => a.conceptId)).toEqual([
@@ -916,15 +916,15 @@ describe('the commit table', () => {
     });
 
     it('offers fixes for every engine error, including reading diagnostics', async () => {
-        const removeOrcon: Fix = {
+        const removeOrbit: Fix = {
             resolves: ['unmatched-token'],
-            message: 'Remove ORCON.',
-            rendered: 'SECRET',
+            message: 'Remove ORBIT.',
+            rendered: 'SEALED',
             keeps: [{ conceptId: 'S', categoryId: 'level' }],
             adds: [],
-            removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+            removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
         };
-        port.fixes = [removeOrcon];
+        port.fixes = [removeOrbit];
         // The engine owns both the reading error and the proposed remedy.
         port.fixedErrors = [
             {
@@ -935,10 +935,10 @@ describe('the commit table', () => {
         ];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ORCON');
+        await typed(c, 'SEALED ORBIT');
         expect(c.snapshot().rows.some((r) => r.kind === 'fix')).toBe(true);
 
-        port.fixes = [{ ...removeOrcon, resolves: ['whole-rule'] }];
+        port.fixes = [{ ...removeOrbit, resolves: ['whole-rule'] }];
         port.fixedErrors = [
             {
                 id: 'whole-rule',
@@ -952,7 +952,7 @@ describe('the commit table', () => {
             shape: 'whole',
         });
         await part.open();
-        await part.input('SECRET ORCON', 12);
+        await part.input('SEALED ORBIT', 12);
         await part.settle();
         expect(part.snapshot().rows.some((r) => r.kind === 'fix')).toBe(true);
     });
@@ -961,16 +961,16 @@ describe('the commit table', () => {
         port.fixes = [
             {
                 resolves: ['caveat-rule'],
-                message: 'Remove ORCON.',
-                rendered: 'SECRET',
+                message: 'Remove ORBIT.',
+                rendered: 'SEALED',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
                 adds: [],
-                removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
             },
         ];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ORCON NOFORM ');
+        await typed(c, 'SEALED ORBIT NOPOSS ');
         const ids = c.snapshot().groups.map((g) => g.id);
         expect(ids.indexOf('fixes')).toBe(0);
         expect(ids).toContain('corrections');
@@ -980,16 +980,16 @@ describe('the commit table', () => {
         port.fixes = [
             {
                 resolves: ['caveat-rule'],
-                message: 'Remove ORCON.',
-                rendered: 'SECRET',
+                message: 'Remove ORBIT.',
+                rendered: 'SEALED',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
                 adds: [],
-                removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
             },
         ];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ORCON');
+        await typed(c, 'SEALED ORBIT');
         const group = c
             .snapshot()
             .groups.find((g) => g.rows.some((r) => r.kind === 'fix'));
@@ -998,18 +998,18 @@ describe('the commit table', () => {
     });
 
     it('offers two fixes that end in the same marking as one row', async () => {
-        const removeOrcon = (message: string): Fix => ({
+        const removeOrbit = (message: string): Fix => ({
             resolves: ['caveat-rule'],
             message,
-            rendered: 'SECRET',
+            rendered: 'SEALED',
             keeps: [{ conceptId: 'S', categoryId: 'level' }],
             adds: [],
-            removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+            removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
         });
-        port.fixes = [removeOrcon('Remove ORCON.'), removeOrcon('Drop ORCON.')];
+        port.fixes = [removeOrbit('Remove ORBIT.'), removeOrbit('Drop ORBIT.')];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ORCON');
+        await typed(c, 'SEALED ORBIT');
         const fixes = c.snapshot().rows.filter((r) => r.kind === 'fix');
         expect(fixes).toHaveLength(1);
     });
@@ -1018,30 +1018,30 @@ describe('the commit table', () => {
         port.fixes = [
             {
                 resolves: ['caveat-rule'],
-                message: 'Remove ORCON, NOFORN and SECRET.',
+                message: 'Remove ORBIT, NOPOST and SEALED.',
                 rendered: '',
                 keeps: [],
                 adds: [],
                 removes: [
-                    { conceptId: 'OC', categoryId: 'caveat' },
-                    { conceptId: 'NF', categoryId: 'caveat' },
+                    { conceptId: 'OB', categoryId: 'caveat' },
+                    { conceptId: 'NP', categoryId: 'caveat' },
                     { conceptId: 'S', categoryId: 'level' },
                 ],
             },
         ];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET ORCON NOFORN');
+        await typed(c, 'SEALED ORBIT NOPOST');
         const fix = c.snapshot().rows.find((r) => r.kind === 'fix');
         expect(fix?.kind === 'fix' && fix.label).toBe(
-            'Remove ORCON, NOFORN and SECRET',
+            'Remove ORBIT, NOPOST and SEALED',
         );
     });
 
     it('substring matches wait behind a "more" row', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'CRE');
+        await typed(c, 'ALE');
         const s = c.snapshot();
         expect(s.rows.map((r) => r.kind)).toEqual(['more']);
         await c.activate(s.rows[0]);
@@ -1051,9 +1051,9 @@ describe('the commit table', () => {
     it('a fast Enter waits for the reading of the text as typed', async () => {
         const c = controller();
         await c.open();
-        void c.input('noforn secret', 13);
+        void c.input('nopost sealed', 13);
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
     });
 });
 
@@ -1092,40 +1092,40 @@ describe('browsing after a click into the draft', () => {
     it('adds a browsed row after the word the caret sits inside, never splitting it', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const c = controller();
         await c.open();
-        // A click left the caret between "SEC" and "RET".
-        await c.input('SECRET', 3);
+        // A click left the caret between "SEA" and "LED".
+        await c.input('SEALED', 3);
         await c.settle();
         const row = c
             .snapshot()
             .rows.find(
-                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NF',
+                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NP',
             );
         await c.activate(row!);
-        expect(c.snapshot().text).toBe('SECRET//NOFORN');
+        expect(c.snapshot().text).toBe('SEALED//NOPOST');
     });
 
     it('removes a checked row without touching the word the caret sits inside', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[2])],
-            rendered: 'SECRET//NOFORN',
+            rendered: 'SEALED//NOPOST',
         };
         const c = controller();
         await c.open();
-        await c.input('SECRET//NOFORN', 3);
+        await c.input('SEALED//NOPOST', 3);
         await c.settle();
         const row = c
             .snapshot()
             .rows.find(
-                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NF',
+                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NP',
             );
         await c.activate(row!);
-        expect(c.snapshot().text).toBe('SECRET');
+        expect(c.snapshot().text).toBe('SEALED');
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
     });
 });
 
@@ -1136,7 +1136,7 @@ describe('an additive draft (text adds to the committed set)', () => {
                 assertion(CONCEPTS[1]),
                 { ...assertion(CONCEPTS[2]), confidence: 'inferred' },
             ],
-            rendered: 'SECRET//NOFORN',
+            rendered: 'SEALED//NOPOST',
         };
         const c = controller('additive');
         await c.open();
@@ -1145,13 +1145,13 @@ describe('an additive draft (text adds to the committed set)', () => {
             .rows.find(
                 (candidate) =>
                     candidate.kind === 'concept' &&
-                    candidate.suggestion.conceptId === 'NF',
+                    candidate.suggestion.conceptId === 'NP',
             );
         expect(row?.kind === 'concept' && row.action).toBe('confirm');
         await c.activate(row!);
         expect(await c.blur()).toBe('stored');
         expect(
-            port.value.assertions.find((one) => one.conceptId === 'NF'),
+            port.value.assertions.find((one) => one.conceptId === 'NP'),
         ).toMatchObject({
             confidence: 'certain',
             source: 'user',
@@ -1161,59 +1161,59 @@ describe('an additive draft (text adds to the committed set)', () => {
     it('reads the text over the committed set and commits the union', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const c = controller('additive');
         await c.open();
         expect(c.snapshot().text).toBe('');
-        await typed(c, 'noforn');
-        expect(c.snapshot().reading?.rendered).toBe('SECRET//NOFORN');
+        await typed(c, 'nopost');
+        expect(c.snapshot().reading?.rendered).toBe('SEALED//NOPOST');
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
         expect(c.snapshot().text).toBe('');
     });
 
     it('removing a committed concept edits the base, not the text', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[2])],
-            rendered: 'SECRET//NOFORN',
+            rendered: 'SEALED//NOPOST',
         };
         const c = controller('additive');
         await c.open();
         const row = c
             .snapshot()
             .rows.find(
-                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NF',
+                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NP',
             );
         await c.activate(row!);
         expect(c.isDirty()).toBe(true);
-        expect(c.snapshot().reading?.rendered).toBe('SECRET');
+        expect(c.snapshot().reading?.rendered).toBe('SEALED');
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
     });
 
     it('a pasted marking starts over from the paste alone', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const c = controller('additive');
         await c.open();
-        await c.startOver('UNCLASSIFIED ORCON');
+        await c.startOver('UNRESTRICTED ORBIT');
         await c.settle();
-        expect(c.snapshot().reading?.rendered).toBe('UNCLASSIFIED//ORCON');
+        expect(c.snapshot().reading?.rendered).toBe('UNRESTRICTED//ORBIT');
     });
 
     it('follows an outside change to the committed value while clean', async () => {
         const c = controller('additive');
         port.value = {
             assertions: [assertion(CONCEPTS[0])],
-            rendered: 'UNCLASSIFIED',
+            rendered: 'UNRESTRICTED',
         };
         c.syncCommitted();
         await c.open();
         await c.settle();
-        expect(c.snapshot().reading?.rendered).toBe('UNCLASSIFIED');
+        expect(c.snapshot().reading?.rendered).toBe('UNRESTRICTED');
     });
 });
 
@@ -1221,11 +1221,11 @@ describe('what a commit tells the field about the value it stores over', () => {
     it('a whole-marking draft replaces the value', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const c = controller('whole');
         await c.open();
-        await typed(c, 'SECRET NOFORN');
+        await typed(c, 'SEALED NOPOST');
         expect(await c.enter()).toBe('stored');
         expect(port.commits).toEqual([{ replaces: true }]);
     });
@@ -1233,44 +1233,44 @@ describe('what a commit tells the field about the value it stores over', () => {
     it('an additive draft that only adds does not replace it', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const c = controller('additive');
         await c.open();
-        await typed(c, 'noforn');
+        await typed(c, 'nopost');
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
         expect(port.commits).toEqual([{ replaces: false }]);
     });
 
     it('an additive draft that removes a committed concept replaces it', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[2])],
-            rendered: 'SECRET//NOFORN',
+            rendered: 'SEALED//NOPOST',
         };
         const c = controller('additive');
         await c.open();
         const row = c
             .snapshot()
             .rows.find(
-                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NF',
+                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'NP',
             );
         await c.activate(row!);
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
         expect(port.commits).toEqual([{ replaces: true }]);
     });
 
     it('a pasted marking that starts an additive draft over replaces it', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const c = controller('additive');
         await c.open();
-        await c.startOver('UNCLASSIFIED ORCON');
+        await c.startOver('UNRESTRICTED ORBIT');
         expect(await c.enter()).toBe('stored');
-        expect(port.value.rendered).toBe('UNCLASSIFIED//ORCON');
+        expect(port.value.rendered).toBe('UNRESTRICTED//ORBIT');
         expect(port.commits).toEqual([{ replaces: true }]);
     });
 });
@@ -1288,8 +1288,8 @@ describe('async ordering', () => {
         };
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
-        await typed(c, 'SECRET ');
+        await typed(c, 'SEALED');
+        await typed(c, 'SEALED ');
         expect(contextualCalls).toBe(2);
     });
 
@@ -1301,10 +1301,10 @@ describe('async ordering', () => {
             });
         const c = controller();
         await c.open();
-        await typed(c, 'NOF');
+        await typed(c, 'NOP');
         await typed(c, '');
         const suggestion = (await port.suggestions()).find(
-            (one) => one.conceptId === 'NF',
+            (one) => one.conceptId === 'NP',
         )!;
         finish([
             {
@@ -1318,7 +1318,7 @@ describe('async ordering', () => {
             .rows.find(
                 (candidate) =>
                     candidate.kind === 'concept' &&
-                    candidate.suggestion.conceptId === 'NF',
+                    candidate.suggestion.conceptId === 'NP',
             );
         expect(row?.kind === 'concept' && row.gated).toBe(false);
     });
@@ -1332,15 +1332,15 @@ describe('async ordering', () => {
             });
         const c = controller();
         void c.open();
-        const first = c.input('SECRET', 6);
-        const second = c.input('UNCLASSIFIED', 12);
+        const first = c.input('SEALED', 6);
+        const second = c.input('UNRESTRICTED', 12);
         // The newer reading lands first, then the older one.
         gates[gates.length - 1]();
         await second;
         gates[gates.length - 2]();
         await first;
         await wait0();
-        expect(c.snapshot().reading?.rendered).toBe('UNCLASSIFIED');
+        expect(c.snapshot().reading?.rendered).toBe('UNRESTRICTED');
     });
 
     it('fetches the catalog again on the next open after a failed fetch', async () => {
@@ -1372,10 +1372,10 @@ describe('a failed check of the typed text', () => {
     it('is recorded, and the older reading stays in place and not busy', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         const before = c.snapshot().reading;
-        failReads((text) => text.includes('NOFORN'));
-        await typed(c, 'SECRET NOFORN');
+        failReads((text) => text.includes('NOPOST'));
+        await typed(c, 'SEALED NOPOST');
         const s = c.snapshot();
         expect(s.unverified).toBe(true);
         expect(s.reading).toBe(before);
@@ -1389,14 +1389,14 @@ describe('a failed check of the typed text', () => {
     it('is busy only while the check is in flight', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         let release!: () => void;
         const read = port.read.bind(port);
         port.read = async (text, base) => {
             await new Promise<void>((resolve) => (release = resolve));
             return read(text, base);
         };
-        const pending = c.input('SECRET NOFORN', 13);
+        const pending = c.input('SEALED NOPOST', 13);
         expect(c.snapshot().checking).toBe(true);
         release();
         await pending;
@@ -1409,16 +1409,16 @@ describe('a failed check of the typed text', () => {
         await c.open();
         let down = true;
         failReads(() => down);
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         expect(c.snapshot().unverified).toBe(true);
         // Still failed, and not announced again, while typing goes on.
-        await typed(c, 'SECRET NOFORN');
+        await typed(c, 'SEALED NOPOST');
         expect(c.snapshot().unverified).toBe(true);
         expect(
             announced.filter((t) => /could not be checked/.test(t)),
         ).toHaveLength(1);
         down = false;
-        await typed(c, 'SECRET NOFORN ');
+        await typed(c, 'SEALED NOPOST ');
         const s = c.snapshot();
         expect(s.unverified).toBe(false);
         expect(s.stale).toBe(false);
@@ -1438,7 +1438,7 @@ describe('a failed check of the typed text', () => {
                 );
             });
         const first = c.input('S', 1);
-        const second = c.input('SECRET', 6);
+        const second = c.input('SEALED', 6);
         // The newer check answers, then the older one fails late.
         settles[1]();
         await second;
@@ -1447,20 +1447,20 @@ describe('a failed check of the typed text', () => {
         const s = c.snapshot();
         expect(s.unverified).toBe(false);
         expect(s.stale).toBe(false);
-        expect(s.reading?.rendered).toBe('SECRET');
+        expect(s.reading?.rendered).toBe('SEALED');
     });
 
     it('is not flagged over text that was already checked, even when re-checking it fails', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         let down = false;
         failReads(() => down);
         down = true;
-        await typed(c, 'SECRET NOFORN');
+        await typed(c, 'SEALED NOPOST');
         expect(c.snapshot().unverified).toBe(true);
         // Back to the text that was checked: its reading is current.
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         const s = c.snapshot();
         expect(s.stale).toBe(false);
         expect(s.unverified).toBe(false);
@@ -1477,10 +1477,10 @@ describe('a failed check of the typed text', () => {
         // A dirty draft whose only read failed holds no reading; a committed
         // change then issues no read, and nothing is in flight.
         failReads(() => true);
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         port.value = {
             assertions: [assertion(CONCEPTS[0])],
-            rendered: 'UNCLASSIFIED',
+            rendered: 'UNRESTRICTED',
         };
         c.syncCommitted();
         expect(c.snapshot().checking).toBe(false);
@@ -1491,7 +1491,7 @@ describe('a failed check of the typed text', () => {
         await c.open();
         let down = true;
         failReads(() => down);
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         expect(c.snapshot().unverified).toBe(true);
         down = false;
         c.syncCommitted();
@@ -1504,64 +1504,64 @@ describe('stale readings never reach the store', () => {
     it('a failed read stores nothing rather than the reading of the older text', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         const read = port.read.bind(port);
         port.read = async (text, base) => {
-            if (text.includes('NOFORN')) throw new Error('network down');
+            if (text.includes('NOPOST')) throw new Error('network down');
             return read(text, base);
         };
-        await c.input('SECRET NOFORN', 13);
+        await c.input('SEALED NOPOST', 13);
         expect(await c.blur()).toBe('invalid');
         expect(port.stored).toEqual([]);
-        expect(c.snapshot().text).toBe('SECRET NOFORN');
+        expect(c.snapshot().text).toBe('SEALED NOPOST');
         expect(c.snapshot().problem?.rule).toBeTruthy();
     });
 
     it('an additive commit reads again when the committed set changed under an unchanged text', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[2])],
-            rendered: 'SECRET//NOFORN',
+            rendered: 'SEALED//NOPOST',
         };
         const c = controller('additive');
         await c.open();
-        await typed(c, 'orcon');
-        expect(c.snapshot().reading?.rendered).toBe('SECRET//NOFORN/ORCON');
+        await typed(c, 'orbit');
+        expect(c.snapshot().reading?.rendered).toBe('SEALED//NOPOST/ORBIT');
         // A chip removed outside the composer: the field stores and tells it.
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         c.syncCommitted();
         expect(await c.blur()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET//ORCON');
+        expect(port.value.rendered).toBe('SEALED//ORBIT');
     });
 
     it('an additive reading made over the old committed set is never stored once that set changed', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[2])],
-            rendered: 'SECRET//NOFORN',
+            rendered: 'SEALED//NOPOST',
         };
         const c = controller('additive');
         await c.open();
-        await typed(c, 'orcon');
+        await typed(c, 'orbit');
         // The chip comes off, and the engine cannot be reached to read again:
-        // the old reading (NOFORN still in it) must not be what is stored.
+        // the old reading (NOPOST still in it) must not be what is stored.
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         port.read = async () => {
             throw new Error('network down');
         };
         c.syncCommitted();
         expect(await c.blur()).toBe('invalid');
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
     });
 
     it('a whole-marking commit reads again when the committed value changed under the draft', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         let reads = 0;
         const read = port.read.bind(port);
         port.read = async (text, base) => {
@@ -1570,7 +1570,7 @@ describe('stale readings never reach the store', () => {
         };
         port.value = {
             assertions: [assertion(CONCEPTS[0])],
-            rendered: 'UNCLASSIFIED',
+            rendered: 'UNRESTRICTED',
         };
         c.syncCommitted();
         await c.commit();
@@ -1586,7 +1586,7 @@ describe('stale readings never reach the store', () => {
             });
         const c = controller();
         void c.open();
-        const pending = c.input('SECRET', 6);
+        const pending = c.input('SEALED', 6);
         c.close();
         expect(c.escape()).toBe(true);
         gates[gates.length - 1]();
@@ -1599,7 +1599,7 @@ describe('stale readings never reach the store', () => {
     it('a revert during a store leaves the stored value, not the text from before it', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         const store = port.store.bind(port);
         port.store = async (r, commit) => {
             // Two Escapes while the store is in flight.
@@ -1608,8 +1608,8 @@ describe('stale readings never reach the store', () => {
             await store(r, commit);
         };
         expect(await c.commit()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET');
-        expect(c.snapshot().text).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
+        expect(c.snapshot().text).toBe('SEALED');
         expect(c.isDirty()).toBe(false);
     });
 
@@ -1617,51 +1617,51 @@ describe('stale readings never reach the store', () => {
         port.value = {
             assertions: [
                 assertion(CONCEPTS[1]),
-                assertion(CONCEPTS.find((c) => c.id === 'OC')!),
+                assertion(CONCEPTS.find((c) => c.id === 'OB')!),
             ],
-            rendered: 'SECRET//ORCON',
+            rendered: 'SEALED//ORBIT',
         };
         port.fixes = [
             {
                 resolves: ['caveat-rule'],
-                message: 'Remove ORCON.',
-                rendered: 'SECRET',
+                message: 'Remove ORBIT.',
+                rendered: 'SEALED',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
                 adds: [],
-                removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
             },
         ];
         const c = controller('additive');
         await c.open();
-        await typed(c, 'noforn');
+        await typed(c, 'nopost');
         const fix = c.snapshot().rows.find((r) => r.kind === 'fix');
         await c.activate(fix!);
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
     });
 
     it('typing during a commit is not reported as a failed read', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         const read = port.read.bind(port);
         let once = true;
         port.read = async (text, base) => {
-            if (once && text === 'SECRET NOFORN') {
+            if (once && text === 'SEALED NOPOST') {
                 once = false;
                 // More typing lands while this read runs.
-                void c.input('SECRET NOFORN ORCON', 19);
+                void c.input('SEALED NOPOST ORBIT', 19);
             }
             return read(text, base);
         };
-        void c.input('SECRET NOFORN', 13);
+        void c.input('SEALED NOPOST', 13);
         expect(await c.commit()).toBe('stored');
-        expect(port.value.rendered).toBe('SECRET//NOFORN/ORCON');
+        expect(port.value.rendered).toBe('SEALED//NOPOST/ORBIT');
     });
 
     it('two commits in a row store once', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         const [a, b] = await Promise.all([c.commit(), c.commit()]);
         expect([a, b]).toEqual(['stored', 'unchanged']);
         expect(port.stored).toHaveLength(1);
@@ -1670,18 +1670,18 @@ describe('stale readings never reach the store', () => {
     it('text typed while a store runs stays as the draft', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         const store = port.store.bind(port);
         let during: Promise<void> | null = null;
         port.store = async (r, commit) => {
-            during = c.input('SECRET NOFORN', 13);
+            during = c.input('SEALED NOPOST', 13);
             await store(r, commit);
         };
         expect(await c.commit()).toBe('stored');
         await during;
         await c.settle();
-        expect(port.value.rendered).toBe('SECRET');
-        expect(c.snapshot().text).toBe('SECRET NOFORN');
+        expect(port.value.rendered).toBe('SEALED');
+        expect(c.snapshot().text).toBe('SEALED NOPOST');
         expect(c.isDirty()).toBe(true);
     });
 
@@ -1691,10 +1691,10 @@ describe('stale readings never reach the store', () => {
         c.close();
         // Typing behind the closed list (the first Escape closed it) must
         // not arm a completion the user cannot see.
-        await typed(c, 'SECRET noforn ORC');
+        await typed(c, 'SEALED nopost ORB');
         expect(c.activeRow()).toBeNull();
         expect(await c.enter()).toBe('invalid');
-        expect(c.snapshot().text).toBe('SECRET noforn ORC');
+        expect(c.snapshot().text).toBe('SEALED nopost ORB');
     });
 });
 
@@ -1706,9 +1706,9 @@ describe('announcements', () => {
     it('announces a commit with the stored value', async () => {
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         await c.enter();
-        expect(announced).toContain('Marking set to SECRET');
+        expect(announced).toContain('Marking set to SEALED');
     });
 });
 
@@ -1734,7 +1734,7 @@ describe('category browsing', () => {
                 : [...earlier, country];
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         c.close();
         await c.open();
         expect(c.snapshot().groups.map((g) => g.label)).toEqual([
@@ -1757,7 +1757,7 @@ describe('category browsing', () => {
                         r.suggestion.categoryId === 'caveat',
                 ),
         ).toBe(true);
-        expect(c.snapshot().text).toBe('SECRET');
+        expect(c.snapshot().text).toBe('SEALED');
         expect(port.stored).toHaveLength(0);
         c.scopeTo(null);
         expect(c.snapshot().groups.map((g) => g.label)).toEqual([
@@ -1773,7 +1773,7 @@ describe('category browsing', () => {
         async (shape) => {
             const c = controller(shape);
             await c.open();
-            await typed(c, 'SECRET//ORC');
+            await typed(c, 'SEALED//ORB');
             c.scopeTo('caveat');
             await c.activate(
                 c
@@ -1781,17 +1781,17 @@ describe('category browsing', () => {
                     .rows.find(
                         (row) =>
                             row.kind === 'concept' &&
-                            row.suggestion.conceptId === 'OC',
+                            row.suggestion.conceptId === 'OB',
                     )!,
             );
             expect(c.snapshot().text).toBe(
-                shape === 'whole' ? 'SECRET//ORCON' : '',
+                shape === 'whole' ? 'SEALED//ORBIT' : '',
             );
             expect(c.snapshot().reading?.unmatched).toEqual([]);
             expect(port.stored).toHaveLength(0);
             expect(await c.enter()).toBe('stored');
             expect(port.stored).toHaveLength(1);
-            expect(port.value.rendered).toBe('SECRET//ORCON');
+            expect(port.value.rendered).toBe('SEALED//ORBIT');
             c.dispose();
         },
     );
@@ -1801,7 +1801,7 @@ describe('category browsing', () => {
         async (shape) => {
             const c = controller(shape);
             await c.open();
-            await typed(c, 'SECRET//garbage//ORC');
+            await typed(c, 'SEALED//garbage//ORB');
             c.scopeTo('caveat');
             await c.activate(
                 c
@@ -1809,7 +1809,7 @@ describe('category browsing', () => {
                     .rows.find(
                         (row) =>
                             row.kind === 'concept' &&
-                            row.suggestion.conceptId === 'OC',
+                            row.suggestion.conceptId === 'OB',
                     )!,
             );
             expect(
@@ -1842,7 +1842,7 @@ describe('category browsing', () => {
             live?.length ? all : all.filter((s) => s.categoryId === 'level');
         const c = controller();
         await c.open();
-        await typed(c, 'SECRET');
+        await typed(c, 'SEALED');
         c.scopeTo('caveat');
         await typed(c, '');
         expect(c.snapshot().categories.map((category) => category.id)).toEqual([

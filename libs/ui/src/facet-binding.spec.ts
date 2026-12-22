@@ -13,13 +13,13 @@ import {
 
 const existing: Assertion[] = [
     {
-        conceptId: 'SECRET',
+        conceptId: 'SEALED',
         categoryId: 'level',
         confidence: 'certain',
         source: 'user',
     },
     {
-        conceptId: 'ORCON',
+        conceptId: 'ORBIT',
         categoryId: 'controls',
         confidence: 'certain',
         source: 'user',
@@ -30,24 +30,24 @@ describe('headless facet binding', () => {
     it('replaces only the category owned by a third-party control', () => {
         expect(
             replaceFacetAssertions(existing, 'controls', [
-                'NOFORN',
-                { conceptId: 'REL', value: 'USA, GBR' },
-                'NOFORN',
+                'NOPOST',
+                { conceptId: 'USE', value: 'RED, SKY' },
+                'NOPOST',
             ]),
         ).toEqual([
             existing[0],
             {
-                conceptId: 'NOFORN',
+                conceptId: 'NOPOST',
                 categoryId: 'controls',
                 confidence: 'certain',
                 source: 'user',
             },
             {
-                conceptId: 'REL',
+                conceptId: 'USE',
                 categoryId: 'controls',
                 confidence: 'certain',
                 source: 'user',
-                value: 'USA, GBR',
+                value: 'RED, SKY',
             },
         ]);
     });
@@ -55,7 +55,7 @@ describe('headless facet binding', () => {
     it('publishes the merged assertions through the store', async () => {
         const publishAssertions = vi.fn().mockResolvedValue(undefined);
         const state: EzClassifyState = {
-            rendered: 'SECRET//ORCON',
+            rendered: 'SEALED//ORBIT',
             renders: {},
             assertions: existing,
             valid: true,
@@ -66,7 +66,7 @@ describe('headless facet binding', () => {
             publishAssertions,
         } as unknown as EzClassifyStore;
 
-        await publishFacetSelection(store, 'document', 'controls', ['NOFORN'], {
+        await publishFacetSelection(store, 'document', 'controls', ['NOPOST'], {
             token: 'material-select',
         });
 
@@ -75,7 +75,7 @@ describe('headless facet binding', () => {
             [
                 existing[0],
                 {
-                    conceptId: 'NOFORN',
+                    conceptId: 'NOPOST',
                     categoryId: 'controls',
                     confidence: 'certain',
                     source: 'user',
@@ -88,7 +88,7 @@ describe('headless facet binding', () => {
 
     it('exposes a DOM-free state/callback contract for controlled and jQuery-style widgets', async () => {
         let state: EzClassifyState = {
-            rendered: 'SECRET//ORCON',
+            rendered: 'SEALED//ORBIT',
             renders: {},
             assertions: existing,
             valid: true,
@@ -137,7 +137,7 @@ describe('headless facet binding', () => {
                     state = {
                         ...state,
                         assertions,
-                        rendered: 'SECRET//NOFORN',
+                        rendered: 'SEALED//NOPOST',
                     };
                     for (const listener of markingListeners) listener(state);
                     for (const listener of facetListeners) {
@@ -163,11 +163,11 @@ describe('headless facet binding', () => {
 
         // This is the only integration call a controlled component's onChange
         // or a jQuery plugin's `change` handler needs to make.
-        await binding.setSelected(['NOFORN']);
+        await binding.setSelected(['NOPOST']);
 
-        expect(binding.getSnapshot().selectedConceptIds).toEqual(['NOFORN']);
-        expect(binding.getSnapshot().marking.rendered).toBe('SECRET//NOFORN');
-        expect(updates).toContainEqual(['NOFORN']);
+        expect(binding.getSnapshot().selectedConceptIds).toEqual(['NOPOST']);
+        expect(binding.getSnapshot().marking.rendered).toBe('SEALED//NOPOST');
+        expect(updates).toContainEqual(['NOPOST']);
 
         binding.destroy();
         expect(markingListeners.size).toBe(0);

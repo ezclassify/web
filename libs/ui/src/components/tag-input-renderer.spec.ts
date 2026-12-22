@@ -5,25 +5,25 @@ import { renderTagChips } from './tag-input-renderer';
 describe('renderTagChips', () => {
     it('keeps the supplied order even when format headers would group it differently', () => {
         const concepts = [
-            concept('S', 'SECRET', ['level']),
-            concept('SI', 'SI', ['sci']),
-            concept('REL', 'REL TO', ['dissemination']),
+            concept('S', 'SEALED', ['level']),
+            concept('SX', 'SX', ['setGroup']),
+            concept('USE', 'USE BY', ['dissemination']),
             concept('DISPLAY', 'DISPLAY ONLY', ['dissemination']),
-            concept('USA', 'USA', ['rel_to_countries']),
-            concept('AUS', 'AUS', ['rel_to_countries']),
-            concept('CAN', 'CAN', ['rel_to_countries']),
-            concept('GBR', 'GBR', ['display_only_countries']),
+            concept('RED', 'RED', ['use_by_countries']),
+            concept('ASH', 'ASH', ['use_by_countries']),
+            concept('GEM', 'GEM', ['use_by_countries']),
+            concept('SKY', 'SKY', ['display_only_countries']),
             concept('NZL', 'NZL', ['display_only_countries']),
         ];
         const assertions = [
             assertion('S', 'level'),
-            assertion('SI', 'sci'),
-            assertion('REL', 'dissemination'),
+            assertion('SX', 'setGroup'),
+            assertion('USE', 'dissemination'),
             assertion('DISPLAY', 'dissemination'),
-            assertion('USA', 'rel_to_countries'),
-            assertion('AUS', 'rel_to_countries'),
-            assertion('CAN', 'rel_to_countries'),
-            assertion('GBR', 'display_only_countries'),
+            assertion('RED', 'use_by_countries'),
+            assertion('ASH', 'use_by_countries'),
+            assertion('GEM', 'use_by_countries'),
+            assertion('SKY', 'display_only_countries'),
             assertion('NZL', 'display_only_countries'),
         ];
         const inputWrap = document.createElement('div');
@@ -46,9 +46,9 @@ describe('renderTagChips', () => {
                 concepts,
                 categories: [
                     category('level'),
-                    category('sci'),
+                    category('setGroup'),
                     category('dissemination'),
-                    category('rel_to_countries'),
+                    category('use_by_countries'),
                     category('display_only_countries'),
                 ],
                 formats: [
@@ -70,16 +70,16 @@ describe('renderTagChips', () => {
                         separator: '//',
                         categoryOrder: [
                             'level',
-                            'sci',
+                            'setGroup',
                             'dissemination',
-                            'rel_to_countries',
+                            'use_by_countries',
                             'display_only_countries',
                         ],
                         headers: [
                             {
-                                concept: 'REL',
+                                concept: 'USE',
                                 headerCategory: 'dissemination',
-                                category: 'rel_to_countries',
+                                category: 'use_by_countries',
                                 position: 'prefix',
                             },
                             {
@@ -122,7 +122,7 @@ describe('renderTagChips', () => {
     it('names a chip whose value is typed into it by its concept, not its view template', () => {
         const typed: ConceptView = {
             ...concept('BY_TEXT', '{value}', ['classified_by']),
-            name: 'Classified By',
+            name: 'Reviewed By',
             textInput: { placeholder: 'Name and position' },
         };
         const inputWrap = document.createElement('div');
@@ -182,7 +182,7 @@ describe('renderTagChips', () => {
             onChipBlur: vi.fn(),
         });
 
-        expect(tag.querySelector('span')?.textContent).toBe('Classified By');
+        expect(tag.querySelector('span')?.textContent).toBe('Reviewed By');
         expect(tag.textContent).not.toContain('{value}');
         expect(
             tag.querySelector<HTMLInputElement>('.proto-tag-edit')?.value,

@@ -679,10 +679,10 @@ describe('setStatusMarkFixes state machine', () => {
     it('counts each change to the marking once, however many readings or rules made it', () => {
         const mark = ensureStatusMark(wrap, { shape: 'input' });
         setStatusMarkFixes(wrap, [
-            makeFix('r1', 'first message', 'USA'),
-            makeFix('r1', 'first message', 'USA'),
-            makeFix('r2', 'second message', 'USA'),
-            makeFix('r3', 'third message', 'GBR'),
+            makeFix('r1', 'first message', 'RED'),
+            makeFix('r1', 'first message', 'RED'),
+            makeFix('r2', 'second message', 'RED'),
+            makeFix('r3', 'third message', 'SKY'),
         ]);
         expect(mark.getAttribute('aria-label')).toContain(
             '2 changes made by marking rules',
@@ -757,13 +757,13 @@ describe('acknowledgment via the tooltip actually presenting', () => {
 
     it('a change already shown stays seen when another rule makes it again', async () => {
         const mark = ensureStatusMark(wrap, { shape: 'input' });
-        setStatusMarkFixes(wrap, [makeFix('r1', 'r1 added USA', 'USA')]);
+        setStatusMarkFixes(wrap, [makeFix('r1', 'r1 added RED', 'RED')]);
         await hoverPastIntent(mark);
         expect(mark.classList.contains('ez-status-mark--seen')).toBe(true);
 
         setStatusMarkFixes(wrap, [
-            makeFix('r1', 'r1 added USA', 'USA'),
-            makeFix('r2', 'r2 added USA', 'USA'),
+            makeFix('r1', 'r1 added RED', 'RED'),
+            makeFix('r2', 'r2 added RED', 'RED'),
         ]);
         expect(mark.classList.contains('ez-status-mark--seen')).toBe(true);
     });
@@ -773,8 +773,8 @@ describe('acknowledgment via the tooltip actually presenting', () => {
         setStatusMarkFixes(
             wrap,
             explainedChanges(
-                [makeFix('r1', 'r1 added USA', 'USA')],
-                [held('GROUP'), held('USA', 'r1')],
+                [makeFix('r1', 'r1 added RED', 'RED')],
+                [held('GROUP'), held('RED', 'r1')],
                 SHOWS_FACTS,
             ),
         );
@@ -784,8 +784,8 @@ describe('acknowledgment via the tooltip actually presenting', () => {
         setStatusMarkFixes(
             wrap,
             explainedChanges(
-                [makeFix('r1', 'r1 added USA', 'USA')],
-                [held('GROUP'), held('USA', 'r1'), held('AUS', 'expand')],
+                [makeFix('r1', 'r1 added RED', 'RED')],
+                [held('GROUP'), held('RED', 'r1'), held('ASH', 'expand')],
                 SHOWS_FACTS,
             ),
         );
@@ -861,9 +861,9 @@ describe('the number beside the mark', () => {
         expect(count().textContent).toBe('');
 
         setStatusMarkFixes(wrap, [
-            makeFix('r1', 'one', 'AUS'),
-            makeFix('r2', 'two', 'CAN'),
-            makeFix('r3', 'three', 'GBR'),
+            makeFix('r1', 'one', 'ASH'),
+            makeFix('r2', 'two', 'GEM'),
+            makeFix('r3', 'three', 'SKY'),
         ]);
         expect(mark.classList.contains('ez-status-mark--unseen')).toBe(true);
         expect(count().textContent).toBe('3');
@@ -966,7 +966,7 @@ describe('tooltip content', () => {
             },
         });
         setStatusMarkFixes(wrap, [
-            makeFix('adds', 'ignored', 'USA'),
+            makeFix('adds', 'ignored', 'RED'),
             {
                 kind: 'rule',
                 ruleId: 'drops',
@@ -988,7 +988,7 @@ describe('tooltip content', () => {
         const tip = document.querySelector('.ez-tooltip') as HTMLElement;
         expect(lineTexts(tip)).toEqual([
             '3 changes made by marking rules',
-            'Added the USA value to Category cat.',
+            'Added the RED value to Category cat.',
             'Removed the OLD value from Category cat.',
             'Replaced the LOW value with the HIGH value in Category level.',
         ]);
@@ -1016,15 +1016,15 @@ describe('tooltip content', () => {
     it('lists a change two rules made once, in the words of the first', async () => {
         const mark = ensureStatusMark(wrap, { shape: 'input' });
         setStatusMarkFixes(wrap, [
-            makeFix('requires', 'Rule "requires": added "USA"', 'USA'),
-            makeFix('adds', 'Rule "adds": added "USA"', 'USA'),
+            makeFix('requires', 'Rule "requires": added "RED"', 'RED'),
+            makeFix('adds', 'Rule "adds": added "RED"', 'RED'),
         ]);
 
         await hoverPastIntent(mark);
         const tip = document.querySelector('.ez-tooltip') as HTMLElement;
         expect(lineTexts(tip)).toEqual([
             '1 change made by a marking rule',
-            'Added USA to cat.',
+            'Added RED to cat.',
         ]);
         expect(tip.querySelector('.ez-status-list__rule')!.textContent).toBe(
             'Rule: requires',
@@ -1039,12 +1039,12 @@ describe('tooltip content', () => {
         setStatusMarkFixes(
             wrap,
             explainedChanges(
-                [makeFix('adds', 'Rule "adds": added "USA"', 'USA')],
+                [makeFix('adds', 'Rule "adds": added "RED"', 'RED')],
                 [
                     held('GROUP'),
-                    held('USA', 'adds'),
-                    held('AUS', 'expand'),
-                    held('CAN', 'expand'),
+                    held('RED', 'adds'),
+                    held('ASH', 'expand'),
+                    held('GEM', 'expand'),
                     // A category's default and a value taken from the whole are
                     // not changes to what the author chose.
                     {
@@ -1069,9 +1069,9 @@ describe('tooltip content', () => {
         const tip = document.querySelector('.ez-tooltip') as HTMLElement;
         expect(lineTexts(tip)).toEqual([
             '3 changes made by marking rules',
-            'Added USA to cat.',
-            'Added AUS to cat.',
-            'Added CAN to cat.',
+            'Added RED to cat.',
+            'Added ASH to cat.',
+            'Added GEM to cat.',
         ]);
     });
 
@@ -1171,22 +1171,22 @@ describe('tooltip content', () => {
     it('a field that shows only its text lists no fact a rule filled in', () => {
         // The text writes the group's name, not its members: the engine names
         // every added fact the text writes in the applied changes.
-        const applied = [makeFix('adds', 'Rule "adds": added "USA"', 'USA')];
+        const applied = [makeFix('adds', 'Rule "adds": added "RED"', 'RED')];
         const holds = [
             held('GROUP'),
-            held('USA', 'adds'),
-            held('AUS', 'expand'),
+            held('RED', 'adds'),
+            held('ASH', 'expand'),
         ];
         expect(
             explainedChanges(applied, holds, { showsUnwritten: false }).map(
                 (change) => change.message,
             ),
-        ).toEqual(['Rule "adds": added "USA"']);
+        ).toEqual(['Rule "adds": added "RED"']);
         expect(
             explainedChanges(applied, holds, SHOWS_FACTS).map(
                 (change) => change.message,
             ),
-        ).toEqual(['Rule "adds": added "USA"', 'Added AUS to cat.']);
+        ).toEqual(['Rule "adds": added "RED"', 'Added ASH to cat.']);
     });
 
     it('lists only the changes to categories the field writes, and every note', () => {
@@ -1336,7 +1336,7 @@ describe('the applied-changes popover does not outstay the value it described', 
         field.append(input, chrome);
         document.body.appendChild(field);
         const mark = ensureStatusMark(chrome, { shape: 'chrome' });
-        setStatusMarkFixes(chrome, [makeFix('r1', 'Added NOFORN')]);
+        setStatusMarkFixes(chrome, [makeFix('r1', 'Added NOPOST')]);
         return { field, input, chrome, mark };
     }
     const tip = () => document.querySelector<HTMLElement>('.ez-tooltip');
@@ -1345,7 +1345,7 @@ describe('the applied-changes popover does not outstay the value it described', 
         const { chrome, mark } = fieldWithMark();
         await hoverPastIntent(mark);
         expect(tip()?.hidden).toBe(false);
-        setStatusMarkFixes(chrome, [makeFix('r1', 'Added NOFORN')]);
+        setStatusMarkFixes(chrome, [makeFix('r1', 'Added NOPOST')]);
         expect(tip()?.hidden).toBe(true);
         expect(mark.hasAttribute('aria-describedby')).toBe(false);
     });
@@ -1482,7 +1482,7 @@ describe('pressing the mark opens the applied-changes list', () => {
         field.append(input, chrome);
         document.body.appendChild(field);
         const mark = ensureStatusMark(chrome, { shape: 'chrome' });
-        setStatusMarkFixes(chrome, [makeFix('r1', 'Added NOFORN')]);
+        setStatusMarkFixes(chrome, [makeFix('r1', 'Added NOPOST')]);
         return { field, input, chrome, mark };
     }
     const tip = () => document.querySelector<HTMLElement>('.ez-tooltip');
@@ -1682,7 +1682,7 @@ describe('the list can be reached from the mark', () => {
             shape: 'chrome',
             undoLastEdit: () => () => undone++,
         });
-        setStatusMarkFixes(chrome, [makeFix('r1', 'Added NOFORN')]);
+        setStatusMarkFixes(chrome, [makeFix('r1', 'Added NOPOST')]);
         return { mark, undone: () => undone };
     }
     const tip = () => document.querySelector<HTMLElement>('.ez-tooltip');
@@ -1782,7 +1782,7 @@ describe('status mark tone', () => {
     it('is muted while the field has nothing to say and strong once it has a message', () => {
         const mark = ensureStatusMark(wrap, { shape: 'chrome' });
         expect(markTone(mark)).toBe('muted');
-        setStatusMarkFixes(wrap, [makeFix('r1', 'Added NOFORN')]);
+        setStatusMarkFixes(wrap, [makeFix('r1', 'Added NOPOST')]);
         expect(markTone(mark)).toBe('strong');
         expect(mark.getAttribute('aria-label')).toContain('1 change made');
         setStatusMarkFixes(wrap, []);

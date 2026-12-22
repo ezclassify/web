@@ -12,12 +12,12 @@
  * key on the nearest ancestor of the elements it governs:
  *
  * ```ts
- * new EzClassifyUI({ contexts: { capco, cui } });
+ * new EzClassifyUI({ contexts: { atlas, bay } });
  * ```
  *
  * ```html
- * <body data-ezclassify-context="capco">
- *     <section data-ezclassify-context="cui">…</section>
+ * <body data-ezclassify-context="atlas">
+ *     <section data-ezclassify-context="bay">…</section>
  * </body>
  * ```
  *

@@ -465,14 +465,14 @@ describe('document order', () => {
 });
 
 describe('buckets', () => {
-    const capco = bucketKey('capco', '');
-    const cui = bucketKey('cui', '');
-    const tier = bucketKey('capco', 'tier');
+    const atlas = bucketKey('atlas', '');
+    const bay = bucketKey('bay', '');
+    const tier = bucketKey('atlas', 'tier');
 
     function bucketedStore(defaultBucket?: BucketKey) {
         const engines = new Map<BucketKey, ReturnType<typeof recordingEngine>>([
-            [capco, recordingEngine()],
-            [cui, recordingEngine()],
+            [atlas, recordingEngine()],
+            [bay, recordingEngine()],
             [tier, recordingEngine()],
         ]);
         const store = new VanillaEzClassifyStore({
@@ -492,10 +492,10 @@ describe('buckets', () => {
         const { store, engines } = bucketedStore();
         store.registerCollection('folder', null);
         for (const [id, bucket] of [
-            ['a', capco],
-            ['b', cui],
+            ['a', atlas],
+            ['b', bay],
             ['c', tier],
-            ['d', capco],
+            ['d', atlas],
         ] as const) {
             store.setBucket(id, bucket);
             store.setMembership(id, 'folder');
@@ -508,25 +508,25 @@ describe('buckets', () => {
 
         const folder = store.getAggregate('folder');
         expect([...folder.byBucket.keys()].sort()).toEqual(
-            [capco, cui, tier].sort(),
+            [atlas, bay, tier].sort(),
         );
-        expect(bucketState(folder, capco).rendered).toBe('level:high origin:x');
-        expect(bucketState(folder, cui).rendered).toBe('level:high');
+        expect(bucketState(folder, atlas).rendered).toBe('level:high origin:x');
+        expect(bucketState(folder, bay).rendered).toBe('level:high');
         expect(bucketState(folder, tier).rendered).toBe('tier:two');
         // Each engine saw only its own bucket's facts.
-        for (const call of engines.get(cui)!.calls)
+        for (const call of engines.get(bay)!.calls)
             expect(call.sets.flat()).toEqual(['level:high']);
         // The page carries the same three buckets up from the folder.
-        expect(bucketState(store.getAggregate(), cui).rendered).toBe(
+        expect(bucketState(store.getAggregate(), bay).rendered).toBe(
             'level:high',
         );
     });
 
     it('leaves a part of another bucket out of its whole rollup and says so', async () => {
         const { store } = bucketedStore();
-        store.setBucket('doc', capco);
-        store.setBucket('p1', capco);
-        store.setBucket('p2', cui);
+        store.setBucket('doc', atlas);
+        store.setBucket('p1', atlas);
+        store.setBucket('p2', bay);
         store.setPartOf('p1', 'doc');
         store.setPartOf('p2', 'doc');
         await store.publishRendered('doc', 'level:low');
@@ -536,7 +536,7 @@ describe('buckets', () => {
         const rollup = store.getWholeRollup('doc');
         expect(rollup.rendered).toBe('level:high');
         expect(rollup.stale).toBe(true);
-        expect(bucketState(store.getAggregate(), capco).stale).toBe(true);
+        expect(bucketState(store.getAggregate(), atlas).stale).toBe(true);
     });
 
     it('refuses to read a marking no bucket holds', async () => {
@@ -553,10 +553,10 @@ describe('buckets', () => {
     });
 
     it('reads an unplaced marking in the default bucket', async () => {
-        const { store } = bucketedStore(cui);
+        const { store } = bucketedStore(bay);
         await store.publishRendered('doc', 'level:high');
         await settle();
-        expect([...store.getAggregate().byBucket.keys()]).toEqual([cui]);
+        expect([...store.getAggregate().byBucket.keys()]).toEqual([bay]);
     });
 
     it('refuses a store-wide format beside buckets', () => {

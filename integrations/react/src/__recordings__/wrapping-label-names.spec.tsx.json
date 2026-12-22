@@ -2,90 +2,32 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "3ee4fd5bacc40a19425db464579f414ca0c368c7072686c0af798951e88db955": {
+        "017db2b7e6e497203abb0336ae0d8efd2d46f3bc2840eda860febb4da08a0fc2": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "49dda27c9f2503bc6886b525a19651dd26fff364087b602403b871f2bf858325": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "single": true
-                },
-                {
-                    "id": "caveat",
-                    "label": "Caveat",
-                    "position": 2,
-                    "required": false,
-                    "single": false
-                }
-            ],
+        "1c8486626d30bf17dbe4561e71ff34fd88dbe5b7734938572b2d6dd984ddb7a6": {
+            "body": {
+                "contextId": "sbx-7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "3d8b4678e84a5ef16924b657480e052223d7c9f5ad446fa3e6ffcf10257bb367": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "58da0f952a95f62ab6b91868cb5a5cd7bab8b8d4e6000815681f887b4d21da25": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "U",
-                    "name": "Unclassified",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "UNCLASSIFIED" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "S",
-                    "name": "Secret",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "SECRET" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["caveat"],
-                    "id": "NF",
-                    "name": "Noforn",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "NOFORN" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["caveat"],
-                    "id": "OC",
-                    "name": "Orcon",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "ORCON" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "7d1eece8fc9bdf8024dc3a5d5017e2cc5e53cb67698cf49cc5a4bc95260b912d": {
+        "544853beac74bc4fa9743f888047e6c7bf433b8c62a0b5ef6953583fdc75ae57": {
             "body": {
                 "defaultOutputFormat": "default",
                 "defaultPartOutputFormat": "default",
@@ -106,13 +48,13 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "cebdce6275cb23fa1e1d482698eb19417647785ee977ceb9e30f7a3728cbaf03": {
+        "582b0a0cf7c42145585cbfa6a3a97d33ebf73597bba8fbb976662edd45f39568": {
             "body": [
                 {
                     "categoryOrder": ["level", "caveat"],
@@ -129,29 +71,63 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "cfea3e641577e7b62fba8e81ae32f26bfb5a4b90804bb898094de924cba94a10": {
-            "body": {
-                "contextId": "sbx-7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "dbf4bd4ce1dd1ea96156d2def211f7b52e5263ef6d773b0de9b66573d6cbd7e7": {
-            "body": [],
+        "c165d4b46f13815b8bba96560fd1155aff372997a67cc49d20780bd9d1ffc8ff": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "U",
+                    "name": "Unrestricted",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "UNRESTRICTED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "S",
+                    "name": "Sealed",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "SEALED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["caveat"],
+                    "id": "NP",
+                    "name": "Nopost",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "NOPOST" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["caveat"],
+                    "id": "OB",
+                    "name": "Orbit",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "ORBIT" }
+                }
+            ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "e6d665a520f9f1104389dc45abca3fa184f537adbf7de3e82556bb128a55a926": {
+        "c587090278389e382da42a29f3852f4a662e7d09f8452323563ca7f151ef0e7f": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -186,13 +162,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "fff26cf66ed66b1c6494a8cf0d42a30c13e8316a06b828daff7d3cf496413887": {
+        "cb6574204e9a69898b5fadad5a6c07dbe9d0a8faa0b424b3bdf6239cc5d03798": {
             "body": {
                 "id": "composer-contract",
                 "scheme": {
@@ -211,7 +187,31 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "cdfda23c0dddf9b39bb63ba1f7af58e3121dd787dfb9c1803b8cb3f3fed7c003": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "caveat",
+                    "label": "Caveat",
+                    "position": 2,
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

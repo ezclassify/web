@@ -39,7 +39,7 @@ export interface RuleErrorFix {
 
 /** A way to the control that writes what an error is about. */
 export interface FindingLink {
-    /** The button's words, such as "Go to Classified By". */
+    /** The button's words, such as "Go to Reviewed By". */
     readonly label: string;
     /** Bring the author to the control. */
     readonly go: () => void;

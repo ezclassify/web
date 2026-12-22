@@ -71,7 +71,7 @@ async function createBareEngineWithTemplate(
                             concepts: [
                                 {
                                     id: 'U',
-                                    name: 'Unclassified',
+                                    name: 'Unrestricted',
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],
@@ -81,7 +81,7 @@ async function createBareEngineWithTemplate(
                                 },
                                 {
                                     id: 'S',
-                                    name: 'Secret',
+                                    name: 'Sealed',
                                     views: { default: 'S' },
                                     categories: ['level'],
                                     parents: [],
@@ -147,7 +147,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                             concepts: [
                                 {
                                     id: 'U',
-                                    name: 'Unclassified',
+                                    name: 'Unrestricted',
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],
@@ -157,7 +157,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 },
                                 {
                                     id: 'S',
-                                    name: 'Secret',
+                                    name: 'Sealed',
                                     views: { default: 'S' },
                                     categories: ['level'],
                                     parents: [],
@@ -227,7 +227,7 @@ async function createTestContext() {
                         concepts: [
                             {
                                 id: 'U',
-                                name: 'Unclassified',
+                                name: 'Unrestricted',
                                 views: { default: 'U' },
                                 categories: ['level'],
                                 parents: [],
@@ -237,7 +237,7 @@ async function createTestContext() {
                             },
                             {
                                 id: 'S',
-                                name: 'Secret',
+                                name: 'Sealed',
                                 views: { default: 'S' },
                                 categories: ['level'],
                                 parents: [],
@@ -305,7 +305,7 @@ async function createMultiCategoryEngine(): Promise<RemoteContextSchemeEngineAda
                             concepts: [
                                 {
                                     id: 'U',
-                                    name: 'Unclassified',
+                                    name: 'Unrestricted',
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],
@@ -315,7 +315,7 @@ async function createMultiCategoryEngine(): Promise<RemoteContextSchemeEngineAda
                                 },
                                 {
                                     id: 'S',
-                                    name: 'Secret',
+                                    name: 'Sealed',
                                     views: { default: 'S' },
                                     categories: ['level'],
                                     parents: [],
@@ -1026,7 +1026,7 @@ describe('MarkedInput', () => {
         expect(chip?.textContent).toBe('(U)');
         const concept = chip?.querySelector('[data-concept-id="U"]');
         expect(concept?.textContent).toBe('U');
-        expect(concept?.getAttribute('title')).toBe('Level: Unclassified');
+        expect(concept?.getAttribute('title')).toBe('Level: Unrestricted');
         expect(chip?.hasAttribute('data-ez-segment-tooltip')).toBe(false);
     });
 
@@ -1953,7 +1953,7 @@ describe('MarkedInput', () => {
         await forms.store.publishRendered('doc-marking', 'S', externalToken);
         await wait(100);
 
-        // Marking part must be updated to Secret; free text must survive.
+        // Marking part must be updated to Sealed; free text must survive.
         expect(inputEl.value).toContain('report title');
         expect(inputEl.value).toContain('S');
         // The whole input value must NOT be just the rendered marking string.
@@ -2809,6 +2809,23 @@ it.each([
                     field.getAssertions().map(({ conceptId }) => conceptId),
                 )
                 .toEqual(['S']);
+            const editor = container.querySelector<HTMLTextAreaElement>(
+                '.marked-input-native',
+            )!;
+            editor.dispatchEvent(
+                new KeyboardEvent('keydown', {
+                    key: 'z',
+                    ctrlKey: true,
+                    bubbles: true,
+                    cancelable: true,
+                }),
+            );
+            await expect.poll(() => native.value).toBe('(U) Quarterly report');
+            await expect
+                .poll(() =>
+                    field.getAssertions().map(({ conceptId }) => conceptId),
+                )
+                .toEqual(['U']);
         } finally {
             resolveRead?.();
             field.destroy();
@@ -2927,7 +2944,7 @@ describe('MarkedInput favorites', () => {
     );
 
     it('applies a favorite by REPLACING the leading part mark, preserving free text', async () => {
-        const load = vi.fn(async () => [{ marking: 'S', label: 'Secret' }]);
+        const load = vi.fn(async () => [{ marking: 'S', label: 'Sealed' }]);
         const { input, field } = await mountDirect({ favorites: { load } });
         input.value = '(U) quarterly report';
         input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -2983,7 +3000,7 @@ describe('MarkedInput favorites', () => {
         const field = new MarkedInput();
         await field.init(container, asContext(engine as never), {
             favorites: {
-                load: vi.fn(async () => [{ marking: 'S', label: 'Secret' }]),
+                load: vi.fn(async () => [{ marking: 'S', label: 'Sealed' }]),
             },
         });
         const input = container.querySelector<HTMLTextAreaElement>(
@@ -3002,7 +3019,7 @@ describe('MarkedInput favorites', () => {
     it('applying a favorite while the inline picker is open closes the picker instead of leaving it stale', async () => {
         // Applying a favorite must close an open picker so its stale draft
         // cannot overwrite the applied marking.
-        const load = vi.fn(async () => [{ marking: 'S', label: 'Secret' }]);
+        const load = vi.fn(async () => [{ marking: 'S', label: 'Sealed' }]);
         const { input, container } = await mountDirect({
             favorites: { load },
         });

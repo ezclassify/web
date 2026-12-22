@@ -2,7 +2,235 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0f49a6e24348eea907d136c82b4557cf3e97cf4515c8f497d71e251ae55ffa6a": {
+        "02c26d662c5f5ef7e4f35b9e4e0f22ad7e8e5409a6fad7aaf022c4f9891c066a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "caveat", "conceptId": "NP" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Level is required.",
+                            "ruleId": "level-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "NOPOST",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "U",
+                                    "description": "Unrestricted",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "UNRESTRICTED",
+                                    "name": "Unrestricted",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "UNRESTRICTED" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "S",
+                                    "description": "Sealed",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "SEALED",
+                                    "name": "Sealed",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "SEALED" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1059af657945db77cc68872b12a85dc1328f3f4d7b5a94e8561245be0ea702fc": {
+            "body": {
+                "id": "facet-composer",
+                "scheme": {
+                    "id": "facet-composer",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "facet-composer",
+                        "roles": ["primary"],
+                        "selector": "facet-composer",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "2a9d935fbf75c70abc14b7abb48523ab8ae731d0c3aaed69c3c63b0fc1cacc9e": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "U",
+                    "name": "Unrestricted",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "UNRESTRICTED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "S",
+                    "name": "Sealed",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "SEALED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["caveat"],
+                    "id": "NP",
+                    "name": "Nopost",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "NOPOST" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["caveat"],
+                    "id": "OB",
+                    "name": "Orbit",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "ORBIT" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "2fe323362afb60a6dcedab4b9883afc7793470019727db8719e28a35bb8df145": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "Nopost",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NOPOST",
+                            "name": "Nopost",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NOPOST" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "33f45c4391be5985f1a2d23cbe19065095c353ef60494d99ba7bbb4f50e1c1ee": {
+            "body": {
+                "contextId": "sbx-03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "34ef5ff5f4cb0b2fabfc3b527484db9801e4bb264a8bfa3a1c15d24301e0467c": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "36b46bdb3aad27fcaec3a84c2811d5650e9af6f3f322fce8100571c5c224c3e0": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "39425436e71cb0d549b082087df667a30c47ec5f8ff33d91ab9d6a4fe73b952b": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -27,7 +255,7 @@
                         },
                         {
                             "categoryId": "caveat",
-                            "conceptId": "NF",
+                            "conceptId": "NP",
                             "confidence": "certain",
                             "source": "user"
                         }
@@ -37,7 +265,7 @@
                         "conflicts": [],
                         "emitted": [
                             { "categoryId": "level", "conceptId": "S" },
-                            { "categoryId": "caveat", "conceptId": "NF" }
+                            { "categoryId": "caveat", "conceptId": "NP" }
                         ],
                         "omitted": [],
                         "unrepresentable": []
@@ -46,20 +274,20 @@
                     "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "SECRET//NOFORN",
+                    "rendered": "SEALED//NOPOST",
                     "renders": {},
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "150a154af3ebdf9f5a18e38ad042bd072f6853affa8763865c38b235dcb8a9f7": {
+        "4d408ed8b9963ba628939e2e545430dd64b48cdc659590734e71b26b9ba8f025": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -84,7 +312,385 @@
                         },
                         {
                             "categoryId": "caveat",
-                            "conceptId": "NF",
+                            "conceptId": "NP",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" },
+                            { "categoryId": "caveat", "conceptId": "NP" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SEALED//NOPOST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4deca10c99f434d1d7bf784f7796aaf042cf396196bc49b62a6dfe083c9d7231": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "caveat", "conceptId": "NP" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Level is required.",
+                            "ruleId": "level-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "NOPOST",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "U",
+                                    "description": "Unrestricted",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "UNRESTRICTED",
+                                    "name": "Unrestricted",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "UNRESTRICTED" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "S",
+                                    "description": "Sealed",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "SEALED",
+                                    "name": "Sealed",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "SEALED" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "53a9aa4da181f0fbb1fc2806f39c921462467eeaf1278ab04207ef4a212f8f1e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SEALED",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "59de5d1c5b6cd760be6ae4dc5ea70d557419d060d30bd40840c086ff815d4ecd": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unrestricted",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "UNRESTRICTED",
+                            "name": "Unrestricted",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "UNRESTRICTED" }
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Sealed",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SEALED",
+                            "name": "Sealed",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "SEALED" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "Nopost",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NOPOST",
+                            "name": "Nopost",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOPOST" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "OB",
+                            "description": "Orbit",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "ORBIT",
+                            "name": "Orbit",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "ORBIT" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "61261041ce91c9561fe43959099828c966ed26fbca431df99a12c62637ad9614": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SEALED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "69b53b0d941c2514a8e4a5c0a94f5fde4d6682fd46073f5d45736d956c6e92f2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "Nopost",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NOPOST",
+                            "name": "Nopost",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOPOST" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "6ec9073b5edcbe0f53cdf63545254ab354d042638141adcfb93008a5ec4b6602": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "caveat"],
+                    "categorySeparators": { "caveat": "/", "level": "/" },
+                    "categoryViews": {
+                        "caveat": "default",
+                        "level": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "caveat": "//" },
+                    "surface": "marking"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "72d5b03d643004cbb4eb1339de051a390794143e34c129b1e501215b13da62ca": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
                             "confidence": "certain",
                             "source": "parse"
                         }
@@ -94,7 +700,183 @@
                         "conflicts": [],
                         "emitted": [
                             { "categoryId": "level", "conceptId": "S" },
-                            { "categoryId": "caveat", "conceptId": "NF" }
+                            { "categoryId": "caveat", "conceptId": "NP" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SEALED//NOPOST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "735e3ac61858a6d189bc0e5a651988096e8416109f68dd6ae5a71868935ce565": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "reorder",
+                            "kind": "recognition-case",
+                            "message": "Read `nopost` as `NOPOST` (case)."
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "caveat", "conceptId": "NP" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Level is required.",
+                            "ruleId": "level-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "recognition": {
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "NOPOST",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "73b7c6afe729f3ed831091008b3b1990f0d3e741c22d208998773e1558fb778b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "caveat", "conceptId": "NP" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Level is required.",
+                            "ruleId": "level-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "NOPOST",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7e65bb06002682e30e9f1fadb24447e46ba8605206e1b9c9abde774581e0a4c3": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
                         ],
                         "omitted": [],
                         "unrepresentable": []
@@ -110,20 +892,84 @@
                         "status": "complete",
                         "unmatched": []
                     },
-                    "rendered": "SECRET//NOFORN",
+                    "rendered": "SEALED",
                     "renders": {},
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "228efc6e5a79e04fcc3845fb0064b1a04b2791f44120363a3c60b540fe55822e": {
+        "88406d00cbaac815c34e2167205f70db95d14980fbd1b5e38cca903242804672": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" },
+                            { "categoryId": "caveat", "conceptId": "NP" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SEALED//NOPOST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8a79b1f42f5da9485c2708804e5a4769fae5f092f19b6662f8394d7ccd0474ae": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -156,33 +1002,30 @@
                         {
                             "id": "e2",
                             "kind": "unmatched-token",
-                            "message": "\"nof\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                            "message": "\"nop\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
                         }
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
                     "recognition": {
-                        "corrections": [],
                         "status": "unrecognized",
                         "unmatched": [
-                            { "span": { "end": 3, "start": 0 }, "text": "nof" }
+                            { "span": { "end": 3, "start": 0 }, "text": "nop" }
                         ]
                     },
-                    "rendered": "nof",
-                    "renders": {},
+                    "rendered": "nop",
                     "valid": false,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "2867d2fbe94a21f765f87d7dc664a8bacb34d234a6be3eed88a567c85862f540": {
+        "9bf38a01b00c7a15d316a5cc0f2f18d08e1d969ac0bb8045e540b26754c419f1": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -207,9 +1050,9 @@
                         },
                         {
                             "categoryId": "caveat",
-                            "conceptId": "NF",
+                            "conceptId": "NP",
                             "confidence": "certain",
-                            "source": "user"
+                            "source": "parse"
                         }
                     ],
                     "errors": [],
@@ -221,24 +1064,99 @@
                         },
                         {
                             "categoryId": "caveat",
-                            "concepts": ["NF"],
+                            "concepts": ["NP"],
                             "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
-                    "rendered": "SECRET//NOFORN",
+                    "rendered": "SEALED//NOPOST",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "3bf10f2d97714202d734567914beeae20dab18e50ef7a159a4c605b6bcb21c2a": {
+        "a0d48e9691947e784de67f4bf13544127387706204d6726dd348f3ab67e62914": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unrestricted",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "UNRESTRICTED",
+                            "name": "Unrestricted",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "UNRESTRICTED" }
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Sealed",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SEALED",
+                            "name": "Sealed",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "SEALED" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "Nopost",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NOPOST",
+                            "name": "Nopost",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOPOST" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "OB",
+                            "description": "Orbit",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "ORBIT",
+                            "name": "Orbit",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "ORBIT" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bf35acaacd2e89d4149902a53005ada3d9e588b11d1a8d24fbe30132f17c1ba6": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -257,13 +1175,13 @@
                         {
                             "action": "reorder",
                             "kind": "recognition-case",
-                            "message": "Read `noforn` as `NOFORN` (case)."
+                            "message": "Read `nopost` as `NOPOST` (case)."
                         }
                     ],
                     "assertions": [
                         {
                             "categoryId": "caveat",
-                            "conceptId": "NF",
+                            "conceptId": "NP",
                             "confidence": "certain",
                             "source": "parse"
                         }
@@ -272,7 +1190,7 @@
                         "collapsed": [],
                         "conflicts": [],
                         "emitted": [
-                            { "categoryId": "caveat", "conceptId": "NF" }
+                            { "categoryId": "caveat", "conceptId": "NP" }
                         ],
                         "omitted": [],
                         "unrepresentable": []
@@ -292,9 +1210,9 @@
                     "recognition": {
                         "corrections": [
                             {
-                                "original": "noforn",
+                                "original": "nopost",
                                 "reason": "case",
-                                "replacement": "NOFORN",
+                                "replacement": "NOPOST",
                                 "span": { "end": 6, "start": 0 }
                             }
                         ],
@@ -303,20 +1221,20 @@
                         "status": "complete",
                         "unmatched": []
                     },
-                    "rendered": "NOFORN",
+                    "rendered": "NOPOST",
                     "renders": {},
                     "valid": false,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "442a3ee817a133540dd797c407ad98065e28e47a43fa1bf7af59b0bc7515d8b9": {
+        "c05bf1b075ab6e7c9d96e8eeade688a32d1c5dd900ae1ba878820cb35cbdd064": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -351,13 +1269,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "4af1376fab4ceada42823bec6bf51ee6995e0ae548cda9398c00b4adbca45d3a": {
+        "c39fd0361f4c441c7b2f23b96b65395d68aaef109363bca387d87b88d5a0339b": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -376,647 +1294,63 @@
                         {
                             "categoryId": "level",
                             "conceptId": "U",
-                            "description": "Unclassified",
+                            "description": "Unrestricted",
                             "group": "Level",
                             "kind": "concept",
-                            "label": "UNCLASSIFIED",
-                            "name": "Unclassified",
+                            "label": "UNRESTRICTED",
+                            "name": "Unrestricted",
                             "order": 0,
                             "selected": false,
-                            "views": { "default": "UNCLASSIFIED" }
+                            "views": { "default": "UNRESTRICTED" }
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "S",
-                            "description": "Secret",
+                            "description": "Sealed",
                             "group": "Level",
                             "kind": "concept",
-                            "label": "SECRET",
-                            "name": "Secret",
+                            "label": "SEALED",
+                            "name": "Sealed",
                             "order": 1,
                             "selected": false,
-                            "views": { "default": "SECRET" }
+                            "views": { "default": "SEALED" }
                         },
                         {
                             "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
+                            "conceptId": "NP",
+                            "description": "Nopost",
                             "group": "Caveat",
                             "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "Noforn",
+                            "label": "NOPOST",
+                            "name": "Nopost",
                             "order": 0,
-                            "selected": true,
-                            "views": { "default": "NOFORN" }
+                            "selected": false,
+                            "views": { "default": "NOPOST" }
                         },
                         {
                             "categoryId": "caveat",
-                            "conceptId": "OC",
-                            "description": "Orcon",
+                            "conceptId": "OB",
+                            "description": "Orbit",
                             "group": "Caveat",
                             "kind": "concept",
-                            "label": "ORCON",
-                            "name": "Orcon",
+                            "label": "ORBIT",
+                            "name": "Orbit",
                             "order": 1,
                             "selected": false,
-                            "views": { "default": "ORCON" }
+                            "views": { "default": "ORBIT" }
                         }
                     ],
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "53c0b55b750eed5d0529f55831e80637cd1bb0c97118fb5ba2f0809803fb97be": {
-            "body": {
-                "defaultOutputFormat": "default",
-                "defaultWholeOutputFormat": "default",
-                "description": "Facet Composer test fixture.",
-                "hasParts": false,
-                "hasWholeCategoryRequirements": false,
-                "id": "facet-composer",
-                "name": "Facet Composer",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "5f571f82b32390818140084f829b5203107d321e8abbbb49db3c8965a72a0d54": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["S"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "SECRET",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "6c52fbf8bd443908cd6fff9505fb582a224cd54556891d6c5f9fc4f5d79877de": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "caveat", "conceptId": "NF" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Level is required.",
-                            "ruleId": "level-required"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "NOFORN",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "U",
-                                    "description": "Unclassified",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "UNCLASSIFIED",
-                                    "name": "Unclassified",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "UNCLASSIFIED" }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "S",
-                                    "description": "Secret",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "SECRET",
-                                    "name": "Secret",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "SECRET" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7650e9283701ee4592515de5c40299ce32f8348d87185fb2e5db540243ad1fef": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "Unclassified",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "UNCLASSIFIED",
-                            "name": "Unclassified",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "UNCLASSIFIED" }
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Secret",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "SECRET",
-                            "name": "Secret",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "Noforn",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "NOFORN" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "OC",
-                            "description": "Orcon",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "ORCON",
-                            "name": "Orcon",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "ORCON" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7a60f90adf3405eff376320fa8eb29a52999b19bcd7f8f2eb4da13cc43198d4c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "Unclassified",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "UNCLASSIFIED",
-                            "name": "Unclassified",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "UNCLASSIFIED" }
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Secret",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "SECRET",
-                            "name": "Secret",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "Noforn",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "NOFORN" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "OC",
-                            "description": "Orcon",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "ORCON",
-                            "name": "Orcon",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "ORCON" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7a8b2cf9cab26fe78927b9ca72f020e49131a0cfd43d50ab0e5663a476c3542d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "Noforn",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "NOFORN" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "7b2a935ab3635faf0ea412b5a93d9c218895dcb3c75ed0888a49ad1c7e8fb55d": {
-            "body": {
-                "id": "facet-composer",
-                "scheme": {
-                    "id": "facet-composer",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "facet-composer",
-                        "roles": ["primary"],
-                        "selector": "facet-composer",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "80427524f9ea4e9b78e4d7ebecb4fd1363971fd68b617eb2cac4c8c94f66c250": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "reorder",
-                            "kind": "recognition-case",
-                            "message": "Read `noforn` as `NOFORN` (case)."
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "caveat", "conceptId": "NF" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Level is required.",
-                            "ruleId": "level-required"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "recognition": {
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "NOFORN",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "805795abd7704a1ad94b72555061b1356c7e5ccb10f4a8881b2c081d43ad5691": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["S"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "concepts": ["NF"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "SECRET//NOFORN",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8499c70c732734ffee82e86cb0fd085c1e4b333ad8af9bb08359a86d800cec18": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "Noforn",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "NOFORN" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8cc813f53e534bf8d313feb824930e012750bd676057f1ef5e558c1c382cc096": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "U",
-                    "name": "Unclassified",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "UNCLASSIFIED" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "S",
-                    "name": "Secret",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "SECRET" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["caveat"],
-                    "id": "NF",
-                    "name": "Noforn",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "NOFORN" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["caveat"],
-                    "id": "OC",
-                    "name": "Orcon",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "ORCON" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "909a408687233f5906f6e8448ab626a8278895c6a156d138b152022ed6ed2ec5": {
+        "ca30763764f37025d0a37ca361d8ca104305d8c414b318f321bbaf03025cd1e9": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1053,460 +1387,20 @@
                     "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
-                    "rendered": "SECRET",
+                    "rendered": "SEALED",
                     "renders": {},
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "973cd9d9a51afe63e824b01734cc12d2710674384174b7946eae71a377b1ab91": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "a337694e51dbabec506aabe0e9e070f62451f8bf68b1b7a57d789d8f44c55c81": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": true,
-                    "single": true
-                },
-                {
-                    "id": "caveat",
-                    "label": "Caveat",
-                    "position": 2,
-                    "required": false,
-                    "single": false
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "ad5bf46ed01d700d71d20e2d69ed144b59fdfdbc31a1a31e502d8f2309427d11": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "caveat", "conceptId": "NF" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Level is required.",
-                            "ruleId": "level-required"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "NOFORN",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "c83ff7ca6df7edb69a21e2aa34491e447fe362baf05bf42093bdf00e75407e1d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" },
-                            { "categoryId": "caveat", "conceptId": "NF" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET//NOFORN",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "cb988e81f86cda15018aee9f69e8724db9ef48d5224265aada3dfe48ec6825b2": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d5366608f94e20c2e35fb5550975ad699dfa58703311e1bdea99d9a2966c239a": {
-            "body": {
-                "contextId": "sbx-8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "e8b982095615153b173f8ee00d760c382f543caa00369eec441486f12522364c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "caveat", "conceptId": "NF" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Level is required.",
-                            "ruleId": "level-required"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "NOFORN",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "U",
-                                    "description": "Unclassified",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "UNCLASSIFIED",
-                                    "name": "Unclassified",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "UNCLASSIFIED" }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "S",
-                                    "description": "Secret",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "SECRET",
-                                    "name": "Secret",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "SECRET" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "e8db2544a96b28b01d2412116644ba716bb7db4a59f8797d6d8bf4c0fc2a6db3": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "facet-composer",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "facet-composer",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" },
-                            { "categoryId": "caveat", "conceptId": "NF" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET//NOFORN",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "eba674683612924ba0f6dc9296753a1c98abcc3fe740340f5a3fdafe9fc3acea": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "eca8d7920a90268f30beea278b8d7fc4abdc06581eca42a3baf64cff09071391": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "caveat"],
-                    "categorySeparators": { "caveat": "/", "level": "/" },
-                    "categoryViews": {
-                        "caveat": "default",
-                        "level": "default"
-                    },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "caveat": "//" },
-                    "surface": "marking"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "efe1aac18952596e020ab854ce458a8faf6cf69001342d79dc3be32b417c2ce3": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "f84321c8a1c20d7d89bb17a64514262fd6137a0f812fa7fc7768ce1ed9c0f8b5": {
+        "d77ae0522d213b0ae8280167d89c4c500a6553529f2c909f06ec64103da3a1a8": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1539,27 +1433,133 @@
                         {
                             "id": "e2",
                             "kind": "unmatched-token",
-                            "message": "\"nof\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                            "message": "\"nop\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
                         }
                     ],
                     "inputWasValid": false,
                     "notices": [],
+                    "proposedFixes": [],
                     "recognition": {
+                        "corrections": [],
                         "status": "unrecognized",
                         "unmatched": [
-                            { "span": { "end": 3, "start": 0 }, "text": "nof" }
+                            { "span": { "end": 3, "start": 0 }, "text": "nop" }
                         ]
                     },
-                    "rendered": "nof",
+                    "rendered": "nop",
+                    "renders": {},
                     "valid": false,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "8d722ed4bbe5492777b78bc6b87e1b72222fb42323ad2038d63260436e63d2e9",
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "dba2d517a2610921cf2f2348b6e2a93c9a0bbb989e5d382bfff38b6ff92be170": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "caveat",
+                    "label": "Caveat",
+                    "position": 2,
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e1a03e27cd812556fde989b018bc7788b269eb888fb8a7738b026fd0570da102": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "facet-composer",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "facet-composer",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "concepts": ["NP"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SEALED//NOPOST",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f906f8deba2a6fff36bf7c12eb80467c86a5db66850727b20bd367a5767ca65f": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultWholeOutputFormat": "default",
+                "description": "Facet Composer test fixture.",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "facet-composer",
+                "name": "Facet Composer",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "03e6ff319eebd1636b3ef66ffa7cba729b4e04e017ac7b030f0d7a03dfa89f65",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         }
     }

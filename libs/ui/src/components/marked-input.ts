@@ -327,6 +327,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
                 root: this.container,
                 shouldShowTooltip: () => this.shouldShowTooltip(),
                 words: this.changeWords(),
+                undoLastEdit: this.correctionUndo,
             },
             () =>
                 this.markedFavoritesHost({
@@ -1041,6 +1042,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         if (this.picker) this.finishClose();
         this.updateMarkEnd();
         const marking = this.wrapRendered(fix.rendered);
+        this.rememberCorrection();
         this._editorAssertions = {
             marking: marking.trimEnd(),
             assertions: this.fixedAssertions(fix),
@@ -1324,7 +1326,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         // printable keys with the same `collapsed && s < markEnd` check (see
         // its comment) because the async auto-open, mouseup RAF or
         // selectionchange, has not had a chance to fire yet, so raw text would
-        // land straight inside "(S//NF)" and the engine silently drops the
+        // land straight inside "(S//NP)" and the engine silently drops the
         // mangled tokens. Paste has no keydown equivalent to hook (Cmd+V isn't
         // a length-1 printable key), so without this guard a paste would bypass
         // the protection typed keys have. Route into the picker instead: same

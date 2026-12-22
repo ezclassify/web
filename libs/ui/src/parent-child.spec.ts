@@ -14,9 +14,9 @@ vi.mock('./forms/dom', () => ({
  * Build a mock engine with a simplified profile that has:
  *
  * - A single-select "level" category with concepts L1, L2, L3 (low to high)
- * - A "rel_to_countries" category with country concepts (COUNTRY-A, COUNTRY-B,
+ * - A "use_by_countries" category with country concepts (COUNTRY-A, COUNTRY-B,
  *   COUNTRY-C)
- * - A header concept HDR-REL that has headerForCategory: 'rel_to_countries'
+ * - A header concept HDR-USE that has headerForCategory: 'use_by_countries'
  * - A "display_only_countries" category with the same country concepts
  * - A header concept HDR-DISP that has headerForCategory:
  *   'display_only_countries'
@@ -48,20 +48,20 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             parents: [],
         },
         {
-            id: 'HDR-REL',
-            name: 'Rel To',
-            views: { default: 'REL TO' },
+            id: 'HDR-USE',
+            name: 'Use By',
+            views: { default: 'USE BY' },
             aliases: [],
             categories: ['dissemination'],
             parents: [],
-            headerForCategory: 'rel_to_countries',
+            headerForCategory: 'use_by_countries',
         },
         {
             id: 'COUNTRY-A',
             name: 'Country A',
             views: { default: 'AAA' },
             aliases: [],
-            categories: ['rel_to_countries'],
+            categories: ['use_by_countries'],
             parents: [],
         },
         {
@@ -69,7 +69,7 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             name: 'Country B',
             views: { default: 'BBB' },
             aliases: [],
-            categories: ['rel_to_countries'],
+            categories: ['use_by_countries'],
             parents: [],
         },
         {
@@ -77,7 +77,7 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             name: 'Country C',
             views: { default: 'CCC' },
             aliases: [],
-            categories: ['rel_to_countries'],
+            categories: ['use_by_countries'],
             parents: [],
         },
         {
@@ -115,8 +115,8 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             rollupOperator: 'union',
         },
         {
-            id: 'rel_to_countries',
-            label: 'Rel To Countries',
+            id: 'use_by_countries',
+            label: 'Use By Countries',
             required: false,
             single: false,
             rollupOperator: 'intersect',
@@ -139,7 +139,7 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
                 categoryOrder: [
                     'level',
                     'dissemination',
-                    'rel_to_countries',
+                    'use_by_countries',
                     'display_only_countries',
                 ],
                 separator: ' ',
@@ -181,7 +181,7 @@ function createMockEngine(overrides: Record<string, unknown> = {}) {
             for (const fid of [
                 'level',
                 'dissemination',
-                'rel_to_countries',
+                'use_by_countries',
                 'display_only_countries',
             ]) {
                 const vals = byCategory.get(fid);
@@ -348,9 +348,7 @@ function createMockCtx(overrides: Partial<FormsContext> = {}): FormsContext {
     return ctx;
 }
 
-// The coverage reports below have the shape the engine returns for these ISM
-// markings (runtime 01668834, ezclassify-capco@20161231.0.0), so each direction's
-// wording is checked against what a real check produces.
+// Exercise both directions of coverage using synthetic banner and portion reports.
 const bannerScheme = {
     vocabulary: {
         whole: { singular: 'banner' },
@@ -362,14 +360,14 @@ function assertion(conceptId: string, categoryId: string): Assertion {
     return { conceptId, categoryId, confidence: 'certain', source: 'parse' };
 }
 
-/** A `SECRET//REL TO USA, CAN, GBR` whole over a `(S//REL TO USA, GBR)` part. */
+/** A `SEALED//USE BY RED, GEM, SKY` whole over a `(S//USE BY RED, SKY)` part. */
 const OVER_RELEASE = {
     covered: false,
     missing: [],
     missingLabels: [],
-    excess: [assertion('CAN', 'rel_to')],
-    excessLabels: ['CAN'],
-    rendered: 'SECRET//REL TO USA, GBR',
+    excess: [assertion('GEM', 'use_by')],
+    excessLabels: ['GEM'],
+    rendered: 'SEALED//USE BY RED, SKY',
 };
 
 /** A forms context whose engine answers every coverage check with `report`. */
@@ -599,7 +597,7 @@ describe('parent-child integration via updateRollup', () => {
         ctx.fields.push(parentField);
 
         const childField = document.createElement('input');
-        childField.id = 'child-sec';
+        childField.id = 'child-sea';
         childField.value = 'L2';
         ctx.fields.push(childField);
         ctx.partOfMap.set(childField, 'parent-doc');
@@ -654,12 +652,12 @@ describe('parent-child integration via updateRollup', () => {
 
         const parentField = document.createElement('input');
         parentField.id = 'banner-parent';
-        parentField.value = 'L2,HDR-REL,COUNTRY-A,COUNTRY-B';
+        parentField.value = 'L2,HDR-USE,COUNTRY-A,COUNTRY-B';
         ctx.fields.push(parentField);
 
         const childField = document.createElement('input');
         childField.id = 'section-child';
-        childField.value = 'L1,HDR-REL';
+        childField.value = 'L1,HDR-USE';
         ctx.fields.push(childField);
         ctx.partOfMap.set(childField, 'banner-parent');
 
@@ -685,7 +683,7 @@ describe('parent-child integration via updateRollup', () => {
         // to force the slow path, which triggers context-aware validation.
         (ctx.engine.aggregate as ReturnType<typeof vi.fn>).mockReturnValue({
             assertions: [],
-            rendered: 'L2,HDR-REL,COUNTRY-A,COUNTRY-B,COUNTRY-C',
+            rendered: 'L2,HDR-USE,COUNTRY-A,COUNTRY-B,COUNTRY-C',
             valid: true,
         });
 
@@ -696,7 +694,7 @@ describe('parent-child integration via updateRollup', () => {
             setAssertions: vi.fn(),
             setValue: vi.fn(),
             destroy: vi.fn(),
-            getRendered: vi.fn(() => 'L2,HDR-REL,COUNTRY-A,COUNTRY-B'),
+            getRendered: vi.fn(() => 'L2,HDR-USE,COUNTRY-A,COUNTRY-B'),
         });
         ctx.mounted.set(childField, {
             init: vi.fn(),
@@ -704,7 +702,7 @@ describe('parent-child integration via updateRollup', () => {
             setAssertions: vi.fn(),
             setValue: vi.fn(),
             destroy: vi.fn(),
-            getRendered: vi.fn(() => 'L1,HDR-REL'),
+            getRendered: vi.fn(() => 'L1,HDR-USE'),
         });
 
         document.body.appendChild(parentField);
@@ -714,12 +712,12 @@ describe('parent-child integration via updateRollup', () => {
 
         // The process call for the child should include context with the whole marking
         const childCall = processContextCalls.find(
-            (c) => c.input === 'L1,HDR-REL',
+            (c) => c.input === 'L1,HDR-USE',
         );
         expect(childCall).toBeDefined();
         expect(childCall!.context).toEqual({
             role: 'part',
-            document: { whole: { marking: 'L2,HDR-REL,COUNTRY-A,COUNTRY-B' } },
+            document: { whole: { marking: 'L2,HDR-USE,COUNTRY-A,COUNTRY-B' } },
         });
 
         document.body.removeChild(parentField);
@@ -967,12 +965,12 @@ describe('parent-child integration via updateRollup', () => {
 
         const banner = document.createElement('input');
         banner.id = 'banner';
-        banner.value = 'SECRET//REL TO USA, CAN, GBR';
+        banner.value = 'SEALED//USE BY RED, GEM, SKY';
         ctx.fields.push(banner);
 
         const part = document.createElement('input');
         part.id = 'portion';
-        part.value = 'S//REL TO USA, GBR';
+        part.value = 'S//USE BY RED, SKY';
         ctx.fields.push(part);
         ctx.partOfMap.set(part, 'banner');
 
@@ -989,7 +987,7 @@ describe('parent-child integration via updateRollup', () => {
         await updateRollup(ctx);
 
         expect(noticeAfter(banner)?.textContent).toBe(
-            'Banner marking carries CAN beyond what the portions allow',
+            'Banner marking carries GEM beyond what the portions allow',
         );
         expect(banner.hasAttribute('data-ezclassify-error')).toBe(true);
 
@@ -1005,37 +1003,37 @@ describe('parent-child integration via updateRollup', () => {
             .querySelector<HTMLButtonElement>('.ez-coverage-action__trigger')!
             .click();
         expect(correction!.textContent).toContain(
-            'The declared banner does not cover the portions. It carries CAN beyond what the portions allow.',
+            'The declared banner does not cover the portions. It carries GEM beyond what the portions allow.',
         );
         document.body.replaceChildren();
     });
 
     it('names both what the banner is missing and what it carries in excess', async () => {
-        // `SECRET//REL TO USA, CAN, GBR` over `(S//NF)`: the part needs
-        // NOFORN the whole lacks, and the whole releases to countries the
+        // `SEALED//USE BY RED, GEM, SKY` over `(S//NP)`: the part needs
+        // NOPOST the whole lacks, and the whole releases to countries the
         // part does not allow.
         const ctx = ctxReporting({
             covered: false,
-            missing: [assertion('NF', 'dissem')],
-            missingLabels: ['NOFORN'],
+            missing: [assertion('NP', 'dissem')],
+            missingLabels: ['NOPOST'],
             excess: [
-                assertion('REL-TO', 'dissem'),
-                assertion('USA', 'rel_to'),
-                assertion('CAN', 'rel_to'),
-                assertion('GBR', 'rel_to'),
+                assertion('USE-BY', 'dissem'),
+                assertion('RED', 'use_by'),
+                assertion('GEM', 'use_by'),
+                assertion('SKY', 'use_by'),
             ],
-            excessLabels: ['REL TO', 'USA', 'CAN', 'GBR'],
-            rendered: 'SECRET//NOFORN',
+            excessLabels: ['USE BY', 'RED', 'GEM', 'SKY'],
+            rendered: 'SEALED//NOPOST',
         });
 
         const banner = document.createElement('input');
         banner.id = 'banner';
-        banner.value = 'SECRET//REL TO USA, CAN, GBR';
+        banner.value = 'SEALED//USE BY RED, GEM, SKY';
         ctx.fields.push(banner);
 
         const part = document.createElement('input');
         part.id = 'portion';
-        part.value = 'S//NF';
+        part.value = 'S//NP';
         ctx.fields.push(part);
         ctx.partOfMap.set(part, 'banner');
 
@@ -1043,8 +1041,8 @@ describe('parent-child integration via updateRollup', () => {
         await updateRollup(ctx);
 
         expect(noticeAfter(banner)?.textContent).toBe(
-            'Banner marking does not cover portion content: missing NOFORN, ' +
-                'and carries REL TO, USA, CAN, GBR beyond what the portions allow',
+            'Banner marking does not cover portion content: missing NOPOST, ' +
+                'and carries USE BY, RED, GEM, SKY beyond what the portions allow',
         );
 
         const correction = document.querySelector<HTMLElement>(
@@ -1054,7 +1052,7 @@ describe('parent-child integration via updateRollup', () => {
             .querySelector<HTMLButtonElement>('.ez-coverage-action__trigger')!
             .click();
         expect(correction!.textContent).toContain(
-            'It is missing NOFORN and carries REL TO, USA, CAN, GBR beyond what the portions allow.',
+            'It is missing NOPOST and carries USE BY, RED, GEM, SKY beyond what the portions allow.',
         );
         document.body.replaceChildren();
     });

@@ -186,7 +186,7 @@ describe.each(['marking', 'tags', 'marked-input', 'marked-textarea'] as const)(
             const page = await mountBound(kind);
             const store = forms!.store;
 
-            await enter(page, 'secret');
+            await enter(page, 'sealed');
 
             expect(store.get('doc').assertions).toEqual([]);
             expect(page.host.hasAttribute('data-ezclassify-unverified')).toBe(
@@ -216,11 +216,11 @@ describe.each(['marking', 'tags', 'marked-input', 'marked-textarea'] as const)(
 
         it('requires a fresh aggregate publish even if a scalar field writes the same facts', async () => {
             const page = await mountBound(kind);
-            await enter(page, 'secret');
+            await enter(page, 'sealed');
             expect(page.events).toEqual([true]);
 
             page.store.refuse = false;
-            await forms!.store.publishRendered('doc', 'SECRET');
+            await forms!.store.publishRendered('doc', 'SEALED');
             await wait(400);
             if (kind === 'marked-textarea') {
                 expect(
@@ -254,7 +254,7 @@ it('clears the unverified flag when the field receives a delayed correction', as
                 (state) => {
                     if (
                         source?.token === root.querySelector('#f') &&
-                        state.rendered === 'NOFORN'
+                        state.rendered === 'NOPOST'
                     ) {
                         deliver = () => listener(state);
                     } else listener(state);
@@ -264,22 +264,22 @@ it('clears the unverified flag when the field receives a delayed correction', as
         },
     );
     const page = await mountBound('marking');
-    await enter(page, 'secret');
+    await enter(page, 'sealed');
     page.store.refuse = false;
     await forms!.store.publishAssertions('doc', [
         {
             categoryId: 'caveat',
-            conceptId: 'NF',
+            conceptId: 'NP',
             source: 'user',
             confidence: 'certain',
         },
     ]);
-    expect(page.input().value).toBe('SECRET');
+    expect(page.input().value).toBe('SEALED');
     expect(page.events).toEqual([true]);
     expect(notSharedNotice()).toBe(NOT_SHARED);
 
     deliver!();
-    await vi.waitFor(() => expect(page.input().value).toBe('NOFORN'));
+    await vi.waitFor(() => expect(page.input().value).toBe('NOPOST'));
     expect(page.host.hasAttribute('data-ezclassify-unverified')).toBe(false);
     expect(page.events).toEqual([true, false]);
     expect(notSharedNotice()).toBeNull();
@@ -292,18 +292,18 @@ describe('a MarkedTextArea part whose publish failed', () => {
         vi.mocked(forms!.store.publishAggregate!).mockResolvedValueOnce(
             undefined,
         );
-        await enter(page, 'secret');
+        await enter(page, 'sealed');
         expect(page.host.hasAttribute('data-ezclassify-unverified')).toBe(true);
         expect(page.host.checkValidity()).toBe(false);
         await page.open();
         await page.commit();
         expect(page.host.checkValidity()).toBe(true);
-        expect(forms!.store.get('doc').rendered).toBe('SECRET');
+        expect(forms!.store.get('doc').rendered).toBe('SEALED');
     });
 
     it('leaves nothing unshared once it is deleted from the text', async () => {
         const page = await mountBound('marked-textarea');
-        await enter(page, 'secret');
+        await enter(page, 'sealed');
         expect(page.events).toEqual([true]);
         expect(page.reports()).toEqual(
             expect.arrayContaining([
@@ -335,7 +335,7 @@ describe('a MarkingField publish that a newer publish to its marking superseded'
         const holds = (args: unknown[], concept: string) =>
             JSON.stringify(args).includes(`"conceptId":"${concept}"`);
         context.scheme.process = ((...args: Parameters<typeof read>) =>
-            JSON.stringify(args).includes('UNCLASSIFIED') || holds(args, 'U')
+            JSON.stringify(args).includes('UNRESTRICTED') || holds(args, 'U')
                 ? Promise.reject(new Error('runtime unreachable'))
                 : holds(args, 'S')
                   ? new Promise((resolve) => setTimeout(resolve, 80)).then(() =>
@@ -356,17 +356,17 @@ describe('a MarkingField publish that a newer publish to its marking superseded'
             '.marking-field-host',
         )!;
         editor.focus();
-        typeText(editor, 'secret');
+        typeText(editor, 'sealed');
         await wait(120);
         press(editor, 'Enter');
         await vi.waitFor(() => expect(sent).toHaveBeenCalled(), {
             timeout: 2000,
         });
-        await store.publishRendered('doc', 'UNCLASSIFIED').catch(() => {});
+        await store.publishRendered('doc', 'UNRESTRICTED').catch(() => {});
         await wait(400);
 
         expect(store.get('doc').assertions).toEqual([]);
-        expect(editor.value).toBe('SECRET');
+        expect(editor.value).toBe('SEALED');
         expect(host.hasAttribute('data-ezclassify-unverified')).toBe(true);
     });
 });
@@ -379,7 +379,7 @@ describe('a MarkingField publish that resolved without the store holding its val
         const context = await createUnverifiableContext({ down: false });
         const read = context.scheme.process.bind(context.scheme);
         context.scheme.process = ((...args: Parameters<typeof read>) =>
-            JSON.stringify(args).includes('UNCLASSIFIED')
+            JSON.stringify(args).includes('UNRESTRICTED')
                 ? Promise.reject(new Error('runtime unreachable'))
                 : read(...args)) as typeof read;
         const ready = new Promise((resolve) =>
@@ -401,16 +401,16 @@ describe('a MarkingField publish that resolved without the store holding its val
             '.marking-field-host',
         )!;
         editor.focus();
-        typeText(editor, 'secret');
+        typeText(editor, 'sealed');
         await wait(120);
         press(editor, 'Enter');
         await vi.waitFor(() => expect(sent).toHaveBeenCalled(), {
             timeout: 2000,
         });
-        await store.publishRendered('doc', 'UNCLASSIFIED').catch(() => {});
+        await store.publishRendered('doc', 'UNRESTRICTED').catch(() => {});
         await wait(500);
 
-        expect(editor.value).toBe('SECRET');
+        expect(editor.value).toBe('SEALED');
         expect(host.hasAttribute('data-ezclassify-unverified')).toBe(true);
     });
 });
@@ -419,7 +419,7 @@ describe('a MarkingField that failed a check and could not share its value', () 
     it('stays unverified while either holds: a check that lands does not clear a stale store', async () => {
         const page = await mountBound('marking');
         const store = forms!.store;
-        await enter(page, 'secret');
+        await enter(page, 'sealed');
         expect(page.events).toEqual([true]);
         const held = page.input().value;
 
@@ -460,7 +460,7 @@ describe('a MarkingField that failed a check and could not share its value', () 
         };
         page.runtime.down = true;
         await page.open();
-        typeText(page.input(), 'secret');
+        typeText(page.input(), 'sealed');
         await wait(150);
         expect(page.events).toEqual([true]);
 
@@ -470,7 +470,7 @@ describe('a MarkingField that failed a check and could not share its value', () 
         expect(page.events).toEqual([true]);
 
         page.runtime.down = false;
-        typeText(page.input(), 'secret ');
+        typeText(page.input(), 'sealed ');
         await wait(150);
         expect(page.host.hasAttribute('data-ezclassify-unverified')).toBe(
             false,
@@ -519,12 +519,12 @@ describe.each(['select', 'selector', 'checklist'] as const)(
                     )!.click();
                 } else {
                     root.querySelector<HTMLElement>(
-                        '.category-checklist-checkbox[data-concept-id="NF"]',
+                        '.category-checklist-checkbox[data-concept-id="NP"]',
                     )!.click();
                 }
                 await wait(250);
             };
-            const concept = kind === 'checklist' ? 'NF' : 'S';
+            const concept = kind === 'checklist' ? 'NP' : 'S';
             const unverified = () =>
                 host.hasAttribute('data-ezclassify-unverified');
 
@@ -641,7 +641,7 @@ describe('a field torn down while its value is not shared', () => {
             '.marking-field-host',
         )!;
         editor.focus();
-        typeText(editor, 'secret');
+        typeText(editor, 'sealed');
         await wait(120);
         press(editor, 'Enter');
         await wait(400);
@@ -655,7 +655,7 @@ describe('a field torn down while its value is not shared', () => {
         host.remove();
         await wait(300);
         store.refuse = false;
-        await forms.store.publishRendered('doc', 'SECRET');
+        await forms.store.publishRendered('doc', 'SEALED');
         await wait(100);
 
         expect(recheck).not.toHaveBeenCalled();

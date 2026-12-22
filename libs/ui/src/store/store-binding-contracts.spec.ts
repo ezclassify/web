@@ -130,7 +130,7 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
             },
             {
                 categoryId: 'caveat',
-                conceptId: 'NF',
+                conceptId: 'NP',
                 confidence: 'certain',
                 source: 'user',
             },
@@ -158,7 +158,7 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
         const allSuggestions: ConceptSuggestion[] = [
             suggestion('level', 'U'),
             suggestion('level', 'S'),
-            suggestion('caveat', 'NF'),
+            suggestion('caveat', 'NP'),
         ];
         const engine = passThroughEngine({
             suggest: vi.fn().mockResolvedValue({ suggestions: allSuggestions }),
@@ -274,7 +274,7 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
                 [
                     {
                         ...plain,
-                        requires: [{ conceptId: 'NF', display: 'NOFORN' }],
+                        requires: [{ conceptId: 'NP', display: 'NOPOST' }],
                     },
                 ],
                 [],
@@ -335,7 +335,7 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
         ];
         const suggestionSetB: ConceptSuggestion[] = [
             suggestion('level', 'U'),
-            suggestion('level', 'TS'),
+            suggestion('level', 'HS'),
         ];
         const engine: EzClassifyStoreEngine = {
             process: () => processResult('x'),
@@ -346,7 +346,7 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
             listCategories: () => [],
             suggest: () => {
                 suggestCount++;
-                // Both sets have length 2; set B swaps 'S' for 'TS' → same length, different element.
+                // Both sets have length 2; set B swaps 'S' for 'HS' → same length, different element.
                 return {
                     suggestions:
                         suggestCount === 1 ? suggestionSetA : suggestionSetB,
@@ -360,13 +360,13 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
 
         await store.publishRendered('doc', 'x');
         await flush(10);
-        // Second commit: same length but TS != S → !prevKeys.has(TS) → return false → listener fires
+        // Second commit: same length but HS != S → !prevKeys.has(HS) → return false → listener fires
         await store.publishRendered('doc', 'x');
         await flush(10);
 
         expect(facetStates.length).toBeGreaterThanOrEqual(2);
         const last = facetStates[facetStates.length - 1];
-        expect(last.allowableOptions?.some((s) => s.conceptId === 'TS')).toBe(
+        expect(last.allowableOptions?.some((s) => s.conceptId === 'HS')).toBe(
             true,
         );
 
@@ -381,8 +381,8 @@ describe('subscribeFacet: category scoping (facet category is a hard scope)', ()
 describe('rendered-string round-trips', () => {
     it('publishRendered preserves the input string in store.get().rendered', async () => {
         const store = new VanillaEzClassifyStore(passThroughEngine());
-        await store.publishRendered('m1', 'level:S//caveat:NF');
-        expect(store.get('m1').rendered).toBe('level:S//caveat:NF');
+        await store.publishRendered('m1', 'level:S//caveat:NP');
+        expect(store.get('m1').rendered).toBe('level:S//caveat:NP');
         store.destroy();
     });
 

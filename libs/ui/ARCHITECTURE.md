@@ -455,7 +455,7 @@ while processing appears in `appliedFixes` with its `kind`, optional authored
   button reads the fix's message without its closing period; two fixes with
   the same `rendered` appear once.
 - An error about a category another control writes carries a link to it,
-  such as "Go to Classified By", under the field and in the Marking Tools. The
+  such as "Go to Reviewed By", under the field and in the Marking Tools. The
   link leads, in order: to the step of the component showing the error when it
   writes the category (a guided flow moves to its own step); nowhere when a
   simple field showing the error writes it; else to the control the author can

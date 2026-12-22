@@ -204,30 +204,30 @@ describe('readAdditiveDraft', () => {
         const process = vi.fn<Process>(async (_text, request) =>
             result(
                 [...(request?.chosen ?? []), a('U', 'level')],
-                'NF/U//zz',
+                'NP/U//zz',
                 'partial',
                 [{ start: 2, end: 4, text: 'zz' }],
             ),
         );
-        const write = vi.fn(async () => ({ rendered: 'NF/U' }));
+        const write = vi.fn(async () => ({ rendered: 'NP/U' }));
         const reading = await readAdditiveDraft(
             { process, validate, write },
             'U zz',
-            [a('S', 'level'), a('NF', 'caveat')],
+            [a('S', 'level'), a('NP', 'caveat')],
             replacing,
             'default',
         );
         // The typed level replaces the base's; the caveat goes beside the text.
         expect(process).toHaveBeenCalledTimes(1);
         expect(process).toHaveBeenCalledWith('U zz', {
-            chosen: [a('NF', 'caveat')],
+            chosen: [a('NP', 'caveat')],
         });
-        expect(reading.assertions.map((x) => x.conceptId)).toEqual(['NF', 'U']);
+        expect(reading.assertions.map((x) => x.conceptId)).toEqual(['NP', 'U']);
         expect(reading.complete).toBe(false);
         expect(reading.unmatched[0].text).toBe('zz');
         expect(write).toHaveBeenCalledExactlyOnceWith(reading.assertions);
-        expect(reading.rendered).toBe('NF/U//zz');
-        expect(reading.renderedFacts).toBe('NF/U');
+        expect(reading.rendered).toBe('NP/U//zz');
+        expect(reading.renderedFacts).toBe('NP/U');
     });
 
     it('does not render the facts again for text alone or assertions alone', async () => {
@@ -265,10 +265,10 @@ describe('readAdditiveDraft', () => {
     it('reports the combined marking as the engine judged it, offering exactly the fixes it proved', async () => {
         const proven = {
             resolves: ['one-level'],
-            message: 'Keep SECRET.',
-            rendered: 'NF/S',
+            message: 'Keep SEALED.',
+            rendered: 'NP/S',
             keeps: [
-                { conceptId: 'NF', categoryId: 'caveat' },
+                { conceptId: 'NP', categoryId: 'caveat' },
                 { conceptId: 'S', categoryId: 'level' },
             ],
             adds: [],
@@ -280,7 +280,7 @@ describe('readAdditiveDraft', () => {
         const process = vi.fn<Process>(
             async () =>
                 ({
-                    ...result([a('NF', 'caveat'), a('S', 'level')], 'NF/S'),
+                    ...result([a('NP', 'caveat'), a('S', 'level')], 'NP/S'),
                     valid: false,
                     errors: [
                         {
@@ -296,7 +296,7 @@ describe('readAdditiveDraft', () => {
         const reading = await readAdditiveDraft(
             { process, validate },
             'U//S',
-            [a('C', 'level'), a('NF', 'caveat')],
+            [a('C', 'level'), a('NP', 'caveat')],
             replacing,
             'default',
         );

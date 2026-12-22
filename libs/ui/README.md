@@ -182,20 +182,26 @@ MarkingField shows its contextual errors and fixes. The store's `valid` and
 coverage of its parts. `aggregate="document"` shows only the parts. A bare
 `data-ezclassify-aggregate` shows the page: every whole on it.
 
-### Try the capco-demo Context
+### Compare the document marking with its parts
 
-This one uses the `capco-demo` Context on the free developer runtime (the start command is in the section above). Against that runtime the engine reads `SECRET//NOFORN` as a valid marking, and rolls the part marks `S//NF`, `C` and `U` up to the overall marking `SECRET//NOFORN`, which is what the aggregate banner shows.
+Use the same Cedar Valley Context on the developer runtime. The parts are
+`CONFIDENTIAL`, `INTERNAL` and `PUBLIC`. The aggregate banner shows
+`CONFIDENTIAL`, matching the author's document marking. Change the first
+part to `PUBLIC` to see the aggregate change to `INTERNAL`.
 
 ```html
 <form data-ezclassify-whole="document">
     <input
         id="document"
         name="document"
-        value="SECRET//NOFORN"
+        value="CONFIDENTIAL"
         data-ezclassify-controller="marking" />
-    <input name="part1" value="S//NF" data-ezclassify-controller="marking" />
-    <input name="part2" value="C" data-ezclassify-controller="marking" />
-    <input name="part3" value="U" data-ezclassify-controller="marking" />
+    <input
+        name="part1"
+        value="CONFIDENTIAL"
+        data-ezclassify-controller="marking" />
+    <input name="part2" value="INTERNAL" data-ezclassify-controller="marking" />
+    <input name="part3" value="PUBLIC" data-ezclassify-controller="marking" />
     <div
         data-ezclassify-controller="banner"
         data-ezclassify-source="document"></div>
@@ -208,7 +214,7 @@ This one uses the `capco-demo` Context on the free developer runtime (the start 
 ```ts
 const client = await connectContext({
     baseUrl: 'http://localhost:3000',
-    contextId: 'capco-demo',
+    contextId: 'cedar-valley',
     contextVersion: '1.0.0',
 });
 new EzClassifyUI(client);
@@ -822,7 +828,7 @@ appear once. Each fix clears the errors it names in `resolves`. Other errors
 can remain. Activating a fix submits its marking to the engine for judgment.
 
 An error about something another control writes links there, such as "Go to
-Classified By": a guided flow moves to that step, and a form of fields focuses
+Reviewed By": a guided flow moves to that step, and a form of fields focuses
 the field that writes it. An error the control showing it can answer itself
 has no link.
 

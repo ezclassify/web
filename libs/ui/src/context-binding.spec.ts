@@ -116,12 +116,12 @@ describe('ContextSet initialization', () => {
 
         const several = ContextSet.from({
             contexts: {
-                capco: contextHolding(CROSSWALK_SCHEMES),
-                cui: contextHolding(CROSSWALK_SCHEMES),
+                atlas: contextHolding(CROSSWALK_SCHEMES),
+                bay: contextHolding(CROSSWALK_SCHEMES),
             },
         });
         expect(several.single).toBe(false);
-        expect(several.keys).toEqual(['capco', 'cui']);
+        expect(several.keys).toEqual(['atlas', 'bay']);
     });
 
     it('refuses a scheme view, an empty map, a blank key, and a non-Context value', () => {
@@ -136,8 +136,8 @@ describe('ContextSet initialization', () => {
             }),
         ).toThrow(/cannot be named in markup/);
         expect(() =>
-            ContextSet.from({ contexts: { capco: scheme as never } }),
-        ).toThrow(/contexts.capco is not a Context/);
+            ContextSet.from({ contexts: { atlas: scheme as never } }),
+        ).toThrow(/contexts.atlas is not a Context/);
     });
 });
 
@@ -158,7 +158,7 @@ describe('ContextSet.resolve', () => {
     it('refuses data-ezclassify-context on a single-Context instance', () => {
         const set = ContextSet.from(contextHolding(CROSSWALK_SCHEMES));
         const { root, field } = tree({
-            section: { 'data-ezclassify-context': 'capco' },
+            section: { 'data-ezclassify-context': 'atlas' },
         });
 
         const err = resolutionError(() => set.resolve(field, root));
@@ -168,26 +168,26 @@ describe('ContextSet.resolve', () => {
     });
 
     it('resolves the nearest ancestor key among several Contexts', () => {
-        const capco = contextHolding(CROSSWALK_SCHEMES);
-        const cui = contextHolding(CROSSWALK_SCHEMES);
-        const set = ContextSet.from({ contexts: { capco, cui } });
+        const atlas = contextHolding(CROSSWALK_SCHEMES);
+        const bay = contextHolding(CROSSWALK_SCHEMES);
+        const set = ContextSet.from({ contexts: { atlas, bay } });
         const { root, field } = tree({
-            root: { 'data-ezclassify-context': 'capco' },
-            section: { 'data-ezclassify-context': 'cui' },
+            root: { 'data-ezclassify-context': 'atlas' },
+            section: { 'data-ezclassify-context': 'bay' },
         });
 
         const resolved = set.resolve(field, root);
 
-        expect(resolved.context).toBe(cui);
-        expect(resolved.bucket).toBe(bucketKey('cui', ''));
-        expect(set.resolve(root, root).context).toBe(capco);
+        expect(resolved.context).toBe(bay);
+        expect(resolved.bucket).toBe(bucketKey('bay', ''));
+        expect(set.resolve(root, root).context).toBe(atlas);
     });
 
     it('takes no implicit default among several Contexts', () => {
         const set = ContextSet.from({
             contexts: {
-                capco: contextHolding(CROSSWALK_SCHEMES),
-                cui: contextHolding(CROSSWALK_SCHEMES),
+                atlas: contextHolding(CROSSWALK_SCHEMES),
+                bay: contextHolding(CROSSWALK_SCHEMES),
             },
         });
         const { root, field } = tree({});
@@ -195,34 +195,34 @@ describe('ContextSet.resolve', () => {
         const err = resolutionError(() => set.resolve(field, root));
 
         expect(err.code).toBe('context-unresolved');
-        expect(err.message).toContain("'capco', 'cui'");
+        expect(err.message).toContain("'atlas', 'bay'");
     });
 
     it('mounts a bucket list with no Context in markup, and honors one that is named', () => {
-        const capco = contextHolding(CROSSWALK_SCHEMES);
-        const cui = contextHolding(CROSSWALK_SCHEMES);
-        const set = ContextSet.from({ contexts: { capco, cui } });
+        const atlas = contextHolding(CROSSWALK_SCHEMES);
+        const bay = contextHolding(CROSSWALK_SCHEMES);
+        const set = ContextSet.from({ contexts: { atlas, bay } });
         const bare = tree({});
-        const named = tree({ section: { 'data-ezclassify-context': 'cui' } });
+        const named = tree({ section: { 'data-ezclassify-context': 'bay' } });
 
         expect(set.resolveBucketList(bare.field, bare.root).context).toBe(
-            capco,
+            atlas,
         );
         expect(set.resolveBucketList(named.field, named.root).context).toBe(
-            cui,
+            bay,
         );
     });
 
     it('refuses a key the instance does not hold', () => {
         const set = ContextSet.from({
-            contexts: { capco: contextHolding(CROSSWALK_SCHEMES) },
+            contexts: { atlas: contextHolding(CROSSWALK_SCHEMES) },
         });
         const { root, field } = tree({
-            section: { 'data-ezclassify-context': 'cui' },
+            section: { 'data-ezclassify-context': 'bay' },
         });
 
         expect(resolutionError(() => set.resolve(field, root)).message).toMatch(
-            /names no Context this EzClassifyUI holds \('capco'\)/,
+            /names no Context this EzClassifyUI holds \('atlas'\)/,
         );
     });
 
@@ -230,7 +230,7 @@ describe('ContextSet.resolve', () => {
         const set = ContextSet.from(contextHolding(CROSSWALK_SCHEMES));
         const { root, field } = tree({});
         const outer = document.createElement('div');
-        outer.setAttribute('data-ezclassify-context', 'capco');
+        outer.setAttribute('data-ezclassify-context', 'atlas');
         outer.setAttribute('data-ezclassify-scheme', 'tier');
         document.body.appendChild(outer);
         outer.appendChild(root);
@@ -554,10 +554,10 @@ describe('ContextSet.bucketsNamed', () => {
     it('names each Context primary and other schemes, filtered by key and selector', () => {
         const set = ContextSet.from({
             contexts: {
-                capco: contextHolding(CROSSWALK_SCHEMES),
-                cui: contextHolding([
+                atlas: contextHolding(CROSSWALK_SCHEMES),
+                bay: contextHolding([
                     {
-                        selector: 'cui',
+                        selector: 'bay',
                         id: 'scheme-c',
                         version: '1.0.0',
                         roles: ['primary'],
@@ -568,15 +568,15 @@ describe('ContextSet.bucketsNamed', () => {
         set.load();
 
         expect(set.bucketsNamed(null, null)).toEqual([
-            bucketKey('capco', ''),
-            bucketKey('capco', 'tier'),
-            bucketKey('cui', ''),
+            bucketKey('atlas', ''),
+            bucketKey('atlas', 'tier'),
+            bucketKey('bay', ''),
         ]);
-        expect(set.bucketsNamed('capco', 'base')).toEqual([
-            bucketKey('capco', ''),
+        expect(set.bucketsNamed('atlas', 'base')).toEqual([
+            bucketKey('atlas', ''),
         ]);
         expect(set.bucketsNamed(null, 'tier')).toEqual([
-            bucketKey('capco', 'tier'),
+            bucketKey('atlas', 'tier'),
         ]);
         expect(set.bucketsNamed('other', null)).toEqual([]);
     });
@@ -599,15 +599,15 @@ describe('contextStoreBuckets', () => {
     });
 
     it('reads a second scheme under a Context key, with no default bucket', () => {
-        const capco = contextHolding(CROSSWALK_SCHEMES);
+        const atlas = contextHolding(CROSSWALK_SCHEMES);
         const buckets = contextStoreBuckets(
-            { contexts: { capco } },
+            { contexts: { atlas } },
             { format: 'host-format' },
         );
 
         expect(buckets.defaultBucket).toBeUndefined();
-        const second = buckets.resolve(bucketKey('capco', 'tier'));
-        expect(second.engine).toBe(capco.schemes.get('tier'));
+        const second = buckets.resolve(bucketKey('atlas', 'tier'));
+        expect(second.engine).toBe(atlas.schemes.get('tier'));
         expect(second.format).toBe('host-format');
     });
 
@@ -630,7 +630,7 @@ describe('contextStoreBuckets', () => {
             resolutionError(() => buckets.resolve(bucketKey('', 'other'))).code,
         ).toBe('scheme-unresolved');
         expect(
-            resolutionError(() => buckets.resolve(bucketKey('capco', ''))).code,
+            resolutionError(() => buckets.resolve(bucketKey('atlas', ''))).code,
         ).toBe('context-unresolved');
     });
 });

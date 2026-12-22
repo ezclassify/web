@@ -159,7 +159,7 @@ describe('BaseEzClassifyStore', () => {
         } as Assertion;
         const renders = {
             whole: {
-                rendered: 'DECLASSIFY ON 2030-12-31',
+                rendered: 'REVIEW ON 2030-12-31',
                 assessment: {
                     emitted: [],
                     omitted: [],
@@ -1243,14 +1243,14 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
     it('commits both default-scope and authority-scope assertions', async () => {
         const store = new TestStore(scopedEngine());
         await store.publishAssertions('doc', [
-            { categoryId: 'banner', conceptId: 'SECRET' } as Assertion,
+            { categoryId: 'banner', conceptId: 'SEALED' } as Assertion,
             {
                 categoryId: 'classified_by',
                 conceptId: 'JANE_DOE',
             } as Assertion,
         ]);
         expect(asKeys(store.get('doc').assertions)).toEqual([
-            'banner:SECRET',
+            'banner:SEALED',
             'classified_by:JANE_DOE',
         ]);
     });
@@ -1258,13 +1258,13 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
     it('leaves the rendered banner string unchanged by authority assertions', async () => {
         const store = new TestStore(scopedEngine());
         await store.publishAssertions('doc', [
-            { categoryId: 'banner', conceptId: 'SECRET' } as Assertion,
+            { categoryId: 'banner', conceptId: 'SEALED' } as Assertion,
         ]);
         const bannerOnly = store.get('doc').rendered;
 
         const store2 = new TestStore(scopedEngine());
         await store2.publishAssertions('doc', [
-            { categoryId: 'banner', conceptId: 'SECRET' } as Assertion,
+            { categoryId: 'banner', conceptId: 'SEALED' } as Assertion,
             {
                 categoryId: 'authority_type',
                 conceptId: 'ORIGINAL',
@@ -1273,7 +1273,7 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
         // The banner render must be byte-identical: the output format omits
         // other scopes even though the engine receives all the facts.
         expect(store2.get('doc').rendered).toBe(bannerOnly);
-        expect(store2.get('doc').rendered).toBe('banner:SECRET');
+        expect(store2.get('doc').rendered).toBe('banner:SEALED');
     });
 
     it('commits an authority-only publish without dropping it (renders "")', async () => {
@@ -1294,7 +1294,7 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
         const store = new TestStore(scopedEngine());
         store.setPartOf('doc', 'whole');
         await store.publishAssertions('doc', [
-            { categoryId: 'banner', conceptId: 'SECRET' } as Assertion,
+            { categoryId: 'banner', conceptId: 'SEALED' } as Assertion,
             {
                 categoryId: 'classified_by',
                 conceptId: 'JANE_DOE',
@@ -1306,7 +1306,7 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
         await store.publishAssertions('doc', [...current]);
         await flushMicrotasks();
         expect(asKeys(store.get('doc').assertions)).toEqual([
-            'banner:SECRET',
+            'banner:SEALED',
             'classified_by:JANE_DOE',
         ]);
         // The scoped assertion also survives into the whole-rollup contributors.
@@ -1357,17 +1357,17 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
         // definition; the scoped authority assertions must survive unchanged.
         const store = new TestStore(scopedEngine());
         await store.publishAssertions('doc', [
-            { categoryId: 'banner', conceptId: 'SECRET' } as Assertion,
+            { categoryId: 'banner', conceptId: 'SEALED' } as Assertion,
             {
                 categoryId: 'classified_by',
                 conceptId: 'JANE_DOE',
                 value: 'J. Doe, OCA',
             } as Assertion,
         ]);
-        await store.publishRendered('doc', 'banner:TOP_SECRET');
+        await store.publishRendered('doc', 'banner:MAX_SEALED');
         const committed = store.get('doc').assertions;
         expect(asKeys(committed)).toEqual([
-            'banner:TOP_SECRET',
+            'banner:MAX_SEALED',
             'classified_by:JANE_DOE',
         ]);
         // The scoped capture value survives too.
@@ -1375,13 +1375,13 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
             committed.find((a) => a.categoryId === 'classified_by')?.value,
         ).toBe('J. Doe, OCA');
         // The banner reflects the new default-scope string.
-        expect(store.get('doc').rendered).toBe('banner:TOP_SECRET');
+        expect(store.get('doc').rendered).toBe('banner:MAX_SEALED');
     });
 
     it('clears alternate-scope assertions when publishRendered gets an empty string (B7)', async () => {
         const store = new TestStore(scopedEngine());
         await store.publishAssertions('doc', [
-            { categoryId: 'banner', conceptId: 'SECRET' } as Assertion,
+            { categoryId: 'banner', conceptId: 'SEALED' } as Assertion,
             {
                 categoryId: 'classified_by',
                 conceptId: 'JANE_DOE',
@@ -1399,11 +1399,11 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
         // parked as a scoped assertion.
         const store = new TestStore(scopedEngine());
         await store.publishAssertions('doc', [
-            { categoryId: 'banner', conceptId: 'SECRET' } as Assertion,
+            { categoryId: 'banner', conceptId: 'SEALED' } as Assertion,
             { categoryId: 'mystery', conceptId: 'X' } as Assertion,
         ]);
         expect(asKeys(store.get('doc').assertions)).toEqual([
-            'banner:SECRET',
+            'banner:SEALED',
             'mystery:X',
         ]);
     });

@@ -41,8 +41,7 @@ runEzClassifyStoreNoPartsConformance(
 
 // Integration-flavored coverage for the two aggregate axes. The
 // store-conformance suite above pins the per-API behavior; these tests
-// pin the *scenarios* the gov-marking demo's section-1 rollup +
-// page-classification banners depend on.
+// cover document rollups and page banners working together.
 describe('VanillaEzClassifyStore: page aggregate vs whole-rollup', () => {
     /**
      * Drain enough microtasks for the chained recompute promises (the whole
@@ -57,14 +56,14 @@ describe('VanillaEzClassifyStore: page aggregate vs whole-rollup', () => {
         store.setPartOf('p1', 'doc');
         store.setPartOf('p2', 'doc');
         await store.publishRendered('doc', 'level:public');
-        await store.publishRendered('p1', 'level:secret');
+        await store.publishRendered('p1', 'level:sealed');
         await store.publishRendered('p2', 'origin:army');
         await store.publishRendered('side', 'tag:standalone');
         await flush();
         const agg = levelState(store);
         for (const expected of [
             'level:public',
-            'level:secret',
+            'level:sealed',
             'origin:army',
             'tag:standalone',
         ]) {
@@ -78,13 +77,13 @@ describe('VanillaEzClassifyStore: page aggregate vs whole-rollup', () => {
         store.setPartOf('p2', 'doc');
         store.setPartOf('other-part', 'other-doc');
         await store.publishRendered('doc', 'level:public');
-        await store.publishRendered('p1', 'level:secret');
+        await store.publishRendered('p1', 'level:sealed');
         await store.publishRendered('p2', 'origin:army');
         await store.publishRendered('other-part', 'level:other');
         await store.publishRendered('side', 'tag:standalone');
         await flush();
         const rollup = store.getWholeRollup('doc');
-        expect(rollup.rendered).toContain('level:secret');
+        expect(rollup.rendered).toContain('level:sealed');
         expect(rollup.rendered).toContain('origin:army');
         expect(rollup.rendered).not.toContain('level:public');
         expect(rollup.rendered).not.toContain('level:other');
@@ -100,15 +99,15 @@ describe('VanillaEzClassifyStore: page aggregate vs whole-rollup', () => {
         store.subscribeWholeRollup('doc', docRollupCb);
         aggCb.mockClear();
         docRollupCb.mockClear();
-        await store.publishRendered('p1', 'level:secret');
+        await store.publishRendered('p1', 'level:sealed');
         await flush();
         expect(aggCb).toHaveBeenCalled();
         expect(docRollupCb).toHaveBeenCalled();
         const aggLast = aggCb.mock.calls[aggCb.mock.calls.length - 1]?.[0];
         const rollupLast =
             docRollupCb.mock.calls[docRollupCb.mock.calls.length - 1]?.[0];
-        expect(aggLast.rendered).toContain('level:secret');
-        expect(rollupLast.rendered).toContain('level:secret');
+        expect(aggLast.rendered).toContain('level:sealed');
+        expect(rollupLast.rendered).toContain('level:sealed');
     });
 
     it('editing the whole fires page-aggregate but NOT its own whole-rollup', async () => {
@@ -251,11 +250,11 @@ describe('VanillaEzClassifyStore: aggregateAssertions skips string round-trip', 
 
     it('page aggregate uses aggregateAssertions when contributors carry assertions', async () => {
         const store = new VanillaEzClassifyStore(assertionOnlyEngine());
-        await store.publishRendered('a', 'level:secret');
+        await store.publishRendered('a', 'level:sealed');
         await store.publishRendered('b', 'origin:army');
         await flush();
         const agg = levelState(store);
-        expect(agg.rendered).toContain('level:secret');
+        expect(agg.rendered).toContain('level:sealed');
         expect(agg.rendered).toContain('origin:army');
     });
 
@@ -263,11 +262,11 @@ describe('VanillaEzClassifyStore: aggregateAssertions skips string round-trip', 
         const store = new VanillaEzClassifyStore(assertionOnlyEngine());
         store.setPartOf('p1', 'doc');
         store.setPartOf('p2', 'doc');
-        await store.publishRendered('p1', 'level:secret');
+        await store.publishRendered('p1', 'level:sealed');
         await store.publishRendered('p2', 'origin:army');
         await flush();
         const rollup = store.getWholeRollup('doc');
-        expect(rollup.rendered).toContain('level:secret');
+        expect(rollup.rendered).toContain('level:sealed');
         expect(rollup.rendered).toContain('origin:army');
     });
 });
@@ -553,7 +552,7 @@ describe('VanillaEzClassifyStore: plain-cell subclass seam', () => {
         const store = new VanillaEzClassifyStore(passThrough());
         store.destroy();
         await expect(
-            store.publishRendered('doc', 'level:secret'),
+            store.publishRendered('doc', 'level:sealed'),
         ).rejects.toThrow(
             '[ezclassify] EzClassifyStore: store has been destroyed',
         );
@@ -561,10 +560,10 @@ describe('VanillaEzClassifyStore: plain-cell subclass seam', () => {
 
     it('reads committed state back synchronously through the plain-field cell', async () => {
         const store = new VanillaEzClassifyStore(passThrough());
-        await store.publishRendered('doc', 'level:secret');
+        await store.publishRendered('doc', 'level:sealed');
         // No flush: the cell is a plain field, so the state written by the commit
         // must be visible the moment publishRendered resolves.
-        expect(store.get('doc').rendered).toBe('level:secret');
+        expect(store.get('doc').rendered).toBe('level:sealed');
         expect(store.get('doc').valid).toBe(true);
         store.destroy();
     });

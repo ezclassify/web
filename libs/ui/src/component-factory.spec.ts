@@ -83,7 +83,7 @@ describe('parseComponentOptions', () => {
         // is now an unrecognized one and stays raw rather than becoming an
         // option nothing reads.
         const raw =
-            '[{"when":{"all":["TOP_SECRET","SI"]},"color":{"background":"#ffd400","text":"#000"}}]';
+            '[{"when":{"all":["MAX_SEALED","SX"]},"color":{"background":"#ffd400","text":"#000"}}]';
         const opts = parseComponentOptions(el, { 'color-rules': raw });
         expect(opts.colorRules).toBeUndefined();
         expect(opts['color-rules']).toBe(raw);

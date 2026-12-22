@@ -78,7 +78,7 @@ describe('injectEzClassifyUnverified in a real field', () => {
         };
         expect(fixture.componentInstance.mine()).toBe(false);
         controls.down = true;
-        type('sec');
+        type('sea');
         await vi.waitFor(() =>
             expect(fixture.componentInstance.mine()).toBe(true),
         );
@@ -90,7 +90,7 @@ describe('injectEzClassifyUnverified in a real field', () => {
 
         expect(fixture.componentInstance.other()).toBe(false);
         controls.down = false;
-        type('secret zzz');
+        type('sealed zzz');
         await vi.waitFor(() =>
             expect(fixture.componentInstance.mine()).toBe(false),
         );

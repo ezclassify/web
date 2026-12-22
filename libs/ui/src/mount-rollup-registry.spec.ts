@@ -59,22 +59,22 @@ describe('mount-rollup-registry', () => {
     });
 
     it('carries one scheme under two Contexts as two buckets', () => {
-        const capco = bucketKey('capco', 'tier');
-        const cui = bucketKey('cui', 'tier');
+        const atlas = bucketKey('atlas', 'tier');
+        const bay = bucketKey('bay', 'tier');
         addChild(
             'parent',
             'child',
             makeChild('child', [
-                [capco, 'HIGH'],
-                [cui, 'LOW'],
+                [atlas, 'HIGH'],
+                [bay, 'LOW'],
             ]),
         );
 
         const [child] = childrenOf('parent');
         const wholes = child.childWholes();
         expect(wholes.size).toBe(2);
-        expect(wholes.get(capco)?.rendered).toBe('HIGH');
-        expect(wholes.get(cui)?.rendered).toBe('LOW');
+        expect(wholes.get(atlas)?.rendered).toBe('HIGH');
+        expect(wholes.get(bay)?.rendered).toBe('LOW');
     });
 
     it('keeps the collection a child is a member of in its parent', () => {

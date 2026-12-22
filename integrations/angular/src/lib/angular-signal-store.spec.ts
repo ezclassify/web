@@ -67,8 +67,8 @@ describe('AngularSignalStore: Angular-specific surface', () => {
         const store = new AngularSignalStore(passThrough());
         const sig = store.signalFor('doc');
         expect(sig()).toBe(EMPTY_EZCLASSIFY_STATE);
-        await store.publishRendered('doc', 'tier:secret');
-        expect(sig().rendered).toBe('tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
+        expect(sig().rendered).toBe('tier:sealed');
     });
 });
 

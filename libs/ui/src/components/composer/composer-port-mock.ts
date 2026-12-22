@@ -24,10 +24,10 @@ export interface Concept {
 }
 
 export const CONCEPTS: Concept[] = [
-    { id: 'U', category: 'level', label: 'UNCLASSIFIED' },
-    { id: 'S', category: 'level', label: 'SECRET' },
-    { id: 'NF', category: 'caveat', label: 'NOFORN' },
-    { id: 'OC', category: 'caveat', label: 'ORCON' },
+    { id: 'U', category: 'level', label: 'UNRESTRICTED' },
+    { id: 'S', category: 'level', label: 'SEALED' },
+    { id: 'NP', category: 'caveat', label: 'NOPOST' },
+    { id: 'OB', category: 'caveat', label: 'ORBIT' },
     { id: 'OH', category: 'caveat', label: 'ON HOLD' },
 ];
 const CATEGORY_ORDER = ['level', 'caveat'];

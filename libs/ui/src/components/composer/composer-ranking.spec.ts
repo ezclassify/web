@@ -32,11 +32,11 @@ function s(
 
 describe('matchTier', () => {
     it('orders exact, prefix, word start and substring', () => {
-        expect(matchTier('secret', 'SECRET')).toBe('exact');
-        expect(matchTier('sec', 'SECRET')).toBe('prefix');
+        expect(matchTier('sealed', 'SEALED')).toBe('exact');
+        expect(matchTier('sea', 'SEALED')).toBe('prefix');
         expect(matchTier('info', 'STUDENT INFORMATION')).toBe('word');
-        expect(matchTier('cre', 'SECRET')).toBe('substring');
-        expect(matchTier('xyz', 'SECRET')).toBeNull();
+        expect(matchTier('ale', 'SEALED')).toBe('substring');
+        expect(matchTier('xyz', 'SEALED')).toBeNull();
     });
 
     it('ignores case and repeated spaces', () => {
@@ -49,7 +49,7 @@ describe('matchTier', () => {
 describe('rankSuggestions', () => {
     const all = [
         s('RESTRICTED', 'RESTRICTED'),
-        s('SECRET', 'SECRET'),
+        s('SEALED', 'SEALED'),
         s('SECURITY', 'SECURITY INFORMATION'),
         s('STUDENT', 'STUDENT INFORMATION'),
         s('INTERNAL', 'INTERNAL'),
@@ -62,7 +62,7 @@ describe('rankSuggestions', () => {
     it('puts prefix matches above word-start matches, shorter first', () => {
         const r = rankSuggestions('se', all);
         expect(r.primary.map((x) => x.suggestion.conceptId)).toEqual([
-            'SECRET',
+            'SEALED',
             'SECURITY',
         ]);
     });

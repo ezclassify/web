@@ -600,7 +600,7 @@ text value, its ordinary labeled companion input appears directly below it.
 <div data-ezclassify-mount="select">
     <select class="select-dropdown">
         <option value="">Select…</option>
-        <option value="U">Unclassified</option>
+        <option value="U">Unrestricted</option>
         <option value="C">Confidential</option>
         …
     </select>

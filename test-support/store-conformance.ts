@@ -449,7 +449,7 @@ export function runEzClassifyStoreNoPartsConformance(
             store.setPartOf('p1', 'doc');
             await store.publishRendered('doc', 'tier:public');
             await expect(
-                store.publishRendered('p1', 'tier:secret'),
+                store.publishRendered('p1', 'tier:sealed'),
             ).rejects.toMatchObject({ code: 'INVALID_INPUT' });
             await flush();
             expect(processContexts.some(readsAsPart)).toBe(true);
@@ -462,10 +462,10 @@ export function runEzClassifyStoreNoPartsConformance(
             const store = factory(engine);
             store.setPartOf('p1', 'doc');
             await store.publishRendered('doc', 'tier:public');
-            await store.publishRendered('p1', 'tier:secret');
+            await store.publishRendered('p1', 'tier:sealed');
             await flush();
             expect(store.getWholeRollup('doc').rendered).toContain(
-                'tier:secret',
+                'tier:sealed',
             );
             expect(rollupContexts.some(readsAsPart)).toBe(true);
         });
@@ -505,22 +505,22 @@ export function runEzClassifyStoreConformance(
 
         it('publishRendered writes both rendered and assertions', async () => {
             const store = factory();
-            await store.publishRendered('doc', 'tier:secret');
+            await store.publishRendered('doc', 'tier:sealed');
             const state = store.get('doc');
-            expect(state.rendered).toBe('tier:secret');
+            expect(state.rendered).toBe('tier:sealed');
             expect(state.assertions).toEqual([
-                { categoryId: 'tier', conceptId: 'secret' },
+                { categoryId: 'tier', conceptId: 'sealed' },
             ]);
         });
 
         it('publishAssertions writes both assertions and rendered', async () => {
             const store = factory();
             await store.publishAssertions('doc', [
-                { categoryId: 'tier', conceptId: 'top-secret' } as Assertion,
+                { categoryId: 'tier', conceptId: 'top-sealed' } as Assertion,
             ]);
             const state = store.get('doc');
-            expect(state.rendered).toBe('tier:top-secret');
-            expect(state.assertions[0]?.conceptId).toBe('top-secret');
+            expect(state.rendered).toBe('tier:top-sealed');
+            expect(state.assertions[0]?.conceptId).toBe('top-sealed');
         });
 
         it('subscribe fires synchronously on commit, never before', async () => {
@@ -528,9 +528,9 @@ export function runEzClassifyStoreConformance(
             const cb = vi.fn();
             store.subscribe('doc', cb);
             expect(cb).not.toHaveBeenCalled();
-            await store.publishRendered('doc', 'tier:secret');
+            await store.publishRendered('doc', 'tier:sealed');
             expect(cb).toHaveBeenCalledTimes(1);
-            expect(cb.mock.calls[0]?.[0].rendered).toBe('tier:secret');
+            expect(cb.mock.calls[0]?.[0].rendered).toBe('tier:sealed');
         });
 
         it('subscribe does not fire on the source view when PublishSource.token matches', async () => {
@@ -540,7 +540,7 @@ export function runEzClassifyStoreConformance(
             const other = vi.fn();
             store.subscribe('doc', echo, { token });
             store.subscribe('doc', other);
-            await store.publishRendered('doc', 'tier:secret', { token });
+            await store.publishRendered('doc', 'tier:sealed', { token });
             expect(echo).not.toHaveBeenCalled();
             expect(other).toHaveBeenCalledTimes(1);
         });
@@ -551,7 +551,7 @@ export function runEzClassifyStoreConformance(
             store.subscribe('doc', cb);
             store.destroy();
             await expect(
-                store.publishRendered('doc', 'tier:secret'),
+                store.publishRendered('doc', 'tier:sealed'),
             ).rejects.toThrow(/destroyed/);
             expect(cb).not.toHaveBeenCalled();
         });
@@ -560,7 +560,7 @@ export function runEzClassifyStoreConformance(
             const store = factory();
             const aggCb = vi.fn();
             store.subscribeAggregate(aggCb);
-            await store.publishRendered('a', 'tier:secret');
+            await store.publishRendered('a', 'tier:sealed');
             await store.publishRendered('b', 'origin:army');
             // recomputeAggregate is fire-and-forget after commit; drain a few
             // microtasks so the engine.process call inside it has settled.
@@ -569,7 +569,7 @@ export function runEzClassifyStoreConformance(
             // A store over one engine holds a single bucket.
             const buckets = [...store.getAggregate().byBucket.values()];
             expect(buckets).toHaveLength(1);
-            expect(buckets[0]?.rendered).toContain('tier:secret');
+            expect(buckets[0]?.rendered).toContain('tier:sealed');
             expect(buckets[0]?.rendered).toContain('origin:army');
             expect(aggCb).toHaveBeenCalled();
         });
@@ -580,14 +580,14 @@ export function runEzClassifyStoreConformance(
                 store.setPartOf('p1', 'doc');
                 store.setPartOf('p2', 'doc');
                 await store.publishRendered('doc', 'tier:public');
-                await store.publishRendered('p1', 'tier:secret');
+                await store.publishRendered('p1', 'tier:sealed');
                 await store.publishRendered('p2', 'origin:army');
                 await store.publishRendered('standalone', 'tier:unrelated');
                 await Promise.resolve();
                 await Promise.resolve();
                 const rollup = store.getWholeRollup('doc');
                 // Whole rollup pulls in the two parts and nothing else.
-                expect(rollup.rendered).toContain('tier:secret');
+                expect(rollup.rendered).toContain('tier:sealed');
                 expect(rollup.rendered).toContain('origin:army');
                 expect(rollup.rendered).not.toContain('tier:public');
                 expect(rollup.rendered).not.toContain('tier:unrelated');
@@ -600,7 +600,7 @@ export function runEzClassifyStoreConformance(
                 store.subscribeAggregate(aggCb);
                 store.subscribeWholeRollup('doc', wholeCb);
                 store.setPartOf('p1', 'doc');
-                await store.publishRendered('p1', 'tier:secret');
+                await store.publishRendered('p1', 'tier:sealed');
                 await Promise.resolve();
                 await Promise.resolve();
                 expect(aggCb).toHaveBeenCalled();
@@ -608,7 +608,7 @@ export function runEzClassifyStoreConformance(
                 const lastWholeState = wholeCb.mock.calls[
                     wholeCb.mock.calls.length - 1
                 ]?.[0] as ConformanceState;
-                expect(lastWholeState.rendered).toContain('tier:secret');
+                expect(lastWholeState.rendered).toContain('tier:sealed');
             });
 
             it('committing the whole itself does NOT fire its whole-rollup listener', async () => {
@@ -625,17 +625,17 @@ export function runEzClassifyStoreConformance(
             it('setPartOf(id, null) drops the part from the rollup on the next commit', async () => {
                 const store = factory();
                 store.setPartOf('p1', 'doc');
-                await store.publishRendered('p1', 'tier:secret');
+                await store.publishRendered('p1', 'tier:sealed');
                 await Promise.resolve();
                 await Promise.resolve();
                 expect(store.getWholeRollup('doc').rendered).toContain(
-                    'tier:secret',
+                    'tier:sealed',
                 );
                 store.setPartOf('p1', null);
                 await Promise.resolve();
                 await Promise.resolve();
                 expect(store.getWholeRollup('doc').rendered).not.toContain(
-                    'tier:secret',
+                    'tier:sealed',
                 );
             });
         });
@@ -696,14 +696,14 @@ export function runEzClassifyStoreBudgetConformance(
             store.setPartOf('p2', 'whole-a');
             store.setPartOf('p3', 'whole-b');
             store.setPartOf('p4', 'whole-b');
-            await store.publishRendered('p1', 'tier:secret');
+            await store.publishRendered('p1', 'tier:sealed');
             await store.publishRendered('p2', 'origin:army');
             await store.publishRendered('p3', 'tier:public');
             await store.publishRendered('p4', 'origin:navy');
             await flush();
             aggregateSpy.mockClear();
             // Edit one part of whole-a; whole-b's rollup must not recompute.
-            await store.publishRendered('p1', 'tier:top-secret');
+            await store.publishRendered('p1', 'tier:top-sealed');
             await flush();
             // 1 for whole-a rollup + 1 for page aggregate.
             expect(aggregateSpy).toHaveBeenCalledTimes(2);
@@ -713,7 +713,7 @@ export function runEzClassifyStoreBudgetConformance(
             const { engine, aggregateSpy } = makeSpyEngine();
             const store = factory(engine);
             store.setPartOf('p1', 'whole-a');
-            await store.publishRendered('p1', 'tier:secret');
+            await store.publishRendered('p1', 'tier:sealed');
             await flush();
             aggregateSpy.mockClear();
             // whole-a has no part-of edge: it IS the whole.
@@ -727,11 +727,11 @@ export function runEzClassifyStoreBudgetConformance(
             const { engine, aggregateSpy } = makeSpyEngine();
             const store = factory(engine);
             store.setPartOf('p1', 'whole-a');
-            await store.publishRendered('p1', 'tier:secret');
+            await store.publishRendered('p1', 'tier:sealed');
             await flush();
             aggregateSpy.mockClear();
             // standalone has no part-of edge and is not referenced as a whole by anything.
-            await store.publishRendered('standalone', 'tier:top-secret');
+            await store.publishRendered('standalone', 'tier:top-sealed');
             await flush();
             expect(aggregateSpy).toHaveBeenCalledTimes(1);
         });
@@ -741,14 +741,14 @@ export function runEzClassifyStoreBudgetConformance(
             const store = factory(engine);
             store.setPartOf('p1', 'whole-a');
             store.setPartOf('p2', 'whole-b');
-            await store.publishRendered('p1', 'tier:secret');
+            await store.publishRendered('p1', 'tier:sealed');
             await store.publishRendered('p2', 'tier:public');
             await flush();
             const wholeBListener = vi.fn();
             store.subscribeWholeRollup('whole-b', wholeBListener);
             wholeBListener.mockClear();
             // Edit a part of whole-a; whole-b's listener must stay silent.
-            await store.publishRendered('p1', 'tier:top-secret');
+            await store.publishRendered('p1', 'tier:top-sealed');
             await flush();
             expect(wholeBListener).not.toHaveBeenCalled();
         });
@@ -806,7 +806,7 @@ export function runEzClassifyStoreFacetConformance(
             const unsub = store.subscribeFacet('doc', 'tier', (s) =>
                 states.push(s),
             );
-            await store.publishRendered('doc', 'tier:secret');
+            await store.publishRendered('doc', 'tier:sealed');
             await flush();
             expect(states.length).toBeGreaterThan(0);
             unsub();
@@ -821,7 +821,7 @@ export function runEzClassifyStoreFacetConformance(
             const ctrlStates: ConformanceFacetState[] = [];
             store.subscribeFacet('doc', 'tier', (s) => tierStates.push(s));
             store.subscribeFacet('doc', 'ctrl', (s) => ctrlStates.push(s));
-            await store.publishRendered('doc', 'tier:secret ctrl:alpha');
+            await store.publishRendered('doc', 'tier:sealed ctrl:alpha');
             await flush();
             const tierLast = tierStates[tierStates.length - 1];
             const ctrlLast = ctrlStates[ctrlStates.length - 1];
@@ -845,7 +845,7 @@ export function runEzClassifyStoreFacetConformance(
             // The store computes a facet once its first listener subscribes.
             await flush();
             cb.mockClear();
-            await store.publishRendered('doc2', 'tier:secret');
+            await store.publishRendered('doc2', 'tier:sealed');
             await flush();
             expect(cb).not.toHaveBeenCalled();
         });
@@ -855,9 +855,9 @@ export function runEzClassifyStoreFacetConformance(
             // input.value. Verify the round-trip: what goes in via
             // publishRendered comes back out unchanged in get().rendered.
             const store = factory();
-            await store.publishRendered('doc', 'tier:secret ctrl:alpha');
+            await store.publishRendered('doc', 'tier:sealed ctrl:alpha');
             const state = store.get('doc');
-            expect(state.rendered).toBe('tier:secret ctrl:alpha');
+            expect(state.rendered).toBe('tier:sealed ctrl:alpha');
         });
 
         it('subscribeFacet returns a working unsubscribe handle', async () => {
@@ -866,11 +866,11 @@ export function runEzClassifyStoreFacetConformance(
             const unsub = store.subscribeFacet('doc', 'tier', (s) =>
                 states.push(s),
             );
-            await store.publishRendered('doc', 'tier:secret');
+            await store.publishRendered('doc', 'tier:sealed');
             await flush();
             const countBeforeUnsub = states.length;
             unsub();
-            await store.publishRendered('doc', 'tier:top-secret');
+            await store.publishRendered('doc', 'tier:top-sealed');
             await flush();
             expect(states.length).toBe(countBeforeUnsub);
         });
@@ -880,10 +880,10 @@ export function runEzClassifyStoreFacetConformance(
             const tierStates: ConformanceFacetState[] = [];
             store.subscribeFacet('doc', 'tier', (s) => tierStates.push(s));
             // First commit has both categories.
-            await store.publishRendered('doc', 'tier:secret ctrl:alpha');
+            await store.publishRendered('doc', 'tier:sealed ctrl:alpha');
             await flush();
             // Second commit changes the ctrl category only (tier stays).
-            await store.publishRendered('doc', 'tier:secret ctrl:bravo');
+            await store.publishRendered('doc', 'tier:sealed ctrl:bravo');
             await flush();
             for (const s of tierStates) {
                 for (const a of s.selectedAssertions) {
@@ -933,7 +933,7 @@ export function runEzClassifyStoreSeedConformance(
         ? `${options.suiteName}: seeds and edits`
         : 'EzClassifyStore: seeds and edits';
 
-    const served = 'tier:secret ctrl:alpha';
+    const served = 'tier:sealed ctrl:alpha';
 
     function lateEngine(): ConformanceEngine {
         const base = createPassThroughEngine();
@@ -970,27 +970,27 @@ export function runEzClassifyStoreSeedConformance(
     describe(label, () => {
         it('lands an edit made before the seed on the served value', async () => {
             const store = factory(lateEngine());
-            await pick(store, 'tier', 'top-secret');
+            await pick(store, 'tier', 'top-sealed');
             await store.seedRendered('doc', served);
 
-            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-secret']);
+            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-sealed']);
         });
 
         it('lands an edit still on the wire when the seed arrives', async () => {
             const store = factory(lateEngine());
-            const edit = pick(store, 'tier', 'top-secret');
+            const edit = pick(store, 'tier', 'top-sealed');
             await Promise.all([edit, store.seedRendered('doc', served)]);
 
-            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-secret']);
+            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-sealed']);
         });
 
         it('lands an edit published during the seed on top of it', async () => {
             const store = factory(lateEngine());
             const seed = store.seedRendered('doc', served);
-            const edit = pick(store, 'tier', 'top-secret');
+            const edit = pick(store, 'tier', 'top-sealed');
             await Promise.all([seed, edit]);
 
-            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-secret']);
+            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-sealed']);
         });
 
         it('commits the served value when nothing was edited', async () => {
@@ -1002,19 +1002,19 @@ export function runEzClassifyStoreSeedConformance(
 
         it('keeps the edits under a later seed', async () => {
             const store = factory(lateEngine());
-            await store.seedRendered('doc', 'tier:secret');
-            await pick(store, 'tier', 'top-secret');
+            await store.seedRendered('doc', 'tier:sealed');
+            await pick(store, 'tier', 'top-sealed');
 
             await store.seedRendered('doc', served);
 
-            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-secret']);
+            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-sealed']);
         });
 
         it('takes two seeds in a row, the second as the baseline, and keeps an edit made between them', async () => {
             const store = factory(lateEngine());
             const errors = vi.spyOn(console, 'error');
             try {
-                const first = store.seedRendered('doc', 'tier:secret');
+                const first = store.seedRendered('doc', 'tier:sealed');
                 const edit = pick(store, 'ctrl', 'alpha');
                 const second = store.seedRendered('doc', 'tier:confidential');
                 await Promise.all([first, edit, second]);
@@ -1033,7 +1033,7 @@ export function runEzClassifyStoreSeedConformance(
             const store = factory(lateEngine());
             await store.seedRendered('doc', served);
             const read = store.get('doc').assertions;
-            const edit = pick(store, 'tier', 'top-secret');
+            const edit = pick(store, 'tier', 'top-sealed');
             // The caller still shows the served tier and picks it again before
             // the first pick has answered.
             const back = store.publishAssertions('doc', read, undefined, {
@@ -1041,31 +1041,31 @@ export function runEzClassifyStoreSeedConformance(
             });
             await Promise.all([edit, back]);
 
-            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:secret']);
+            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:sealed']);
         });
 
         it('seeds from assertions the same way', async () => {
             const store = factory(lateEngine());
-            const edit = pick(store, 'tier', 'top-secret');
+            const edit = pick(store, 'tier', 'top-sealed');
             const seed = store.seedAssertions('doc', [
-                { categoryId: 'tier', conceptId: 'secret' } as Assertion,
+                { categoryId: 'tier', conceptId: 'sealed' } as Assertion,
                 { categoryId: 'ctrl', conceptId: 'alpha' } as Assertion,
             ]);
             await Promise.all([edit, seed]);
 
-            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-secret']);
+            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:top-sealed']);
         });
 
         it('starts over after a release', async () => {
             const store = factory(lateEngine());
-            await store.seedRendered('doc', 'tier:secret');
+            await store.seedRendered('doc', 'tier:sealed');
             await pick(store, 'ctrl', 'bravo');
             store.releaseSeed('doc');
             expect(store.get('doc').rendered).toBe('');
 
             await store.seedRendered('doc', served);
 
-            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:secret']);
+            expect(facts(store)).toEqual(['ctrl:alpha', 'tier:sealed']);
         });
 
         it('clears a marking released while its seed is on the wire', async () => {

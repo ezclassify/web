@@ -2209,7 +2209,10 @@ export class ComposerView {
                     );
                 }
                 el.title = this.opts.describeConcept
-                    ? (row.suggestion.description ?? '')
+                    ? this.controller.displayLabel(
+                          row.suggestion,
+                          row.suggestion.description ?? '',
+                      )
                     : '';
                 this.fillConceptRow(el, row, active, s);
                 break;
@@ -2219,7 +2222,9 @@ export class ComposerView {
                 const main = this.span(
                     'ez-composer__primary',
                     t('composer.useCorrection')
-                        .replace('{label}', row.suggestion.label)
+                        .replace('{label}', () =>
+                            this.controller.displayLabel(row.suggestion),
+                        )
                         .replace('{text}', row.fragment.text.trim()),
                 );
                 el.append(this.checkSlot(false), main);
@@ -2283,20 +2288,29 @@ export class ComposerView {
         }
         const line = document.createElement('span');
         line.className = 'ez-composer__line';
-        const short = this.span('ez-composer__short', sug.label);
+        const short = this.span(
+            'ez-composer__short',
+            this.controller.displayLabel(sug),
+        );
         line.appendChild(short);
         const long =
             sug.name && sug.name.toLowerCase() !== sug.label.toLowerCase()
                 ? sug.name
                 : '';
-        if (long) line.appendChild(this.span('ez-composer__long', long));
-        if (row.ranked?.matchedSpelling) {
+        if (long)
+            line.appendChild(
+                this.span(
+                    'ez-composer__long',
+                    this.controller.displayLabel(sug, long),
+                ),
+            );
+        const matched = row.ranked?.matchedSpelling;
+        if (matched) {
             line.appendChild(
                 this.span(
                     'ez-composer__matched',
-                    t('composer.matched').replace(
-                        '{text}',
-                        row.ranked.matchedSpelling,
+                    t('composer.matched').replace('{text}', () =>
+                        this.controller.displayLabel(sug, matched),
                     ),
                 ),
             );
@@ -2471,7 +2485,10 @@ export class ComposerView {
             el.className = 'ez-composer__row ez-composer__row--gated';
             el.append(
                 this.checkSlot(false),
-                this.span('ez-composer__short', row.suggestion.label),
+                this.span(
+                    'ez-composer__short',
+                    this.controller.displayLabel(row.suggestion),
+                ),
             );
             this.gated.appendChild(el);
         }

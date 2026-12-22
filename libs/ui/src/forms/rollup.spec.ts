@@ -218,30 +218,30 @@ describe('rollup outputs', () => {
         out.addEventListener('change', () => changes.push(out.value));
         const ctx = createMockCtx(
             {},
-            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SECRET')]])]]),
+            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SEALED')]])]]),
         );
 
         await updateRollup(ctx);
         await updateRollup(ctx);
 
-        expect(out.value).toBe('SECRET');
-        expect(changes).toEqual(['SECRET']);
+        expect(out.value).toBe('SEALED');
+        expect(changes).toEqual(['SEALED']);
     });
 
     it('lowers a sink when the rollup it shows goes down, never reading its own value back', async () => {
         const out = sink();
         const levels: Levels = new Map([
-            [null, new Map([[SOLE_BUCKET, aggregate('SECRET')]])],
+            [null, new Map([[SOLE_BUCKET, aggregate('SEALED')]])],
         ]);
         // Bound the way a controller-less input is bound: among the fields.
         const ctx = createMockCtx({ fields: [out] }, levels);
         await updateRollup(ctx);
-        expect(out.value).toBe('SECRET');
+        expect(out.value).toBe('SEALED');
 
-        levels.set(null, new Map([[SOLE_BUCKET, aggregate('UNCLASSIFIED')]]));
+        levels.set(null, new Map([[SOLE_BUCKET, aggregate('UNRESTRICTED')]]));
         await updateRollup(ctx);
 
-        expect(out.value).toBe('UNCLASSIFIED');
+        expect(out.value).toBe('UNRESTRICTED');
         expect(ctx.engine.aggregate).not.toHaveBeenCalled();
     });
 
@@ -260,14 +260,14 @@ describe('rollup outputs', () => {
             { fields: [whole, part], partOfMap: new Map([[part, 'memo']]) },
             new Map([
                 ['memo', new Map([[SOLE_BUCKET, aggregate('CONFIDENTIAL')]])],
-                ['folderA', new Map([[SOLE_BUCKET, aggregate('SECRET')]])],
+                ['folderA', new Map([[SOLE_BUCKET, aggregate('SEALED')]])],
             ]),
         );
 
         await updateRollup(ctx);
 
         expect(wholeSink.value).toBe('CONFIDENTIAL');
-        expect(folderSink.value).toBe('SECRET');
+        expect(folderSink.value).toBe('SEALED');
     });
 
     it('shows the rollup as text on a controller-less element that holds no value', async () => {
@@ -276,24 +276,24 @@ describe('rollup outputs', () => {
         document.body.appendChild(mirror);
         const ctx = createMockCtx(
             {},
-            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SECRET')]])]]),
+            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SEALED')]])]]),
         );
 
         await updateRollup(ctx);
 
-        expect(mirror.textContent).toBe('SECRET');
+        expect(mirror.textContent).toBe('SEALED');
     });
 
     it('reads a framework\'s "true" as a bare attribute: the page', async () => {
         const out = sink('true');
         const ctx = createMockCtx(
             {},
-            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SECRET')]])]]),
+            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SEALED')]])]]),
         );
 
         await updateRollup(ctx);
 
-        expect(out.value).toBe('SECRET');
+        expect(out.value).toBe('SEALED');
     });
 
     it('leaves a component view and an output another instance owns alone', async () => {
@@ -308,7 +308,7 @@ describe('rollup outputs', () => {
         nested.appendChild(foreign);
         const ctx = createMockCtx(
             {},
-            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SECRET')]])]]),
+            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SEALED')]])]]),
         );
 
         await updateRollup(ctx);
@@ -319,7 +319,7 @@ describe('rollup outputs', () => {
 
     it('refuses a sink naming no whole or collection, once, and leaves it empty and invalid', async () => {
         const out = sink('nowhere');
-        out.value = 'SECRET';
+        out.value = 'SEALED';
         const reportHostError = vi.fn();
         const ctx = createMockCtx({ reportHostError });
 
@@ -341,16 +341,16 @@ describe('rollup outputs', () => {
         out.required = true;
         document.body.appendChild(out);
         const levels: Levels = new Map([
-            [null, new Map([[SOLE_BUCKET, aggregate('SECRET', true)]])],
+            [null, new Map([[SOLE_BUCKET, aggregate('SEALED', true)]])],
         ]);
         const ctx = createMockCtx({}, levels);
 
         await updateRollup(ctx);
-        expect(out.value).toBe('SECRET');
+        expect(out.value).toBe('SEALED');
         expect(out.getAttribute('aria-invalid')).toBe('true');
         expect(out.validationMessage).toBe(t('rollup.incomplete'));
 
-        levels.set(null, new Map([[SOLE_BUCKET, aggregate('SECRET')]]));
+        levels.set(null, new Map([[SOLE_BUCKET, aggregate('SEALED')]]));
         await updateRollup(ctx);
         expect(out.hasAttribute('aria-invalid')).toBe(false);
         expect(out.validationMessage).toBe('');
@@ -362,7 +362,7 @@ describe('rollup outputs', () => {
         document.body.appendChild(out);
         const ctx = createMockCtx(
             {},
-            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SECRET')]])]]),
+            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SEALED')]])]]),
         );
         await updateRollup(ctx);
 
@@ -396,8 +396,8 @@ describe('ezclassify:rollup', () => {
         folder.setAttribute('data-ezclassify-collection', 'folderA');
         document.body.appendChild(folder);
         const levels: Levels = new Map([
-            [null, new Map([[SOLE_BUCKET, aggregate('SECRET')]])],
-            ['folderA', new Map([[SOLE_BUCKET, aggregate('SECRET')]])],
+            [null, new Map([[SOLE_BUCKET, aggregate('SEALED')]])],
+            ['folderA', new Map([[SOLE_BUCKET, aggregate('SEALED')]])],
             ['memo', new Map([[SOLE_BUCKET, aggregate('CONFIDENTIAL')]])],
         ]);
         const ctx = createMockCtx(
@@ -422,8 +422,8 @@ describe('ezclassify:rollup', () => {
                     {
                         context: null,
                         scheme: null,
-                        rendered: 'SECRET',
-                        assertions: aggregate('SECRET').assertions,
+                        rendered: 'SEALED',
+                        assertions: aggregate('SEALED').assertions,
                         stale: false,
                     },
                 ],
@@ -434,11 +434,11 @@ describe('ezclassify:rollup', () => {
             'CONFIDENTIAL',
         ]);
 
-        levels.set('memo', new Map([[SOLE_BUCKET, aggregate('SECRET')]]));
+        levels.set('memo', new Map([[SOLE_BUCKET, aggregate('SEALED')]]));
         await updateRollup(ctx);
         expect(wholeEvents.map((d) => d.buckets[0].rendered)).toEqual([
             'CONFIDENTIAL',
-            'SECRET',
+            'SEALED',
         ]);
         expect(pageEvents).toHaveLength(1);
     });
@@ -464,7 +464,7 @@ describe('ezclassify:rollup', () => {
     });
 
     it('hands the page rollup, facts included, to the enclosing instance', async () => {
-        const page = new Map([[SOLE_BUCKET, aggregate('SECRET')]]);
+        const page = new Map([[SOLE_BUCKET, aggregate('SEALED')]]);
         const onRollupComputed = vi.fn();
         const ctx = createMockCtx(
             { onRollupComputed },
@@ -529,7 +529,7 @@ describe('updateRollup', () => {
                     return false;
                 },
             },
-            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SECRET')]])]]),
+            new Map([[null, new Map([[SOLE_BUCKET, aggregate('SEALED')]])]]),
         );
 
         await flushRollupNow(ctx);
@@ -541,7 +541,7 @@ describe('updateRollup', () => {
     it('does nothing while initializing or once torn down', async () => {
         const out = sink();
         const levels: Levels = new Map([
-            [null, new Map([[SOLE_BUCKET, aggregate('SECRET')]])],
+            [null, new Map([[SOLE_BUCKET, aggregate('SEALED')]])],
         ]);
 
         await updateRollup(createMockCtx({ initializing: true }, levels));

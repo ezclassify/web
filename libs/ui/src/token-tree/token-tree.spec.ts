@@ -188,14 +188,14 @@ describe('token-tree', () => {
 
         it('preserves repeated category runs around header-owned values', () => {
             const assertions = [
-                createAssertion({ conceptId: 'REL', categoryId: 'control' }),
-                createAssertion({ conceptId: 'USA', categoryId: 'countries' }),
+                createAssertion({ conceptId: 'USE', categoryId: 'control' }),
+                createAssertion({ conceptId: 'RED', categoryId: 'countries' }),
                 createAssertion({
                     conceptId: 'DISPLAY',
                     categoryId: 'control',
                 }),
                 createAssertion({
-                    conceptId: 'GBR',
+                    conceptId: 'SKY',
                     categoryId: 'displayCountries',
                 }),
             ];
@@ -589,7 +589,7 @@ describe('token-tree', () => {
                 concepts: [
                     createConcept({
                         id: 'TOP',
-                        views: { long: 'TOP SECRET', short: 'TS' },
+                        views: { long: 'MAX SEALED', short: 'HS' },
                         categories: ['level'],
                         position: 1,
                     }),
@@ -621,7 +621,7 @@ describe('token-tree', () => {
                 scheme,
             );
 
-            expect(tree.groups[0].tokens[0].label).toBe('TOP SECRET');
+            expect(tree.groups[0].tokens[0].label).toBe('MAX SEALED');
             expect(tree.groups[1].tokens[0].label).toBe('A');
         });
 
@@ -903,7 +903,7 @@ describe('token-tree', () => {
                         tiers: {
                             controls: [{ tier: 'sub', attachedBy: '-' }],
                         },
-                        each: { controls: { prefix: 'SP-' } },
+                        each: { controls: { prefix: 'ID-' } },
                     }),
                 ],
             });
@@ -921,7 +921,7 @@ describe('token-tree', () => {
             );
 
             const root = tree.groups[0].tokens[0];
-            expect(root.each).toEqual({ prefix: 'SP-' });
+            expect(root.each).toEqual({ prefix: 'ID-' });
             expect(root.children[0].each).toBeUndefined();
         });
 

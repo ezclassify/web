@@ -89,7 +89,7 @@ export function templateDelimiters(template: string): {
 /**
  * Write a rendered part marking as it appears in the field.
  *
- * Most schemes render a part marking bare ("S//NF") and the embedded template
+ * Most schemes render a part marking bare ("S//NP") and the embedded template
  * adds the wrapper. A scheme may instead spell the wrapper in the part view
  * itself, so a concept renders as "(gluten)": that rendering already is one
  * whole embedded mark, and wrapping it again would write "((gluten))". The

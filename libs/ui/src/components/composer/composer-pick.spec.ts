@@ -50,21 +50,21 @@ async function createContext() {
                         description: 'Composer Pick test fixture.',
                         data: {
                             concepts: [
-                                concept('U', 'UNCLASSIFIED', 'level', 1),
-                                concept('S', 'SECRET', 'level', 2),
-                                concept('SI', 'SI', 'control', 1),
-                                concept('TK', 'TK', 'control', 2),
-                                concept('NF', 'NOFORN', 'dissem', 1),
-                                concept('REL', 'REL TO', 'dissem', 2),
+                                concept('U', 'UNRESTRICTED', 'level', 1),
+                                concept('S', 'SEALED', 'level', 2),
+                                concept('SX', 'SX', 'control', 1),
+                                concept('TX', 'TX', 'control', 2),
+                                concept('NP', 'NOPOST', 'dissem', 1),
+                                concept('USE', 'USE BY', 'dissem', 2),
                                 concept('DO', 'DISPLAY ONLY', 'dissem', 3),
-                                concept('USA', 'USA', 'rel', 0),
+                                concept('RED', 'RED', 'rel', 0),
                                 // Two countries that belong to both lists.
                                 {
-                                    ...concept('AUS', 'AUS', 'rel', 1),
+                                    ...concept('ASH', 'ASH', 'rel', 1),
                                     categories: ['rel', 'disp'],
                                 },
                                 {
-                                    ...concept('CAN', 'CAN', 'rel', 2),
+                                    ...concept('GEM', 'GEM', 'rel', 2),
                                     categories: ['rel', 'disp'],
                                 },
                             ],
@@ -95,7 +95,7 @@ async function createContext() {
                                 },
                                 {
                                     id: 'rel',
-                                    label: 'Releasable To',
+                                    label: 'Used By',
 
                                     single: false,
                                     rollup: 'intersection',
@@ -114,21 +114,21 @@ async function createContext() {
                         // The two values of one category that cannot go together.
                         rules: [
                             {
-                                id: 'nf-excludes-do',
-                                name: 'NOFORN excludes DISPLAY ONLY',
+                                id: 'np-excludes-do',
+                                name: 'NOPOST excludes DISPLAY ONLY',
                                 action: 'exclusive',
-                                target: ['NF', 'DO'],
-                                rank: ['NF', 'DO'],
+                                target: ['NP', 'DO'],
+                                rank: ['NP', 'DO'],
                                 message:
-                                    'NOFORN cannot be combined with DISPLAY ONLY.',
+                                    'NOPOST cannot be combined with DISPLAY ONLY.',
                             },
-                            // A REL TO list starts with USA: the engine infers it.
+                            // A USE BY list starts with RED: the engine infers it.
                             {
-                                id: 'rel-starts-with-usa',
-                                name: 'REL TO starts with USA',
-                                when: 'REL',
+                                id: 'rel-starts-with-red',
+                                name: 'USE BY starts with RED',
+                                when: 'USE',
                                 action: 'require',
-                                target: 'USA',
+                                target: 'RED',
                                 category: 'rel',
                             },
                         ],
@@ -150,7 +150,7 @@ async function createContext() {
                                             // under their own dissemination value.
                                             phrases: [
                                                 {
-                                                    head: 'REL',
+                                                    head: 'USE',
                                                     separator: ' ',
                                                     fields: [
                                                         {
@@ -197,7 +197,7 @@ afterEach(() => {
     root.remove();
 });
 
-const START = 'SECRET//SI/TK//NOFORN';
+const START = 'SEALED//SX/TX//NOPOST';
 
 /** Mount a field holding START and open its list, browsing. */
 async function open(kind: 'marking' | 'tags') {
@@ -246,22 +246,22 @@ const fixRows = () =>
 describe.each(['marking', 'tags'] as const)('a pick in %s', (kind) => {
     it('adds within a category with its separator, leaves exactly the marking, and a second press removes it', async () => {
         const { input } = await open(kind);
-        await pick('REL TO');
-        expect(resultValue()).toBe('SECRET//SI/TK//NOFORN/REL TO USA');
+        await pick('USE BY');
+        expect(resultValue()).toBe('SEALED//SX/TX//NOPOST/USE BY RED');
         // Exactly the rendering: no trailing separator or space.
         if (kind === 'marking') {
-            expect(input.value).toBe('SECRET//SI/TK//NOFORN/REL TO');
+            expect(input.value).toBe('SEALED//SX/TX//NOPOST/USE BY');
         } else {
             expect(input.value).toBe('');
         }
-        expect(checked('REL TO')).toBe(true);
+        expect(checked('USE BY')).toBe(true);
 
-        await pick('REL TO');
+        await pick('USE BY');
         expect(resultValue()).toBe(START);
         if (kind === 'marking') expect(input.value).toBe(START);
         // Removed, it stays listed, unchecked, to be added back.
-        expect(rowFor('REL TO')).toBeDefined();
-        expect(checked('REL TO')).toBe(false);
+        expect(rowFor('USE BY')).toBeDefined();
+        expect(checked('USE BY')).toBe(false);
     });
 
     it('applies a pick that breaks a rule, shows the rule and its fixes, and reads as picked', async () => {
@@ -269,35 +269,35 @@ describe.each(['marking', 'tags'] as const)('a pick in %s', (kind) => {
         await pick('DISPLAY ONLY');
         // Applied, not refused: the draft holds both, and says what is wrong.
         if (kind === 'marking') {
-            expect(input.value).toBe('SECRET//SI/TK//NOFORN/DISPLAY ONLY');
+            expect(input.value).toBe('SEALED//SX/TX//NOPOST/DISPLAY ONLY');
         }
         expect(checked('DISPLAY ONLY')).toBe(true);
-        expect(checked('NOFORN')).toBe(true);
+        expect(checked('NOPOST')).toBe(true);
         expect(ruleShown()).toContain(
-            'NOFORN cannot be combined with DISPLAY ONLY.',
+            'NOPOST cannot be combined with DISPLAY ONLY.',
         );
         expect(fixRows()).toEqual(
-            expect.arrayContaining(['Remove NOFORN', 'Remove DISPLAY ONLY']),
+            expect.arrayContaining(['Remove NOPOST', 'Remove DISPLAY ONLY']),
         );
         // A second press takes it back out.
         await pick('DISPLAY ONLY');
         expect(checked('DISPLAY ONLY')).toBe(false);
         expect(ruleShown()).not.toContain('cannot be combined');
-        expect(stored()).toEqual(['NF', 'S', 'SI', 'TK']);
+        expect(stored()).toEqual(['NP', 'S', 'SX', 'TX']);
     });
 
     it('after a removal, adds a new category value with the separator between categories', async () => {
         const { input, stored } = await open(kind);
-        await pick('NOFORN');
-        expect(resultValue()).toBe('SECRET//SI/TK');
-        await pick('REL TO');
-        expect(resultValue()).toBe('SECRET//SI/TK//REL TO USA');
+        await pick('NOPOST');
+        expect(resultValue()).toBe('SEALED//SX/TX');
+        await pick('USE BY');
+        expect(resultValue()).toBe('SEALED//SX/TX//USE BY RED');
         if (kind === 'marking') {
-            expect(input.value).toBe('SECRET//SI/TK//REL TO');
+            expect(input.value).toBe('SEALED//SX/TX//USE BY');
         }
-        expect(checked('REL TO')).toBe(true);
+        expect(checked('USE BY')).toBe(true);
         // Nothing is stored until the commit.
-        expect(stored()).toEqual(['NF', 'S', 'SI', 'TK']);
+        expect(stored()).toEqual(['NP', 'S', 'SX', 'TX']);
     });
 });
 
@@ -306,10 +306,10 @@ describe.each(['marking', 'tags'] as const)(
     (kind) => {
         it('lists every concept of a category offered once the draft calls for it, a concept in two categories under each', async () => {
             await open(kind);
-            await pick('NOFORN');
-            await pick('REL TO');
+            await pick('NOPOST');
+            await pick('USE BY');
             await wait(100);
-            // The Releasable To list is offered now, all of it: not only a
+            // The Used By list is offered now, all of it: not only a
             // country the draft already holds.
             const inGroup = (group: string) =>
                 [
@@ -323,34 +323,34 @@ describe.each(['marking', 'tags'] as const)(
                             ?.textContent?.includes(group),
                     )
                     ?.querySelectorAll('.ez-composer__short');
-            const rel = [...(inGroup('Releasable To') ?? [])].map(
+            const rel = [...(inGroup('Used By') ?? [])].map(
                 (e) => e.textContent,
             );
             // Exactly one row per concept, though the draft and the list
-            // offered for it both hold USA.
-            expect([...rel].sort()).toEqual(['AUS', 'CAN', 'USA']);
+            // offered for it both hold RED.
+            expect([...rel].sort()).toEqual(['ASH', 'GEM', 'RED']);
             const ids = [
                 ...(openSurface()?.querySelectorAll<HTMLElement>(
                     '[role="option"]',
                 ) ?? []),
             ].map((r) => r.id);
             expect(new Set(ids).size).toBe(ids.length);
-            // USA is there because the engine infers it. The draft states
-            // what the user picked; "Saves as" shows the USA, and its row is
+            // RED is there because the engine infers it. The draft states
+            // what the user picked; "Saves as" shows the RED, and its row is
             // marked inferred.
-            expect(resultValue()).toBe('SECRET//SI/TK//REL TO USA');
+            expect(resultValue()).toBe('SEALED//SX/TX//USE BY RED');
             if (kind === 'marking') {
                 expect(
                     document.querySelector<HTMLTextAreaElement>('#f')!.value,
-                ).toBe('SECRET//SI/TK//REL TO');
+                ).toBe('SEALED//SX/TX//USE BY');
             }
-            const usa = rowFor('USA')!;
-            expect(usa.classList).toContain('ez-composer__row--inferred');
-            expect(usa.textContent).toContain('inferred');
+            const red = rowFor('RED')!;
+            expect(red.classList).toContain('ez-composer__row--inferred');
+            expect(red.textContent).toContain('inferred');
 
-            await pick('AUS');
-            expect(resultValue()).toBe('SECRET//SI/TK//REL TO USA, AUS');
-            expect(checked('AUS')).toBe(true);
+            await pick('ASH');
+            expect(resultValue()).toBe('SEALED//SX/TX//USE BY RED, ASH');
+            expect(checked('ASH')).toBe(true);
         });
     },
 );
@@ -375,15 +375,15 @@ describe('the engine calls one keystroke makes', () => {
         const suggest = vi.spyOn(engine, 'suggest');
 
         // A separator ends the word, so nothing is being searched for.
-        await type(input, 'SECRET//SI/TK//REL TO/');
+        await type(input, 'SEALED//SX/TX//USE BY/');
 
         const reads = process.mock.calls.filter(
             ([, options]) => !(options as { suggestFor?: string[] }).suggestFor,
         );
         expect(reads).toHaveLength(1);
-        expect(reads[0][0]).toBe('SECRET//SI/TK//REL TO/');
+        expect(reads[0][0]).toBe('SEALED//SX/TX//USE BY/');
         expect(validate).not.toHaveBeenCalled();
-        // REL TO is new, so the list asks what the draft offers now: each
+        // USE BY is new, so the list asks what the draft offers now: each
         // single-choice category without its own facts, in one process
         // call, and the other categories beside every fact.
         expect(
@@ -395,7 +395,7 @@ describe('the engine calls one keystroke makes', () => {
         expect(suggest).toHaveBeenCalledTimes(1);
         expect(suggest.mock.calls[0][0] as Assertion[]).toEqual(
             expect.arrayContaining([
-                expect.objectContaining({ conceptId: 'REL' }),
+                expect.objectContaining({ conceptId: 'USE' }),
             ]),
         );
     });
@@ -422,7 +422,7 @@ describe('the engine calls one keystroke makes', () => {
         const process = vi.spyOn(engine, 'process');
         const validate = vi.spyOn(engine, 'validate');
 
-        await type(input, 'UNCLASSIFIED ');
+        await type(input, 'UNRESTRICTED ');
 
         expect(validate).toHaveBeenCalledTimes(1);
         const reads = process.mock.calls.filter(
@@ -432,13 +432,13 @@ describe('the engine calls one keystroke makes', () => {
         // The typed level replaces the held one; the rest of the value goes
         // beside the text as facts already chosen.
         const [text, options] = reads[0];
-        expect(text).toBe('UNCLASSIFIED ');
+        expect(text).toBe('UNRESTRICTED ');
         expect(
             (options as { assertions?: Assertion[] }).assertions
                 ?.map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['NF', 'SI', 'TK']);
+        ).toEqual(['NP', 'SX', 'TX']);
         expect(options).not.toHaveProperty('suggestFor');
-        expect(resultValue()).toBe('UNCLASSIFIED//SI/TK//NOFORN');
+        expect(resultValue()).toBe('UNRESTRICTED//SX/TX//NOPOST');
     });
 });

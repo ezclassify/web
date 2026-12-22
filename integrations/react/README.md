@@ -167,14 +167,17 @@ registers its individual parts beneath that whole. Its body text stays in
 the textarea's value. MarkedInput enhances a text input with one logical line
 of marked text.
 
-### Try the capco-demo Context
+### Compare the document marking with its parts
 
-This one uses the `capco-demo` Context on the free developer runtime (the start command is in the section above). Against that runtime the engine reads `SECRET//NOFORN` as a valid marking, and rolls the part marks `S//NF`, `C` and `U` up to the overall marking `SECRET//NOFORN`, which is what the aggregate banner shows.
+Use the same Cedar Valley Context on the developer runtime. The parts are
+`CONFIDENTIAL`, `INTERNAL` and `PUBLIC`. The aggregate banner shows
+`CONFIDENTIAL`, matching the author's document marking. Change the first
+part to `PUBLIC` to see the aggregate change to `INTERNAL`.
 
 ```tsx
 const client = await connectContext({
     baseUrl: 'http://localhost:3000',
-    contextId: 'capco-demo',
+    contextId: 'cedar-valley',
     contextVersion: '1.0.0',
 });
 // <EzClassifyProvider context={client}> at the app root, then:
@@ -183,22 +186,22 @@ const client = await connectContext({
         <input
             id="document"
             name="document"
-            defaultValue="SECRET//NOFORN"
+            defaultValue="CONFIDENTIAL"
             data-ezclassify-controller="marking"
         />
         <input
             name="part1"
-            defaultValue="S//NF"
+            defaultValue="CONFIDENTIAL"
             data-ezclassify-controller="marking"
         />
         <input
             name="part2"
-            defaultValue="C"
+            defaultValue="INTERNAL"
             data-ezclassify-controller="marking"
         />
         <input
             name="part3"
-            defaultValue="U"
+            defaultValue="PUBLIC"
             data-ezclassify-controller="marking"
         />
         <div

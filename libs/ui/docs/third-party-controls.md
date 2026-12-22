@@ -93,7 +93,7 @@ user chooses an option that needs something else, the engine explains it in
 names the ids of the errors it clears in `resolves`.
 
 - A `requires` entry names a `conceptId` and its `display` in the current
-  format. Use the display text in a hint such as "Also needs NOFORN". Include
+  format. Use the display text in a hint such as "Also needs NOPOST". Include
   the hint in the option's tooltip and accessible description. Keep the option
   selectable.
 - `gated: true` marks an option a conflict with the marking rules out. It

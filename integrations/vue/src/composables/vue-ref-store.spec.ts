@@ -87,19 +87,19 @@ describe('VueRefStore: live refs for template binding', () => {
         const store = new VueRefStore(passThrough());
         const r = store.refFor('doc');
         expect(r.value).toBe(EMPTY_EZCLASSIFY_STATE);
-        await store.publishRendered('doc', 'tier:secret');
-        expect(r.value.rendered).toBe('tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
+        expect(r.value.rendered).toBe('tier:sealed');
     });
 
     it('aggregateRef returns a ref of the page rollup that updates when a whole commits', async () => {
         const store = new VueRefStore(passThrough());
         const r = store.aggregateRef();
         expect(r.value.byBucket.size).toBe(0);
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         // One engine, so one bucket.
         const buckets = [...r.value.byBucket.values()];
         expect(buckets).toHaveLength(1);
-        expect(buckets[0].rendered).toBe('tier:secret');
+        expect(buckets[0].rendered).toBe('tier:sealed');
     });
 
     it('wholeRollupRef returns a ref that updates when one of the whole’s parts commits', async () => {
@@ -107,8 +107,8 @@ describe('VueRefStore: live refs for template binding', () => {
         store.setPartOf('doc', 'group');
         const r = store.wholeRollupRef('group');
         expect(r.value).toBe(EMPTY_EZCLASSIFY_STATE);
-        await store.publishRendered('doc', 'tier:secret');
-        expect(r.value.rendered).toBe('tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
+        expect(r.value.rendered).toBe('tier:sealed');
     });
 });
 
@@ -155,7 +155,7 @@ describe('VueRefStore: recovers when the engine throws during recompute', () => 
                 assessment: EMPTY_RENDER_ASSESSMENT,
                 renders: {},
                 assertions: [
-                    { categoryId: 'tier', conceptId: 'secret' } as Assertion,
+                    { categoryId: 'tier', conceptId: 'sealed' } as Assertion,
                 ],
                 valid: true,
                 errors: [],
@@ -176,7 +176,7 @@ describe('VueRefStore: recovers when the engine throws during recompute', () => 
         const store = new VueRefStore(faultyEngine);
         store.setPartOf('doc', 'group');
         const r = store.wholeRollupRef('group');
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         // A failed rollup keeps the last value it could compute and says it is
         // held; blanking an aggregate banner would read as "no marking", which
@@ -196,7 +196,7 @@ describe('VueRefStore: recovers when the engine throws during recompute', () => 
         const store = new VueRefStore(throwingSuggest);
         const states: FacetState[] = [];
         store.subscribeFacet('doc', 'tier', (s) => states.push(s));
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         expect(states.length).toBeGreaterThan(0);
         expect(states[0].allowableOptions).toBeNull();
@@ -212,10 +212,10 @@ describe('VueRefStore: facet listeners only fire when the facet state changes', 
         const store = new VueRefStore(engineWithSuggest);
         const states: FacetState[] = [];
         store.subscribeFacet('doc', 'tier', (s) => states.push(s));
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         const countAfterFirst = states.length;
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         expect(states.length).toBe(countAfterFirst);
     });
@@ -440,7 +440,7 @@ describe('VueRefStore: facet listeners only fire when the facet state changes', 
         const changingAssertionsEngine: EzClassifyStoreEngine = {
             process: () => {
                 publishCount++;
-                const conceptId = publishCount <= 1 ? 'secret' : 'top';
+                const conceptId = publishCount <= 1 ? 'sealed' : 'top';
                 return {
                     rendered: `tier:${conceptId}`,
                     assessment: EMPTY_RENDER_ASSESSMENT,
@@ -471,7 +471,7 @@ describe('VueRefStore: facet listeners only fire when the facet state changes', 
         const store = new VueRefStore(changingAssertionsEngine);
         const states: FacetState[] = [];
         store.subscribeFacet('doc', 'tier', (s) => states.push(s));
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         const countAfterFirst = states.length;
         await store.publishRendered('doc', 'tier:top');
@@ -515,9 +515,9 @@ describe('VueRefStore: facet subscription bookkeeping', () => {
             format: 'default',
         });
         store.subscribeFacet('doc', 'level', () => {});
-        await store.publishRendered('doc', 'level:secret tier:ts');
+        await store.publishRendered('doc', 'level:sealed tier:ts');
         await flush();
-        expect(store.get('doc').rendered).toBe('level:secret tier:ts');
+        expect(store.get('doc').rendered).toBe('level:sealed tier:ts');
     });
 });
 
@@ -528,7 +528,7 @@ describe('VueRefStore: whole-rollup recompute', () => {
         });
         store.setPartOf('doc', 'group');
         const r = store.wholeRollupRef('group');
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         expect(r.value.rendered).toBeTruthy();
         await store.publishRendered('doc', '');
@@ -543,7 +543,7 @@ describe('VueRefStore: whole-rollup recompute', () => {
         store.subscribeWholeRollup('group', (s) =>
             states.push(s as unknown as EzClassifyStoreProcessResult),
         );
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         expect(states.length).toBeGreaterThan(0);
     });
@@ -579,7 +579,7 @@ describe('VueRefStore: aggregate recompute', () => {
                     : engine.aggregateAssertions(sets, options),
         });
         const updates: string[] = [];
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         store.subscribeAggregate(({ byBucket }) => {
             updates.push([...byBucket.values()][0]!.rendered);
@@ -587,11 +587,11 @@ describe('VueRefStore: aggregate recompute', () => {
 
         deferAggregate = true;
         await store.publishRendered('doc', 'tier:top');
-        expect(updates).toEqual(['tier:secret']);
+        expect(updates).toEqual(['tier:sealed']);
         failAggregate(new Error('Unavailable.'));
         await expect
             .poll(() => updates)
-            .toEqual(['tier:secret', 'tier:secret']);
+            .toEqual(['tier:sealed', 'tier:sealed']);
         expect([...store.getAggregate().byBucket.values()][0]!.stale).toBe(
             true,
         );
@@ -610,7 +610,7 @@ describe('VueRefStore: aggregate recompute', () => {
         const store = new VueRefStore(passThrough());
         const calls: unknown[] = [];
         const unsub = store.subscribeAggregate((s) => calls.push(s));
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         const afterFirst = calls.length;
         unsub();
@@ -625,7 +625,7 @@ describe('VueRefStore: marking subscriptions', () => {
         const store = new VueRefStore(passThrough());
         const states: unknown[] = [];
         const unsub = store.subscribe('doc', (s) => states.push(s));
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         const after = states.length;
         unsub();
         await store.publishRendered('doc', 'tier:top');
@@ -648,11 +648,11 @@ describe('VueRefStore: setPartOf', () => {
     it('moves a marking from one whole to another', async () => {
         const store = new VueRefStore(passThrough());
         store.setPartOf('doc', 'group-a');
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         store.setPartOf('doc', 'group-b');
         await flush();
-        expect(store.getWholeRollup('group-b').rendered).toBe('tier:secret');
+        expect(store.getWholeRollup('group-b').rendered).toBe('tier:sealed');
     });
 });
 
@@ -662,7 +662,7 @@ describe('VueRefStore: publishAssertions', () => {
             format: 'default',
         });
         await store.publishAssertions('doc', [
-            { categoryId: 'tier', conceptId: 'secret' } as Assertion,
+            { categoryId: 'tier', conceptId: 'sealed' } as Assertion,
         ]);
         expect(store.get('doc').rendered).toBeTruthy();
     });

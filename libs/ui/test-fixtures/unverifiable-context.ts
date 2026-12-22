@@ -31,10 +31,10 @@ export async function createUnverifiableContext(controls: { down: boolean }) {
                     description: 'Composer Contract test fixture.',
                     data: {
                         concepts: [
-                            concept('U', 'UNCLASSIFIED', 'level', 1),
-                            concept('S', 'SECRET', 'level', 2),
-                            concept('NF', 'NOFORN', 'caveat', 1),
-                            concept('OC', 'ORCON', 'caveat', 2),
+                            concept('U', 'UNRESTRICTED', 'level', 1),
+                            concept('S', 'SEALED', 'level', 2),
+                            concept('NP', 'NOPOST', 'caveat', 1),
+                            concept('OB', 'ORBIT', 'caveat', 2),
                         ],
                         categories: [
                             {

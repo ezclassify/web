@@ -86,42 +86,44 @@ describe('color-resolver', () => {
     });
 
     describe('resolveMarkingColor', () => {
-        // Mirrors the ISM shape: classification is the color driver, an orange
-        // TOP SECRET pair plus an uncolored dissemination assertion.
+        // The classification is the color driver, an orange
+        // MAX SEALED pair plus an uncolored dissemination assertion.
         const orange = { background: '#ff8c00', text: '#000000' };
-        const ismMeta = { colorFrom: 'classification' };
-        const ismAssertions = [
+        const levelMeta = { colorFrom: 'classification' };
+        const levelAssertions = [
             {
-                conceptId: 'TOP_SECRET',
+                conceptId: 'MAX_SEALED',
                 categoryId: 'classification',
                 color: orange,
             },
-            { conceptId: 'NOFORN', categoryId: 'dissemination' },
+            { conceptId: 'NOPOST', categoryId: 'dissemination' },
         ];
 
         it('resolves the real color from the driving-category assertion', () => {
-            expect(resolveMarkingColor(ismMeta, ismAssertions)).toEqual(orange);
+            expect(resolveMarkingColor(levelMeta, levelAssertions)).toEqual(
+                orange,
+            );
         });
 
         it('returns undefined when the scheme names no color driver', () => {
             // Most schemes (HIPAA, SOX, ...) declare no colorFrom; hosts fall
             // back to their generic category palette.
-            expect(resolveMarkingColor({}, ismAssertions)).toBeUndefined();
+            expect(resolveMarkingColor({}, levelAssertions)).toBeUndefined();
             expect(
-                resolveMarkingColor({ colorFrom: undefined }, ismAssertions),
+                resolveMarkingColor({ colorFrom: undefined }, levelAssertions),
             ).toBeUndefined();
         });
 
         it('returns undefined when nothing is asserted in the driving category', () => {
             expect(
-                resolveMarkingColor(ismMeta, [
+                resolveMarkingColor(levelMeta, [
                     {
-                        conceptId: 'NOFORN',
+                        conceptId: 'NOPOST',
                         categoryId: 'dissemination',
                     },
                 ]),
             ).toBeUndefined();
-            expect(resolveMarkingColor(ismMeta, [])).toBeUndefined();
+            expect(resolveMarkingColor(levelMeta, [])).toBeUndefined();
         });
 
         it('ignores a color carried by an assertion outside the driving category', () => {
@@ -129,9 +131,9 @@ describe('color-resolver', () => {
             // shape cannot occur in practice; the resolver keys strictly on the
             // driving category so a stray color still cannot leak through.
             expect(
-                resolveMarkingColor(ismMeta, [
+                resolveMarkingColor(levelMeta, [
                     {
-                        conceptId: 'NOFORN',
+                        conceptId: 'NOPOST',
                         categoryId: 'dissemination',
                         color: orange,
                     },
@@ -144,14 +146,14 @@ describe('color-resolver', () => {
             // exactly one classification assertion reaches the resolver.
             const red = { background: '#c8102e', text: '#ffffff' };
             expect(
-                resolveMarkingColor(ismMeta, [
+                resolveMarkingColor(levelMeta, [
                     {
-                        conceptId: 'SECRET',
+                        conceptId: 'SEALED',
                         categoryId: 'classification',
                         color: red,
                     },
                     {
-                        conceptId: 'NOFORN',
+                        conceptId: 'NOPOST',
                         categoryId: 'dissemination',
                     },
                 ]),
@@ -160,9 +162,9 @@ describe('color-resolver', () => {
 
         it('resolves a single part assertion the same way', () => {
             expect(
-                resolveMarkingColor(ismMeta, [
+                resolveMarkingColor(levelMeta, [
                     {
-                        conceptId: 'TOP_SECRET',
+                        conceptId: 'MAX_SEALED',
                         categoryId: 'classification',
                         color: orange,
                     },
@@ -174,14 +176,14 @@ describe('color-resolver', () => {
             // Callers that build the projection from a store snapshot may not
             // have a color on every assertion. The scheme still has one.
             const scheme = {
-                concepts: [{ id: 'TOP_SECRET', color: orange }],
+                concepts: [{ id: 'MAX_SEALED', color: orange }],
             } as any;
             expect(
                 resolveMarkingColor(
-                    ismMeta,
+                    levelMeta,
                     [
                         {
-                            conceptId: 'TOP_SECRET',
+                            conceptId: 'MAX_SEALED',
                             categoryId: 'classification',
                         },
                     ],
@@ -191,13 +193,13 @@ describe('color-resolver', () => {
         });
 
         it('returns undefined when neither the assertion nor the scheme has a color', () => {
-            const scheme = { concepts: [{ id: 'TOP_SECRET' }] } as any;
+            const scheme = { concepts: [{ id: 'MAX_SEALED' }] } as any;
             expect(
                 resolveMarkingColor(
-                    ismMeta,
+                    levelMeta,
                     [
                         {
-                            conceptId: 'TOP_SECRET',
+                            conceptId: 'MAX_SEALED',
                             categoryId: 'classification',
                         },
                     ],

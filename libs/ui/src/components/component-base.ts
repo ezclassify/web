@@ -1,3 +1,4 @@
+import { markedLabel } from '../concept-marking';
 import { storeWarnings } from '../store/store-shared';
 import { AppliedFixHistory } from './applied-fix-history';
 import { conceptHint, conceptHintName } from './concept-hint';
@@ -1350,7 +1351,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         return conceptHint(
             category?.label ?? '',
             conceptHintName(concept, this.options.tooltipConceptProperty),
-            concept.definition ?? '',
+            markedLabel(concept, concept.definition ?? ''),
             reason,
         );
     }
@@ -1740,7 +1741,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      *
      * Tiered so a real, visible match always outranks a loose one: exact (100),
      * prefix (90), substring (70), then a bounded subsequence fallback for
-     * abbreviations and dropped letters (e.g. "scrt" -> "SECRET"). The
+     * abbreviations and dropped letters (e.g. "sld" -> "SEALED"). The
      * subsequence level is bounded because, unbounded, any short query matches
      * almost any long label by scattering its letters ("arch" spread across
      * "Lincoln Branch"), which floods the list with noise and hides the real

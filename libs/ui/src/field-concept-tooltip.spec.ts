@@ -61,6 +61,28 @@ function createMockCtx(overrides: Partial<FormsContext> = {}): FormsContext {
 
 describe('field-concept-tooltip', () => {
     describe('showConceptTooltip', () => {
+        it('escapes markings and labels each reference without changing the field', async () => {
+            const ctx = ctxWithConcepts();
+            const [parent, child] = ctx.engine.getConceptsInCategory('level');
+            Object.assign(parent!, { marking: '(Private)' });
+            Object.assign(child!, {
+                marking: '(Internal)',
+                viewsMarking: '<public>',
+            });
+            const field = document.createElement('input');
+            field.value = 'C';
+            await showConceptTooltip(ctx, field, 'child', 10, 10);
+            expect(ctx.tooltipEl?.textContent).toContain('(Internal) Child');
+            expect(ctx.tooltipEl?.textContent).toContain(
+                '<public> Views: default: C',
+            );
+            expect(ctx.tooltipEl?.textContent).toContain(
+                'Parents: (Private) Parent',
+            );
+            expect(field.value).toBe('C');
+            hideConceptTooltip(ctx);
+        });
+
         /** A scheme with one category holding a parent and its child. */
         function ctxWithConcepts(): FormsContext {
             const ctx = createMockCtx();

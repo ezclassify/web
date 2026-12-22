@@ -181,14 +181,17 @@ part changes what the whole must cover without silently replacing its authored
 value. MarkedInput enhances a text input for one logical line; MarkedTextArea
 registers its individual parts beneath the whole.
 
-### Try the capco-demo Context
+### Compare the document marking with its parts
 
-This one uses the `capco-demo` Context on the free developer runtime (the start command is in the section above). Against that runtime the engine reads `SECRET//NOFORN` as a valid marking, and rolls the part marks `S//NF`, `C` and `U` up to the overall marking `SECRET//NOFORN`, which is what the aggregate banner shows.
+Use the same Cedar Valley Context on the developer runtime. The parts are
+`CONFIDENTIAL`, `INTERNAL` and `PUBLIC`. The aggregate banner shows
+`CONFIDENTIAL`, matching the author's document marking. Change the first
+part to `PUBLIC` to see the aggregate change to `INTERNAL`.
 
 ```ts
 const client = await connectContext({
     baseUrl: 'http://localhost:3000',
-    contextId: 'capco-demo',
+    contextId: 'cedar-valley',
     contextVersion: '1.0.0',
 });
 // provideEzClassify({ context: client }) at bootstrap, then:
@@ -200,14 +203,20 @@ const client = await connectContext({
         <input
             id="document"
             name="document"
-            value="SECRET//NOFORN"
+            value="CONFIDENTIAL"
             data-ezclassify-controller="marking" />
         <input
             name="part1"
-            value="S//NF"
+            value="CONFIDENTIAL"
             data-ezclassify-controller="marking" />
-        <input name="part2" value="C" data-ezclassify-controller="marking" />
-        <input name="part3" value="U" data-ezclassify-controller="marking" />
+        <input
+            name="part2"
+            value="INTERNAL"
+            data-ezclassify-controller="marking" />
+        <input
+            name="part3"
+            value="PUBLIC"
+            data-ezclassify-controller="marking" />
         <div
             data-ezclassify-controller="banner"
             data-ezclassify-source="document"></div>

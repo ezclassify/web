@@ -262,21 +262,21 @@ describe('classify: views never contribute', () => {
 
     it('a level view reads only its own Context and scheme', () => {
         root.innerHTML = `
-            <div data-ezclassify-context="capco" data-ezclassify-scheme="tier">
+            <div data-ezclassify-context="atlas" data-ezclassify-scheme="tier">
                 <div id="page" data-ezclassify-aggregate></div>
-                <div id="cui" data-ezclassify-aggregate data-ezclassify-context="cui"></div>
+                <div id="bay" data-ezclassify-aggregate data-ezclassify-context="bay"></div>
                 <input id="m" data-ezclassify-controller="marking">
             </div>`;
         expect(classify(el('page'), root)).toMatchObject({
             contextKey: null,
             schemeSelector: null,
         });
-        expect(classify(el('cui'), root)).toMatchObject({
-            contextKey: 'cui',
+        expect(classify(el('bay'), root)).toMatchObject({
+            contextKey: 'bay',
             schemeSelector: null,
         });
         expect(classify(el('m'), root)).toMatchObject({
-            contextKey: 'capco',
+            contextKey: 'atlas',
             schemeSelector: 'tier',
         });
     });
@@ -445,8 +445,8 @@ describe('classify: part-of refusals', () => {
 
     it('refuses a part-of across Contexts', () => {
         root.innerHTML = `
-            <div data-ezclassify-context="capco"><input id="doc" data-ezclassify-controller="marking"></div>
-            <div data-ezclassify-context="cui"><input id="p" data-ezclassify-marking data-ezclassify-part-of="doc"></div>`;
+            <div data-ezclassify-context="atlas"><input id="doc" data-ezclassify-controller="marking"></div>
+            <div data-ezclassify-context="bay"><input id="p" data-ezclassify-marking data-ezclassify-part-of="doc"></div>`;
         expect(classify(el('p'), root).error?.code).toBe(
             'part-of-across-contexts',
         );

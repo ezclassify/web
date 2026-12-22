@@ -64,7 +64,7 @@ function mayScroll(): boolean[] {
 describe('placing the popover', () => {
     it('may scroll the page for what the list shows, never in answer to a scroll', async () => {
         input.focus();
-        typeText(input, 'SEC');
+        typeText(input, 'SEA');
         await wait();
         await controller.settle();
         await wait(10);
@@ -81,7 +81,7 @@ describe('placing the popover', () => {
 
     it('never scrolls the page once focus has left the field', async () => {
         input.focus();
-        typeText(input, 'SEC');
+        typeText(input, 'SEA');
         await wait();
         await controller.settle();
         await wait(10);
@@ -92,7 +92,7 @@ describe('placing the popover', () => {
         root.appendChild(other);
         other.focus();
         placed.mockClear();
-        await controller.input('SECRET', 6);
+        await controller.input('SEALED', 6);
         await controller.settle();
         await wait(10);
         expect(placed).toHaveBeenCalled();

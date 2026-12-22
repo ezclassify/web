@@ -1,3 +1,4 @@
+import { markedLabel } from '../concept-marking';
 /**
  * MarkedFieldBase: the shared template-method foundation for the two
  * progressively-enhanced marking fields, {@link MarkedInput} (single-line
@@ -207,8 +208,8 @@ export abstract class MarkedFieldBase<
     protected chrome!: FieldChrome;
     private clearControl?: ClearButton;
     /**
-     * The undo of a clear (see marking-undo.ts). The field's value is its text,
-     * so every change to the text after the clear ends the offer.
+     * The undo of a clear or correction. The field's value is its text, so
+     * changing the text after the action ends the offer.
      */
     private readonly undo = new MarkingUndo();
     private releaseUndo: (() => void) | null = null;
@@ -217,12 +218,28 @@ export abstract class MarkedFieldBase<
         if (!isUndoChord(event) || !this.undo.offer) return;
         event.preventDefault();
         event.stopPropagation();
+        this.performTextUndo();
+    };
+    private performTextUndo(): void {
+        const clear = this.undo.offer?.kind === 'clear';
         void this.undo.perform().then(() => {
             this.host.focus({ preventScroll: true });
             if (this.undoAnnouncer)
-                announce(this.undoAnnouncer, t('a11y.markingRestored'));
+                announce(
+                    this.undoAnnouncer,
+                    t(clear ? 'a11y.markingRestored' : 'a11y.lastEditUndone'),
+                );
         });
-    };
+    }
+
+    protected rememberCorrection(): void {
+        const text = this.host.value;
+        this.undo.make('edit', this, () => this.replaceText(text));
+    }
+
+    protected readonly correctionUndo = () =>
+        this.undo.offer?.kind === 'edit' ? () => this.performTextUndo() : null;
+
     private undoAnnouncer: HTMLElement | null = null;
 
     protected embeddedStyle: EmbeddedMarkingStyle | null = null;
@@ -697,8 +714,9 @@ export abstract class MarkedFieldBase<
     }
 
     /**
-     * Replace the field's whole text as the author's own edit: a clear, or the
-     * undo of one. Any open editor and scan are dropped.
+     * Replace the field's whole text as the author's own edit: a clear or
+     * restoration of the exact text before a clear or correction. Any open
+     * editor and scan are dropped.
      */
     private replaceText(text: string): void {
         ++this.scanSeq;
@@ -731,6 +749,8 @@ export abstract class MarkedFieldBase<
      */
     protected setHostValue(value: string, notify = true): void {
         const changed = this.host.value !== value;
+        if (changed && !notify && this.undo.offer?.kind === 'edit')
+            this.undo.end();
         this.host.value = value;
         // Value unchanged: no event, no downstream work (architecture rule).
         if (!changed || !notify) return;
@@ -1335,7 +1355,7 @@ export abstract class MarkedFieldBase<
             (node) =>
                 node.conceptId !== undefined &&
                 // A tier can be collapsed into a compound that still prints
-                // its label, for example SI in SI-G.
+                // its label, for example SX in SX-G.
                 written(
                     { conceptId: node.conceptId, categoryId: node.categoryId },
                     true,
@@ -1354,7 +1374,7 @@ export abstract class MarkedFieldBase<
             const hint = conceptHint(
                 category?.label ?? '',
                 conceptHintName(concept, this.options.tooltipConceptProperty),
-                concept.definition ?? '',
+                markedLabel(concept, concept.definition ?? ''),
             );
             const span = document.createElement('span');
             span.dataset.ezSegmentConcept = '';

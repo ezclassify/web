@@ -63,16 +63,16 @@ async function createTestEngine(
         withSuppressedCategory?: boolean;
         /**
          * Adds a caveat concept (SPECAT) whose label shares a leading "S" with
-         * the `level` category's SECRET: lets a test type a filter that
+         * the `level` category's SEALED: lets a test type a filter that
          * prefix-matches both an already-selected single-select value and an
          * addable concept in a different category, the shape the
          * single-select-suppression + auto-highlight cases need.
          */
         withOverlappingCaveat?: boolean;
         /**
-         * Adds SI, TK, and REL caveat concepts, the vocabulary the
-         * state-resurrection case uses ("SECRET//SI/TK/NOFORN" deleted down to
-         * "SECRET//" then REL picked from the dropdown).
+         * Adds SX, TX, and USE caveat concepts, the vocabulary the
+         * state-resurrection case uses ("SEALED//SX/TX/NOPOST" deleted down to
+         * "SEALED//" then USE picked from the dropdown).
          */
         withReleasabilityConcepts?: boolean;
         /**
@@ -82,14 +82,14 @@ async function createTestEngine(
         withSuppressedCategoryDefault?: boolean;
         /**
          * Frames every caveat value with "(" and ")" via the field's `each`
-         * affix, so the rendered string is "SECRET//(NOFORN)/(ORCON)". Lets a
+         * affix, so the rendered string is "SEALED//(NOPOST)/(ORBIT)". Lets a
          * test prove the paint claims a value's own framing rather than leaving
          * it as undecorated text beside the token it belongs to.
          */
         withEachAffix?: boolean;
         /**
          * Adds a second output, `caveat-first`, that writes the caveats ahead
-         * of the level: "NOFORN//SECRET". Lets a test tell which format a field
+         * of the level: "NOPOST//SEALED". Lets a test tell which format a field
          * writes in.
          */
         withCaveatFirstFormat?: boolean;
@@ -133,8 +133,8 @@ async function createTestEngine(
     const concepts = [
         {
             id: 'U',
-            name: 'Unclassified',
-            views: { default: 'UNCLASSIFIED' },
+            name: 'Unrestricted',
+            views: { default: 'UNRESTRICTED' },
             categories: ['level'],
             parents: [],
             aliases: [],
@@ -143,8 +143,8 @@ async function createTestEngine(
         },
         {
             id: 'S',
-            name: 'Secret',
-            views: { default: 'SECRET' },
+            name: 'Sealed',
+            views: { default: 'SEALED' },
             categories: ['level'],
             parents: [],
             aliases: [],
@@ -152,9 +152,9 @@ async function createTestEngine(
             rank: 2,
         },
         {
-            id: 'NF',
-            name: 'No Foreign',
-            views: { default: 'NOFORN' },
+            id: 'NP',
+            name: 'No Posting',
+            views: { default: 'NOPOST' },
             categories: ['caveat'],
             parents: [],
             aliases: [],
@@ -162,9 +162,9 @@ async function createTestEngine(
             rank: 1,
         },
         {
-            id: 'ORCON',
-            name: 'Originator Controlled',
-            views: { default: 'ORCON' },
+            id: 'ORBIT',
+            name: 'Orbit Project',
+            views: { default: 'ORBIT' },
             categories: ['caveat'],
             parents: [],
             aliases: [],
@@ -216,9 +216,9 @@ async function createTestEngine(
         ...(opts.withReleasabilityConcepts
             ? [
                   {
-                      id: 'SI',
-                      name: 'Special Intelligence',
-                      views: { default: 'SI' },
+                      id: 'SX',
+                      name: 'Studio X',
+                      views: { default: 'SX' },
                       categories: ['caveat'],
                       parents: [],
                       aliases: [],
@@ -226,9 +226,9 @@ async function createTestEngine(
                       rank: 1,
                   },
                   {
-                      id: 'TK',
-                      name: 'Talent Keyhole',
-                      views: { default: 'TK' },
+                      id: 'TX',
+                      name: 'Team X',
+                      views: { default: 'TX' },
                       categories: ['caveat'],
                       parents: [],
                       aliases: [],
@@ -236,9 +236,9 @@ async function createTestEngine(
                       rank: 1,
                   },
                   {
-                      id: 'REL',
+                      id: 'USE',
                       name: 'Releasable',
-                      views: { default: 'REL' },
+                      views: { default: 'USE' },
                       categories: ['caveat'],
                       parents: [],
                       aliases: [],
@@ -426,7 +426,7 @@ function withUnframedRender(
 }
 
 /**
- * Same S/NF vocabulary as `createTestEngine`, but returns the raw `Context`
+ * Same S/NP vocabulary as `createTestEngine`, but returns the raw `Context`
  * (not narrowed to `.scheme`): `EzClassifyUI`'s constructor accepts either, and
  * the favorites tests below use the Context form since that's what
  * `mountWithFavorites` (and the vanilla-declarative
@@ -447,8 +447,8 @@ async function createTestContext(): Promise<OpenContext> {
                             concepts: [
                                 {
                                     id: 'S',
-                                    name: 'Secret',
-                                    views: { default: 'SECRET' },
+                                    name: 'Sealed',
+                                    views: { default: 'SEALED' },
                                     categories: ['level'],
                                     parents: [],
                                     aliases: [],
@@ -456,9 +456,9 @@ async function createTestContext(): Promise<OpenContext> {
                                     rank: 2,
                                 },
                                 {
-                                    id: 'NF',
-                                    name: 'No Foreign',
-                                    views: { default: 'NOFORN' },
+                                    id: 'NP',
+                                    name: 'No Posting',
+                                    views: { default: 'NOPOST' },
                                     categories: ['caveat'],
                                     parents: [],
                                     aliases: [],
@@ -674,7 +674,7 @@ afterEach(() => {
 
 describe('MarkingField native text input', () => {
     async function mountInput(extra = '', hostValidity = '') {
-        root.innerHTML = `<form><label for="native-mark">Marking label</label><input id="native-mark" name="marking" type="text" value="SECRET" data-ezclassify-controller="marking" ${extra}></form>`;
+        root.innerHTML = `<form><label for="native-mark">Marking label</label><input id="native-mark" name="marking" type="text" value="SEALED" data-ezclassify-controller="marking" ${extra}></form>`;
         const input = root.querySelector<HTMLInputElement>('#native-mark')!;
         input.setCustomValidity(hostValidity);
         forms = new EzClassifyUI(
@@ -712,7 +712,7 @@ describe('MarkingField native text input', () => {
             root.querySelector('label')!.id,
         );
         expect([...new FormData(form).entries()]).toEqual([
-            ['marking', 'SECRET'],
+            ['marking', 'SEALED'],
         ]);
         root.querySelector('label')!.click();
         expect(document.activeElement).toBe(editor);
@@ -755,17 +755,17 @@ describe('MarkingField native text input', () => {
         form.addEventListener('input', (e) => events.push(e));
         form.addEventListener('change', (e) => events.push(e));
         editor.focus();
-        await typeIn(editor, 'UNCLASSIFIED');
-        expect(input.value).toBe('UNCLASSIFIED');
+        await typeIn(editor, 'UNRESTRICTED');
+        expect(input.value).toBe('UNRESTRICTED');
         expect([...new FormData(form).entries()]).toEqual([
-            ['marking', 'UNCLASSIFIED'],
+            ['marking', 'UNRESTRICTED'],
         ]);
         expect(events.map((e) => [e.type, e.target])).toEqual([
             ['input', input],
         ]);
         events.length = 0;
         await commit(editor);
-        expect(field.getRendered()).toBe('UNCLASSIFIED');
+        expect(field.getRendered()).toBe('UNRESTRICTED');
         expect(events.map((e) => [e.type, e.target])).toEqual([
             ['input', input],
         ]);
@@ -779,9 +779,9 @@ describe('MarkingField native text input', () => {
     it('keeps invalid draft text in the native form value while retaining committed assertions', async () => {
         const { input, editor, form, field } = await mountInput();
         editor.focus();
-        await typeIn(editor, 'SECRET//UNCLASSIFIED');
+        await typeIn(editor, 'SEALED//UNRESTRICTED');
         await leave(editor);
-        expect(editor.value).toBe('SECRET//UNCLASSIFIED');
+        expect(editor.value).toBe('SEALED//UNRESTRICTED');
         expect(input.value).toBe(editor.value);
         expect(new FormData(form).get('marking')).toBe(editor.value);
         expect(editor.getAttribute('aria-invalid')).toBe('true');
@@ -797,12 +797,12 @@ describe('MarkingField native text input', () => {
         );
         input.setCustomValidity('');
         editor.focus();
-        await typeIn(editor, 'UNCLASSIFIED');
+        await typeIn(editor, 'UNRESTRICTED');
         await commit(editor);
         expect(input.validity.valid).toBe(true);
         expect(input.validationMessage).toBe('');
         input.setCustomValidity('Server requires another review');
-        await typeIn(editor, 'SECRET');
+        await typeIn(editor, 'SEALED');
         await commit(editor);
         expect(input.validity.customError).toBe(true);
         expect(input.validationMessage).toBe('Server requires another review');
@@ -820,7 +820,7 @@ describe('MarkingField native text input', () => {
             'Previous host error',
         );
         editor.focus();
-        await typeIn(editor, 'SECRET//UNCLASSIFIED');
+        await typeIn(editor, 'SEALED//UNRESTRICTED');
         await leave(editor);
         expect(editor.validity.customError).toBe(true);
         const composerMessage = editor.validationMessage;
@@ -839,11 +839,11 @@ describe('MarkingField native text input', () => {
         const { input, editor, field } = await mountInput();
         const listener = vi.fn();
         input.addEventListener('input', listener);
-        input.value = 'UNCLASSIFIED';
+        input.value = 'UNRESTRICTED';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         await wait(120);
-        expect(editor.value).toBe('UNCLASSIFIED');
-        expect(field.getRendered()).toBe('UNCLASSIFIED');
+        expect(editor.value).toBe('UNRESTRICTED');
+        expect(field.getRendered()).toBe('UNRESTRICTED');
         expect(listener).toHaveBeenCalledOnce();
     });
 
@@ -859,12 +859,12 @@ describe('MarkingField native text input', () => {
         input.disabled = false;
         input.readOnly = false;
         await wait();
-        await field.setValue('UNCLASSIFIED');
+        await field.setValue('UNRESTRICTED');
         form.reset();
         await wait(120);
-        expect(input.value).toBe('SECRET');
-        expect(editor.value).toBe('SECRET');
-        expect(field.getRendered()).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
+        expect(editor.value).toBe('SEALED');
+        expect(field.getRendered()).toBe('SEALED');
         input.value = '';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         await wait(120);
@@ -901,14 +901,14 @@ describe('MarkingField native text input', () => {
     it('retains native single-line paste semantics in both values', async () => {
         const { input, editor } = await mountInput();
         editor.focus();
-        await typeIn(editor, 'SE\nCRET');
-        expect(input.value).toBe('SECRET');
-        expect(editor.value).toBe('SECRET');
+        await typeIn(editor, 'SE\nALED');
+        expect(input.value).toBe('SEALED');
+        expect(editor.value).toBe('SEALED');
     });
 
     it('keeps neighboring native fields independent without mount-time value events', async () => {
         root.innerHTML =
-            '<input type="text" id="left" value="SECRET" data-ezclassify-controller="marking"><input type="text" id="right" value="UNCLASSIFIED" data-ezclassify-controller="marking">';
+            '<input type="text" id="left" value="SEALED" data-ezclassify-controller="marking"><input type="text" id="right" value="UNRESTRICTED" data-ezclassify-controller="marking">';
         const inputs = Array.from(root.querySelectorAll('input'));
         const nativeInput = vi.fn();
         inputs.forEach((input) => input.addEventListener('input', nativeInput));
@@ -920,8 +920,8 @@ describe('MarkingField native text input', () => {
         );
         await wait(120);
         expect(inputs.map((input) => input.value)).toEqual([
-            'SECRET',
-            'UNCLASSIFIED',
+            'SEALED',
+            'UNRESTRICTED',
         ]);
         expect(nativeInput).not.toHaveBeenCalled();
         expect(
@@ -931,32 +931,32 @@ describe('MarkingField native text input', () => {
             .closest('.marking-field-wrap')!
             .querySelector('textarea')!;
         editor.focus();
-        await typeIn(editor, 'SECRET//NOFORN');
+        await typeIn(editor, 'SEALED//NOPOST');
         await commit(editor);
         expect(inputs.map((input) => input.value)).toEqual([
-            'SECRET',
-            'SECRET//NOFORN',
+            'SEALED',
+            'SEALED//NOPOST',
         ]);
         expect(
             (forms.components.get(inputs[0]) as MarkingField).getRendered(),
-        ).toBe('SECRET');
+        ).toBe('SEALED');
     });
 
     it('keeps a dirty draft visible when committed state changes underneath it', async () => {
         const { input, editor, field } = await mountInput();
         editor.focus();
-        await typeIn(editor, 'SECRET//');
-        await field.setValue('UNCLASSIFIED');
+        await typeIn(editor, 'SEALED//');
+        await field.setValue('UNRESTRICTED');
         await wait();
-        expect(field.getRendered()).toBe('UNCLASSIFIED');
-        expect(editor.value).toBe('SECRET//');
-        expect(input.value).toBe('SECRET//');
+        expect(field.getRendered()).toBe('UNRESTRICTED');
+        expect(editor.value).toBe('SEALED//');
+        expect(input.value).toBe('SEALED//');
     });
 
     it('builds nothing for a field torn down during its first read', async () => {
         const error = vi.spyOn(console, 'error');
         root.innerHTML =
-            '<input id="prefilled" type="text" value="UNCLASSIFIED" data-ezclassify-controller="marking">';
+            '<input id="prefilled" type="text" value="UNRESTRICTED" data-ezclassify-controller="marking">';
         const context = asContext((await createTestEngine()) as never);
         new EzClassifyUI(context, { root }).destroy();
         forms = new EzClassifyUI(context, { root });
@@ -970,11 +970,11 @@ describe('MarkingField native text input', () => {
     it('retains the typed value through destroy and remount while removing the old editor', async () => {
         const { input, editor } = await mountInput();
         editor.focus();
-        await typeIn(editor, 'UNCLASSIFIED');
+        await typeIn(editor, 'UNRESTRICTED');
         forms!.destroy();
         forms = null;
         await wait(200);
-        expect(input.value).toBe('UNCLASSIFIED');
+        expect(input.value).toBe('UNRESTRICTED');
         expect(root.contains(editor)).toBe(false);
         forms = new EzClassifyUI(
             asContext((await createTestEngine()) as never),
@@ -988,7 +988,7 @@ describe('MarkingField native text input', () => {
         ).toHaveLength(1);
         expect(
             (forms.components.get(input) as MarkingField).getRendered(),
-        ).toBe('UNCLASSIFIED');
+        ).toBe('UNRESTRICTED');
     });
 
     it('keeps readonly fields focusable without opening their picker', async () => {
@@ -998,7 +998,7 @@ describe('MarkingField native text input', () => {
         await wait();
         expect(document.activeElement).toBe(editor);
         expect(openSurface()).toBeNull();
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
         expect(
             (root.querySelector('.ez-field-chrome__status') as HTMLElement)
                 .inert,
@@ -1009,7 +1009,7 @@ describe('MarkingField native text input', () => {
         const { input, editor, field } = await mountInput(
             'autocomplete="on" spellcheck="true" style="color: red"',
         );
-        await field.setValue('UNCLASSIFIED');
+        await field.setValue('UNRESTRICTED');
         field.destroy();
         await wait();
         expect(root.contains(input)).toBe(true);
@@ -1018,7 +1018,7 @@ describe('MarkingField native text input', () => {
         expect(input.getAttribute('autocomplete')).toBe('on');
         expect(input.getAttribute('spellcheck')).toBe('true');
         expect(input.getAttribute('style')).toBe('color: red');
-        expect(input.value).toBe('UNCLASSIFIED');
+        expect(input.value).toBe('UNRESTRICTED');
         forms!.destroy();
         forms = new EzClassifyUI(
             asContext((await createTestEngine()) as never),
@@ -1030,7 +1030,7 @@ describe('MarkingField native text input', () => {
         expect(
             root.querySelectorAll('textarea.marking-field-host'),
         ).toHaveLength(1);
-        expect(input.value).toBe('UNCLASSIFIED');
+        expect(input.value).toBe('UNRESTRICTED');
     });
 });
 
@@ -1044,9 +1044,9 @@ describe('MarkingField format', () => {
         await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         input.focus();
-        await typeIn(input, 'SECRET//NOFORN');
+        await typeIn(input, 'SEALED//NOPOST');
         await commit(input);
-        expect(input.value).toBe('NOFORN//SECRET');
+        expect(input.value).toBe('NOPOST//SEALED');
     });
 
     it("writes the scheme's whole default when no format is named", async () => {
@@ -1058,25 +1058,25 @@ describe('MarkingField format', () => {
         await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         input.focus();
-        await typeIn(input, 'NOFORN//SECRET');
+        await typeIn(input, 'NOPOST//SEALED');
         await commit(input);
-        expect(input.value).toBe('SECRET//NOFORN');
+        expect(input.value).toBe('SEALED//NOPOST');
     });
 });
 
 describe('MarkingField', () => {
     it('moves only from the collapsed text end to branding without committing its draft', async () => {
-        const { input, field } = await mount('SECRET');
+        const { input, field } = await mount('SEALED');
         const before = field.getRendered();
         input.focus();
-        typeText(input, 'SEC');
+        typeText(input, 'SEA');
         await wait();
         input.setSelectionRange(input.value.length, input.value.length);
         press(input, 'ArrowRight');
         const brand = root.querySelector<HTMLElement>('.ez-status-mark')!;
         expect(document.activeElement).toBe(brand);
         await wait(180);
-        expect(input.value).toBe('SEC');
+        expect(input.value).toBe('SEA');
         expect(field.getRendered()).toBe(before);
         press(brand, 'ArrowLeft');
         expect(document.activeElement).toBe(input);
@@ -1088,7 +1088,7 @@ describe('MarkingField', () => {
 
     it('keeps host block margins in the resting display', async () => {
         root.innerHTML =
-            '<textarea id="mf" style="margin-top: 6px; margin-bottom: 8px" data-ezclassify-controller="marking">SECRET</textarea>';
+            '<textarea id="mf" style="margin-top: 6px; margin-bottom: 8px" data-ezclassify-controller="marking">SEALED</textarea>';
         forms = new EzClassifyUI(
             asContext((await createTestEngine()) as never),
             {
@@ -1104,7 +1104,7 @@ describe('MarkingField', () => {
     });
 
     it('mounts, enhancing the host input in place with a painted display', async () => {
-        const { input } = await mount('SECRET//NOFORN');
+        const { input } = await mount('SEALED//NOPOST');
 
         expect(input.classList.contains('marking-field-host')).toBe(true);
         expect(input.closest('.marking-field-wrap')).not.toBeNull();
@@ -1122,15 +1122,15 @@ describe('MarkingField', () => {
         expect(display.style.display).not.toBe('none');
         const tokens = display.querySelectorAll('.marking-field-token');
         expect(Array.from(tokens).map((t) => t.textContent)).toEqual([
-            'SECRET',
-            'NOFORN',
+            'SEALED',
+            'NOPOST',
         ]);
     });
 
     it('uses an existing textarea as its wrapping editor', async () => {
         // The textarea host permits a long marking to wrap without horizontal
         // scrolling or clipping.
-        const { input } = await mount('SECRET');
+        const { input } = await mount('SEALED');
         expect(input.tagName).toBe('TEXTAREA');
     });
 
@@ -1149,7 +1149,7 @@ describe('MarkingField', () => {
         // captureAndMirrorStyles copies the host border, background, and padding
         // onto the display. Explicit host styles make the assertions check copied
         // values without relying on jsdom's incomplete textarea defaults.
-        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking" style="border: 3px solid rgb(10, 20, 30); background-color: rgb(40, 50, 60); padding: 7px;">SECRET</textarea>`;
+        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking" style="border: 3px solid rgb(10, 20, 30); background-color: rgb(40, 50, 60); padding: 7px;">SEALED</textarea>`;
         forms = new EzClassifyUI(
             asContext((await createTestEngine()) as never),
             {
@@ -1166,14 +1166,14 @@ describe('MarkingField', () => {
     });
 
     it('grows the textarea to fit its content while editing instead of showing an internal scrollbar', async () => {
-        const { input } = await mount('SECRET');
+        const { input } = await mount('SEALED');
         input.dispatchEvent(new FocusEvent('focus'));
         await wait();
         // syncHostHeight() ran (via setEditingMode) and set an explicit
         // height rather than leaving the browser default in place.
         expect(input.style.height).not.toBe('');
 
-        input.value = input.value + '//NOFORN//ORCON';
+        input.value = input.value + '//NOPOST//ORBIT';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         // syncHostHeight() re-runs on every keystroke (see onInput), not just
         // on focus, so a growing value keeps the box in sync as it's typed
@@ -1186,7 +1186,7 @@ describe('MarkingField', () => {
         // excludes borders. The host height must add both borders to keep the
         // last line visible. Stub a nonzero scrollHeight and real border widths
         // because jsdom has no layout engine.
-        const { input } = await mount('SECRET');
+        const { input } = await mount('SEALED');
         Object.defineProperty(input, 'scrollHeight', {
             configurable: true,
             value: 57,
@@ -1204,7 +1204,7 @@ describe('MarkingField', () => {
         // The resting host uses absolute positioning with inset:0 to match the
         // display. Returning to rest must clear the editing height so the
         // height does not over-constrain top and bottom (CSS2.1 10.6.4).
-        const { input } = await mount('SECRET');
+        const { input } = await mount('SEALED');
         input.dispatchEvent(new FocusEvent('focus'));
         await wait();
         // jsdom's scrollHeight is always 0 (see the border test above), so
@@ -1240,7 +1240,7 @@ describe('MarkingField', () => {
     });
 
     it('keeps the host input in the tab order and accessibility tree at rest (never display:none)', async () => {
-        const { input } = await mount('SECRET//NOFORN');
+        const { input } = await mount('SEALED//NOPOST');
 
         // The actual bug: display:none removes an element from the tab order
         // and the accessibility tree entirely, so a keyboard/screen-reader
@@ -1260,7 +1260,7 @@ describe('MarkingField', () => {
     });
 
     it('enters edit mode on focus, and opens the picker on a request with the current concepts listed', async () => {
-        const { input } = await mount('SECRET');
+        const { input } = await mount('SEALED');
         input.focus();
         await wait();
 
@@ -1273,7 +1273,7 @@ describe('MarkingField', () => {
         await wait();
         expect(openSurface()).not.toBeNull();
         expect(rows().length).toBeGreaterThan(0);
-        expect(rowFor('SECRET')?.getAttribute('aria-selected')).toBe('true');
+        expect(rowFor('SEALED')?.getAttribute('aria-selected')).toBe('true');
     });
 
     it('scopes the suggestion dropdown to the bound category', async () => {
@@ -1290,15 +1290,15 @@ describe('MarkingField', () => {
         await openPicker(input);
 
         const labels = rowLabels();
-        expect(labels).toContain('NOFORN');
-        expect(labels).toContain('ORCON');
-        expect(labels).not.toContain('UNCLASSIFIED');
-        expect(labels).not.toContain('SECRET');
+        expect(labels).toContain('NOPOST');
+        expect(labels).toContain('ORBIT');
+        expect(labels).not.toContain('UNRESTRICTED');
+        expect(labels).not.toContain('SEALED');
     });
 
     it('repositions the open picker on page scroll, same as every other field', async () => {
         // The open picker must follow the host's viewport position on page scroll.
-        const { input } = await mount('SECRET');
+        const { input } = await mount('SEALED');
         await openPicker(input);
 
         const surface = openSurface()!;
@@ -1329,7 +1329,7 @@ describe('MarkingField', () => {
         const vv = new FakeVisualViewport();
         installVisualViewport(vv);
         try {
-            const { input } = await mount('SECRET');
+            const { input } = await mount('SEALED');
             const wrap = input.closest('.marking-field-wrap') as HTMLElement;
             vi.spyOn(input, 'getBoundingClientRect').mockReturnValue(
                 viewportRect(300, 340),
@@ -1376,58 +1376,58 @@ describe('MarkingField', () => {
     it('filters by the token being typed, arms the best match, Tab accepts it, and the commit stores it', async () => {
         const { input, field } = await mount('');
         input.focus();
-        await typeIn(input, 'SEC');
+        await typeIn(input, 'SEA');
 
-        expect(activeRow(input)?.textContent).toContain('SECRET');
+        expect(activeRow(input)?.textContent).toContain('SEALED');
 
         const tab = press(input, 'Tab');
         await wait();
         expect(tab.defaultPrevented).toBe(true);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
         // Accepting fills the draft; the commit (Enter or leaving) stores it.
         expect(field.getAssertions()).toEqual([]);
         await commit(input);
 
-        expect(field.getRendered()).toBe('SECRET');
+        expect(field.getRendered()).toBe('SEALED');
         expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
     });
 
     it('Tab accepts the armed row, and the next Tab commits it on the way to the status mark', async () => {
         const { input, field } = await mount('');
         input.focus();
-        await typeIn(input, 'SEC');
-        expect(activeRow(input)?.textContent).toContain('SECRET');
+        await typeIn(input, 'SEA');
+        expect(activeRow(input)?.textContent).toContain('SEALED');
 
         expect(tabFrom(input).defaultPrevented).toBe(true);
         await wait();
         expect(document.activeElement).toBe(input);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
         expect(field.getAssertions()).toEqual([]);
 
         expect(tabFrom(input).defaultPrevented).toBe(false);
         expect(document.activeElement).toBe(statusMark());
         await wait(250);
-        expect(field.getRendered()).toBe('SECRET');
+        expect(field.getRendered()).toBe('SEALED');
         expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
     });
 
     it('shows already-selected concepts as checked rows and removes one on select', async () => {
-        const { input, field } = await mount('SECRET//NOFORN');
+        const { input, field } = await mount('SEALED//NOPOST');
         await openPicker(input);
 
         const checked = rows().filter(
             (r) => r.getAttribute('aria-selected') === 'true',
         );
         expect(checked.length).toBe(2);
-        const nofornRow = rowFor('NOFORN')!;
-        expect(nofornRow.getAttribute('aria-selected')).toBe('true');
+        const nopostRow = rowFor('NOPOST')!;
+        expect(nopostRow.getAttribute('aria-selected')).toBe('true');
         expect(
-            nofornRow.querySelector('.ez-composer__check')?.textContent,
+            nopostRow.querySelector('.ez-composer__check')?.textContent,
         ).toBe('\u2713');
 
-        nofornRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        nopostRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
-        expect(input.value.trim()).toBe('SECRET');
+        expect(input.value.trim()).toBe('SEALED');
         await commit(input);
 
         expect(
@@ -1436,7 +1436,7 @@ describe('MarkingField', () => {
                 .map((a) => a.conceptId)
                 .sort(),
         ).toEqual(['S']);
-        expect(field.getRendered()).toBe('SECRET');
+        expect(field.getRendered()).toBe('SEALED');
     });
 
     it("keeps a filled single-choice category's selected member checked, never arms it, and arms the addable match instead", async () => {
@@ -1444,7 +1444,7 @@ describe('MarkingField', () => {
         // single-choice value and an addable concept elsewhere must arm the
         // addable one. Arming the checked row made Enter a trap that removed
         // the value the user had.
-        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SECRET</textarea>`;
+        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SEALED</textarea>`;
         forms = new EzClassifyUI(
             asContext(
                 (await createTestEngine({
@@ -1457,32 +1457,32 @@ describe('MarkingField', () => {
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         input.focus();
 
-        // "S" prefix-matches both SECRET (level, already selected) and
+        // "S" prefix-matches both SEALED (level, already selected) and
         // SPECAT (caveat, addable, a different category).
-        await typeIn(input, 'SECRET/S', 120);
+        await typeIn(input, 'SEALED/S', 120);
 
-        // SECRET renders checked, its action is Remove, and it is not armed.
-        const secret = rowFor('SECRET')!;
-        expect(secret.getAttribute('aria-selected')).toBe('true');
-        expect(secret.textContent).toContain('removes it');
+        // SEALED renders checked, its action is Remove, and it is not armed.
+        const sealed = rowFor('SEALED')!;
+        expect(sealed.getAttribute('aria-selected')).toBe('true');
+        expect(sealed.textContent).toContain('removes it');
 
         // Armed: SPECAT, the addable match.
         expect(activeRow(input)?.textContent).toContain('SPECAT');
         expect(activeRow(input)?.getAttribute('aria-selected')).toBe('false');
 
-        // UNCLASSIFIED matches "s" only mid-word: it waits behind "more",
+        // UNRESTRICTED matches "s" only mid-word: it waits behind "more",
         // and when shown it says it replaces the selected value.
-        expect(rowLabels()).not.toContain('UNCLASSIFIED');
+        expect(rowLabels()).not.toContain('UNRESTRICTED');
         const more = rows().find((r) => r.dataset.kind === 'more')!;
         more.click();
         await wait();
-        expect(rowFor('UNCLASSIFIED')?.textContent).toContain(
-            'replaces SECRET',
+        expect(rowFor('UNRESTRICTED')?.textContent).toContain(
+            'replaces SEALED',
         );
     });
 
     it('keeps the status mark and clear inline at its trailing edge, reserving their room on both layers', async () => {
-        const { input } = await mount('SECRET');
+        const { input } = await mount('SEALED');
         const wrap = input.closest('.marking-field-wrap') as HTMLElement;
         const display = wrap.querySelector(':scope > .marking-field-display')!;
         expectInlineChrome(wrap, [display, input]);
@@ -1509,7 +1509,7 @@ describe('MarkingField', () => {
     });
 
     it('leaves its chrome in place while the picker is open', async () => {
-        const { input } = await mount('SECRET');
+        const { input } = await mount('SEALED');
         const wrap = input.closest('.marking-field-wrap') as HTMLElement;
         const chrome = expectInlineChrome(wrap, [input]);
         const atRest = [chrome.className, [...chrome.children]];
@@ -1525,7 +1525,7 @@ describe('MarkingField', () => {
     });
 
     it('paints per-token colors at rest and repaints on blur', async () => {
-        const { input } = await mount('SECRET//NOFORN');
+        const { input } = await mount('SEALED//NOPOST');
         input.focus();
         await wait();
         expect(input.classList.contains('marking-field-host--resting')).toBe(
@@ -1563,7 +1563,7 @@ describe('MarkingField', () => {
 
     it('carries component themes to a sibling field and respects explicit category colors', async () => {
         const input = document.createElement('textarea');
-        input.value = 'SECRET//NOFORN';
+        input.value = 'SEALED//NOPOST';
         const container = document.createElement('div');
         root.append(input, container);
         setMountHost(container, input);
@@ -1574,7 +1574,7 @@ describe('MarkingField', () => {
             categoryColors: { caveat: '#543210' },
         });
         try {
-            await field.setValue('SECRET//NOFORN');
+            await field.setValue('SEALED//NOPOST');
             const wrap = input.closest<HTMLElement>('.marking-field-wrap')!;
             expect(wrap.parentElement).toBe(root);
             expect(wrap.style.getPropertyValue('--ez-color-primary')).toBe(
@@ -1585,8 +1585,8 @@ describe('MarkingField', () => {
                 '.marking-field-token',
             );
             expect(Array.from(tokens, (token) => token.textContent)).toEqual([
-                'SECRET',
-                'NOFORN',
+                'SEALED',
+                'NOPOST',
             ]);
             expect(tokens[0].hasAttribute('data-ez-themed-category')).toBe(
                 true,
@@ -1674,7 +1674,7 @@ describe('MarkingField', () => {
                 source: 'test',
             },
             {
-                conceptId: 'NF',
+                conceptId: 'NP',
                 categoryId: 'caveat',
                 confidence: 'certain',
                 source: 'test',
@@ -1686,18 +1686,18 @@ describe('MarkingField', () => {
         const display = root.querySelector(
             '.marking-field-display',
         ) as HTMLDivElement;
-        // "SECRET//NOFORN": the "//" category separator is a direct text
+        // "SEALED//NOPOST": the "//" category separator is a direct text
         // node of the display, never wrapped in the underlined run class.
         const runTexts = Array.from(
             display.querySelectorAll('.marking-field-token-run'),
         ).map((r) => r.textContent);
-        expect(runTexts).toEqual(['SECRET', 'NOFORN']);
-        expect(display.textContent).toBe('SECRET//NOFORN');
+        expect(runTexts).toEqual(['SEALED', 'NOPOST']);
+        expect(display.textContent).toBe('SEALED//NOPOST');
     });
 
     it("paints a value's own per-value affix inside the token it frames", async () => {
         // `each` is what the format writes around EVERY value of a field, so
-        // the "(" and ")" of "(NOFORN)" belong to that value the way its
+        // the "(" and ")" of "(NOPOST)" belong to that value the way its
         // letters do. Painted outside the token span they read as loose
         // punctuation: the underline stops at the parenthesis and the concept
         // tooltip does not cover it.
@@ -1719,13 +1719,13 @@ describe('MarkingField', () => {
                 source: 'test',
             },
             {
-                conceptId: 'NF',
+                conceptId: 'NP',
                 categoryId: 'caveat',
                 confidence: 'certain',
                 source: 'test',
             },
             {
-                conceptId: 'ORCON',
+                conceptId: 'ORBIT',
                 categoryId: 'caveat',
                 confidence: 'certain',
                 source: 'test',
@@ -1739,7 +1739,7 @@ describe('MarkingField', () => {
         ) as HTMLDivElement;
         // The framing is real: the engine wrote it, and the display's text is
         // still the rendered string character for character.
-        expect(display.textContent).toBe('SECRET//(NOFORN)/(ORCON)');
+        expect(display.textContent).toBe('SEALED//(NOPOST)/(ORBIT)');
         // Each framed value is one token, parentheses included. The "/" that
         // joins two values stays outside, because a separator joins values
         // rather than belonging to one.
@@ -1747,7 +1747,7 @@ describe('MarkingField', () => {
             Array.from(display.querySelectorAll('.marking-field-token')).map(
                 (t) => t.textContent,
             ),
-        ).toEqual(['SECRET', '(NOFORN)', '(ORCON)']);
+        ).toEqual(['SEALED', '(NOPOST)', '(ORBIT)']);
         // Painted, not merely contained: the affix is underlined with the
         // value, so the token reads as one run instead of an underline that
         // starts after the parenthesis.
@@ -1755,7 +1755,7 @@ describe('MarkingField', () => {
             Array.from(
                 display.querySelectorAll('.marking-field-token-run'),
             ).map((r) => r.textContent),
-        ).toEqual(['SECRET', '(NOFORN)', '(ORCON)']);
+        ).toEqual(['SEALED', '(NOPOST)', '(ORBIT)']);
     });
 
     it('claims no framing the rendered string does not actually carry', async () => {
@@ -1784,7 +1784,7 @@ describe('MarkingField', () => {
                 source: 'test',
             },
             {
-                conceptId: 'NF',
+                conceptId: 'NP',
                 categoryId: 'caveat',
                 confidence: 'certain',
                 source: 'test',
@@ -1793,7 +1793,7 @@ describe('MarkingField', () => {
             // characters after it: a suffix claimed without looking would
             // swallow the "/" that joins the two.
             {
-                conceptId: 'ORCON',
+                conceptId: 'ORBIT',
                 categoryId: 'caveat',
                 confidence: 'certain',
                 source: 'test',
@@ -1807,14 +1807,14 @@ describe('MarkingField', () => {
         ) as HTMLDivElement;
         // The scheme is the same `withEachAffix` one whose layout declares "("
         // and ")" for the caveat category, and which the test above paints as
-        // "(NOFORN)". Only the rendered string is different here, and the
+        // "(NOPOST)". Only the rendered string is different here, and the
         // paint took neither parenthesis, because neither is in the text.
-        expect(display.textContent).toBe('SECRET//NOFORN/ORCON');
+        expect(display.textContent).toBe('SEALED//NOPOST/ORBIT');
         expect(
             Array.from(display.querySelectorAll('.marking-field-token')).map(
                 (t) => t.textContent,
             ),
-        ).toEqual(['SECRET', 'NOFORN', 'ORCON']);
+        ).toEqual(['SEALED', 'NOPOST', 'ORBIT']);
     });
 
     it('leaves framing alone when the rendered string did not write it around the value', async () => {
@@ -1832,7 +1832,7 @@ describe('MarkingField', () => {
                 source: 'test',
             },
             {
-                conceptId: 'NF',
+                conceptId: 'NP',
                 categoryId: 'caveat',
                 confidence: 'certain',
                 source: 'test',
@@ -1845,12 +1845,12 @@ describe('MarkingField', () => {
             '.marking-field-display',
         ) as HTMLDivElement;
         // Same scheme without `each`: nothing extra is claimed.
-        expect(display.textContent).toBe('SECRET//NOFORN');
+        expect(display.textContent).toBe('SEALED//NOPOST');
         expect(
             Array.from(display.querySelectorAll('.marking-field-token')).map(
                 (t) => t.textContent,
             ),
-        ).toEqual(['SECRET', 'NOFORN']);
+        ).toEqual(['SEALED', 'NOPOST']);
     });
 
     it('underlines with text-decoration, not a border/padding box, so painting a token costs no line height', () => {
@@ -1873,14 +1873,14 @@ describe('MarkingField', () => {
     });
 
     it('uses native concept titles on painted tokens without a dwell popup', async () => {
-        const { input } = await mount('SECRET//NOFORN');
+        const { input } = await mount('SEALED//NOPOST');
         input.dispatchEvent(new FocusEvent('blur'));
         await wait(200);
         const element = root.querySelector<HTMLElement>(
             '.marking-field-token',
         )!;
-        expect(element.title).toContain('Secret');
-        expect(element.getAttribute('aria-description')).toContain('Secret');
+        expect(element.title).toContain('Sealed');
+        expect(element.getAttribute('aria-description')).toContain('Sealed');
         const focused = document.activeElement;
         element.dispatchEvent(new Event('mouseenter'));
         await wait(350);
@@ -1891,7 +1891,7 @@ describe('MarkingField', () => {
     });
 
     it('honors the data-ezclassify-no-tooltips opt-out for painted tokens', async () => {
-        root.innerHTML = `<div data-ezclassify-no-tooltips><textarea id="mf" data-ezclassify-controller="marking">SECRET</textarea></div>`;
+        root.innerHTML = `<div data-ezclassify-no-tooltips><textarea id="mf" data-ezclassify-controller="marking">SEALED</textarea></div>`;
         forms = new EzClassifyUI(
             asContext((await createTestEngine()) as never),
             {
@@ -1915,7 +1915,7 @@ describe('MarkingField', () => {
     });
 
     it('returns to edit mode with the caret set on a click over the painted display', async () => {
-        const { input } = await mount('SECRET');
+        const { input } = await mount('SEALED');
         const display = root.querySelector(
             '.marking-field-display',
         ) as HTMLDivElement;
@@ -1942,7 +1942,7 @@ describe('MarkingField', () => {
         const { input } = await mount('');
         const events: Event[] = [];
         input.focus();
-        await typeIn(input, 'SEC');
+        await typeIn(input, 'SEA');
         input.addEventListener('input', (e) => events.push(e));
 
         press(input, 'Tab');
@@ -1953,7 +1953,7 @@ describe('MarkingField', () => {
         await commit(input);
         expect(events.length).toBeGreaterThan(0);
         expect(events[0].bubbles).toBe(true);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
     });
 
     it('reconciles typed-but-unaccepted text through the engine on blur (backspace and retype, never accepted from the dropdown)', async () => {
@@ -1964,13 +1964,13 @@ describe('MarkingField', () => {
         // Type a full valid marking, backspace it to an invalid partial, then
         // retype it back to valid: entirely locally, never accepted via
         // Tab/Enter/a dropdown click.
-        input.value = 'SECRET';
+        input.value = 'SEALED';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         await wait();
-        input.value = 'SECR';
+        input.value = 'SEAL';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         await wait();
-        input.value = 'SECRET';
+        input.value = 'SEALED';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         await wait();
 
@@ -1979,20 +1979,20 @@ describe('MarkingField', () => {
 
         // After blur, host text, painted tokens, and getAssertions() must all
         // reflect the typed marking.
-        expect(input.value).toBe('SECRET');
-        expect(field.getRendered()).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
+        expect(field.getRendered()).toBe('SEALED');
         expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
         const display = root.querySelector(
             '.marking-field-display',
         ) as HTMLDivElement;
         const tokens = display.querySelectorAll('.marking-field-token');
         expect(Array.from(tokens).map((t) => t.textContent)).toEqual([
-            'SECRET',
+            'SEALED',
         ]);
     });
 
     it('keeps unrecognized typed text on blur as a visible invalid draft and stores nothing', async () => {
-        const { input, field } = await mount('SECRET');
+        const { input, field } = await mount('SEALED');
         input.focus();
         await typeIn(input, 'totally bogus');
 
@@ -2002,7 +2002,7 @@ describe('MarkingField', () => {
         // stays on screen (not the placeholder, not the old paint), marked
         // invalid, with the reason under the field.
         expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
-        expect(field.getRendered()).toBe('SECRET');
+        expect(field.getRendered()).toBe('SEALED');
         expect(input.value).toBe('totally bogus');
         expect(input.classList.contains('marking-field-host--resting')).toBe(
             false,
@@ -2019,14 +2019,14 @@ describe('MarkingField', () => {
         input.focus();
         press(input, 'Escape');
         await wait();
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
         expect(input.validity.valid).toBe(true);
     });
 
     it('names the broken rule, not "not recognized", for a fully read draft with two values in a single-choice category', async () => {
-        const { input, field } = await mount('SECRET');
+        const { input, field } = await mount('SEALED');
         input.focus();
-        await typeIn(input, 'SECRET//UNCLASSIFIED');
+        await typeIn(input, 'SEALED//UNRESTRICTED');
 
         // While typing: the row says it will not save and why, with both
         // values still on screen for the rule to talk about.
@@ -2036,7 +2036,7 @@ describe('MarkingField', () => {
         expect(result.dataset.state).toBe('incomplete');
         expect(
             result.querySelector('.ez-composer__result-value')!.textContent,
-        ).toBe('SECRET//UNCLASSIFIED');
+        ).toBe('SEALED//UNRESTRICTED');
         const rule = result.querySelector('.ez-composer__result-rule');
         expect(rule?.textContent).toMatch(/allows one value/);
         expect(rule?.textContent).not.toMatch(/not recognized/);
@@ -2046,7 +2046,7 @@ describe('MarkingField', () => {
         // Nothing was stored and nothing was silently dropped: the text stays,
         // and the note under the field repeats the rule.
         expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
-        expect(input.value).toBe('SECRET//UNCLASSIFIED');
+        expect(input.value).toBe('SEALED//UNRESTRICTED');
         expect(input.getAttribute('aria-invalid')).toBe('true');
         const note = root.querySelector('.ez-composer-note') as HTMLElement;
         expect(note.textContent).toMatch(/allows one value/);
@@ -2085,8 +2085,8 @@ describe('MarkingField', () => {
         // MAIN is certain/user-asserted but no field binds the 'branch'
         // category, so its label has no literal text anywhere in the
         // rendered/typed value.
-        expect(field.getRendered()).toBe('SECRET');
-        expect(input.value).toBe('SECRET');
+        expect(field.getRendered()).toBe('SEALED');
+        expect(input.value).toBe('SEALED');
 
         input.dispatchEvent(new FocusEvent('focus'));
         await wait();
@@ -2104,18 +2104,18 @@ describe('MarkingField', () => {
     });
 
     it('un-checks a row live when its trailing text is deleted, without waiting for blur', async () => {
-        const { input, field } = await mount('SECRET//NOFORN');
+        const { input, field } = await mount('SEALED//NOPOST');
         input.focus();
 
-        // Backspace "NOFORN" off the end, never accepted or removed via the
+        // Backspace "NOPOST" off the end, never accepted or removed via the
         // list.
-        await typeIn(input, 'SECRET//', 120);
+        await typeIn(input, 'SEALED//', 120);
 
-        expect(rowFor('NOFORN')?.getAttribute('aria-selected')).toBe('false');
+        expect(rowFor('NOPOST')?.getAttribute('aria-selected')).toBe('false');
         // Right after the separator the chosen level is not listed: it has no
         // next part to give.
-        expect(rowFor('SECRET')).toBeUndefined();
-        expect(resultValue()).toBe('SECRET');
+        expect(rowFor('SEALED')).toBeUndefined();
+        expect(resultValue()).toBe('SEALED');
 
         // Still focused, never committed: the stored value has not changed.
         expect(
@@ -2123,14 +2123,14 @@ describe('MarkingField', () => {
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['NF', 'S']);
+        ).toEqual(['NP', 'S']);
     });
 
     // After a partial delete, accepting a dropdown row must reconcile with
     // the live typed marking before adding the new assertion. Deleted
     // concepts must stay deleted in the committed marking.
     it('does not resurrect deleted concepts when a new one is accepted after a partial delete', async () => {
-        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SECRET//SI/TK/NOFORN</textarea>`;
+        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SEALED//SX/TX/NOPOST</textarea>`;
         forms = new EzClassifyUI(
             asContext(
                 (await createTestEngine({
@@ -2148,31 +2148,31 @@ describe('MarkingField', () => {
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['NF', 'S', 'SI', 'TK']);
+        ).toEqual(['NP', 'S', 'SX', 'TX']);
 
-        // Delete "SI/TK/NOFORN" off the end, down to "SECRET//".
-        await typeIn(input, 'SECRET//', 120);
-        const relRow = rowFor('REL')!;
+        // Delete "SX/TX/NOPOST" off the end, down to "SEALED//".
+        await typeIn(input, 'SEALED//', 120);
+        const relRow = rowFor('USE')!;
         expect(relRow).toBeTruthy();
 
         relRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
         await commit(input);
 
-        // Only the surviving prefix (SECRET) plus the accepted concept (REL):
-        // SI/TK/NOFORN must NOT be back.
+        // Only the surviving prefix (SEALED) plus the accepted concept (USE):
+        // SX/TX/NOPOST must NOT be back.
         expect(
             field
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['REL', 'S']);
-        expect(field.getRendered()).toBe('SECRET//REL');
-        expect(input.value).toBe('SECRET//REL');
+        ).toEqual(['S', 'USE']);
+        expect(field.getRendered()).toBe('SEALED//USE');
+        expect(input.value).toBe('SEALED//USE');
     });
 
     it('does not resurrect deleted concepts when the survivor is removed via checked-row toggle-off after a partial delete', async () => {
-        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SECRET//SI/TK/NOFORN</textarea>`;
+        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SEALED//SX/TX/NOPOST</textarea>`;
         forms = new EzClassifyUI(
             asContext(
                 (await createTestEngine({
@@ -2186,20 +2186,20 @@ describe('MarkingField', () => {
         const field = forms.components.get(input) as MarkingField;
         input.focus();
 
-        // Delete "TK/NOFORN" off the end, leaving "SECRET//SI/". SI is the
+        // Delete "TX/NOPOST" off the end, leaving "SEALED//SX/". SX is the
         // one surviving, still-checked caveat.
-        await typeIn(input, 'SECRET//SI/', 120);
-        const siRow = rowFor('SI')!;
-        expect(siRow.getAttribute('aria-selected')).toBe('true');
+        await typeIn(input, 'SEALED//SX/', 120);
+        const sxRow = rowFor('SX')!;
+        expect(sxRow.getAttribute('aria-selected')).toBe('true');
 
-        // Toggle SI off via its checked row.
-        siRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        // Toggle SX off via its checked row.
+        sxRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
         await commit(input);
 
-        // TK/NOFORN stay gone; SI is removed too, leaving the level concept.
+        // TX/NOPOST stay gone; SX is removed too, leaving the level concept.
         expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
-        expect(field.getRendered()).toBe('SECRET');
+        expect(field.getRendered()).toBe('SEALED');
     });
 
     it('carries a render-suppressed certain concept through an accept that follows a partial delete', async () => {
@@ -2227,19 +2227,19 @@ describe('MarkingField', () => {
                 source: 'user',
             },
             {
-                conceptId: 'SI',
+                conceptId: 'SX',
                 categoryId: 'caveat',
                 confidence: 'certain',
                 source: 'user',
             },
             {
-                conceptId: 'TK',
+                conceptId: 'TX',
                 categoryId: 'caveat',
                 confidence: 'certain',
                 source: 'user',
             },
             {
-                conceptId: 'NF',
+                conceptId: 'NP',
                 categoryId: 'caveat',
                 confidence: 'certain',
                 source: 'user',
@@ -2251,25 +2251,25 @@ describe('MarkingField', () => {
                 source: 'user',
             },
         ]);
-        expect(field.getRendered()).toBe('SECRET//NOFORN/SI/TK');
+        expect(field.getRendered()).toBe('SEALED//NOPOST/SX/TX');
 
         input.focus();
-        await typeIn(input, 'SECRET//', 120);
-        const relRow = rowFor('REL')!;
+        await typeIn(input, 'SEALED//', 120);
+        const relRow = rowFor('USE')!;
         expect(relRow).toBeTruthy();
         relRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
         await commit(input);
 
         // MAIN survives (carried forward, still invisible to the format);
-        // SI/TK/NOFORN stay gone; REL is the new addition.
+        // SX/TX/NOPOST stay gone; USE is the new addition.
         expect(
             field
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['MAIN', 'REL', 'S']);
-        expect(field.getRendered()).toBe('SECRET//REL');
+        ).toEqual(['MAIN', 'S', 'USE']);
+        expect(field.getRendered()).toBe('SEALED//USE');
     });
 
     describe('a complete token under the caret', () => {
@@ -2282,7 +2282,7 @@ describe('MarkingField', () => {
             input: HTMLTextAreaElement;
             field: MarkingField;
         }> {
-            root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">UNCLASSIFIED//ORCON</textarea>`;
+            root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">UNRESTRICTED//ORBIT</textarea>`;
             forms = new EzClassifyUI(
                 asContext(
                     (await createTestEngine({
@@ -2295,7 +2295,7 @@ describe('MarkingField', () => {
             const input = document.getElementById('mf') as HTMLTextAreaElement;
             const field = forms.components.get(input) as MarkingField;
             input.focus();
-            await typeIn(input, 'secret//si/tk', 120);
+            await typeIn(input, 'sealed//sx/tx', 120);
             return { input, field };
         }
 
@@ -2308,19 +2308,19 @@ describe('MarkingField', () => {
 
         it('shows the token own concept checked, arms nothing, and names no action for it', async () => {
             const { input } = await typeThreeTokens();
-            const row = rowFor('TK')!;
+            const row = rowFor('TX')!;
             expect(row.getAttribute('aria-selected')).toBe('true');
             expect(row.textContent).not.toContain('Remove');
             expect(activeRow(input)).toBeNull();
-            expect(resultValue()).toBe('SECRET//SI/TK');
+            expect(resultValue()).toBe('SEALED//SX/TX');
         });
 
         it('Enter commits all three facts', async () => {
             const { input, field } = await typeThreeTokens();
             await commit(input);
-            expect(conceptIds(field)).toEqual(['S', 'SI', 'TK']);
-            expect(field.getRendered()).toBe('SECRET//SI/TK');
-            expect(input.value).toBe('SECRET//SI/TK');
+            expect(conceptIds(field)).toEqual(['S', 'SX', 'TX']);
+            expect(field.getRendered()).toBe('SEALED//SX/TX');
+            expect(input.value).toBe('SEALED//SX/TX');
         });
 
         it('Tab leaves the field for its status mark and commits all three facts', async () => {
@@ -2329,8 +2329,8 @@ describe('MarkingField', () => {
             expect(tab.defaultPrevented).toBe(false);
             expect(document.activeElement).toBe(statusMark());
             await wait(250);
-            expect(conceptIds(field)).toEqual(['S', 'SI', 'TK']);
-            expect(input.value).toBe('SECRET//SI/TK');
+            expect(conceptIds(field)).toEqual(['S', 'SX', 'TX']);
+            expect(input.value).toBe('SEALED//SX/TX');
             expect(openSurface()).toBeNull();
         });
 
@@ -2385,7 +2385,7 @@ describe('MarkingField', () => {
                 // between the finger going down and coming up, moving the
                 // control out from under it.
                 expect(openSurface()).toBeNull();
-                expect(conceptIds(field)).toEqual(['S', 'SI', 'TK']);
+                expect(conceptIds(field)).toEqual(['S', 'SX', 'TX']);
                 const rendered = field.getRendered();
 
                 tap(other);
@@ -2399,40 +2399,40 @@ describe('MarkingField', () => {
 
         it('a click on the row keeps all three facts', async () => {
             const { input, field } = await typeThreeTokens();
-            rowFor('TK')!.dispatchEvent(
+            rowFor('TX')!.dispatchEvent(
                 new MouseEvent('click', { bubbles: true }),
             );
             await wait();
             await commit(input);
-            expect(conceptIds(field)).toEqual(['S', 'SI', 'TK']);
-            expect(input.value).toBe('SECRET//SI/TK');
+            expect(conceptIds(field)).toEqual(['S', 'SX', 'TX']);
+            expect(input.value).toBe('SEALED//SX/TX');
         });
 
         it('blur lands on the same three facts', async () => {
             const { input, field } = await typeThreeTokens();
             await leave(input);
-            expect(conceptIds(field)).toEqual(['S', 'SI', 'TK']);
-            expect(input.value).toBe('SECRET//SI/TK');
+            expect(conceptIds(field)).toEqual(['S', 'SX', 'TX']);
+            expect(input.value).toBe('SEALED//SX/TX');
         });
 
         it('a checked row removes its settled concept even while a token is typed', async () => {
             const { input, field } = await typeThreeTokens();
-            await typeIn(input, 'secret//si/s', 120);
-            const siRow = rowFor('SI')!;
-            expect(siRow.getAttribute('aria-selected')).toBe('true');
+            await typeIn(input, 'sealed//sx/s', 120);
+            const sxRow = rowFor('SX')!;
+            expect(sxRow.getAttribute('aria-selected')).toBe('true');
 
-            siRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+            sxRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
             await wait();
             await commit(input);
 
             expect(conceptIds(field)).toEqual(['S']);
-            expect(input.value).toBe('SECRET');
+            expect(input.value).toBe('SEALED');
         });
 
         it('Tab never removes a settled concept when it is the only match', async () => {
             const { input, field } = await typeThreeTokens();
             // Retyping a settled concept: its only match is its own row.
-            await typeIn(input, 'secret//tk/tk', 120);
+            await typeIn(input, 'sealed//tx/tx', 120);
             const concepts = rows().filter((r) => r.dataset.kind === 'concept');
             expect(concepts).toHaveLength(1);
             expect(activeRow(input)).toBeNull();
@@ -2443,12 +2443,12 @@ describe('MarkingField', () => {
             // Nothing was accepted, so Tab moves on, and nothing is stored
             // until the blur commit.
             expect(tab.defaultPrevented).toBe(false);
-            expect(conceptIds(field)).toEqual(['ORCON', 'U']);
+            expect(conceptIds(field)).toEqual(['ORBIT', 'U']);
         });
     });
 
     it('reads the text as typed when a row is pressed an instant after a keystroke', async () => {
-        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SECRET//SI/TK/NOFORN</textarea>`;
+        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SEALED//SX/TX/NOPOST</textarea>`;
         forms = new EzClassifyUI(
             asContext(
                 (await createTestEngine({
@@ -2462,26 +2462,26 @@ describe('MarkingField', () => {
         const field = forms.components.get(input) as MarkingField;
         await openPicker(input);
 
-        // The REL row from the PRE-keystroke render.
-        const relRow = rowFor('REL')!;
+        // The USE row from the PRE-keystroke render.
+        const relRow = rowFor('USE')!;
         expect(relRow).toBeTruthy();
 
-        // Delete "SI/TK/NOFORN" and press REL IMMEDIATELY, before the
+        // Delete "SX/TX/NOPOST" and press USE IMMEDIATELY, before the
         // keystroke's own reading lands.
-        typeText(input, 'SECRET//');
+        typeText(input, 'SEALED//');
         relRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
         await commit(input);
 
-        // The accept worked on "SECRET//" as typed, not the stale committed
-        // value: SI/TK/NOFORN must not resurrect.
+        // The accept worked on "SEALED//" as typed, not the stale committed
+        // value: SX/TX/NOPOST must not resurrect.
         expect(
             field
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['REL', 'S']);
-        expect(field.getRendered()).toBe('SECRET//REL');
+        ).toEqual(['S', 'USE']);
+        expect(field.getRendered()).toBe('SEALED//USE');
     });
 
     it('keeps a render-suppressed certain concept checked in the list across an unrelated keystroke', async () => {
@@ -2525,7 +2525,7 @@ describe('MarkingField', () => {
     });
 
     it('keeps a default-only, render-suppressed concept checked through an unrelated accept', async () => {
-        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SECRET</textarea>`;
+        root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SEALED</textarea>`;
         forms = new EzClassifyUI(
             asContext(
                 (await createTestEngine({
@@ -2553,7 +2553,7 @@ describe('MarkingField', () => {
         await typeIn(input, input.value + ' ', 120);
         expect(mainRowChecked()).toBe(true);
 
-        rowFor('NOFORN')!.dispatchEvent(
+        rowFor('NOPOST')!.dispatchEvent(
             new MouseEvent('click', { bubbles: true }),
         );
         await wait();
@@ -2565,25 +2565,25 @@ describe('MarkingField', () => {
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['MAIN', 'NF', 'S']);
+        ).toEqual(['MAIN', 'NP', 'S']);
     });
 
     it('settles a rapid type-delete-type race on the final text, not an intermediate one', async () => {
-        const { input, field } = await mount('SECRET//ORCON');
+        const { input, field } = await mount('SEALED//ORBIT');
         input.focus();
 
         // Three input events back to back: only the last reading may land.
-        typeText(input, 'SECRET//ORCO');
-        typeText(input, 'SECRET');
-        typeText(input, 'SECRET//NOFORN/');
+        typeText(input, 'SEALED//ORBI');
+        typeText(input, 'SEALED');
+        typeText(input, 'SEALED//NOPOST/');
         await vi.waitFor(() => {
-            expect(rowFor('NOFORN')?.getAttribute('aria-selected')).toBe(
+            expect(rowFor('NOPOST')?.getAttribute('aria-selected')).toBe(
                 'true',
             );
-            expect(rowFor('ORCON')?.getAttribute('aria-selected')).toBe(
+            expect(rowFor('ORBIT')?.getAttribute('aria-selected')).toBe(
                 'false',
             );
-            expect(resultValue()).toBe('SECRET//NOFORN');
+            expect(resultValue()).toBe('SEALED//NOPOST');
         });
         // Still uncommitted: the stored value is the mounted marking.
         expect(
@@ -2591,13 +2591,13 @@ describe('MarkingField', () => {
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['ORCON', 'S']);
+        ).toEqual(['ORBIT', 'S']);
     });
 
     it('two MarkingFields sharing a parent each resolve to their OWN host, with no phantom input event on mount', async () => {
         root.innerHTML = `
-            <textarea id="a" data-ezclassify-controller="marking">SECRET</textarea>
-            <textarea id="b" data-ezclassify-controller="marking">NOFORN</textarea>
+            <textarea id="a" data-ezclassify-controller="marking">SEALED</textarea>
+            <textarea id="b" data-ezclassify-controller="marking">NOPOST</textarea>
         `;
         const inputA = document.getElementById('a') as HTMLTextAreaElement;
         const inputB = document.getElementById('b') as HTMLTextAreaElement;
@@ -2621,10 +2621,10 @@ describe('MarkingField', () => {
         // have bound BOTH fields to input #a; the mount-host-registry
         // correction must leave each field on its own input with its own
         // parsed value.
-        expect(inputA.value).toBe('SECRET');
-        expect(inputB.value).toBe('NOFORN');
+        expect(inputA.value).toBe('SEALED');
+        expect(inputB.value).toBe('NOPOST');
         expect(fieldA.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
-        expect(fieldB.getAssertions().map((a) => a.conceptId)).toEqual(['NF']);
+        expect(fieldB.getAssertions().map((a) => a.conceptId)).toEqual(['NP']);
         // The correction must not announce itself as a user edit on the field
         // nobody touched.
         expect(eventsOnB).toHaveLength(0);
@@ -2643,15 +2643,15 @@ describe('MarkingField', () => {
         const field = forms.components.get(input) as MarkingField;
 
         input.focus();
-        await typeIn(input, 'SEC', 150);
+        await typeIn(input, 'SEA', 150);
         press(input, 'Tab');
         await wait(150);
         press(input, 'Enter');
         await wait(200);
 
-        expect(field.getRendered()).toBe('SECRET');
+        expect(field.getRendered()).toBe('SEALED');
         expect(field.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
     });
 
     it('sends nothing more once an async accept and its own reads have landed', async () => {
@@ -2668,7 +2668,7 @@ describe('MarkingField', () => {
 
         input.dispatchEvent(new FocusEvent('focus'));
         await engineQuiet(calls);
-        input.value = 'SEC';
+        input.value = 'SEA';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         await engineQuiet(calls);
 
@@ -2679,7 +2679,7 @@ describe('MarkingField', () => {
         // it: a process() that settles the facts, then a suggest(). Count from
         // once all of that has landed, however long the engine takes.
         await engineQuiet(calls);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
         const callsAfterAcceptSettles = suggestSpy.mock.calls.length;
 
         // An accept changes only the draft. Nothing it set off may start
@@ -2714,7 +2714,7 @@ describe('MarkingField', () => {
         await whenReady(forms);
         const input = document.getElementById('mf') as HTMLTextAreaElement;
         input.focus();
-        await typeIn(input, 'SECRET NOFORN');
+        await typeIn(input, 'SEALED NOPOST');
 
         holding = true;
         press(input, 'Enter');
@@ -2726,7 +2726,7 @@ describe('MarkingField', () => {
         input.dispatchEvent(
             new KeyboardEvent('keydown', { key: 'N', bubbles: true }),
         );
-        input.value = 'SECRET NOFORN ORCON';
+        input.value = 'SEALED NOPOST ORBIT';
         input.dispatchEvent(new Event('input', { bubbles: true }));
         input.dispatchEvent(
             new KeyboardEvent('keyup', { key: 'N', bubbles: true }),
@@ -2735,13 +2735,13 @@ describe('MarkingField', () => {
         holding = false;
         held.splice(0).forEach((release) => release());
         await wait(150);
-        expect(input.value).toMatch(/ORCON/);
+        expect(input.value).toMatch(/ORBIT/);
     });
 
     it('restores an authored rows attribute on destroy instead of deleting it', async () => {
         // Setup applies the JS-sized rows floor while enhanced. Destroy must
         // restore the authored rows attribute when returning the plain textarea.
-        root.innerHTML = `<textarea id="mf" rows="4" data-ezclassify-controller="marking">SECRET</textarea>`;
+        root.innerHTML = `<textarea id="mf" rows="4" data-ezclassify-controller="marking">SEALED</textarea>`;
         forms = new EzClassifyUI(
             asContext((await createTestEngine()) as never),
             {
@@ -2759,7 +2759,7 @@ describe('MarkingField', () => {
     });
 
     it('removes rows entirely on destroy when the author never set one', async () => {
-        const { input, field } = await mount('SECRET');
+        const { input, field } = await mount('SEALED');
         expect(input.getAttribute('rows')).toBe('1');
 
         field.destroy();
@@ -2768,7 +2768,7 @@ describe('MarkingField', () => {
     });
 
     it('cleans up on destroy: restores the native input to a plain, unmarked, visible field and removes the portaled picker', async () => {
-        const { input, field } = await mount('SECRET');
+        const { input, field } = await mount('SEALED');
         await openPicker(input);
         const surface = openSurface()!;
         const surfaceId = surface.id;
@@ -2869,7 +2869,7 @@ describe('MarkingField favorites', () => {
 
     it('opens Favorites from branding and replaces the whole marking', async () => {
         const load = vi.fn(async () => [
-            { marking: 'SECRET//NOFORN', label: 'Standard secret' },
+            { marking: 'SEALED//NOPOST', label: 'Standard sealed' },
         ]);
         const { input, field, forms } = await mountWithFavorites({ load });
         activeForms = forms;
@@ -2881,17 +2881,17 @@ describe('MarkingField favorites', () => {
 
         button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         const row = await favoriteRow();
-        expect(row.textContent).toContain('Standard secret');
+        expect(row.textContent).toContain('Standard sealed');
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await vi.waitFor(() => {
-            expect(field.getRendered()).toBe('SECRET//NOFORN');
+            expect(field.getRendered()).toBe('SEALED//NOPOST');
             expect(
                 field
                     .getAssertions()
                     .map((a) => a.conceptId)
                     .sort(),
-            ).toEqual(['NF', 'S']);
-            expect(input.value).toBe('SECRET//NOFORN');
+            ).toEqual(['NP', 'S']);
+            expect(input.value).toBe('SEALED//NOPOST');
         });
 
         // Reopening identifies the applied Favorite as the current marking.
@@ -2903,7 +2903,7 @@ describe('MarkingField favorites', () => {
                         '.ez-favorites-panel__embedded .proto-dropdown-item--selected',
                     )?.textContent,
             )
-            .toContain('Standard secret');
+            .toContain('Standard sealed');
     });
 
     it.each(['Auto-fixes', 'Favorites'])(
@@ -2942,7 +2942,7 @@ describe('MarkingField favorites', () => {
         const save = vi.fn(async () => {});
         const { forms } = await mountWithFavorites(
             { load: vi.fn(async () => []), save },
-            'SECRET',
+            'SEALED',
         );
         activeForms = forms;
 
@@ -2961,7 +2961,7 @@ describe('MarkingField favorites', () => {
         pinned.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
         expect(save).toHaveBeenCalledWith(
-            'SECRET',
+            'SEALED',
             expect.objectContaining({ schemeId: expect.any(String) }),
         );
     });
@@ -2977,7 +2977,7 @@ describe('Favorites uses the committed marking while tools hold a draft', () => 
         const change = vi.fn();
         root.addEventListener('ezclassify:change', change);
         input.focus();
-        await typeIn(input, 'SECRET');
+        await typeIn(input, 'SEALED');
         expect(field.getAssertions()).toHaveLength(0);
         root.querySelector<HTMLButtonElement>('.ez-status-mark')!.click();
         await wait(180);
@@ -2985,7 +2985,7 @@ describe('Favorites uses the committed marking while tools hold a draft', () => 
         expect(openSurface()).toBeNull();
         expect(field.getRendered()).toBe('');
         expect(field.getAssertions()).toHaveLength(0);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
         expect(
             document.body.querySelector('.ez-favorites-panel__pinned'),
         ).toBeNull();
@@ -3010,7 +3010,7 @@ describe('Favorites uses the committed marking while tools hold a draft', () => 
                 value: 390,
             });
             try {
-                const { input, field } = await mount('SECRET');
+                const { input, field } = await mount('SEALED');
                 const display = root.querySelector<HTMLElement>(
                     '.marking-field-display',
                 )!;
@@ -3026,7 +3026,7 @@ describe('Favorites uses the committed marking while tools hold a draft', () => 
                     '.ez-composer__sheet-input',
                 )!;
                 if (action === 'Cancel') {
-                    sheetInput.value = 'SECRET//UNCLASSIFIED';
+                    sheetInput.value = 'SEALED//UNRESTRICTED';
                     sheetInput.dispatchEvent(
                         new Event('input', { bubbles: true }),
                     );
@@ -3054,12 +3054,12 @@ describe('Favorites uses the committed marking while tools hold a draft', () => 
 
                 await wait();
                 expect(openSurface()).toBeNull();
-                expect(field.getRendered()).toBe('SECRET');
+                expect(field.getRendered()).toBe('SEALED');
                 expect(display.style.display).toBe('');
                 expect(
                     display.querySelector('.marking-field-token-run')
                         ?.textContent,
-                ).toBe('SECRET');
+                ).toBe('SEALED');
             } finally {
                 window.matchMedia = originalMatchMedia;
                 Object.defineProperty(window, 'innerWidth', {
@@ -3084,7 +3084,7 @@ describe('Favorites uses the committed marking while tools hold a draft', () => 
             value: 390,
         });
         try {
-            const { input, field } = await mount('SECRET');
+            const { input, field } = await mount('SEALED');
             const mark =
                 root.querySelector<HTMLButtonElement>('.ez-status-mark')!;
             input.dispatchEvent(new Event('pointerdown', { bubbles: true }));
@@ -3116,7 +3116,7 @@ describe('Favorites uses the committed marking while tools hold a draft', () => 
             );
             expect(document.activeElement?.getAttribute('role')).toBe('tab');
             expect(openSurface()).toBe(surface);
-            expect(field.getRendered()).toBe('SECRET');
+            expect(field.getRendered()).toBe('SEALED');
         } finally {
             window.matchMedia = originalMatchMedia;
             Object.defineProperty(window, 'innerWidth', {
@@ -3127,11 +3127,11 @@ describe('Favorites uses the committed marking while tools hold a draft', () => 
     });
 
     it('discards the held draft when applying a Favorite so later blur cannot restore it', async () => {
-        const { input, field } = await mount('SECRET', {
-            load: async () => [{ marking: 'SECRET//NOFORN' }],
+        const { input, field } = await mount('SEALED', {
+            load: async () => [{ marking: 'SEALED//NOPOST' }],
         });
         input.focus();
-        await typeIn(input, 'UNCLASSIFIED');
+        await typeIn(input, 'UNRESTRICTED');
         root.querySelector<HTMLButtonElement>('.ez-status-mark')!.click();
         await wait(180);
         const tab = [
@@ -3140,42 +3140,42 @@ describe('Favorites uses the committed marking while tools hold a draft', () => 
         tab!.click();
         document
             .querySelector<HTMLButtonElement>(
-                '[data-favorite-marking="SECRET//NOFORN"]',
+                '[data-favorite-marking="SEALED//NOPOST"]',
             )!
             .click();
         await wait(180);
-        expect(field.getRendered()).toBe('SECRET//NOFORN');
-        expect(input.value).toBe('SECRET//NOFORN');
+        expect(field.getRendered()).toBe('SEALED//NOPOST');
+        expect(input.value).toBe('SEALED//NOPOST');
         const outside = document.createElement('button');
         document.body.append(outside);
         outside.focus();
         await wait(180);
-        expect(field.getRendered()).toBe('SECRET//NOFORN');
-        expect(input.value).toBe('SECRET//NOFORN');
+        expect(field.getRendered()).toBe('SEALED//NOPOST');
+        expect(input.value).toBe('SEALED//NOPOST');
         outside.remove();
     });
 
     it('offers the committed Favorite while an invalid draft remains untouched', async () => {
         const save = vi.fn(async () => {});
         const remove = vi.fn(async () => {});
-        const { input, field } = await mount('SECRET', {
-            load: async () => [{ marking: 'SECRET' }],
+        const { input, field } = await mount('SEALED', {
+            load: async () => [{ marking: 'SEALED' }],
             save,
             remove,
         });
         input.focus();
-        await typeIn(input, 'SECRET//UNCLASSIFIED');
-        expect(field.getRendered()).toBe('SECRET');
+        await typeIn(input, 'SEALED//UNRESTRICTED');
+        expect(field.getRendered()).toBe('SEALED');
         root.querySelector<HTMLButtonElement>('.ez-status-mark')!.click();
         await wait(180);
-        expect(field.getRendered()).toBe('SECRET');
+        expect(field.getRendered()).toBe('SEALED');
         expect(document.activeElement?.getAttribute('role')).toBe('tab');
         expect(openSurface()).toBeNull();
         const pinned = document.body.querySelector(
             '.ez-favorites-panel__pinned',
         );
         expect(pinned?.textContent?.toLowerCase()).toContain('unsave');
-        expect(input.value).toBe('SECRET//UNCLASSIFIED');
+        expect(input.value).toBe('SEALED//UNRESTRICTED');
         expect(save).not.toHaveBeenCalled();
         expect(remove).not.toHaveBeenCalled();
     });

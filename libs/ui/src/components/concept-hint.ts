@@ -1,3 +1,6 @@
+import type { ConceptView } from '@ezclassify/types';
+import { markedLabel } from '../concept-marking';
+
 /** The heading shared by concept tooltips and detail panels. */
 export function conceptHintHeading(category: string, name: string): string {
     return category ? `${category}: ${name}` : name;
@@ -23,7 +26,7 @@ export function conceptHint(
 
 /** Name a hint in its configured view; value-taking views remain templates. */
 export function conceptHintName(
-    concept: {
+    concept: Pick<ConceptView, 'marking' | 'viewsMarking'> & {
         id: string;
         name?: string;
         views?: Record<string, string>;
@@ -32,5 +35,8 @@ export function conceptHintName(
     view?: string,
 ): string {
     const named = concept.name || concept.id;
-    return view && !concept.textInput ? concept.views?.[view] || named : named;
+    const spelling = view && !concept.textInput && concept.views?.[view];
+    return spelling
+        ? markedLabel(concept, spelling, 'viewsMarking')
+        : markedLabel(concept, named);
 }

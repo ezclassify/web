@@ -14,8 +14,8 @@ import { bucketKey, bucketParts, type BucketKey } from '../store/store-shared';
 
 vi.mock('./dom', () => ({ showCopiedIndicator: vi.fn() }));
 
-const CAPCO = bucketKey('capco', '');
-const CUI = bucketKey('cui', '');
+const ATLAS = bucketKey('atlas', '');
+const BAY = bucketKey('bay', '');
 const TIER_PRIMARY = bucketKey('corporate', '');
 const TIER_SECOND = bucketKey('corporate', 'tier');
 
@@ -140,31 +140,31 @@ describe('forms/rollup: outputs on a page with several buckets', () => {
     });
 
     it("fills each sink that names its Context with that Context's rollup", async () => {
-        const capco = sink({ context: 'capco' });
-        const cui = sink({ context: 'cui' });
+        const atlas = sink({ context: 'atlas' });
+        const bay = sink({ context: 'bay' });
         const ctx = createCtx(
-            [CAPCO, CUI],
+            [ATLAS, BAY],
             new Map([
-                [CAPCO, state('SECRET')],
-                [CUI, state('CUI')],
+                [ATLAS, state('SEALED')],
+                [BAY, state('BAY')],
             ]),
         );
 
         await updateRollup(ctx);
 
-        expect(capco.value).toBe('SECRET');
-        expect(cui.value).toBe('CUI');
+        expect(atlas.value).toBe('SEALED');
+        expect(bay.value).toBe('BAY');
     });
 
     it('refuses a bare sink when several Contexts could fill it', async () => {
         const bare = sink();
-        bare.value = 'SECRET';
+        bare.value = 'SEALED';
         const reportHostError = vi.fn();
         const ctx = createCtx(
-            [CAPCO, CUI],
+            [ATLAS, BAY],
             new Map([
-                [CAPCO, state('SECRET')],
-                [CUI, state('CUI')],
+                [ATLAS, state('SEALED')],
+                [BAY, state('BAY')],
             ]),
             { reportHostError },
         );
@@ -183,15 +183,15 @@ describe('forms/rollup: outputs on a page with several buckets', () => {
 
     it("reads only the sink's own Context attribute, never an inherited default", async () => {
         const section = document.createElement('section');
-        section.setAttribute('data-ezclassify-context', 'capco');
+        section.setAttribute('data-ezclassify-context', 'atlas');
         document.body.appendChild(section);
         const inside = sink({}, section);
         const reportHostError = vi.fn();
         const ctx = createCtx(
-            [CAPCO, CUI],
+            [ATLAS, BAY],
             new Map([
-                [CAPCO, state('SECRET')],
-                [CUI, state('CUI')],
+                [ATLAS, state('SEALED')],
+                [BAY, state('BAY')],
             ]),
             { reportHostError },
         );
@@ -227,11 +227,11 @@ describe('forms/rollup: outputs on a page with several buckets', () => {
     });
 
     it('refuses a sink naming a Context the page does not hold', async () => {
-        const unknown = sink({ context: 'nato' });
+        const unknown = sink({ context: 'unknown' });
         const reportHostError = vi.fn();
         const ctx = createCtx(
-            [CAPCO, CUI],
-            new Map([[CAPCO, state('SECRET')]]),
+            [ATLAS, BAY],
+            new Map([[ATLAS, state('SEALED')]]),
             { reportHostError },
         );
 
@@ -247,32 +247,32 @@ describe('forms/rollup: outputs on a page with several buckets', () => {
         const out = sink();
         const reportHostError = vi.fn();
         const ctx = createCtx(
-            [CAPCO, CUI],
+            [ATLAS, BAY],
             new Map([
-                [CAPCO, state('SECRET')],
-                [CUI, state('CUI')],
+                [ATLAS, state('SEALED')],
+                [BAY, state('BAY')],
             ]),
             { reportHostError },
         );
         await updateRollup(ctx);
         expect(out.getAttribute('aria-invalid')).toBe('true');
 
-        out.setAttribute('data-ezclassify-context', 'cui');
+        out.setAttribute('data-ezclassify-context', 'bay');
         await updateRollup(ctx);
 
-        expect(out.value).toBe('CUI');
+        expect(out.value).toBe('BAY');
         expect(out.hasAttribute('aria-invalid')).toBe(false);
         expect(reportHostError).toHaveBeenCalledTimes(1);
     });
 
     it('announces every bucket of a level, keeping one scheme under two Contexts apart', async () => {
-        const capcoA = bucketKey('agency', '');
-        const capcoB = bucketKey('program', '');
+        const atlasA = bucketKey('agency', '');
+        const atlasB = bucketKey('program', '');
         const ctx = createCtx(
-            [capcoA, capcoB],
+            [atlasA, atlasB],
             new Map([
-                [capcoA, state('SECRET')],
-                [capcoB, state('SECRET//NOFORN')],
+                [atlasA, state('SEALED')],
+                [atlasB, state('SEALED//NOPOST')],
             ]),
         );
         const events: RollupEventDetail[] = [];
@@ -289,8 +289,8 @@ describe('forms/rollup: outputs on a page with several buckets', () => {
                 rendered,
             })),
         ).toEqual([
-            { context: 'agency', scheme: null, rendered: 'SECRET' },
-            { context: 'program', scheme: null, rendered: 'SECRET//NOFORN' },
+            { context: 'agency', scheme: null, rendered: 'SEALED' },
+            { context: 'program', scheme: null, rendered: 'SEALED//NOPOST' },
         ]);
     });
 });
@@ -301,24 +301,24 @@ describe('forms/rollup: a whole and its parts read in one bucket', () => {
     });
 
     it('checks a whole only against parts read in its bucket, by its own Context', async () => {
-        const capcoSection = document.createElement('section');
-        capcoSection.setAttribute('data-ezclassify-context', 'capco');
-        const cuiSection = document.createElement('section');
-        cuiSection.setAttribute('data-ezclassify-context', 'cui');
-        document.body.append(capcoSection, cuiSection);
+        const atlasSection = document.createElement('section');
+        atlasSection.setAttribute('data-ezclassify-context', 'atlas');
+        const baySection = document.createElement('section');
+        baySection.setAttribute('data-ezclassify-context', 'bay');
+        document.body.append(atlasSection, baySection);
 
         const whole = document.createElement('input');
         whole.id = 'memo';
-        whole.value = 'SECRET';
-        capcoSection.appendChild(whole);
+        whole.value = 'SEALED';
+        atlasSection.appendChild(whole);
         const samePart = document.createElement('input');
         samePart.value = 'CONFIDENTIAL';
-        capcoSection.appendChild(samePart);
+        atlasSection.appendChild(samePart);
         const otherPart = document.createElement('input');
-        otherPart.value = 'CUI';
-        cuiSection.appendChild(otherPart);
+        otherPart.value = 'BAY';
+        baySection.appendChild(otherPart);
 
-        const ctx = createCtx([CAPCO, CUI], new Map(), {
+        const ctx = createCtx([ATLAS, BAY], new Map(), {
             fields: [whole, samePart, otherPart],
             partOfMap: new Map([
                 [samePart, 'memo'],
@@ -328,16 +328,16 @@ describe('forms/rollup: a whole and its parts read in one bucket', () => {
 
         await updateRollup(ctx);
 
-        const capco = ctx.engines.get(CAPCO)!;
-        const cui = ctx.engines.get(CUI)!;
-        expect(capco.checkCoverage).toHaveBeenCalledWith('SECRET', [
+        const atlas = ctx.engines.get(ATLAS)!;
+        const bay = ctx.engines.get(BAY)!;
+        expect(atlas.checkCoverage).toHaveBeenCalledWith('SEALED', [
             'CONFIDENTIAL',
         ]);
-        expect(capco.process).not.toHaveBeenCalledWith(
-            'CUI',
+        expect(atlas.process).not.toHaveBeenCalledWith(
+            'BAY',
             expect.anything(),
         );
-        expect(cui.process).not.toHaveBeenCalled();
-        expect(cui.checkCoverage).not.toHaveBeenCalled();
+        expect(bay.process).not.toHaveBeenCalled();
+        expect(bay.checkCoverage).not.toHaveBeenCalled();
     });
 });

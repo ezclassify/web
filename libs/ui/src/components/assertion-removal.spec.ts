@@ -30,9 +30,9 @@ const concept = (
 
 const scheme = {
     concepts: [
-        concept('REL', 'dissemination'),
-        concept('USA', 'rel_countries'),
-        concept('GBR', 'rel_countries'),
+        concept('USE', 'dissemination'),
+        concept('RED', 'rel_countries'),
+        concept('SKY', 'rel_countries'),
         concept('PARENT', 'hierarchy'),
         concept('CHILD', 'hierarchy', ['PARENT']),
         concept('GRANDCHILD', 'hierarchy', ['CHILD']),
@@ -48,7 +48,7 @@ const scheme = {
 } satisfies Pick<SchemePublicView, 'concepts' | 'categories'>;
 
 /**
- * The layout the cascade reads: one heading (REL) introducing the country list
+ * The layout the cascade reads: one heading (USE) introducing the country list
  * it heads. Everything else is order the cascade never consults.
  */
 const meta = {
@@ -69,7 +69,7 @@ const meta = {
             categorySeparators: { rel_countries: ', ' },
             headers: [
                 {
-                    concept: 'REL',
+                    concept: 'USE',
                     headerCategory: 'dissemination',
                     category: 'rel_countries',
                     position: 'prefix',
@@ -83,18 +83,18 @@ describe('removeAssertionCascade', () => {
     it('removes the category owned by a removed header assertion', () => {
         const result = removeAssertionCascade(
             [
-                assertion('SECRET', 'classification'),
-                assertion('REL', 'dissemination'),
-                assertion('USA', 'rel_countries'),
-                assertion('GBR', 'rel_countries'),
+                assertion('SEALED', 'classification'),
+                assertion('USE', 'dissemination'),
+                assertion('RED', 'rel_countries'),
+                assertion('SKY', 'rel_countries'),
             ],
-            'REL',
+            'USE',
             'dissemination',
             scheme,
             meta,
         );
 
-        expect(result).toEqual([assertion('SECRET', 'classification')]);
+        expect(result).toEqual([assertion('SEALED', 'classification')]);
     });
 
     it('removes asserted descendants transitively with their parent', () => {
@@ -140,12 +140,12 @@ describe('removeAssertionCascade', () => {
     });
 
     it('keeps the list when an unrelated occurrence of its heading is removed', () => {
-        const heading = assertion('REL', 'dissemination');
-        const country = assertion('USA', 'rel_countries');
+        const heading = assertion('USE', 'dissemination');
+        const country = assertion('RED', 'rel_countries');
         expect(
             removeAssertionCascade(
-                [heading, assertion('REL', 'audit_metadata'), country],
-                'REL',
+                [heading, assertion('USE', 'audit_metadata'), country],
+                'USE',
                 'audit_metadata',
                 scheme,
                 meta,
@@ -156,16 +156,16 @@ describe('removeAssertionCascade', () => {
     it('does not remove a same-id assertion from an unrelated category', () => {
         const result = removeAssertionCascade(
             [
-                assertion('REL', 'dissemination'),
-                assertion('REL', 'audit_metadata'),
-                assertion('USA', 'rel_countries'),
+                assertion('USE', 'dissemination'),
+                assertion('USE', 'audit_metadata'),
+                assertion('RED', 'rel_countries'),
             ],
-            'REL',
+            'USE',
             'dissemination',
             scheme,
             meta,
         );
 
-        expect(result).toEqual([assertion('REL', 'audit_metadata')]);
+        expect(result).toEqual([assertion('USE', 'audit_metadata')]);
     });
 });

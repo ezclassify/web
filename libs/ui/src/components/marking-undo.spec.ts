@@ -43,7 +43,7 @@ describe('a marking undo', () => {
         expect(undo.offer).not.toBeNull();
 
         // The marking changes: the offer is over.
-        undo.observe('SECRET');
+        undo.observe('SEALED');
         expect(undo.offer).toBeNull();
         expect(listener).toHaveBeenCalledTimes(2);
     });

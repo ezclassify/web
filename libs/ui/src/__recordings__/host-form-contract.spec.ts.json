@@ -2,7 +2,16 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0491df46005e64b5a84cea10aed869ef8288f371494c32ff2fb4d4d912652db8": {
+        "04aa797f9fde0bfd16e2cdeff79b00d000144c9f10c20f59643a6cc74f5347e1": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "0fb43b7ba93dc4e8b5e702f587b917cfbb763860dc0963c18dc1cd986f10eb9c": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -53,13 +62,52 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "0c59693936b2651421fb3c61de37f4bb3640053407096aec5cf77c7f4f8953a5": {
+        "1fa5bfb83d1e363fd3d0ece230c9c7b498c2f47507abe8c4d7390df79c177041": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "contract-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "contract-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unrestricted",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "U",
+                            "name": "Unrestricted",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "U" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2523cc21e020ca0fa11bc0c4078f03e14f55118d77bea570b76b6a3b8a231180": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -103,20 +151,182 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "189a80def18d283ce67f953e6f25b3f177c2079a85df9bb959af8c9ae765b67b": {
+        "2663d649f30b5e0bdc1f9a3dcc1cad0eacfab6ab644c5921c3c0686c6192d42b": {
             "body": {
-                "contextId": "sbx-3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851"
+                "defaultOutputFormat": "portion",
+                "defaultPartOutputFormat": "portion",
+                "defaultWholeOutputFormat": "portion",
+                "description": "Contract Test test fixture.",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "contract-test",
+                "name": "Contract Test",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "3484f685cc0c79feaac72fb0586941269cf385489a1877b706a9f3f2a5a24f70": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "contract-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "contract-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unrestricted",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "U",
+                            "name": "Unrestricted",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "U" }
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Sealed",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "S",
+                            "name": "Sealed",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "S" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "37c212414277820927405bb83af2e37f767f0ca6fcea5a4c50792ff5af8451a0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "contract-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "contract-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "U" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "rendered": "U"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "43cb0495a2ccdc6249b564308ed593c002fad8b3dff2c825f95637fc3dd9870e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "contract-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "contract-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "S",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "673a9f46b0ce08e10775c95ee37304bdd538fcc5e6788cd3e0e4a935cb180409": {
+            "body": {
+                "contextId": "sbx-cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21"
             },
             "method": "PUT",
             "statusCode": 200
         },
-        "250d8d93aa5d6c7bce3f4db9961c762b141241c26af5e6a88d37fdb46b71fe93": {
+        "7829902d57a16c75697eb391c5b228ee313c3a6b901e40306199d853a0c823fa": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -151,13 +361,151 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "310e463625c4a22e0be84c15599f996dc691063e443eb3d084820799d882ed37": {
+        "91262639208d4c2649bc53d281a6356bf23479d0ab721ab0bf53acd3e30c5a0e": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "single": true
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "96c5c1bbccf0716742438999ff850d2c6ab48b20ab239da301c3d3d959b1e77b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "contract-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "contract-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "U" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "U",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "9bbfbead10aa02e9a9aa04dc031278367ae76ef6a1c8d037737897460b5f0d19": {
+            "body": {
+                "id": "contract-test",
+                "scheme": {
+                    "id": "contract-test",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "contract-test",
+                        "roles": ["primary"],
+                        "selector": "contract-test",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "d30bfce88ecd17c00dc51dd11c509c6273f27cbb0cfb91a57164b0cbbf86ccf0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "contract-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "contract-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d67d0149ce96c5b6e5110f97a978055833bc01a1e29d34b0f68e618472e13499": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -221,89 +569,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "39629edf84c96e489384c9414dfa285d9774f449d040c16b5d7e2cf9024f57de": {
-            "body": {
-                "id": "contract-test",
-                "scheme": {
-                    "id": "contract-test",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "contract-test",
-                        "roles": ["primary"],
-                        "selector": "contract-test",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "506da674f81a2e40d0d27b6d53a5ec21810c25345e9456d5e0501d6221749c37": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "contract-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "contract-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "Unclassified",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "U",
-                            "name": "Unclassified",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "U" }
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Secret",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "S",
-                            "name": "Secret",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "S" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "5669608ae4e8d7bfd30de37156ab529de0907daf7be36690c0ad160617f74c49": {
+        "d8b0124c976f8d61d732f4bf14a7c9f041e5edcaa1d5fd18afd3e185dadd096b": {
             "body": [
                 {
                     "categoryOrder": ["level"],
@@ -316,314 +588,13 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "5899c09d395522a644d36af7bd0b1c0e742171eb9e8c7121da418c3d5f285a56": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "U",
-                    "name": "Unclassified",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "U" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "S",
-                    "name": "Secret",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "S" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "58cc52c31ee7a3bccb02267aa4c3cf1c55b13cd01ba63a21d2e24207c68eea80": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "contract-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "contract-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 1, "status": "complete" },
-                    "results": [],
-                    "unmarked": [{ "end": 10, "start": 0 }],
-                    "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "5ee21696198d3ee35f7f8643d5d33386d53bbc31cc7f9f8d4961217d6b06e62c": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "77a452f7cdb69c327f1ee480bb3f2ef44b094afb5695bb749e8469a0caa81f9a": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "single": true
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "7eed848ae675fd6f51349164032e694e50f86644e160352f7516ad4098ba401b": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "contract-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "contract-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "Unclassified",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "U",
-                            "name": "Unclassified",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "U" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8f78cc593c2754f74bbb4353c08c48c615412d2c60940d3e5a0d19f06c94f7bd": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "contract-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "contract-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "99646253e28c986a9870fa65b938410d495a9f6886a325ac4498c2139cff651a": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "a4648b0f14285b19929143a38bf98a1ea038f73f0db92afe2825bb18ef4ec212": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "contract-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "contract-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "U" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "rendered": "U"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "a6301788bd8bd4f40458a88044650a4eede88cf7ab88536f0cbb984c2c18899a": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "contract-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "contract-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "U" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "U",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "a9405d1c81592e7fc74ed4009c5526daec5b0ff68e48c015725330f8d2c7dde1": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "contract-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "contract-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "Unclassified",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "U",
-                            "name": "Unclassified",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "U" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "cb0b75a05e21d315ebb790b6e70de6441ccfcdd22ff32675cc9158139d92a111": {
+        "da150e504bdbaaad01dc92ebf239726b09e6f52b53f844e2df510f8d5d31c931": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -662,40 +633,22 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "ce6941b277fef48320dc6c6604387de5e6681abb01d20f3c6483edec0eb1c265": {
-            "body": {
-                "defaultOutputFormat": "portion",
-                "defaultPartOutputFormat": "portion",
-                "defaultWholeOutputFormat": "portion",
-                "description": "Contract Test test fixture.",
-                "embeddedMarking": [
-                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
-                ],
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "contract-test",
-                "name": "Contract Test",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
+        "e32b2a3c36d1f9c795c8153d56a9683899445f8b6bf3c6038c59c6ffa14f76fa": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "cf99a375bf575a9b0ba1175403ddf168385ffcf2daa4edfd04aaf752b58b40e1": {
+        "f55f66392ffae31cf858826194f56e46af94dda755d2fb2bdd6e98fb99c1042d": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -710,39 +663,86 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "appliedFixes": [],
-                    "assertions": [
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [],
+                    "unmarked": [{ "end": 10, "start": 0 }],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fad7ca929774ee5b791578e671480cbe1d3a86598794c03e98e2844e5aafe38c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
                         {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "user"
+                            "id": "contract-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
                         }
                     ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "S",
-                    "renders": {},
-                    "valid": true,
+                    "contextId": "contract-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unrestricted",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "U",
+                            "name": "Unrestricted",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "U" }
+                        }
+                    ],
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "3d62cbed781fcf02f8da49d0fbaabfc811fd8da1cf08effa46944735c24b0851",
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "fc246bbea97d8e6d55f8e453e7bd89c72b72b6d87d6d8d0f2c434399bbf243c3": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "U",
+                    "name": "Unrestricted",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "U" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "S",
+                    "name": "Sealed",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "S" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "cb62597c3d018b7cfb9026d65d9889cd294b772ddd8bca6fb5f0826e5e1b2d21",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         }
     }

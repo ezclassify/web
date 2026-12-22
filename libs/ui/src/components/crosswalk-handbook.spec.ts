@@ -68,8 +68,8 @@ function crosswalk(
                 citation: 'javascript:alert(1)',
             },
             {
-                id: 'm-secret',
-                source: 'Level: Secret',
+                id: 'm-sealed',
+                source: 'Level: Sealed',
                 disposition: 'forbid',
                 reason: 'Never leaves the tier scheme.',
             },
@@ -267,7 +267,7 @@ describe('CrosswalkHandbook', () => {
             'm-high',
             'm-mid',
             'm-team',
-            'm-secret',
+            'm-sealed',
         ]);
         expect(mappings.map((m) => m.dataset.disposition)).toEqual([
             'carry',
@@ -275,7 +275,7 @@ describe('CrosswalkHandbook', () => {
             'omit',
             'forbid',
         ]);
-        const [high, mid, team, secret] = mappings.map(text);
+        const [high, mid, team, sealed] = mappings.map(text);
         expect(high).toContain('Level: High');
         expect(high).toContain('Target: Label: Restricted');
         expect(high).toContain('Same handling.');
@@ -290,7 +290,7 @@ describe('CrosswalkHandbook', () => {
         expect(mid).toContain('Guidance: Ask the data owner.');
         expect(team).toContain('Group: Team (blue)');
         expect(team).not.toContain('Target');
-        expect(secret).toContain('Never leaves the tier scheme.');
+        expect(sealed).toContain('Never leaves the tier scheme.');
     });
 
     it('never turns a citation that is not a web address into a link', async () => {

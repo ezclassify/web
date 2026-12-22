@@ -99,7 +99,7 @@ describe('Vue bindings: a failed publish', () => {
     it('is reported by useEzClassify instead of escaping', async () => {
         const { unhandled, errors } = await publishAndWatch(() => {
             const marking = useEzClassify('doc');
-            marking.value = 'tier:secret';
+            marking.value = 'tier:sealed';
         });
 
         expect(unhandled).toEqual([]);
@@ -110,7 +110,7 @@ describe('Vue bindings: a failed publish', () => {
         const { unhandled, errors } = await publishAndWatch(() => {
             const assertions = useEzClassifyAssertions('doc');
             assertions.value = [
-                { categoryId: 'tier', conceptId: 'secret' } as Assertion,
+                { categoryId: 'tier', conceptId: 'sealed' } as Assertion,
             ];
         });
 

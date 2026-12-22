@@ -2,163 +2,23 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "116c93b2a1d13a0ff90687397efee903fd2eb43a5467ff82ac0e0e3c5be8cfd4": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "Unclassified",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "UNCLASSIFIED",
-                            "name": "Unclassified",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "UNCLASSIFIED" }
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Secret",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "SECRET",
-                            "name": "Secret",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "Noforn",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "NOFORN" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "OC",
-                            "description": "Orcon",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "ORCON",
-                            "name": "Orcon",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "ORCON" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
+        "017db2b7e6e497203abb0336ae0d8efd2d46f3bc2840eda860febb4da08a0fc2": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
-        "125f3012f017983d168b57a3d1a938ff12c13fbd1888545dd35f1ceb53fe97c2": {
+        "1c8486626d30bf17dbe4561e71ff34fd88dbe5b7734938572b2d6dd984ddb7a6": {
             "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "composer-contract",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "composer-contract",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "U",
-                                    "description": "Unclassified",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "UNCLASSIFIED",
-                                    "name": "Unclassified",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "UNCLASSIFIED" }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "S",
-                                    "description": "Secret",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "SECRET",
-                                    "name": "Secret",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "SECRET" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
+                "contextId": "sbx-7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797"
             },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
+            "method": "PUT",
             "statusCode": 200
         },
-        "2ebbe6e5458a692a57186ae0be0a18527d24202cf78a36c2d7ea7c0aca08cdca": {
+        "2bc9f5445e077e7c778e771667e19e16d3a313664b9f34cd0f951773064aec59": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -177,7 +37,7 @@
                         {
                             "action": "reorder",
                             "kind": "recognition-case",
-                            "message": "Read `secret` as `SECRET` (case)."
+                            "message": "Read `sealed` as `SEALED` (case)."
                         }
                     ],
                     "assertions": [
@@ -218,9 +78,9 @@
                     "recognition": {
                         "corrections": [
                             {
-                                "original": "secret",
+                                "original": "sealed",
                                 "reason": "case",
-                                "replacement": "SECRET",
+                                "replacement": "SEALED",
                                 "span": { "end": 6, "start": 0 }
                             }
                         ],
@@ -231,103 +91,104 @@
                             { "span": { "end": 10, "start": 7 }, "text": "zzz" }
                         ]
                     },
-                    "rendered": "SECRET//zzz",
+                    "rendered": "SEALED//zzz",
                     "renders": {},
                     "valid": false,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "3ee4fd5bacc40a19425db464579f414ca0c368c7072686c0af798951e88db955": {
+        "334ab4b66bd3bd227f470f1e964e49c4726d9986f70452d9de763a600b0dc29b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unrestricted",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "UNRESTRICTED",
+                            "name": "Unrestricted",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "UNRESTRICTED" }
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Sealed",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SEALED",
+                            "name": "Sealed",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "SEALED" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "Nopost",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NOPOST",
+                            "name": "Nopost",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NOPOST" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "OB",
+                            "description": "Orbit",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "ORBIT",
+                            "name": "Orbit",
+                            "order": 1,
+                            "selected": false,
+                            "views": { "default": "ORBIT" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3d8b4678e84a5ef16924b657480e052223d7c9f5ad446fa3e6ffcf10257bb367": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "49dda27c9f2503bc6886b525a19651dd26fff364087b602403b871f2bf858325": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "single": true
-                },
-                {
-                    "id": "caveat",
-                    "label": "Caveat",
-                    "position": 2,
-                    "required": false,
-                    "single": false
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "58da0f952a95f62ab6b91868cb5a5cd7bab8b8d4e6000815681f887b4d21da25": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "U",
-                    "name": "Unclassified",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "UNCLASSIFIED" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "S",
-                    "name": "Secret",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "SECRET" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["caveat"],
-                    "id": "NF",
-                    "name": "Noforn",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "NOFORN" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["caveat"],
-                    "id": "OC",
-                    "name": "Orcon",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "ORCON" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "7d1eece8fc9bdf8024dc3a5d5017e2cc5e53cb67698cf49cc5a4bc95260b912d": {
+        "544853beac74bc4fa9743f888047e6c7bf433b8c62a0b5ef6953583fdc75ae57": {
             "body": {
                 "defaultOutputFormat": "default",
                 "defaultPartOutputFormat": "default",
@@ -348,13 +209,13 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "cebdce6275cb23fa1e1d482698eb19417647785ee977ceb9e30f7a3728cbaf03": {
+        "582b0a0cf7c42145585cbfa6a3a97d33ebf73597bba8fbb976662edd45f39568": {
             "body": [
                 {
                     "categoryOrder": ["level", "caveat"],
@@ -371,20 +232,13 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "cfea3e641577e7b62fba8e81ae32f26bfb5a4b90804bb898094de924cba94a10": {
-            "body": {
-                "contextId": "sbx-7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "d0f1b2aca3739ad6546da297032d517f62c75f59871e9ae71018b77ee8438c36": {
+        "9677d6ccf9b866cf39c049046c4d34c95ccb7803759805bb7087cb053cada321": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -403,51 +257,51 @@
                         {
                             "categoryId": "level",
                             "conceptId": "S",
-                            "description": "Secret",
+                            "description": "Sealed",
                             "group": "Level",
                             "kind": "concept",
-                            "label": "SECRET",
-                            "name": "Secret",
+                            "label": "SEALED",
+                            "name": "Sealed",
                             "order": 1,
                             "selected": true,
-                            "views": { "default": "SECRET" }
+                            "views": { "default": "SEALED" }
                         },
                         {
                             "categoryId": "caveat",
-                            "conceptId": "NF",
-                            "description": "Noforn",
+                            "conceptId": "NP",
+                            "description": "Nopost",
                             "group": "Caveat",
                             "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "Noforn",
+                            "label": "NOPOST",
+                            "name": "Nopost",
                             "order": 0,
                             "selected": false,
-                            "views": { "default": "NOFORN" }
+                            "views": { "default": "NOPOST" }
                         },
                         {
                             "categoryId": "caveat",
-                            "conceptId": "OC",
-                            "description": "Orcon",
+                            "conceptId": "OB",
+                            "description": "Orbit",
                             "group": "Caveat",
                             "kind": "concept",
-                            "label": "ORCON",
-                            "name": "Orcon",
+                            "label": "ORBIT",
+                            "name": "Orbit",
                             "order": 1,
                             "selected": false,
-                            "views": { "default": "ORCON" }
+                            "views": { "default": "ORBIT" }
                         }
                     ],
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "db967735773a0f7cecf249e46d446079e401dfe7ca5117b43e643fca3a10c435": {
+        "bc07236a38c3343a180fc6ba6aee9202ac42074e403fe74f7c3dffe21791c85a": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -464,22 +318,63 @@
                 "result": { "suggestions": [], "warnings": [] }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "dbf4bd4ce1dd1ea96156d2def211f7b52e5263ef6d773b0de9b66573d6cbd7e7": {
-            "body": [],
+        "c165d4b46f13815b8bba96560fd1155aff372997a67cc49d20780bd9d1ffc8ff": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "U",
+                    "name": "Unrestricted",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "UNRESTRICTED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "S",
+                    "name": "Sealed",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "SEALED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["caveat"],
+                    "id": "NP",
+                    "name": "Nopost",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "NOPOST" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["caveat"],
+                    "id": "OB",
+                    "name": "Orbit",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "ORBIT" }
+                }
+            ],
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "fff26cf66ed66b1c6494a8cf0d42a30c13e8316a06b828daff7d3cf496413887": {
+        "cb6574204e9a69898b5fadad5a6c07dbe9d0a8faa0b424b3bdf6239cc5d03798": {
             "body": {
                 "id": "composer-contract",
                 "scheme": {
@@ -498,10 +393,115 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "7b6bc1c39332b2e967f538f8c0956f80852e4231ab3721a1a28ea7a35d5753b2",
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "cdfda23c0dddf9b39bb63ba1f7af58e3121dd787dfb9c1803b8cb3f3fed7c003": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "caveat",
+                    "label": "Caveat",
+                    "position": 2,
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "f9dfa497d9f54ddbc91fd725caa6f6103d101327eec5a2fc4773eb7000df7e6e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "composer-contract",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "composer-contract",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SEALED",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "U",
+                                    "description": "Unrestricted",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "UNRESTRICTED",
+                                    "name": "Unrestricted",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "UNRESTRICTED" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "S",
+                                    "description": "Sealed",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "SEALED",
+                                    "name": "Sealed",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "SEALED" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7693f645d8540b403cefd3c0b27afc655c30a08bc68d04a5d01223a3c24f2797",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         }
     }

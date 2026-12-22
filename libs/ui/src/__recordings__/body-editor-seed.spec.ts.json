@@ -2,7 +2,80 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0408b79e517b713251fc559588a2bf5c2889b1b671cd5da8f34a36c46f7e8782": {
+        "1dd8207ebb7f2d77603c100ea424c109690f2cfc7f939b389203b7d3916b715e": {
+            "body": {
+                "contextId": "sbx-9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "2d84a025853ec2b4e7aa3e3a0db94c01fb4e60cd1be655a159baeb2ef730837b": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "U",
+                    "name": "Unrestricted",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "U" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "S",
+                    "name": "Sealed",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "S" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "32a9ea1a85248473a4739b99f6f877cf794cba21c4be246d1b2df977fc6310a1": {
+            "body": [
+                {
+                    "categoryOrder": ["level"],
+                    "categorySeparators": { "level": "/" },
+                    "categoryViews": { "level": "default" },
+                    "id": "portion",
+                    "mode": "inline",
+                    "separator": "//",
+                    "surface": "marking"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "32d723eb6f6b2f5142bce48d6c1525cebd8fe083bf0b834b0ca4b9786f4c20ae": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 1,
+                    "required": false,
+                    "single": true
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "46ee73935d891609974d773188a025fcd917eae5b8e241abb9c2582b9e0edeec": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -53,13 +126,22 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "11abb7a9765466ef5ae14864f43d59511735d57bff24e5274554888b6fd73de0": {
+        "49d67f28fb4d0744f08b1b56ce736ec54b05406ec13fe3f5300eb43a64abc9d0": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4a274560eaec011c994905b0495f206eef2e822bfdd754361d4e5274bc54cb85": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -98,43 +180,115 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "15b6f79196e7bfa21c4e881997fb5ce7e088452bf60698a7bdb6bf64fd11a652": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "U",
-                    "name": "Unclassified",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "U" }
+        "7f2c204370b97e829244f2144791a23a6216d0c10af2abc0b110ef00e5626f53": {
+            "body": {
+                "defaultOutputFormat": "portion",
+                "defaultPartOutputFormat": "portion",
+                "defaultWholeOutputFormat": "portion",
+                "description": "Marked Seed Test test fixture.",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "marked-seed-test",
+                "name": "Marked Seed Test",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
                 },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "S",
-                    "name": "Secret",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "S" }
-                }
-            ],
+                "roleAware": false,
+                "version": "1.0.0"
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "171332fb37ac9f571c566905f442ae0d6c04d53a9b3411ce1039e46fb26a149e": {
+        "95aa2fd69ac493d5e0941b28f3a703a94c24cbf850dbdc853b113c56c452d9bf": {
+            "body": {
+                "id": "marked-seed-test",
+                "scheme": {
+                    "id": "marked-seed-test",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "marked-seed-test",
+                        "roles": ["primary"],
+                        "selector": "marked-seed-test",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "bb30449e63bca64f00bc5776b4c9634beeb847f0b3bbfebbb08248c9bf077d8d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "marked-seed-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "marked-seed-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bb71f11638d49bc61a69b4c9591d3a6057b93765811cb87b7f2d85d887e69469": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "fbe1a2709b9d7b553345008bcd84a0d5061a07912726a4e200ce2b273c5b4711": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -178,164 +332,10 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
+                "x-ezclassify-resolved-composition": "9f4e7dc7540b433450df29d6df2eff5c22b73634d754a9d42d0c0db0637d06af",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "1c605631cb2cffc720115f0f760b97ef120605b853d5fd3ca1938186805a3488": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "6146592bed86739d0fcb67f75832fd0ae7457031ad6a033986d87b28fae8eb4f": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "7b95245680afe2c0c6aa98f468a16dc4d19b668ff7836bbb9b6df678dba37ca8": {
-            "body": {
-                "defaultOutputFormat": "portion",
-                "defaultPartOutputFormat": "portion",
-                "defaultWholeOutputFormat": "portion",
-                "description": "Marked Seed Test test fixture.",
-                "embeddedMarking": [
-                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
-                ],
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "marked-seed-test",
-                "name": "Marked Seed Test",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "806e822c22ca81971b88e112c59970a8404e4f0ae62884ae2deff73346e16327": {
-            "body": {
-                "contextId": "sbx-085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "bd93fd941723623e1b86229e36aa56ce48e00c35eaa3ff7b9ddb3e81a538f4a2": {
-            "body": [
-                {
-                    "categoryOrder": ["level"],
-                    "categorySeparators": { "level": "/" },
-                    "categoryViews": { "level": "default" },
-                    "id": "portion",
-                    "mode": "inline",
-                    "separator": "//",
-                    "surface": "marking"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "c52805d5bdf5cf6b68212acc337897cd9ddd4cf6fc87bb75e7af7429956b1022": {
-            "body": {
-                "id": "marked-seed-test",
-                "scheme": {
-                    "id": "marked-seed-test",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "marked-seed-test",
-                        "roles": ["primary"],
-                        "selector": "marked-seed-test",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "d44030de06f84d59dff1b18999cc6eee4a3dc987cf616d2abf1b567817ebee22": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "marked-seed-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "marked-seed-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d87283e2a861e7b4c2a8a988b184098c86e13842f99e6a0fccc0b0d4a64554d4": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 1,
-                    "required": false,
-                    "single": true
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "085cc65d30bea4d92d2c7f3b1505fe6cf9b2b74882afe30d67a668391f23f650",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         }
     }

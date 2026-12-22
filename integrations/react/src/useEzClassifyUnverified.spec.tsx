@@ -61,7 +61,7 @@ describe('useEzClassifyUnverified in a real field', () => {
         )!;
         expect(read('mine')).toBe('false');
         controls.down = true;
-        act(() => typeInto(editor, 'sec'));
+        act(() => typeInto(editor, 'sea'));
         await waitFor(() => expect(read('mine')).toBe('true'));
         expect(container.querySelector('#mine')!.hasAttribute(UNVERIFIED)).toBe(
             true,
@@ -69,7 +69,7 @@ describe('useEzClassifyUnverified in a real field', () => {
 
         expect(read('other')).toBe('false');
         controls.down = false;
-        act(() => typeInto(editor, 'secret zzz'));
+        act(() => typeInto(editor, 'sealed zzz'));
         await waitFor(() => expect(read('mine')).toBe('false'));
     });
 });

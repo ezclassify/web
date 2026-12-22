@@ -87,7 +87,7 @@ describe('useEzClassifyUnverified in a real field', () => {
         };
         expect(read('mine')).toBe('false');
         controls.down = true;
-        type('sec');
+        type('sea');
         await vi.waitFor(() => expect(read('mine')).toBe('true'));
         expect(document.getElementById('mine')!.hasAttribute(UNVERIFIED)).toBe(
             true,
@@ -95,7 +95,7 @@ describe('useEzClassifyUnverified in a real field', () => {
 
         expect(read('other')).toBe('false');
         controls.down = false;
-        type('secret zzz');
+        type('sealed zzz');
         await vi.waitFor(() => expect(read('mine')).toBe('false'));
     });
 });

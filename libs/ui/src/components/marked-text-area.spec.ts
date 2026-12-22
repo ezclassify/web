@@ -57,7 +57,7 @@ function createProfile(): SchemePublicView {
         concepts: [
             {
                 id: 'U',
-                name: 'Unclassified',
+                name: 'Unrestricted',
                 views: { default: 'U' },
                 aliases: [],
                 categories: ['level'],
@@ -66,7 +66,7 @@ function createProfile(): SchemePublicView {
             },
             {
                 id: 'S',
-                name: 'Secret',
+                name: 'Sealed',
                 views: { default: 'S' },
                 aliases: [],
                 categories: ['level'],
@@ -114,7 +114,7 @@ async function createBareFormatEngine(): Promise<LocalContextSchemeEngineAdapter
                             concepts: [
                                 {
                                     id: 'U',
-                                    name: 'Unclassified',
+                                    name: 'Unrestricted',
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],
@@ -124,7 +124,7 @@ async function createBareFormatEngine(): Promise<LocalContextSchemeEngineAdapter
                                 },
                                 {
                                     id: 'S',
-                                    name: 'Secret',
+                                    name: 'Sealed',
                                     views: { default: 'S' },
                                     categories: ['level'],
                                     parents: [],
@@ -189,7 +189,7 @@ async function createTestEngine(): Promise<LocalContextSchemeEngineAdapter> {
                             concepts: [
                                 {
                                     id: 'U',
-                                    name: 'Unclassified',
+                                    name: 'Unrestricted',
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],
@@ -199,7 +199,7 @@ async function createTestEngine(): Promise<LocalContextSchemeEngineAdapter> {
                                 },
                                 {
                                     id: 'S',
-                                    name: 'Secret',
+                                    name: 'Sealed',
                                     views: { default: 'S' },
                                     categories: ['level'],
                                     parents: [],
@@ -270,21 +270,21 @@ async function createTestContext() {
                             concepts: [
                                 {
                                     id: 'U',
-                                    name: 'Unclassified',
+                                    name: 'Unrestricted',
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],
-                                    aliases: ['Unclassified'],
+                                    aliases: ['Unrestricted'],
                                     position: 1,
                                     rank: 1,
                                 },
                                 {
                                     id: 'S',
-                                    name: 'Secret',
+                                    name: 'Sealed',
                                     views: { default: 'S' },
                                     categories: ['level'],
                                     parents: [],
-                                    aliases: ['SECRET'],
+                                    aliases: ['SEALED'],
                                     position: 2,
                                     rank: 2,
                                 },
@@ -982,9 +982,9 @@ describe('MarkedTextArea', () => {
         expect(chip?.textContent).toBe('(S)');
         const concept = chip?.querySelector('[data-concept-id="S"]');
         expect(concept?.textContent).toBe('S');
-        expect(concept?.getAttribute('title')).toBe('Level: Secret');
+        expect(concept?.getAttribute('title')).toBe('Level: Sealed');
         expect(concept?.getAttribute('aria-description')).toBe(
-            'Level: Secret.',
+            'Level: Sealed.',
         );
         expect(chip?.hasAttribute('data-ez-segment-tooltip')).toBe(false);
     });
@@ -1276,7 +1276,7 @@ describe('MarkedTextArea favorites', () => {
     });
 
     it('Cmd/Ctrl+Shift+Enter stamps a NEW marking segment at the caret in plain body text', async () => {
-        const load = vi.fn(async () => [{ marking: 'S', label: 'Secret' }]);
+        const load = vi.fn(async () => [{ marking: 'S', label: 'Sealed' }]);
         const { ta } = await mountDirect('', { favorites: { load } });
 
         ta.focus();
@@ -1299,7 +1299,7 @@ describe('MarkedTextArea favorites', () => {
     });
 
     it('applying a favorite while a segment editor is open REPLACES that segment, leaving the rest of the body untouched', async () => {
-        const load = vi.fn(async () => [{ marking: 'S', label: 'Secret' }]);
+        const load = vi.fn(async () => [{ marking: 'S', label: 'Sealed' }]);
         const { ta } = await mountDirect('(U) Body text here.', {
             favorites: { load },
         });
@@ -1381,7 +1381,7 @@ describe('MarkedTextArea favorites', () => {
 
     it('Add marking lets a Favorite fill an unmarked paragraph without losing its separator', async () => {
         // A wrapped favorite keeps the separator before the body text that follows it.
-        const load = vi.fn(async () => [{ marking: 'S', label: 'Secret' }]);
+        const load = vi.fn(async () => [{ marking: 'S', label: 'Sealed' }]);
         const value = '(U) First line\nsecond line here';
         const { ta } = await mountDirect(value, { favorites: { load } });
 
@@ -1433,7 +1433,7 @@ describe('MarkedTextArea favorites', () => {
 
     it('applying a Favorite from a marked paragraph replaces only its marking', async () => {
         // A caret in the body targets that paragraph's existing marking.
-        const load = vi.fn(async () => [{ marking: 'S', label: 'Secret' }]);
+        const load = vi.fn(async () => [{ marking: 'S', label: 'Sealed' }]);
         const value = '(U) Hello world';
         const { ta } = await mountDirect(value, { favorites: { load } });
         await wait(80);
@@ -1946,7 +1946,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
 
     it('keeps a still-present unrecognized caret target when leaving a recognized entry', async () => {
         const { ta, field } = await mountDirect(
-            '(U) First.\n\n(SECREX) Second.',
+            '(U) First.\n\n(SEALEX) Second.',
         );
         try {
             const segments = field.getSegments();
@@ -1963,7 +1963,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
             expect(
                 root.querySelector<HTMLInputElement>('.inline-editor-input')
                     ?.value,
-            ).toBe('SECREX');
+            ).toBe('SEALEX');
             expect(field.getEntryIds()).toEqual(ids);
         } finally {
             field.destroy();
@@ -1973,7 +1973,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
     it.each(['pointer', 'keyboard'] as const)(
         'resumes the same held marking from tools by %s without rewriting either entry',
         async (mode) => {
-            const value = '(Unclassified) First.\n\n(SECRET) Second.';
+            const value = '(Unrestricted) First.\n\n(SEALED) Second.';
             const { ta, field } = await mountDirect(value, {
                 favorites: { load: async () => [{ marking: 'S' }] },
             });
@@ -2025,7 +2025,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
             );
             outside.focus();
             await wait(180);
-            expect(ta.value).toBe('(S) First.\n\n(SECRET) Second.');
+            expect(ta.value).toBe('(S) First.\n\n(SEALED) Second.');
             outside.remove();
             field.destroy();
         },
@@ -2094,7 +2094,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
 
     it('selects the Favorite matching the caret segment', async () => {
         const load = vi.fn(async () => [
-            { marking: 'U', label: 'Unclassified' },
+            { marking: 'U', label: 'Unrestricted' },
         ]);
         const value = '(U) Body text here.';
         const { ta } = await mountDirect(value, { favorites: { load } });
@@ -2121,7 +2121,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
 
     it("keeps the paragraph's Favorite selected when the caret moves into its text", async () => {
         const load = vi.fn(async () => [
-            { marking: 'U', label: 'Unclassified' },
+            { marking: 'U', label: 'Unrestricted' },
         ]);
         const value = '(U) Body text here.';
         const { ta } = await mountDirect(value, { favorites: { load } });
@@ -2162,7 +2162,7 @@ describe('MarkedTextArea favorites: caret-scoped selection and pinned row', () =
     });
 
     it('leaves a different Favorite unselected', async () => {
-        const load = vi.fn(async () => [{ marking: 'S', label: 'Secret' }]);
+        const load = vi.fn(async () => [{ marking: 'S', label: 'Sealed' }]);
         const value = '(U) Body text here.';
         const { ta } = await mountDirect(value, { favorites: { load } });
         await wait(80);

@@ -547,7 +547,7 @@ describe('observeNewElements', () => {
             onStructureChange,
         );
 
-        section.setAttribute('data-ezclassify-context', 'cui');
+        section.setAttribute('data-ezclassify-context', 'bay');
         input.setAttribute('data-ezclassify-no-rollup', '');
         await new Promise((r) => setTimeout(r, 0));
         expect(onStructureChange.mock.calls).toEqual([[section]]);
