@@ -189,6 +189,54 @@ afterEach(() => {
 const toCtx = (eng: unknown) => schemeOnlyContext(eng as never);
 
 describe('MarkedTextArea repair rendering', () => {
+    it.each([
+        ['complete', false, false],
+        ['partial', false, true],
+        ['complete', true, true],
+    ] as const)(
+        'reports banner mismatch separately from scan completeness (%s, extra rule error: %s)',
+        async (status, ruleError, incomplete) => {
+            const engine = createMockEngine();
+            const read = engine.process('S');
+            const mismatch = {
+                id: 'exceeds-whole',
+                kind: 'exceeds-whole',
+                message: 'The banner does not cover S.',
+            };
+            engine.process = () => ({
+                ...read,
+                valid: false,
+                recognition: { status, unmatched: [] },
+                errors: ruleError
+                    ? [mismatch, { kind: 'rule', message: 'Missing category.' }]
+                    : [mismatch],
+            });
+            const textarea = document.createElement('textarea');
+            textarea.value = '(S) Review the draft.';
+            container.appendChild(textarea);
+            const mta = new MarkedTextArea();
+            const onScanCompleteness = vi.fn();
+            try {
+                await mta.init(container, toCtx(engine), {
+                    resolveMarkingPlacement: () => ({
+                        role: 'part',
+                        document: { whole: { marking: 'U' } },
+                    }),
+                    onScanCompleteness,
+                });
+                const [part] = mta.getSegments();
+                expect(part.valid).toBe(false);
+                expect(part.errors).toContain(mismatch.message);
+                expect(onScanCompleteness.mock.calls).toEqual(
+                    incomplete ? [[false]] : [],
+                );
+                expect(textarea.value).toBe('(S) Review the draft.');
+            } finally {
+                mta.destroy();
+            }
+        },
+    );
+
     it('keeps a complete rule failure on the mark without a native scan error', async () => {
         const engine = createMockEngine();
         const recognition = { status: 'complete', unmatched: [] };
