@@ -19,6 +19,7 @@ import { markingTarget, setMarkingEntry } from './marking-target';
  */
 
 import { whenLoaded } from '../context-recovery';
+import { validApartFromCoverage } from '../coverage-findings';
 import type {
     Assertion,
     ProcessResult,
@@ -1734,7 +1735,10 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
             const recognitionComplete =
                 (readingFor(r)?.assertions.length ? r.validation : res)
                     .recognition?.status === 'complete';
-            const sourceUnresolved = !res.valid || !recognitionComplete;
+            // A readable portion can exceed its banner. Keep the coverage
+            // finding visible while contributing its facts to the rollup.
+            const sourceUnresolved =
+                !recognitionComplete || !validApartFromCoverage(res);
             const segment: MarkedSegment = {
                 start: r.start,
                 end: r.end,
