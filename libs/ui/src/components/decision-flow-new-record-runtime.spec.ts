@@ -1,18 +1,14 @@
 /**
- * A guided marking on a new record, against the demo runtime's own engine.
- *
- * The form is a report's: a hidden whole, its blank portion fields, the whole
- * entered either as fields (a marking field for the classification scope and
- * one for the authority block) or as one guided flow over both scopes (two
- * combined decision-flow hosts), and banners of the whole. Its Context is the
- * built-in CAPCO demo with the DAP layer, whose rules make a classified whole
- * owe a release choice, so a level chosen first leaves the whole invalid until
- * that choice is made. Both Contexts offer only levels at first. Choosing a
- * level opens the same steps in both, even while a release choice is owed. The
- * flow keeps every choice the author made. The same holds when the portions are
- * marked first and roll up to more than the level chosen covers: the whole
- * stays what the author chose.
+ * The report's hidden whole has two scopes, a label line and an origin block.
+ * Its fields and its guided flow share both scopes. The delivery variant of the
+ * draft requires a channel before a priority report is complete. An incomplete
+ * choice must stay editable even when a paragraph needs more.
  */
+import {
+    reportDraft,
+    ORIGIN_BLOCK as BLOCK,
+    DELIVERY_RULE,
+} from '../../test-fixtures/report-flow-scheme';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
 import {
@@ -23,50 +19,40 @@ import { EzClassifyUI } from '../ezclassify-ui';
 import { openFieldTools } from '../../test-fixtures/marking-tools';
 import { OPTION_HINT_CUE, optionHintOf } from './option-hint';
 
-const BLOCK =
-    'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: 20501231';
-
 const FORM = `<form id="root" data-ezclassify-whole="doc">
     <input id="title" data-ezclassify-controller="marked-input">
     <textarea id="summary" data-ezclassify-controller="marked-textarea"></textarea>
     <input type="hidden" id="doc" data-ezclassify-marking>
     <div id="fields" hidden>
-        <div id="header-wrap"><input id="header" data-ezclassify-controller="marking" data-ezclassify-scope="classification" data-ezclassify-bound-to="doc"></div>
-        <div id="record-wrap"><textarea id="record" data-ezclassify-controller="marking" data-ezclassify-scope="authority" data-ezclassify-bound-to="doc"></textarea></div>
+        <div id="header-wrap"><input id="header" data-ezclassify-controller="marking" data-ezclassify-scope="label" data-ezclassify-bound-to="doc"></div>
+        <div id="record-wrap"><textarea id="record" data-ezclassify-controller="marking" data-ezclassify-scope="origin" data-ezclassify-bound-to="doc"></textarea></div>
     </div>
     <div id="guided">
         <input id="guided-level" data-ezclassify-controller="decisionflow" data-ezclassify-decisionflow-combine
-            data-ezclassify-scope="classification" data-ezclassify-bound-to="doc">
+            data-ezclassify-scope="label" data-ezclassify-bound-to="doc">
         <textarea id="guided-block" data-ezclassify-controller="decisionflow" data-ezclassify-decisionflow-combine
-            data-ezclassify-scope="authority" data-ezclassify-format="authority/block"
-            data-ezclassify-required-when="classified" data-ezclassify-bound-to="doc"></textarea>
+            data-ezclassify-scope="origin" data-ezclassify-format="origin/block"
+            data-ezclassify-required-when="prioritized" data-ezclassify-bound-to="doc"></textarea>
     </div>
     <div id="printed" data-ezclassify-controller="banner" data-ezclassify-source="doc"
-        data-ezclassify-scope="authority" data-ezclassify-format="authority/block"></div>
+        data-ezclassify-scope="origin" data-ezclassify-format="origin/block"></div>
     <div id="declared" data-ezclassify-controller="banner" data-ezclassify-source="doc"></div>
     <div id="computed" data-ezclassify-controller="banner" data-ezclassify-aggregate="doc"></div>
 </form>`;
 
-/** Every step a guided whole of the CAPCO demo walks once a level is chosen. */
 const STEPS = [
-    'classification',
-    'owner_producer',
-    'sci_controls',
-    'aem',
-    'dissemination',
-    'authority_type',
-    'declass_type',
+    'level',
+    'desk',
+    'alert',
+    'art',
+    'delivery',
+    'origin_type',
+    'release_type',
 ];
-
-/** What the DAP layer requires of a classified whole, in the engine's words. */
-const RELEASE_RULE =
-    'Classified DAP whole markings require NOFORN, REL TO, RELIDO, or DISPLAY ONLY';
-/** What a classified level would also need under the DAP layer. */
-const RELEASE_NOTE = 'Also needs NOFORN / REL TO / RELIDO / DISPLAY ONLY';
-
-/** The levels the CAPCO demo offers, in its order. */
-const LEVELS = ['UNCLASSIFIED', 'CONFIDENTIAL', 'SECRET', 'TOP_SECRET'];
-
+const DELIVERY_NOTE = 'Also needs MAIL / FEED';
+const LEVELS = ['OPEN', 'LOW', 'HIGH', 'URGENT'];
+const PHOTO_BLOCK =
+    'Decided By: Jules\nSource: Many Sources\nRelease: Exempt\nExemption: X1';
 let ui: EzClassifyUI | undefined;
 afterEach(() => {
     ui?.destroy();
@@ -86,11 +72,11 @@ async function settle() {
 }
 
 async function mount(
-    contextId: string,
+    variant: 'standard' | 'delivery',
     saved?: { marking: string; block: string; summary: string },
 ) {
     Element.prototype.scrollIntoView = vi.fn();
-    const client = await connectDemoContext({ contextId });
+    const client = await connectDemoContext(reportDraft(variant));
     document.body.innerHTML = FORM;
     const root = document.querySelector<HTMLElement>('#root')!;
     if (saved) {
@@ -239,33 +225,33 @@ describe(
     'a guided whole on a new record, from the demo runtime',
     { timeout: 30_000 },
     () => {
-        it.each(['capco-demo', 'capco-demo-dap'])(
+        it.each(['standard', 'delivery'] as const)(
             'keeps the chosen level and walks every step of both scopes under %s',
-            async (contextId) => {
-                const form = await mount(contextId);
-                expect(steps(form.flow)).toEqual(['classification']);
-                await choose(form.flow, 'classification', 'TOP_SECRET');
-                expect(form.doc.value).toBe('TOP SECRET');
-                expect(form.level.value).toBe('TOP SECRET');
+            async (variant) => {
+                const form = await mount(variant);
+                expect(steps(form.flow)).toEqual(['level']);
+                await choose(form.flow, 'level', 'URGENT');
+                expect(form.doc.value).toBe('URGENT');
+                expect(form.level.value).toBe('URGENT');
                 expect(steps(form.flow)).toEqual(STEPS);
             },
         );
 
-        it('shows the control the scheme keeps when RD supersedes FRD', async () => {
-            const form = await mount('capco-demo');
-            const controls = () =>
+        it('shows the illustration the scheme keeps when PHOTO supersedes SKETCH', async () => {
+            const form = await mount('standard');
+            const illustrations = () =>
                 form.ui.store
                     .get('doc')
-                    .assertions.filter((a) => a.categoryId === 'aem')
+                    .assertions.filter((a) => a.categoryId === 'art')
                     .map((a) => a.conceptId);
-            await choose(form.flow, 'classification', 'SECRET');
-            await choose(form.flow, 'aem', 'FRD');
-            expect(controls()).toEqual(['FRD']);
-            expect(form.doc.value).toBe('SECRET//FRD');
-            await choose(form.flow, 'aem', 'RD');
-            expect(controls()).toEqual(['RD']);
-            expect(form.doc.value).toBe('SECRET//RD');
-            await goTo(form.flow, 'aem');
+            await choose(form.flow, 'level', 'HIGH');
+            await choose(form.flow, 'art', 'SKETCH');
+            expect(illustrations()).toEqual(['SKETCH']);
+            expect(form.doc.value).toBe('HIGH//SKETCH');
+            await choose(form.flow, 'art', 'PHOTO');
+            expect(illustrations()).toEqual(['PHOTO']);
+            expect(form.doc.value).toBe('HIGH//PHOTO');
+            await goTo(form.flow, 'art');
             expect(
                 options(form.flow)
                     .filter(
@@ -273,152 +259,149 @@ describe(
                             option.getAttribute('aria-checked') === 'true',
                     )
                     .map((option) => option.dataset.conceptId),
-            ).toEqual(['RD']);
+            ).toEqual(['PHOTO']);
         });
 
         it('shows the instruction the document determines and follows changes to its portions', async () => {
-            const form = await mount('capco-demo');
-            await choose(form.flow, 'classification', 'SECRET');
-            await goTo(form.flow, 'declass_type');
+            const form = await mount('standard');
+            await choose(form.flow, 'level', 'HIGH');
+            await goTo(form.flow, 'release_type');
             const choices = () =>
                 options(form.flow).map((option) => option.dataset.conceptId);
-            expect(choices()).toContain('DECLASS_DATE');
-            expect(choices()).not.toContain('DECLASS_NA_AEA');
+            expect(choices()).toContain('ON_DATE');
+            expect(choices()).not.toContain('EXEMPT');
 
-            await choose(form.flow, 'dissemination', 'NOFORN');
-            await type(form.summary, '(S//RD//NF) Summary');
+            await choose(form.flow, 'delivery', 'MAIL');
+            await type(form.summary, '(H//PHOTO//M) Summary');
             // The part determines the instruction before the author corrects
             // the whole to cover it.
-            expect(form.doc.value).toBe('SECRET//NOFORN');
-            await goTo(form.flow, 'declass_type');
-            expect(choices()).toEqual(['DECLASS_NA_AEA']);
+            expect(form.doc.value).toBe('HIGH//MAIL');
+            await goTo(form.flow, 'release_type');
+            expect(choices()).toEqual(['EXEMPT']);
             expect(options(form.flow)[0].disabled).toBe(true);
-            await choose(form.flow, 'aem', 'RD');
-            expect(form.block.value).toContain(
-                'Declassify On: N/A to RD portions.',
-            );
-            await goTo(form.flow, 'declass_type');
-            expect(choices()).toEqual(['DECLASS_NA_AEA']);
+            await choose(form.flow, 'art', 'PHOTO');
+            expect(form.block.value).toContain('Exemption: X1');
+            await goTo(form.flow, 'release_type');
+            expect(choices()).toEqual(['EXEMPT']);
             expect(options(form.flow)[0].disabled).toBe(true);
-            await goTo(form.flow, 'declass_portions');
-            expect(choices()).toEqual(['NA_RD']);
+            await goTo(form.flow, 'exempt_code');
+            expect(choices()).toEqual(['X1']);
             expect(options(form.flow)[0].disabled).toBe(true);
 
-            await type(form.summary, '(S//RD//NF) Summary\n(S//NF) Conclusion');
-            expect(form.block.value).toContain(
-                'See source list for NSI portions.',
+            await type(
+                form.summary,
+                '(H//PHOTO//M) Summary\n(H//M) Conclusion',
             );
-            await type(form.summary, '(S//RD//NF) Summary');
-            expect(form.block.value).not.toContain('See source list');
-            expect(form.doc.value).toBe('SECRET//RD//NOFORN');
+            expect(form.block.value).toContain('Exemption: X1, X2');
+            await type(form.summary, '(H//PHOTO//M) Summary');
+            expect(form.block.value).not.toContain('X2');
+            expect(form.doc.value).toBe('HIGH//PHOTO//MAIL');
         });
 
-        it('reopens a document and drops its automatic instruction once the controls are removed', async () => {
-            const form = await mount('capco-demo', {
-                marking: 'SECRET//RD//NOFORN',
-                block: 'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: N/A to RD portions.',
-                summary: '(S//RD//NF) Summary',
+        it('reopens a document and drops its automatic instruction once the photo is removed', async () => {
+            const form = await mount('standard', {
+                marking: 'HIGH//PHOTO//MAIL',
+                block: PHOTO_BLOCK,
+                summary: '(H//PHOTO//M) Summary',
             });
-            expect(form.block.value).toContain('N/A to RD portions.');
+            expect(form.block.value).toContain('Exemption: X1');
             expect(form.ui.store.get('doc').assertions).toContainEqual(
                 expect.objectContaining({
-                    conceptId: 'NA_RD',
+                    conceptId: 'X1',
                     source: 'infer',
                 }),
             );
-            await type(form.summary, '(S//NF) Summary');
-            await choose(form.flow, 'aem', 'RD');
-            expect(form.doc.value).toBe('SECRET//NOFORN');
-            expect(form.block.value).not.toContain('N/A');
-            expect(form.block.value).toContain('Classified By: John Smith');
-            await goTo(form.flow, 'declass_type');
+            await type(form.summary, '(H//M) Summary');
+            await choose(form.flow, 'art', 'PHOTO');
+            expect(form.doc.value).toBe('HIGH//MAIL');
+            expect(form.block.value).not.toContain('Exemption:');
+            expect(form.block.value).toContain('Decided By: Jules');
+            await goTo(form.flow, 'release_type');
             expect(
                 options(form.flow).map((option) => option.dataset.conceptId),
-            ).toContain('DECLASS_DATE');
+            ).toContain('ON_DATE');
         });
 
         it('keeps a saved instruction available for correction when the document does not imply it', async () => {
-            const form = await mount('capco-demo', {
-                marking: 'SECRET//NOFORN',
-                block: 'Classified By: John Smith\nDerived From: Multiple Sources\nDeclassify On: N/A to RD portions.',
-                summary: '(S//NF) Summary',
+            const form = await mount('standard', {
+                marking: 'HIGH//MAIL',
+                block: PHOTO_BLOCK,
+                summary: '(H//M) Summary',
             });
             const state = form.ui.store.get('doc');
             expect(state.assertions).toContainEqual(
                 expect.objectContaining({
-                    conceptId: 'NA_RD',
+                    conceptId: 'X1',
                     source: 'parse',
                 }),
             );
             expect(state.valid).toBe(false);
-            await goTo(form.flow, 'declass_portions');
+            await goTo(form.flow, 'exempt_code');
             const saved = options(form.flow).find(
-                (option) => option.dataset.conceptId === 'NA_RD',
+                (option) => option.dataset.conceptId === 'X1',
             );
             expect(saved?.disabled).toBe(false);
             saved!.click();
             await settle();
-            expect(form.block.value).not.toContain('N/A');
+            expect(form.block.value).not.toContain('Exemption:');
         });
 
-        it('offers levels first, explains what later choices would need and links the release error to its step', async () => {
-            const form = await mount('capco-demo-dap');
-            await goTo(form.flow, 'classification');
+        it('offers levels first, explains what later choices would need and links the delivery error to its step', async () => {
+            const form = await mount('delivery');
+            await goTo(form.flow, 'level');
             const levels = options(form.flow);
             expect(levels.map((o) => o.dataset.conceptId)).toEqual(LEVELS);
             expect(
                 levels.filter((o) => o.dataset.blocked !== undefined),
             ).toEqual([]);
-            // A classified level would bring the release requirement, and says
-            // so as a note that describes it; UNCLASSIFIED brings none.
+            // A priority level would bring the delivery requirement, and says
+            // so as a note that describes it; OPEN brings none.
             const levelNotes = Object.fromEntries(
                 levels.map((o) => [o.dataset.conceptId, optionHintOf(o)]),
             );
             expect(levelNotes).toEqual({
-                UNCLASSIFIED: undefined,
-                CONFIDENTIAL: RELEASE_NOTE,
-                SECRET: RELEASE_NOTE,
-                TOP_SECRET: RELEASE_NOTE,
+                OPEN: undefined,
+                LOW: DELIVERY_NOTE,
+                HIGH: DELIVERY_NOTE,
+                URGENT: DELIVERY_NOTE,
             });
-            const topSecret = levels.find(
-                (o) => o.dataset.conceptId === 'TOP_SECRET',
+            const urgent = levels.find(
+                (o) => o.dataset.conceptId === 'URGENT',
             )!;
             // The note is the option's description and shows in its tooltip
             // on keyboard focus; the button shows only its label and a cue.
-            const topSecretNote =
-                topSecret.querySelector<HTMLElement>('.ez-option-hint')!;
-            expect(topSecretNote.hidden).toBe(true);
+            const urgentNote =
+                urgent.querySelector<HTMLElement>('.ez-option-hint')!;
+            expect(urgentNote.hidden).toBe(true);
             expect(
-                topSecret.getAttribute('aria-describedby')?.split(' '),
-            ).toContain(topSecretNote.id);
-            expect(topSecret.classList.contains(OPTION_HINT_CUE)).toBe(true);
-            topSecret.focus();
+                urgent.getAttribute('aria-describedby')?.split(' '),
+            ).toContain(urgentNote.id);
+            expect(urgent.classList.contains(OPTION_HINT_CUE)).toBe(true);
+            urgent.focus();
             await vi.waitFor(() =>
                 expect(
                     document.body.querySelector('.ez-tooltip:not([hidden])')
                         ?.textContent,
-                ).toContain(RELEASE_NOTE),
+                ).toContain(DELIVERY_NOTE),
             );
-            topSecret.blur();
-            expect(steps(form.flow)).toEqual(['classification']);
-            await choose(form.flow, 'classification', 'UNCLASSIFIED');
-            // A control that needs a different level says so in its note.
-            await goTo(form.flow, 'sci_controls');
-            const controls = options(form.flow);
+            urgent.blur();
+            expect(steps(form.flow)).toEqual(['level']);
+            await choose(form.flow, 'level', 'OPEN');
+            // An alert that needs a different level says so in its note.
+            await goTo(form.flow, 'alert');
+            const alerts = options(form.flow);
             expect(
-                controls.filter((o) => o.dataset.blocked !== undefined),
+                alerts.filter((o) => o.dataset.blocked !== undefined),
             ).toEqual([]);
-            const si = controls.find((o) => o.dataset.conceptId === 'SI')!;
-            expect(optionHintOf(si)).toBe(
-                'Also needs CONFIDENTIAL / SECRET / TOP SECRET',
-            );
-            const note = si.querySelector('.ez-option-hint')!;
-            expect(si.getAttribute('aria-describedby')?.split(' ')).toContain(
+            const page = alerts.find((o) => o.dataset.conceptId === 'PAGE')!;
+            expect(optionHintOf(page)).toBe('Also needs LOW / HIGH / URGENT');
+            const note = page.querySelector('.ez-option-hint')!;
+            expect(page.getAttribute('aria-describedby')?.split(' ')).toContain(
                 note.id,
             );
             // Every marking owes a level, so only an option that narrows the
             // levels it may have says so.
-            await goTo(form.flow, 'dissemination');
+            await goTo(form.flow, 'delivery');
             const notes = () =>
                 Object.fromEntries(
                     options(form.flow).map((o) => [
@@ -427,21 +410,19 @@ describe(
                     ]),
                 );
             expect(notes()).toEqual({
-                'ORCON': 'Also needs CONFIDENTIAL / SECRET / TOP SECRET',
-                'NOFORN': undefined,
-                'REL-TO': undefined,
-                'RELIDO': undefined,
-                'DISPLAY-ONLY': undefined,
+                RUSH: 'Also needs LOW / HIGH / URGENT',
+                MAIL: undefined,
+                FEED: undefined,
             });
 
-            await choose(form.flow, 'classification', 'TOP_SECRET');
-            expect(form.doc.value).toBe('TOP SECRET');
+            await choose(form.flow, 'level', 'URGENT');
+            expect(form.doc.value).toBe('URGENT');
             expect(steps(form.flow)).toEqual(STEPS);
             await rest();
             // The level's line names the step it owes and says why, in the
             // engine's words.
-            expect(findings(form.flow)['Classification Marking']).toBe(
-                `Missing: Dissemination Control${RELEASE_RULE}`,
+            expect(findings(form.flow)['Label Line']).toBe(
+                `Missing: Delivery${DELIVERY_RULE}`,
             );
             // The way to pay it is the step it names, a press away.
             expect(
@@ -451,45 +432,42 @@ describe(
                     ),
                     (link) => link.getAttribute('aria-label'),
                 ),
-            ).toContain('Go to Dissemination Control');
+            ).toContain('Go to Delivery');
             const problems = Array.from(
                 openFieldTools(form.flow)?.querySelectorAll(
                     '.ez-validation-errors__message',
                 ) ?? [],
                 (message) => message.textContent,
             );
-            expect(problems).toContain(RELEASE_RULE);
-            // With the level chosen, no dissemination option needs anything
-            // more: any of them pays what the whole owes.
-            await goTo(form.flow, 'dissemination');
-            expect(Object.values(notes())).toEqual(Array(5).fill(undefined));
+            expect(problems).toContain(DELIVERY_RULE);
+            // With the priority chosen, even RUSH is available without a hint.
+            await goTo(form.flow, 'delivery');
+            expect(Object.values(notes())).toEqual(Array(3).fill(undefined));
         });
 
-        it('keeps the level when the next choice still leaves the whole owing a release choice', async () => {
-            const form = await mount('capco-demo-dap');
-            await choose(form.flow, 'classification', 'TOP_SECRET');
-            await choose(form.flow, 'sci_controls', 'SI');
-            expect(form.doc.value).toBe('TOP SECRET//SI');
-            expect(form.level.value).toBe('TOP SECRET//SI');
+        it('keeps the level when the next choice still leaves the whole owing a delivery channel', async () => {
+            const form = await mount('delivery');
+            await choose(form.flow, 'level', 'URGENT');
+            await choose(form.flow, 'alert', 'PAGE');
+            expect(form.doc.value).toBe('URGENT//PAGE');
+            expect(form.level.value).toBe('URGENT//PAGE');
             expect(steps(form.flow)).toEqual(STEPS);
         });
 
         it('says what the whole owes on the line of the scope that writes it', async () => {
-            const form = await mount('capco-demo-dap');
-            await choose(form.flow, 'classification', 'TOP_SECRET');
+            const form = await mount('delivery');
+            await choose(form.flow, 'level', 'URGENT');
             // While the flow is open, what a step not reached yet owes is held
             // back, and so is what a step not on offer yet owes.
-            expect(steps(form.flow)).not.toContain('classified_by');
-            expect(findings(form.flow)['Classification Authority Block']).toBe(
-                '',
-            );
+            expect(steps(form.flow)).not.toContain('decided_by');
+            expect(findings(form.flow)['Origin Block']).toBe('');
             await rest();
-            // The release choice the level owes is said by naming its step, under
+            // The delivery channel the level owes is said by naming its step, under
             // the level; what the document requires of the block, under the block.
             expect(findings(form.flow)).toEqual({
-                'Classification Marking': `Missing: Dissemination Control${RELEASE_RULE}`,
-                'Classification Authority Block':
-                    'Missing: Classification Authority Type, Declassification Instruction TypeClassified By is required.',
+                'Label Line': `Missing: Delivery${DELIVERY_RULE}`,
+                'Origin Block':
+                    'Missing: Decision Type, ReleaseDecided By is required.',
             });
             // In the tools, the same requirement leads to the flow's own step,
             // not to the block field the hidden fields mode holds.
@@ -498,25 +476,23 @@ describe(
                     '.ez-validation-errors__item',
                 ) ?? [],
             ).find((item) =>
-                item.textContent?.startsWith('Classified By is required.'),
+                item.textContent?.startsWith('Decided By is required.'),
             )!;
             const lead = row.querySelector<HTMLButtonElement>(
                 '.ez-validation-errors__go',
             )!;
-            expect(lead.textContent).toBe(
-                'Go to Classification Authority Type',
-            );
+            expect(lead.textContent).toBe('Go to Decision Type');
             lead.click();
             await settle();
             expect(
                 form.flow.querySelector('.ez-decision-flow__question-label')
                     ?.textContent,
-            ).toContain('Classification Authority Type');
+            ).toContain('Decision Type');
             expect(form.record.ownerDocument.activeElement).not.toBe(
                 form.record,
             );
             await rest();
-            // A required value the flow asks for only once its authority type
+            // A required value the flow asks for only once its origin type
             // is chosen leads there: the missing step the line names.
             const go = Array.from(
                 form.flow.querySelectorAll<HTMLButtonElement>(
@@ -524,43 +500,39 @@ describe(
                 ),
             ).find(
                 (button) =>
-                    button.getAttribute('aria-label') ===
-                    'Go to Classification Authority Type',
+                    button.getAttribute('aria-label') === 'Go to Decision Type',
             )!;
             go.click();
             await settle();
             expect(
                 form.flow.querySelector('.ez-decision-flow__question-label')
                     ?.textContent,
-            ).toContain('Classification Authority Type');
+            ).toContain('Decision Type');
             await rest();
 
-            await choose(form.flow, 'dissemination', 'NOFORN');
+            await choose(form.flow, 'delivery', 'MAIL');
             await rest();
-            expect(form.doc.value).toBe('TOP SECRET//NOFORN');
-            expect(findings(form.flow)['Classification Marking']).toBe('');
+            expect(form.doc.value).toBe('URGENT//MAIL');
+            expect(findings(form.flow)['Label Line']).toBe('');
             expect(steps(form.flow)).toEqual(STEPS);
         });
 
         it('keeps a stated choice when the author clears the level and chooses another', async () => {
-            const form = await mount('capco-demo');
-            await choose(form.flow, 'classification', 'TOP_SECRET');
-            await choose(form.flow, 'dissemination', 'NOFORN');
-            await choose(form.flow, 'classification', 'TOP_SECRET');
-            expect(steps(form.flow)).toEqual([
-                'classification',
-                'dissemination',
-            ]);
-            await choose(form.flow, 'classification', 'SECRET');
-            expect(form.doc.value).toBe('SECRET//NOFORN');
+            const form = await mount('standard');
+            await choose(form.flow, 'level', 'URGENT');
+            await choose(form.flow, 'delivery', 'MAIL');
+            await choose(form.flow, 'level', 'URGENT');
+            expect(steps(form.flow)).toEqual(['level', 'delivery']);
+            await choose(form.flow, 'level', 'HIGH');
+            expect(form.doc.value).toBe('HIGH//MAIL');
         });
 
         it('names the step a link opens once the choice that brings it is made', async () => {
-            const form = await mount('capco-demo-dap');
-            await choose(form.flow, 'classification', 'TOP_SECRET');
-            await choose(form.flow, 'authority_type', 'DERIVATIVE');
+            const form = await mount('delivery');
+            await choose(form.flow, 'level', 'URGENT');
+            await choose(form.flow, 'origin_type', 'COPIED');
             await rest();
-            expect(steps(form.flow)).toContain('classified_by');
+            expect(steps(form.flow)).toContain('decided_by');
             const links = () =>
                 Object.fromEntries(
                     Array.from(
@@ -577,34 +549,34 @@ describe(
                         ),
                     ]),
                 );
-            const lead = links()['Classified By is required.']!;
-            expect(lead.textContent).toBe('Go to Classified By');
+            const lead = links()['Decided By is required.']!;
+            expect(lead.textContent).toBe('Go to Decided By');
             lead.click();
             await settle();
             expect(
                 form.flow.querySelector('.ez-decision-flow__question-label')
                     ?.textContent,
-            ).toContain('Classified By');
+            ).toContain('Decided By');
         });
 
-        it('links the release error to its step while the authority block is incomplete', async () => {
-            const form = await mount('capco-demo-dap');
-            await choose(form.flow, 'classification', 'TOP_SECRET');
+        it('links the delivery error to its step while the origin block is incomplete', async () => {
+            const form = await mount('delivery');
+            await choose(form.flow, 'level', 'URGENT');
             await rest();
             const line = form.flow.querySelector<HTMLElement>(
                 '.ez-decision-flow__scope .ez-decision-flow__problems',
             )!;
             const state = form.ui.store.get('doc');
-            const release = state.errors.find(
-                (error) => error.message === RELEASE_RULE,
+            const delivery = state.errors.find(
+                (error) => error.message === DELIVERY_RULE,
             )!;
-            expect(release).toBeDefined();
+            expect(delivery).toBeDefined();
             expect(
                 state.proposedFixes?.some((fix) =>
-                    fix.resolves.includes(release.id),
+                    fix.resolves.includes(delivery.id),
                 ),
             ).toBe(true);
-            expect(line.textContent).toContain(RELEASE_RULE);
+            expect(line.textContent).toContain(DELIVERY_RULE);
             line.querySelector<HTMLButtonElement>(
                 '.ez-decision-flow__missing-step',
             )!.click();
@@ -612,30 +584,30 @@ describe(
             expect(
                 form.flow.querySelector('.ez-decision-flow__question-label')
                     ?.textContent,
-            ).toContain('Dissemination Control');
+            ).toContain('Delivery');
             expect(steps(form.flow)).toEqual(STEPS);
         });
 
-        it('in fields, puts the release rule under the marking field and the block requirements under the block field, each where the author writes it', async () => {
-            const form = await mount('capco-demo-dap');
+        it('in fields, puts the delivery rule under the marking field and the block requirements under the block field, each where the author writes it', async () => {
+            const form = await mount('delivery');
             form.fields.hidden = false;
             form.guided.hidden = true;
-            await commit(form.header, 'TOP SECRET');
+            await commit(form.header, 'URGENT');
             const under = (id: string) =>
                 form.root.querySelector<HTMLElement>(
                     `#${id}-wrap .ez-validation-errors`,
                 );
             const header = under('header')!;
-            expect(header.textContent).toContain(RELEASE_RULE);
+            expect(header.textContent).toContain(DELIVERY_RULE);
             const record = under('record')!;
             for (const owed of [
-                'Classification Authority Type is required.',
-                'Classified By is required.',
-                'Declassification Instruction Type is required.',
+                'Decision Type is required.',
+                'Decided By is required.',
+                'Release is required.',
             ])
                 expect(record.textContent).toContain(owed);
-            expect(record.textContent).not.toContain(RELEASE_RULE);
-            expect(header.textContent).not.toContain('Classified By');
+            expect(record.textContent).not.toContain(DELIVERY_RULE);
+            expect(header.textContent).not.toContain('Decided By');
             // Each field writes what its errors are about: the author is
             // there already, so neither leads anywhere.
             expect(
@@ -644,58 +616,58 @@ describe(
         });
 
         it('loses nothing switching between fields and the guided flow, half filled', async () => {
-            const form = await mount('capco-demo-dap');
-            await choose(form.flow, 'classification', 'TOP_SECRET');
+            const form = await mount('delivery');
+            await choose(form.flow, 'level', 'URGENT');
             const before = snapshot(form);
             await toggle(form, 5);
             expect(snapshot(form)).toEqual(before);
-            expect(before.doc).toBe('TOP SECRET');
+            expect(before.doc).toBe('URGENT');
         });
 
         it('loses nothing switching between fields and the guided flow, complete', async () => {
-            const form = await mount('capco-demo-dap');
+            const form = await mount('delivery');
             form.fields.hidden = false;
             form.guided.hidden = true;
-            await commit(form.header, 'TOP SECRET//NOFORN');
+            await commit(form.header, 'URGENT//MAIL');
             await commit(form.record, BLOCK);
             form.fields.hidden = true;
             form.guided.hidden = false;
             await settle();
             const before = snapshot(form);
-            expect(before.doc).toBe('TOP SECRET//NOFORN');
+            expect(before.doc).toBe('URGENT//MAIL');
             expect(before.block).toBe(BLOCK);
             await toggle(form, 5);
             expect(snapshot(form)).toEqual(before);
         });
 
         it.each([
-            ['capco-demo-dap', 'TOP_SECRET', 'TOP SECRET'],
-            ['capco-demo-dap', 'SECRET', 'SECRET'],
-            ['capco-demo', 'TOP_SECRET', 'TOP SECRET'],
-            ['capco-demo', 'SECRET', 'SECRET'],
-        ])(
+            ['delivery', 'URGENT', 'URGENT'],
+            ['delivery', 'HIGH', 'HIGH'],
+            ['standard', 'URGENT', 'URGENT'],
+            ['standard', 'HIGH', 'HIGH'],
+        ] as const)(
             'under %s, keeps %s chosen after its portions were marked, and adopts nothing from them',
-            async (contextId, level, written) => {
-                const form = await mount(contextId);
-                await type(form.title, '(S//NF) Title');
-                await type(form.summary, '(S//NF) Summary');
-                expect(form.computed.textContent).toBe('SECRET//NOFORN');
+            async (variant, level, written) => {
+                const form = await mount(variant);
+                await type(form.title, '(H//M) Title');
+                await type(form.summary, '(H//M) Summary');
+                expect(form.computed.textContent).toBe('HIGH//MAIL');
 
-                await choose(form.flow, 'classification', level);
+                await choose(form.flow, 'level', level);
                 // The whole is what the author chose, not what its portions
                 // roll up to, and nothing proposes it in the author's place.
                 expect(form.doc.value).toBe(written);
                 expect(form.level.value).toBe(written);
                 expect(form.declared.textContent).toBe(written);
-                expect(form.computed.textContent).toBe('SECRET//NOFORN');
+                expect(form.computed.textContent).toBe('HIGH//MAIL');
                 expect(steps(form.flow)).toEqual(STEPS);
                 await rest();
-                expect(findings(form.flow)['Classification Marking']).toContain(
-                    'The banner does not cover NOFORN',
+                expect(findings(form.flow)['Label Line']).toContain(
+                    'The banner does not cover MAIL',
                 );
 
-                await choose(form.flow, 'sci_controls', 'SI');
-                expect(form.doc.value).toBe(`${written}//SI`);
+                await choose(form.flow, 'alert', 'PAGE');
+                expect(form.doc.value).toBe(`${written}//PAGE`);
                 expect(steps(form.flow)).toEqual(STEPS);
             },
         );

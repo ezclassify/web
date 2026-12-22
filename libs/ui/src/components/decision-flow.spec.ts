@@ -3470,14 +3470,14 @@ describe('DecisionFlow: compact layout', () => {
 
     it('shows its marking whole, breaking only after a separator and at its own line ends', async () => {
         await flow.init(container, toCtx(createMockEngine()), {
-            initialValue: 'TOP SECRET//SI/TK//REL TO USA, AUS\nSecond line',
+            initialValue: 'MAX SEALED//SX/TX//USE BY RED, ASH\nSecond line',
         } as never);
         await settle();
         const text = container.querySelector<HTMLElement>(
             '.ez-decision-flow__values .ez-decision-flow__value-text',
         )!;
         expect(text.innerHTML).toBe(
-            'TOP SECRET//<wbr>SI/<wbr>TK//<wbr>REL TO USA, AUS<br>Second line',
+            'MAX SEALED//<wbr>SX/<wbr>TX//<wbr>USE BY RED, ASH<br>Second line',
         );
     });
 
@@ -7484,10 +7484,10 @@ function createWrittenOrderEngine(
     options: {
         shortOrder?: string[];
         gated?: boolean;
-        unoffered?: string[];
+        unopfered?: string[];
     } = {},
 ): SchemeEngineAdapter {
-    const { shortOrder, gated = false, unoffered = [] } = options;
+    const { shortOrder, gated = false, unopfered = [] } = options;
     const concept = (
         id: string,
         view: string,
@@ -7529,8 +7529,8 @@ function createWrittenOrderEngine(
             concept('NO_SHARING', 'NONE', 'sharing'),
             concept('SHARE_ALLOWED', 'SHARE', 'sharing'),
             concept('GROUP_A', 'GA', 'recipients'),
-            concept('USA', 'USA', 'owner'),
-            concept('GBR', 'GBR', 'owner'),
+            concept('RED', 'RED', 'owner'),
+            concept('SKY', 'SKY', 'owner'),
             concept('NOTE_X', 'X', 'note'),
             ...(gated
                 ? [
@@ -7597,13 +7597,13 @@ function createWrittenOrderEngine(
                 unrepresentable: [],
             },
         })),
-        // The owner defaults to USA until the author states one.
+        // The owner defaults to RED until the author states one.
         process: vi.fn(
             (_input: string, opts?: { assertions?: Assertion[] }) => {
                 const assertions = [...(opts?.assertions ?? [])];
                 if (!assertions.some((a) => a.categoryId === 'owner'))
                     assertions.push({
-                        conceptId: 'USA',
+                        conceptId: 'RED',
                         categoryId: 'owner',
                         confidence: 'inferred',
                         source: 'default',
@@ -7613,7 +7613,7 @@ function createWrittenOrderEngine(
         ),
         suggest: vi.fn().mockReturnValue({
             suggestions: p.concepts
-                .filter((c) => !unoffered.includes(c.categories[0]))
+                .filter((c) => !unopfered.includes(c.categories[0]))
                 .map((c) => ({
                     kind: 'concept' as const,
                     conceptId: c.id,
@@ -7633,7 +7633,7 @@ describe('DecisionFlow: steps in written order', () => {
 
     /** The owner the scheme defaults to, which the author did not choose. */
     const defaultOwner: Assertion = {
-        conceptId: 'USA',
+        conceptId: 'RED',
         categoryId: 'owner',
         confidence: 'inferred',
         source: 'default',
@@ -7643,7 +7643,7 @@ describe('DecisionFlow: steps in written order', () => {
         categoryOrder: string[],
         assertions: Assertion[] = [],
         short?: { order?: string[] },
-        scheme: { gated?: boolean; unoffered?: string[] } = {},
+        scheme: { gated?: boolean; unopfered?: string[] } = {},
     ): Promise<void> {
         host = document.createElement('div');
         document.body.appendChild(host);
@@ -7726,7 +7726,7 @@ describe('DecisionFlow: steps in written order', () => {
             ['note', 'level', 'sharing', 'recipients', 'owner'],
             [],
             undefined,
-            { unoffered: ['note'] },
+            { unopfered: ['note'] },
         );
         expect(dotCategories()).toEqual(['level', 'sharing', 'owner']);
     });
@@ -7740,7 +7740,7 @@ describe('DecisionFlow: steps in written order', () => {
             toCtx(
                 createWrittenOrderEngine(
                     ['note', 'level', 'sharing', 'recipients', 'owner'],
-                    { unoffered: ['note'] },
+                    { unopfered: ['note'] },
                 ),
             ),
         );
@@ -7794,7 +7794,7 @@ describe('DecisionFlow: steps in written order', () => {
             ['owner', 'level', 'sharing', 'recipients'],
             [
                 {
-                    conceptId: 'GBR',
+                    conceptId: 'SKY',
                     categoryId: 'owner',
                     confidence: 'certain',
                     source: 'user',
@@ -7815,14 +7815,14 @@ describe('DecisionFlow: steps in written order', () => {
         expect(owner.dataset.state).toBe('answered');
         expect(owner.hasAttribute('data-inferred')).toBe(true);
         expect(owner.getAttribute('aria-label')).toBe(
-            'Step 1 of 4, Owner: USA (inferred)',
+            'Step 1 of 4, Owner: RED (inferred)',
         );
         await open();
         expect(title()).toBe('1 of 4 · Owner');
         expect(dotFor('owner').getAttribute('aria-current')).toBe('step');
         // The option the default holds reads as inferred, not chosen.
         const usa = host.querySelector<HTMLElement>(
-            '.ez-decision-flow__option[data-concept-id="USA"]',
+            '.ez-decision-flow__option[data-concept-id="RED"]',
         )!;
         expect(usa.classList).toContain('ez-decision-flow__option--inferred');
         expect(usa.getAttribute('aria-pressed')).toBe('false');
@@ -7831,15 +7831,15 @@ describe('DecisionFlow: steps in written order', () => {
 
     it('shows a derived step read-only when the scheme offers no choices', async () => {
         await mount(['owner', 'level'], [defaultOwner], undefined, {
-            unoffered: ['owner'],
+            unopfered: ['owner'],
         });
         await open();
         const held = host.querySelector<HTMLButtonElement>(
-            '.ez-decision-flow__option[data-concept-id="USA"]',
+            '.ez-decision-flow__option[data-concept-id="RED"]',
         )!;
         expect(held.disabled).toBe(true);
         const before = flow.getAssertions();
-        expect(before).toMatchObject([{ conceptId: 'USA', source: 'default' }]);
+        expect(before).toMatchObject([{ conceptId: 'RED', source: 'default' }]);
         held.click();
         expect(flow.getAssertions()).toEqual(before);
     });

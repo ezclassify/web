@@ -52,7 +52,7 @@ interface Held {
  * ```tsx
  * const page = useEzClassifyRollup();
  * const document = useEzClassifyRollup('document');
- * const cui = useEzClassifyRollup(undefined, { context: 'cui' });
+ * const bay = useEzClassifyRollup(undefined, { context: 'bay' });
  * ```
  *
  * @param id - A whole or collection id; omitted reads the page.

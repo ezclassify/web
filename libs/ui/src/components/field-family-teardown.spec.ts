@@ -35,8 +35,8 @@ async function createTestEngine(): Promise<LocalSchemeEngineAdapter> {
     const concepts = [
         {
             id: 'U',
-            name: 'Unclassified',
-            views: { default: 'UNCLASSIFIED' },
+            name: 'Unrestricted',
+            views: { default: 'UNRESTRICTED' },
             categories: ['level'],
             parents: [],
             aliases: [],
@@ -45,8 +45,8 @@ async function createTestEngine(): Promise<LocalSchemeEngineAdapter> {
         },
         {
             id: 'S',
-            name: 'Secret',
-            views: { default: 'SECRET' },
+            name: 'Sealed',
+            views: { default: 'SEALED' },
             categories: ['level'],
             parents: [],
             aliases: [],
@@ -54,9 +54,9 @@ async function createTestEngine(): Promise<LocalSchemeEngineAdapter> {
             rank: 2,
         },
         {
-            id: 'NF',
-            name: 'No Foreign',
-            views: { default: 'NOFORN' },
+            id: 'NP',
+            name: 'No Posting',
+            views: { default: 'NOPOST' },
             categories: ['caveat'],
             parents: [],
             aliases: [],
@@ -64,9 +64,9 @@ async function createTestEngine(): Promise<LocalSchemeEngineAdapter> {
             rank: 1,
         },
         {
-            id: 'ORCON',
-            name: 'Originator Controlled',
-            views: { default: 'ORCON' },
+            id: 'ORBIT',
+            name: 'Orbit Project',
+            views: { default: 'ORBIT' },
             categories: ['caveat'],
             parents: [],
             aliases: [],
@@ -306,7 +306,7 @@ describe('field family: repeated mount/destroy leaves no teardown residue', () =
                 {
                     root,
                     favorites: {
-                        load: () => [{ marking: 'SECRET/NOFORN' }],
+                        load: () => [{ marking: 'SEALED/NOPOST' }],
                     },
                 },
             );
@@ -372,7 +372,7 @@ describe('field family: repeated mount/destroy leaves no teardown residue', () =
                 {
                     root,
                     favorites: {
-                        load: () => [{ marking: 'SECRET/NOFORN' }],
+                        load: () => [{ marking: 'SEALED/NOPOST' }],
                     },
                 },
             );

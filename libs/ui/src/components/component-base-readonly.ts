@@ -1,3 +1,4 @@
+import { markedLabel } from '../concept-marking';
 import type { MarkingPlacement } from '../scheme-parts';
 /**
  * Lightweight base for read-only form components.
@@ -1631,10 +1632,16 @@ export abstract class ReadOnlyComponentBase
     ): string {
         const concept = this.scheme.concepts.find((c) => c.id === conceptId);
         if (!concept) return '';
-        if (concept.definition) return concept.definition;
-        if (concept.views['description']) return concept.views['description'];
+        if (concept.definition) return markedLabel(concept, concept.definition);
+        if (concept.views['description'])
+            return markedLabel(
+                concept,
+                concept.views['description'],
+                'viewsMarking',
+            );
         const defaultView = concept.views['default'] ?? '';
-        if (concept.name && concept.name !== defaultView) return concept.name;
+        if (concept.name && concept.name !== defaultView)
+            return markedLabel(concept, concept.name);
         return '';
     }
 

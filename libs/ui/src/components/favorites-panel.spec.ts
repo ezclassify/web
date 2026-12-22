@@ -63,7 +63,7 @@ describe('schemeOffersPresets / getScopedPresets', () => {
     const scoped = makeScheme({
         defaultScope: 'classification',
         labelPresets: [
-            { id: 'secret', label: 'Secret' },
+            { id: 'sealed', label: 'Sealed' },
             {
                 id: 'oca',
                 label: 'OCA',
@@ -116,7 +116,7 @@ describe('schemeOffersPresets / getScopedPresets', () => {
         ]);
         expect(
             getScopedPresets(scoped, 'classification').map((p) => p.id),
-        ).toEqual(['secret']);
+        ).toEqual(['sealed']);
     });
 });
 

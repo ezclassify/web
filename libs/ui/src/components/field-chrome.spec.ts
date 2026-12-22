@@ -547,7 +547,7 @@ describe('a field wrapped in its host label', () => {
     it('reads the label like a name: no spaces inside inline text, hidden parts left out', () => {
         const label = document.createElement('label');
         label.innerHTML =
-            'Mark<b>ing</b> <span hidden>secret</span><span aria-hidden="true">x</span><span style="display: none">y</span><div>second\n   line</div>';
+            'Mark<b>ing</b> <span hidden>sealed</span><span aria-hidden="true">x</span><span style="display: none">y</span><div>second\n   line</div>';
         const wrap = document.createElement('div');
         const field = document.createElement('input');
         wrap.append(field);

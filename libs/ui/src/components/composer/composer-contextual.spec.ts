@@ -30,7 +30,7 @@ const concept = (
     rank: position,
 });
 
-/** A level, and controls of which SI-G belongs to SI. */
+/** A level, and controls of which SX-G belongs to SX. */
 async function createContext() {
     return await connectDemoContext({
         draft: {
@@ -42,11 +42,11 @@ async function createContext() {
                     description: 'Composer Contextual test fixture.',
                     data: {
                         concepts: [
-                            concept('U', 'UNCLASSIFIED', 'level', 1),
-                            concept('S', 'SECRET', 'level', 2),
-                            concept('SI', 'SI', 'control', 1),
-                            concept('SIG', 'SI-G', 'control', 2, ['SI']),
-                            concept('TK', 'TK', 'control', 3),
+                            concept('U', 'UNRESTRICTED', 'level', 1),
+                            concept('S', 'SEALED', 'level', 2),
+                            concept('SX', 'SX', 'control', 1),
+                            concept('SIG', 'SX-G', 'control', 2, ['SX']),
+                            concept('TX', 'TX', 'control', 3),
                         ],
                         categories: [
                             {
@@ -111,7 +111,7 @@ it('lists a concept its parent calls for once the parent is in the draft, in a c
         root,
     });
     await wait();
-    await forms.store.publishRendered('doc', 'SECRET//SI');
+    await forms.store.publishRendered('doc', 'SEALED//SX');
     await wait();
     const input = document.getElementById('f') as HTMLTextAreaElement;
     input.focus();
@@ -119,5 +119,5 @@ it('lists a concept its parent calls for once the parent is in the draft, in a c
     await wait(200);
 
     expect(openSurface()).not.toBeNull();
-    expect(rowLabels()).toContain('SI-G');
+    expect(rowLabels()).toContain('SX-G');
 });

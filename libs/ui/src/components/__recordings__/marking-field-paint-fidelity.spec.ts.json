@@ -2,17 +2,620 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "1999e14f8a2d65a5dd2ca7656c05529db155e09def18b1736e5fc67d1a4ff092": {
+        "023ab4509423415db76a6dc0dc986f2923eda1ea1b7112be32c14579ed029f88": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "specified_category",
+                            "conceptId": "PLAN",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "basic_category",
+                            "conceptId": "DESIGN",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "test"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "bay_designator",
+                                "conceptId": "BAY"
+                            },
+                            {
+                                "categoryId": "specified_category",
+                                "conceptId": "PLAN"
+                            },
+                            {
+                                "categoryId": "basic_category",
+                                "conceptId": "DESIGN"
+                            },
+                            { "categoryId": "dissem", "conceptId": "LAB-ONLY" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "BAY//ID-PLAN/DESIGN//LAB ONLY/NOPOST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "05041a79f173fc859c705a3b6d398ddac5452349e7e13f77ec3cdf6602275a66": {
             "body": [
                 {
-                    "categoryOrder": ["level", "sci", "dissem"],
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "SEALED",
+                    "name": "Sealed",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 2,
+                    "views": { "default": "SEALED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["setGroup"],
+                    "id": "SX",
+                    "name": "Studio X",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 1,
+                    "views": { "default": "SX" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["setGroup"],
+                    "id": "TX",
+                    "name": "Team X",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "TX" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["dissem"],
+                    "id": "NOPOST",
+                    "name": "No Posting",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 1,
+                    "views": { "default": "NOPOST" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "075498aedf76b6b19849f06d7f9e2b459769f124e8e745fc6709f03a7011630a": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "12d4667d3198497d53935d05c3dc616eefe52bfd35958135576479119ff9f34c": {
+            "body": {
+                "id": "mf-tiered",
+                "scheme": {
+                    "id": "mf-tiered",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "mf-tiered",
+                        "roles": ["primary"],
+                        "selector": "mf-tiered",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "1f2f8edbddca2d86fb4444f251d96cd0f3383883cd67ea3a9b721eee05f98696": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "specified_category",
+                            "conceptId": "PLAN",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "basic_category",
+                            "conceptId": "DESIGN",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "test"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "bay_designator",
+                                "conceptId": "BAY"
+                            },
+                            {
+                                "categoryId": "specified_category",
+                                "conceptId": "PLAN"
+                            },
+                            {
+                                "categoryId": "basic_category",
+                                "conceptId": "DESIGN"
+                            },
+                            { "categoryId": "dissem", "conceptId": "LAB-ONLY" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "BAY//ID-PLAN/DESIGN//LAB ONLY/NOPOST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2014b8438c3811829eabed25ffe7eb2f7a3270989d3331bc523930ae15c993a2": {
+            "body": {
+                "id": "mf-prefixed",
+                "scheme": {
+                    "id": "mf-prefixed",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "mf-prefixed",
+                        "roles": ["primary"],
+                        "selector": "mf-prefixed",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "23640b3580ffcea39730b09e5affcf27c911e0b861d868d799ecb50905f58b6b": {
+            "body": {
+                "defaultOutputFormat": "banner",
+                "defaultWholeOutputFormat": "banner",
+                "description": "MarkingField tiered-category fixture test fixture.",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "mf-tiered",
+                "name": "MarkingField tiered-category fixture",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "25e775dd8ec74683aca657e8447d1fd768dc1893989deb62738454983edd160f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-tiered",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-tiered",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "SX",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "TX",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "test"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "SEALED" },
+                            { "categoryId": "setGroup", "conceptId": "SX" },
+                            { "categoryId": "setGroup", "conceptId": "TX" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SEALED//SX/TX//NOPOST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "300fdbbaa3342b5fd854b6f22e64216c7b0810eef65fe687a9ba1eb072660ef4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "ONSITE",
+                            "confidence": "certain",
+                            "source": "test"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "bay_designator",
+                                "conceptId": "BAY"
+                            },
+                            { "categoryId": "dissem", "conceptId": "LAB-ONLY" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" },
+                            { "categoryId": "dissem", "conceptId": "ONSITE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "BAY//LAB ONLY/NOPOST/ON",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "30a6e4cf8d1d11a2480712c2c4e4d0b193caadd11382e5123153cf700e7d8e8b": {
+            "body": {
+                "contextId": "sbx-92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "312692d96ac2519e6cd19c0c0182c1ce769420405771ab7b422b5662dfe8c813": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["bay_designator"],
+                    "id": "BAY",
+                    "name": "Controlled Unrestricted Information",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 1,
+                    "views": { "default": "BAY" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["basic_category"],
+                    "id": "DESIGN",
+                    "name": "Design Notes",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 1,
+                    "views": { "default": "DESIGN" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["basic_category", "specified_category"],
+                    "id": "PLAN",
+                    "name": "Project Plan",
+                    "parents": [],
+                    "position": 4,
+                    "rank": 1,
+                    "views": { "default": "PLAN" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["dissem"],
+                    "id": "NOPOST",
+                    "name": "No Posting",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 1,
+                    "views": { "default": "NOPOST" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["dissem"],
+                    "id": "LAB-ONLY",
+                    "name": "Lab Staff Only",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "LAB ONLY" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["dissem"],
+                    "id": "ONSITE",
+                    "name": "On-Site Access Only",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 1,
+                    "views": { "default": "ON" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "3c245f25efcb5fbaf12cf7460a16edb1e4bbead478ec8bb98c6327dbbde80f08": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-tiered",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-tiered",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "SEALED",
+                            "description": "Sealed",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "SEALED",
+                            "name": "Sealed",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "SEALED" }
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "SX",
+                            "description": "Studio X",
+                            "group": "Project Groups",
+                            "kind": "concept",
+                            "label": "SX",
+                            "name": "Studio X",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "SX" }
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "TX",
+                            "description": "Team X",
+                            "group": "Project Groups",
+                            "kind": "concept",
+                            "label": "TX",
+                            "name": "Team X",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "TX" }
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "description": "No Posting",
+                            "group": "Dissemination Control",
+                            "kind": "concept",
+                            "label": "NOPOST",
+                            "name": "No Posting",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOPOST" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "427f462c8126990e8d6ba27eac1ea3df16d3d74f7e15e59bce4ce127cdaf512f": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "setGroup", "dissem"],
                     "categorySeparators": {
                         "dissem": "/",
                         "level": "/",
-                        "sci": "/"
+                        "setGroup": "/"
                     },
                     "categoryTiers": {
-                        "sci": [
+                        "setGroup": [
                             { "attachedBy": "-", "tier": "subcontrol" },
                             { "attachedBy": " ", "tier": "subcompartment" }
                         ]
@@ -20,19 +623,590 @@
                     "id": "banner",
                     "mode": "inline",
                     "separator": "//",
-                    "separatorBefore": { "dissem": "//", "sci": "//" },
+                    "separatorBefore": { "dissem": "//", "setGroup": "//" },
                     "surface": "marking",
                     "view": "default"
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "20c4586095b825a5c65a96e28279e890acea518bc8ffedd8ac24b69dd46ab7ff": {
+        "42ec34c98fae0cc8f801a5a960571ae30d0851b0d35d1d4645ecc9e8797d535c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "ONSITE",
+                            "confidence": "certain",
+                            "source": "test"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "bay_designator",
+                                "conceptId": "BAY"
+                            },
+                            { "categoryId": "dissem", "conceptId": "LAB-ONLY" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" },
+                            { "categoryId": "dissem", "conceptId": "ONSITE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "BAY//LAB ONLY/NOPOST/ON",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "506a1a65bf7b6eef43e3c01a96d3138d0dff6b8e5cb2f26615da89c9cbf88282": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "569c6ae7fbe07762ad21f5e6e5da6cb27b6b7baa55152deacb8190ae51e43f31": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "ONSITE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "bay_designator",
+                                "conceptId": "BAY"
+                            },
+                            { "categoryId": "dissem", "conceptId": "LAB-ONLY" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" },
+                            { "categoryId": "dissem", "conceptId": "ONSITE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "banner",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "BAY//LAB ONLY/NOPOST/ON",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "6a9d042d9cb1a9c5cc7ceeb4553a686cc189dcc2e4d760768b8f36fe8cc3803c": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "76ac57a3ca71e55820107d601655fd6749b80c5088c2c5731d59c6f37876b8af": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "specified_category",
+                            "conceptId": "PLAN",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "basic_category",
+                            "conceptId": "DESIGN",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "test"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "bay_designator",
+                            "concepts": ["BAY"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "specified_category",
+                            "concepts": ["PLAN"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "basic_category",
+                            "concepts": ["DESIGN"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "concepts": ["NOPOST", "LAB-ONLY"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "BAY//ID-PLAN/DESIGN//LAB ONLY/NOPOST",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8f76bac3f7317a2cd815dd1517b8a55225b8f5b2d635debb58c8177fbd23f471": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "ONSITE",
+                            "confidence": "certain",
+                            "source": "test"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "bay_designator",
+                            "concepts": ["BAY"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "concepts": ["NOPOST", "LAB-ONLY", "ONSITE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "BAY//LAB ONLY/NOPOST/ON",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a16e52821880f3a601564ebd246a8a05878ce9ac95bd7cdb31fd672c629846af": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-tiered",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-tiered",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "SX",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "TX",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "test"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "SEALED" },
+                            { "categoryId": "setGroup", "conceptId": "SX" },
+                            { "categoryId": "setGroup", "conceptId": "TX" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SEALED//SX/TX//NOPOST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a748c7406903711102e174c6a4e5f2cedddaadcea859f45f5b17bda4cba61a27": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "b8bb52b28c42e498caf07f876f4983601f360e8b7fae99b7d19da438b61ab7c1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-tiered",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-tiered",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "SX",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "TX",
+                            "confidence": "certain",
+                            "source": "test"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "test"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["SEALED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "concepts": ["SX", "TX"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "concepts": ["NOPOST"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SEALED//SX/TX//NOPOST",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "bb8aa2f6571ea78aa5df738440c8b9747fcf239773d273399a256c1d1bcd0441": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "ONSITE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "bay_designator",
+                                "conceptId": "BAY"
+                            },
+                            { "categoryId": "dissem", "conceptId": "LAB-ONLY" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" },
+                            { "categoryId": "dissem", "conceptId": "ONSITE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "BAY//LAB ONLY/NOPOST/ON",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "bay_designator": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "bay_designator",
+                                    "conceptId": "BAY",
+                                    "description": "Controlled Unrestricted Information",
+                                    "group": "BAY Designator",
+                                    "kind": "concept",
+                                    "label": "BAY",
+                                    "name": "Controlled Unrestricted Information",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "BAY" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c39a7cd89171579d04b1c50bcd773792369feb54beff64e122bd8e73db22a03c": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -88,1222 +1262,27 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "29f41a9cd0314e896c5bce70e979287cfa1447d49954a364d0f31e28e4e691d4": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "description": "Controlled Unclassified Information",
-                            "group": "CUI Designator",
-                            "kind": "concept",
-                            "label": "CUI",
-                            "name": "Controlled Unclassified Information",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "CUI" }
-                        },
-                        {
-                            "categoryId": "specified_category",
-                            "conceptId": "EXPT",
-                            "description": "Export Controlled",
-                            "group": "CUI Specified Category",
-                            "kind": "concept",
-                            "label": "EXPT",
-                            "name": "Export Controlled",
-                            "order": 3,
-                            "selected": true,
-                            "views": { "default": "EXPT" }
-                        },
-                        {
-                            "categoryId": "basic_category",
-                            "conceptId": "EXPT",
-                            "description": "Export Controlled",
-                            "group": "CUI Basic Category",
-                            "kind": "concept",
-                            "label": "EXPT",
-                            "name": "Export Controlled",
-                            "order": 3,
-                            "selected": false,
-                            "views": { "default": "EXPT" }
-                        },
-                        {
-                            "categoryId": "basic_category",
-                            "conceptId": "PROPIN",
-                            "description": "Proprietary Business Information",
-                            "group": "CUI Basic Category",
-                            "kind": "concept",
-                            "label": "PROPIN",
-                            "name": "Proprietary Business Information",
-                            "order": 2,
-                            "selected": true,
-                            "views": { "default": "PROPIN" }
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "description": "Federal Employees Only",
-                            "group": "Limited Dissemination Control",
-                            "kind": "concept",
-                            "label": "FED ONLY",
-                            "name": "Federal Employees Only",
-                            "order": 1,
-                            "selected": true,
-                            "views": { "default": "FED ONLY" }
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "description": "Not Releasable to Foreign Nationals",
-                            "group": "Limited Dissemination Control",
-                            "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "Not Releasable to Foreign Nationals",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "NOFORN" }
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "ONSITE",
-                            "description": "On-Site Access Only",
-                            "group": "Limited Dissemination Control",
-                            "kind": "concept",
-                            "label": "ON",
-                            "name": "On-Site Access Only",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "ON" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "2ffddb9383244b14977a364c3d6bee36a7763061a8d181d4c0df77f784a714d0": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "specified_category",
-                            "conceptId": "EXPT",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "basic_category",
-                            "conceptId": "PROPIN",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "test"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "cui_designator",
-                                "conceptId": "CUI"
-                            },
-                            {
-                                "categoryId": "specified_category",
-                                "conceptId": "EXPT"
-                            },
-                            {
-                                "categoryId": "basic_category",
-                                "conceptId": "PROPIN"
-                            },
-                            { "categoryId": "dissem", "conceptId": "FED-ONLY" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CUI//SP-EXPT/PROPIN//FED ONLY/NOFORN",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3165faa292cb899d475dfefc793776a6874bbb64f3fccb0db2d21dfb60ccdb15": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": false,
-                    "single": true
-                },
-                {
-                    "id": "sci",
-                    "label": "SCI Control System",
-                    "position": 1,
-                    "required": false,
-                    "single": false,
-                    "sort": ["position"]
-                },
-                {
-                    "id": "dissem",
-                    "label": "Dissemination Control",
-                    "position": 2,
-                    "required": false,
-                    "single": false,
-                    "sort": ["position"]
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "334c00bea3d0ad9d4b4e7d1a0022ec49e5311edc11ecc52b8991a03889855ae2": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "specified_category",
-                            "conceptId": "EXPT",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "basic_category",
-                            "conceptId": "PROPIN",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "cui_designator",
-                                "conceptId": "CUI"
-                            },
-                            {
-                                "categoryId": "specified_category",
-                                "conceptId": "EXPT"
-                            },
-                            {
-                                "categoryId": "basic_category",
-                                "conceptId": "PROPIN"
-                            },
-                            { "categoryId": "dissem", "conceptId": "FED-ONLY" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CUI//SP-EXPT/PROPIN//FED ONLY/NOFORN",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "cui_designator": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "cui_designator",
-                                    "conceptId": "CUI",
-                                    "description": "Controlled Unclassified Information",
-                                    "group": "CUI Designator",
-                                    "kind": "concept",
-                                    "label": "CUI",
-                                    "name": "Controlled Unclassified Information",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "CUI" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3f7845524ad7aa8d05d2f502078f329c85de6bec61c25f716942622af9ce92ea": {
-            "body": {
-                "contextId": "sbx-c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "407305c64f3824f52947e9eb1963e2d279d20e7d4c0dd9be21fef82d280d3ccf": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "specified_category",
-                            "conceptId": "EXPT",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "basic_category",
-                            "conceptId": "PROPIN",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "test"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "cui_designator",
-                            "concepts": ["CUI"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "specified_category",
-                            "concepts": ["EXPT"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "basic_category",
-                            "concepts": ["PROPIN"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "concepts": ["NOFORN", "FED-ONLY"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "CUI//SP-EXPT/PROPIN//FED ONLY/NOFORN",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "4578005761a76810ad28ec191b170b8b123d3fb8aebcdd471b3f2a68a9f66d23": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "ONSITE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "cui_designator",
-                                "conceptId": "CUI"
-                            },
-                            { "categoryId": "dissem", "conceptId": "FED-ONLY" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" },
-                            { "categoryId": "dissem", "conceptId": "ONSITE" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "banner",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "CUI//FED ONLY/NOFORN/ON",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "497b2c56b4c03165ded1cbc3f40b739d6dd526f6aa85c2694c859f47daf0ff77": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "ONSITE",
-                            "confidence": "certain",
-                            "source": "test"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "cui_designator",
-                            "concepts": ["CUI"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "concepts": ["NOFORN", "FED-ONLY", "ONSITE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "CUI//FED ONLY/NOFORN/ON",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "585ba0562c5a6f6556aafe666d2b3f612251d95b151fb20b0d24716242905ea5": {
-            "body": {
-                "contextId": "sbx-f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "5f01eb8847288ca35288eda2ac0d9b69437d30d6d716f679499d115b7ef0f20f": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "ONSITE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "cui_designator",
-                                "conceptId": "CUI"
-                            },
-                            { "categoryId": "dissem", "conceptId": "FED-ONLY" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" },
-                            { "categoryId": "dissem", "conceptId": "ONSITE" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CUI//FED ONLY/NOFORN/ON",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "cui_designator": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "cui_designator",
-                                    "conceptId": "CUI",
-                                    "description": "Controlled Unclassified Information",
-                                    "group": "CUI Designator",
-                                    "kind": "concept",
-                                    "label": "CUI",
-                                    "name": "Controlled Unclassified Information",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "CUI" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "6a58cdd958998a7edf68f7a1fc3bad946afcead47e959a25a5c6fdc28b9c1dc5": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-tiered",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-tiered",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "SECRET",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "SI",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "TK",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "SECRET" },
-                            { "categoryId": "sci", "conceptId": "SI" },
-                            { "categoryId": "sci", "conceptId": "TK" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET//SI/TK//NOFORN",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "SECRET",
-                                    "description": "Secret",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "SECRET",
-                                    "name": "Secret",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "SECRET" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "70931de5380627cc855a23fbdd914e403116d97b73cd0e3c770370c836ac5a97": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-tiered",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-tiered",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "SECRET",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "SI",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "TK",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "SECRET" },
-                            { "categoryId": "sci", "conceptId": "SI" },
-                            { "categoryId": "sci", "conceptId": "TK" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "banner",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "SECRET//SI/TK//NOFORN",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8f3ac26173eb5061f93491a7c1f037e9e305f07b2b3fce5c6f1cfecc65338832": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "ONSITE",
-                            "confidence": "certain",
-                            "source": "test"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "cui_designator",
-                                "conceptId": "CUI"
-                            },
-                            { "categoryId": "dissem", "conceptId": "FED-ONLY" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" },
-                            { "categoryId": "dissem", "conceptId": "ONSITE" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CUI//FED ONLY/NOFORN/ON",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "912179d1652ebdb800f29c3fb94a7c69ed22d046ce058a01ae0f9ad327948508": {
-            "body": {
-                "defaultOutputFormat": "banner",
-                "defaultWholeOutputFormat": "banner",
-                "description": "MarkingField prefixed-category fixture test fixture.",
-                "hasParts": false,
-                "hasWholeCategoryRequirements": false,
-                "id": "mf-prefixed",
-                "name": "MarkingField prefixed-category fixture",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "9968ade5fb0176e3b2a3fed6d1781c22b8f4604caf5cbc9eeea640207947eea1": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "9d27fd012f9f5406cfd7a15888e7a35fc18f5189d97b2bbe9d5a55f955e40b76": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-tiered",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-tiered",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "SECRET",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "SI",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "TK",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "test"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "SECRET" },
-                            { "categoryId": "sci", "conceptId": "SI" },
-                            { "categoryId": "sci", "conceptId": "TK" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET//SI/TK//NOFORN",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "ac9a630c7220d93e97f6ffedff369391431a6932ffdc4121302f41233f2bd7f1": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-tiered",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-tiered",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "SECRET",
-                            "description": "Secret",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "SECRET",
-                            "name": "Secret",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "SECRET" }
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "SI",
-                            "description": "Special Intelligence",
-                            "group": "SCI Control System",
-                            "kind": "concept",
-                            "label": "SI",
-                            "name": "Special Intelligence",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "SI" }
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "TK",
-                            "description": "Talent Keyhole",
-                            "group": "SCI Control System",
-                            "kind": "concept",
-                            "label": "TK",
-                            "name": "Talent Keyhole",
-                            "order": 1,
-                            "selected": true,
-                            "views": { "default": "TK" }
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "description": "No Foreign",
-                            "group": "Dissemination Control",
-                            "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "No Foreign",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "NOFORN" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "afe671698db4f661dff4dfa1752183058840666d9a6abf88534fd4e9bef13f8e": {
-            "body": {
-                "id": "mf-tiered",
-                "scheme": {
-                    "id": "mf-tiered",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "mf-tiered",
-                        "roles": ["primary"],
-                        "selector": "mf-tiered",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "b2137c3d8a4ff8893c9699e74ad9410f01170bd29e60a32a1a93b05b3ef16075": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-tiered",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-tiered",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "SECRET",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "SI",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "TK",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "test"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["SECRET"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "sci",
-                            "concepts": ["SI", "TK"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "concepts": ["NOFORN"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "SECRET//SI/TK//NOFORN",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "beb05db6b49ebd91a6562cf93a8fdedf7f22709dcf529cf50b42e5013bbae1d5": {
+        "c6f2d5f1846f0b4ed25c8e48e49494d63166f83e5dc510d45b51a0351e920277": {
             "body": [
                 {
                     "categoryEach": {
-                        "specified_category": { "prefix": "SP-" }
+                        "specified_category": { "prefix": "ID-" }
                     },
                     "categoryOrder": [
-                        "cui_designator",
+                        "bay_designator",
                         "specified_category",
                         "basic_category",
                         "dissem"
                     ],
                     "categorySeparators": {
                         "basic_category": "/",
-                        "cui_designator": "/",
+                        "bay_designator": "/",
                         "dissem": "/",
                         "specified_category": "/"
                     },
@@ -1320,133 +1299,46 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "bfe2debfcf4d2512d1fcdb928ce1e4c442ece0d5e0166553b128c175ff39cc9f": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "c109dae5029c4017b656d76fee077d3008aab95d5dce45b5c6016e17afb4c324": {
+        "c8580bf51866db02f6c82b502262e01300925f6e0bd92edea5f06ed63c329a39": {
             "body": [
                 {
-                    "aliases": [],
-                    "categories": ["cui_designator"],
-                    "id": "CUI",
-                    "name": "Controlled Unclassified Information",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 1,
-                    "views": { "default": "CUI" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["basic_category"],
-                    "id": "PROPIN",
-                    "name": "Proprietary Business Information",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 1,
-                    "views": { "default": "PROPIN" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["basic_category", "specified_category"],
-                    "id": "EXPT",
-                    "name": "Export Controlled",
-                    "parents": [],
-                    "position": 4,
-                    "rank": 1,
-                    "views": { "default": "EXPT" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["dissem"],
-                    "id": "NOFORN",
-                    "name": "Not Releasable to Foreign Nationals",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 1,
-                    "views": { "default": "NOFORN" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["dissem"],
-                    "id": "FED-ONLY",
-                    "name": "Federal Employees Only",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "FED ONLY" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["dissem"],
-                    "id": "ONSITE",
-                    "name": "On-Site Access Only",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 1,
-                    "views": { "default": "ON" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "c7d929a01770e06a5d23ba12d0dbdf26acc524c73b0f42f7ed0c42647230d0eb": {
-            "body": [
-                {
-                    "id": "cui_designator",
-                    "label": "CUI Designator",
+                    "id": "level",
+                    "label": "Level",
                     "position": 0,
                     "required": false,
                     "single": true
                 },
                 {
-                    "id": "specified_category",
-                    "label": "CUI Specified Category",
+                    "id": "setGroup",
+                    "label": "Project Groups",
                     "position": 1,
                     "required": false,
                     "single": false,
-                    "sort": ["alphabetical"]
-                },
-                {
-                    "id": "basic_category",
-                    "label": "CUI Basic Category",
-                    "position": 2,
-                    "required": false,
-                    "single": false,
-                    "sort": ["alphabetical"]
+                    "sort": ["position"]
                 },
                 {
                     "id": "dissem",
-                    "label": "Limited Dissemination Control",
-                    "position": 3,
+                    "label": "Dissemination Control",
+                    "position": 2,
                     "required": false,
                     "single": false,
-                    "sort": ["alphabetical"]
+                    "sort": ["position"]
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "d1d0773aed01c14f0dcb287217f55944f323085f4bfb13bf62d8dbdd13e282ac": {
+        "c9a83e29870ad86498036a20b95cb09b857867a58d71cad7993020eef7417c54": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1461,128 +1353,98 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "suggestions": [
+                    "appliedFixes": [],
+                    "assertions": [
                         {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "description": "Controlled Unclassified Information",
-                            "group": "CUI Designator",
-                            "kind": "concept",
-                            "label": "CUI",
-                            "name": "Controlled Unclassified Information",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "CUI" }
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "parse"
                         },
                         {
                             "categoryId": "specified_category",
-                            "conceptId": "EXPT",
-                            "description": "Export Controlled",
-                            "group": "CUI Specified Category",
-                            "kind": "concept",
-                            "label": "EXPT",
-                            "name": "Export Controlled",
-                            "order": 3,
-                            "selected": false,
-                            "views": { "default": "EXPT" }
+                            "conceptId": "PLAN",
+                            "confidence": "certain",
+                            "source": "parse"
                         },
                         {
                             "categoryId": "basic_category",
-                            "conceptId": "EXPT",
-                            "description": "Export Controlled",
-                            "group": "CUI Basic Category",
-                            "kind": "concept",
-                            "label": "EXPT",
-                            "name": "Export Controlled",
-                            "order": 3,
-                            "selected": false,
-                            "views": { "default": "EXPT" }
-                        },
-                        {
-                            "categoryId": "basic_category",
-                            "conceptId": "PROPIN",
-                            "description": "Proprietary Business Information",
-                            "group": "CUI Basic Category",
-                            "kind": "concept",
-                            "label": "PROPIN",
-                            "name": "Proprietary Business Information",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "PROPIN" }
+                            "conceptId": "DESIGN",
+                            "confidence": "certain",
+                            "source": "parse"
                         },
                         {
                             "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "description": "Federal Employees Only",
-                            "group": "Limited Dissemination Control",
-                            "kind": "concept",
-                            "label": "FED ONLY",
-                            "name": "Federal Employees Only",
-                            "order": 1,
-                            "selected": true,
-                            "views": { "default": "FED ONLY" }
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "parse"
                         },
                         {
                             "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "description": "Not Releasable to Foreign Nationals",
-                            "group": "Limited Dissemination Control",
-                            "kind": "concept",
-                            "label": "NOFORN",
-                            "name": "Not Releasable to Foreign Nationals",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "NOFORN" }
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "ONSITE",
-                            "description": "On-Site Access Only",
-                            "group": "Limited Dissemination Control",
-                            "kind": "concept",
-                            "label": "ON",
-                            "name": "On-Site Access Only",
-                            "order": 2,
-                            "selected": true,
-                            "views": { "default": "ON" }
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "parse"
                         }
                     ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "bay_designator",
+                                "conceptId": "BAY"
+                            },
+                            {
+                                "categoryId": "specified_category",
+                                "conceptId": "PLAN"
+                            },
+                            {
+                                "categoryId": "basic_category",
+                                "conceptId": "DESIGN"
+                            },
+                            { "categoryId": "dissem", "conceptId": "LAB-ONLY" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "BAY//ID-PLAN/DESIGN//LAB ONLY/NOPOST",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "bay_designator": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "bay_designator",
+                                    "conceptId": "BAY",
+                                    "description": "Controlled Unrestricted Information",
+                                    "group": "BAY Designator",
+                                    "kind": "concept",
+                                    "label": "BAY",
+                                    "name": "Controlled Unrestricted Information",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "BAY" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "d591dbebb85fdc2f852fcef7ec4f166efa680bbb268ff2ee1a2de8df30dd7c4a": {
-            "body": {
-                "id": "mf-prefixed",
-                "scheme": {
-                    "id": "mf-prefixed",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "mf-prefixed",
-                        "roles": ["primary"],
-                        "selector": "mf-prefixed",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "dc795a90d6fddde0fc0af7b088aa670d10652e66c7928b011457f1de3873d7d1": {
+        "ca6f74d885434b82e0738fce98fba753b921f4a422e223db4d177a434e6b3668": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1601,102 +1463,25 @@
                     "assertions": [
                         {
                             "categoryId": "level",
-                            "conceptId": "SECRET",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "SI",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "sci",
-                            "conceptId": "TK",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "test"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "SECRET" },
-                            { "categoryId": "sci", "conceptId": "SI" },
-                            { "categoryId": "sci", "conceptId": "TK" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SECRET//SI/TK//NOFORN",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "e2aab8620632ab9ed986480311f654c980c5b8c13614c16d9dd50615998a5fbc": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
+                            "conceptId": "SEALED",
                             "confidence": "certain",
                             "source": "parse"
                         },
                         {
-                            "categoryId": "specified_category",
-                            "conceptId": "EXPT",
+                            "categoryId": "setGroup",
+                            "conceptId": "SX",
                             "confidence": "certain",
                             "source": "parse"
                         },
                         {
-                            "categoryId": "basic_category",
-                            "conceptId": "PROPIN",
+                            "categoryId": "setGroup",
+                            "conceptId": "TX",
                             "confidence": "certain",
                             "source": "parse"
                         },
                         {
                             "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
+                            "conceptId": "NOPOST",
                             "confidence": "certain",
                             "source": "parse"
                         }
@@ -1705,20 +1490,10 @@
                         "collapsed": [],
                         "conflicts": [],
                         "emitted": [
-                            {
-                                "categoryId": "cui_designator",
-                                "conceptId": "CUI"
-                            },
-                            {
-                                "categoryId": "specified_category",
-                                "conceptId": "EXPT"
-                            },
-                            {
-                                "categoryId": "basic_category",
-                                "conceptId": "PROPIN"
-                            },
-                            { "categoryId": "dissem", "conceptId": "FED-ONLY" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" }
+                            { "categoryId": "level", "conceptId": "SEALED" },
+                            { "categoryId": "setGroup", "conceptId": "SX" },
+                            { "categoryId": "setGroup", "conceptId": "TX" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" }
                         ],
                         "omitted": [],
                         "unrepresentable": []
@@ -1734,207 +1509,69 @@
                         "status": "complete",
                         "unmatched": []
                     },
-                    "rendered": "CUI//SP-EXPT/PROPIN//FED ONLY/NOFORN",
+                    "rendered": "SEALED//SX/TX//NOPOST",
                     "renders": {},
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "eb3489d30352adf9c9e9f3a497d88ae0e74c78f697c0fbf735474771008bff29": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+        "ce5f49126c63c61e2f50fdce12ce06462f380f36f711420a49eb9ac96d0ade3f": {
+            "body": [
+                {
+                    "id": "bay_designator",
+                    "label": "BAY Designator",
+                    "position": 0,
+                    "required": false,
+                    "single": true
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "specified_category",
-                            "conceptId": "EXPT",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "basic_category",
-                            "conceptId": "PROPIN",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "test"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "cui_designator",
-                                "conceptId": "CUI"
-                            },
-                            {
-                                "categoryId": "specified_category",
-                                "conceptId": "EXPT"
-                            },
-                            {
-                                "categoryId": "basic_category",
-                                "conceptId": "PROPIN"
-                            },
-                            { "categoryId": "dissem", "conceptId": "FED-ONLY" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CUI//SP-EXPT/PROPIN//FED ONLY/NOFORN",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
+                {
+                    "id": "specified_category",
+                    "label": "BAY Specified Category",
+                    "position": 1,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "basic_category",
+                    "label": "BAY Basic Category",
+                    "position": 2,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "dissem",
+                    "label": "Limited Dissemination Control",
+                    "position": 3,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
                 }
-            },
+            ],
             "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "efa541090f6ce9271fa98f4754d430f28adb62ea94a79a50dde9e37acb4e3744": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "f5e3af22a6bf26352ee608dd36f7b170dc0082a44d9180ff4eb39936752e6c80": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-prefixed",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-prefixed",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "cui_designator",
-                            "conceptId": "CUI",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "FED-ONLY",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "NOFORN",
-                            "confidence": "certain",
-                            "source": "test"
-                        },
-                        {
-                            "categoryId": "dissem",
-                            "conceptId": "ONSITE",
-                            "confidence": "certain",
-                            "source": "test"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "cui_designator",
-                                "conceptId": "CUI"
-                            },
-                            { "categoryId": "dissem", "conceptId": "FED-ONLY" },
-                            { "categoryId": "dissem", "conceptId": "NOFORN" },
-                            { "categoryId": "dissem", "conceptId": "ONSITE" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "CUI//FED ONLY/NOFORN/ON",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c949e477bc4a3005e2b82a717f06df1d290810fb72d3790a13e8def13eea9cdc",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "f62b19bed14c7a74f66a816aca10c57945bd85dfe90c941c124f1c4537c59894": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "f6d2a1fe23ed04a827741d84681d2d6c62e6637299604d5ca5ae84764beaa412": {
+        "d3a979dd3356afcc320d7639d6c04fe3337d37d47e257a0b981c16acfb6af3c8": {
             "body": {
                 "defaultOutputFormat": "banner",
                 "defaultWholeOutputFormat": "banner",
-                "description": "MarkingField tiered-category fixture test fixture.",
+                "description": "MarkingField prefixed-category fixture test fixture.",
                 "hasParts": false,
                 "hasWholeCategoryRequirements": false,
-                "id": "mf-tiered",
-                "name": "MarkingField tiered-category fixture",
+                "id": "mf-prefixed",
+                "name": "MarkingField prefixed-category fixture",
                 "referenceSurfaceLabel": {
                     "plural": "Handbooks",
                     "singular": "Handbook"
@@ -1943,60 +1580,423 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "fa8b9ffed26a93f2d6e9cbf8cdb534c27a3d391c37bf253d645dc9215b586f80": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "SECRET",
-                    "name": "Secret",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 2,
-                    "views": { "default": "SECRET" }
+        "db60c681dd3e8e97498686faaddcec7abe25dee0914540cda74b2e8b4b444109": {
+            "body": {
+                "contextId": "sbx-dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "e5dfe986db031c18892dfd9b9446f492199a9188ccb96e2a6139efb6f3455cbe": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-tiered",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-tiered",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
                 },
-                {
-                    "aliases": [],
-                    "categories": ["sci"],
-                    "id": "SI",
-                    "name": "Special Intelligence",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 1,
-                    "views": { "default": "SI" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["sci"],
-                    "id": "TK",
-                    "name": "Talent Keyhole",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "TK" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["dissem"],
-                    "id": "NOFORN",
-                    "name": "No Foreign",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 1,
-                    "views": { "default": "NOFORN" }
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "SX",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "setGroup",
+                            "conceptId": "TX",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "SEALED" },
+                            { "categoryId": "setGroup", "conceptId": "SX" },
+                            { "categoryId": "setGroup", "conceptId": "TX" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "SEALED//SX/TX//NOPOST",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "SEALED",
+                                    "description": "Sealed",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "SEALED",
+                                    "name": "Sealed",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "SEALED" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
                 }
-            ],
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "f93a168a87dcf7e45365aec1de9089bde464f09b039ef5ad1e1b3f961f3f8348",
+                "x-ezclassify-resolved-composition": "dc4d90154fc4d5564530be433d2eee259ed3d9c22c8312226166902cc8511254",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "GET",
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e90fb6d40693dd5a31a831de9d0aa27d0cc6b8b3d501d5827675477399d079e0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "description": "Controlled Unrestricted Information",
+                            "group": "BAY Designator",
+                            "kind": "concept",
+                            "label": "BAY",
+                            "name": "Controlled Unrestricted Information",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "BAY" }
+                        },
+                        {
+                            "categoryId": "specified_category",
+                            "conceptId": "PLAN",
+                            "description": "Project Plan",
+                            "group": "BAY Specified Category",
+                            "kind": "concept",
+                            "label": "PLAN",
+                            "name": "Project Plan",
+                            "order": 3,
+                            "selected": true,
+                            "views": { "default": "PLAN" }
+                        },
+                        {
+                            "categoryId": "basic_category",
+                            "conceptId": "DESIGN",
+                            "description": "Design Notes",
+                            "group": "BAY Basic Category",
+                            "kind": "concept",
+                            "label": "DESIGN",
+                            "name": "Design Notes",
+                            "order": 2,
+                            "selected": true,
+                            "views": { "default": "DESIGN" }
+                        },
+                        {
+                            "categoryId": "basic_category",
+                            "conceptId": "PLAN",
+                            "description": "Project Plan",
+                            "group": "BAY Basic Category",
+                            "kind": "concept",
+                            "label": "PLAN",
+                            "name": "Project Plan",
+                            "order": 3,
+                            "selected": false,
+                            "views": { "default": "PLAN" }
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "description": "Lab Staff Only",
+                            "group": "Limited Dissemination Control",
+                            "kind": "concept",
+                            "label": "LAB ONLY",
+                            "name": "Lab Staff Only",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "LAB ONLY" }
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "description": "No Posting",
+                            "group": "Limited Dissemination Control",
+                            "kind": "concept",
+                            "label": "NOPOST",
+                            "name": "No Posting",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOPOST" }
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "ONSITE",
+                            "description": "On-Site Access Only",
+                            "group": "Limited Dissemination Control",
+                            "kind": "concept",
+                            "label": "ON",
+                            "name": "On-Site Access Only",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "ON" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ec4c3bb1598de91c04bfc421291c215ece7c39df2031590cbbc7ae3d97c59331": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "specified_category",
+                            "conceptId": "PLAN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "basic_category",
+                            "conceptId": "DESIGN",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "bay_designator",
+                                "conceptId": "BAY"
+                            },
+                            {
+                                "categoryId": "specified_category",
+                                "conceptId": "PLAN"
+                            },
+                            {
+                                "categoryId": "basic_category",
+                                "conceptId": "DESIGN"
+                            },
+                            { "categoryId": "dissem", "conceptId": "LAB-ONLY" },
+                            { "categoryId": "dissem", "conceptId": "NOPOST" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "banner",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "BAY//ID-PLAN/DESIGN//LAB ONLY/NOPOST",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "edb48154802e897ad835eb7ba1b73fd5ef0e5ccdf0b0948446e9a83848d3a365": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "bay_designator",
+                            "conceptId": "BAY",
+                            "description": "Controlled Unrestricted Information",
+                            "group": "BAY Designator",
+                            "kind": "concept",
+                            "label": "BAY",
+                            "name": "Controlled Unrestricted Information",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "BAY" }
+                        },
+                        {
+                            "categoryId": "specified_category",
+                            "conceptId": "PLAN",
+                            "description": "Project Plan",
+                            "group": "BAY Specified Category",
+                            "kind": "concept",
+                            "label": "PLAN",
+                            "name": "Project Plan",
+                            "order": 3,
+                            "selected": false,
+                            "views": { "default": "PLAN" }
+                        },
+                        {
+                            "categoryId": "basic_category",
+                            "conceptId": "DESIGN",
+                            "description": "Design Notes",
+                            "group": "BAY Basic Category",
+                            "kind": "concept",
+                            "label": "DESIGN",
+                            "name": "Design Notes",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "DESIGN" }
+                        },
+                        {
+                            "categoryId": "basic_category",
+                            "conceptId": "PLAN",
+                            "description": "Project Plan",
+                            "group": "BAY Basic Category",
+                            "kind": "concept",
+                            "label": "PLAN",
+                            "name": "Project Plan",
+                            "order": 3,
+                            "selected": false,
+                            "views": { "default": "PLAN" }
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "LAB-ONLY",
+                            "description": "Lab Staff Only",
+                            "group": "Limited Dissemination Control",
+                            "kind": "concept",
+                            "label": "LAB ONLY",
+                            "name": "Lab Staff Only",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "LAB ONLY" }
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "NOPOST",
+                            "description": "No Posting",
+                            "group": "Limited Dissemination Control",
+                            "kind": "concept",
+                            "label": "NOPOST",
+                            "name": "No Posting",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOPOST" }
+                        },
+                        {
+                            "categoryId": "dissem",
+                            "conceptId": "ONSITE",
+                            "description": "On-Site Access Only",
+                            "group": "Limited Dissemination Control",
+                            "kind": "concept",
+                            "label": "ON",
+                            "name": "On-Site Access Only",
+                            "order": 2,
+                            "selected": true,
+                            "views": { "default": "ON" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         }
     }

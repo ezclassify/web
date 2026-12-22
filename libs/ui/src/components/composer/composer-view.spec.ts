@@ -112,9 +112,9 @@ it('indents browse choices using the depth returned with each row', async () => 
         original.map((row) => ({
             ...row,
             depth:
-                row.conceptId === 'NF'
+                row.conceptId === 'NP'
                     ? 0
-                    : row.conceptId === 'OC'
+                    : row.conceptId === 'OB'
                       ? 1
                       : row.conceptId === 'OH'
                         ? 2
@@ -123,10 +123,10 @@ it('indents browse choices using the depth returned with each row', async () => 
     mount();
     await controller.open();
     expect(
-        rowFor('NOFORN')?.style.getPropertyValue('--ez-composer-indent'),
+        rowFor('NOPOST')?.style.getPropertyValue('--ez-composer-indent'),
     ).toBe('');
     expect(
-        rowFor('ORCON')?.style.getPropertyValue('--ez-composer-indent'),
+        rowFor('ORBIT')?.style.getPropertyValue('--ez-composer-indent'),
     ).toBe('0.25rem');
     expect(
         rowFor('ON HOLD')?.style.getPropertyValue('--ez-composer-indent'),
@@ -137,7 +137,7 @@ describe('the result row', () => {
     it('keeps the result, required categories and options inside one scrolling body', async () => {
         mount();
         input.focus();
-        await type('SECRET');
+        await type('SEALED');
         const surface = openSurface()!;
         const scroll = surface.querySelector('.ez-composer__scroll')!;
         expect(
@@ -157,37 +157,37 @@ describe('the result row', () => {
     it('shows what a commit stores, with a change mark per fact', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         mount();
         input.focus();
-        await type('SECRET noforn');
+        await type('SEALED nopost');
         expect(resultState()).toBe('ok');
-        expect(resultValue()).toBe('SECRET//NOFORN');
+        expect(resultValue()).toBe('SEALED//NOPOST');
         const marks = [
             ...openSurface()!.querySelectorAll('.ez-composer__change'),
         ].map((m) => m.textContent);
-        expect(marks).toEqual(['+ NOFORN']);
+        expect(marks).toEqual(['+ NOPOST']);
     });
 
     it('marks a removed fact, struck through', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[2])],
-            rendered: 'SECRET//NOFORN',
+            rendered: 'SEALED//NOPOST',
         };
         mount();
         input.focus();
-        await type('SECRET');
+        await type('SEALED');
         const removed = openSurface()!.querySelector(
             '.ez-composer__change--removed',
         );
-        expect(removed?.textContent).toBe('− NOFORN');
+        expect(removed?.textContent).toBe('− NOPOST');
     });
 
     it('flags an unread fragment in place and says it is not recognized', async () => {
         mount();
         input.focus();
-        await type('SECRET qqq ');
+        await type('SEALED qqq ');
         expect(resultState()).toBe('incomplete');
         const fragment = openSurface()!.querySelector('.ez-composer__fragment');
         expect(fragment?.textContent).toBe('qqq');
@@ -200,14 +200,14 @@ describe('the result row', () => {
     it('marks the row as not current between a keystroke and its reading', async () => {
         mount();
         input.focus();
-        await type('SECRET');
+        await type('SEALED');
         const read = port.read.bind(port);
         let release: () => void = () => {};
         port.read = (text, base) =>
             new Promise((resolve) => {
                 release = () => void read(text, base).then(resolve);
             });
-        typeText(input, 'SECRET noforn');
+        typeText(input, 'SEALED nopost');
         await wait();
         const row = openSurface()!.querySelector(
             '.ez-composer__result',
@@ -218,13 +218,13 @@ describe('the result row', () => {
         await controller.settle();
         await wait(10);
         expect(row.dataset.stale).toBeUndefined();
-        expect(resultValue()).toBe('SECRET//NOFORN');
+        expect(resultValue()).toBe('SEALED//NOPOST');
     });
 
     it('says the text could not be checked, keeps the old result dimmed and is no longer busy', async () => {
         mount();
         input.focus();
-        await type('SECRET');
+        await type('SEALED');
         const read = port.read.bind(port);
         let down = true;
         port.read = async (text, base) => {
@@ -232,7 +232,7 @@ describe('the result row', () => {
             return read(text, base);
         };
         const spoken = vi.spyOn(view, 'announce');
-        await type('SECRET noforn');
+        await type('SEALED nopost');
         const row = openSurface()!.querySelector(
             '.ez-composer__result',
         ) as HTMLElement;
@@ -243,7 +243,7 @@ describe('the result row', () => {
         expect(input.getAttribute('aria-describedby')).toContain(view.note.id);
         // The held result is still there, marked as not current, and nothing
         // is in flight, so the row must not stay busy.
-        expect(resultValue()).toBe('SECRET');
+        expect(resultValue()).toBe('SEALED');
         expect(row.dataset.stale).toBe('true');
         expect(row.getAttribute('aria-busy')).toBe('false');
         // The open list covers the note, so the result row says it too.
@@ -260,12 +260,12 @@ describe('the result row', () => {
                 'This text could not be checked. The result shown may be out of date.',
             ],
         ]);
-        await type('SECRET noforn x');
-        await type('SECRET noforn xy');
+        await type('SEALED nopost x');
+        await type('SEALED nopost xy');
         expect(couldNotCheck()).toHaveLength(1);
         expect(view.announcer.getAttribute('aria-live')).toBe('polite');
         down = false;
-        await type('SECRET noforn ');
+        await type('SEALED nopost ');
         expect(view.note.hidden).toBe(true);
         expect(input.getAttribute('aria-describedby')).toBeNull();
         expect(row.dataset.stale).toBeUndefined();
@@ -274,13 +274,13 @@ describe('the result row', () => {
     it('in an additive field, shows the marking already held with the unread text after it, not the fragment alone', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[2])],
-            rendered: 'SECRET//NOFORN',
+            rendered: 'SEALED//NOPOST',
         };
         mount('additive');
         input.focus();
-        await type('zz orcon');
+        await type('zz orbit');
         expect(resultState()).toBe('incomplete');
-        expect(resultValue()).toBe('SECRET//NOFORN/ORCON zz');
+        expect(resultValue()).toBe('SEALED//NOPOST/ORBIT zz');
         const marks = [
             ...openSurface()!.querySelectorAll(
                 '.ez-composer__result-value mark',
@@ -289,7 +289,7 @@ describe('the result row', () => {
         expect(marks).toEqual(['zz']);
 
         await type('zz zz');
-        expect(resultValue()).toBe('SECRET//NOFORN zz zz');
+        expect(resultValue()).toBe('SEALED//NOPOST zz zz');
         expect(input.value).toBe('zz zz');
         expect(port.stored).toHaveLength(0);
     });
@@ -297,7 +297,7 @@ describe('the result row', () => {
     it('keeps the latest text when a partial tag preview fails or arrives late', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const read = port.read.bind(port);
         let release!: () => void;
@@ -322,23 +322,23 @@ describe('the result row', () => {
         expect(view.note.textContent).toContain('could not be checked');
         typeText(input, 'xy');
         await vi.waitFor(() => expect(waiting).toHaveBeenCalled());
-        typeText(input, 'NOFORN');
+        typeText(input, 'NOPOST');
         release();
         await controller.settle();
-        await expect.poll(resultValue).toBe('SECRET//NOFORN');
-        expect(input.value).toBe('NOFORN');
+        await expect.poll(resultValue).toBe('SEALED//NOPOST');
+        expect(input.value).toBe('NOPOST');
         expect(port.stored).toHaveLength(0);
     });
 
     it('treats the token being typed as in progress, not as a mistake', async () => {
         mount();
         input.focus();
-        await type('SECRET nof');
+        await type('SEALED nop');
         expect(resultState()).toBe('typing');
         expect(
             openSurface()!.querySelector('.ez-composer__fragment--typing')
                 ?.textContent,
-        ).toBe('nof');
+        ).toBe('nop');
         expect(
             openSurface()!.querySelector('.ez-composer__result-rule'),
         ).toBeNull();
@@ -347,13 +347,13 @@ describe('the result row', () => {
     it('commits when pressed, the same as Enter with no active row', async () => {
         mount();
         input.focus();
-        await type('noforn secret');
+        await type('nopost sealed');
         (
             openSurface()!.querySelector('.ez-composer__result') as HTMLElement
         ).click();
         await wait(20);
         await controller.settle();
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
         expect(openSurface()).toBeNull();
     });
 });
@@ -369,11 +369,11 @@ describe('the popover Done action', () => {
         async (shape) => {
             port.value = {
                 assertions: [assertion(CONCEPTS[1])],
-                rendered: 'SECRET',
+                rendered: 'SEALED',
             };
             mount(shape);
             input.focus();
-            await type(shape === 'whole' ? 'secret noforn' : 'noforn');
+            await type(shape === 'whole' ? 'sealed nopost' : 'nopost');
             press(input, 'ArrowDown');
             await wait();
             const action = done();
@@ -382,7 +382,7 @@ describe('the popover Done action', () => {
             action.click();
             await controller.settle();
             await wait(20);
-            expect(port.value.rendered).toBe('SECRET//NOFORN');
+            expect(port.value.rendered).toBe('SEALED//NOPOST');
             expect(port.stored).toHaveLength(1);
             expect(openSurface()).toBeNull();
             expect(document.activeElement).toBe(input);
@@ -392,21 +392,21 @@ describe('the popover Done action', () => {
     it('preserves unread text and keyboard focus when Done cannot commit it', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         mount();
         input.focus();
-        await type('SECRET qqq');
+        await type('SEALED qqq');
         const action = done();
         expect(action?.getAttribute('aria-disabled')).toBe('true');
         action.focus();
         action.click();
         await controller.settle();
         await wait(20);
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
         expect(port.stored).toHaveLength(0);
         expect(openSurface()).not.toBeNull();
-        expect(input.value).toBe('SECRET qqq');
+        expect(input.value).toBe('SEALED qqq');
         expect(input.getAttribute('aria-invalid')).toBe('true');
         expect(document.activeElement).toBe(action);
         expect(
@@ -419,14 +419,14 @@ describe('the popover Done action', () => {
     it('commits when keyboard focus leaves Done for a control outside the helper', async () => {
         mount();
         input.focus();
-        await type('SECRET noforn');
+        await type('SEALED nopost');
         done().focus();
         const outside = document.createElement('button');
         root.appendChild(outside);
         outside.focus();
         await controller.settle();
         await wait(20);
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
         expect(port.stored).toHaveLength(1);
         expect(openSurface()).toBeNull();
         expect(document.activeElement).toBe(outside);
@@ -435,12 +435,12 @@ describe('the popover Done action', () => {
     it('commits the last keystroke when Done is pressed before its reading returns', async () => {
         mount();
         input.focus();
-        await type('SECRET');
-        typeText(input, 'secret noforn');
+        await type('SEALED');
+        typeText(input, 'sealed nopost');
         done().click();
         await controller.settle();
         await wait(20);
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
         expect(port.stored).toHaveLength(1);
     });
 });
@@ -449,23 +449,23 @@ describe('corrections', () => {
     it('offers "did you mean" first and applies it to the draft', async () => {
         mount();
         input.focus();
-        await type('secrte noforn ');
+        await type('sealde nopost ');
         const first = rows()[0];
         expect(first.dataset.kind).toBe('correction');
-        expect(first.textContent).toContain('Use SECRET for “secrte”');
+        expect(first.textContent).toContain('Use SEALED for “sealde”');
         first.click();
         await wait();
         await controller.settle();
-        expect(input.value).toBe('SECRET noforn ');
-        expect(resultValue()).toBe('SECRET//NOFORN');
+        expect(input.value).toBe('SEALED nopost ');
+        expect(resultValue()).toBe('SEALED//NOPOST');
     });
 
     function mountWithCorrection(gate?: Promise<void>) {
         const read = port.read.bind(port);
         port.read = async (text, base) => {
             const result = await read(text, base);
-            if (text === 'SECRET') await gate;
-            if (text !== 'SECRT') return result;
+            if (text === 'SEALED') await gate;
+            if (text !== 'SEALD') return result;
             return {
                 ...result,
                 errors: [
@@ -480,7 +480,7 @@ describe('corrections', () => {
                     {
                         resolves: ['unmatched-token'],
                         message: 'Correct spelling.',
-                        rendered: 'SECRET',
+                        rendered: 'SEALED',
                         adds: [{ conceptId: 'S', categoryId: 'level' }],
                         keeps: [],
                         removes: [],
@@ -501,21 +501,21 @@ describe('corrections', () => {
             );
             await controller.settle();
         };
-        await typeDraft('SECRT');
-        expect(resultValue()).toBe('SECRET');
-        expect(input.value).toBe('SECRT');
+        await typeDraft('SEALD');
+        expect(resultValue()).toBe('SEALED');
+        expect(input.value).toBe('SEALD');
         expect(input.selectionStart).toBe(5);
         expect(controller.undoSpelling()).toBe(false);
         for (const edit of ['deleteContentBackward', 'deleteContentForward']) {
-            await typeDraft('SECRTZZZ');
-            expect(resultValue()).not.toBe('SECRET');
+            await typeDraft('SEALDZZZ');
+            expect(resultValue()).not.toBe('SEALED');
             expect(port.stored).toHaveLength(0);
-            await typeDraft('SECRT', edit);
-            expect(resultValue()).toBe('SECRET');
-            expect(input.value).toBe('SECRT');
+            await typeDraft('SEALD', edit);
+            expect(resultValue()).toBe('SEALED');
+            expect(input.value).toBe('SEALD');
         }
         await controller.commit();
-        expect(port.stored.map((r) => r.rendered)).toEqual(['SECRET']);
+        expect(port.stored.map((r) => r.rendered)).toEqual(['SEALED']);
     });
 
     it('keeps a newer edit when a pasted spelling is still being checked', async () => {
@@ -525,7 +525,7 @@ describe('corrections', () => {
         });
         mountWithCorrection(gate);
         input.focus();
-        input.value = 'SECRT';
+        input.value = 'SEALD';
         input.dispatchEvent(
             new InputEvent('input', {
                 bubbles: true,
@@ -533,10 +533,10 @@ describe('corrections', () => {
             }),
         );
         await wait();
-        typeText(input, 'NOFORN');
+        typeText(input, 'NOPOST');
         resume();
         await controller.settle();
-        expect(input.value).toBe('NOFORN');
+        expect(input.value).toBe('NOPOST');
         expect(controller.undoSpelling()).toBe(false);
         expect(port.stored).toHaveLength(0);
     });
@@ -554,15 +554,15 @@ describe('corrections', () => {
             {
                 resolves: ['unmatched-token'],
                 message: 'Correct the spelling.',
-                rendered: 'SECRET//NOFORN',
-                keeps: [{ conceptId: 'NF', categoryId: 'caveat' }],
+                rendered: 'SEALED//NOPOST',
+                keeps: [{ conceptId: 'NP', categoryId: 'caveat' }],
                 adds: [{ conceptId: 'S', categoryId: 'level' }],
                 removes: [],
             },
         ];
         mount();
         input.focus();
-        await type('SECRT//NOFORN');
+        await type('SEALD//NOPOST');
         const edits = rows().filter((r) =>
             ['correction', 'fix'].includes(r.dataset.kind ?? ''),
         );
@@ -571,42 +571,42 @@ describe('corrections', () => {
         edits[0].click();
         await wait();
         await controller.settle();
-        expect(input.value).toBe('SECRET//NOFORN');
+        expect(input.value).toBe('SEALED//NOPOST');
         expect(port.commits).toHaveLength(1);
-        expect(port.stored[0].rendered).toBe('SECRET//NOFORN');
+        expect(port.stored[0].rendered).toBe('SEALED//NOPOST');
     });
 
     it('offers a proposed rule fix as a row', async () => {
         port.fixes = [
             {
                 resolves: ['caveat-rule'],
-                message: 'Remove ORCON.',
-                rendered: 'SECRET',
+                message: 'Remove ORBIT.',
+                rendered: 'SEALED',
                 keeps: [{ conceptId: 'S', categoryId: 'level' }],
                 adds: [],
-                removes: [{ conceptId: 'OC', categoryId: 'caveat' }],
+                removes: [{ conceptId: 'OB', categoryId: 'caveat' }],
             },
         ];
         mount();
         input.focus();
-        await type('SECRET ORCON');
+        await type('SEALED ORBIT');
         const fix = rows().find((r) => r.dataset.kind === 'fix');
-        expect(fix?.textContent).toContain('Remove ORCON');
+        expect(fix?.textContent).toContain('Remove ORBIT');
     });
 
     it('says why a draft was not saved, under the field, after blur', async () => {
         mount();
         input.focus();
-        await type('SECRET secrte');
+        await type('SEALED sealde');
         input.blur();
         await wait(200);
         expect(view.note.hidden).toBe(false);
         expect(view.note.textContent).toContain(
-            '“secrte” is not recognized. Did you mean SECRET?',
+            '“sealde” is not recognized. Did you mean SEALED?',
         );
         expect(input.getAttribute('aria-invalid')).toBe('true');
         expect(input.getAttribute('aria-describedby')).toContain(view.note.id);
-        expect(input.value).toBe('SECRET secrte');
+        expect(input.value).toBe('SEALED sealde');
     });
 });
 
@@ -615,42 +615,42 @@ describe('leaving right after typing', () => {
         mount();
         input.focus();
         // Keystrokes land and focus leaves before any reading has come back.
-        typeText(input, 'noforn');
-        typeText(input, 'noforn secret');
+        typeText(input, 'nopost');
+        typeText(input, 'nopost sealed');
         input.blur();
         // Well inside the old 120ms grace period: the commit has to be under
         // way already, so a host reading the value on the same click (a Save
         // button, a route change) gets what was typed.
         await wait(10);
         await controller.settle();
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
         expect(openSurface()).toBeNull();
     });
 
     it('still waits for a press on the list, which blurs the input on some platforms', async () => {
         mount();
         input.focus();
-        await type('SECRET');
+        await type('SEALED');
         const surface = openSurface()!;
         surface.dispatchEvent(new Event('pointerdown', { bubbles: true }));
         input.blur();
         await wait(20);
         // The press keeps the edit open; the input gets focus back.
         expect(openSurface()).not.toBeNull();
-        expect(port.value.rendered).not.toBe('SECRET');
+        expect(port.value.rendered).not.toBe('SEALED');
     });
 
     it('Done right after the last keystroke stores that keystroke', async () => {
         mount();
         input.focus();
-        typeText(input, 'noforn');
-        typeText(input, 'noforn secret');
+        typeText(input, 'nopost');
+        typeText(input, 'nopost sealed');
         (
             openSurface()!.querySelector('.ez-composer__result') as HTMLElement
         ).click();
         await wait(10);
         await controller.settle();
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
     });
 });
 
@@ -658,7 +658,7 @@ describe('the needed strip', () => {
     it('names a required category the result lacks and scopes the list to it', async () => {
         mount();
         input.focus();
-        await type('NOFORN ');
+        await type('NOPOST ');
         const strip = openSurface()!.querySelector('.ez-composer__needs')!;
         expect(strip.hasAttribute('hidden')).toBe(false);
         const chip = strip.querySelector('button')!;
@@ -679,7 +679,7 @@ describe('the needed strip', () => {
     it('is hidden once nothing is needed', async () => {
         mount();
         input.focus();
-        await type('SECRET ');
+        await type('SEALED ');
         expect(
             openSurface()!
                 .querySelector('.ez-composer__needs')!
@@ -692,20 +692,20 @@ describe('Escape', () => {
     it('first closes the list and keeps the draft; the second reverts it; the third passes through', async () => {
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         mount();
         input.focus();
-        await type('SECRET NOFORN');
+        await type('SEALED NOPOST');
         const first = press(input, 'Escape');
         await wait();
         expect(first.defaultPrevented).toBe(true);
         expect(openSurface()).toBeNull();
-        expect(input.value).toBe('SECRET NOFORN');
+        expect(input.value).toBe('SEALED NOPOST');
         const second = press(input, 'Escape');
         await wait();
         expect(second.defaultPrevented).toBe(true);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
         const third = press(input, 'Escape');
         expect(third.defaultPrevented).toBe(false);
     });
@@ -763,12 +763,12 @@ describe('rows the rules gate and queries that match nothing', () => {
         port.gatedRows = [
             {
                 kind: 'concept' as const,
-                conceptId: 'OC',
+                conceptId: 'OB',
                 categoryId: 'caveat',
-                label: 'ORCON',
+                label: 'ORBIT',
                 description: '',
-                name: 'ORCON',
-                views: { default: 'ORCON' },
+                name: 'ORBIT',
+                views: { default: 'ORBIT' },
                 group: 'Caveat',
                 selected: false,
                 order: 0,
@@ -782,39 +782,50 @@ describe('rows the rules gate and queries that match nothing', () => {
         const gated = openSurface()!.querySelector('.ez-composer__gated')!;
         expect(gated.hasAttribute('hidden')).toBe(false);
         expect(gated.textContent).toBe(
-            'Not available with the current markingORCON',
+            'Not available with the current markingORBIT',
         );
         // Not an option: arrowing and Enter can never land on it.
         expect(gated.querySelector('[role="option"]')).toBeNull();
-        expect(rowLabels()).not.toContain('ORCON');
+        expect(rowLabels()).not.toContain('ORBIT');
     });
 
     it('offers a row that would bring a requirement, with what it would also need as its description', async () => {
+        Object.assign(port, {
+            conceptMarks: (id: string) =>
+                id === 'child'
+                    ? {
+                          views: { default: 'ALPHA' },
+                          viewsMarking: '(Limited)',
+                      }
+                    : undefined,
+        });
         const offered = port.suggestions.bind(port);
         port.suggestions = async (live) =>
             (await offered(live)).map((row) =>
-                row.conceptId === 'OC'
+                row.conceptId === 'OB'
                     ? {
                           ...row,
-                          requires: [{ conceptId: 'NF', display: 'NOFORN' }],
+                          requires: [
+                              { conceptId: 'child', display: 'ROOT-ALPHA' },
+                          ],
                       }
                     : row,
             );
         mount();
         input.focus();
-        await type('SECRET or');
-        const row = rowFor('ORCON')!;
+        await type('SEALED or');
+        const row = rowFor('ORBIT')!;
         expect(row.getAttribute('role')).toBe('option');
         expect(row.hasAttribute('aria-disabled')).toBe(false);
         const note = row.querySelector('.ez-composer__also-needs')!;
-        expect(note.textContent).toBe('Also needs NOFORN');
+        expect(note.textContent).toBe('Also needs (Limited) ROOT-ALPHA');
         // Read as the description, shown in the row's help on hover, and
         // marked by a cue on the label; the row adds no visible line.
         expect(note.hasAttribute('hidden')).toBe(true);
         expect(row.getAttribute('aria-describedby')?.split(' ')).toContain(
             note.id,
         );
-        expect(row.title).toContain('Also needs NOFORN');
+        expect(row.title).toContain('Also needs (Limited) ROOT-ALPHA');
         expect(
             row
                 .querySelector('.ez-composer__short')!
@@ -825,13 +836,13 @@ describe('rows the rules gate and queries that match nothing', () => {
         press(input, 'Enter');
         await controller.settle();
         await wait();
-        expect(resultValue()).toBe('SECRET//ORCON');
+        expect(resultValue()).toBe('SEALED//ORBIT');
     });
 
     it('says a query matched nothing, outside the listbox', async () => {
         mount();
         input.focus();
-        await type('SECRET qq');
+        await type('SEALED qq');
         const status = openSurface()!.querySelector('.ez-composer__status')!;
         expect(status.hasAttribute('hidden')).toBe(false);
         expect(status.textContent).toBe('No matches for \u201cqq\u201d');
@@ -843,7 +854,7 @@ describe('keys', () => {
     it('ignores keys mid-IME-composition', async () => {
         mount();
         input.focus();
-        await type('SECRET nof');
+        await type('SEALED nop');
         const before = activeRow(input)?.id;
         const e = press(input, 'Enter', { isComposing: true });
         const legacy = press(input, 'ArrowDown', { keyCode: 229 });
@@ -890,22 +901,22 @@ describe('accessibility contract', () => {
     it('conveys the active row by aria-activedescendant, and aria-selected only for what is in the marking', async () => {
         mount();
         input.focus();
-        await type('SECRET nof');
+        await type('SEALED nop');
         const active = activeRow(input)!;
-        expect(active.textContent).toContain('NOFORN');
+        expect(active.textContent).toContain('NOPOST');
         expect(active.getAttribute('aria-selected')).toBe('false');
         expect(active.classList.contains('ez-composer__row--active')).toBe(
             true,
         );
-        await type('SECRET NOFORN s');
-        const secret = rowFor('SECRET')!;
-        expect(secret.getAttribute('aria-selected')).toBe('true');
+        await type('SEALED NOPOST s');
+        const sealed = rowFor('SEALED')!;
+        expect(sealed.getAttribute('aria-selected')).toBe('true');
     });
 
     it('keeps check glyphs out of option names and renders no keyboard instructions', async () => {
         mount();
         input.focus();
-        await type('SECRET NOFORN s');
+        await type('SEALED NOPOST s');
         for (const row of rows()) {
             for (const glyph of row.querySelectorAll('.ez-composer__check')) {
                 expect(glyph.getAttribute('aria-hidden')).toBe('true');
@@ -923,9 +934,9 @@ describe('accessibility contract', () => {
         mount();
         input.focus();
         await type('se');
-        const before = rowFor('SECRET')!.id;
-        await type('sec');
-        expect(rowFor('SECRET')!.id).toBe(before);
+        const before = rowFor('SEALED')!.id;
+        await type('sea');
+        expect(rowFor('SEALED')!.id).toBe(before);
         expect(before).toMatch(/-c-level-S$/);
     });
 
@@ -933,18 +944,18 @@ describe('accessibility contract', () => {
         mount();
         expect(view.announcer.getAttribute('aria-live')).toBe('polite');
         input.focus();
-        await type('noforn secret');
+        await type('nopost sealed');
         press(input, 'Enter');
         await wait(50);
         expect(view.announcer.textContent).toBe(
-            'Marking set to SECRET//NOFORN',
+            'Marking set to SEALED//NOPOST',
         );
     });
 
     it('sets enterkeyhint to "enter" while a row is active and "done" otherwise', async () => {
         mount();
         input.focus();
-        await type('SECRET nof');
+        await type('SEALED nop');
         expect(input.getAttribute('enterkeyhint')).toBe('enter');
         press(input, 'Escape');
         await wait();
@@ -952,8 +963,8 @@ describe('accessibility contract', () => {
     });
 
     it.each([
-        ['SECRET nof', 'SECRET//NOFORN'],
-        ['SECRET NOFORN nof', 'SECRET'],
+        ['SEALED nop', 'SEALED//NOPOST'],
+        ['SEALED NOPOST nop', 'SEALED'],
     ])(
         'accepts %s and then saves the resulting draft without an instruction strip',
         async (draft, saved) => {
@@ -1011,21 +1022,21 @@ it('notifies the owner once when the picker dismisses, including when a draft re
     expect(dismissals).toEqual([true]);
 
     await view.open('keyboard');
-    await type('SECRET');
+    await type('SEALED');
     press(input, 'Escape');
-    expect(input.value).toBe('SECRET');
+    expect(input.value).toBe('SEALED');
     expect(dismissals).toEqual([true, false]);
 });
 
 it('keeps the pointer-picked row at the same viewport offset after the list refreshes', async () => {
     port.value = {
         assertions: [assertion(CONCEPTS[1])],
-        rendered: 'SECRET',
+        rendered: 'SEALED',
     };
     mount();
     input.focus();
     await view.open('keyboard');
-    const picked = rowFor('ORCON')!;
+    const picked = rowFor('ORBIT')!;
     const scroll = picked.closest<HTMLElement>('.ez-composer__scroll')!;
     scroll.scrollTop = 80;
     const bounds = HTMLElement.prototype.getBoundingClientRect;
@@ -1047,7 +1058,7 @@ it('keeps the pointer-picked row at the same viewport offset after the list refr
             new MouseEvent('click', { bubbles: true, detail: 1 }),
         );
         await vi.waitFor(() => {
-            const replacement = rowFor('ORCON')!;
+            const replacement = rowFor('ORBIT')!;
             expect(replacement).not.toBe(picked);
             expect(replacement.getAttribute('aria-selected')).toBe('true');
             expect(replacement.getBoundingClientRect().top).toBe(before);
@@ -1056,6 +1067,28 @@ it('keeps the pointer-picked row at the same viewport offset after the list refr
     } finally {
         layout.mockRestore();
     }
+});
+
+it('labels suggestion views without changing insertion text', async () => {
+    const choice = CONCEPTS[1]!;
+    const placeholder = CONCEPTS[3]!;
+    Object.assign(port, {
+        conceptMarks: (id: string) => ({
+            views: { default: id === choice.id ? choice.label : '{value}' },
+            marking: '(Private)',
+            viewsMarking: '(Public)',
+        }),
+    });
+    mount('whole');
+    input.focus();
+    await view.open('keyboard');
+    await wait();
+    expect(rowFor(`(Private) ${placeholder.label}`)).toBeDefined();
+    const option = rowFor(`(Public) ${choice.label}`);
+    expect(option).toBeDefined();
+    option!.click();
+    await controller.settle();
+    await vi.waitFor(() => expect(input.value.trim()).toBe(choice.label));
 });
 
 it('gives an inactive hovered concept a native title and keeps active descriptions accessible but hidden', async () => {
@@ -1138,7 +1171,7 @@ it.each(['leave', 'close', 'replace', 'destroy'] as const)(
         const before = row.title;
         if (action === 'leave') row.dispatchEvent(new Event('mouseleave'));
         else if (action === 'close') view.close();
-        else if (action === 'replace') await type('SECRET');
+        else if (action === 'replace') await type('SEALED');
         else view.destroy();
         const calls = describe.mock.calls.length;
         const outside = document.createElement('button');
@@ -1204,7 +1237,7 @@ describe('the sheet bar', () => {
         mount();
         root.style.fontSize = '20px';
 
-        await openSheetAndType('SECRET');
+        await openSheetAndType('SEALED');
 
         expect(openSurface()?.style.fontSize).toBe('20px');
     });
@@ -1213,12 +1246,12 @@ describe('the sheet bar', () => {
         asPhone();
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         const onBlurCommit = vi.fn(() => input.remove());
         const onEscapeIdle = vi.fn(() => false);
         mount('whole', { onBlurCommit, onEscapeIdle });
-        await openSheetAndType('SECRET NOFORN');
+        await openSheetAndType('SEALED NOPOST');
         const surface = openSurface()!;
         const editor = sheetInput();
         expect(document.activeElement).toBe(editor);
@@ -1238,13 +1271,13 @@ describe('the sheet bar', () => {
         expect(openSurface()).toBeNull();
         expect(document.activeElement).toBe(input);
         expect(input.isConnected).toBe(true);
-        expect(input.value).toBe('SECRET NOFORN');
+        expect(input.value).toBe('SEALED NOPOST');
         expect(controller.isDirty()).toBe(true);
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
         expect(onBlurCommit).not.toHaveBeenCalled();
         expect(onEscapeIdle).not.toHaveBeenCalled();
         expect(press(input, 'Escape').defaultPrevented).toBe(true);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
         expect(document.activeElement).toBe(input);
         expect(controller.isDirty()).toBe(false);
         expect(press(input, 'Escape').defaultPrevented).toBe(false);
@@ -1272,7 +1305,7 @@ describe('the sheet bar', () => {
             asPhone();
             port.value = {
                 assertions: [assertion(CONCEPTS[1])],
-                rendered: 'SECRET',
+                rendered: 'SEALED',
             };
             const box = document.createElement('div');
             const temporary = document.createElement('span');
@@ -1297,7 +1330,7 @@ describe('the sheet bar', () => {
                 },
                 onEscapeIdle,
             });
-            await openSheetAndType('SECRET NOFORN');
+            await openSheetAndType('SEALED NOPOST');
             if (action === 'enter') press(sheetInput(), 'Enter');
             else button(action).click();
             await controller.settle();
@@ -1307,7 +1340,7 @@ describe('the sheet bar', () => {
             expect(box.isConnected).toBe(true);
             expect(box.tabIndex).toBe(-1);
             expect(port.value.rendered).toBe(
-                action === 'cancel' ? 'SECRET' : 'SECRET//NOFORN',
+                action === 'cancel' ? 'SEALED' : 'SEALED//NOPOST',
             );
             expect(onBlurCommit).not.toHaveBeenCalled();
             if (action === 'cancel')
@@ -1325,12 +1358,12 @@ describe('the sheet bar', () => {
             asPhone();
             port.value = {
                 assertions: [assertion(CONCEPTS[1])],
-                rendered: 'SECRET',
+                rendered: 'SEALED',
             };
             const onBlurCommit = vi.fn();
             const onEnterCommit = vi.fn();
             mount('whole', { onBlurCommit, onEnterCommit });
-            await openSheetAndType('SECRET NOFORN');
+            await openSheetAndType('SEALED NOPOST');
             button(action).click();
             await controller.settle();
             await wait(30);
@@ -1340,7 +1373,7 @@ describe('the sheet bar', () => {
                 action === 'done' ? 1 : 0,
             );
             expect(port.value.rendered).toBe(
-                action === 'cancel' ? 'SECRET' : 'SECRET//NOFORN',
+                action === 'cancel' ? 'SEALED' : 'SEALED//NOPOST',
             );
         },
     );
@@ -1361,7 +1394,7 @@ describe('the sheet bar', () => {
                 view.destroy();
             },
         });
-        await openSheetAndType('SECRET');
+        await openSheetAndType('SEALED');
         const store = port.store.bind(port);
         let release!: () => void;
         const pending = new Promise<void>((resolve) => {
@@ -1379,7 +1412,7 @@ describe('the sheet bar', () => {
         await controller.settle();
         await wait(30);
         expect(document.activeElement).toBe(outside);
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
     });
 
     it('is not part of the desktop popover', async () => {
@@ -1422,14 +1455,14 @@ describe('the sheet bar', () => {
         mount('whole', { sheetTools: () => tool, textToolsEdges: () => true });
         await view.open('api');
         const editor = view.activeInput;
-        typeText(editor, 'SEC');
+        typeText(editor, 'SEA');
         await wait();
         const committed = port.committed();
         editor.setSelectionRange(editor.value.length, editor.value.length);
         press(editor, 'ArrowRight');
         expect(document.activeElement).toBe(tool);
         await wait(180);
-        expect(editor.value).toBe('SEC');
+        expect(editor.value).toBe('SEA');
         expect(port.committed()).toEqual(committed);
         press(tool, 'ArrowLeft');
         expect(document.activeElement).toBe(editor);
@@ -1481,7 +1514,7 @@ describe('the sheet bar', () => {
                 isFieldChrome: (node) =>
                     tool.contains(node) || tab.contains(node),
             });
-            await openSheetAndType('SECRET');
+            await openSheetAndType('SEALED');
             const event = new KeyboardEvent('keydown', {
                 key: 'Enter',
                 shiftKey: true,
@@ -1513,7 +1546,7 @@ describe('the sheet bar', () => {
             isFieldChrome: (node) => tool.contains(node) || tab.contains(node),
             onBlurCommit,
         });
-        await openSheetAndType('SECRET');
+        await openSheetAndType('SEALED');
         tool.focus();
         view.suspendForTools();
         tab.focus();
@@ -1524,7 +1557,7 @@ describe('the sheet bar', () => {
         expect(onBlurCommit).not.toHaveBeenCalled();
         outside.focus();
         await wait(180);
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
         expect(port.stored).toHaveLength(1);
         expect(onBlurCommit).toHaveBeenCalledWith('stored');
         tab.remove();
@@ -1558,11 +1591,11 @@ describe('the sheet bar', () => {
     it('Done commits the draft, the same as Enter with no active row, and closes', async () => {
         asPhone();
         mount();
-        await openSheetAndType('noforn secret');
+        await openSheetAndType('nopost sealed');
         button('done').click();
         await wait(20);
         await controller.settle();
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
         expect(openSurface()).toBeNull();
     });
 
@@ -1570,14 +1603,14 @@ describe('the sheet bar', () => {
         asPhone();
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         mount();
-        await openSheetAndType('SECRET qqq');
+        await openSheetAndType('SEALED qqq');
         button('done').click();
         await wait(20);
         await controller.settle();
-        expect(port.value.rendered).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
         expect(openSurface()).not.toBeNull();
         expect(sheetInput().getAttribute('aria-invalid')).toBe('true');
     });
@@ -1585,7 +1618,7 @@ describe('the sheet bar', () => {
     it('Done on a draft that cannot be stored answers visibly: Done is marked not ready, shakes, and the reason is marked', async () => {
         asPhone();
         mount();
-        await openSheetAndType('SECRET qqq');
+        await openSheetAndType('SEALED qqq');
         // Not storable yet: Done says so, and stays pressable.
         expect(button('done').getAttribute('aria-disabled')).toBe('true');
         expect(button('done').disabled).toBe(false);
@@ -1605,7 +1638,7 @@ describe('the sheet bar', () => {
         ).toContain('qqq');
 
         // A draft that reads is storable again.
-        typeText(sheetInput(), 'SECRET');
+        typeText(sheetInput(), 'SEALED');
         await wait();
         await controller.settle();
         await wait(10);
@@ -1619,7 +1652,7 @@ describe('the sheet bar', () => {
         port.suggestions = async () =>
             (await all()).filter((s) => s.categoryId === 'level');
         mount();
-        await openSheetAndType('SECRET//');
+        await openSheetAndType('SEALED//');
         const status = openSurface()!.querySelector<HTMLElement>(
             '.ez-composer__status',
         )!;
@@ -1640,7 +1673,7 @@ describe('the sheet bar', () => {
             singleLine: true,
             onEnterCommit,
         });
-        await openSheetAndType('noforn secret');
+        await openSheetAndType('nopost sealed');
         button('done').click();
         await wait(40);
         await controller.settle();
@@ -1651,7 +1684,7 @@ describe('the sheet bar', () => {
         asPhone();
         mount();
         for (const name of ['done', 'cancel'] as const) {
-            await openSheetAndType('noforn secret');
+            await openSheetAndType('nopost sealed');
             button(name).click();
             await wait(40);
             await controller.settle();
@@ -1680,7 +1713,7 @@ describe('the sheet bar', () => {
                 return true;
             },
         });
-        await openSheetAndType('noforn secret');
+        await openSheetAndType('nopost sealed');
         button('cancel').click();
         await wait(40);
         expect(document.activeElement).toBe(elsewhere);
@@ -1691,15 +1724,15 @@ describe('the sheet bar', () => {
     it('browses a category in the phone sheet without changing the marking', async () => {
         asPhone();
         mount();
-        await openSheetAndType('SECRET');
+        await openSheetAndType('SEALED');
         press(sheetInput(), 'ArrowDown', { altKey: true });
         expect(activeRow(sheetInput())?.dataset.categoryId).toBe('level');
         press(sheetInput(), 'ArrowDown', { altKey: true });
         expect(document.activeElement).toBe(sheetInput());
         expect(activeRow(sheetInput())?.dataset.categoryId).toBe('caveat');
-        expect(rowLabels()).toContain('SECRET');
-        expect(rowLabels()).toContain('NOFORN');
-        expect(sheetInput().value).toBe('SECRET');
+        expect(rowLabels()).toContain('SEALED');
+        expect(rowLabels()).toContain('NOPOST');
+        expect(sheetInput().value).toBe('SEALED');
         expect(port.stored).toHaveLength(0);
     });
 
@@ -1771,10 +1804,10 @@ describe('the sheet bar', () => {
         try {
             port.value = {
                 assertions: [assertion(CONCEPTS[1])],
-                rendered: 'SECRET',
+                rendered: 'SEALED',
             };
             mount();
-            await openSheetAndType('UNCLASSIFIED NOFORN');
+            await openSheetAndType('UNRESTRICTED NOPOST');
             const surface = openSurface()!;
             expect(surface.dataset.compact).toBe('true');
             const pinned = [...surface.children]
@@ -1797,7 +1830,7 @@ describe('the sheet bar', () => {
             const result = scroll.querySelector('.ez-composer__result')!;
             expect(
                 result.querySelector('.ez-composer__result-value')!.textContent,
-            ).toBe('UNCLASSIFIED//NOFORN');
+            ).toBe('UNRESTRICTED//NOPOST');
             expect(
                 result.querySelector('.ez-composer__changes'),
             ).not.toBeNull();
@@ -1820,7 +1853,7 @@ describe('the sheet bar', () => {
         vi.stubGlobal('visualViewport', viewport);
         try {
             mount();
-            await openSheetAndType('SECRET');
+            await openSheetAndType('SEALED');
             const surface = openSurface()!;
             const editor = sheetInput();
             expect(surface.dataset.compact).toBeUndefined();
@@ -1830,7 +1863,7 @@ describe('the sheet bar', () => {
             expect(surface.dataset.compact).toBe('true');
             expect(surface.style.height).toBe('326px');
             expect(document.activeElement).toBe(editor);
-            expect(editor.value).toBe('SECRET');
+            expect(editor.value).toBe('SEALED');
 
             viewport.height = 800;
             viewport.dispatchEvent(new Event('resize'));
@@ -1850,18 +1883,18 @@ describe('the sheet bar', () => {
         asPhone();
         port.value = {
             assertions: [assertion(CONCEPTS[1])],
-            rendered: 'SECRET',
+            rendered: 'SEALED',
         };
         mount();
-        await openSheetAndType('SECRET NOFORN');
+        await openSheetAndType('SEALED NOPOST');
         button('cancel').click();
         // Past the blur commit delay: the blur that follows the close must
         // find nothing left to store.
         await wait(250);
         await controller.settle();
         expect(openSurface()).toBeNull();
-        expect(port.value.rendered).toBe('SECRET');
-        expect(input.value).toBe('SECRET');
+        expect(port.value.rendered).toBe('SEALED');
+        expect(input.value).toBe('SEALED');
         expect(controller.isDirty()).toBe(false);
     });
 
@@ -1882,7 +1915,7 @@ describe('the sheet bar', () => {
             singleLine: true,
             onEscapeIdle,
         });
-        await openSheetAndType('SECRET NOFORN');
+        await openSheetAndType('SEALED NOPOST');
         button('cancel').click();
         expect(onEscapeIdle).toHaveBeenCalledTimes(1);
         expect(controller.isDirty()).toBe(false);
@@ -1893,13 +1926,13 @@ describe('the sheet bar', () => {
     it('does not pull focus back to the field after a tap closes the sheet', async () => {
         asPhone();
         mount();
-        await openSheetAndType('noforn secret');
+        await openSheetAndType('nopost sealed');
         const done = button('done');
         done.dispatchEvent(new Event('pointerdown', { bubbles: true }));
         done.click();
         await wait(250);
         await controller.settle();
-        expect(port.value.rendered).toBe('SECRET//NOFORN');
+        expect(port.value.rendered).toBe('SEALED//NOPOST');
         expect(document.activeElement).not.toBe(input);
     });
 });
@@ -1978,7 +2011,7 @@ describe('category navigation', () => {
         expect(rowLabels()).toHaveLength(280);
         expect(input.getAttribute('aria-keyshortcuts')).toContain('Escape');
         press(input, 'ArrowDown');
-        expect(activeRow(input)).toBe(rowFor('NOFORN'));
+        expect(activeRow(input)).toBe(rowFor('NOPOST'));
         press(input, 'Escape');
         expect(activeRow(input)?.dataset.kind).toBe('browse');
         expect(document.activeElement).toBe(input);
@@ -1989,13 +2022,13 @@ describe('category navigation', () => {
     it('keeps a selected value beside Browse and lets a pointer return to it', async () => {
         await longCategory(13);
         port.value = {
-            rendered: 'SECRET//NOFORN',
+            rendered: 'SEALED//NOPOST',
             assertions: [assertion(CONCEPTS[1]), assertion(CONCEPTS[2])],
         };
         mount();
         input.focus();
         await view.open('keyboard');
-        expect(rowFor('NOFORN')?.getAttribute('aria-selected')).toBe('true');
+        expect(rowFor('NOPOST')?.getAttribute('aria-selected')).toBe('true');
         const browse = rows().find((r) => r.dataset.kind === 'browse')!;
         expect(browse.textContent).toContain('Browse Caveat (13)');
         browse.click();
@@ -2005,9 +2038,9 @@ describe('category navigation', () => {
             .querySelector<HTMLButtonElement>('.ez-composer__show-all')!
             .click();
         expect(activeRow(input)?.dataset.kind).toBe('browse');
-        rowFor('NOFORN')!.click();
+        rowFor('NOPOST')!.click();
         await wait();
-        expect(controller.draftText).toBe('SECRET');
+        expect(controller.draftText).toBe('SEALED');
         expect(port.stored).toHaveLength(0);
     });
 
@@ -2023,11 +2056,11 @@ describe('category navigation', () => {
                 categories.map((c) => ({ ...c, single: c.id === 'caveat' }));
             mount();
             input.focus();
-            await type('NOFORN//');
+            await type('NOPOST//');
             controller.scopeTo('caveat');
             press(input, key, { altKey: true });
             expect(activeRow(input)?.dataset.categoryId).toBe(destination);
-            expect(input.value).toBe('NOFORN//');
+            expect(input.value).toBe('NOPOST//');
         },
     );
 
@@ -2040,15 +2073,15 @@ describe('category navigation', () => {
             .find((r) => r.dataset.kind === 'browse')!
             .click();
         await wait();
-        await type('SECRET//NOF');
-        expect(activeRow(input)).toBe(rowFor('NOFORN'));
+        await type('SEALED//NOP');
+        expect(activeRow(input)).toBe(rowFor('NOPOST'));
         const back = openSurface()!.querySelector<HTMLButtonElement>(
             '.ez-composer__needs button',
         )!;
         expect(back.textContent).toBe('Show all');
         back.click();
         expect(controller.snapshot().scope).toBeNull();
-        expect(controller.draftText).toBe('SECRET//NOF');
+        expect(controller.draftText).toBe('SEALED//NOP');
         expect(port.stored).toHaveLength(0);
     });
 
@@ -2057,11 +2090,11 @@ describe('category navigation', () => {
         mount();
         input.focus();
         await view.open('keyboard');
-        await type('NOF');
-        expect(activeRow(input)).toBe(rowFor('NOFORN'));
+        await type('NOP');
+        expect(activeRow(input)).toBe(rowFor('NOPOST'));
         press(input, 'Enter');
         await wait();
-        expect(controller.draftText).toBe('NOFORN');
+        expect(controller.draftText).toBe('NOPOST');
         expect(port.stored).toHaveLength(0);
     });
 
@@ -2105,30 +2138,30 @@ describe('category navigation', () => {
     it('leaves a scoped Needs choice for the full browse list without changing the draft', async () => {
         mount();
         input.focus();
-        await type('SEC');
+        await type('SEA');
         controller.scopeTo('level');
         press(input, 'ArrowDown', { altKey: true });
         expect(activeRow(input)?.dataset.categoryId).toBe('caveat');
         expect(controller.snapshot().scope).toBeNull();
-        expect(input.value).toBe('SEC');
+        expect(input.value).toBe('SEA');
         expect(port.stored).toHaveLength(0);
         press(input, 'ArrowUp', { altKey: true });
-        rowFor('SECRET')!.click();
+        rowFor('SEALED')!.click();
         await controller.settle();
-        expect(controller.draftText).toBe('SECRET');
+        expect(controller.draftText).toBe('SEALED');
     });
 
     it('jumps with a scoped Needs heading arrow and restores the full list', async () => {
         mount();
         input.focus();
-        await type('SEC');
+        await type('SEA');
         controller.scopeTo('level');
         expect(arrow(0, 'Next').disabled).toBe(false);
         arrow(0, 'Next').click();
         expect(activeRow(input)?.dataset.categoryId).toBe('caveat');
         expect(controller.snapshot().scope).toBeNull();
         expect(rows()).toHaveLength(5);
-        expect(input.value).toBe('SEC');
+        expect(input.value).toBe('SEA');
         expect(document.activeElement).toBe(input);
         expect(port.stored).toHaveLength(0);
     });
@@ -2160,20 +2193,20 @@ describe('category navigation', () => {
         await view.open('keyboard');
         controller.scopeTo('level');
         expect(arrow(0, 'Next').disabled).toBe(true);
-        const reading = controller.input('SECRET', 6);
+        const reading = controller.input('SEALED', 6);
         controller.scopeTo('level');
         await reading;
         await controller.settle();
         expect(arrow(0, 'Next').disabled).toBe(false);
         arrow(0, 'Next').click();
         expect(activeRow(input)?.dataset.categoryId).toBe('caveat');
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
         expect(port.stored).toHaveLength(0);
     });
 
     it('does not add an empty Needs strip when browsing a complete marking', async () => {
         mount();
-        await type('SECRET ');
+        await type('SEALED ');
         controller.scopeTo('caveat');
         expect(
             openSurface()!
@@ -2385,7 +2418,7 @@ describe('focus in portaled field chrome', () => {
             isFieldChrome: (node) => chrome.contains(node),
         });
         input.focus();
-        await type('SECRET');
+        await type('SEALED');
         return { chrome, trigger, favorite };
     }
 

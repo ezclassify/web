@@ -1,3 +1,4 @@
+import { markedLabel } from '../concept-marking';
 /**
  * MarkedFieldBase: the shared template-method foundation for the two
  * progressively-enhanced marking fields, {@link MarkedInput} (single-line
@@ -1335,7 +1336,7 @@ export abstract class MarkedFieldBase<
             (node) =>
                 node.conceptId !== undefined &&
                 // A tier can be collapsed into a compound that still prints
-                // its label, for example SI in SI-G.
+                // its label, for example SX in SX-G.
                 written(
                     { conceptId: node.conceptId, categoryId: node.categoryId },
                     true,
@@ -1354,7 +1355,7 @@ export abstract class MarkedFieldBase<
             const hint = conceptHint(
                 category?.label ?? '',
                 conceptHintName(concept, this.options.tooltipConceptProperty),
-                concept.definition ?? '',
+                markedLabel(concept, concept.definition ?? ''),
             );
             const span = document.createElement('span');
             span.dataset.ezSegmentConcept = '';

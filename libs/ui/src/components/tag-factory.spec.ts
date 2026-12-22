@@ -30,23 +30,23 @@ describe('tag-factory', () => {
 
         it('uses fullName for aria-label when provided', () => {
             const tag = createTag({
-                label: 'TS',
-                fullName: 'TOP SECRET',
+                label: 'HS',
+                fullName: 'MAX SEALED',
                 conceptId: 'c1',
                 categoryId: 'cat1',
                 color: '#ff0000',
             });
-            expect(tag.getAttribute('aria-label')).toBe('TOP SECRET');
+            expect(tag.getAttribute('aria-label')).toBe('MAX SEALED');
         });
 
         it('falls back to label for aria-label when fullName is absent', () => {
             const tag = createTag({
-                label: 'TS',
+                label: 'HS',
                 conceptId: 'c1',
                 categoryId: 'cat1',
                 color: '#ff0000',
             });
-            expect(tag.getAttribute('aria-label')).toBe('TS');
+            expect(tag.getAttribute('aria-label')).toBe('HS');
         });
 
         it('sets data attributes for concept and category', () => {
@@ -133,15 +133,15 @@ describe('tag-factory', () => {
         it('uses fullName in remove button aria-label when provided', () => {
             const onRemove = vi.fn();
             const tag = createTag({
-                label: 'TS',
-                fullName: 'TOP SECRET',
+                label: 'HS',
+                fullName: 'MAX SEALED',
                 conceptId: 'c6',
                 categoryId: 'cat6',
                 color: '#000',
                 onRemove,
             });
             const btn = tag.querySelector('button.proto-tag-remove');
-            expect(btn!.getAttribute('aria-label')).toBe('Remove TOP SECRET');
+            expect(btn!.getAttribute('aria-label')).toBe('Remove MAX SEALED');
         });
 
         it('remove button starts with tabIndex -1', () => {

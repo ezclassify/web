@@ -13,6 +13,8 @@
  * grouped under the scope's label when they fall in more than one.
  */
 
+import { conceptById } from '../scheme-lookup';
+import { markedLabel } from '../concept-marking';
 import { t } from '../i18n';
 import {
     suspendNativeChoiceFallback,
@@ -116,7 +118,9 @@ export class CategorySelector extends ComponentBase {
      * Concept IDs currently allowed by the store's facet subscription. null =
      * show all.
      */
-    private readonly availability = new ChoiceAvailability();
+    private readonly availability = new ChoiceAvailability((id) =>
+        conceptById(this.scheme.concepts, id),
+    );
     private categoryReport: RuleErrorReport = NO_RULE_ERRORS;
     private categoryReportInput = '';
     private fixSequence = 0;
@@ -693,7 +697,11 @@ export class CategorySelector extends ComponentBase {
                 concept.views['default'] ??
                 concept.name;
             const labelSpan = document.createElement('span');
-            labelSpan.textContent = labelText;
+            labelSpan.textContent = markedLabel(
+                concept,
+                labelText,
+                'viewsMarking',
+            );
             const btn = createChoiceButton(this.container.ownerDocument, {
                 mode: isSingle ? 'radio' : 'checkbox',
                 label: labelSpan,
@@ -720,7 +728,7 @@ export class CategorySelector extends ComponentBase {
                     void this.showChoiceReason(
                         concept.id,
                         row.category.id,
-                        labelText,
+                        labelSpan.textContent ?? labelText,
                     ),
                 onHideExplanation: () => {
                     if (
@@ -739,7 +747,11 @@ export class CategorySelector extends ComponentBase {
                 if (codeView && codeView !== labelText) {
                     const code = document.createElement('span');
                     code.className = 'category-selector-code';
-                    code.textContent = codeView;
+                    code.textContent = markedLabel(
+                        concept,
+                        codeView,
+                        'viewsMarking',
+                    );
                     btn.appendChild(code);
                 }
             }
@@ -862,7 +874,11 @@ export class CategorySelector extends ComponentBase {
             this.rememberOption(button);
         }
         const concept = this.scheme.concepts.find((c) => c.id === conceptId);
-        const name = concept?.views['default'] ?? concept?.name ?? conceptId;
+        const name = markedLabel(
+            concept,
+            concept?.views['default'] ?? concept?.name ?? conceptId,
+            'viewsMarking',
+        );
 
         if (isSelected) {
             this.removeAssertion(conceptId, categoryId);

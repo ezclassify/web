@@ -1,3 +1,4 @@
+import { markedLabel } from './concept-marking';
 import type { ConceptView } from '@ezclassify/types';
 import type { FormsContext } from './forms/types';
 import { escHtml, getFormat } from './forms/state';
@@ -55,11 +56,16 @@ export async function showConceptTooltip(
     const tip = document.createElement('div');
     tip.className = 'ez-concept-tooltip';
 
-    const lines: string[] = [`<b>${escHtml(concept.name)}</b>`];
+    const lines: string[] = [
+        `<b>${escHtml(markedLabel(concept, concept.name))}</b>`,
+    ];
     const views = Object.entries(concept.views)
-        .map(([k, v]) => `${escHtml(k)}: ${escHtml(v as string)}`)
+        .map(([k, v]) => `${k}: ${v}`)
         .join(', ');
-    if (views) lines.push(`Views: ${views}`);
+    if (views)
+        lines.push(
+            escHtml(markedLabel(concept, `Views: ${views}`, 'viewsMarking')),
+        );
     if (concept.categories.length > 0) {
         const names = concept.categories.map(
             (fid) => allCategories.find((f) => f.id === fid)?.label ?? fid,
@@ -67,9 +73,10 @@ export async function showConceptTooltip(
         lines.push(`Categories: ${names.map((n) => escHtml(n)).join(', ')}`);
     }
     if (concept.parents.length > 0) {
-        const names = concept.parents.map(
-            (pid) => conceptsById.get(pid)?.name ?? pid,
-        );
+        const names = concept.parents.map((pid) => {
+            const parent = conceptsById.get(pid);
+            return markedLabel(parent, parent?.name ?? pid);
+        });
         lines.push(`Parents: ${names.map((n) => escHtml(n)).join(', ')}`);
     }
     const tags: string[] = [];

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { setMarkingText } from './marking-text';
 
-const MARKING = 'CUI//SP-PRVCY/SP-PROPIN//NOFORN/REL TO USA, AUS';
+const MARKING = 'BAY//ID-DRAFT/ID-DESIGN//NOPOST/USE BY RED, ASH';
 
 function shown(text: string): HTMLElement {
     const el = document.createElement('div');
@@ -19,14 +19,14 @@ describe('setMarkingText', () => {
             (run) => run.className === 'ez-marking-run',
         );
         expect(held.map((run) => run.textContent)).toEqual([
-            'CUI',
-            'SP-PRVCY',
-            'SP-PROPIN',
-            'NOFORN',
-            'REL',
-            'TO',
-            'USA,',
-            'AUS',
+            'BAY',
+            'ID-DRAFT',
+            'ID-DESIGN',
+            'NOPOST',
+            'USE',
+            'BY',
+            'RED,',
+            'ASH',
         ]);
     });
 

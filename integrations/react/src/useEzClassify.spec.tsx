@@ -71,7 +71,7 @@ function Marking({ id }: { id: string }) {
     return (
         <div>
             <span data-testid="rendered">{state.rendered}</span>
-            <button onClick={() => setRendered('tier:secret')}>publish</button>
+            <button onClick={() => setRendered('tier:sealed')}>publish</button>
         </div>
     );
 }
@@ -86,9 +86,9 @@ describe('useEzClassify hook', () => {
         );
         expect(screen.getByTestId('rendered').textContent).toBe('');
         await act(async () => {
-            await store.publishRendered('doc', 'tier:secret');
+            await store.publishRendered('doc', 'tier:sealed');
         });
-        expect(screen.getByTestId('rendered').textContent).toBe('tier:secret');
+        expect(screen.getByTestId('rendered').textContent).toBe('tier:sealed');
     });
 
     it('useEzClassifyAssertions publishes assertions to the store', async () => {
@@ -103,7 +103,7 @@ describe('useEzClassify hook', () => {
                             setAssertions([
                                 {
                                     categoryId: 'tier',
-                                    conceptId: 'secret',
+                                    conceptId: 'sealed',
                                 } as Assertion,
                             ])
                         }>
@@ -120,7 +120,7 @@ describe('useEzClassify hook', () => {
         expect(screen.getByTestId('rendered').textContent).toBe('');
         await act(async () => {
             await store.publishAssertions('doc', [
-                { categoryId: 'tier', conceptId: 'secret' } as Assertion,
+                { categoryId: 'tier', conceptId: 'sealed' } as Assertion,
             ]);
         });
         expect(screen.getByTestId('rendered').textContent).not.toBe('');

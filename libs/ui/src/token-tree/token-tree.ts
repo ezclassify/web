@@ -83,7 +83,7 @@ export interface CategoryGroup {
     separator: string;
     /** Concept tokens in render order */
     tokens: TokenNode[];
-    /** Whether this group has a header concept (e.g. REL TO) */
+    /** Whether this group has a header concept (e.g. USE BY) */
     headerConceptId?: string;
 }
 
@@ -722,7 +722,7 @@ export function collectAssertions(node: TokenNode): Assertion[] {
  * The token tree is a SECOND derivation of the marking's structure, built from
  * the assertions rather than from the engine's renderer, and the two do not
  * agree character for character: the tree has no notion of a field's per-value
- * affix (CUI's "SP-"), sorts a category by concept position where the format
+ * affix (a tag such as "ID-"), sorts a category by concept position where the format
  * may sort alphabetically, and substitutes a space for a within-category
  * separator it cannot derive from a level. So the tree is used for what it
  * genuinely knows (which concept a run of characters belongs to) and never for
@@ -733,15 +733,15 @@ export function collectAssertions(node: TokenNode): Assertion[] {
  * Matching is a single left-to-right pass: at each offset the longest unclaimed
  * label that starts there wins, and each token is claimed once, so a label
  * repeated in two categories paints both occurrences. A match must not abut an
- * alphanumeric character on either side: a short label ("SI", "G") must never
+ * alphanumeric character on either side: a short label ("SX", "G") must never
  * paint a fragment of some longer word in a free-text value. A label the
  * renderer spelled differently simply goes unmatched: it paints as plain text,
  * uncolored, still present.
  *
  * The one piece of structure the tree does get to claim is a token's own
- * per-value affix (`each`, CUI's "SP-" or a parenthesized value), because the
+ * per-value affix (`each`, a tag such as "ID-" or a parenthesized value), because the
  * format writes it around ONE value rather than between two: the parentheses of
- * "(NOFORN)" belong to that value the way its letters do, and painting them
+ * "(NOPOST)" belong to that value the way its letters do, and painting them
  * outside the span leaves the underline starting after the parenthesis and the
  * concept tooltip not covering it. The string stays the authority even so. The
  * affix is claimed only where the rendered text literally carries it

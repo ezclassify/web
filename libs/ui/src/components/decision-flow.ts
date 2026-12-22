@@ -1,3 +1,4 @@
+import { markedLabel, markedPrompt } from '../concept-marking';
 import { addTextClear } from './clear-button';
 import { ChoiceExplanation } from './choice-explanation';
 import { focusTextCaretNeighbor } from './text-caret-edge';
@@ -168,6 +169,8 @@ interface ConceptDef {
      * scope (see written-concept.ts). A value-taking concept's name.
      */
     label: string;
+    /** Raw search terms when the option also displays marking metadata. */
+    search?: { name: string; label: string };
     /** The concept's name, for its value box. */
     name: string;
     /**
@@ -700,8 +703,19 @@ export class DecisionFlow extends ComponentBase {
                     concepts: concepts.map((c) => ({
                         id: c.id,
                         label: this.writtenAs(catId, c.id),
-                        name: c.name || c.id,
-                        textInput: c.textInput ?? undefined,
+                        name: markedLabel(c, c.name || c.id),
+                        search:
+                            c.marking || c.viewsMarking
+                                ? {
+                                      name: c.name || c.id,
+                                      label: this.writtenAs(
+                                          catId,
+                                          c.id,
+                                          'search',
+                                      ),
+                                  }
+                                : undefined,
+                        textInput: markedPrompt(c),
                     })),
                     requiredHeader: headersByCategory.get(catId),
                     scope: cat ? this.stepScopeOf(cat, listed) : undefined,
@@ -1092,10 +1106,14 @@ export class DecisionFlow extends ComponentBase {
      * How the flow writes a concept held in a category: what its options, its
      * dots and its status mark name the concept by (see written-concept.ts).
      */
-    private writtenAs(categoryId: string, conceptId: string): string {
+    private writtenAs(
+        categoryId: string,
+        conceptId: string,
+        purpose: 'search' | 'display' = 'display',
+    ): string {
         const writing = this.conceptWriting();
         return writing
-            ? writtenConcept(writing, { categoryId, conceptId })
+            ? writtenConcept(writing, { categoryId, conceptId }, purpose)
             : conceptId;
     }
 
@@ -2269,23 +2287,33 @@ export class DecisionFlow extends ComponentBase {
         question.append(search, status);
         group.classList.add('ez-decision-flow__options--compact');
         const names = new Map(
-            options.map(({ concept }) => [
-                concept.id,
-                concept.name.toLocaleLowerCase(),
-            ]),
+            options.map(({ concept }) => [concept.id, concept]),
         );
         const choices = [
             ...group.querySelectorAll<HTMLButtonElement>(
                 '.ez-decision-flow__option',
             ),
-        ].map((button) => ({
-            button,
-            name: names.get(button.dataset.conceptId ?? '') ?? '',
-            label: (button.textContent ?? '').toLocaleLowerCase(),
-            held:
-                button.parentElement !== group ||
-                button.matches('[aria-checked="true"], [aria-pressed="true"]'),
-        }));
+        ].map((button) => {
+            const concept = names.get(button.dataset.conceptId ?? '');
+            return {
+                button,
+                name: (
+                    concept?.search?.name ??
+                    concept?.name ??
+                    ''
+                ).toLocaleLowerCase(),
+                label: (
+                    concept?.search?.label ??
+                    button.textContent ??
+                    ''
+                ).toLocaleLowerCase(),
+                held:
+                    button.parentElement !== group ||
+                    button.matches(
+                        '[aria-checked="true"], [aria-pressed="true"]',
+                    ),
+            };
+        });
         search.placeholder = fill(t('flow.searchChoices'), {
             count: String(choices.length),
         });
@@ -2361,11 +2389,15 @@ export class DecisionFlow extends ComponentBase {
             inferred.set(
                 id,
                 includer
-                    ? t('flow.includedBy').replace('{choice}', () =>
-                          this.writtenAs(
-                              includer.categoryId,
-                              includer.conceptId,
+                    ? markedLabel(
+                          conceptById(this.scheme.concepts, includer.conceptId),
+                          t('flow.includedBy').replace('{choice}', () =>
+                              this.writtenAs(
+                                  includer.categoryId,
+                                  includer.conceptId,
+                              ),
                           ),
+                          'membersMarking',
                       )
                     : null,
             );
@@ -2541,7 +2573,9 @@ export class DecisionFlow extends ComponentBase {
         const hints = new Map<string, string>();
         for (const row of this.catalog.currentRows() ?? []) {
             if (row.categoryId !== step.categoryId) continue;
-            const hint = requirementHint(row);
+            const hint = requirementHint(row, (id) =>
+                conceptById(this.scheme.concepts, id),
+            );
             if (hint && !hints.has(row.conceptId))
                 hints.set(row.conceptId, hint);
         }

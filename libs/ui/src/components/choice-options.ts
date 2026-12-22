@@ -3,7 +3,9 @@ import type {
     AssertionReference,
     ProcessResult,
     ConceptSuggestion,
+    ConceptView,
 } from '@ezclassify/types';
+import { markedLabel } from '../concept-marking';
 import { derivedAssertion, takenFromWhole } from '../assertion-identity';
 import { suggestionDepth } from './composer/suggestion-catalog';
 import { t } from '../i18n';
@@ -49,9 +51,12 @@ export interface ChoiceOption<T> {
  */
 export function requirementHint(
     row: ConceptSuggestion | undefined,
+    lookup: (id: string) => ConceptView | undefined,
 ): string | undefined {
     if (!row?.requires?.length || row.gated) return undefined;
-    const names = row.requires.map(({ display }) => display);
+    const names = row.requires.map(({ conceptId, display }) =>
+        markedLabel(lookup(conceptId), display, 'viewsMarking'),
+    );
     return t('choice.requiresHint').replace('{names}', () =>
         names.join(t('choice.namesSeparator')),
     );
@@ -80,6 +85,10 @@ function indexSuggestions(
  * whether it wants to show a blocked row with an explanation.
  */
 export class ChoiceAvailability {
+    constructor(
+        private readonly lookup: (id: string) => ConceptView | undefined,
+    ) {}
+
     private baseline: SuggestionsByCategory | null = null;
     private baselineSignature = 'null';
     private live: SuggestionsByCategory | null = null;
@@ -188,7 +197,9 @@ export class ChoiceAvailability {
                 depth:
                     (liveRow && suggestionDepth(liveRow)) ??
                     (baseRow && suggestionDepth(baseRow)),
-                hint: held ? undefined : requirementHint(liveRow ?? baseRow),
+                hint: held
+                    ? undefined
+                    : requirementHint(liveRow ?? baseRow, this.lookup),
             });
         }
         // A live tier order places newly offered children beside their parent.

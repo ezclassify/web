@@ -7,9 +7,8 @@
  * wrap a token's characters; they may never stand in for, reorder, or drop the
  * characters between tokens.
  *
- * The two fixtures below are the shapes that actually broke it in the wild (the
- * government-marking demo): a category whose within-category separator comes
- * from the render format while its concepts nest by tier, and a category that
+ * The two fixtures exercise a category whose within-category separator comes
+ * from the render format while its concepts nest by tier, and a category
  * whose field writes an affix around every value and sorts alphabetically. Both
  * are driven through setAssertions so the ENGINE renders the string and the
  * paint is compared against that, which is exactly the relationship the
@@ -27,7 +26,7 @@ function wait(ms = 60): Promise<void> {
 }
 
 /**
- * ISM-shaped slice: a `sci` category that declares tier separators (so the
+ * Tiered example: a `setGroup` category that declares tier separators (so the
  * token tree lays its concepts out as a tiered group) while the concepts in
  * play are plain siblings joined by the format's own "/" concept separator.
  */
@@ -53,8 +52,8 @@ async function createTieredEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     position: 0,
                                 },
                                 {
-                                    id: 'sci',
-                                    label: 'SCI Control System',
+                                    id: 'setGroup',
+                                    label: 'Project Groups',
 
                                     single: false,
                                     rollup: 'union',
@@ -73,9 +72,9 @@ async function createTieredEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                             ],
                             concepts: [
                                 {
-                                    id: 'SECRET',
-                                    name: 'Secret',
-                                    views: { default: 'SECRET' },
+                                    id: 'SEALED',
+                                    name: 'Sealed',
+                                    views: { default: 'SEALED' },
                                     categories: ['level'],
                                     parents: [],
                                     aliases: [],
@@ -83,29 +82,29 @@ async function createTieredEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     rank: 2,
                                 },
                                 {
-                                    id: 'SI',
-                                    name: 'Special Intelligence',
-                                    views: { default: 'SI' },
-                                    categories: ['sci'],
+                                    id: 'SX',
+                                    name: 'Studio X',
+                                    views: { default: 'SX' },
+                                    categories: ['setGroup'],
                                     parents: [],
                                     aliases: [],
                                     position: 0,
                                     rank: 1,
                                 },
                                 {
-                                    id: 'TK',
-                                    name: 'Talent Keyhole',
-                                    views: { default: 'TK' },
-                                    categories: ['sci'],
+                                    id: 'TX',
+                                    name: 'Team X',
+                                    views: { default: 'TX' },
+                                    categories: ['setGroup'],
                                     parents: [],
                                     aliases: [],
                                     position: 1,
                                     rank: 1,
                                 },
                                 {
-                                    id: 'NOFORN',
-                                    name: 'No Foreign',
-                                    views: { default: 'NOFORN' },
+                                    id: 'NOPOST',
+                                    name: 'No Posting',
+                                    views: { default: 'NOPOST' },
                                     categories: ['dissem'],
                                     parents: [],
                                     aliases: [],
@@ -127,7 +126,7 @@ async function createTieredEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     fields: [
                                         { category: 'level', separator: '/' },
                                         {
-                                            category: 'sci',
+                                            category: 'setGroup',
                                             separator: '/',
                                             tiers: [
                                                 {
@@ -153,10 +152,10 @@ async function createTieredEngine(): Promise<RemoteContextSchemeEngineAdapter> {
 }
 
 /**
- * CUI-shaped slice: `specified_category` puts an "SP-" prefix back on render
+ * Prefixed example: `specified_category` puts an "ID-" prefix back on render
  * (the prefix is a property of the CATEGORY, not of any concept's view) and
- * `dissem` sorts alphabetically, which puts the multi-word "FED ONLY" ahead of
- * "NOFORN" even though its concept position is higher.
+ * `dissem` sorts alphabetically, which puts the multi-word "LAB ONLY" ahead of
+ * "NOPOST" even though its concept position is higher.
  */
 async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter> {
     return (
@@ -172,8 +171,8 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                         data: {
                             categories: [
                                 {
-                                    id: 'cui_designator',
-                                    label: 'CUI Designator',
+                                    id: 'bay_designator',
+                                    label: 'BAY Designator',
 
                                     single: true,
                                     rollup: 'union',
@@ -181,7 +180,7 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                 },
                                 {
                                     id: 'specified_category',
-                                    label: 'CUI Specified Category',
+                                    label: 'BAY Specified Category',
 
                                     single: false,
                                     rollup: 'union',
@@ -190,7 +189,7 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                 },
                                 {
                                     id: 'basic_category',
-                                    label: 'CUI Basic Category',
+                                    label: 'BAY Basic Category',
 
                                     single: false,
                                     rollup: 'union',
@@ -209,19 +208,19 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                             ],
                             concepts: [
                                 {
-                                    id: 'CUI',
-                                    name: 'Controlled Unclassified Information',
-                                    views: { default: 'CUI' },
-                                    categories: ['cui_designator'],
+                                    id: 'BAY',
+                                    name: 'Controlled Unrestricted Information',
+                                    views: { default: 'BAY' },
+                                    categories: ['bay_designator'],
                                     parents: [],
                                     aliases: [],
                                     position: 0,
                                     rank: 1,
                                 },
                                 {
-                                    id: 'PROPIN',
-                                    name: 'Proprietary Business Information',
-                                    views: { default: 'PROPIN' },
+                                    id: 'DESIGN',
+                                    name: 'Design Notes',
+                                    views: { default: 'DESIGN' },
                                     categories: ['basic_category'],
                                     parents: [],
                                     aliases: [],
@@ -229,9 +228,9 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                     rank: 1,
                                 },
                                 {
-                                    id: 'EXPT',
-                                    name: 'Export Controlled',
-                                    views: { default: 'EXPT' },
+                                    id: 'PLAN',
+                                    name: 'Project Plan',
+                                    views: { default: 'PLAN' },
                                     categories: [
                                         'basic_category',
                                         'specified_category',
@@ -242,9 +241,9 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                     rank: 1,
                                 },
                                 {
-                                    id: 'NOFORN',
-                                    name: 'Not Releasable to Foreign Nationals',
-                                    views: { default: 'NOFORN' },
+                                    id: 'NOPOST',
+                                    name: 'No Posting',
+                                    views: { default: 'NOPOST' },
                                     categories: ['dissem'],
                                     parents: [],
                                     aliases: [],
@@ -252,9 +251,9 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                     rank: 1,
                                 },
                                 {
-                                    id: 'FED-ONLY',
-                                    name: 'Federal Employees Only',
-                                    views: { default: 'FED ONLY' },
+                                    id: 'LAB-ONLY',
+                                    name: 'Lab Staff Only',
+                                    views: { default: 'LAB ONLY' },
                                     categories: ['dissem'],
                                     parents: [],
                                     aliases: [],
@@ -263,7 +262,7 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                 },
                                 // Deliberately a two-letter label that also occurs
                                 // INSIDE two other labels rendered next to it
-                                // ("NOFORN", "FED ONLY"): the paint must underline
+                                // ("NOPOST", "LAB ONLY"): the paint must underline
                                 // this concept's own occurrence and nothing else.
                                 {
                                     id: 'ONSITE',
@@ -298,13 +297,13 @@ async function createPrefixedEngine(): Promise<RemoteContextSchemeEngineAdapter>
                                     ],
                                     fields: [
                                         {
-                                            category: 'cui_designator',
+                                            category: 'bay_designator',
                                             separator: '/',
                                         },
                                         {
                                             category: 'specified_category',
                                             separator: '/',
-                                            each: { prefix: 'SP-' },
+                                            each: { prefix: 'ID-' },
                                         },
                                         {
                                             category: 'basic_category',
@@ -386,55 +385,55 @@ describe('MarkingField at-rest paint fidelity', () => {
     it('paints the single "/" between two concepts of the same category, not a space', async () => {
         const { input, field } = await mount(await createTieredEngine());
         const display = await rest(input, field, [
-            { conceptId: 'SECRET', categoryId: 'level' },
-            { conceptId: 'SI', categoryId: 'sci' },
-            { conceptId: 'TK', categoryId: 'sci' },
-            { conceptId: 'NOFORN', categoryId: 'dissem' },
+            { conceptId: 'SEALED', categoryId: 'level' },
+            { conceptId: 'SX', categoryId: 'setGroup' },
+            { conceptId: 'TX', categoryId: 'setGroup' },
+            { conceptId: 'NOPOST', categoryId: 'dissem' },
         ]);
 
-        expect(input.value).toBe('SECRET//SI/TK//NOFORN');
-        expect(display.textContent).toBe('SECRET//SI/TK//NOFORN');
+        expect(input.value).toBe('SEALED//SX/TX//NOPOST');
+        expect(display.textContent).toBe('SEALED//SX/TX//NOPOST');
     });
 
     it("keeps a category's concept prefix and its alphabetical order in the paint", async () => {
         const { input, field } = await mount(await createPrefixedEngine());
         const display = await rest(input, field, [
-            { conceptId: 'CUI', categoryId: 'cui_designator' },
-            { conceptId: 'EXPT', categoryId: 'specified_category' },
-            { conceptId: 'PROPIN', categoryId: 'basic_category' },
-            { conceptId: 'NOFORN', categoryId: 'dissem' },
-            { conceptId: 'FED-ONLY', categoryId: 'dissem' },
+            { conceptId: 'BAY', categoryId: 'bay_designator' },
+            { conceptId: 'PLAN', categoryId: 'specified_category' },
+            { conceptId: 'DESIGN', categoryId: 'basic_category' },
+            { conceptId: 'NOPOST', categoryId: 'dissem' },
+            { conceptId: 'LAB-ONLY', categoryId: 'dissem' },
         ]);
 
-        expect(input.value).toBe('CUI//SP-EXPT/PROPIN//FED ONLY/NOFORN');
+        expect(input.value).toBe('BAY//ID-PLAN/DESIGN//LAB ONLY/NOPOST');
         expect(display.textContent).toBe(
-            'CUI//SP-EXPT/PROPIN//FED ONLY/NOFORN',
+            'BAY//ID-PLAN/DESIGN//LAB ONLY/NOPOST',
         );
     });
 
     it("colors a value's own framing with it, and leaves separators plain text", async () => {
         const { input, field } = await mount(await createPrefixedEngine());
         const display = await rest(input, field, [
-            { conceptId: 'CUI', categoryId: 'cui_designator' },
-            { conceptId: 'EXPT', categoryId: 'specified_category' },
-            { conceptId: 'PROPIN', categoryId: 'basic_category' },
-            { conceptId: 'NOFORN', categoryId: 'dissem' },
-            { conceptId: 'FED-ONLY', categoryId: 'dissem' },
+            { conceptId: 'BAY', categoryId: 'bay_designator' },
+            { conceptId: 'PLAN', categoryId: 'specified_category' },
+            { conceptId: 'DESIGN', categoryId: 'basic_category' },
+            { conceptId: 'NOPOST', categoryId: 'dissem' },
+            { conceptId: 'LAB-ONLY', categoryId: 'dissem' },
         ]);
 
-        // Every painted run is a real token run in reading order. "SP-" is the
+        // Every painted run is a real token run in reading order. "ID-" is the
         // category's per-value prefix, carried by the token tree as the value's
         // `each` affix, so it is painted with the value it frames.
         const runs = Array.from(
             display.querySelectorAll('.marking-field-token-run'),
         ).map((r) => r.textContent);
         expect(runs).toEqual([
-            'CUI',
-            'SP-EXPT',
-            'PROPIN',
-            'FED',
+            'BAY',
+            'ID-PLAN',
+            'DESIGN',
+            'LAB',
             'ONLY',
-            'NOFORN',
+            'NOPOST',
         ]);
         // Multi-word labels split into per-word runs and leave spaces undecorated.
         for (const run of runs) expect(run).not.toMatch(/^\s*$/);
@@ -443,25 +442,25 @@ describe('MarkingField at-rest paint fidelity', () => {
             .filter((n) => n.nodeType === Node.TEXT_NODE)
             .map((n) => n.textContent);
         expect(outside).toEqual(['//', '/', '//', '/']);
-        expect(input.value).toBe('CUI//SP-EXPT/PROPIN//FED ONLY/NOFORN');
+        expect(input.value).toBe('BAY//ID-PLAN/DESIGN//LAB ONLY/NOPOST');
     });
 
     it('never paints a short token label where it only occurs inside a longer word', async () => {
         const { input, field } = await mount(await createPrefixedEngine());
         const display = await rest(input, field, [
-            { conceptId: 'CUI', categoryId: 'cui_designator' },
-            { conceptId: 'NOFORN', categoryId: 'dissem' },
-            { conceptId: 'FED-ONLY', categoryId: 'dissem' },
+            { conceptId: 'BAY', categoryId: 'bay_designator' },
+            { conceptId: 'NOPOST', categoryId: 'dissem' },
+            { conceptId: 'LAB-ONLY', categoryId: 'dissem' },
             { conceptId: 'ONSITE', categoryId: 'dissem' },
         ]);
 
-        expect(input.value).toBe('CUI//FED ONLY/NOFORN/ON');
-        expect(display.textContent).toBe('CUI//FED ONLY/NOFORN/ON');
+        expect(input.value).toBe('BAY//LAB ONLY/NOPOST/ON');
+        expect(display.textContent).toBe('BAY//LAB ONLY/NOPOST/ON');
         // "ON" underlines its own token at the end, never the "ON" inside
-        // "ONLY" or the one inside "NOFORN".
+        // "ONLY" or the one inside "NOPOST".
         const runs = Array.from(
             display.querySelectorAll('.marking-field-token-run'),
         ).map((r) => r.textContent);
-        expect(runs).toEqual(['CUI', 'FED', 'ONLY', 'NOFORN', 'ON']);
+        expect(runs).toEqual(['BAY', 'LAB', 'ONLY', 'NOPOST', 'ON']);
     });
 });

@@ -23,27 +23,27 @@ function desc(...lines: string[]): ConceptDescription {
 describe('resolveConceptDescription', () => {
     it('returns the cached value without calling the engine', () => {
         const describeConcept = vi.fn();
-        const cache = new Map([['S:level', 'SECRET\nDescription: cached']]);
+        const cache = new Map([['S:level', 'SEALED\nDescription: cached']]);
         const result = resolveConceptDescription('S', 'level', {
             engine: fakeEngine({ describeConcept }),
             cache,
         });
-        expect(result).toBe('SECRET\nDescription: cached');
+        expect(result).toBe('SEALED\nDescription: cached');
         expect(describeConcept).not.toHaveBeenCalled();
     });
 
     it('uses the single-profile call shape when the engine has no listSchemes', () => {
-        const describeConcept = vi.fn(() => desc('SECRET'));
+        const describeConcept = vi.fn(() => desc('SEALED'));
         const result = resolveConceptDescription('S', 'level', {
             engine: fakeEngine({ describeConcept }),
             cache: new Map(),
         });
-        expect(result).toBe('SECRET');
+        expect(result).toBe('SEALED');
         expect(describeConcept).toHaveBeenCalledWith('S', 'level', undefined);
     });
 
     it('passes tooltipConceptProperty through as the view option', () => {
-        const describeConcept = vi.fn(() => desc('SECRET'));
+        const describeConcept = vi.fn(() => desc('SEALED'));
         resolveConceptDescription('S', 'level', {
             engine: fakeEngine({ describeConcept }),
             tooltipConceptProperty: 'bannerAbbreviation',
@@ -59,11 +59,11 @@ describe('resolveConceptDescription', () => {
         const result = resolveConceptDescription('S', 'level', {
             engine: fakeEngine({
                 describeConcept: () =>
-                    desc('SECRET', '', 'Description: very sensitive'),
+                    desc('SEALED', '', 'Description: very sensitive'),
             }),
             cache,
         });
-        expect(result).toBe('SECRET\n\nDescription: very sensitive');
+        expect(result).toBe('SEALED\n\nDescription: very sensitive');
         expect(cache.get('S:level')).toBe(result);
     });
 
@@ -80,11 +80,11 @@ describe('resolveConceptDescription', () => {
         expect(result).toBeUndefined();
         expect(cache.has('S:level')).toBe(false);
 
-        resolvePromise(desc('SECRET'));
+        resolvePromise(desc('SEALED'));
         await pending;
         // Flush the .then() microtask queued inside resolveConceptDescription.
         await Promise.resolve();
-        expect(cache.get('S:level')).toBe('SECRET');
+        expect(cache.get('S:level')).toBe('SEALED');
     });
 
     it('swallows a rejected async describeConcept instead of throwing', async () => {
@@ -152,7 +152,7 @@ describe('resolveConceptDescription', () => {
         }
         expect(describeConcept).toHaveBeenCalledTimes(1);
 
-        resolvePromise(desc('SECRET'));
+        resolvePromise(desc('SEALED'));
         await pending;
         await Promise.resolve();
 
@@ -162,7 +162,7 @@ describe('resolveConceptDescription', () => {
                 engine: fakeEngine({ describeConcept }),
                 cache,
             }),
-        ).toBe('SECRET');
+        ).toBe('SEALED');
         expect(describeConcept).toHaveBeenCalledTimes(1);
     });
 

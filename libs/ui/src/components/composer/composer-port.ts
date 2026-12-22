@@ -11,6 +11,7 @@ import type {
     SchemePublicView,
     ConceptSuggestion,
 } from '@ezclassify/types';
+import { markedLabel } from '../../concept-marking';
 import { conceptById } from '../../scheme-lookup';
 import type {
     ComposerCommitted,
@@ -304,9 +305,16 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
                 field.scheme(),
                 field.meta(),
             ),
+        conceptMarks: (id) => conceptById(field.scheme().concepts, id),
         conceptName: (conceptId) => {
             const concept = conceptById(field.scheme().concepts, conceptId);
-            return concept?.name || concept?.views?.['default'] || conceptId;
+            return concept?.name
+                ? markedLabel(concept, concept.name)
+                : markedLabel(
+                      concept,
+                      concept?.views?.['default'] || conceptId,
+                      'viewsMarking',
+                  );
         },
         suggestionFor: (a) =>
             suggestionForAssertion(a, field.scheme(), field.formatId()),

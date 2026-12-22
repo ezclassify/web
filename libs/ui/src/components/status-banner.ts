@@ -47,8 +47,7 @@
  * Color palette: Banner colors come from CATEGORY_BACKGROUND_COLORS /
  * CATEGORY_BACKGROUND_TEXT_COLORS: fixed hex values injected as inline
  * --ez-banner-bg / --ez-banner-text custom properties. This is intentional: the
- * level-color convention (yellow for State Assessment Staff, red for Secret,
- * etc.) is part of the marking's semantic meaning and must not shift with the
+ * scheme's level colors convey meaning and must not shift with the
  * host's light/dark preference. Colors are the same in light and dark mode by
  * design. Consumers who need a different palette pass `colorMap` (concept-id →
  * {background, text}).

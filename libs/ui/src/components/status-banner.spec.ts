@@ -195,11 +195,11 @@ describe('StatusBanner', () => {
     it('holds each token of a hyphenated marking together so it wraps only at separators', async () => {
         const hyphenated = createMockProfile();
         hyphenated.concepts.find((c) => c.id === 'level-high')!.views = {
-            default: 'SP-PRVCY',
+            default: 'ID-DRAFT',
         };
         const hyphenEngine = createMockEngine(hyphenated);
         (hyphenEngine.render as ReturnType<typeof vi.fn>).mockReturnValue({
-            rendered: 'CUI//SP-PRVCY/SP-PROPIN',
+            rendered: 'BAY//ID-DRAFT/ID-DESIGN',
             assessment: {
                 emitted: [],
                 omitted: [],
@@ -218,15 +218,15 @@ describe('StatusBanner', () => {
             },
         ]);
         const label = container.querySelector('.status-banner-label')!;
-        expect(label.textContent).toBe('CUI//SP-PRVCY/SP-PROPIN');
+        expect(label.textContent).toBe('BAY//ID-DRAFT/ID-DESIGN');
         expect(
             [...label.querySelectorAll<HTMLElement>('span')].map(
                 (run) => `${run.textContent}:${run.className}`,
             ),
         ).toEqual([
-            'CUI:ez-marking-run',
-            'SP-PRVCY:ez-marking-run',
-            'SP-PROPIN:ez-marking-run',
+            'BAY:ez-marking-run',
+            'ID-DRAFT:ez-marking-run',
+            'ID-DESIGN:ez-marking-run',
         ]);
     });
 
@@ -388,7 +388,7 @@ describe('StatusBanner', () => {
         scheme.concepts.push({
             id: 'dissem-x',
             name: 'Restricted',
-            views: { default: 'REL X' },
+            views: { default: 'USE X' },
             categories: ['dissem'],
             parents: [],
             aliases: [],

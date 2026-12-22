@@ -42,7 +42,7 @@ async function createMarkedEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                             concepts: [
                                 {
                                     id: 'U',
-                                    name: 'Unclassified',
+                                    name: 'Unrestricted',
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],
@@ -52,7 +52,7 @@ async function createMarkedEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 },
                                 {
                                     id: 'S',
-                                    name: 'Secret',
+                                    name: 'Sealed',
                                     views: { default: 'S' },
                                     categories: ['level'],
                                     parents: [],

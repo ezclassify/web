@@ -44,10 +44,10 @@ async function createContext() {
                     requirements: [{ id: 'level-required', all_of: ['level'] }],
                     data: {
                         concepts: [
-                            concept('U', 'UNCLASSIFIED', 'level', 1),
-                            concept('S', 'SECRET', 'level', 2),
-                            concept('NF', 'NOFORN', 'caveat', 1),
-                            concept('OC', 'ORCON', 'caveat', 2),
+                            concept('U', 'UNRESTRICTED', 'level', 1),
+                            concept('S', 'SEALED', 'level', 2),
+                            concept('NP', 'NOPOST', 'caveat', 1),
+                            concept('OB', 'ORBIT', 'caveat', 2),
                         ],
                         categories: [
                             {
@@ -115,7 +115,7 @@ async function mount(): Promise<HTMLInputElement> {
         root,
     });
     await wait();
-    await forms.store.publishRendered('doc', 'SECRET');
+    await forms.store.publishRendered('doc', 'SEALED');
     await wait();
     return root.querySelector<HTMLInputElement>('.tag-input-filter')!;
 }
@@ -125,20 +125,20 @@ const resultText = () =>
 
 it('judges a picked caveat with the level the marking already holds', async () => {
     const input = await mount();
-    expect(forms!.store.get('doc').rendered).toBe('SECRET');
+    expect(forms!.store.get('doc').rendered).toBe('SEALED');
     input.focus();
     press(input, 'ArrowDown');
     await wait();
-    typeText(input, 'nof');
+    typeText(input, 'nop');
     await wait();
-    rowFor('NOFORN')!.click();
+    rowFor('NOPOST')!.click();
     await wait();
     // The draft is the marking's level plus the picked caveat: nothing is
     // missing from it.
     expect(resultText()).not.toMatch(/Level/);
     press(input, 'Enter');
     await wait(150);
-    expect(forms!.store.get('doc').rendered).toBe('SECRET//NOFORN');
+    expect(forms!.store.get('doc').rendered).toBe('SEALED//NOPOST');
 });
 
 it('says a level is missing when the marking holds none', async () => {
@@ -148,7 +148,7 @@ it('says a level is missing when the marking holds none', async () => {
     input.focus();
     press(input, 'ArrowDown');
     await wait();
-    typeText(input, 'noforn');
+    typeText(input, 'nopost');
     await wait();
     expect(resultText()).toMatch(/Level/);
 });
@@ -160,7 +160,7 @@ it('leaves none of what the composer said in the document once it closes', async
     input.focus();
     press(input, 'ArrowDown');
     await wait();
-    typeText(input, 'noforn');
+    typeText(input, 'nopost');
     await wait();
     expect(resultText()).toMatch(/Level/);
     press(input, 'Escape');
@@ -178,13 +178,13 @@ it('leaves none of what the composer said in the document once it closes', async
 
 it('clears only the facet category and keeps the rest of the shared marking', async () => {
     await mount();
-    await forms!.store.publishRendered('doc', 'SECRET//NOFORN');
+    await forms!.store.publishRendered('doc', 'SEALED//NOPOST');
     await wait();
     const clear = root.querySelector<HTMLButtonElement>('.ez-clear-button')!;
     expect(clear.getAttribute('aria-disabled')).toBe('false');
     clear.click();
     await vi.waitFor(() =>
-        expect(forms!.store.get('doc').rendered).toBe('SECRET'),
+        expect(forms!.store.get('doc').rendered).toBe('SEALED'),
     );
     expect(forms!.store.get('doc').assertions.map((a) => a.conceptId)).toEqual([
         'S',

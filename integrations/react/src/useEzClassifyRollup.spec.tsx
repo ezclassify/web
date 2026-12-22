@@ -209,8 +209,8 @@ describe('useEzClassifyRollup on one Context', () => {
 
 describe('useEzClassifyRollup on several Contexts', () => {
     const contexts = async () => ({
-        capco: await makeContext(),
-        cui: await makeContext(),
+        atlas: await makeContext(),
+        bay: await makeContext(),
     });
 
     it('reads the Context it names and never the other', async () => {
@@ -218,8 +218,8 @@ describe('useEzClassifyRollup on several Contexts', () => {
         store.levels.set(
             undefined,
             new Map([
-                [bucketKey('capco', ''), state('A')],
-                [bucketKey('cui', ''), state('B')],
+                [bucketKey('atlas', ''), state('A')],
+                [bucketKey('bay', ''), state('B')],
             ]),
         );
         const { result } = mount(
@@ -227,7 +227,7 @@ describe('useEzClassifyRollup on several Contexts', () => {
             { contexts: await contexts() },
             undefined,
             {
-                context: 'cui',
+                context: 'bay',
             },
         );
         expect(result.current.rendered).toBe('B');
@@ -237,7 +237,7 @@ describe('useEzClassifyRollup on several Contexts', () => {
         vi.spyOn(console, 'error').mockImplementation(() => {});
         const held = await contexts();
         expect(() => mount(new LevelStore(), { contexts: held })).toThrow(
-            /must name its Context.*capco, cui/,
+            /must name its Context.*atlas, bay/,
         );
     });
 

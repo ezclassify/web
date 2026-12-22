@@ -63,8 +63,8 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                             concepts: [
                                 {
                                     id: 'U',
-                                    name: 'Unclassified',
-                                    views: { default: 'UNCLASSIFIED' },
+                                    name: 'Unrestricted',
+                                    views: { default: 'UNRESTRICTED' },
                                     categories: ['level'],
                                     parents: [],
                                     aliases: [],
@@ -73,8 +73,8 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 },
                                 {
                                     id: 'S',
-                                    name: 'Secret',
-                                    views: { default: 'SECRET' },
+                                    name: 'Sealed',
+                                    views: { default: 'SEALED' },
                                     categories: ['level'],
                                     parents: [],
                                     aliases: [],
@@ -82,9 +82,9 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     rank: 2,
                                 },
                                 {
-                                    id: 'NF',
-                                    name: 'No Foreign',
-                                    views: { default: 'NOFORN' },
+                                    id: 'NP',
+                                    name: 'No Posting',
+                                    views: { default: 'NOPOST' },
                                     categories: ['caveat'],
                                     parents: [],
                                     aliases: [],
@@ -92,9 +92,9 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     rank: 1,
                                 },
                                 {
-                                    id: 'ORCON',
-                                    name: 'Originator Controlled',
-                                    views: { default: 'ORCON' },
+                                    id: 'ORBIT',
+                                    name: 'Orbit Project',
+                                    views: { default: 'ORBIT' },
                                     categories: ['caveat'],
                                     parents: [],
                                     aliases: [],
@@ -102,9 +102,9 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     rank: 1,
                                 },
                                 {
-                                    id: 'REL',
+                                    id: 'USE',
                                     name: 'Releasable',
-                                    views: { default: 'REL' },
+                                    views: { default: 'USE' },
                                     categories: ['caveat'],
                                     parents: [],
                                     aliases: [],
@@ -112,9 +112,9 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     rank: 1,
                                 },
                                 {
-                                    id: 'USA',
-                                    name: 'United States',
-                                    views: { default: 'USA' },
+                                    id: 'RED',
+                                    name: 'Red Team',
+                                    views: { default: 'RED' },
                                     categories: ['rel_countries'],
                                     parents: [],
                                     aliases: [],
@@ -122,9 +122,9 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     rank: 1,
                                 },
                                 {
-                                    id: 'GBR',
-                                    name: 'United Kingdom',
-                                    views: { default: 'GBR' },
+                                    id: 'SKY',
+                                    name: 'Sky Team',
+                                    views: { default: 'SKY' },
                                     categories: ['rel_countries'],
                                     parents: [],
                                     aliases: [],
@@ -151,7 +151,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                 },
                                 {
                                     id: 'rel_countries',
-                                    label: 'REL Countries',
+                                    label: 'USE Countries',
 
                                     single: false,
                                     rollup: 'union',
@@ -167,7 +167,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     is: 'has_content',
                                 },
                                 action: 'require',
-                                target: 'REL',
+                                target: 'USE',
                                 category: 'caveat',
                             },
                         ],
@@ -179,7 +179,7 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     surface: 'marking',
                                     mode: 'inline',
                                     separator: '//',
-                                    // REL heads rel_countries. A header and the list it
+                                    // USE heads rel_countries. A header and the list it
                                     // heads are paired in the format tree: one
                                     // fixed-concept field beside one list field.
                                     fields: [
@@ -187,14 +187,14 @@ async function createTestEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                         {
                                             category: 'caveat',
                                             separator: '/',
-                                            exclude_concepts: ['REL'],
+                                            exclude_concepts: ['USE'],
                                         },
                                         {
                                             name: 'Releasability phrase',
                                             separator: '//',
                                             fields: [
                                                 {
-                                                    concept: 'REL',
+                                                    concept: 'USE',
                                                     category: 'caveat',
                                                 },
                                                 {
@@ -234,8 +234,8 @@ async function createTestContext(): Promise<EzClassifyClient> {
                         concepts: [
                             {
                                 id: 'S',
-                                name: 'Secret',
-                                views: { default: 'SECRET' },
+                                name: 'Sealed',
+                                views: { default: 'SEALED' },
                                 categories: ['level'],
                                 parents: [],
                                 aliases: [],
@@ -243,9 +243,9 @@ async function createTestContext(): Promise<EzClassifyClient> {
                                 rank: 2,
                             },
                             {
-                                id: 'NF',
-                                name: 'No Foreign',
-                                views: { default: 'NOFORN' },
+                                id: 'NP',
+                                name: 'No Posting',
+                                views: { default: 'NOPOST' },
                                 categories: ['caveat'],
                                 parents: [],
                                 aliases: [],
@@ -402,10 +402,10 @@ afterEach(() => {
 });
 
 describe('TagInput', () => {
-    it.each(['', 'NOFORN'])(
+    it.each(['', 'NOPOST'])(
         'reaches the last tag from character zero with query %j and preserves the draft',
         async (query) => {
-            const { tags } = await mountTagInput('SECRET');
+            const { tags } = await mountTagInput('SEALED');
             const filter =
                 root.querySelector<HTMLInputElement>('.tag-input-filter')!;
             const before = tags.getAssertions();
@@ -571,7 +571,7 @@ describe('TagInput', () => {
     });
 
     it('mounts, hiding the native input and rendering a filter input inside a chip wrap', async () => {
-        const { input } = await mountTagInput('SECRET');
+        const { input } = await mountTagInput('SEALED');
 
         expect(input.style.display).toBe('none');
         const wrap = root.querySelector('.tag-input-wrap') as HTMLDivElement;
@@ -586,15 +586,15 @@ describe('TagInput', () => {
         // The seeded value renders as a chip, not raw text in the filter.
         const chip = wrap.querySelector('.proto-tag') as HTMLElement;
         expect(chip).not.toBeNull();
-        expect(chip.textContent).toContain('SECRET');
+        expect(chip.textContent).toContain('SEALED');
         expect(filter.value).toBe('');
     });
 
     it('uses native concept titles on chips without a dwell popup', async () => {
-        await mountTagInput('SECRET');
+        await mountTagInput('SEALED');
         const element = root.querySelector<HTMLElement>('.proto-tag')!;
-        expect(element.title).toContain('Secret');
-        expect(element.getAttribute('aria-description')).toContain('Secret');
+        expect(element.title).toContain('Sealed');
+        expect(element.getAttribute('aria-description')).toContain('Sealed');
         const focused = document.activeElement;
         element.dispatchEvent(new Event('mouseenter'));
         await wait(350);
@@ -607,7 +607,7 @@ describe('TagInput', () => {
     it('honors the data-ezclassify-no-tooltips opt-out for chips', async () => {
         const { input } = await mountTagInputWith(
             'data-ezclassify-controller="tags" data-ezclassify-no-tooltips',
-            'SECRET',
+            'SEALED',
         );
         expect(input).not.toBeNull();
         const chip = root.querySelector('.proto-tag') as HTMLElement;
@@ -644,10 +644,10 @@ describe('TagInput', () => {
         await wait();
 
         const labels = rowLabels();
-        expect(labels).toContain('UNCLASSIFIED');
-        expect(labels).toContain('SECRET');
-        expect(labels).toContain('NOFORN');
-        expect(labels).toContain('ORCON');
+        expect(labels).toContain('UNRESTRICTED');
+        expect(labels).toContain('SEALED');
+        expect(labels).toContain('NOPOST');
+        expect(labels).toContain('ORBIT');
     });
 
     it('scopes the suggestion dropdown to the bound category', async () => {
@@ -663,20 +663,20 @@ describe('TagInput', () => {
         await wait();
 
         const labels = rowLabels();
-        expect(labels).toContain('NOFORN');
-        expect(labels).toContain('ORCON');
-        expect(labels).not.toContain('UNCLASSIFIED');
-        expect(labels).not.toContain('SECRET');
+        expect(labels).toContain('NOPOST');
+        expect(labels).toContain('ORBIT');
+        expect(labels).not.toContain('UNRESTRICTED');
+        expect(labels).not.toContain('SEALED');
 
         // The filtered (typing) path goes through the same scoping: typing a
         // query that matches an off-category concept surfaces nothing.
-        typeText(filter, 'SEC');
+        typeText(filter, 'SEA');
         await wait();
-        expect(rowLabels()).not.toContain('SECRET');
+        expect(rowLabels()).not.toContain('SEALED');
     });
 
     it('keeps the status mark and clear inline at its trailing edge, reserving their room beside the chips', async () => {
-        await mountTagInput('SECRET//NOFORN');
+        await mountTagInput('SEALED//NOPOST');
         const wrap = root.querySelector('.tag-input-wrap') as HTMLElement;
         const chrome = expectInlineChrome(wrap, [wrap]);
         // A valid marking with nothing fixed: the mark has nothing to say.
@@ -727,7 +727,7 @@ describe('TagInput', () => {
             });
         let filter!: HTMLInputElement;
         try {
-            const { tags } = await mountTagInput('SECRET');
+            const { tags } = await mountTagInput('SEALED');
             filter = root.querySelector<HTMLInputElement>('.tag-input-filter')!;
             const room = (width: number) => {
                 Object.defineProperty(filter, 'clientWidth', {
@@ -784,10 +784,10 @@ describe('TagInput', () => {
             '.tag-input-filter',
         ) as HTMLInputElement;
         filter.focus();
-        typeText(filter, 'SEC');
+        typeText(filter, 'SEA');
         await wait(100);
 
-        const row = rowFor('SECRET')!;
+        const row = rowFor('SEALED')!;
         expect(row).toBeTruthy();
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
@@ -798,21 +798,21 @@ describe('TagInput', () => {
 
         expect(tags.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
         const chip = root.querySelector('.proto-tag') as HTMLElement;
-        expect(chip.textContent).toContain('SECRET');
+        expect(chip.textContent).toContain('SEALED');
         expect(filter.value).toBe('');
         // No separator or marking-syntax text ever appears between chips.
         expect(root.querySelector('.proto-sep')).toBeNull();
     });
 
     it('removes a chip with the mouse via its remove button', async () => {
-        const { tags } = await mountTagInput('SECRET//NOFORN');
+        const { tags } = await mountTagInput('SEALED//NOPOST');
         expect(tags.getAssertions().length).toBe(2);
 
         const chips = Array.from(root.querySelectorAll('.proto-tag'));
-        const nofornChip = chips.find((c) =>
-            c.textContent?.includes('NOFORN'),
+        const nopostChip = chips.find((c) =>
+            c.textContent?.includes('NOPOST'),
         ) as HTMLElement;
-        const removeBtn = nofornChip.querySelector(
+        const removeBtn = nopostChip.querySelector(
             '.proto-tag-remove',
         ) as HTMLButtonElement;
         expect(removeBtn).not.toBeNull();
@@ -828,9 +828,9 @@ describe('TagInput', () => {
     });
 
     it('removing a header chip also removes its owned assertions before inference can restore it', async () => {
-        const { input, tags } = await mountTagInput('SECRET//REL//USA/GBR');
+        const { input, tags } = await mountTagInput('SEALED//USE//RED/SKY');
         const relChip = Array.from(root.querySelectorAll('.proto-tag')).find(
-            (chip) => chip.textContent?.includes('REL'),
+            (chip) => chip.textContent?.includes('USE'),
         ) as HTMLElement;
         const removeBtn = relChip.querySelector(
             '.proto-tag-remove',
@@ -840,11 +840,11 @@ describe('TagInput', () => {
         await wait();
 
         expect(tags.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
     });
 
     it('shows selected concepts as checked picker rows and removes one when tapped', async () => {
-        const { input, tags } = await mountTagInput('SECRET//REL//USA/GBR');
+        const { input, tags } = await mountTagInput('SEALED//USE//RED/SKY');
         const filter = root.querySelector(
             '.tag-input-filter',
         ) as HTMLInputElement;
@@ -857,7 +857,7 @@ describe('TagInput', () => {
             (r) => r.getAttribute('aria-selected') === 'true',
         );
         expect(checkedRows.length).toBeGreaterThanOrEqual(2);
-        const relRow = rowFor('REL')!;
+        const relRow = rowFor('USE')!;
         expect(relRow.getAttribute('aria-selected')).toBe('true');
         expect(relRow.querySelector('.ez-composer__check')?.textContent).toBe(
             '\u2713',
@@ -867,29 +867,29 @@ describe('TagInput', () => {
         relRow.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait(100);
         // The removal is in the draft; nothing is stored until the commit.
-        expect(input.value).toBe('SECRET//REL//USA/GBR');
+        expect(input.value).toBe('SEALED//USE//RED/SKY');
         press(filter, 'Enter');
         await wait(100);
 
         expect(tags.getAssertions().map((a) => a.conceptId)).toEqual(['S']);
-        expect(input.value).toBe('SECRET');
+        expect(input.value).toBe('SEALED');
     });
 
     it('removes a focused chip with Backspace/Delete (keyboard roving focus)', async () => {
-        const { tags } = await mountTagInput('SECRET//NOFORN');
+        const { tags } = await mountTagInput('SEALED//NOPOST');
         const chips = Array.from(
             root.querySelectorAll('.proto-tag'),
         ) as HTMLSpanElement[];
         expect(chips.length).toBe(2);
-        const nofornChip = chips.find((c) =>
-            c.textContent?.includes('NOFORN'),
+        const nopostChip = chips.find((c) =>
+            c.textContent?.includes('NOPOST'),
         )!;
 
-        nofornChip.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        nopostChip.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
-        expect(nofornChip.classList.contains('active')).toBe(true);
+        expect(nopostChip.classList.contains('active')).toBe(true);
 
-        nofornChip.dispatchEvent(
+        nopostChip.dispatchEvent(
             new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }),
         );
         await wait();
@@ -903,7 +903,7 @@ describe('TagInput', () => {
     });
 
     it('roves focus between chips with Left/Right arrows', async () => {
-        await mountTagInput('SECRET//NOFORN');
+        await mountTagInput('SEALED//NOPOST');
         const chips = Array.from(
             root.querySelectorAll('.proto-tag'),
         ) as HTMLSpanElement[];
@@ -932,7 +932,7 @@ describe('TagInput', () => {
     });
 
     it('Backspace in an empty filter removes the last chip', async () => {
-        const { tags } = await mountTagInput('SECRET//NOFORN');
+        const { tags } = await mountTagInput('SEALED//NOPOST');
         const filter = root.querySelector(
             '.tag-input-filter',
         ) as HTMLInputElement;
@@ -971,9 +971,9 @@ describe('TagInput', () => {
         });
 
         filter.focus();
-        typeText(filter, 'SEC');
+        typeText(filter, 'SEA');
         await wait(100);
-        rowFor('SECRET')!.dispatchEvent(
+        rowFor('SEALED')!.dispatchEvent(
             new MouseEvent('click', { bubbles: true }),
         );
         await wait();
@@ -981,8 +981,8 @@ describe('TagInput', () => {
         press(filter, 'Enter');
         await wait(100);
 
-        expect(firedValue).toBe('SECRET');
-        expect(input.value).toBe('SECRET');
+        expect(firedValue).toBe('SEALED');
+        expect(input.value).toBe('SEALED');
     });
 
     it('keeps the picker instruction-free and never shows a mode header', async () => {
@@ -1004,7 +1004,7 @@ describe('TagInput', () => {
     });
 
     it('cleans up on destroy: removes the portaled picker and restores the native input', async () => {
-        const { input } = await mountTagInput('SECRET');
+        const { input } = await mountTagInput('SEALED');
         expect(allSurfaces().length).toBeGreaterThan(0);
 
         forms?.destroy();
@@ -1016,17 +1016,17 @@ describe('TagInput', () => {
     });
 
     it("pressing Space on a focused chip's remove button removes the chip (not just Enter)", async () => {
-        const { tags } = await mountTagInput('SECRET//NOFORN');
+        const { tags } = await mountTagInput('SEALED//NOPOST');
         const chips = Array.from(
             root.querySelectorAll('.proto-tag'),
         ) as HTMLSpanElement[];
-        const nofornChip = chips.find((c) =>
-            c.textContent?.includes('NOFORN'),
+        const nopostChip = chips.find((c) =>
+            c.textContent?.includes('NOPOST'),
         )!;
 
-        nofornChip.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        nopostChip.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
-        const removeBtn = nofornChip.querySelector(
+        const removeBtn = nopostChip.querySelector(
             '.proto-tag-remove',
         ) as HTMLButtonElement;
         expect(removeBtn.tabIndex).toBe(0);
@@ -1059,7 +1059,7 @@ describe('TagInput', () => {
     });
 
     it('does not steal focus to the filter input when Space targets the remove button', async () => {
-        await mountTagInput('SECRET');
+        await mountTagInput('SEALED');
         const chip = root.querySelector('.proto-tag') as HTMLSpanElement;
         chip.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
@@ -1082,30 +1082,30 @@ describe('TagInput', () => {
     });
 
     it('pasting a whole marking into an empty filter drafts it as the whole value; Enter replaces the chip set', async () => {
-        const { tags } = await mountTagInput('UNCLASSIFIED//ORCON');
+        const { tags } = await mountTagInput('UNRESTRICTED//ORBIT');
         const filter = root.querySelector(
             '.tag-input-filter',
         ) as HTMLInputElement;
         filter.focus();
 
-        filter.dispatchEvent(makePasteEvent('SECRET//NOFORN'));
+        filter.dispatchEvent(makePasteEvent('SEALED//NOPOST'));
         await wait(60);
         // Shown before it is stored: the result row reads the paste alone,
         // and the chips it drops are marked.
-        expect(resultValue()).toBe('SECRET//NOFORN');
+        expect(resultValue()).toBe('SEALED//NOPOST');
         expect(
             [
                 ...openSurface()!.querySelectorAll(
                     '.ez-composer__change--removed',
                 ),
             ].map((m) => m.textContent),
-        ).toEqual(['\u2212 UNCLASSIFIED', '\u2212 ORCON']);
+        ).toEqual(['\u2212 UNRESTRICTED', '\u2212 ORBIT']);
         expect(
             tags
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['ORCON', 'U']);
+        ).toEqual(['ORBIT', 'U']);
 
         press(filter, 'Enter');
         await wait(100);
@@ -1114,9 +1114,9 @@ describe('TagInput', () => {
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['NF', 'S']);
+        ).toEqual(['NP', 'S']);
         expect(filter.value).toBe('');
-        expect(tags.getRendered()).toBe('SECRET//NOFORN');
+        expect(tags.getRendered()).toBe('SEALED//NOPOST');
     });
 
     it('pasting text that is not a recognizable marking lands as ordinary filter text', async () => {
@@ -1134,14 +1134,14 @@ describe('TagInput', () => {
     });
 
     it('a loaded value it cannot fully read is edited whole from the filter', async () => {
-        const { input } = await mountTagInput('SECRET//BOGUS');
-        expect(input.value).toBe('SECRET//BOGUS');
+        const { input } = await mountTagInput('SEALED//BOGUS');
+        expect(input.value).toBe('SEALED//BOGUS');
         const filter = root.querySelector(
             '.tag-input-filter',
         ) as HTMLInputElement;
         filter.focus();
         await wait(100);
-        expect(filter.value).toBe('SECRET//BOGUS');
+        expect(filter.value).toBe('SEALED//BOGUS');
     });
 
     /**
@@ -1150,7 +1150,7 @@ describe('TagInput', () => {
      * commit table as every other field (Enter, or leaving the field).
      */
     it("the filter box's own typing never mutates assertions; only a commit does", async () => {
-        const { tags } = await mountTagInput('SECRET//NOFORN');
+        const { tags } = await mountTagInput('SEALED//NOPOST');
         const filter = root.querySelector(
             '.tag-input-filter',
         ) as HTMLInputElement;
@@ -1160,15 +1160,15 @@ describe('TagInput', () => {
                 .map((a) => a.conceptId)
                 .sort();
         const before = ids();
-        expect(before).toEqual(['NF', 'S']);
+        expect(before).toEqual(['NP', 'S']);
 
         // Typing another concept's label exactly changes nothing stored,
         // however complete the draft reads.
         filter.focus();
-        typeText(filter, 'UNCLASSIFIED');
+        typeText(filter, 'UNRESTRICTED');
         await wait(100);
         expect(ids()).toEqual(before);
-        expect(resultValue()).toBe('UNCLASSIFIED//NOFORN');
+        expect(resultValue()).toBe('UNRESTRICTED//NOPOST');
 
         // Deleting the typed text changes nothing either.
         typeText(filter, '');
@@ -1187,10 +1187,10 @@ describe('TagInput', () => {
         // Leaving with a complete draft is the commit, the same one Enter
         // makes in every other field.
         filter.focus();
-        typeText(filter, 'UNCLASSIFIED');
+        typeText(filter, 'UNRESTRICTED');
         await wait(100);
         await leave(filter);
-        expect(ids()).toEqual(['NF', 'U']);
+        expect(ids()).toEqual(['NP', 'U']);
     });
 
     /**
@@ -1199,42 +1199,42 @@ describe('TagInput', () => {
      * already reads it.
      */
     it('typed filter text never hides the concept being typed from the list', async () => {
-        await mountTagInput('SECRET//NOFORN');
+        await mountTagInput('SEALED//NOPOST');
         const filter = root.querySelector(
             '.tag-input-filter',
         ) as HTMLInputElement;
         filter.focus();
 
-        // ORCON is unaccepted and in a multi-select category, so nothing
-        // about SECRET//NOFORN already committed should suppress it: it
+        // ORBIT is unaccepted and in a multi-select category, so nothing
+        // about SEALED//NOPOST already committed should suppress it: it
         // must keep showing while the user types its own name.
-        typeText(filter, 'ORCON');
+        typeText(filter, 'ORBIT');
         await wait(150);
 
-        expect(rowLabels()).toContain('ORCON');
+        expect(rowLabels()).toContain('ORBIT');
     });
 
     it('renders a live preview bar only when the host opts in via show-preview', async () => {
         const { input } = await mountTagInputWith(
             'data-ezclassify-controller="tags" data-ezclassify-tags-show-preview',
-            'SECRET//NOFORN',
+            'SEALED//NOPOST',
         );
         await wait();
         const preview = root.querySelector('.proto-preview');
         expect(preview).not.toBeNull();
-        expect(preview!.textContent).toBe('SECRET//NOFORN');
-        expect(input.value).toBe('SECRET//NOFORN');
+        expect(preview!.textContent).toBe('SEALED//NOPOST');
+        expect(input.value).toBe('SEALED//NOPOST');
     });
 
     it('renders no preview bar by default', async () => {
-        await mountTagInput('SECRET');
+        await mountTagInput('SEALED');
         expect(root.querySelector('.proto-preview')).toBeNull();
     });
 
     it('opts out of category color coding via data-ezclassify-tags-color-coding="false"', async () => {
         await mountTagInputWith(
             'data-ezclassify-controller="tags" data-ezclassify-tags-color-coding="false"',
-            'SECRET',
+            'SEALED',
         );
         const chip = root.querySelector('.proto-tag') as HTMLElement;
         expect(chip.style.getPropertyValue('--ez-tag-bg')).toBe('');
@@ -1262,7 +1262,7 @@ describe('TagInput on a phone with the on-screen keyboard up', () => {
                 value: 390,
             });
             try {
-                const { tags } = await mountTagInput('SECRET');
+                const { tags } = await mountTagInput('SEALED');
                 const mark =
                     root.querySelector<HTMLButtonElement>('.ez-status-mark')!;
                 const filter =
@@ -1278,7 +1278,7 @@ describe('TagInput on a phone with the on-screen keyboard up', () => {
                 ).toBe(true);
                 // External state can repaint the chips while the sheet has
                 // borrowed their branding button. It remains the same tool.
-                await tags.setValue('SECRET');
+                await tags.setValue('SEALED');
                 expect(
                     surface
                         .querySelector('.ez-composer__sheet-tools')
@@ -1309,7 +1309,7 @@ describe('TagInput on a phone with the on-screen keyboard up', () => {
                 );
                 expect(mark.getAttribute('aria-expanded')).toBe('true');
                 expect(openSurface()).toBe(surface);
-                expect(tags.getRendered()).toBe('SECRET');
+                expect(tags.getRendered()).toBe('SEALED');
             } finally {
                 window.matchMedia = originalMatchMedia;
                 Object.defineProperty(window, 'innerWidth', {
@@ -1510,7 +1510,7 @@ describe('TagInput favorites', () => {
     });
 
     it('opens Favorites from branding and replaces the whole chip set', async () => {
-        const load = vi.fn(async () => [{ marking: 'SECRET//NOFORN' }]);
+        const load = vi.fn(async () => [{ marking: 'SEALED//NOPOST' }]);
         const { input, tags } = await mountDirect({ favorites: { load } });
         await wait();
 
@@ -1523,14 +1523,14 @@ describe('TagInput favorites', () => {
         const row = await favoriteRow();
         row.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await vi.waitFor(() => {
-            expect(input.value).toBe('SECRET//NOFORN');
+            expect(input.value).toBe('SEALED//NOPOST');
 
             expect(
                 tags
                     .getAssertions()
                     .map((a) => a.conceptId)
                     .sort(),
-            ).toEqual(['NF', 'S']);
+            ).toEqual(['NP', 'S']);
             expect(
                 root.querySelectorAll('.proto-tag, [class*="tag"]').length,
             ).toBeGreaterThan(0);
@@ -1542,32 +1542,32 @@ describe('TagInput favorites', () => {
         const { tags } = await mountDirect({
             favorites: { load: async () => [], save },
         });
-        await tags.setValue('SECRET');
+        await tags.setValue('SEALED');
         const filter =
             root.querySelector<HTMLInputElement>('.tag-input-filter')!;
         filter.focus();
-        typeText(filter, 'SECRET');
+        typeText(filter, 'SEALED');
         await wait();
-        expect(tags.getRendered()).toBe('SECRET');
+        expect(tags.getRendered()).toBe('SEALED');
         root.querySelector<HTMLButtonElement>('.ez-status-mark')!.click();
         await wait(180);
         expect(document.activeElement?.getAttribute('role')).toBe('tab');
         expect(openSurface()).toBeNull();
-        expect(tags.getRendered()).toBe('SECRET');
+        expect(tags.getRendered()).toBe('SEALED');
         expect(
             tags.getAssertions().map((assertion) => assertion.conceptId),
         ).toEqual(['S']);
-        expect(filter.value).toBe('SECRET');
+        expect(filter.value).toBe('SEALED');
         expect(save).not.toHaveBeenCalled();
     });
 
     it('offers Unsave when the current chip set matches a saved Favorite', async () => {
         const remove = vi.fn(async () => {});
-        const load = vi.fn(async () => [{ marking: 'SECRET' }]);
+        const load = vi.fn(async () => [{ marking: 'SEALED' }]);
         const { tags } = await mountDirect({
             favorites: { load, save: vi.fn(), remove },
         });
-        tags.setValue('SECRET');
+        tags.setValue('SEALED');
         await wait();
 
         const button = root.querySelector(
@@ -1584,7 +1584,7 @@ describe('TagInput favorites', () => {
         pinned.dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await wait();
         expect(remove).toHaveBeenCalledWith(
-            'SECRET',
+            'SEALED',
             expect.objectContaining({ schemeId: expect.any(String) }),
         );
     });

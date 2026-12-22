@@ -128,6 +128,31 @@ const named = (
 ) => writtenConcept(writing(field), { conceptId, categoryId });
 
 describe('writtenConcept', () => {
+    it.each([
+        ['(Public)', '(Public) X'],
+        [undefined, '(Private) X'],
+    ])(
+        'labels a view with its own marking or the entry marking (%s)',
+        (viewsMarking, expected) => {
+            const field = writing({});
+            const item = concept(
+                'x',
+                'Example',
+                'control',
+                { default: 'X' },
+                { marking: '(Private)', viewsMarking },
+            );
+            const writingField = {
+                ...field,
+                scheme: { ...field.scheme, concepts: [item] },
+            };
+            const ref = { categoryId: 'control', conceptId: 'x' };
+            expect(writtenConcept(writingField, ref)).toBe(expected);
+            expect(writtenConcept(writingField, ref, 'search')).toBe('X');
+            expect(item.views['default']).toBe('X');
+        },
+    );
+
     it("writes a concept in the view of the output the field names for the concept's scope", () => {
         expect(named({ formatId: 'line/short' }, 'KEEP', 'control')).toBe(
             'KEEP',

@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { caretToken, segmentAround, spliceToken } from './composer-text';
 
 const SEPS = ['//', '/'];
-const labels = ['STUDENT INFORMATION', 'SECRET', 'NOFORN', 'OAKWOOD'];
+const labels = ['STUDENT INFORMATION', 'SEALED', 'NOPOST', 'OAKWOOD'];
 const hasMatch = (q: string) =>
     labels.some((l) => l.toLowerCase().startsWith(q.toLowerCase()));
 
 describe('segmentAround', () => {
     it('bounds the caret by the nearest format separators, longest first', () => {
-        expect(segmentAround('SECRET//NOF', 11, SEPS)).toEqual({
+        expect(segmentAround('SEALED//NOP', 11, SEPS)).toEqual({
             start: 8,
             end: 11,
         });
@@ -16,7 +16,7 @@ describe('segmentAround', () => {
     });
 
     it('never splits on a separator made only of whitespace', () => {
-        expect(segmentAround('SECRET NOF', 10, [' ', '//'])).toEqual({
+        expect(segmentAround('SEALED NOP', 10, [' ', '//'])).toEqual({
             start: 0,
             end: 10,
         });
@@ -32,10 +32,10 @@ describe('segmentAround', () => {
 
 describe('caretToken', () => {
     it('is the word at the caret when nothing longer matches', () => {
-        expect(caretToken('SECRET NOF', 10, SEPS, hasMatch)).toEqual({
+        expect(caretToken('SEALED NOP', 10, SEPS, hasMatch)).toEqual({
             start: 7,
             end: 10,
-            query: 'NOF',
+            query: 'NOP',
         });
     });
 
@@ -48,20 +48,20 @@ describe('caretToken', () => {
     });
 
     it('stops at a format separator', () => {
-        expect(caretToken('SECRET//NOF', 11, SEPS, hasMatch).query).toBe('NOF');
+        expect(caretToken('SEALED//NOP', 11, SEPS, hasMatch).query).toBe('NOP');
     });
 
     it('covers the whole word when the caret is inside it', () => {
-        expect(caretToken('SECRET NOFxx', 9, SEPS, hasMatch)).toEqual({
+        expect(caretToken('SEALED NOPxx', 9, SEPS, hasMatch)).toEqual({
             start: 7,
             end: 12,
-            query: 'NOFxx',
+            query: 'NOPxx',
         });
     });
 
     it('is empty right after whitespace or a separator', () => {
-        expect(caretToken('SECRET ', 7, SEPS, hasMatch).query).toBe('');
-        expect(caretToken('SECRET//', 8, SEPS, hasMatch).query).toBe('');
+        expect(caretToken('SEALED ', 7, SEPS, hasMatch).query).toBe('');
+        expect(caretToken('SEALED//', 8, SEPS, hasMatch).query).toBe('');
     });
 
     it('is a fresh token when a separator is typed inside a word', () => {
@@ -74,12 +74,12 @@ describe('caretToken', () => {
 describe('spliceToken', () => {
     it('replaces exactly the token and leaves the rest as typed', () => {
         const r = spliceToken(
-            'secret nof',
+            'sealed nop',
             { start: 7, end: 10 },
-            'NOFORN',
+            'NOPOST',
             SEPS,
         );
-        expect(r.text).toBe('secret NOFORN ');
+        expect(r.text).toBe('sealed NOPOST ');
         expect(r.caret).toBe(r.text.length);
     });
 
@@ -90,16 +90,16 @@ describe('spliceToken', () => {
 
     it('adds no space next to a separator', () => {
         const r = spliceToken(
-            'SECRET//N',
+            'SEALED//N',
             { start: 8, end: 9 },
-            'NOFORN',
+            'NOPOST',
             SEPS,
         );
-        expect(r.text).toBe('SECRET//NOFORN ');
+        expect(r.text).toBe('SEALED//NOPOST ');
     });
 
     it('inserts at the caret for an empty token', () => {
-        const r = spliceToken('SECRET ', { start: 7, end: 7 }, 'NOFORN', SEPS);
-        expect(r.text).toBe('SECRET NOFORN ');
+        const r = spliceToken('SEALED ', { start: 7, end: 7 }, 'NOPOST', SEPS);
+        expect(r.text).toBe('SEALED NOPOST ');
     });
 });

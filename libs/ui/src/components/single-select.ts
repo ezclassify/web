@@ -1,3 +1,4 @@
+import { markedPrompt, markedLabel } from '../concept-marking';
 import { addTextClear } from './clear-button';
 import { isNativeSingleSelect } from '../native-control-host';
 import { bindTextToolsEdges } from './text-caret-edge';
@@ -148,7 +149,9 @@ export class SingleSelect extends ComponentBase {
      * Concept IDs currently allowed by the store's facet subscription. null =
      * show all.
      */
-    private readonly availability = new ChoiceAvailability();
+    private readonly availability = new ChoiceAvailability((id) =>
+        conceptById(this.scheme.concepts, id),
+    );
     /**
      * Per-instance salt for aria-labelledby IDs. Without this, every
      * SingleSelect on the same page produces `select-card-label-0`,
@@ -237,8 +240,8 @@ export class SingleSelect extends ComponentBase {
                 categoryId: singleCategory.id,
                 conceptId: c.id,
             }),
-            description: c.definition ?? c.name,
-            textInput: c.textInput,
+            description: markedLabel(c, c.definition ?? c.name),
+            textInput: markedPrompt(c),
         }));
 
         // Inject styles (shared: dropdown rules live in the same sheet)

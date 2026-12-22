@@ -10,6 +10,8 @@
  * given (it scrolls), or while it holds a filter.
  */
 
+import { conceptById } from '../scheme-lookup';
+import { markedLabel } from '../concept-marking';
 import {
     suspendNativeChoiceFallback,
     useAuthoredChoiceLabel,
@@ -94,7 +96,9 @@ export class CategoryChecklist extends ComponentBase {
      */
     private searchMode: 'always' | 'never' | 'overflow' = 'overflow';
     private layoutResize: ResizeObserver | null = null;
-    private readonly availability = new ChoiceAvailability();
+    private readonly availability = new ChoiceAvailability((id) =>
+        conceptById(this.scheme.concepts, id),
+    );
 
     protected override onAssertionsChanged(): void {
         super.onAssertionsChanged();
@@ -720,16 +724,18 @@ export class CategoryChecklist extends ComponentBase {
                 this.onCheckboxKeydown(event, checkbox),
             );
 
+            const labelText = markedLabel(
+                concept,
+                concept.views['default'] ?? concept.name,
+                'viewsMarking',
+            );
             checkbox.addEventListener('change', () => {
                 this.activeConceptId = concept.id;
                 if (checkbox.checked) {
                     this.addAssertion(concept.id, this.categoryId);
                     announce(
                         this.announcer,
-                        t('a11y.selected').replace(
-                            '{label}',
-                            () => concept.views['default'] ?? concept.name,
-                        ),
+                        t('a11y.selected').replace('{label}', () => labelText),
                     );
                 } else {
                     this.removeAssertion(concept.id, this.categoryId);
@@ -737,7 +743,7 @@ export class CategoryChecklist extends ComponentBase {
                         this.announcer,
                         t('a11y.deselected').replace(
                             '{label}',
-                            () => concept.views['default'] ?? concept.name,
+                            () => labelText,
                         ),
                     );
                 }
@@ -753,7 +759,7 @@ export class CategoryChecklist extends ComponentBase {
 
             const label = document.createElement('span');
             label.className = 'category-checklist-label';
-            label.textContent = concept.views['default'] ?? concept.name;
+            label.textContent = labelText;
             this.attachConceptTitle(checkbox, concept.id, this.categoryId);
             if (checkbox.title) item.title = checkbox.title;
 

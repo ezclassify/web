@@ -66,7 +66,7 @@ async function answerAllBut(
 describe('a seed and an edit, in any order', () => {
     it('lands an edit committed before the seed on the served value', async () => {
         const { harness, store } = setup();
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.settleAll();
         await pick;
 
@@ -74,35 +74,35 @@ describe('a seed and an edit, in any order', () => {
         await harness.settleAll();
         await seed;
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('lands an edit still on the wire when the seed arrives', async () => {
         const { harness, store } = setup();
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         const seed = store.seedRendered('doc', SERVED);
         await harness.settleAll();
         await Promise.all([pick, seed]);
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('lands an edit published while the seed is on the wire on top of it', async () => {
         const { harness, store } = setup();
         const seed = store.seedRendered('doc', SERVED);
         // Composed from what the picker can read now: the unseeded marking.
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.settleAll();
         await Promise.all([seed, pick]);
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('never commits a value missing a served category while the seed is landing', async () => {
         const { harness, store } = setup();
         const committed: string[][] = [];
         store.subscribe('doc', () => committed.push(facts(store)));
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.flush();
         const seed = store.seedRendered('doc', SERVED);
         await harness.flush();
@@ -111,22 +111,22 @@ describe('a seed and an edit, in any order', () => {
         await harness.settleAll();
         await Promise.all([pick, seed]);
 
-        expect(committed).toEqual([['handling:DNF', 'level:SECRET']]);
+        expect(committed).toEqual([['handling:DNF', 'level:SEALED']]);
     });
 
     it('lets a typed edit restate the whole default scope over the seed', async () => {
         const { harness, store } = setup();
-        const typed = store.publishRendered('doc', 'level:SECRET');
+        const typed = store.publishRendered('doc', 'level:SEALED');
         const seed = store.seedRendered('doc', SERVED);
         await harness.settleAll();
         await Promise.all([typed, seed]);
 
-        expect(facts(store)).toEqual(['level:SECRET']);
+        expect(facts(store)).toEqual(['level:SEALED']);
     });
 
     it('keeps a typed edit under an edit made while the seed was on the wire', async () => {
         const { harness, store } = setup();
-        const typed = store.publishRendered('doc', 'level:SECRET');
+        const typed = store.publishRendered('doc', 'level:SEALED');
         await harness.flush();
         const seed = store.seedRendered('doc', SERVED);
         const pick = store.publishAssertions('doc', [
@@ -135,13 +135,13 @@ describe('a seed and an edit, in any order', () => {
         await harness.settleAll();
         await Promise.all([typed, seed, pick]);
 
-        expect(facts(store)).toEqual(['handling:LOCAL', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:LOCAL', 'level:SEALED']);
     });
 
     it('honors the last keystroke, even a clear, typed while the seed is on the wire', async () => {
         const { harness, store } = setup();
         const seed = store.seedRendered('doc', SERVED);
-        const typed = store.publishRendered('doc', 'level:SECRET');
+        const typed = store.publishRendered('doc', 'level:SEALED');
         const cleared = store.publishRendered('doc', '');
         await harness.settleAll();
         await Promise.all([seed, typed, cleared]);
@@ -152,14 +152,14 @@ describe('a seed and an edit, in any order', () => {
     it('treats a publish that restates what its caller read as no change', async () => {
         const { harness, store } = setup();
         const seed = store.seedRendered('doc', SERVED);
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         // A second view composed from the same unseeded marking, with level
         // as it read it.
         const sibling = store.publishAssertions('doc', []);
         await harness.settleAll();
         await Promise.all([seed, pick, sibling]);
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('commits the served value when nothing was edited', async () => {
@@ -173,7 +173,7 @@ describe('a seed and an edit, in any order', () => {
 
     it('seeds from assertions the host carries the same way', async () => {
         const { harness, store } = setup();
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         const seed = store.seedAssertions('doc', [
             assertion('level', 'INTERNAL'),
             assertion('handling', 'DNF'),
@@ -181,12 +181,12 @@ describe('a seed and an edit, in any order', () => {
         await harness.settleAll();
         await Promise.all([pick, seed]);
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('lands only the newest of several edits to one category over a later seed', async () => {
         const { harness, store } = setup();
-        for (const level of ['SECRET', 'INTERNAL', 'RESTRICTED']) {
+        for (const level of ['SEALED', 'INTERNAL', 'RESTRICTED']) {
             const pick = publishFacetSelection(store, 'doc', 'level', [level]);
             await harness.settleAll();
             await pick;
@@ -206,40 +206,40 @@ describe('a seed and an edit, in any order', () => {
         ]);
         void older;
         const newer = store.publishAssertions('doc', [
-            assertion('level', 'SECRET'),
+            assertion('level', 'SEALED'),
         ]);
         await harness.flush();
         const [olderCall, newerCall] = harness.pending('process');
         // The engine infers a handling caveat for the newer pick.
         newerCall.resolve({
-            rendered: 'level:SECRET handling:DNF',
+            rendered: 'level:SEALED handling:DNF',
             assessment: {},
             renders: {},
             assertions: [
-                assertion('level', 'SECRET'),
+                assertion('level', 'SEALED'),
                 assertion('handling', 'DNF'),
             ],
             valid: true,
             errors: [],
         });
         await newer;
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
 
         const seed = store.seedRendered('doc', 'level:INTERNAL handling:LOCAL');
         await answerAllBut(harness, olderCall);
         await seed;
 
-        expect(facts(store)).toEqual(['handling:LOCAL', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:LOCAL', 'level:SEALED']);
     });
 
     it('publishes an explicit choice when the same fact was already inferred', async () => {
         const { harness, store } = setup();
-        const level = assertion('level', 'SECRET');
+        const level = assertion('level', 'SEALED');
         const caveat = assertion('handling', 'DNF');
         const first = store.publishAssertions('doc', [level]);
         await harness.flush();
         harness.pending('process')[0].resolve({
-            rendered: 'level:SECRET handling:DNF',
+            rendered: 'level:SEALED handling:DNF',
             assessment: {},
             renders: {},
             assertions: [
@@ -270,7 +270,7 @@ describe('a seed and an edit, in any order', () => {
         store.subscribe('doc', (state) => told.push(state.rendered), { token });
         const inFlight = store.publishAssertions(
             'doc',
-            [assertion('level', 'SECRET')],
+            [assertion('level', 'SEALED')],
             { token },
         );
         const seed = store.seedRendered('doc', SERVED);
@@ -282,7 +282,7 @@ describe('a seed and an edit, in any order', () => {
         await harness.settleAll();
         await Promise.all([inFlight, seed, during]);
 
-        expect(facts(store)).toEqual(['handling:LOCAL', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:LOCAL', 'level:SEALED']);
         expect(told.at(-1)).toBe(store.get('doc').rendered);
     });
 });
@@ -293,7 +293,7 @@ describe('seeds of the same marking', () => {
         const first = store.seedRendered('doc', 'level:INTERNAL');
         await harness.settleAll();
         await first;
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.settleAll();
         await pick;
 
@@ -304,7 +304,7 @@ describe('seeds of the same marking', () => {
         await harness.settleAll();
         await second;
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('takes two seeds in a row, the second as the baseline, and keeps an edit made between them', async () => {
@@ -327,11 +327,11 @@ describe('seeds of the same marking', () => {
         await harness.settleAll();
         await first;
 
-        const second = store.seedRendered('doc', 'level:SECRET');
+        const second = store.seedRendered('doc', 'level:SEALED');
         await harness.settleAll();
         await second;
 
-        expect(facts(store)).toEqual(['level:SECRET']);
+        expect(facts(store)).toEqual(['level:SEALED']);
     });
 
     it('keeps an alternate-scope edit under a rendered seed', async () => {
@@ -357,13 +357,13 @@ describe('seeds of the same marking', () => {
         ]);
         await harness.settleAll();
         await edit;
-        const typed = store.publishRendered('doc', 'level:SECRET');
+        const typed = store.publishRendered('doc', 'level:SEALED');
         await harness.flush();
         const seed = store.seedRendered('doc', SERVED);
         await harness.settleAll();
         await Promise.all([typed, seed]);
 
-        expect(facts(store)).toEqual(['authority:DERIVED', 'level:SECRET']);
+        expect(facts(store)).toEqual(['authority:DERIVED', 'level:SEALED']);
     });
 
     it('seeds a part and its whole with an edit to the part between them', async () => {
@@ -409,7 +409,7 @@ describe('seeds of the same marking', () => {
         const first = store.seedRendered('doc', 'level:INTERNAL');
         await harness.settleAll();
         await first;
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.settleAll();
         await pick;
 
@@ -417,7 +417,7 @@ describe('seeds of the same marking', () => {
         await harness.settleAll();
         await second;
 
-        expect(facts(store)).toEqual(['level:SECRET']);
+        expect(facts(store)).toEqual(['level:SEALED']);
     });
 });
 
@@ -443,7 +443,7 @@ describe('releasing a seed', () => {
         await harness.settleAll();
         await stale;
         store.releaseSeed('doc');
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.settleAll();
         await pick;
 
@@ -451,7 +451,7 @@ describe('releasing a seed', () => {
         await harness.settleAll();
         await second;
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('serves the next page its own value after a release', async () => {
@@ -467,11 +467,11 @@ describe('releasing a seed', () => {
         await edit;
         store.releaseSeed('doc');
 
-        const second = store.seedRendered('doc', 'level:SECRET');
+        const second = store.seedRendered('doc', 'level:SEALED');
         await harness.settleAll();
         await second;
 
-        expect(facts(store)).toEqual(['level:SECRET']);
+        expect(facts(store)).toEqual(['level:SEALED']);
     });
 
     it('clears a marking released while its seed is on the wire, and keeps it clear', async () => {
@@ -494,20 +494,20 @@ describe('releasing a seed', () => {
         await harness.settleAll();
         await first;
 
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.settleAll();
         await pick;
         const second = store.seedRendered('doc', SERVED);
         await harness.settleAll();
         await second;
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('drops an edit on the wire when its marking is released', async () => {
         const { harness, store } = setup();
         const seed = store.seedRendered('doc', SERVED);
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.flush();
 
         store.releaseSeed('doc');
@@ -521,7 +521,7 @@ describe('releasing a seed', () => {
 describe('a slow, failing or torn-down engine', () => {
     it('keeps the seed and later edits moving when an edit on the wire never answers', async () => {
         const { harness, store } = setup();
-        void store.publishRendered('doc', 'level:SECRET');
+        void store.publishRendered('doc', 'level:SEALED');
         await harness.flush();
         const [neverAnswers] = harness.pending('process');
 
@@ -532,7 +532,7 @@ describe('a slow, failing or torn-down engine', () => {
         await answerAllBut(harness, neverAnswers);
         await Promise.all([seed, later]);
 
-        expect(facts(store)).toEqual(['handling:LOCAL', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:LOCAL', 'level:SEALED']);
     });
 
     it('keeps the committed value when the served value cannot be read, and lands both layers on the next change', async () => {
@@ -540,7 +540,7 @@ describe('a slow, failing or torn-down engine', () => {
         const first = store.seedRendered('doc', SERVED);
         await harness.settleAll();
         await first;
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.settleAll();
         await pick;
         const committed: string[][] = [];
@@ -555,7 +555,7 @@ describe('a slow, failing or torn-down engine', () => {
         await expect(reseed).rejects.toThrow('network');
         await harness.settleAll();
         expect(committed).toEqual([]);
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
 
         const next = store.publishAssertions('doc', [
             ...store.get('doc').assertions,
@@ -566,7 +566,7 @@ describe('a slow, failing or torn-down engine', () => {
 
         expect(facts(store)).toEqual([
             'handling:LOCAL',
-            'level:SECRET',
+            'level:SEALED',
             'region:EAST',
         ]);
     });
@@ -593,7 +593,7 @@ describe('a slow, failing or torn-down engine', () => {
         harness.pending('process')[0].reject();
         await expect(seed).rejects.toThrow();
         await harness.settleAll();
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.settleAll();
         await pick;
 
@@ -601,12 +601,12 @@ describe('a slow, failing or torn-down engine', () => {
         await harness.settleAll();
         await retry;
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('keeps an edit whose engine call failed for the next composition', async () => {
         const { harness, store } = setup();
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.flush();
         harness.pending('process')[0].reject();
         await expect(pick).rejects.toThrow();
@@ -615,12 +615,12 @@ describe('a slow, failing or torn-down engine', () => {
         await harness.settleAll();
         await seed;
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 
     it('settles everything on the wire when the store is destroyed, even if the engine never answers', async () => {
         const { harness, store } = setup();
-        const pick = store.publishRendered('doc', 'level:SECRET');
+        const pick = store.publishRendered('doc', 'level:SEALED');
         const seed = store.seedRendered('doc', SERVED);
         const later = publishFacetSelection(store, 'doc', 'handling', [
             'LOCAL',
@@ -634,7 +634,7 @@ describe('a slow, failing or torn-down engine', () => {
 
     it('makes no further engine call for a seed once the store is destroyed', async () => {
         const { harness, store } = setup();
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.settleAll();
         await pick;
         const seed = store.seedRendered('doc', SERVED);
@@ -672,7 +672,7 @@ describe('facets and repairs', () => {
 
     it('computes a facet first subscribed while an edit that fails is on the wire', async () => {
         const { harness, store } = setup();
-        const typed = store.publishRendered('doc', 'level:SECRET');
+        const typed = store.publishRendered('doc', 'level:SEALED');
         await harness.flush();
         const binding = createEzClassifyFacetBinding(store, 'doc', 'level', {
             token: {},
@@ -710,7 +710,7 @@ describe('facets and repairs', () => {
         await first;
         await harness.settleAll();
 
-        const pick = publishFacetSelection(store, 'doc', 'level', ['SECRET']);
+        const pick = publishFacetSelection(store, 'doc', 'level', ['SEALED']);
         await harness.flush();
         const sent = (harness.pending('process')[0].args[0] as Assertion[]).map(
             (a) => `${a.categoryId}:${a.conceptId}`,
@@ -718,8 +718,8 @@ describe('facets and repairs', () => {
         await harness.settleAll();
         await pick;
 
-        expect(sent).toEqual(['level:SECRET']);
-        expect(facts(store)).toEqual(['level:SECRET']);
+        expect(sent).toEqual(['level:SEALED']);
+        expect(facts(store)).toEqual(['level:SEALED']);
     });
 
     it('keeps an alternate-scope edit as written when the engine fills defaults', async () => {
@@ -757,7 +757,7 @@ describe('facets and repairs', () => {
         await edit;
 
         const counts: number[] = [];
-        for (const level of ['SECRET', 'INTERNAL', 'SECRET']) {
+        for (const level of ['SEALED', 'INTERNAL', 'SEALED']) {
             const pick = publishFacetSelection(store, 'doc', 'level', [level]);
             await answer();
             await pick;
@@ -781,7 +781,7 @@ describe('facets and repairs', () => {
             token: {},
         });
 
-        const pick = binding.setSelected(['SECRET']);
+        const pick = binding.setSelected(['SEALED']);
         // The picker still shows the committed level, and the user picks it
         // again before the first pick has answered.
         const back = binding.setSelected(['INTERNAL']);
@@ -825,13 +825,13 @@ describe('facets and repairs', () => {
 
         const edit = store.publishAssertions(
             'doc',
-            [assertion('level', 'SECRET'), assertion('handling', 'DNF')],
+            [assertion('level', 'SEALED'), assertion('handling', 'DNF')],
             undefined,
             { categories: [] },
         );
         await harness.settleAll();
         await edit;
 
-        expect(facts(store)).toEqual(['handling:DNF', 'level:SECRET']);
+        expect(facts(store)).toEqual(['handling:DNF', 'level:SEALED']);
     });
 });

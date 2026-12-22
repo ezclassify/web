@@ -110,7 +110,7 @@ afterEach(() => {
 });
 
 describe('a page with two Contexts', () => {
-    // The page's default Context is markup on an outer element; the CUI-like
+    // The page's default Context is markup on an outer element; the BAY-like
     // section names its own. The page-level views name none, so they see both.
     beforeEach(() => root.setAttribute('data-ezclassify-context', 'ref'));
 

@@ -18,6 +18,7 @@
  * follows the chips as flagged pills of its own.
  */
 
+import { markedLabel } from '../concept-marking';
 import type {
     Assertion,
     AssertionReference,
@@ -135,11 +136,13 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
     // without the marking's separators or wrappers.
     const writtenLabel = (conceptId: string) => {
         const concept = conceptMap.get(conceptId);
-        return (
+        return markedLabel(
+            concept,
             concept?.views?.[fmt.view ?? 'default'] ??
-            concept?.views?.['default'] ??
-            concept?.name ??
-            conceptId
+                concept?.views?.['default'] ??
+                concept?.name ??
+                conceptId,
+            'viewsMarking',
         );
     };
     // Why the marking holds a derived fact it does not write, or undefined
@@ -149,8 +152,12 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
         const why = ctx.unwritten?.(a);
         if (!why) return undefined;
         if (why.into)
-            return t('flow.includedBy').replace('{choice}', () =>
-                writtenLabel(why.into!.conceptId),
+            return markedLabel(
+                conceptMap.get(why.into.conceptId),
+                t('flow.includedBy').replace('{choice}', () =>
+                    writtenLabel(why.into!.conceptId),
+                ),
+                'membersMarking',
             );
         if (a.source === 'default') {
             const category = scheme.categories.find(
@@ -204,7 +211,7 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
             // as DecisionFlow's options do: its view is a template such as
             // "{value}", which says nothing beside the field holding the value.
             const label = isTextInput
-                ? concept!.name
+                ? markedLabel(concept, concept!.name)
                 : writtenLabel(a.conceptId);
             const authority = resolveMarkingColor(
                 { colorFrom: ctx.colorFrom },
@@ -227,8 +234,10 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
             const editableOpts = isTextInput
                 ? {
                       value: a.value ?? '',
-                      placeholder:
+                      placeholder: markedLabel(
+                          concept,
                           concept!.textInput!.placeholder ?? concept!.name,
+                      ),
                       config: concept!.textInput!,
                       onChange: (value: string) => {
                           const target = assertions.find(
@@ -243,7 +252,7 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
                 : undefined;
             const el = createTag({
                 label,
-                fullName: concept?.name ?? label,
+                fullName: concept ? markedLabel(concept, concept.name) : label,
                 conceptId: a.conceptId,
                 categoryId: a.categoryId,
                 categoryName: categoryNames.get(a.categoryId),

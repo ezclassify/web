@@ -482,10 +482,10 @@ describe('EzClassifyText (standalone)', () => {
     });
 
     it('reads flattened textContent when host contains nested HTML', async () => {
-        host.innerHTML = '(<sup>TS</sup>//SI)';
+        host.innerHTML = '(<sup>HS</sup>//SX)';
         await field.init(host as HTMLDivElement, toCtx(engine));
         expect(engine.validate).toHaveBeenCalledWith(
-            '(TS//SI)',
+            '(HS//SX)',
             expect.objectContaining({ outputFormat: 'default' }),
         );
     });

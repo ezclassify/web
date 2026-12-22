@@ -40,7 +40,7 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
     const concepts = [
         {
             id: 'U',
-            name: 'Unclassified',
+            name: 'Unrestricted',
             views: { default: 'U' },
             categories: ['level'],
             parents: [],
@@ -50,7 +50,7 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
         },
         {
             id: 'S',
-            name: 'Secret',
+            name: 'Sealed',
             views: { default: 'S' },
             categories: ['level'],
             parents: [],
@@ -59,9 +59,9 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
             rank: 2,
         },
         {
-            id: 'NF',
-            name: 'No Foreign',
-            views: { default: 'NF' },
+            id: 'NP',
+            name: 'No Posting',
+            views: { default: 'NP' },
             categories: ['caveat'],
             parents: [],
             aliases: [],
@@ -69,9 +69,9 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
             rank: 1,
         },
         {
-            id: 'SI',
-            name: 'Special Intelligence',
-            views: { default: 'SI' },
+            id: 'SX',
+            name: 'Studio X',
+            views: { default: 'SX' },
             categories: ['caveat'],
             parents: [],
             aliases: [],
@@ -79,9 +79,9 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
             rank: 1,
         },
         {
-            id: 'TK',
-            name: 'Talent Keyhole',
-            views: { default: 'TK' },
+            id: 'TX',
+            name: 'Team X',
+            views: { default: 'TX' },
             categories: ['caveat'],
             parents: [],
             aliases: [],
@@ -89,9 +89,9 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
             rank: 1,
         },
         {
-            id: 'REL',
+            id: 'USE',
             name: 'Releasable',
-            views: { default: 'REL' },
+            views: { default: 'USE' },
             categories: ['caveat'],
             parents: [],
             aliases: [],
@@ -99,9 +99,9 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
             rank: 1,
         },
         {
-            id: 'USA',
-            name: 'United States',
-            views: { default: 'USA' },
+            id: 'RED',
+            name: 'Red Team',
+            views: { default: 'RED' },
             categories: ['rel_countries'],
             parents: [],
             aliases: [],
@@ -109,9 +109,9 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
             rank: 1,
         },
         {
-            id: 'GBR',
-            name: 'United Kingdom',
-            views: { default: 'GBR' },
+            id: 'SKY',
+            name: 'Sky Team',
+            views: { default: 'SKY' },
             categories: ['rel_countries'],
             parents: [],
             aliases: [],
@@ -153,7 +153,7 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
         },
         {
             id: 'rel_countries',
-            label: 'REL Countries',
+            label: 'USE Countries',
             single: false,
             rollup: 'union',
             position: 4,
@@ -177,7 +177,7 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     is: 'has_content',
                                 },
                                 action: 'require',
-                                target: 'REL',
+                                target: 'USE',
                                 category: 'caveat',
                             },
                         ],
@@ -193,7 +193,7 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                     // that category's concept is
                                     // certain/asserted but never rendered.
                                     //
-                                    // REL heads rel_countries, so a header and
+                                    // USE heads rel_countries, so a header and
                                     // the list it heads are paired in the
                                     // format tree: one fixed-concept field
                                     // beside one list field.
@@ -205,14 +205,14 @@ async function createRealEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                                         {
                                             category: 'caveat',
                                             separator: '/',
-                                            exclude_concepts: ['REL'],
+                                            exclude_concepts: ['USE'],
                                         },
                                         {
                                             name: 'Releasability phrase',
                                             separator: '//',
                                             fields: [
                                                 {
-                                                    concept: 'REL',
+                                                    concept: 'USE',
                                                     category: 'caveat',
                                                 },
                                                 {
@@ -236,12 +236,12 @@ function assertionsFor(ids: string[]): Assertion[] {
     const category: Record<string, string> = {
         U: 'level',
         S: 'level',
-        NF: 'caveat',
-        SI: 'caveat',
-        TK: 'caveat',
-        REL: 'caveat',
-        USA: 'rel_countries',
-        GBR: 'rel_countries',
+        NP: 'caveat',
+        SX: 'caveat',
+        TX: 'caveat',
+        USE: 'caveat',
+        RED: 'rel_countries',
+        SKY: 'rel_countries',
         MAIN: 'branch',
     };
     return ids.map((id) => ({
@@ -353,7 +353,7 @@ describe('InlineMarkingEditor', () => {
 
     it('treats a press within unfinished text as caret navigation, not an outside commit', async () => {
         const { input } = await open();
-        input.value = 'S//SI/REL TO , AUS';
+        input.value = 'S//SX/USE BY , ASH';
         const outsideClick = vi.fn();
         document.addEventListener('mousedown', outsideClick);
 
@@ -362,7 +362,7 @@ describe('InlineMarkingEditor', () => {
         );
 
         expect(outsideClick).not.toHaveBeenCalled();
-        expect(input.value).toBe('S//SI/REL TO , AUS');
+        expect(input.value).toBe('S//SX/USE BY , ASH');
         document.removeEventListener('mousedown', outsideClick);
     });
 
@@ -375,13 +375,13 @@ describe('InlineMarkingEditor', () => {
             isFieldChrome: (node) => tools.contains(node),
             onBlurCommit,
         });
-        await type(input, 'S//NF');
+        await type(input, 'S//NP');
         editor.suspendForTools();
         tools.focus();
         await wait(180);
         expect(openSurface()).toBeNull();
         expect(editor.getDraftMarking()).toEqual({
-            rendered: 'S//NF',
+            rendered: 'S//NP',
             valid: true,
         });
         expect(editor.getRendered()).toBe('S');
@@ -389,7 +389,7 @@ describe('InlineMarkingEditor', () => {
         outside.focus();
         await wait(180);
         expect(onBlurCommit).toHaveBeenCalledWith('stored');
-        expect(editor.getRendered()).toBe('S//NF');
+        expect(editor.getRendered()).toBe('S//NP');
     });
 
     it('opens the composer on the document body, outside any clipping ancestor', async () => {
@@ -429,20 +429,20 @@ describe('InlineMarkingEditor', () => {
     });
 
     it('seeds from the given assertions and keeps the loaded text byte for byte', async () => {
-        const { editor, input } = await open('S//NF', ['S', 'NF']);
-        expect(editor.getRendered()).toBe('S//NF');
+        const { editor, input } = await open('S//NP', ['S', 'NP']);
+        expect(editor.getRendered()).toBe('S//NP');
         expect(editor.getAssertions().map((a) => a.conceptId)).toEqual([
             'S',
-            'NF',
+            'NP',
         ]);
-        expect(input.value).toBe('S//NF');
+        expect(input.value).toBe('S//NP');
         expect(editor.isDirty()).toBe(false);
     });
 
     it('does not apply or record a repair merely by opening a loaded marking', async () => {
-        const { editor, input } = await open('s//nf');
-        expect(input.value).toBe('s//nf');
-        expect(editor.getRendered()).toBe('s//nf');
+        const { editor, input } = await open('s//np');
+        expect(input.value).toBe('s//np');
+        expect(editor.getRendered()).toBe('s//np');
         expect(editor.getAppliedFixes()).toEqual([]);
     });
 
@@ -514,30 +514,30 @@ describe('InlineMarkingEditor', () => {
     it('opens a typed draft as uncommitted: the result row reads it and Enter stores it', async () => {
         const onChange = vi.fn();
         const { editor, input } = await open('', [], {
-            draft: 's nf',
+            draft: 's np',
             onChange,
         });
-        expect(input.value).toBe('s nf');
+        expect(input.value).toBe('s np');
         expect(editor.isDirty()).toBe(true);
         await wait(40);
-        expect(resultValue()).toBe('S//NF');
+        expect(resultValue()).toBe('S//NP');
         expect(editor.getDraftMarking()).toEqual({
-            rendered: 'S//NF',
+            rendered: 'S//NP',
             valid: true,
         });
         press(input, 'Enter');
         await wait(80);
         expect(onChange).toHaveBeenCalledWith(
-            'S//NF',
+            'S//NP',
             expect.arrayContaining([
                 expect.objectContaining({ conceptId: 'S' }),
-                expect.objectContaining({ conceptId: 'NF' }),
+                expect.objectContaining({ conceptId: 'NP' }),
             ]),
         );
     });
 
     it('offers a correction for a typo in a moved-in draft', async () => {
-        const { input } = await open('', [], { draft: 'secrte' });
+        const { input } = await open('', [], { draft: 'sealde' });
         await wait(40);
         press(input, 'Enter');
         await wait(80);
@@ -554,9 +554,9 @@ describe('InlineMarkingEditor under the commit table', () => {
     it('ranks prefix and word-start matches and keeps mid-word matches behind "more"', async () => {
         const { input } = await open();
         await type(input, 'T');
-        // TK starts with T; nothing else does, so nothing waits behind more.
-        expect(rowLabels()).toEqual(['TK']);
-        expect(activeRow(input)?.textContent).toContain('TK');
+        // TX starts with T; nothing else does, so nothing waits behind more.
+        expect(rowLabels()).toEqual(['TX']);
+        expect(activeRow(input)?.textContent).toContain('TX');
         await type(input, 'L');
         // "L" starts no spelling of any concept here and appears only inside
         // words: mid-word matches are not offered as completions.
@@ -571,12 +571,12 @@ describe('InlineMarkingEditor under the commit table', () => {
         const enter = press(input, 'Enter');
         await wait(40);
         expect(enter.defaultPrevented).toBe(true);
-        expect(input.value).toBe('S//TK');
+        expect(input.value).toBe('S//TX');
         expect(onChange).not.toHaveBeenCalled();
 
         press(input, 'Enter');
         await wait(80);
-        expect(onChange).toHaveBeenCalledWith('S//TK', expect.any(Array));
+        expect(onChange).toHaveBeenCalledWith('S//TX', expect.any(Array));
     });
 
     it('Enter mid-IME-composition does not accept or commit', async () => {
@@ -593,7 +593,7 @@ describe('InlineMarkingEditor under the commit table', () => {
     it('Enter with nothing active commits and asks the host to close the editor', async () => {
         const onExit = vi.fn();
         const { input } = await open('S', ['S'], { onExit });
-        await type(input, 'S//NF');
+        await type(input, 'S//NP');
         const enter = press(input, 'Enter');
         await wait(80);
         expect(enter.defaultPrevented).toBe(true);
@@ -602,14 +602,14 @@ describe('InlineMarkingEditor under the commit table', () => {
 
     it('shows selected concepts as checked rows and removes one when pressed', async () => {
         const onChange = vi.fn();
-        const { editor, input } = await open('S//NF', ['S', 'NF'], {
+        const { editor, input } = await open('S//NP', ['S', 'NP'], {
             onChange,
         });
         const checked = rows().filter(
             (r) => r.getAttribute('aria-selected') === 'true',
         );
         expect(checked).toHaveLength(2);
-        rowFor('NF')!.click();
+        rowFor('NP')!.click();
         await wait(40);
         expect(input.value.trim()).toBe('S');
         press(input, 'Enter');
@@ -620,13 +620,13 @@ describe('InlineMarkingEditor under the commit table', () => {
     });
 
     it('removing a selected header also removes its owned assertions so they cannot infer the header back', async () => {
-        const { editor, input } = await open('S//REL//USA/GBR', [
+        const { editor, input } = await open('S//USE//RED/SKY', [
             'S',
-            'REL',
-            'USA',
-            'GBR',
+            'USE',
+            'RED',
+            'SKY',
         ]);
-        rowFor('REL')!.click();
+        rowFor('USE')!.click();
         await wait(40);
         press(input, 'Enter');
         await wait(80);
@@ -636,14 +636,14 @@ describe('InlineMarkingEditor under the commit table', () => {
     });
 
     it('does not resurrect deleted concepts when a different concept is accepted after a partial delete', async () => {
-        const { editor, input } = await open('S//NF/SI/TK', [
+        const { editor, input } = await open('S//NP/SX/TX', [
             'S',
-            'NF',
-            'SI',
-            'TK',
+            'NP',
+            'SX',
+            'TX',
         ]);
         await type(input, 'S//');
-        rowFor('REL')!.click();
+        rowFor('USE')!.click();
         await wait(40);
         press(input, 'Enter');
         await wait(80);
@@ -653,16 +653,16 @@ describe('InlineMarkingEditor under the commit table', () => {
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['REL', 'S']);
-        expect(editor.getRendered()).toBe('S//REL');
+        ).toEqual(['S', 'USE']);
+        expect(editor.getRendered()).toBe('S//USE');
     });
 
     it('stores nothing for trailing text it cannot read, and keeps the text on screen', async () => {
         const onChange = vi.fn();
-        const { editor, input } = await open('S//SI//NF', ['S', 'SI', 'NF'], {
+        const { editor, input } = await open('S//SX//NP', ['S', 'SX', 'NP'], {
             onChange,
         });
-        await type(input, 'S//SI//NOT-A-CONCEPT');
+        await type(input, 'S//SX//NOT-A-CONCEPT');
         await expect(editor.commit()).resolves.toBe('invalid');
         expect(onChange).not.toHaveBeenCalled();
         expect(
@@ -670,27 +670,27 @@ describe('InlineMarkingEditor under the commit table', () => {
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['NF', 'S', 'SI']);
-        expect(input.value).toBe('S//SI//NOT-A-CONCEPT');
+        ).toEqual(['NP', 'S', 'SX']);
+        expect(input.value).toBe('S//SX//NOT-A-CONCEPT');
         expect(editor.isInvalid()).toBe(true);
     });
 
     it('a trailing separator with nothing after it commits the canonical marking', async () => {
-        const { editor, input } = await open('S//SI//NF', ['S', 'SI', 'NF']);
-        await type(input, 'S//SI//');
+        const { editor, input } = await open('S//SX//NP', ['S', 'SX', 'NP']);
+        await type(input, 'S//SX//');
         await expect(editor.commit()).resolves.toBe('stored');
         expect(editor.getAssertions().map((a) => a.conceptId)).toEqual([
             'S',
-            'SI',
+            'SX',
         ]);
-        expect(input.value).toBe('S//SI');
+        expect(input.value).toBe('S//SX');
     });
 
     it('a complete token under the caret commits with the rest, the same result leaving the editor commits', async () => {
-        const { editor, input } = await open('S//NF/TK', ['S', 'NF', 'TK']);
+        const { editor, input } = await open('S//NP/TX', ['S', 'NP', 'TX']);
         // Retype the whole marking as three tolerant tokens; the last one is
         // a complete concept, so nothing is armed and Enter commits.
-        await type(input, 'u//si/tk');
+        await type(input, 'u//sx/tx');
         expect(activeRow(input)).toBeNull();
         press(input, 'Enter');
         await wait(80);
@@ -699,8 +699,8 @@ describe('InlineMarkingEditor under the commit table', () => {
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['SI', 'TK', 'U']);
-        expect(input.value).toBe('U//SI/TK');
+        ).toEqual(['SX', 'TX', 'U']);
+        expect(input.value).toBe('U//SX/TX');
     });
 
     it('retyping the whole marking offers what the old marking held back', async () => {
@@ -712,7 +712,7 @@ describe('InlineMarkingEditor under the commit table', () => {
     it('arms the best match afresh on every keystroke instead of holding the last one by position', async () => {
         const { input } = await open('S', ['S']);
         await type(input, 'u//t');
-        expect(activeRow(input)?.textContent).toContain('TK');
+        expect(activeRow(input)?.textContent).toContain('TX');
         // A separator ends the token: the list browses again, and an active
         // row carried over by position would make Enter accept whatever row
         // now sits there.
@@ -721,25 +721,25 @@ describe('InlineMarkingEditor under the commit table', () => {
     });
 
     it('carries a render-suppressed certain concept through keystrokes and an accept that follows a partial delete', async () => {
-        const { editor, input } = await open('S//SI', ['S', 'SI', 'MAIN']);
-        expect(editor.getRendered()).toBe('S//SI');
+        const { editor, input } = await open('S//SX', ['S', 'SX', 'MAIN']);
+        expect(editor.getRendered()).toBe('S//SX');
         await type(input, 'S//');
-        rowFor('NF')!.click();
+        rowFor('NP')!.click();
         await demoRuntimeSettled();
         await wait(40);
         press(input, 'Enter');
         await demoRuntimeSettled();
         await wait(80);
 
-        // SI is gone; MAIN survives (carried forward, still invisible to the
-        // format); NF is the new addition.
+        // SX is gone; MAIN survives (carried forward, still invisible to the
+        // format); NP is the new addition.
         expect(
             editor
                 .getAssertions()
                 .map((a) => a.conceptId)
                 .sort(),
-        ).toEqual(['MAIN', 'NF', 'S']);
-        expect(editor.getRendered()).toBe('S//NF');
+        ).toEqual(['MAIN', 'NP', 'S']);
+        expect(editor.getRendered()).toBe('S//NP');
     });
 
     it('leaves modified boundary arrows and text selections to the native editor', async () => {
@@ -783,7 +783,7 @@ describe('InlineMarkingEditor under the commit table', () => {
     it('blur commits and reports the outcome to the host', async () => {
         const onBlurCommit = vi.fn();
         const { input } = await open('S', ['S'], { onBlurCommit });
-        await type(input, 'S//NF');
+        await type(input, 'S//NP');
         await leave(input);
         expect(onBlurCommit).toHaveBeenCalledWith('stored');
     });
@@ -823,11 +823,11 @@ describe('InlineMarkingEditor under the commit table', () => {
     it('Escape closes the list first, reverts the draft second, and asks the host to cancel third', async () => {
         const onCancel = vi.fn();
         const { input } = await open('S', ['S'], { onCancel });
-        await type(input, 'S//NF');
+        await type(input, 'S//NP');
         press(input, 'Escape');
         await wait();
         expect(openSurface()).toBeNull();
-        expect(input.value).toBe('S//NF');
+        expect(input.value).toBe('S//NP');
         press(input, 'Escape');
         await wait();
         expect(input.value).toBe('S');

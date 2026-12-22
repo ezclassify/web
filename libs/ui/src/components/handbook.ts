@@ -17,6 +17,7 @@
  * inside collapsed categories are revealed.
  */
 
+import { markedLabel } from '../concept-marking';
 import type {
     CategoryView,
     ConceptDescription,
@@ -698,7 +699,11 @@ export class Handbook extends ReadOnlyComponentBase {
         el.setAttribute('data-depth', String(depth));
         el.tabIndex = 0;
         el.setAttribute('role', 'article');
-        el.setAttribute('aria-label', concept.name);
+        const entryMark = concept.marking?.trim();
+        el.setAttribute(
+            'aria-label',
+            entryMark ? `Entry ${entryMark}. ${concept.name}` : concept.name,
+        );
         el.setAttribute('aria-level', String(depth + 1));
 
         // Category color bar
@@ -707,7 +712,13 @@ export class Handbook extends ReadOnlyComponentBase {
         el.style.setProperty('--ez-entry-category-color', color);
         el.style.setProperty('--ez-entry-depth', String(depth));
 
-        // Name
+        // The name may already carry a different inline part marking.
+        if (entryMark) {
+            const mark = document.createElement('div');
+            mark.className = 'ez-handbook__overview-marking';
+            mark.textContent = `Entry ${entryMark}`;
+            el.appendChild(mark);
+        }
         const nameEl = document.createElement('div');
         nameEl.className = 'ez-handbook__entry-name';
         nameEl.textContent = concept.name;
@@ -715,9 +726,26 @@ export class Handbook extends ReadOnlyComponentBase {
 
         // Aliases (show views + aliases that differ from name)
         const altLabels = new Set<string>();
-        for (const [key, val] of Object.entries(concept.views)) {
-            if (key !== 'default' && val && val !== concept.name)
-                altLabels.add(val);
+        // A view may have a different marking from the aliases in the entry.
+        if (concept.viewsMarking?.trim() || concept.marking?.trim()) {
+            const labels = new Set(
+                Object.values(concept.views).filter(Boolean),
+            );
+            if (labels.size) {
+                const views = document.createElement('div');
+                views.className = 'ez-handbook__entry-aliases';
+                views.textContent = markedLabel(
+                    concept,
+                    `Views: ${[...labels].join(', ')}`,
+                    'viewsMarking',
+                );
+                el.appendChild(views);
+            }
+        } else {
+            for (const [key, val] of Object.entries(concept.views)) {
+                if (key !== 'default' && val && val !== concept.name)
+                    altLabels.add(val);
+            }
         }
         for (const alias of concept.aliases) {
             if (alias !== concept.name && alias !== concept.views['default'])
@@ -726,7 +754,10 @@ export class Handbook extends ReadOnlyComponentBase {
         if (altLabels.size > 0) {
             const aliases = document.createElement('div');
             aliases.className = 'ez-handbook__entry-aliases';
-            aliases.textContent = `Also: ${[...altLabels].join(', ')}`;
+            aliases.textContent = markedLabel(
+                concept,
+                `Also: ${[...altLabels].join(', ')}`,
+            );
             el.appendChild(aliases);
         }
 

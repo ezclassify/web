@@ -81,7 +81,7 @@ describe('getPublicFormatLayout', () => {
                     categoryOrder: ['dissem', 'countries'],
                     headers: [
                         {
-                            concept: 'REL',
+                            concept: 'USE',
                             headerCategory: 'dissem',
                             category: 'countries',
                             position: 'prefix',
@@ -90,9 +90,9 @@ describe('getPublicFormatLayout', () => {
                 }),
             ]),
         );
-        expect(resolved.headerCategoryByConcept.get('REL')).toBe('countries');
+        expect(resolved.headerCategoryByConcept.get('USE')).toBe('countries');
         expect(resolved.headerByCategory.get('countries')).toEqual({
-            conceptId: 'REL',
+            conceptId: 'USE',
             categoryId: 'dissem',
         });
     });
@@ -261,12 +261,12 @@ describe('eachForCategory', () => {
             meta([
                 layout({
                     categoryOrder: ['controls'],
-                    categoryEach: { controls: { prefix: 'SP-' } },
+                    categoryEach: { controls: { prefix: 'ID-' } },
                 }),
             ]),
         );
         expect(eachForCategory(resolved, 'controls')).toEqual({
-            prefix: 'SP-',
+            prefix: 'ID-',
         });
     });
 

@@ -525,6 +525,30 @@ describe('Handbook', () => {
     });
 
     describe('concept entries', () => {
+        it('distinguishes a marked entry from its view spellings and aliases', async () => {
+            const p = createProfile();
+            Object.assign((p as any).concepts[0], {
+                marking: '(Internal)',
+                viewsMarking: '(Public)',
+                name: '(Public) Alpha',
+            });
+            await handbook.init(container, toCtx(createEngine(p)), {
+                expandAll: true,
+            });
+            const entry = container.querySelector('.ez-handbook__entry')!;
+            expect(entry.getAttribute('aria-label')).toBe(
+                'Entry (Internal). (Public) Alpha',
+            );
+            expect(entry.firstElementChild?.textContent).toBe(
+                'Entry (Internal)',
+            );
+            expect(
+                entry.querySelector('.ez-handbook__entry-name')?.textContent,
+            ).toBe('(Public) Alpha');
+            expect(entry.textContent).toContain('(Public) Views: ALPHA, A');
+            expect(entry.textContent).toContain('(Internal) Also: al');
+        });
+
         it('shows concept name, definition, guidance, and rules when expanded', async () => {
             await handbook.init(container, toCtx(createEngine()), {
                 expandAll: true,

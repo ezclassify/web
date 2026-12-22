@@ -30,7 +30,7 @@ async function createEngine(): Promise<RemoteContextSchemeEngineAdapter> {
                             concepts: [
                                 {
                                     id: 'U',
-                                    name: 'Unclassified',
+                                    name: 'Unrestricted',
                                     views: { default: 'U' },
                                     categories: ['level'],
                                     parents: [],

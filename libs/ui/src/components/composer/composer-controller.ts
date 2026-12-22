@@ -48,9 +48,11 @@ import type {
     Fix,
     AssertionReference,
     ConceptSuggestion,
+    ConceptView,
     ValidationError,
     Warning,
 } from '@ezclassify/types';
+import { markedLabel, markedSpelling } from '../../concept-marking';
 import { SuggestionCatalog } from './suggestion-catalog';
 import { COMPACT_CHOICE_THRESHOLD } from '../choice-list';
 import { requirementHint } from '../choice-options';
@@ -191,7 +193,7 @@ export interface ComposerPort {
      * Every concept the field offers, in engine order. Asked once with no
      * `live` assertions, and again for each new draft with them: a scheme can
      * offer a category only once something in the draft calls for it (the
-     * countries a REL TO list takes, say).
+     * teams on a sharing list, say).
      */
     suggestions(live?: readonly Assertion[]): Promise<ConceptSuggestion[]>;
     /**
@@ -245,6 +247,8 @@ export interface ComposerPort {
      * would also need when the engine does not spell it.
      */
     conceptName?(conceptId: string): string;
+    /** Reference markings for the concept's name and view values. */
+    conceptMarks?(conceptId: string): ConceptView | undefined;
     /**
      * A row for an assertion the catalog does not offer (a concept the engine
      * filled in from a category the surface does not suggest), so every fact in
@@ -1305,7 +1309,9 @@ export class ComposerController {
         const gated = !!(gatedRow ?? suggestion.gated);
         const hint = checked
             ? undefined
-            : requirementHint(gatedRow ?? suggestion);
+            : requirementHint(gatedRow ?? suggestion, (id) =>
+                  this.port.conceptMarks?.(id),
+              );
         return {
             kind: 'concept',
             id: `c-${idPart(suggestion.categoryId)}-${idPart(suggestion.conceptId)}`,
@@ -1588,7 +1594,8 @@ export class ComposerController {
         const labelsByKey = new Map<string, string>();
         for (const suggestion of this.catalog) {
             const key = keyOf(suggestion);
-            if (!labelsByKey.has(key)) labelsByKey.set(key, suggestion.label);
+            if (!labelsByKey.has(key))
+                labelsByKey.set(key, this.displayLabel(suggestion));
         }
         return {
             categories,
@@ -2015,7 +2022,9 @@ export class ComposerController {
                 this.announceText(
                     t('a11y.composer.corrected')
                         .replace('{from}', row.fragment.text)
-                        .replace('{to}', row.suggestion.label),
+                        .replace('{to}', () =>
+                            this.displayLabel(row.suggestion),
+                        ),
                 );
                 return false;
             }
@@ -2130,16 +2139,18 @@ export class ComposerController {
         if (!(await this.rewrite(next, baseline.unmatched, seq))) return;
         this.announceText(
             row.action === 'remove'
-                ? t('a11y.suggestionRemoved').replace('{label}', s.label)
+                ? t('a11y.suggestionRemoved').replace('{label}', () =>
+                      this.displayLabel(s),
+                  )
                 : row.action === 'replace'
                   ? t('a11y.composer.replaced')
-                        .replace('{label}', s.label)
+                        .replace('{label}', () => this.displayLabel(s))
                         .replace('{old}', row.replaces ?? '')
                   : t(
                         row.action === 'confirm'
                             ? 'a11y.composer.confirmed'
                             : 'a11y.suggestionAdded',
-                    ).replace('{label}', s.label),
+                    ).replace('{label}', () => this.displayLabel(s)),
         );
     }
 
@@ -2169,7 +2180,7 @@ export class ComposerController {
             return true;
         }
         // The draft states what the user stated, written as the format
-        // writes it: not what the engine infers from it (the USA a REL TO
+        // writes it: not what the engine infers from it (the default team a sharing
         // list starts with, say), which the reading shows under "Saves as"
         // and which re-reading would pin as stated, and not a repair of a
         // rule the set breaks, which the reading reports instead.
@@ -2378,10 +2389,17 @@ export class ComposerController {
                 this.catalog,
                 this.aliasesOf,
             );
-            if (close) return { fragment, suggestion: close.suggestion.label };
+            if (close)
+                return {
+                    fragment,
+                    suggestion: this.displayLabel(close.suggestion),
+                };
         }
         const close = closestSpelling(fragment, this.catalog, this.aliasesOf);
-        return { fragment, suggestion: close?.suggestion.label };
+        return {
+            fragment,
+            suggestion: close ? this.displayLabel(close.suggestion) : undefined,
+        };
     }
 
     /** Human text for a problem, shared by the note and the announcement. */
@@ -2396,6 +2414,14 @@ export class ComposerController {
             ),
         );
         return 'invalid';
+    }
+
+    /** Keep annotations on labels separate from draft insertion text. */
+    displayLabel(suggestion: ConceptSuggestion, alternative?: string): string {
+        const concept = this.port.conceptMarks?.(suggestion.conceptId);
+        return alternative !== undefined && alternative === suggestion.name
+            ? markedLabel(concept, alternative)
+            : markedSpelling(concept, alternative ?? suggestion.label);
     }
 
     problemText(problem: ComposerProblem): string {

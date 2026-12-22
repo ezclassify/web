@@ -1,19 +1,10 @@
 /**
- * The engine traffic of a report form, against the demo runtime's own engine.
- *
- * `whole-form-wire.spec.ts` pins the distinct calls of the same form over a
- * stand-in. This file puts it over the built-in CAPCO demo Context: a hidden
- * banner, a marking field for its classification scope, a decision flow over
- * that scope and the authority block bound to it, a banner of the block, a
- * banner of the marking, a computed banner of its portions, two facets of the
- * block and two marked text fields as its portions. A change asks only the
- * questions it raises, and a committed marking reaches the whole and the hosts
- * written in the store's own format without a render.
- *
- * The counts are of distinct calls: the REST client answers an identical call
- * from its cache, or shares it while it is in flight, so only a distinct call
- * reaches the runtime.
+ * Measure distinct calls for a two-scope report in the runtime. A hidden flow,
+ * banners, facets, fields and paragraphs share the same store. The client can
+ * share identical reads. A committed label should reach the whole and its
+ * sibling host without waiting for a separate render.
  */
+import { reportDraft } from '../../test-fixtures/report-flow-scheme';
 import type { EzClassifyClient } from '@ezclassify/rest-client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asContext } from '../../test-fixtures/as-context';
@@ -28,16 +19,16 @@ const FORM = `<form id="root" data-ezclassify-whole="doc">
     <input id="title" data-ezclassify-controller="marked-input">
     <textarea id="body" data-ezclassify-controller="marked-textarea"></textarea>
     <input type="hidden" id="doc" data-ezclassify-marking>
-    <input id="header" data-ezclassify-controller="marking" data-ezclassify-scope="classification" data-ezclassify-bound-to="doc">
+    <input id="header" data-ezclassify-controller="marking" data-ezclassify-scope="label" data-ezclassify-bound-to="doc">
     <div hidden>
         <input id="guided" data-ezclassify-controller="decisionflow" data-ezclassify-decisionflow-combine
-            data-ezclassify-scope="classification" data-ezclassify-bound-to="doc">
+            data-ezclassify-scope="label" data-ezclassify-bound-to="doc">
         <textarea id="block" data-ezclassify-controller="decisionflow" data-ezclassify-decisionflow-combine
-            data-ezclassify-scope="authority" data-ezclassify-format="authority/block"
-            data-ezclassify-required-when="classified" data-ezclassify-bound-to="doc"></textarea>
+            data-ezclassify-scope="origin" data-ezclassify-format="origin/block"
+            data-ezclassify-required-when="prioritized" data-ezclassify-bound-to="doc"></textarea>
     </div>
     <div id="printed" data-ezclassify-controller="banner" data-ezclassify-source="doc"
-        data-ezclassify-scope="authority" data-ezclassify-format="authority/block"></div>
+        data-ezclassify-scope="origin" data-ezclassify-format="origin/block"></div>
     <div id="declared" data-ezclassify-controller="banner" data-ezclassify-source="doc"></div>
     <div id="computed" data-ezclassify-controller="banner" data-ezclassify-aggregate="doc"></div>
 </form>`;
@@ -97,7 +88,7 @@ function recordCalls(client: EzClassifyClient): Call[] {
 
 async function mount(wrap?: (client: EzClassifyClient) => void) {
     Element.prototype.scrollIntoView = vi.fn();
-    const client = await connectDemoContext({ contextId: 'capco-demo' });
+    const client = await connectDemoContext(reportDraft());
     const calls = recordCalls(client);
     wrap?.(client);
     document.body.innerHTML = FORM;
@@ -110,8 +101,8 @@ async function mount(wrap?: (client: EzClassifyClient) => void) {
     ui = new EzClassifyUI(asContext(client), { root });
     await ready;
     await settle();
-    // Two facets of the authority block, as an app's facet controls hold them.
-    releaseFacets = ['authority_type', 'declass_type'].map((category) =>
+    // Two facets of the origin block, as an app's facet controls hold them.
+    releaseFacets = ['origin_type', 'release_type'].map((category) =>
         ui!.store.subscribeFacet('doc', category, () => {}),
     );
     await settle();
@@ -162,7 +153,7 @@ describe('the wire activity of a report form, from the demo runtime', () => {
         const { calls, ui, header, body } = await mount();
 
         let from = calls.length;
-        const editor = await enter(header, 'SECRET');
+        const editor = await enter(header, 'HIGH');
         editor.blur();
         editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
         await settle();
@@ -175,16 +166,14 @@ describe('the wire activity of a report form, from the demo runtime', () => {
             args: [
                 '',
                 expect.objectContaining({
-                    scope: 'authority',
+                    scope: 'origin',
                     document: { parts: [] },
                 }),
             ],
         });
 
         from = calls.length;
-        await publishFacetSelection(ui.store, 'doc', 'authority_type', [
-            'DERIVATIVE',
-        ]);
+        await publishFacetSelection(ui.store, 'doc', 'origin_type', ['COPIED']);
         await settle();
         // A facet change still updates both scopes, the document, its
         // condition and its rollup. The hidden flow needs no choices.
@@ -192,7 +181,7 @@ describe('the wire activity of a report form, from the demo runtime', () => {
 
         from = calls.length;
         body.focus();
-        body.value = '(S) some text';
+        body.value = '(H) some text';
         body.dispatchEvent(new Event('input', { bubbles: true }));
         await wait(600);
         await settle();
@@ -208,10 +197,10 @@ describe('the wire activity of a report form, from the demo runtime', () => {
                 () => new Promise(() => {}),
             );
         });
-        await enter(header, 'SECRET');
+        await enter(header, 'HIGH');
         await vi.waitFor(() => {
-            expect(doc.value).toBe('SECRET');
-            expect(guided.value).toBe('SECRET');
+            expect(doc.value).toBe('HIGH');
+            expect(guided.value).toBe('HIGH');
         });
     });
 });

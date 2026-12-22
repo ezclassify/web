@@ -52,7 +52,7 @@ async function createMarkedContext() {
                         concepts: [
                             {
                                 id: 'U',
-                                name: 'Unclassified',
+                                name: 'Unrestricted',
                                 views: { default: 'U' },
                                 categories: ['level'],
                                 parents: [],
@@ -62,7 +62,7 @@ async function createMarkedContext() {
                             },
                             {
                                 id: 'S',
-                                name: 'Secret',
+                                name: 'Sealed',
                                 views: { default: 'S' },
                                 categories: ['level'],
                                 parents: [],

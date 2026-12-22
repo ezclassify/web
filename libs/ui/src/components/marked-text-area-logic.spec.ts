@@ -71,7 +71,7 @@ describe('marked-text-area-logic', () => {
         const greedy = '\\((.+)\\)';
 
         it('wraps a bare rendered marking once with the template', () => {
-            expect(wrapPartMark('S//NF', template, patterns)).toBe('(S//NF) ');
+            expect(wrapPartMark('S//NP', template, patterns)).toBe('(S//NP) ');
         });
 
         it('leaves a rendered marking that already is one whole wrapped mark alone', () => {
@@ -83,15 +83,15 @@ describe('marked-text-area-logic', () => {
         });
 
         it('still wraps when the delimiters only appear inside the marking', () => {
-            expect(wrapPartMark('S//REL TO (X)', template, patterns)).toBe(
-                '(S//REL TO (X)) ',
+            expect(wrapPartMark('S//USE BY (X)', template, patterns)).toBe(
+                '(S//USE BY (X)) ',
             );
         });
 
         it('reads a greedy pattern as written', () => {
             expect(wrapPartMark('(gluten)', template, greedy)).toBe('(gluten)');
-            expect(wrapPartMark('S//REL TO (X)', template, greedy)).toBe(
-                '(S//REL TO (X)) ',
+            expect(wrapPartMark('S//USE BY (X)', template, greedy)).toBe(
+                '(S//USE BY (X)) ',
             );
         });
 
@@ -255,7 +255,7 @@ describe('marked-text-area-logic', () => {
             expect(matchLeadingMark('(U) see section (a) below', bounded)).toBe(
                 '(U)',
             );
-            expect(matchLeadingMark('(TS//SI) text', greedy)).toBe('(TS//SI)');
+            expect(matchLeadingMark('(HS//SX) text', greedy)).toBe('(HS//SX)');
         });
 
         it('applies a greedy pattern as written, as the scan does', () => {

@@ -164,8 +164,8 @@ describe.each(['tags', 'marking'] as const)(
                 const other = document.createElement(next ?? 'div');
                 other.tabIndex = 0;
                 root.appendChild(other);
-                await type(field, 'sec');
-                mousePick(rowFor('SECRET')!);
+                await type(field, 'sea');
+                mousePick(rowFor('SEALED')!);
                 await wait();
                 expect(field.stored()).toEqual([]);
                 // Focus leaves a while after the pick, on its own event.
@@ -189,8 +189,8 @@ describe.each(['tags', 'marking'] as const)(
 describe('leaving a field whose text reads as what it already stores', () => {
     it('MarkingField: a picked, already-stored value leaves the text as the stored rendering, without the separator the pick added', async () => {
         const field = await mountField('marking');
-        await type(field, 'sec');
-        mousePick(rowFor('SECRET')!);
+        await type(field, 'sea');
+        mousePick(rowFor('SEALED')!);
         await wait();
         await leave(field.input());
         expect(field.stored()).toEqual(['S']);
@@ -201,11 +201,11 @@ describe('leaving a field whose text reads as what it already stores', () => {
         field.input().focus();
         press(field.input(), 'ArrowDown');
         await wait();
-        await type(field, 'sec');
-        mousePick(rowFor('SECRET')!);
+        await type(field, 'sea');
+        mousePick(rowFor('SEALED')!);
         await wait();
         // A pick leaves exactly the marking.
-        expect(field.input().value).toBe('SECRET');
+        expect(field.input().value).toBe('SEALED');
         await leave(field.input());
         expect(field.stored()).toEqual(['S']);
         expect(field.host.value).toBe(stored);
@@ -222,9 +222,9 @@ describe('leaving a field whose text reads as what it already stores', () => {
 
 it('shows each unread word once beside the tags already chosen', async () => {
     const field = await mountField('tags');
-    await type(field, 'secret nof');
-    expect(resultValue()).toBe('secret nof');
-    await type(field, 'secret');
+    await type(field, 'sealed nop');
+    expect(resultValue()).toBe('sealed nop');
+    await type(field, 'sealed');
     await key(field, 'Enter');
     await expect.poll(field.stored).toEqual(['S']);
 
@@ -232,7 +232,7 @@ it('shows each unread word once beside the tags already chosen', async () => {
     press(field.input(), 'ArrowDown');
     await wait();
     await type(field, 'zz zz');
-    expect(resultValue()).toBe('SECRET zz zz');
+    expect(resultValue()).toBe('SEALED zz zz');
     expect(field.input().value).toBe('zz zz');
     expect(field.stored()).toEqual(['S']);
 });
@@ -240,64 +240,64 @@ it('shows each unread word once beside the tags already chosen', async () => {
 describe.each(KINDS)('the commit table in %s', (kind) => {
     it('Enter on the armed completion replaces the token and stores nothing; the next Enter stores the result', async () => {
         const field = await mountField(kind);
-        await type(field, 'secret nof');
-        expect(activeRow(field.input())?.textContent).toContain('NOFORN');
+        await type(field, 'sealed nop');
+        expect(activeRow(field.input())?.textContent).toContain('NOPOST');
         await key(field, 'Enter');
         // The pick joins the draft as the format writes it: in the text of a
         // whole-marking field, in the set a tag field adds to.
         if (kind === 'tags') {
-            expect(resultValue()).toBe('SECRET//NOFORN');
+            expect(resultValue()).toBe('SEALED//NOPOST');
         } else {
-            expect(field.input().value.trim()).toMatch(/SECRET\/\/NOFORN$/);
+            expect(field.input().value.trim()).toMatch(/SEALED\/\/NOPOST$/);
         }
         expect(field.stored()).toEqual([]);
         expect(activeRow(field.input())).toBeNull();
         await key(field, 'Enter');
-        await expect.poll(field.stored).toEqual(['NF', 'S']);
+        await expect.poll(field.stored).toEqual(['NP', 'S']);
     });
 
     it('reads a whole marking in any order and Enter stores it', async () => {
         const field = await mountField(kind);
-        await type(field, 'noforn secret');
+        await type(field, 'nopost sealed');
         await key(field, 'Enter');
-        await expect.poll(field.stored).toEqual(['NF', 'S']);
+        await expect.poll(field.stored).toEqual(['NP', 'S']);
     });
 
     it('Tab accepts the armed row, then the next Tab leaves and blur stores', async () => {
         const field = await mountField(kind);
-        await type(field, 'orc');
+        await type(field, 'orb');
         const first = await key(field, 'Tab');
         expect(first.defaultPrevented).toBe(true);
         expect(field.stored()).toEqual([]);
         const second = await key(field, 'Tab');
         expect(second.defaultPrevented).toBe(false);
         await leave(field.input());
-        expect(field.stored()).toEqual(['OC']);
+        expect(field.stored()).toEqual(['OB']);
     });
 
     it('a pressed row replaces the token exactly like Enter', async () => {
         const field = await mountField(kind);
-        await type(field, 'secret orc');
-        rowFor('ORCON')!.click();
+        await type(field, 'sealed orb');
+        rowFor('ORBIT')!.click();
         await wait();
         expect(field.stored()).toEqual([]);
         await key(field, 'Enter');
-        await expect.poll(field.stored).toEqual(['OC', 'S']);
+        await expect.poll(field.stored).toEqual(['OB', 'S']);
     });
 
     it('blur with text that does not read stores nothing and keeps the draft, marked invalid', async () => {
         const field = await mountField(kind);
-        await type(field, 'secret zzz');
+        await type(field, 'sealed zzz');
         const input = field.input();
         await leave(input);
         expect(field.stored()).toEqual([]);
-        expect(input.value).toBe('secret zzz');
+        expect(input.value).toBe('sealed zzz');
         expect(input.getAttribute('aria-invalid')).toBe('true');
     });
 
     it('a typed whole marking that breaks a rule reads the same as in a whole-marking field, and Enter says why in the list', async () => {
         const field = await mountField(kind);
-        await type(field, 'unclassified//secret');
+        await type(field, 'unrestricted//sealed');
         const rule = 'Level allows one value';
         const result = () =>
             openSurface()?.querySelector('.ez-composer__result')?.textContent ??
@@ -312,7 +312,7 @@ describe.each(KINDS)('the commit table in %s', (kind) => {
 
     it('Enter on a draft that does not read says why in the list, the last word included', async () => {
         const field = await mountField(kind);
-        await type(field, 'secret zzqq');
+        await type(field, 'sealed zzqq');
         await key(field, 'Enter');
         await wait(120);
         expect(field.stored()).toEqual([]);
@@ -323,11 +323,11 @@ describe.each(KINDS)('the commit table in %s', (kind) => {
 
     it('first Escape closes the list and keeps the draft; the second reverts it', async () => {
         const field = await mountField(kind);
-        await type(field, 'secret');
+        await type(field, 'sealed');
         const input = field.input();
         await key(field, 'Escape');
         expect(openSurface()).toBeNull();
-        expect(input.value).toBe('secret');
+        expect(input.value).toBe('sealed');
         await key(field, 'Escape');
         expect(field.input().value).toBe('');
         expect(field.stored()).toEqual([]);
@@ -357,14 +357,14 @@ async function markedFixes(): Promise<string[]> {
 }
 
 /**
- * The status mark's lines for `noforn/secret`: every change the engine made,
- * once each, so the author sees where NOFORN went as well as where it left.
+ * The status mark's lines for `nopost/sealed`: every change the engine made,
+ * once each, so the author sees where NOPOST went as well as where it left.
  */
-const NOFORN_SECRET_FIXES = [
+const NOPOST_SEALED_FIXES = [
     '3 changes made by marking rules',
-    'Moved `noforn/` out of this position (order).',
-    'Read `secret` as `SECRET` (case).',
-    'Moved `//NOFORN` into this position (order).',
+    'Moved `nopost/` out of this position (order).',
+    'Read `sealed` as `SEALED` (case).',
+    'Moved `//NOPOST` into this position (order).',
 ];
 
 describe.each(['tags', 'marking'] as const)(
@@ -382,7 +382,7 @@ describe.each(['tags', 'marking'] as const)(
                     events.push((event as CustomEvent).detail.unverified),
             );
             runtime.down = true;
-            await type(field, 'sec');
+            await type(field, 'sea');
             await wait(50);
             expect(field.host.hasAttribute('data-ezclassify-unverified')).toBe(
                 true,
@@ -402,7 +402,7 @@ describe.each(['tags', 'marking'] as const)(
                     ?.getAttribute('aria-busy'),
             ).toBe('false');
             runtime.down = false;
-            await type(field, 'secret zzz');
+            await type(field, 'sealed zzz');
             await wait(50);
             expect(field.host.hasAttribute('data-ezclassify-unverified')).toBe(
                 false,
@@ -425,7 +425,7 @@ describe('two real fields on one page', () => {
         );
         editorA.focus();
         runtime.down = true;
-        typeText(editorA, 'sec');
+        typeText(editorA, 'sea');
         await wait(100);
         expect(
             document
@@ -446,7 +446,7 @@ describe.each(['marked-input', 'marked-textarea'] as const)(
         it('is reported on its own host', async () => {
             const field = await mountField(kind);
             runtime.down = true;
-            await type(field, 'secret zzz');
+            await type(field, 'sealed zzz');
             await leave(field.input());
             await wait(400);
             expect(field.host.hasAttribute('data-ezclassify-unverified')).toBe(
@@ -461,22 +461,22 @@ describe.each(KINDS)('the fixes behind a typed marking in %s', (kind) => {
         const field = await mountField(kind);
         // The caveat ahead of the level, in lower case: the parser reads
         // through both, and the stored value is the canonical rendering.
-        await type(field, 'noforn/secret');
+        await type(field, 'nopost/sealed');
         await key(field, 'Enter');
         await wait(120);
-        expect(field.stored()).toEqual(['NF', 'S']);
+        expect(field.stored()).toEqual(['NP', 'S']);
 
         const mark = root.querySelector<HTMLElement>('.ez-status-mark')!;
         expect(mark.classList.contains('ez-status-mark--unseen')).toBe(true);
-        expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+        expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
     });
 
     it('a marking typed exactly as the format writes it leaves the mark quiet', async () => {
         const field = await mountField(kind);
-        await type(field, 'SECRET//NOFORN');
+        await type(field, 'SEALED//NOPOST');
         await key(field, 'Enter');
         await wait(120);
-        expect(field.stored()).toEqual(['NF', 'S']);
+        expect(field.stored()).toEqual(['NP', 'S']);
 
         const mark = root.querySelector<HTMLElement>('.ez-status-mark')!;
         expect(mark.classList.contains('ez-status-mark--quiet')).toBe(true);
@@ -528,7 +528,7 @@ describe('replacing a whole marking in MarkingField', () => {
     for (const how of ['typed', 'pasted'] as const) {
         it(`shows only the new marking's fixes when it is ${how} over the old one`, async () => {
             const field = await mountField('marking');
-            await type(field, 'SECRET/NOFORN');
+            await type(field, 'SEALED/NOPOST');
             await store(field);
             expect(await markedFixes()).toEqual([
                 '1 change made by a marking rule',
@@ -536,34 +536,34 @@ describe('replacing a whole marking in MarkingField', () => {
             ]);
 
             await selectAll(field);
-            replaceSelection(field, 'noforn/secret', how);
+            replaceSelection(field, 'nopost/sealed', how);
             await wait();
             await store(field);
 
-            expect(field.stored()).toEqual(['NF', 'S']);
-            expect(field.host.value).toBe('SECRET//NOFORN');
+            expect(field.stored()).toEqual(['NP', 'S']);
+            expect(field.host.value).toBe('SEALED//NOPOST');
             const mark = root.querySelector<HTMLElement>('.ez-status-mark')!;
             expect(mark.classList.contains('ez-status-mark--unseen')).toBe(
                 true,
             );
-            expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+            expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
         });
     }
 
     it('marks the new fixes unseen even when the same rule fixed the old value and was already shown', async () => {
         const field = await mountField('marking');
-        await type(field, 'Secret');
+        await type(field, 'Sealed');
         await store(field);
         const mark = root.querySelector<HTMLElement>('.ez-status-mark')!;
         // Hovering past the delay shows the fix, which marks it seen.
         expect(await markedFixes()).toEqual([
             '1 change made by a marking rule',
-            'Read `Secret` as `SECRET` (case).',
+            'Read `Sealed` as `SEALED` (case).',
         ]);
         expect(mark.classList.contains('ez-status-mark--seen')).toBe(true);
 
         await selectAll(field);
-        replaceSelection(field, 'unclassified', 'typed');
+        replaceSelection(field, 'unrestricted', 'typed');
         await wait();
         await store(field);
 
@@ -571,7 +571,7 @@ describe('replacing a whole marking in MarkingField', () => {
         expect(mark.classList.contains('ez-status-mark--unseen')).toBe(true);
         expect(await markedFixes()).toEqual([
             '1 change made by a marking rule',
-            'Read `unclassified` as `UNCLASSIFIED` (case).',
+            'Read `unrestricted` as `UNRESTRICTED` (case).',
         ]);
     });
 });
@@ -585,39 +585,39 @@ describe('which fixes a commit keeps', () => {
 
     it('TagInput: what is typed and added keeps the fixes behind the tags already there', async () => {
         const field = await mountField('tags');
-        await type(field, 'secret');
+        await type(field, 'sealed');
         await store(field);
-        await type(field, 'orcon/noforn');
+        await type(field, 'orbit/nopost');
         await store(field);
 
-        expect(field.stored()).toEqual(['NF', 'OC', 'S']);
+        expect(field.stored()).toEqual(['NP', 'OB', 'S']);
         expect(await markedFixes()).toEqual([
             '4 changes made by marking rules',
-            'Read `secret` as `SECRET` (case).',
-            'Moved `orcon/` out of this position (order).',
-            'Read `noforn` as `NOFORN` (case).',
-            'Moved `/ORCON` into this position (order).',
+            'Read `sealed` as `SEALED` (case).',
+            'Moved `orbit/` out of this position (order).',
+            'Read `nopost` as `NOPOST` (case).',
+            'Moved `/ORBIT` into this position (order).',
         ]);
     });
 
     it('TagInput: a pasted marking replaces the tags, and the fixes behind them go with them', async () => {
         const field = await mountField('tags');
-        await type(field, 'noforn/secret');
+        await type(field, 'nopost/sealed');
         await store(field);
-        expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+        expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
 
         // Paste into the empty filter: the marking stands for the whole value.
         const input = field.input();
         input.focus();
         const paste = new Event('paste', { bubbles: true, cancelable: true });
         Object.defineProperty(paste, 'clipboardData', {
-            value: { getData: () => 'UNCLASSIFIED/ORCON' },
+            value: { getData: () => 'UNRESTRICTED/ORBIT' },
         });
         input.dispatchEvent(paste);
         await wait();
         await store(field);
 
-        expect(field.stored()).toEqual(['OC', 'U']);
+        expect(field.stored()).toEqual(['OB', 'U']);
         expect(await markedFixes()).toEqual([
             '1 change made by a marking rule',
             'Read `/` as `//` (separator).',
@@ -626,12 +626,12 @@ describe('which fixes a commit keeps', () => {
 
     it('TagInput: a tag removed with its × takes the fixes behind the typed text with it', async () => {
         const field = await mountField('tags');
-        await type(field, 'noforn/secret');
+        await type(field, 'nopost/sealed');
         await store(field);
-        expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+        expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
 
         const chip = [...root.querySelectorAll<HTMLElement>('.proto-tag')].find(
-            (c) => c.textContent?.includes('NOFORN'),
+            (c) => c.textContent?.includes('NOPOST'),
         );
         chip!.querySelector<HTMLButtonElement>('.proto-tag-remove')!.click();
         await wait(120);
@@ -644,14 +644,14 @@ describe('which fixes a commit keeps', () => {
 
     it('MarkingField: a pick from the list rewrites the value, and the fixes behind the typed text go with it', async () => {
         const field = await mountField('marking');
-        await type(field, 'noforn/secret');
+        await type(field, 'nopost/sealed');
         await store(field);
-        expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+        expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
 
         field.input().focus();
         press(field.input(), 'ArrowDown');
         await wait();
-        rowFor('NOFORN')!.click();
+        rowFor('NOPOST')!.click();
         await wait(100);
         await store(field);
 
@@ -699,19 +699,19 @@ describe.each(['marked-input', 'marked-textarea'] as const)(
             expect(openSurface()).not.toBeNull();
         }
 
-        async function typedNofornSecret(): Promise<Field> {
+        async function typedNopostSealed(): Promise<Field> {
             const field = await mountField(kind);
-            await type(field, 'noforn/secret');
+            await type(field, 'nopost/sealed');
             await store(field);
-            expect(field.stored()).toEqual(['NF', 'S']);
-            expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+            expect(field.stored()).toEqual(['NP', 'S']);
+            expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
             return field;
         }
 
         it('a marking typed over the mark takes the fixes behind the old one with it', async () => {
-            const field = await typedNofornSecret();
+            const field = await typedNopostSealed();
 
-            await rewrite(field, '(UNCLASSIFIED) quarterly report');
+            await rewrite(field, '(UNRESTRICTED) quarterly report');
 
             expect(field.stored()).toEqual(['U']);
             const mark = root.querySelector<HTMLElement>('.ez-status-mark')!;
@@ -720,9 +720,9 @@ describe.each(['marked-input', 'marked-textarea'] as const)(
         });
 
         it('replacing a marking lists only fixes written to the field', async () => {
-            const field = await typedNofornSecret();
+            const field = await typedNopostSealed();
 
-            const source = '(unclassified) quarterly report';
+            const source = '(unrestricted) quarterly report';
             await rewrite(field, source);
 
             expect(field.stored()).toEqual(['U']);
@@ -733,15 +733,15 @@ describe.each(['marked-input', 'marked-textarea'] as const)(
             }
             expect(await markedFixes()).toEqual([
                 '1 change made by a marking rule',
-                'Read `unclassified` as `UNCLASSIFIED` (case).',
+                'Read `unrestricted` as `UNRESTRICTED` (case).',
             ]);
         });
 
         it('a later editing session that replaces the marking takes the old fixes with it', async () => {
-            const field = await typedNofornSecret();
+            const field = await typedNopostSealed();
 
             await reopen(field);
-            await type(field, 'UNCLASSIFIED');
+            await type(field, 'UNRESTRICTED');
             await store(field);
 
             expect(field.stored()).toEqual(['U']);
@@ -749,34 +749,34 @@ describe.each(['marked-input', 'marked-textarea'] as const)(
         });
 
         it('adding to the marking keeps the fixes behind what stays', async () => {
-            const field = await typedNofornSecret();
+            const field = await typedNopostSealed();
 
-            await rewrite(field, '(SECRET//NOFORN/ORCON) quarterly report');
+            await rewrite(field, '(SEALED//NOPOST/ORBIT) quarterly report');
 
-            expect(field.stored()).toEqual(['NF', 'OC', 'S']);
-            expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+            expect(field.stored()).toEqual(['NP', 'OB', 'S']);
+            expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
         });
 
         it('another marking added after it keeps the fixes behind it', async () => {
-            const field = await typedNofornSecret();
+            const field = await typedNopostSealed();
             const lead = field.host.value.trimEnd();
             const more =
                 kind === 'marked-textarea'
-                    ? `${lead} report\n(ORCON) second paragraph`
-                    : `${lead} report (ORCON) in prose`;
+                    ? `${lead} report\n(ORBIT) second paragraph`
+                    : `${lead} report (ORBIT) in prose`;
 
             await rewrite(field, more);
 
-            expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+            expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
         });
 
         it('reading the same marking again keeps its fixes', async () => {
-            const field = await typedNofornSecret();
+            const field = await typedNopostSealed();
 
             await rewrite(field, `${field.host.value.trimEnd()} and more`);
 
-            expect(field.stored()).toEqual(['NF', 'S']);
-            expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+            expect(field.stored()).toEqual(['NP', 'S']);
+            expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
         });
     },
 );
@@ -808,9 +808,9 @@ function edit(
 }
 
 it.each([
-    ['SECRT', 'SECRET'],
-    ['SECRT//NOFORN', 'SECRET//NOFORN'],
-    ['SECRETNOFORN', 'SECRET//NOFORN'],
+    ['SEALD', 'SEALED'],
+    ['SEALD//NOPOST', 'SEALED//NOPOST'],
+    ['SEALEDNOPOST', 'SEALED//NOPOST'],
 ])(
     'corrects the complete marking pasted into a field and lets the author undo %s',
     async (text, corrected) => {
@@ -832,7 +832,7 @@ it.each([
         await key(field, 'Enter');
         await vi.waitFor(() =>
             expect(field.stored()).toEqual(
-                text === 'SECRT' ? ['S'] : ['NF', 'S'],
+                text === 'SEALD' ? ['S'] : ['NP', 'S'],
             ),
         );
     },
@@ -841,12 +841,12 @@ it.each([
 it('corrects a whole paste followed by a plain input without beforeinput', async () => {
     const field = await mountField('marking');
     const input = field.input();
-    await type(field, 'SECRET');
+    await type(field, 'SEALED');
     input.select();
     input.dispatchEvent(new Event('paste', { bubbles: true }));
-    input.value = 'SECRT//NOFORN';
+    input.value = 'SEALD//NOPOST';
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    await vi.waitFor(() => expect(input.value).toBe('SECRET//NOFORN'));
+    await vi.waitFor(() => expect(input.value).toBe('SEALED//NOPOST'));
     expect(field.stored()).toEqual([]);
 });
 
@@ -862,7 +862,7 @@ it.each(['partial', 'expired', 'typing', 'cancelled'])(
         if (mode === 'cancelled') paste.preventDefault();
         input.dispatchEvent(paste);
         if (mode === 'expired') await wait();
-        input.value = 'SECRT';
+        input.value = 'SEALD';
         input.dispatchEvent(
             new InputEvent('input', {
                 bubbles: true,
@@ -870,14 +870,14 @@ it.each(['partial', 'expired', 'typing', 'cancelled'])(
             }),
         );
         await wait();
-        expect(input.value).toBe('SECRT');
+        expect(input.value).toBe('SEALD');
         expect(field.stored()).toEqual([]);
     },
 );
 
 it('undoes a paste correction even when it matches the committed marking', async () => {
     const field = await mountField('marking');
-    await type(field, 'SECRET');
+    await type(field, 'SEALED');
     await key(field, 'Enter');
     expect(field.stored()).toEqual(['S']);
     const input = field.input();
@@ -886,13 +886,13 @@ it('undoes a paste correction even when it matches the committed marking', async
     const events: string[] = [];
     field.host.addEventListener('input', () => events.push(field.host.value));
     input.select();
-    edit(input, 'SECRT', 'insertFromPaste', 'SECRT');
-    await vi.waitFor(() => expect(input.value).toBe('SECRET'));
-    expect(events).toEqual(['SECRT', 'SECRET']);
+    edit(input, 'SEALD', 'insertFromPaste', 'SEALD');
+    await vi.waitFor(() => expect(input.value).toBe('SEALED'));
+    expect(events).toEqual(['SEALD', 'SEALED']);
     expect(press(input, 'z', { metaKey: true }).defaultPrevented).toBe(true);
-    await vi.waitFor(() => expect(input.value).toBe('SECRT'));
-    expect(field.host.value).toBe('SECRT');
-    expect(events).toEqual(['SECRT', 'SECRET', 'SECRT']);
+    await vi.waitFor(() => expect(input.value).toBe('SEALD'));
+    expect(field.host.value).toBe('SEALD');
+    expect(events).toEqual(['SEALD', 'SEALED', 'SEALD']);
     expect(field.stored()).toEqual(['S']);
 });
 
@@ -915,14 +915,14 @@ it('withdraws a bound aggregate when the same facts leave unread text', async ()
         expect(parent().aggregate).toBe(true);
         expect(parent().valid).toBe(true);
         expect(parent().stale).toBeUndefined();
-        expect(output.value).toBe('SECRET');
+        expect(output.value).toBe('SEALED');
     };
     await vi.waitFor(() => expect(forms?.components.has(host)).toBe(true));
     await wait();
-    change('(SECRET) Example.');
+    change('(SEALED) Example.');
     await vi.waitFor(complete);
     for (const remove of [false, true]) {
-        change('(SECRET//NOFORNORCON) Example.');
+        change('(SEALED//NOPOSTORBIT) Example.');
         await vi.waitFor(() => {
             expect(host.checkValidity()).toBe(false);
             expect(ids(parent().assertions)).toEqual(['S']);
@@ -942,14 +942,14 @@ it('withdraws a bound aggregate when the same facts leave unread text', async ()
                 ).toBeUndefined(),
             );
         } else {
-            change('(SECRET) Example.');
+            change('(SEALED) Example.');
             await vi.waitFor(complete);
         }
     }
 });
 
 it('keeps a partially read marking unresolved until its proposed repair is accepted', async () => {
-    const source = '(SECRET//NOFORNORCON) Example.';
+    const source = '(SEALED//NOPOSTORBIT) Example.';
     root.innerHTML = `<textarea id="f" data-ezclassify-controller="marked-textarea">${source}</textarea>`;
     forms = new EzClassifyUI(asContext((await createContext()) as never), {
         root,
@@ -970,22 +970,22 @@ it('keeps a partially read marking unresolved until its proposed repair is accep
     const fix = openFieldTools(root)?.querySelector<HTMLButtonElement>(
         '.ez-validation-errors__fix',
     );
-    expect(fix?.textContent).toContain('NOFORN/ORCON');
+    expect(fix?.textContent).toContain('NOPOST/ORBIT');
     fix!.click();
     await vi.waitFor(() => {
-        expect(host.value).toBe('(SECRET//NOFORN/ORCON) Example.');
+        expect(host.value).toBe('(SEALED//NOPOST/ORBIT) Example.');
         expect(host.checkValidity()).toBe(true);
         expect(forms!.store.get(entry).valid).toBe(true);
         expect(forms!.store.getWholeRollup('f').stale).toBeUndefined();
         expect(ids(forms!.store.get(entry).assertions)).toEqual([
-            'NF',
-            'OC',
+            'NP',
+            'OB',
             'S',
         ]);
         expect(field.getSegments()[0].valid).toBe(true);
         expect(ids(field.getSegments()[0].assertions)).toEqual([
-            'NF',
-            'OC',
+            'NP',
+            'OB',
             'S',
         ]);
     });
@@ -993,12 +993,12 @@ it('keeps a partially read marking unresolved until its proposed repair is accep
 
 it('does not correct midway through typing or a paste within a word', async () => {
     const field = await mountField('marking');
-    await type(field, 'SECRT');
-    expect(field.input().value).toBe('SECRT');
+    await type(field, 'SEALD');
+    expect(field.input().value).toBe('SEALD');
     await type(field, 'SE');
-    edit(field.input(), 'SECRT', 'insertFromPaste', 'CRT');
+    edit(field.input(), 'SEALD', 'insertFromPaste', 'CRT');
     await wait();
-    expect(field.input().value).toBe('SECRT');
+    expect(field.input().value).toBe('SEALD');
     expect(field.stored()).toEqual([]);
 });
 
@@ -1032,13 +1032,13 @@ describe.each(['marking', 'marked-input', 'marked-textarea'] as const)(
             input.setSelectionRange(input.value.length, input.value.length);
         }
 
-        /** A field holding `SECRET//NOFORN` with the fixes that made it. */
+        /** A field holding `SEALED//NOPOST` with the fixes that made it. */
         async function corrected(): Promise<{ field: Field; stored: string }> {
             const field = await mountField(kind);
-            await type(field, 'noforn/secret');
+            await type(field, 'nopost/sealed');
             await store(field);
-            expect(field.stored()).toEqual(['NF', 'S']);
-            expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+            expect(field.stored()).toEqual(['NP', 'S']);
+            expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
             await reopen(field);
             return { field, stored: field.input().value };
         }
@@ -1132,7 +1132,7 @@ describe.each(['marking', 'marked-input', 'marked-textarea'] as const)(
                 await store(field);
 
                 expect(heard).toEqual([]);
-                expect(field.stored()).toEqual(['NF', 'S']);
+                expect(field.stored()).toEqual(['NP', 'S']);
                 expect(await markedFixes()).toEqual([]);
             });
         }
@@ -1211,8 +1211,8 @@ describe.each(['marking', 'marked-input', 'marked-textarea'] as const)(
                 await store(field);
 
                 expect(heard).toEqual([]);
-                expect(field.stored()).toEqual(['NF', 'S']);
-                expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+                expect(field.stored()).toEqual(['NP', 'S']);
+                expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
             });
         }
 
@@ -1227,7 +1227,7 @@ describe.each(['marking', 'marked-input', 'marked-textarea'] as const)(
             await wait();
             await store(field);
 
-            expect(field.stored()).toEqual(['NF', 'S']);
+            expect(field.stored()).toEqual(['NP', 'S']);
             expect(await markedFixes()).toEqual([]);
         });
 
@@ -1242,8 +1242,8 @@ describe.each(['marking', 'marked-input', 'marked-textarea'] as const)(
                 press(input, 'Escape');
                 await leave(input);
 
-                expect(field.stored()).toEqual(['NF', 'S']);
-                expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+                expect(field.stored()).toEqual(['NP', 'S']);
+                expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
             });
         }
 
@@ -1263,11 +1263,11 @@ describe.each(['marking', 'marked-input', 'marked-textarea'] as const)(
         if (kind !== 'marking') {
             it('keeps its fixes when a concept is added to it in the editor', async () => {
                 const { field } = await corrected();
-                await type(field, 'SECRET//NOFORN/ORCON');
+                await type(field, 'SEALED//NOPOST/ORBIT');
                 await store(field);
 
-                expect(field.stored()).toEqual(['NF', 'OC', 'S']);
-                expect(await markedFixes()).toEqual(NOFORN_SECRET_FIXES);
+                expect(field.stored()).toEqual(['NP', 'OB', 'S']);
+                expect(await markedFixes()).toEqual(NOPOST_SEALED_FIXES);
             });
         }
     },
@@ -1276,7 +1276,7 @@ describe.each(['marking', 'marked-input', 'marked-textarea'] as const)(
 describe('MarkingField: a value set from outside under an edit that changed nothing', () => {
     it('stays when the field is left', async () => {
         const field = await mountField('marking');
-        await type(field, 'secret');
+        await type(field, 'sealed');
         await key(field, 'Enter');
         await wait(150);
         expect(field.stored()).toEqual(['S']);
@@ -1288,9 +1288,9 @@ describe('MarkingField: a value set from outside under an edit that changed noth
         const component = forms!.components.get(field.host) as unknown as {
             setValue(value: string): Promise<void>;
         };
-        await component.setValue('UNCLASSIFIED');
+        await component.setValue('UNRESTRICTED');
         await wait(150);
-        expect(field.input().value).toBe('UNCLASSIFIED');
+        expect(field.input().value).toBe('UNRESTRICTED');
 
         await leave(field.input());
 
@@ -1353,7 +1353,7 @@ function unhandled(): { reasons: unknown[]; stop(): void } {
 describe.each(KINDS)('a commit whose store fails in %s', (kind) => {
     it('stores nothing, keeps the draft open with the reason, and says so on every try', async () => {
         const field = await mountField(kind);
-        await type(field, 'secret');
+        await type(field, 'sealed');
         await wait(100);
         runtime.down = true;
         const rejections = unhandled();
@@ -1369,9 +1369,9 @@ describe.each(KINDS)('a commit whose store fails in %s', (kind) => {
         expect(field.stored()).toEqual([]);
         expect(openSurface()).not.toBeNull();
         expect(field.input().value).toBe(
-            kind === 'tags' ? 'secret' : field.input().value,
+            kind === 'tags' ? 'sealed' : field.input().value,
         );
-        expect(field.input().value.toLowerCase()).toContain('secret');
+        expect(field.input().value.toLowerCase()).toContain('sealed');
         expect(shownNote()?.textContent).toBe(ACTION_FAILED);
         expect(
             field.input().getAttribute('aria-describedby')?.split(' '),
@@ -1393,13 +1393,13 @@ describe.each(['tags', 'marking', 'marked-input'] as const)(
             const field = await mountField(kind);
             await type(
                 field,
-                kind === 'tags' ? 'sec' : `${field.input().value}sec`,
+                kind === 'tags' ? 'sea' : `${field.input().value}sea`,
             );
             await wait(100);
             const listed = rowLabels();
             const draft = field.input().value;
             runtime.down = true;
-            rowFor('SECRET')!.click();
+            rowFor('SEALED')!.click();
             await wait(150);
 
             expect(shownNote()?.textContent).toBe(ACTION_FAILED);
@@ -1425,16 +1425,16 @@ describe.each(['tags', 'marking', 'marked-input'] as const)(
             const field = await mountField(kind);
             await type(
                 field,
-                kind === 'tags' ? 'sec' : `${field.input().value}sec`,
+                kind === 'tags' ? 'sea' : `${field.input().value}sea`,
             );
             await wait(100);
             runtime.down = true;
-            rowFor('SECRET')!.click();
+            rowFor('SEALED')!.click();
             // The pick's runtime call is out and will fail; before it does,
             // the user types on.
             for (let i = 0; i < 20; i++) await Promise.resolve();
             runtime.down = false;
-            typeText(field.input(), 'nofo');
+            typeText(field.input(), 'nopo');
             await wait(150);
 
             expect(shownNote()?.textContent ?? '').not.toContain(ACTION_FAILED);
@@ -1444,14 +1444,14 @@ describe.each(['tags', 'marking', 'marked-input'] as const)(
 
 describe('TagInput: a tag removed from a value it could not read in full', () => {
     it('says the removal did not happen when the value cannot be read again', async () => {
-        root.innerHTML = `<label for="f">Marking</label><input id="f" data-ezclassify-controller="tags" value="SECRET//NOFORN zzz">`;
+        root.innerHTML = `<label for="f">Marking</label><input id="f" data-ezclassify-controller="tags" value="SEALED//NOPOST zzz">`;
         forms = new EzClassifyUI(asContext((await createContext()) as never), {
             root,
         });
         await wait(200);
         const chip = () =>
             [...root.querySelectorAll<HTMLElement>('.proto-tag')].find((c) =>
-                c.textContent?.includes('NOFORN'),
+                c.textContent?.includes('NOPOST'),
             );
         expect(chip()).toBeDefined();
         runtime.down = true;

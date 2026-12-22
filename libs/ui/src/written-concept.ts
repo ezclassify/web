@@ -20,6 +20,7 @@
  * output writes a scope, and how each concept is spelled there.
  */
 
+import { markedLabel } from './concept-marking';
 import type {
     AssertionReference,
     SchemeMetaView,
@@ -207,16 +208,19 @@ export function inWrittenOrder(
  *
  * @param writing - The field and its scheme
  * @param ref - The concept and the category it is held in
+ * @param purpose - Only display labels include the authored part marking.
  * @returns The text to name the concept by; never empty
  */
 export function writtenConcept(
     writing: ConceptWriting,
     ref: Pick<AssertionReference, 'categoryId' | 'conceptId'>,
+    purpose: 'display' | 'search' = 'display',
 ): string {
     const { scheme, meta, field } = writing;
     const concept = conceptById(scheme.concepts, ref.conceptId);
     if (!concept) return ref.conceptId;
-    const named = concept.name || concept.id;
+    const marks = purpose === 'display' ? concept : undefined;
+    const named = markedLabel(marks, concept.name || concept.id);
     if (concept.textInput) return named;
     const category = categoryById(scheme.categories, ref.categoryId);
     const scope = category ? fieldScopeOf(category, field, meta) : undefined;
@@ -232,7 +236,7 @@ export function writtenConcept(
         const spelled =
             (view !== undefined ? concept.views?.[view] : undefined) ||
             concept.views?.['default'];
-        if (spelled) return spelled;
+        if (spelled) return markedLabel(marks, spelled, 'viewsMarking');
     }
     return named;
 }

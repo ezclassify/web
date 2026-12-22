@@ -9,7 +9,7 @@ import { mockScanOutcome } from '../engine-result-mock';
 /**
  * MarkedTextArea auto-repair rendering.
  *
- * Deleting part of a marking such as "OC/NF" from "TS//SI-G//OC/NF" can trigger
+ * Deleting part of a marking such as "OB/NP" from "HS//SX-G//OB/NP" can trigger
  * an engine repair. The repaired marking must retain its highlight,
  * parentheses, and applied-fix indicator. applyRepairs() awaits the re-scan so
  * the display uses segment positions from the repaired text.
@@ -54,9 +54,9 @@ function createMockEngine(overrides: Record<string, any> = {}): any {
             position: 2,
         },
         {
-            id: 'TS',
-            name: 'TS',
-            views: { default: 'TS' },
+            id: 'HS',
+            name: 'HS',
+            views: { default: 'HS' },
             categories: ['level'],
             parents: [],
             aliases: [],
@@ -321,7 +321,7 @@ describe('MarkedTextArea repair rendering', () => {
         const engine = createMockEngine({
             process: (input: string) => ({
                 assertions: [],
-                rendered: input === 'TSX' ? 'TS//OC/NF' : input,
+                rendered: input === 'TSX' ? 'HS//OB/NP' : input,
                 valid: true,
                 inputWasValid: true,
                 errors: [],
@@ -341,7 +341,7 @@ describe('MarkedTextArea repair rendering', () => {
                         inner: 'TSX',
                         validation: {
                             assertions: [],
-                            rendered: 'TS//OC/NF',
+                            rendered: 'HS//OB/NP',
                             valid: true,
                             errors: [],
                             appliedFixes: [],
@@ -370,7 +370,7 @@ describe('MarkedTextArea repair rendering', () => {
         const engine = createMockEngine({
             process: (input: string) => {
                 const inner = input.replace(/[^A-Z/]/g, '');
-                const repaired = inner === 'TSX' ? 'TS' : inner;
+                const repaired = inner === 'TSX' ? 'HS' : inner;
                 return {
                     assertions: [
                         {
@@ -409,7 +409,7 @@ describe('MarkedTextArea repair rendering', () => {
                 while ((m = re.exec(text)) !== null) {
                     const marking = m[0];
                     const inner = m[1];
-                    const repaired = inner.trim() === 'TSX' ? 'TS' : inner;
+                    const repaired = inner.trim() === 'TSX' ? 'HS' : inner;
                     if (repaired !== inner) repairApplied = true;
                     results.push({
                         span: { start: m.index, end: m.index + marking.length },
@@ -479,19 +479,19 @@ describe('MarkedTextArea repair rendering', () => {
         async (valid) => {
             const fix = {
                 kind: 'rule',
-                ruleId: 'si-g-requires-orcon',
+                ruleId: 'sx-g-requires-orbit',
                 action: 'add',
-                adds: [{ conceptId: 'ORCON', categoryId: 'dissem' }],
-                message: 'Added ORCON',
+                adds: [{ conceptId: 'ORBIT', categoryId: 'dissem' }],
+                message: 'Added ORBIT',
             };
             const read = (inner: string) => ({
                 assertions: [],
-                rendered: inner === 'TS//SI-G' ? 'TS//SI-G//OC' : inner,
-                valid: inner !== 'TS//SI-G' || valid,
-                inputWasValid: inner !== 'TS//SI-G',
+                rendered: inner === 'HS//SX-G' ? 'HS//SX-G//OB' : inner,
+                valid: inner !== 'HS//SX-G' || valid,
+                inputWasValid: inner !== 'HS//SX-G',
                 errors: [],
                 warnings: [],
-                appliedFixes: inner === 'TS//SI-G' ? [fix] : [],
+                appliedFixes: inner === 'HS//SX-G' ? [fix] : [],
                 assessment: NO_LOSS,
                 recognition: { status: 'complete', unmatched: [] },
             });
@@ -514,12 +514,12 @@ describe('MarkedTextArea repair rendering', () => {
             });
             const textarea = document.createElement('textarea');
             textarea.value =
-                '(TS//SI-G) Reviewed the case.\n(U) Meeting notes.';
+                '(HS//SX-G) Reviewed the case.\n(U) Meeting notes.';
             container.appendChild(textarea);
             const mta = new MarkedTextArea();
             try {
                 await mta.init(container, toCtx(engine));
-                const expected = '(TS//SI-G)';
+                const expected = '(HS//SX-G)';
                 expect(textarea.value).toBe(
                     expected + ' Reviewed the case.\n(U) Meeting notes.',
                 );
@@ -538,11 +538,11 @@ describe('MarkedTextArea repair rendering', () => {
             description: 'Repair TSX',
             message: 'Removed the invalid suffix',
             before: 'TSX',
-            after: 'TS',
+            after: 'HS',
         };
         const assertions = [
             {
-                conceptId: 'TS',
+                conceptId: 'HS',
                 categoryId: 'level',
                 confidence: 'certain',
                 source: 'parse',
@@ -552,7 +552,7 @@ describe('MarkedTextArea repair rendering', () => {
         const engine = createMockEngine({
             process: (input: string, opts?: any) => ({
                 assertions: opts?.assertions ?? assertions,
-                rendered: input === 'TSX' || opts?.assertions ? 'TS' : input,
+                rendered: input === 'TSX' || opts?.assertions ? 'HS' : input,
                 valid: true,
                 inputWasValid: input !== 'TSX',
                 errors: [],
@@ -572,12 +572,12 @@ describe('MarkedTextArea repair rendering', () => {
                     {
                         span: { start: 0, end: repairNeeded ? 5 : 4 },
 
-                        marking: repairNeeded ? '(TSX)' : '(TS)',
-                        inner: repairNeeded ? 'TSX' : 'TS',
+                        marking: repairNeeded ? '(TSX)' : '(HS)',
+                        inner: repairNeeded ? 'TSX' : 'HS',
                         wrapped: true,
                         validation: {
                             assertions,
-                            rendered: 'TS',
+                            rendered: 'HS',
                             valid: true,
                             errors: [],
                             appliedFixes: repairNeeded ? [fix] : [],
@@ -640,11 +640,11 @@ describe('MarkedTextArea repair rendering', () => {
             proposedFixes: [
                 {
                     resolves: ['whole-review'],
-                    message: 'Replace S with TS.',
-                    rendered: 'TS',
+                    message: 'Replace S with HS.',
+                    rendered: 'HS',
                     keeps: [],
                     removes: [{ categoryId: 'level', conceptId: 'S' }],
-                    adds: [{ categoryId: 'level', conceptId: 'TS' }],
+                    adds: [{ categoryId: 'level', conceptId: 'HS' }],
                 },
             ],
             notices: [],
@@ -680,7 +680,7 @@ describe('MarkedTextArea repair rendering', () => {
             await field.init(container, toCtx(engine), {
                 resolveMarkingPlacement: () => ({
                     role: 'part',
-                    document: { whole: { marking: 'TS' } },
+                    document: { whole: { marking: 'HS' } },
                 }),
             });
             textarea.value = '(S) Edited prose.';
@@ -692,7 +692,7 @@ describe('MarkedTextArea repair rendering', () => {
             const fix = openFieldTools(
                 container,
             )!.querySelector<HTMLButtonElement>('.ez-validation-errors__fix')!;
-            expect(fix.textContent).toBe('Replace S with TS');
+            expect(fix.textContent).toBe('Replace S with HS');
 
             pending = true;
             field.refreshWhole();
@@ -713,11 +713,11 @@ describe('MarkedTextArea repair rendering', () => {
     it('never commits a proposed fix that requires an explicit author decision', async () => {
         const proposal = {
             resolves: ['explicit-fdr'],
-            rendered: 'S//RELIDO',
+            rendered: 'S//COPYOK',
             keeps: [{ conceptId: 'S', categoryId: 'level' }],
-            adds: [{ conceptId: 'RELIDO', categoryId: 'dissem' }],
+            adds: [{ conceptId: 'COPYOK', categoryId: 'dissem' }],
             removes: [],
-            message: 'Choose RELIDO explicitly',
+            message: 'Choose COPYOK explicitly',
         };
         const authoredAssertions = [
             {
@@ -803,7 +803,7 @@ describe('MarkedTextArea repair rendering', () => {
         await wait();
 
         expect(textarea.value).toBe('(S ) Some text.');
-        expect(textarea.value).not.toContain('RELIDO');
+        expect(textarea.value).not.toContain('COPYOK');
         expect(mta.getSegments()[0]?.valid).toBe(false);
     });
 

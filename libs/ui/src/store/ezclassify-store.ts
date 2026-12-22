@@ -368,7 +368,7 @@ export interface EzClassifyState {
      * Absent means the state is the result of a rollup that actually ran, or
      * that it is not a rollup at all. A remote engine makes the difference
      * load-bearing: a dropped connection would otherwise blank an aggregate
-     * banner, which reads as "unclassified" rather than "unknown". Holding the
+     * banner, which reads as "unrestricted" rather than "unknown". Holding the
      * last good value and saying so lets a consumer render an unresolved
      * treatment instead of a confident lie, and the flag clears itself on the
      * next rollup that succeeds.

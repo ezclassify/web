@@ -69,7 +69,7 @@ describe('ReactEzClassifyStore: React-specific surface', () => {
         const cb = vi.fn();
         const sub = store.subscribeFor('doc');
         const unsubscribe = sub(cb);
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         expect(cb).toHaveBeenCalled();
         unsubscribe();
     });
@@ -78,8 +78,8 @@ describe('ReactEzClassifyStore: React-specific surface', () => {
 describe('ReactEzClassifyStore: store extensions', () => {
     it('publishRendered with empty string commits EMPTY_STATE', async () => {
         const store = new ReactEzClassifyStore(passThrough());
-        await store.publishRendered('doc', 'tier:secret');
-        expect(store.get('doc').rendered).toBe('tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
+        expect(store.get('doc').rendered).toBe('tier:sealed');
         await store.publishRendered('doc', '');
         expect(store.get('doc')).toBe(EMPTY_EZCLASSIFY_STATE);
     });
@@ -152,26 +152,26 @@ describe('ReactEzClassifyStore: setPartOf edge cases', () => {
         const store = new ReactEzClassifyStore(passThrough());
         store.setPartOf('doc', 'group');
         store.setPartOf('doc', 'group'); // same → no-op
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
-        expect(store.getWholeRollup('group').rendered).toBe('tier:secret');
+        expect(store.getWholeRollup('group').rendered).toBe('tier:sealed');
     });
 
     it('setPartOf changing groups recomputes both old and new', async () => {
         const store = new ReactEzClassifyStore(passThrough());
         store.setPartOf('doc', 'group-a');
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         store.setPartOf('doc', 'group-b');
         await flush();
         expect(store.getWholeRollup('group-a').rendered).toBe('');
-        expect(store.getWholeRollup('group-b').rendered).toBe('tier:secret');
+        expect(store.getWholeRollup('group-b').rendered).toBe('tier:sealed');
     });
 
     it('setPartOf empty string removes an existing relationship', async () => {
         const store = new ReactEzClassifyStore(passThrough());
         store.setPartOf('doc', 'group');
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         store.setPartOf('doc', '');
         await flush();
@@ -187,7 +187,7 @@ describe('ReactEzClassifyStore: subscribeWholeRollup edge cases', () => {
         store.subscribeWholeRollup('group', (s) => received1.push(s.rendered));
         store.subscribeWholeRollup('group', (s) => received2.push(s.rendered));
         store.setPartOf('doc', 'group');
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         expect(received1.length).toBeGreaterThan(0);
         expect(received2.length).toBeGreaterThan(0);
@@ -209,10 +209,10 @@ describe('ReactEzClassifyStore: subscribeWholeRollup edge cases', () => {
             received2.push(s.rendered),
         );
         store.setPartOf('doc', 'group');
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         unsub2();
-        await store.publishRendered('doc', 'tier:top-secret');
+        await store.publishRendered('doc', 'tier:top-sealed');
         await flush();
         expect(received1.length).toBeGreaterThan(1);
         const countAfterUnsub = received2.length;
@@ -227,10 +227,10 @@ describe('ReactEzClassifyStore: subscribeWholeRollup edge cases', () => {
             received.push(s.rendered),
         );
         store.setPartOf('doc1', 'doc-group');
-        await store.publishRendered('doc1', 'tier:secret');
+        await store.publishRendered('doc1', 'tier:sealed');
         await flush();
         expect(received.length).toBeGreaterThan(0);
-        expect(received[received.length - 1]).toBe('tier:secret');
+        expect(received[received.length - 1]).toBe('tier:sealed');
     });
 });
 
@@ -274,13 +274,13 @@ describe('ReactEzClassifyStore: subscribeFacet and refreshFacets', () => {
         const unsub = store.subscribeFacet('doc', 'tier', (s) =>
             facetStates.push(s),
         );
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         expect(facetStates.length).toBeGreaterThan(0);
         expect(facetStates[facetStates.length - 1].allowableOptions).toBeNull();
         expect(
             facetStates[facetStates.length - 1].selectedAssertions.some(
-                (a: Assertion) => a.conceptId === 'secret',
+                (a: Assertion) => a.conceptId === 'sealed',
             ),
         ).toBe(true);
         unsub();
@@ -292,7 +292,7 @@ describe('ReactEzClassifyStore: subscribeFacet and refreshFacets', () => {
         const unsub = store.subscribeFacet('doc', 'tier', (s) =>
             facetStates.push(s),
         );
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         expect(facetStates.length).toBeGreaterThan(0);
         expect(
@@ -307,7 +307,7 @@ describe('ReactEzClassifyStore: subscribeFacet and refreshFacets', () => {
         const ctrlStates: FacetState[] = [];
         store.subscribeFacet('doc', 'tier', (s) => levelStates.push(s));
         store.subscribeFacet('doc', 'ctrl', (s) => ctrlStates.push(s));
-        await store.publishRendered('doc', 'tier:secret ctrl:alpha');
+        await store.publishRendered('doc', 'tier:sealed ctrl:alpha');
         await flush();
         expect(levelStates.length).toBeGreaterThan(0);
     });
@@ -320,11 +320,11 @@ describe('ReactEzClassifyStore: subscribeFacet and refreshFacets', () => {
             states1.push(s),
         );
         store.subscribeFacet('doc', 'tier', (s) => states2.push(s));
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         const countBefore = states1.length;
         unsub1();
-        await store.publishRendered('doc', 'tier:top-secret');
+        await store.publishRendered('doc', 'tier:top-sealed');
         await flush();
         expect(states2.length).toBeGreaterThan(countBefore);
         expect(states1.length).toBe(countBefore); // unsub1 stopped receiving
@@ -342,11 +342,11 @@ describe('ReactEzClassifyStore: subscribeFacet and refreshFacets', () => {
         const store = new ReactEzClassifyStore(passThrough());
         const facetStates: FacetState[] = [];
         store.subscribeFacet('doc', 'tier', (s) => facetStates.push(s));
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         const countAfterFirst = facetStates.length;
         // Second identical publish, facetStateEqual should suppress the notification
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         expect(facetStates.length).toBe(countAfterFirst);
     });
@@ -356,7 +356,7 @@ describe('ReactEzClassifyStore: subscribeFacet and refreshFacets', () => {
         const states: FacetState[] = [];
         store.subscribeFacet('doc', 'ctrl', (s) => states.push(s));
         // Publish with assertions in 'tier' category so 'ctrl' refresh sees non-empty context
-        await store.publishRendered('doc', 'tier:secret ctrl:alpha');
+        await store.publishRendered('doc', 'tier:sealed ctrl:alpha');
         await flush();
         expect(states.length).toBeGreaterThan(0);
     });
@@ -369,7 +369,7 @@ describe('ReactEzClassifyStore: aggregate and wholeRollup computation', () => {
         const unsub = store.subscribeAggregate((aggregate) =>
             received.push(aggregate.byBucket.get(SOLE_BUCKET)?.rendered ?? ''),
         );
-        await store.publishRendered('doc', 'tier:secret');
+        await store.publishRendered('doc', 'tier:sealed');
         await flush();
         expect(received.length).toBeGreaterThan(0);
         unsub();
@@ -388,11 +388,11 @@ describe('ReactEzClassifyStore: aggregate and wholeRollup computation', () => {
 
     it('recomputeAggregate with multiple markings', async () => {
         const store = new ReactEzClassifyStore(passThrough());
-        await store.publishRendered('doc1', 'tier:secret');
+        await store.publishRendered('doc1', 'tier:sealed');
         await store.publishRendered('doc2', 'ctrl:alpha');
         await flush();
         const page = store.getAggregate().byBucket.get(SOLE_BUCKET);
-        expect(page?.rendered).toContain('tier:secret');
+        expect(page?.rendered).toContain('tier:sealed');
         expect(page?.rendered).toContain('ctrl:alpha');
     });
 
@@ -400,10 +400,10 @@ describe('ReactEzClassifyStore: aggregate and wholeRollup computation', () => {
         const store = new ReactEzClassifyStore(passThrough());
         const received: string[] = [];
         store.subscribe('doc', (s) => received.push(s.rendered));
-        await store.publishRendered('doc', 'tier:secret', {
+        await store.publishRendered('doc', 'tier:sealed', {
             token: Symbol('src'),
         });
-        expect(received).toContain('tier:secret');
+        expect(received).toContain('tier:sealed');
     });
 });
 
@@ -418,7 +418,7 @@ describe('ReactEzClassifyStore: destroyed-store publish guard', () => {
     it('publishRendered on a destroyed store returns a rejected Promise, not a sync throw', async () => {
         const store = new ReactEzClassifyStore(passThrough());
         store.destroy();
-        const p = store.publishRendered('doc', 'tier:secret');
+        const p = store.publishRendered('doc', 'tier:sealed');
         expect(p).toBeInstanceOf(Promise);
         // .catch(() => {}), the same pattern EzClassifyUI uses, must swallow
         // the rejection without re-throwing or leaving it unhandled.

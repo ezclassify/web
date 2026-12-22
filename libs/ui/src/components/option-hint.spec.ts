@@ -21,7 +21,7 @@ describe('attachOptionHint', () => {
 
     function option(title?: string): HTMLButtonElement {
         const button = document.createElement('button');
-        button.textContent = 'SI';
+        button.textContent = 'SX';
         if (title) button.title = title;
         root.appendChild(button);
         return button;
@@ -29,31 +29,31 @@ describe('attachOptionHint', () => {
 
     it('describes the option with its hint, never names it, and adds nothing visible but a cue', () => {
         const button = option();
-        attachOptionHint({ target: button, hint: 'Also needs SECRET', root });
+        attachOptionHint({ target: button, hint: 'Also needs SEALED', root });
         const text = button.querySelector<HTMLElement>('[id]')!;
         expect(text.hidden).toBe(true);
-        expect(text.textContent).toBe('Also needs SECRET');
+        expect(text.textContent).toBe('Also needs SEALED');
         expect(button.getAttribute('aria-describedby')).toBe(text.id);
-        expect(optionHintOf(button)).toBe('Also needs SECRET');
+        expect(optionHintOf(button)).toBe('Also needs SEALED');
         expect(button.classList.contains(OPTION_HINT_CUE)).toBe(true);
-        expect(button.innerText ?? button.textContent).toContain('SI');
+        expect(button.innerText ?? button.textContent).toContain('SX');
     });
 
     it.each(['mouseenter', 'focus'])(
         'shows the hint and the option help in one tooltip on %s',
         (event) => {
-            const button = option('Special Intelligence');
+            const button = option('Studio X');
             attachOptionHint({
                 target: button,
-                hint: 'Also needs SECRET',
+                hint: 'Also needs SEALED',
                 root,
             });
             expect(button.hasAttribute('title')).toBe(false);
             button.dispatchEvent(new Event(event));
             vi.runAllTimers();
             expect(tooltip()?.hidden).toBe(false);
-            expect(tooltip()?.textContent).toContain('Also needs SECRET');
-            expect(tooltip()?.textContent).toContain('Special Intelligence');
+            expect(tooltip()?.textContent).toContain('Also needs SEALED');
+            expect(tooltip()?.textContent).toContain('Studio X');
         },
     );
 
@@ -66,7 +66,7 @@ describe('attachOptionHint', () => {
         root.appendChild(row);
         attachOptionHint({
             target: row,
-            hint: 'Also needs SECRET',
+            hint: 'Also needs SEALED',
             root,
             focusables: [box],
             cue: label,
@@ -76,20 +76,20 @@ describe('attachOptionHint', () => {
         expect(label.classList.contains(OPTION_HINT_CUE)).toBe(true);
         box.dispatchEvent(new Event('focus'));
         vi.runAllTimers();
-        expect(tooltip()?.textContent).toContain('Also needs SECRET');
+        expect(tooltip()?.textContent).toContain('Also needs SEALED');
     });
 
     it('keeps the description but shows no tooltip or cue when tooltips are off', () => {
-        const button = option('Special Intelligence');
+        const button = option('Studio X');
         attachOptionHint({
             target: button,
-            hint: 'Also needs SECRET',
+            hint: 'Also needs SEALED',
             root,
             visible: false,
         });
         expect(button.getAttribute('aria-describedby')).toBeTruthy();
         expect(button.classList.contains(OPTION_HINT_CUE)).toBe(false);
-        expect(button.title).toBe('Special Intelligence');
+        expect(button.title).toBe('Studio X');
         button.dispatchEvent(new Event('focus'));
         vi.runAllTimers();
         expect(tooltip()?.hidden ?? true).toBe(true);

@@ -1,3 +1,5 @@
+import { markedSpelling } from './concept-marking';
+import { conceptById } from './scheme-lookup';
 /**
  * `EzClassifyUI`: the runtime controller that scans the DOM, mounts views, and
  * binds them to the marking store.
@@ -2988,7 +2990,11 @@ export class EzClassifyUI {
                 ? select.options[0].text
                 : 'Choose one';
 
+        const host = this.markingHosts.get(markingId) ?? select;
+        const engine = schemeEngineOf(this.resolveContext(host), host);
         const unsubscribe = binding.subscribe((snapshot) => {
+            const concepts = engine.getScheme().concepts;
+            const lookup = (id: string) => conceptById(concepts, id);
             const selected = new Set(snapshot.selectedConceptIds);
             const fragment = document.createDocumentFragment();
 
@@ -2997,14 +3003,17 @@ export class EzClassifyUI {
             }
 
             for (const choice of snapshot.allowableOptions ?? []) {
-                const option = new Option(choice.label, choice.conceptId);
+                const option = new Option(
+                    markedSpelling(lookup(choice.conceptId), choice.label),
+                    choice.conceptId,
+                );
                 option.selected = selected.has(choice.conceptId);
                 option.disabled = choice.gated === true;
                 // What choosing it would also need, as its native title,
                 // which is also its accessible description.
                 const hint = selected.has(choice.conceptId)
                     ? undefined
-                    : requirementHint(choice);
+                    : requirementHint(choice, lookup);
                 if (hint) option.title = hint;
                 fragment.append(option);
             }
@@ -6086,11 +6095,9 @@ export class EzClassifyUI {
      * against populated state. That is the normal ordering for any
      * conditionally rendered control: the host publishes, the host's render
      * reacts to what it published, and the controls that state calls for are
-     * born after the commit they exist to display. The gov demo's authority
-     * block is the case that surfaced it, staged assertions left the
-     * Derivatively Classified By capture blank and the Multiple Sources card
-     * unselected while the store (and the scheme's own authority-block render)
-     * proved the state was there.
+     * born after the commit they exist to display. For example, a reviewer field and
+     * a source card can appear empty even when the store already holds
+     * both selections.
      *
      * A marking that was never committed is skipped: `EMPTY_EZCLASSIFY_STATE`
      * is the store's identity sentinel for "no publish has landed", so a virgin

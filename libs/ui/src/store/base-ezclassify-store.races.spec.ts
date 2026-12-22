@@ -62,10 +62,10 @@ describe('BaseEzClassifyStore publish ordering', () => {
         const store = new TestStore(harness.engine);
 
         const first = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         const second = store.publishAssertions('doc', [
-            assertion('classification', 'TOP_SECRET'),
+            assertion('classification', 'MAX_SEALED'),
         ]);
         await harness.flush();
 
@@ -77,7 +77,7 @@ describe('BaseEzClassifyStore publish ordering', () => {
         await harness.settleAll();
 
         expect(conceptIdsOf(store.get('doc'))).toEqual([
-            'classification:TOP_SECRET',
+            'classification:MAX_SEALED',
         ]);
     });
 
@@ -85,10 +85,10 @@ describe('BaseEzClassifyStore publish ordering', () => {
         const harness = createLatencyEngineHarness();
         const store = new TestStore(harness.engine);
 
-        const first = store.publishRendered('doc', 'classification:SECRET');
+        const first = store.publishRendered('doc', 'classification:SEALED');
         const second = store.publishRendered(
             'doc',
-            'classification:TOP_SECRET',
+            'classification:MAX_SEALED',
         );
         await harness.flush();
 
@@ -99,7 +99,7 @@ describe('BaseEzClassifyStore publish ordering', () => {
         await Promise.all([first, second]);
         await harness.settleAll();
 
-        expect(store.get('doc').rendered).toBe('classification:TOP_SECRET');
+        expect(store.get('doc').rendered).toBe('classification:MAX_SEALED');
     });
 
     it('aborts the superseded publish rather than leave it on the wire', async () => {
@@ -107,10 +107,10 @@ describe('BaseEzClassifyStore publish ordering', () => {
         const store = new TestStore(harness.engine);
 
         const first = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         const second = store.publishAssertions('doc', [
-            assertion('classification', 'TOP_SECRET'),
+            assertion('classification', 'MAX_SEALED'),
         ]);
         await harness.flush();
 
@@ -129,7 +129,7 @@ describe('BaseEzClassifyStore publish ordering', () => {
         const store = new TestStore(harness.engine);
 
         const publish = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -137,7 +137,7 @@ describe('BaseEzClassifyStore publish ordering', () => {
         await harness.settleAll();
 
         expect(conceptIdsOf(store.get('doc'))).toEqual([
-            'classification:SECRET',
+            'classification:SEALED',
         ]);
     });
 });
@@ -150,9 +150,9 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         // Both pickers read committed state and publish the whole marking,
         // which is the read-modify-write shape every facet control has.
         const first = publishFacetSelection(store, 'doc', 'classification', [
-            'SECRET',
+            'SEALED',
         ]);
-        const second = publishFacetSelection(store, 'doc', 'sci', ['HCS']);
+        const second = publishFacetSelection(store, 'doc', 'setGroup', ['LAB']);
         await harness.flush();
 
         for (const call of harness.pending('process')) call.resolve();
@@ -160,8 +160,8 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         await harness.settleAll();
 
         expect(conceptIdsOf(store.get('doc'))).toEqual([
-            'classification:SECRET',
-            'sci:HCS',
+            'classification:SEALED',
+            'setGroup:LAB',
         ]);
     });
 
@@ -170,9 +170,9 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         const store = new TestStore(harness.engine);
 
         const first = publishFacetSelection(store, 'doc', 'classification', [
-            'SECRET',
+            'SEALED',
         ]);
-        const second = publishFacetSelection(store, 'doc', 'sci', ['HCS']);
+        const second = publishFacetSelection(store, 'doc', 'setGroup', ['LAB']);
         await harness.flush();
 
         const [older, newer] = harness.pending('process');
@@ -183,8 +183,8 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         await harness.settleAll();
 
         expect(conceptIdsOf(store.get('doc'))).toEqual([
-            'classification:SECRET',
-            'sci:HCS',
+            'classification:SEALED',
+            'setGroup:LAB',
         ]);
     });
 
@@ -193,17 +193,17 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         const store = new TestStore(harness.engine);
 
         const initial = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
-            assertion('sci', 'HCS'),
+            assertion('classification', 'SEALED'),
+            assertion('setGroup', 'LAB'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
         await initial;
         await harness.settleAll();
 
-        const clear = publishFacetSelection(store, 'doc', 'sci', []);
+        const clear = publishFacetSelection(store, 'doc', 'setGroup', []);
         const other = publishFacetSelection(store, 'doc', 'classification', [
-            'TOP_SECRET',
+            'MAX_SEALED',
         ]);
         await harness.flush();
         for (const call of harness.pending('process')) call.resolve();
@@ -211,7 +211,7 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         await harness.settleAll();
 
         expect(conceptIdsOf(store.get('doc'))).toEqual([
-            'classification:TOP_SECRET',
+            'classification:MAX_SEALED',
         ]);
     });
 
@@ -220,7 +220,7 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         const store = new TestStore(harness.engine);
 
         const initial = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -229,13 +229,13 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
 
         // A clear-all published against committed state is a delta over the
         // categories the caller could see, not a global truth. It removes
-        // `classification`, which it read, and leaves `sci` alone because the
+        // `classification`, which it read, and leaves `setGroup` alone because the
         // in-flight publish added it after the clearing view last read state.
         // Pinned deliberately: a reader who expects clear-all to win outright
         // is reading the wrong model, not finding a bug.
         const adding = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
-            assertion('sci', 'HCS'),
+            assertion('classification', 'SEALED'),
+            assertion('setGroup', 'LAB'),
         ]);
         const clearing = store.publishAssertions('doc', []);
         await harness.flush();
@@ -243,7 +243,7 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         await Promise.all([adding, clearing]);
         await harness.settleAll();
 
-        expect(conceptIdsOf(store.get('doc'))).toEqual(['sci:HCS']);
+        expect(conceptIdsOf(store.get('doc'))).toEqual(['setGroup:LAB']);
     });
 
     it('lets a full-set publish with nothing in flight clear what it omits', async () => {
@@ -251,7 +251,7 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         const store = new TestStore(harness.engine);
 
         const first = publishFacetSelection(store, 'doc', 'classification', [
-            'SECRET',
+            'SEALED',
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -261,14 +261,14 @@ describe('BaseEzClassifyStore concurrent facet publishes', () => {
         // Nothing is in flight, so every category the caller read and left out
         // is a change, and the publish clears it.
         const replace = store.publishAssertions('doc', [
-            assertion('sci', 'HCS'),
+            assertion('setGroup', 'LAB'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
         await replace;
         await harness.settleAll();
 
-        expect(conceptIdsOf(store.get('doc'))).toEqual(['sci:HCS']);
+        expect(conceptIdsOf(store.get('doc'))).toEqual(['setGroup:LAB']);
     });
 });
 
@@ -277,10 +277,10 @@ describe('BaseEzClassifyStore facet refresh ordering', () => {
         const harness = createLatencyEngineHarness();
         const store = new TestStore(harness.engine);
         const seen: FacetState[] = [];
-        store.subscribeFacet('doc', 'sci', (state) => seen.push(state));
+        store.subscribeFacet('doc', 'setGroup', (state) => seen.push(state));
 
         const first = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -289,7 +289,7 @@ describe('BaseEzClassifyStore facet refresh ordering', () => {
         const staleFanOut = harness.pending('suggest');
 
         const second = store.publishAssertions('doc', [
-            assertion('classification', 'TOP_SECRET'),
+            assertion('classification', 'MAX_SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -303,11 +303,11 @@ describe('BaseEzClassifyStore facet refresh ordering', () => {
             .pending('suggest')
             .filter((call) => !staleFanOut.includes(call));
         for (const call of freshFanOut) {
-            call.resolve({ suggestions: [suggestion('sci', 'FRESH')] });
+            call.resolve({ suggestions: [suggestion('setGroup', 'FRESH')] });
         }
         await harness.flush();
         for (const call of staleFanOut) {
-            call.resolve({ suggestions: [suggestion('sci', 'STALE')] });
+            call.resolve({ suggestions: [suggestion('setGroup', 'STALE')] });
         }
         await harness.settleAll();
 
@@ -320,10 +320,10 @@ describe('BaseEzClassifyStore facet refresh ordering', () => {
     it('aborts the superseded fan-out', async () => {
         const harness = createLatencyEngineHarness();
         const store = new TestStore(harness.engine);
-        store.subscribeFacet('doc', 'sci', () => {});
+        store.subscribeFacet('doc', 'setGroup', () => {});
 
         const first = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -333,7 +333,7 @@ describe('BaseEzClassifyStore facet refresh ordering', () => {
         expect(staleFanOut.length).toBeGreaterThan(0);
 
         const second = store.publishAssertions('doc', [
-            assertion('classification', 'TOP_SECRET'),
+            assertion('classification', 'MAX_SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -355,11 +355,11 @@ describe('BaseEzClassifyStore batched facet suggest', () => {
         const store = new TestStore(harness.engine);
         const seen: FacetState[] = [];
         store.subscribeFacet('doc', 'classification', () => {});
-        store.subscribeFacet('doc', 'sci', (state) => seen.push(state));
+        store.subscribeFacet('doc', 'setGroup', (state) => seen.push(state));
         store.subscribeFacet('doc', 'authority', () => {});
 
         const publish = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -371,20 +371,20 @@ describe('BaseEzClassifyStore batched facet suggest', () => {
         // another. Three categories would have cost three calls fanned out.
         expect(batched.length).toBe(2);
         expect(harness.issued('suggest')).toBe(0);
-        expect(batched[0].args[1]).toEqual(['classification', 'sci']);
+        expect(batched[0].args[1]).toEqual(['classification', 'setGroup']);
         expect(batched[1].args[1]).toEqual(['authority']);
 
         batched[0].resolve({
             classification: {
                 suggestions: [suggestion('classification', 'X')],
             },
-            sci: { suggestions: [suggestion('sci', 'HCS')] },
+            setGroup: { suggestions: [suggestion('setGroup', 'LAB')] },
         });
         batched[1].resolve();
         await harness.settleAll();
 
         expect(seen[seen.length - 1].allowableOptions).toEqual([
-            suggestion('sci', 'HCS'),
+            suggestion('setGroup', 'LAB'),
         ]);
     });
 
@@ -396,10 +396,10 @@ describe('BaseEzClassifyStore batched facet suggest', () => {
         const store = new TestStore(harness.engine);
         const seen: FacetState[] = [];
         store.subscribeFacet('doc', 'classification', () => {});
-        store.subscribeFacet('doc', 'sci', (state) => seen.push(state));
+        store.subscribeFacet('doc', 'setGroup', (state) => seen.push(state));
 
         const publish = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -412,7 +412,7 @@ describe('BaseEzClassifyStore batched facet suggest', () => {
         // fallback, and the batch path has to agree with it.
         harness.pending('suggestForCategories')[0].resolve({
             classification: {
-                suggestions: [suggestion('classification', 'TOP_SECRET')],
+                suggestions: [suggestion('classification', 'MAX_SEALED')],
             },
         });
         await harness.settleAll();
@@ -425,10 +425,10 @@ describe('BaseEzClassifyStore batched facet suggest', () => {
         const harness = createLatencyEngineHarness();
         const store = new TestStore(harness.engine);
         store.subscribeFacet('doc', 'classification', () => {});
-        store.subscribeFacet('doc', 'sci', () => {});
+        store.subscribeFacet('doc', 'setGroup', () => {});
 
         const publish = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -448,7 +448,7 @@ describe('BaseEzClassifyStore aggregate ordering', () => {
         onLevelState(store, (state) => seen.push(state));
 
         const first = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -459,7 +459,7 @@ describe('BaseEzClassifyStore aggregate ordering', () => {
         expect(staleRollup.length).toBe(1);
 
         const second = store.publishAssertions('other', [
-            assertion('sci', 'HCS'),
+            assertion('setGroup', 'LAB'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -481,12 +481,12 @@ describe('BaseEzClassifyStore aggregate ordering', () => {
         await harness.settleAll();
 
         expect(conceptIdsOf(levelState(store))).toEqual([
-            'classification:SECRET',
-            'sci:HCS',
+            'classification:SEALED',
+            'setGroup:LAB',
         ]);
         expect(conceptIdsOf(seen[seen.length - 1])).toEqual([
-            'classification:SECRET',
-            'sci:HCS',
+            'classification:SEALED',
+            'setGroup:LAB',
         ]);
     });
 });
@@ -499,7 +499,7 @@ describe('BaseEzClassifyStore aggregate availability', () => {
         onLevelState(store, (state) => seen.push(state));
 
         const first = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -507,11 +507,11 @@ describe('BaseEzClassifyStore aggregate availability', () => {
         await harness.settleAll();
 
         const good = levelState(store);
-        expect(conceptIdsOf(good)).toEqual(['classification:SECRET']);
+        expect(conceptIdsOf(good)).toEqual(['classification:SEALED']);
         expect(good.stale).toBeUndefined();
 
         const second = store.publishAssertions('other', [
-            assertion('sci', 'HCS'),
+            assertion('setGroup', 'LAB'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -523,7 +523,7 @@ describe('BaseEzClassifyStore aggregate availability', () => {
 
         const held = levelState(store);
         expect(held.stale).toBe(true);
-        expect(conceptIdsOf(held)).toEqual(['classification:SECRET']);
+        expect(conceptIdsOf(held)).toEqual(['classification:SEALED']);
         expect(seen[seen.length - 1]).toBe(held);
     });
 
@@ -532,7 +532,7 @@ describe('BaseEzClassifyStore aggregate availability', () => {
         const store = new TestStore(harness.engine);
 
         const first = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -544,7 +544,7 @@ describe('BaseEzClassifyStore aggregate availability', () => {
         expect(levelState(store).stale).toBe(true);
 
         const second = store.publishAssertions('doc', [
-            assertion('classification', 'TOP_SECRET'),
+            assertion('classification', 'MAX_SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -553,7 +553,7 @@ describe('BaseEzClassifyStore aggregate availability', () => {
 
         expect(levelState(store).stale).toBeUndefined();
         expect(conceptIdsOf(levelState(store))).toEqual([
-            'classification:TOP_SECRET',
+            'classification:MAX_SEALED',
         ]);
     });
 
@@ -563,18 +563,18 @@ describe('BaseEzClassifyStore aggregate availability', () => {
         store.setPartOf('part', 'whole');
 
         const first = store.publishAssertions('part', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
         await first;
         await harness.settleAll();
         expect(conceptIdsOf(store.getWholeRollup('whole'))).toEqual([
-            'classification:SECRET',
+            'classification:SEALED',
         ]);
 
         const second = store.publishAssertions('part', [
-            assertion('classification', 'TOP_SECRET'),
+            assertion('classification', 'MAX_SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -586,7 +586,7 @@ describe('BaseEzClassifyStore aggregate availability', () => {
 
         const held = store.getWholeRollup('whole');
         expect(held.stale).toBe(true);
-        expect(conceptIdsOf(held)).toEqual(['classification:SECRET']);
+        expect(conceptIdsOf(held)).toEqual(['classification:SEALED']);
     });
 
     it('omits unsupported cancellation options from the rollup call', async () => {
@@ -594,7 +594,7 @@ describe('BaseEzClassifyStore aggregate availability', () => {
         const store = new TestStore(harness.engine);
 
         const publish = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].resolve();
@@ -619,10 +619,10 @@ describe('BaseEzClassifyStore publishes over an abort-honoring adapter', () => {
         const store = new TestStore(harness.engine);
 
         const superseded = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         const winner = store.publishAssertions('doc', [
-            assertion('classification', 'TOP_SECRET'),
+            assertion('classification', 'MAX_SEALED'),
         ]);
         await harness.flush();
 
@@ -633,7 +633,7 @@ describe('BaseEzClassifyStore publishes over an abort-honoring adapter', () => {
         await harness.settleAll();
 
         expect(conceptIdsOf(store.get('doc'))).toEqual([
-            'classification:TOP_SECRET',
+            'classification:MAX_SEALED',
         ]);
     });
 
@@ -641,7 +641,7 @@ describe('BaseEzClassifyStore publishes over an abort-honoring adapter', () => {
         const harness = createLatencyEngineHarness({ rejectOnAbort: true });
         const store = new TestStore(harness.engine);
 
-        const publish = store.publishRendered('doc', 'classification:SECRET');
+        const publish = store.publishRendered('doc', 'classification:SEALED');
         await harness.flush();
         store.destroy();
 
@@ -653,7 +653,7 @@ describe('BaseEzClassifyStore publishes over an abort-honoring adapter', () => {
         const store = new TestStore(harness.engine);
 
         const publish = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         harness.pending('process')[0].reject(new Error('scheme not loaded'));
@@ -674,7 +674,7 @@ describe('BaseEzClassifyStore publishes over an abort-honoring adapter', () => {
             // Each keystroke aborts the one before it.
             void store.publishRendered('doc', 'classification:S');
             void store.publishRendered('doc', 'classification:SE');
-            void store.publishRendered('doc', 'classification:SECRET');
+            void store.publishRendered('doc', 'classification:SEALED');
             await harness.flush();
             harness.pending('process')[0].resolve();
             await harness.settleAll();
@@ -684,7 +684,7 @@ describe('BaseEzClassifyStore publishes over an abort-honoring adapter', () => {
         }
 
         expect(unhandled).toEqual([]);
-        expect(store.get('doc').rendered).toBe('classification:SECRET');
+        expect(store.get('doc').rendered).toBe('classification:SEALED');
     });
 });
 
@@ -694,7 +694,7 @@ describe('BaseEzClassifyStore teardown under latency', () => {
         const store = new TestStore(harness.engine);
 
         const publish = store.publishAssertions('doc', [
-            assertion('classification', 'SECRET'),
+            assertion('classification', 'SEALED'),
         ]);
         await harness.flush();
         const inFlight = harness.pending('process')[0];

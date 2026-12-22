@@ -125,7 +125,9 @@ function engine() {
         parents: [],
         aliases: [],
         position: index,
-        ...(c.members ? { members: c.members } : {}),
+        ...(c.members
+            ? { members: c.members, membersMarking: '(Private)' }
+            : {}),
     }));
     const categories = [
         { id: 'level', label: 'Level', single: true },
@@ -578,13 +580,13 @@ describe('a DecisionFlow option the author did not choose', () => {
         expect(member.getAttribute('aria-label')).toBe('MEMBER (inferred)');
         expect(member.title.split('\n')).toEqual([
             'Groups: Member',
-            'Included by GROUP',
+            '(Private) Included by GROUP',
         ]);
         const description = document.getElementById(
             member.getAttribute('aria-describedby')!,
         );
         expect(description?.textContent).toContain(
-            'Groups: Member. Included by GROUP.',
+            'Groups: Member. (Private) Included by GROUP.',
         );
     });
 });
