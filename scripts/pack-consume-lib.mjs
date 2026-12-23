@@ -90,6 +90,8 @@ export function angularConsumerManifest(
     playwrightVersion,
 ) {
     const manifest = structuredClone(source);
+    // The copied Playwright suite uses import.meta outside the workspace.
+    manifest.type = 'module';
     for (const name of Object.keys(manifest.dependencies)) {
         if (name.startsWith('@angular/'))
             manifest.dependencies[name] = target.version;

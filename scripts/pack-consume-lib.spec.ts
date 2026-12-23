@@ -75,6 +75,8 @@ describe('Angular packed consumer manifest', () => {
             },
             '1.64.0',
         );
+        expect(result.type).toBe('module');
+        expect(source).not.toHaveProperty('type');
         expect(source.dependencies['@angular/core']).toBe('22.2.2');
         expect(result.dependencies['@angular/core']).toBe('20.3.34');
         expect(result.dependencies['@ezclassify/angular']).toBe(
