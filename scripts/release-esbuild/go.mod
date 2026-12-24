@@ -1,6 +1,6 @@
 module github.com/ezclassify/web/release-esbuild
 
-go 1.26.11
+go 1.26.12
 
 tool github.com/evanw/esbuild/cmd/esbuild
 
