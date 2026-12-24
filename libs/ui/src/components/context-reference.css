@@ -256,13 +256,19 @@
         );
     background: var(
         --ez-context-ref-handle-bg,
-        var(--ez-color-primary, var(--_ez-default-color-primary, #fdb827))
+        var(
+            --ez-context-ref-surface,
+            var(
+                --ez-color-background,
+                var(--_ez-default-color-background, #fff)
+            )
+        )
     );
     color: var(
         --ez-context-ref-handle-text,
         var(
-            --ez-color-primary-contrast,
-            var(--_ez-default-color-primary-contrast, #1c1c1c)
+            --ez-context-ref-text,
+            var(--ez-color-text, var(--_ez-default-color-text, inherit))
         )
     );
     font: inherit;
@@ -273,8 +279,7 @@
     box-shadow: var(--ez-context-ref-shadow, 0 4px 24px rgba(0, 0, 0, 0.18));
 }
 .ez-context-ref__handle:focus-visible {
-    outline: 2px solid
-        var(--ez-color-primary, var(--_ez-default-color-primary, #fdb827));
+    outline: 2px solid currentColor;
     outline-offset: 2px;
 }
 
