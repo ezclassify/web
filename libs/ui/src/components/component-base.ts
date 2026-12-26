@@ -45,7 +45,13 @@ import {
     assertDescribesConcepts,
     createConceptDescriber,
 } from './concept-description';
-import { removeAssertionCascade } from './assertion-removal';
+import { removeAttachedAssertions } from './assertion-removal';
+import {
+    attachedPhraseOf,
+    clearedWithCategory,
+    phraseLabel,
+    removalNoteText,
+} from '../attached-phrases';
 import {
     dismissStatusMarkPopover,
     explainedChanges,
@@ -1112,7 +1118,23 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         const facetCategory = this.options.resolveFacetSiblings
             ? this.options.categoryId
             : undefined;
-        const siblings = this.options.resolveFacetSiblings?.() ?? [];
+        let siblings = this.options.resolveFacetSiblings?.() ?? [];
+        // Emptying this category takes the rest of its attached phrase out of
+        // the marking, so the result is judged without it.
+        const committed =
+            facetCategory && this.options.resolveFacetJudgment?.();
+        if (committed) {
+            const { categories } = clearedWithCategory(
+                committed.assertions,
+                facetCategory,
+                userAssertions,
+                this.schemeMeta,
+            );
+            if (categories.length > 0)
+                siblings = siblings.filter(
+                    (a) => !categories.includes(a.categoryId),
+                );
+        }
 
         // Skip the API call when there's nothing to process
         if (
@@ -1250,14 +1272,69 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     protected removeAssertion(conceptId: string, categoryId: string): void {
         this.beginUserEdit();
         this.reprocessEdit(
-            removeAssertionCascade(
+            removeAttachedAssertions(
                 this.assertions,
                 conceptId,
                 categoryId,
                 this.scheme,
                 this.schemeMeta,
+                this.markingFacts(),
             ),
         );
+    }
+
+    /** What the marking holds: a facet's own category beside the others. */
+    protected markingFacts(): Assertion[] {
+        return [
+            ...(this.options.resolveFacetSiblings?.() ?? []),
+            ...this.assertions,
+        ];
+    }
+
+    /**
+     * The one word this field writes a held value in together with others, for
+     * saying what removing the value takes. Undefined for a value that stands
+     * alone.
+     */
+    protected attachedText(
+        conceptId: string,
+        categoryId: string,
+    ): string | undefined {
+        const phrase = attachedPhraseOf(
+            this.markingFacts(),
+            { conceptId, categoryId },
+            this.schemeMeta,
+        );
+        return phrase && phraseLabel(phrase, this.formatId);
+    }
+
+    /** What this field last drew its values as attached to. */
+    private drawnAttachment = '';
+
+    /**
+     * A facet's values can become attached, or stop being, through a commit to
+     * another category. Its own facts are the same then, so nothing else draws
+     * it again.
+     */
+    override refreshFacetRefusal(): void {
+        super.refreshFacetRefusal();
+        if (!this.options.facetOf || this._destroyed || !this.schemeMeta)
+            return;
+        const attachment = this.assertions
+            .map((a) => this.attachedText(a.conceptId, a.categoryId) ?? '')
+            .join('\n');
+        if (attachment === this.drawnAttachment) return;
+        this.drawnAttachment = attachment;
+        this.render();
+    }
+
+    /** The note a chosen option carries when unticking it removes more. */
+    protected removalNote(
+        conceptId: string,
+        categoryId: string,
+    ): string | undefined {
+        const text = this.attachedText(conceptId, categoryId);
+        return text && removalNoteText(text);
     }
 
     /**

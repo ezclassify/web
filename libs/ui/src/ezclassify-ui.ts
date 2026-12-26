@@ -1,5 +1,6 @@
 import { markedSpelling } from './concept-marking';
 import { conceptById } from './scheme-lookup';
+import { clearedWithCategory } from './attached-phrases';
 /**
  * `EzClassifyUI`: the runtime controller that scans the DOM, mounts views, and
  * binds them to the marking store.
@@ -5722,7 +5723,13 @@ export class EzClassifyUI {
                     if (sig === handle.lastSeenAssertionSig) return;
                     handle.lastSeenAssertionSig = sig;
                     const current = this.store.get(markingId);
-                    const others = current.assertions.filter(
+                    const rest = clearedWithCategory(
+                        current.assertions,
+                        cat,
+                        filtered,
+                        this.store.phraseSource?.(markingId),
+                    );
+                    const others = rest.assertions.filter(
                         (a) => a.categoryId !== cat,
                     );
                     this.publishOrForget(
@@ -5731,7 +5738,9 @@ export class EzClassifyUI {
                             markingId,
                             [...others, ...filtered],
                             token,
-                            category ? { categories: [category] } : undefined,
+                            category
+                                ? { categories: [category, ...rest.categories] }
+                                : undefined,
                         ),
                     );
                 } else {

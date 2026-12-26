@@ -237,11 +237,22 @@ export interface ComposerPort {
     aliases?(conceptId: string): readonly string[];
     /** Add a concept as the user's own choice (single-choice replaces). */
     add(assertions: readonly Assertion[], ref: AssertionReference): Assertion[];
-    /** Remove a concept and whatever the scheme says goes with it. */
+    /**
+     * Remove a concept and whatever goes with it: what the scheme says depends
+     * on it, and the values the marking writes in one word with it. `held` is
+     * what the marking holds, derived facts included, when `assertions` leaves
+     * some out.
+     */
     remove(
         assertions: readonly Assertion[],
         ref: AssertionReference,
+        held?: readonly Assertion[],
     ): Assertion[];
+    /**
+     * The values `held` writes in one word, each with that word as the field
+     * shows it. Optional; without it every value stands alone.
+     */
+    attached?(held: readonly Assertion[]): readonly AttachedText[];
     /**
      * A short name for a concept id, for change marks and for what an option
      * would also need when the engine does not spell it.
@@ -255,6 +266,12 @@ export interface ComposerPort {
      * the result shows as a checked row.
      */
     suggestionFor?(assertion: Assertion): ConceptSuggestion | undefined;
+}
+
+/** Values one word stands for, and the word. */
+export interface AttachedText {
+    readonly concepts: readonly AssertionReference[];
+    readonly text: string;
 }
 
 /** Whether the draft is the whole marking or an addition to a base set. */
@@ -283,6 +300,8 @@ export type ComposerRow =
           readonly action: ComposerRowAction;
           /** For a replace, the label of the concept it replaces. */
           readonly replaces?: string;
+          /** For a remove, the word that goes when the row is one value of it. */
+          readonly removes?: string;
           /** A conflict with the marking rules it out; not selectable. */
           readonly gated: boolean;
           readonly gatedReason?: string;
@@ -440,6 +459,8 @@ interface RowLookup {
     statedByCategory: Map<string, Assertion>;
     singleCategories: Set<string>;
     labelsByKey: Map<string, string>;
+    /** The word a held value is written in with others, by its key. */
+    attachedText: Map<string, string>;
 }
 
 const EMPTY_TOKEN: CaretToken = { start: 0, end: 0, query: '' };
@@ -1047,7 +1068,7 @@ export class ComposerController {
         }
         const stated = statedAssertions(reading.assertions);
         await this.rewrite(
-            this.port.remove(stated, ref),
+            this.port.remove(stated, ref, reading.assertions),
             reading.unmatched,
             seq,
         );
@@ -1321,6 +1342,8 @@ export class ComposerController {
             inferred,
             action,
             replaces,
+            removes:
+                action === 'remove' ? lookup.attachedText.get(key) : undefined,
             gated,
             gatedReason: gated ? t('composer.unavailable') : undefined,
             hint,
@@ -1585,6 +1608,11 @@ export class ComposerController {
                 statedByCategory.set(assertion.categoryId, assertion);
             }
         }
+        const attachedText = new Map<string, string>();
+        for (const { concepts, text } of this.port.attached?.(
+            this.liveAssertions(),
+        ) ?? [])
+            for (const ref of concepts) attachedText.set(keyOf(ref), text);
         const categories = this.port.categories();
         const singleCategories = new Set(
             categories
@@ -1603,6 +1631,7 @@ export class ComposerController {
             statedByCategory,
             singleCategories,
             labelsByKey,
+            attachedText,
         };
     }
 
@@ -2133,14 +2162,15 @@ export class ComposerController {
         const stated = statedAssertions(baseline.assertions);
         const next =
             row.action === 'remove'
-                ? this.port.remove(stated, ref)
+                ? this.port.remove(stated, ref, baseline.assertions)
                 : this.port.add(stated, ref);
         // Text the draft could not read stays, after the marking.
         if (!(await this.rewrite(next, baseline.unmatched, seq))) return;
         this.announceText(
             row.action === 'remove'
-                ? t('a11y.suggestionRemoved').replace('{label}', () =>
-                      this.displayLabel(s),
+                ? t('a11y.suggestionRemoved').replace(
+                      '{label}',
+                      () => row.removes ?? this.displayLabel(s),
                   )
                 : row.action === 'replace'
                   ? t('a11y.composer.replaced')

@@ -1,4 +1,5 @@
 import type { MarkingPlacement } from '../scheme-parts';
+import type { PhraseSource } from '../attached-phrases';
 /**
  * Shared base for the framework `EzClassifyStore` adapters.
  *
@@ -900,6 +901,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             }
         }
         if (refusal !== undefined) throw refusal;
+    }
+
+    /** @internal */
+    phraseSource(id: string): PhraseSource | undefined {
+        // A marking that holds nothing has nothing attached, and its Context
+        // may not have loaded.
+        return this.get(id).assertions.length > 0
+            ? this.bucketOf(id).engine.getSchemeMeta()
+            : undefined;
     }
 
     /** Throw unless the scheme of `id`'s bucket declares `output`. */

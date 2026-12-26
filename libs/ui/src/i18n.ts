@@ -353,6 +353,8 @@ export const defaultLocale = {
     'choice.requiresHint': 'Also needs {names}',
     'composer.matched': 'matched {text}',
     'composer.action.remove': 'removes it',
+    /** For a value the marking writes in one word with others: {text} is it. */
+    'composer.action.removeAttached': 'removes {text}',
     'composer.action.replace': 'replaces {label}',
     'composer.inferred': 'inferred',
     'composer.reordered': 'reordered',

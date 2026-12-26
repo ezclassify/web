@@ -27,6 +27,7 @@ import { setMarkingText } from '../marking-text';
  */
 
 import { t } from '../../i18n';
+import { removalNoteText } from '../../attached-phrases';
 import { isMacPlatform } from '../dom-helpers';
 import { copyOverlayTheme, portalViewportOverlay } from '../overlay-portal';
 import type { AdoptedStyles } from '../../styles/adopt';
@@ -1992,6 +1993,7 @@ export class ComposerView {
                             row.inferred,
                             row.action,
                             row.replaces ?? '',
+                            row.removes ?? '',
                             row.gated,
                             row.hint ?? '',
                             row.suggestion.label,
@@ -2438,7 +2440,9 @@ export class ComposerView {
     private actionText(row: Extract<ComposerRow, { kind: 'concept' }>): string {
         switch (row.action) {
             case 'remove':
-                return t('composer.action.remove');
+                return row.removes
+                    ? removalNoteText(row.removes)
+                    : t('composer.action.remove');
             case 'replace':
                 return t('composer.action.replace').replace(
                     '{label}',

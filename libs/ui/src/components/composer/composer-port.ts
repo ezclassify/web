@@ -29,7 +29,12 @@ import {
 } from './composer-reading';
 import { addUserAssertion } from '../assertion-addition';
 import { takenFromWhole } from '../../assertion-identity';
-import { removeAssertionCascade } from '../assertion-removal';
+import { removeAttachedAssertions } from '../assertion-removal';
+import {
+    attachedPhrases,
+    clearedWithCategory,
+    phraseLabel,
+} from '../../attached-phrases';
 import {
     getPublicFormatSeparators,
     getPublicFormatLayout,
@@ -153,9 +158,23 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
     const judged = async (
         reading: ComposerReading,
     ): Promise<ComposerReading> => {
-        const siblings = field.siblings?.() ?? [];
-        if (siblings.length === 0) return reading;
+        const beside = field.siblings?.() ?? [];
+        if (beside.length === 0) return reading;
         const own = statedAssertions(reading.assertions);
+        // A draft that empties this category would take the rest of its
+        // attached phrase with it, so judge the marking that leaves.
+        const category = field.ownCategory?.();
+        const taken = category
+            ? clearedWithCategory(
+                  [...beside, ...field.committed().assertions],
+                  category,
+                  own,
+                  field.meta(),
+              ).categories
+            : [];
+        const siblings = taken.length
+            ? beside.filter((a) => !taken.includes(a.categoryId))
+            : beside;
         const whole = await field.binding.process('', {
             chosen: [...statedAssertions(siblings), ...own],
         });
@@ -297,14 +316,23 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
         aliases: (conceptId) =>
             conceptById(field.scheme().concepts, conceptId)?.aliases ?? [],
         add,
-        remove: (assertions, ref) =>
-            removeAssertionCascade(
-                [...assertions],
+        remove: (assertions, ref, held = assertions) =>
+            removeAttachedAssertions(
+                assertions,
                 ref.conceptId,
                 ref.categoryId,
                 field.scheme(),
                 field.meta(),
+                [...(field.siblings?.() ?? []), ...held],
             ),
+        attached: (held) =>
+            attachedPhrases(
+                [...(field.siblings?.() ?? []), ...held],
+                field.meta(),
+            ).map((phrase) => ({
+                concepts: phrase.concepts,
+                text: phraseLabel(phrase, field.formatId()),
+            })),
         conceptMarks: (id) => conceptById(field.scheme().concepts, id),
         conceptName: (conceptId) => {
             const concept = conceptById(field.scheme().concepts, conceptId);

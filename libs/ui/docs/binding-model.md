@@ -1230,7 +1230,10 @@ control and bind its value through the framework store.
 
 For a control representing one category within a larger marking, use
 `publishFacetSelection`. It replaces only that category and preserves the rest
-of the marking:
+of the marking. The one exception is a value the marking writes in one word with
+values of other categories (a format's `phrases`): clearing it clears them too,
+because what stayed would be a different marking. Choosing another value keeps
+them.
 
 ```ts
 import { publishFacetSelection } from '@ezclassify/ui';

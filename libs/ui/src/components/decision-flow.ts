@@ -113,6 +113,7 @@ import {
     requirementHint,
 } from './choice-options';
 import { attachOptionHint } from './option-hint';
+import { removeAssertionCascade } from './assertion-removal';
 import { quietFocusUntilInput } from './tooltip-manager';
 import {
     buildFindingLink,
@@ -3030,8 +3031,7 @@ export class DecisionFlow extends ComponentBase {
             this.render();
             return Promise.resolve(true);
         }
-        for (const previous of replaced)
-            this.assertions = this.pickerPort.remove(this.assertions, previous);
+        for (const previous of replaced) this.withdrawReplaced(previous);
         return this.readChoice(before);
     }
 
@@ -3085,6 +3085,9 @@ export class DecisionFlow extends ComponentBase {
                     this._restoreFocusAfterRender = true;
                     this._lastFocusConceptId = concept.id;
                     this.pick(step, concept.id, () => {
+                        const removed = isChecked
+                            ? this.attachedText(concept.id, step.categoryId)
+                            : undefined;
                         const made = concept.textInput
                             ? this.chooseValueConcept(step, concept)
                             : this.toggleConcept(
@@ -3092,7 +3095,11 @@ export class DecisionFlow extends ComponentBase {
                                   concept.id,
                                   isChecked,
                               );
-                        this.announceChoice(made, concept.label, isChecked);
+                        this.announceChoice(
+                            made,
+                            removed ?? concept.label,
+                            isChecked,
+                        );
                     });
                 },
             });
@@ -3104,10 +3111,15 @@ export class DecisionFlow extends ComponentBase {
                 optionsEl,
                 inferred.get(concept.id),
             );
-            if (hint)
+            const note =
+                hint ??
+                (isChecked
+                    ? this.removalNote(concept.id, step.categoryId)
+                    : undefined);
+            if (note)
                 attachOptionHint({
                     target: btn,
-                    hint,
+                    hint: note,
                     root: this.options.root,
                     visible: this.shouldShowTooltip(),
                 });
@@ -3855,13 +3867,27 @@ export class DecisionFlow extends ComponentBase {
         for (const previous of this.assertions.filter(
             (a) => a.categoryId === categoryId && a.conceptId !== conceptId,
         )) {
-            this.assertions = this.pickerPort.remove(this.assertions, previous);
+            this.withdrawReplaced(previous);
         }
         this.assertions = this.pickerPort.add(this.assertions, {
             conceptId,
             categoryId,
         });
         return this.readChoice(before);
+    }
+
+    /**
+     * Take out the value another choice replaces. That is a swap, not a
+     * removal: a value attached to it in another category stays.
+     */
+    private withdrawReplaced(previous: Assertion): void {
+        this.assertions = removeAssertionCascade(
+            this.assertions,
+            previous.conceptId,
+            previous.categoryId,
+            this.scheme,
+            this.schemeMeta,
+        );
     }
 
     /** What a choice changes, kept so a read that fails can put it back. */

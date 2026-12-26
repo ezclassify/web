@@ -18,6 +18,7 @@
  */
 
 import type { MarkingPlacement } from '../scheme-parts';
+import type { PhraseSource } from '../attached-phrases';
 import type {
     Assertion,
     MarkingInput,
@@ -727,6 +728,11 @@ export interface EzClassifyStore extends Partial<MarkingEntriesStore> {
     ): void;
     /** @internal Judge a committed whole again when its parts change. */
     documentChanged?(id: string): void;
+    /**
+     * @internal What the marking's scheme writes in one word, for a control that
+     * clears one category (see attached-phrases.ts).
+     */
+    phraseSource?(id: string): PhraseSource | undefined;
     /** @internal Recognize a native field that can consume the store's own rendering. */
     usesRenderedFormat?(id: string, formatId: string): boolean;
     /** @internal Recheck native text before the store commits its mount read. */

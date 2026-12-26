@@ -40,6 +40,7 @@ import { t } from '../i18n';
 import { createFieldAction, type ToggleAction } from './clear-button';
 import { chromeReach } from './field-chrome';
 import { attachOptionHint, optionHintOf } from './option-hint';
+import { clearedWithCategory } from '../attached-phrases';
 
 const CATEGORY_CHECKLIST_CSS: string = categoryChecklistCss;
 
@@ -447,7 +448,8 @@ export class CategoryChecklist extends ComponentBase {
                     box.dataset.conceptId === available[index].concept.id &&
                     box.parentElement?.dataset.depth ===
                         String(available[index].depth ?? 0) &&
-                    optionHintOf(box.parentElement) === available[index].hint,
+                    optionHintOf(box.parentElement) ===
+                        this.noteFor(available[index]),
             )
         ) {
             boxes.forEach((box, index) =>
@@ -461,6 +463,18 @@ export class CategoryChecklist extends ComponentBase {
         } else {
             this.renderList();
         }
+    }
+
+    /** What choosing an option also needs, or what unticking it also removes. */
+    private noteFor(
+        choice: ReturnType<CategoryChecklist['availableChoices']>[number],
+    ): string | undefined {
+        return (
+            choice.hint ??
+            (choice.origin === 'stated'
+                ? this.removalNote(choice.concept.id, this.categoryId)
+                : undefined)
+        );
     }
 
     private updateChoiceState(
@@ -689,7 +703,7 @@ export class CategoryChecklist extends ComponentBase {
         const visible = new Set(filtered);
         let column: HTMLDivElement | null = null;
         for (const choice of available) {
-            const { concept, depth = 0, origin, hint } = choice;
+            const { concept, depth = 0, origin } = choice;
             if (!depth) column = null;
             if (!visible.has(choice)) continue;
             if (!column) {
@@ -738,13 +752,13 @@ export class CategoryChecklist extends ComponentBase {
                         t('a11y.selected').replace('{label}', () => labelText),
                     );
                 } else {
+                    const removed =
+                        this.attachedText(concept.id, this.categoryId) ??
+                        labelText;
                     this.removeAssertion(concept.id, this.categoryId);
                     announce(
                         this.announcer,
-                        t('a11y.deselected').replace(
-                            '{label}',
-                            () => labelText,
-                        ),
+                        t('a11y.deselected').replace('{label}', () => removed),
                     );
                 }
                 this.updateCount();
@@ -764,10 +778,11 @@ export class CategoryChecklist extends ComponentBase {
             if (checkbox.title) item.title = checkbox.title;
 
             item.append(checkbox, box, label);
-            if (hint)
+            const note = this.noteFor(choice);
+            if (note)
                 attachOptionHint({
                     target: item,
-                    hint,
+                    hint: note,
                     root: this.options.root,
                     focusables: [checkbox],
                     cue: label,
@@ -824,7 +839,12 @@ export class CategoryChecklist extends ComponentBase {
     private clearAll(): void {
         this.beginUserEdit();
         this.reprocessEdit(
-            this.assertions.filter((a) => a.categoryId !== this.categoryId),
+            clearedWithCategory(
+                this.assertions,
+                this.categoryId,
+                [],
+                this.schemeMeta,
+            ).assertions.filter((a) => a.categoryId !== this.categoryId),
             { processEmpty: true, resetCorrections: true },
         );
         announce(this.announcer, t('a11y.clearedAll'));

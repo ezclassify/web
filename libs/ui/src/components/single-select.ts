@@ -52,6 +52,7 @@ import {
 } from '../written-concept';
 import { viewOutputOf } from '../format-resolver';
 import { attachOptionHint } from './option-hint';
+import { removeAssertionCascade } from './assertion-removal';
 
 const SINGLE_SELECT_CSS: string = singleSelectCss;
 
@@ -617,9 +618,20 @@ export class SingleSelect extends ComponentBase {
         }
         this.pendingTextErrors = [];
         this.pendingText = { conceptId: entry.conceptId, value: '' };
-        if (selected)
-            this.removeAssertion(selected.conceptId, selected.categoryId);
-        else this.render();
+        if (selected) {
+            // Another choice is taking its place, so a value attached to the
+            // old one in another category stays.
+            this.beginUserEdit();
+            this.reprocessEdit(
+                removeAssertionCascade(
+                    this.assertions,
+                    selected.conceptId,
+                    selected.categoryId,
+                    this.scheme,
+                    this.schemeMeta,
+                ),
+            );
+        } else this.render();
     }
 
     /**
