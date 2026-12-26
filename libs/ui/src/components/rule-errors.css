@@ -32,6 +32,11 @@
     color: var(--ez-color-warning-text, #92400e);
 }
 
+/* A note says what the value is now; nothing is wrong with it. */
+.ez-validation-errors__item--note {
+    color: var(--ez-color-text, var(--_ez-default-color-text, #1f2937));
+}
+
 /* The heading is plain text, not an error: what follows are remedies. */
 .ez-validation-errors__fixes-heading {
     color: var(--ez-color-text, var(--_ez-default-color-text, #1f2937));

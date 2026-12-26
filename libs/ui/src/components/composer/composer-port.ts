@@ -30,6 +30,7 @@ import {
 import { addUserAssertion } from '../assertion-addition';
 import { takenFromWhole } from '../../assertion-identity';
 import { removeAttachedAssertions } from '../assertion-removal';
+import { filledDefaultNotes } from '../filled-defaults';
 import {
     attachedPhrases,
     clearedWithCategory,
@@ -333,6 +334,13 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
                 concepts: phrase.concepts,
                 text: phraseLabel(phrase, field.formatId()),
             })),
+        defaultNotes: (reading) =>
+            filledDefaultNotes(
+                field.committed().assertions,
+                owned(reading).assertions,
+                reading.omitted ?? [],
+                field.scheme(),
+            ),
         conceptMarks: (id) => conceptById(field.scheme().concepts, id),
         conceptName: (conceptId) => {
             const concept = conceptById(field.scheme().concepts, conceptId);

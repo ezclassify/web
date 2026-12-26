@@ -52,6 +52,7 @@ import {
     createConceptDescriber,
 } from './concept-description';
 import { removeAttachedAssertions } from './assertion-removal';
+import { filledDefaultNotes } from './filled-defaults';
 import {
     attachedPhraseOf,
     clearedWithCategory,
@@ -151,8 +152,22 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     private feedsUndo = true;
     private releaseUndo: (() => void) | null = null;
     private releaseRetryOnLeave: (() => void) | null = null;
-    /** Puts back the value the field held when the edit in progress began. */
-    private editStart: (() => Promise<void>) | null = null;
+    /** What the field held when the edit in progress began. */
+    private editStart: {
+        readonly facts: readonly Assertion[];
+        /** Puts that value back. */
+        readonly restore: () => Promise<void>;
+    } | null = null;
+    /** See {@link valueNotes}. */
+    private defaultNotes: readonly string[] = [];
+    /**
+     * What a facet held before the author emptied it. Its own category is then
+     * empty, and the default that fills it comes with the marking's next
+     * commit, which is all this waits for.
+     */
+    private emptiedFrom: readonly Assertion[] | null = null;
+    /** What a commit's value is compared with, once it answers an emptying. */
+    private filledFrom: readonly Assertion[] | null = null;
     /** The value the field last settled on, as {@link valueSignature}. */
     private settledValue = '';
     /** Says what an undo did. */
@@ -237,7 +252,10 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      * its host or its store does not.
      */
     protected beginUserEdit(): void {
-        this.editStart ??= this.captureValue();
+        this.editStart ??= {
+            facts: this.assertions.map((a) => ({ ...a })),
+            restore: this.captureValue(),
+        };
     }
 
     /**
@@ -544,6 +562,14 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         this.destroySuiteChrome();
     }
 
+    /**
+     * The categories the author's last edit left to a default the marking does
+     * not write. They stand until the value changes again.
+     */
+    protected override valueNotes(): readonly string[] {
+        return this.defaultNotes;
+    }
+
     protected override onAssertionsChanged(): void {
         const value = this.valueSignature();
         if (value !== this.settledValue) {
@@ -551,8 +577,27 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             // The author's edit changed the value: the marking can go back
             // to what it held when the edit began. Offered before the field
             // publishes, so the store's commit of it is heard as its result.
-            if (this.editStart) this.undo.make('edit', this, this.editStart);
+            const { editStart } = this;
+            if (editStart) this.undo.make('edit', this, editStart.restore);
+            const before = editStart?.facts ?? this.filledFrom;
+            this.filledFrom = null;
+            this.emptiedFrom =
+                this.options.facetOf && this.assertions.length === 0
+                    ? (editStart?.facts ?? null)
+                    : null;
+            const notes = before
+                ? filledDefaultNotes(
+                      before,
+                      this.assertions,
+                      this.unprinted,
+                      this.scheme,
+                  )
+                : [];
             this.editStart = null;
+            if (notes.join('\n') !== this.defaultNotes.join('\n')) {
+                this.defaultNotes = notes;
+                this.refreshReport();
+            }
             if (this.feedsUndo) this.undo.observe(value);
         }
         super.onAssertionsChanged();
@@ -685,6 +730,8 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     override setAssertions(assertions: Assertion[]): void | Promise<void> {
         // A value from the host or the store is nobody's edit here.
         this.editStart = null;
+        this.filledFrom = this.emptiedFrom;
+        this.emptiedFrom = null;
         this.invalidateValueRead();
         // A marking that drops something the field stated replaces its value,
         // and the fixes behind the old value no longer explain it.
@@ -1325,6 +1372,10 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      */
     override refreshFacetRefusal(): void {
         super.refreshFacetRefusal();
+        // Nothing is left to fill a default beside: a later one answers
+        // whatever is chosen then, not this.
+        if (!this.options.resolveFacetJudgment?.().assertions.length)
+            this.emptiedFrom = null;
         if (!this.options.facetOf || this._destroyed || !this.schemeMeta)
             return;
         const attachment = this.assertions

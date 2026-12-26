@@ -353,6 +353,8 @@ export const defaultLocale = {
      */
     'choice.requiresHint': 'Also needs {names}',
     'composer.matched': 'matched {text}',
+    /** After an edit left a category to its default, which goes unwritten. */
+    'field.defaultFilled': '{category} is now {value}',
     'composer.action.remove': 'removes it',
     /** For a value the marking writes in one word with others: {text} is it. */
     'composer.action.removeAttached': 'removes {text}',

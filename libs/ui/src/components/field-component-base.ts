@@ -126,7 +126,8 @@ export abstract class FieldComponentBase {
             hasMessages || (apply && report.fixes.length)
                 ? [
                       {
-                          report,
+                          // The note is said once, under the field.
+                          report: { ...report, notes: undefined },
                           apply: apply
                               ? (fix, pointerType) => {
                                     apply(fix);
@@ -145,7 +146,11 @@ export abstract class FieldComponentBase {
         report: RuleErrorReport,
         place: (element: HTMLElement) => void,
     ): void {
-        if (!report.messages.length && !report.warnings.length) {
+        if (
+            !report.messages.length &&
+            !report.warnings.length &&
+            !report.notes?.length
+        ) {
             this.ruleErrorList?.update(NO_RULE_ERRORS, null);
             return;
         }

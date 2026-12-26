@@ -1473,12 +1473,22 @@ export abstract class ReadOnlyComponentBase
         );
         this.updateFieldReport(
             this.container.ownerDocument,
-            report,
+            { ...report, notes: this.valueNotes() },
             () => this.placeRuleErrors(),
             (pointerType) => this.focusAfterFix(pointerType),
             this.ruleFixHandler(),
         );
         this.onRuleErrorsChanged();
+    }
+
+    /** What to say about the value besides its findings. */
+    protected valueNotes(): readonly string[] {
+        return [];
+    }
+
+    /** Show the last report again after {@link valueNotes} changed. */
+    protected refreshReport(): void {
+        this.showRuleErrors(this.reportToLink);
     }
 
     /**

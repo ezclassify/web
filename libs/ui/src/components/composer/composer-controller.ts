@@ -114,6 +114,8 @@ export interface ComposerReading {
      * repaired. A commit hands them to the field's status mark with the value.
      */
     readonly appliedFixes: readonly Change[];
+    /** The facts the marking holds without writing them. */
+    readonly omitted?: readonly AssertionReference[];
 }
 
 /**
@@ -258,6 +260,11 @@ export interface ComposerPort {
      * would also need when the engine does not spell it.
      */
     conceptName?(conceptId: string): string;
+    /**
+     * What to say when storing `reading` leaves a category to a default the
+     * marking does not write (see filled-defaults.ts). Optional.
+     */
+    defaultNotes?(reading: ComposerReading): readonly string[];
     /** Reference markings for the concept's name and view values. */
     conceptMarks?(conceptId: string): ConceptView | undefined;
     /**
@@ -421,6 +428,8 @@ export interface ComposerSnapshot {
     readonly categories: readonly ComposerCategory[];
     readonly scope: string | null;
     readonly changes: ComposerChange[];
+    /** Categories the draft leaves to an unwritten default, one line each. */
+    readonly notes: readonly string[];
     readonly invalid: boolean;
     readonly problem: ComposerProblem | null;
     readonly dirty: boolean;
@@ -1756,6 +1765,12 @@ export class ComposerController {
 
     // --- Needs and changes --------------------------------------------------
 
+    private defaultNotes(): readonly string[] {
+        return this.reading?.complete
+            ? (this.port.defaultNotes?.(this.reading) ?? [])
+            : [];
+    }
+
     private needs(): ComposerNeed[] {
         const reading = this.reading;
         if (!reading) return [];
@@ -1891,6 +1906,7 @@ export class ComposerController {
             categories: built.categories,
             scope: this.scope,
             changes: this.changes(built.labelsByKey),
+            notes: this.defaultNotes(),
             invalid: this.invalid,
             problem: this.problem,
             dirty: this.isDirty(),
@@ -2166,7 +2182,7 @@ export class ComposerController {
                 : this.port.add(stated, ref);
         // Text the draft could not read stays, after the marking.
         if (!(await this.rewrite(next, baseline.unmatched, seq))) return;
-        this.announceText(
+        const said =
             row.action === 'remove'
                 ? t('a11y.suggestionRemoved').replace(
                       '{label}',
@@ -2180,7 +2196,9 @@ export class ComposerController {
                         row.action === 'confirm'
                             ? 'a11y.composer.confirmed'
                             : 'a11y.suggestionAdded',
-                    ).replace('{label}', () => this.displayLabel(s)),
+                    ).replace('{label}', () => this.displayLabel(s));
+        this.announceText(
+            [said, ...this.defaultNotes()].join(t('a11y.sentenceSeparator')),
         );
     }
 
