@@ -500,6 +500,26 @@ describe('the commit table', () => {
         expect(c.escape()).toBe(false);
     });
 
+    it('keeps text with several readings when a row is picked', async () => {
+        const read = port.read.bind(port);
+        // The engine settles on neither reading of "EITHER": it states no fact
+        // for it and does not list it as unmatched.
+        port.read = async (text, base) => {
+            const r = await read(text, base);
+            return r.assertions.length === 0 ? { ...r, unmatched: [] } : r;
+        };
+        const c = controller();
+        await c.open();
+        await typed(c, 'EITHER ');
+        const row = c
+            .snapshot()
+            .rows.find(
+                (r) => r.kind === 'concept' && r.suggestion.label === 'SEALED',
+            );
+        await c.activate(row!);
+        expect(c.snapshot().text).toBe('SEALED EITHER');
+    });
+
     it('a checked row removes its concept, keeping unread fragments', async () => {
         const c = controller();
         await c.open();

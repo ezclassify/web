@@ -527,6 +527,25 @@ function keyOf(a: { conceptId: string; categoryId: string }): string {
 }
 
 /**
+ * The text an edit has to carry over because `reading` states nothing for it.
+ *
+ * Text with several readings and none settled states no fact, and the engine
+ * does not list it as unmatched. An edit that carried only the unmatched
+ * fragments would drop it without a word.
+ *
+ * @param text - The text that was read
+ */
+function unreadText(
+    reading: ComposerReading,
+    text: string,
+): readonly ComposerFragment[] {
+    const { complete, unmatched, assertions } = reading;
+    return complete || (unmatched.length > 0 && assertions.length > 0)
+        ? unmatched
+        : [{ start: 0, end: text.length, text }];
+}
+
+/**
  * The assertions a user stated, and the replacements rules wrote for them,
  * without what the engine inferred, filled in by default or took from the whole
  * the marking is a part of. A re-render hands the engine only these, so it
@@ -1103,7 +1122,7 @@ export class ComposerController {
         const stated = statedAssertions(reading.assertions);
         await this.rewrite(
             this.port.remove(stated, ref, reading.assertions),
-            reading.unmatched,
+            unreadText(reading, this.text),
             seq,
         );
     }
@@ -2290,7 +2309,8 @@ export class ComposerController {
                 ? this.port.remove(stated, ref, baseline.assertions)
                 : this.port.add(stated, ref);
         // Text the draft could not read stays, after the marking.
-        if (!(await this.rewrite(next, baseline.unmatched, seq))) return;
+        if (!(await this.rewrite(next, unreadText(baseline, settled), seq)))
+            return;
         const said =
             row.action === 'remove'
                 ? t('a11y.suggestionRemoved').replace(
@@ -2333,7 +2353,8 @@ export class ComposerController {
             (held, ref) => this.port.add(held, ref),
             statedAssertions(baseline.assertions),
         );
-        if (!(await this.rewrite(next, baseline.unmatched, seq))) return;
+        if (!(await this.rewrite(next, unreadText(baseline, rest), seq)))
+            return;
         this.announceText(
             t('a11y.suggestionAdded').replace('{label}', () => phrase.text),
         );
