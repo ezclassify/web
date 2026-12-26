@@ -33,7 +33,11 @@ import {
 } from './decision-flow-form';
 import { bindRequiredWhen, REQUIRED_WHEN } from './required-when';
 import { acceptedValue, judgedAsHeld } from './loaded-value';
-import { assertionFactKey, assertionOriginKey } from './assertion-identity';
+import {
+    assertionFactKey,
+    assertionOriginKey,
+    inferredFact,
+} from './assertion-identity';
 import { fixAssertions, type FindingLink } from './components/rule-errors';
 import { setMarkingText } from './components/marking-text';
 import {
@@ -422,7 +426,7 @@ function sameFacts(
     right: readonly EngineAssertion[],
 ): boolean {
     const stated = (facts: readonly EngineAssertion[]) =>
-        facts.filter((fact) => fact.confidence !== 'inferred');
+        facts.filter((fact) => !inferredFact(fact));
     return signAssertions(stated(left)) === signAssertions(stated(right));
 }
 

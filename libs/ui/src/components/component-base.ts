@@ -76,6 +76,7 @@ import {
 import {
     assertionFactKey,
     derivedAssertion,
+    inferredFact,
     takenFromWhole,
 } from '../assertion-identity';
 import type { EzClassifyState } from '../store/ezclassify-store';
@@ -1010,7 +1011,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                     a.conceptId === s.conceptId &&
                     a.categoryId === s.categoryId,
             );
-            if (assertion?.confidence === 'inferred') {
+            if (assertion && inferredFact(assertion)) {
                 // Upgrade inferred to explicit
                 assertion.confidence = 'certain';
                 assertion.source = 'user';
@@ -1241,7 +1242,13 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                     }
                     // Canonical values can differ from the chosen input. The
                     // reader retains their chosen origin without a local codec.
-                    if (a.source === 'user' || a.source === 'parse') return a;
+                    // A replacement stands for a value the author chose.
+                    if (
+                        a.source === 'user' ||
+                        a.source === 'parse' ||
+                        a.source === 'replacement'
+                    )
+                        return a;
                     // A value taken from the whole keeps its source: relabeled,
                     // it would read as the part's own and be stated on the
                     // next pass.

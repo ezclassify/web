@@ -47,6 +47,23 @@ export function takenFromWhole(assertion: Pick<Assertion, 'source'>): boolean {
 }
 
 /**
+ * Whether the engine marks this fact as one it inferred, and so will infer
+ * again.
+ *
+ * A `replacement` never is, whatever its confidence: a rule wrote it in place
+ * of a value the author stated. That value is gone, so nothing is left for the
+ * rule to act on, and a replacement left out would be lost.
+ */
+export function inferredFact(
+    assertion: Pick<Assertion, 'source' | 'confidence'> | undefined,
+): boolean {
+    return (
+        assertion?.confidence === 'inferred' &&
+        assertion.source !== 'replacement'
+    );
+}
+
+/**
  * Whether the engine derived this fact rather than the author stating it. The
  * contract names the labels: `infer` and `repair` with `sourceRule` or
  * `sourceCode` (a fact a scheme rule adds), `default` (a category's default
@@ -61,7 +78,7 @@ export function derivedAssertion(
     >,
 ): boolean {
     return (
-        assertion.confidence === 'inferred' ||
+        inferredFact(assertion) ||
         assertion.source === 'infer' ||
         assertion.source === 'default' ||
         takenFromWhole(assertion) ||

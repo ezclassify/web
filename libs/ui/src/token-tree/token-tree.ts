@@ -38,6 +38,7 @@ import {
     viewForCategory,
     type FormatLayoutSource,
 } from '../format-layout';
+import { inferredFact } from '../assertion-identity';
 import {
     attachedPhrases,
     phraseHolds,
@@ -245,7 +246,7 @@ function buildCategoryTokens(
             depth: 0,
             children: buildTextValueChildren(assertion, concept, categoryId),
             assertion,
-            inferred: assertion.confidence === 'inferred',
+            inferred: inferredFact(assertion),
             position: concept?.position ?? 0,
         });
         isFirst = false;
@@ -366,7 +367,7 @@ function buildTieredTokens(
             depth: 0, // set during the tree walk below
             children: buildTextValueChildren(a, concept, categoryId),
             assertion: a,
-            inferred: a.confidence === 'inferred',
+            inferred: inferredFact(a),
             position: concept.position,
         };
 
@@ -414,7 +415,7 @@ function buildTieredTokens(
             depth: 0,
             children: buildTextValueChildren(a, concept, categoryId),
             assertion: a,
-            inferred: a.confidence === 'inferred',
+            inferred: inferredFact(a),
             position: concept.position,
         });
     }
@@ -451,7 +452,7 @@ function buildTieredTokens(
             depth: 0,
             children: [],
             assertion: parentAssertion,
-            inferred: parentAssertion?.confidence === 'inferred',
+            inferred: inferredFact(parentAssertion),
             position: parentConcept.position,
         };
         for (const child of children) {

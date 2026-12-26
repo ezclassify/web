@@ -56,7 +56,7 @@ import { markedLabel, markedSpelling } from '../../concept-marking';
 import { SuggestionCatalog } from './suggestion-catalog';
 import { COMPACT_CHOICE_THRESHOLD } from '../choice-list';
 import { requirementHint } from '../choice-options';
-import { takenFromWhole } from '../../assertion-identity';
+import { inferredFact, takenFromWhole } from '../../assertion-identity';
 import { t } from '../../i18n';
 import { fixAssertions, ruleErrorsFrom } from '../rule-errors';
 import {
@@ -504,19 +504,17 @@ function keyOf(a: { conceptId: string; categoryId: string }): string {
 }
 
 /**
- * The assertions a user stated, without what the engine inferred, filled in by
- * default or took from the whole the marking is a part of. A re-render hands
- * the engine only these, so it derives the rest again instead of pinning a
- * stale inference or writing the whole's list into a part that stood for it.
+ * The assertions a user stated, and the replacements rules wrote for them,
+ * without what the engine inferred, filled in by default or took from the whole
+ * the marking is a part of. A re-render hands the engine only these, so it
+ * derives the rest again instead of pinning a stale inference or writing the
+ * whole's list into a part that stood for it.
  */
 export function statedAssertions(
     assertions: readonly Assertion[],
 ): Assertion[] {
     return assertions.filter(
-        (a) =>
-            a.confidence !== 'inferred' &&
-            a.source !== 'default' &&
-            !takenFromWhole(a),
+        (a) => !inferredFact(a) && a.source !== 'default' && !takenFromWhole(a),
     );
 }
 
@@ -1313,7 +1311,7 @@ export class ComposerController {
     ): ComposerRow {
         const key = keyOf(suggestion);
         const held = lookup.heldByKey.get(key);
-        const inferred = held?.confidence === 'inferred';
+        const inferred = inferredFact(held);
         const checked = !!held;
         let action: ComposerRowAction = 'add';
         let replaces: string | undefined;
@@ -1610,7 +1608,7 @@ export class ComposerController {
             const key = keyOf(assertion);
             if (!heldByKey.has(key)) heldByKey.set(key, assertion);
             if (
-                assertion.confidence !== 'inferred' &&
+                !inferredFact(assertion) &&
                 assertion.source !== 'default' &&
                 !statedByCategory.has(assertion.categoryId)
             ) {
@@ -1703,7 +1701,7 @@ export class ComposerController {
         const live = this.reading?.assertions ?? this.currentBase() ?? [];
         const out = new Set<string>();
         for (const a of live) {
-            if (a.confidence === 'inferred') continue;
+            if (inferredFact(a)) continue;
             if (singleCategories.has(a.categoryId)) out.add(a.categoryId);
         }
         return out;
