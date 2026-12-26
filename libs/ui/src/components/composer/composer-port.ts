@@ -30,11 +30,13 @@ import {
 import { addUserAssertion } from '../assertion-addition';
 import { takenFromWhole } from '../../assertion-identity';
 import { removeAttachedAssertions } from '../assertion-removal';
+import { phraseHint } from '../concept-hint';
 import { filledDefaultNotes } from '../filled-defaults';
 import {
     attachedPhrases,
     clearedWithCategory,
     phraseLabel,
+    phrasesTyped,
 } from '../../attached-phrases';
 import {
     getPublicFormatSeparators,
@@ -334,6 +336,26 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
                 concepts: phrase.concepts,
                 text: phraseLabel(phrase, field.formatId()),
             })),
+        phrases: (typed, live) => {
+            const bound = field.categoryId?.() ?? field.ownCategory?.();
+            return phrasesTyped(
+                typed,
+                [...(field.siblings?.() ?? []), ...live],
+                field.meta(),
+            )
+                .filter(
+                    // A field that writes one category cannot write the rest.
+                    ({ concepts }) =>
+                        !bound ||
+                        concepts.every((ref) => ref.categoryId === bound),
+                )
+                .map((phrase) => ({
+                    concepts: phrase.concepts,
+                    text: phraseLabel(phrase, field.formatId()),
+                    name: phrase.name,
+                    description: phraseHint(phrase, field.scheme()).title,
+                }));
+        },
         defaultNotes: (reading) =>
             filledDefaultNotes(
                 field.committed().assertions,

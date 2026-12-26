@@ -13,6 +13,7 @@ import type {
     FormatPhrase,
 } from '@ezclassify/types';
 import { derivedAssertion, takenFromWhole } from './assertion-identity';
+import { normalizeSpelling } from './components/composer/composer-ranking';
 import { t } from './i18n';
 
 /** The scheme metadata a phrase lookup reads. */
@@ -167,6 +168,52 @@ export function phraseTexts(phrase: Phrase, formatId: string): string[] {
         (a, b) => b.length - a.length,
     );
     return own === undefined ? others : [own];
+}
+
+/**
+ * Whether typed text is asking for a phrase: it is one of the phrase's texts,
+ * or it begins one, or the phrase's name, with at least the whole first word.
+ * Anything shorter lists nothing, so an author who is typing a value of another
+ * kind is not shown phrases by accident.
+ */
+export function phraseMatches(phrase: Phrase, typed: string): boolean {
+    const query = normalizeSpelling(typed);
+    if (!query) return false;
+    const texts = [...phrase.texts.values()].map(normalizeSpelling);
+    if (texts.includes(query)) return true;
+    // A name may open with its own mark in parentheses, which nobody types.
+    const name = normalizeSpelling(phrase.name ?? '').replace(
+        /^\([^)]*\)\s*/,
+        '',
+    );
+    const firstWord = query.split(' ')[0];
+    return [...texts, name].some(
+        (spelling) =>
+            spelling.startsWith(query) && spelling.split(' ')[0] === firstWord,
+    );
+}
+
+/**
+ * The phrases typed text asks for, without those that would displace another
+ * value the author stated in one of their categories.
+ */
+export function phrasesTyped(
+    typed: string,
+    held: readonly Assertion[],
+    meta: PhraseSource,
+): Phrase[] {
+    return schemePhrases(meta).filter(
+        (phrase) =>
+            phraseMatches(phrase, typed) &&
+            !held.some(
+                (a) =>
+                    !derivedAssertion(a) &&
+                    !phraseHolds(phrase, a) &&
+                    phrase.concepts.some(
+                        (ref) => ref.categoryId === a.categoryId,
+                    ),
+            ),
+    );
 }
 
 /** What unticking one value of an attached phrase says it takes. */

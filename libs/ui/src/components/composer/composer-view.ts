@@ -2008,6 +2008,8 @@ export class ComposerView {
                     );
                 } else if (row.kind === 'more' || row.kind === 'browse') {
                     parts.push(`${row.id}:${row.count}`);
+                } else if (row.kind === 'phrase') {
+                    parts.push(`${row.id}:${row.phrase.text}:${row.checked}`);
                 } else if (row.kind === 'correction') {
                     parts.push(
                         `${row.id}:${row.fragment.text}:${row.suggestion.label}`,
@@ -2235,6 +2237,18 @@ export class ComposerView {
                         .replace('{text}', row.fragment.text.trim()),
                 );
                 el.append(this.checkSlot(false), main);
+                break;
+            }
+            case 'phrase': {
+                const { text, name, description } = row.phrase;
+                el.title = description;
+                el.setAttribute('aria-selected', String(row.checked));
+                if (row.checked) el.classList.add('ez-composer__row--checked');
+                const line = this.span('ez-composer__line', '');
+                line.append(this.span('ez-composer__short', text));
+                if (name && name.toLowerCase() !== text.toLowerCase())
+                    line.append(this.span('ez-composer__long', name));
+                el.append(this.checkSlot(row.checked), line);
                 break;
             }
             case 'fix':

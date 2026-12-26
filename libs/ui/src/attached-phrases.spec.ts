@@ -23,6 +23,7 @@ import {
     openSurface,
     press,
     rows,
+    rowFor,
     wait,
 } from './components/composer/composer-harness';
 import { EzClassifyUI } from './ezclassify-ui';
@@ -473,6 +474,111 @@ describe('controls', () => {
             expect(
                 chips()[0].querySelector('.proto-tag-label')!.textContent,
             ).toBe('North One');
+        });
+    });
+
+    describe('typing', () => {
+        const type = async (
+            value: string,
+            options: Parameters<typeof mount>[1] = {},
+            html = field('marking').replace('N1', ''),
+        ) => {
+            await mount(html, options);
+            const input =
+                root.querySelector<HTMLInputElement>('[role="combobox"]')!;
+            input.focus();
+            input.value = value;
+            input.setSelectionRange(value.length, value.length);
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            await wait(300);
+            return input;
+        };
+        const phraseRows = () =>
+            [
+                ...document.querySelectorAll<HTMLElement>(
+                    '.ez-composer__row[data-kind="phrase"]',
+                ),
+            ].map(
+                (row) => row.querySelector('.ez-composer__short')!.textContent,
+            );
+
+        it.each([
+            ['MAX', ['MAX']],
+            ['max nor', ['MAX']],
+            ['n1', ['N1']],
+            ['NORTH', ['N1']],
+            ['NORTH ONE', ['N1']],
+        ])('lists the phrase %s asks for', async (value, rows) => {
+            await type(value);
+            expect(phraseRows()).toEqual(rows);
+        });
+
+        it.each(['', 'M', 'MA', 'N', 'NOR', '(X)', 'THREE', '3'])(
+            'lists none for "%s"',
+            async (value) => {
+                await type(value);
+                expect(phraseRows()).toEqual([]);
+            },
+        );
+
+        it('lists none beside another value of its categories', async () => {
+            await type('E MAX');
+            expect(phraseRows()).toEqual([]);
+        });
+
+        it('lists none the engine does not offer', async () => {
+            await type('MAX NOR', {
+                forbids: (held, choice) =>
+                    choice.conceptId === '3' &&
+                    held.some(
+                        (a) => a.categoryId === REGION && a.conceptId === 'N',
+                    ),
+            });
+            expect(phraseRows()).toEqual([]);
+        });
+
+        it('puts all its values in place of all the typed words', async () => {
+            const input = await type('MAX NOR');
+            const row = document.querySelector<HTMLElement>(
+                '.ez-composer__row[data-kind="phrase"]',
+            )!;
+            expect(row.title).toContain('Issuing Region: North\nLevel: Three');
+            row.click();
+            await wait(200);
+            expect(input.value).toBe('MAX');
+            press(input, 'Enter');
+            await wait(200);
+            expect(held()).toEqual(['level:3', 'region:N']);
+        });
+
+        it('completes the only phrase a word begins with Enter', async () => {
+            const input = await type('MAX NOR');
+            press(input, 'Enter');
+            await wait(200);
+            expect(input.value).toBe('MAX');
+        });
+
+        it('is not listed in a field that writes one category', async () => {
+            await type(
+                'MAX',
+                {},
+                `<input type="hidden" id="mark" value="" data-ezclassify-marking /><div><input data-ezclassify-controller="marking" data-ezclassify-facet-of="mark" data-ezclassify-category="${LEVEL}" /></div>`,
+            );
+            expect(phraseRows()).toEqual([]);
+        });
+
+        it('keeps the partner when a value is swapped after typing', async () => {
+            // The engine offers no such phrase, so the list browses.
+            const input = await type('N1', {
+                forbids: (held, choice) =>
+                    choice.conceptId === '1' &&
+                    held.some(
+                        (a) => a.categoryId === REGION && a.conceptId === 'N',
+                    ),
+            });
+            rowFor('2')!.click();
+            await wait(200);
+            expect(input.value).toBe('N 2');
         });
     });
 

@@ -53,7 +53,7 @@ import type {
     Warning,
 } from '@ezclassify/types';
 import { markedLabel, markedSpelling } from '../../concept-marking';
-import { SuggestionCatalog } from './suggestion-catalog';
+import { liveKeyOf, SuggestionCatalog } from './suggestion-catalog';
 import { COMPACT_CHOICE_THRESHOLD } from '../choice-list';
 import { requirementHint } from '../choice-options';
 import { inferredFact, takenFromWhole } from '../../assertion-identity';
@@ -261,6 +261,14 @@ export interface ComposerPort {
      */
     conceptName?(conceptId: string): string;
     /**
+     * The phrases `typed` asks for beside `live` (see attached-phrases.ts).
+     * Optional.
+     */
+    phrases?(
+        typed: string,
+        live: readonly Assertion[],
+    ): readonly PhraseChoice[];
+    /**
      * What to say when storing `reading` leaves a category to a default the
      * marking does not write (see filled-defaults.ts). Optional.
      */
@@ -279,6 +287,13 @@ export interface ComposerPort {
 export interface AttachedText {
     readonly concepts: readonly AssertionReference[];
     readonly text: string;
+}
+
+/** A phrase the typed text names, as a row lists it. */
+export interface PhraseChoice extends AttachedText {
+    readonly name?: string;
+    /** Its name, its definition and the values it stands for. */
+    readonly description: string;
 }
 
 /** Whether the draft is the whole marking or an addition to a base set. */
@@ -337,6 +352,14 @@ export type ComposerRow =
           readonly categoryId: string;
           readonly label: string;
           readonly count: number;
+      }
+    | {
+          /** Values the marking writes in one word, chosen together. */
+          readonly kind: 'phrase';
+          readonly id: string;
+          readonly phrase: PhraseChoice;
+          /** The draft holds it. */
+          readonly checked: boolean;
       }
     | { readonly kind: 'more'; readonly id: string; readonly count: number };
 
@@ -704,6 +727,8 @@ export class ComposerController {
     private listed = new Map<string, ConceptSuggestion>();
     private gatedByKey = new Map<string, ConceptSuggestion>();
     private gatedSeq = 0;
+    /** Whether the engine offers a phrase beside what a draft states. */
+    private phraseOffers = new Map<string, boolean>();
     private activeIndex = -1;
     /** The user moved the active row; arming must not override it. */
     private navigated = false;
@@ -841,6 +866,8 @@ export class ComposerController {
         this.suggestionCatalog.invalidate();
         this.gatedSeq++;
         this.gatedByKey.clear();
+        // A new map, so a late answer for the old one is dropped.
+        this.phraseOffers = new Map();
         this.catalog = [];
         this.scope = null;
     }
@@ -1256,6 +1283,7 @@ export class ComposerController {
     private refreshGated(): void {
         const query = this.currentToken().query;
         const gated = this.port.gated;
+        void this.refreshPhrases(query);
         if (!gated || !query) {
             ++this.gatedSeq;
             if (this.gatedByKey.size > 0) this.gatedByKey = new Map();
@@ -1277,6 +1305,70 @@ export class ComposerController {
             .catch(() => {});
     }
 
+    /**
+     * Ask whether the engine offers the phrases the typed text names. It offers
+     * one value at a time, so a phrase is offered when its last value is,
+     * beside the others: a rule can forbid a phrase the scheme still
+     * publishes.
+     */
+    private async refreshPhrases(query: string): Promise<void> {
+        const offers = this.phraseOffers;
+        for (const phrase of this.phrasesTyped(query)) {
+            const key = this.offerKey(phrase);
+            if (offers.has(key)) continue;
+            offers.set(key, false);
+            const last = phrase.concepts[phrase.concepts.length - 1];
+            try {
+                const rows = await this.port.suggestions(
+                    this.besideLast(phrase),
+                );
+                if (offers !== this.phraseOffers) return;
+                if (!rows.some((r) => !r.gated && keyOf(r) === keyOf(last)))
+                    continue;
+                offers.set(key, true);
+                this.arm();
+                this.emit();
+            } catch {
+                // Not an answer: the next keystroke may ask again.
+                offers.delete(key);
+            }
+        }
+    }
+
+    private phrasesTyped(query: string): readonly PhraseChoice[] {
+        if (!query || this.scope) return [];
+        return this.port.phrases?.(query, this.liveAssertions()) ?? [];
+    }
+
+    /** What the draft states, with every value of the phrase but its last. */
+    private besideLast({ concepts }: PhraseChoice): Assertion[] {
+        const last = concepts[concepts.length - 1];
+        const stated = statedAssertions(this.liveAssertions()).filter(
+            (a) => keyOf(a) !== keyOf(last),
+        );
+        return concepts
+            .slice(0, -1)
+            .reduce((held, ref) => this.port.add(held, ref), stated);
+    }
+
+    private offerKey(phrase: PhraseChoice): string {
+        return `${phrase.concepts.map(keyOf).join()}|${liveKeyOf(this.besideLast(phrase))}`;
+    }
+
+    /** The rows for phrases the typed text names and the engine offers. */
+    private phraseRows(query: string): ComposerRow[] {
+        return this.phrasesTyped(query)
+            .filter((phrase) => this.phraseOffers.get(this.offerKey(phrase)))
+            .map((phrase) => ({
+                kind: 'phrase' as const,
+                id: `phrase-${phrase.concepts.map(keyOf).join()}`,
+                phrase,
+                checked: phrase.concepts.every((ref) =>
+                    this.liveAssertions().some((a) => keyOf(a) === keyOf(ref)),
+                ),
+            }));
+    }
+
     // --- Rows --------------------------------------------------------------
 
     private aliasesOf = (s: ConceptSuggestion): readonly string[] =>
@@ -1291,7 +1383,11 @@ export class ComposerController {
             this.text,
             this.caret,
             this.port.separators(),
-            (q) => reachesAny(q, this.catalog, this.aliasesOf),
+            (q) =>
+                reachesAny(q, this.catalog, this.aliasesOf) ||
+                // A phrase is one token, however many words it has: a match on
+                // its last word alone would leave the others behind.
+                this.phrasesTyped(q).length > 0,
         );
         // Navigation over recognized text inside the draft keeps the full
         // catalog available. Only an unread fragment there needs completion.
@@ -1657,7 +1753,8 @@ export class ComposerController {
             this.catalog.filter(inScope),
             this.aliasesOf,
         );
-        const available: ComposerRow[] = [];
+        // Whole words name a phrase, so it leads the values that only begin so.
+        const available: ComposerRow[] = this.phraseRows(query);
         const extra: ComposerRow[] = [];
         const gated: ComposerRow[] = [];
         for (const r of [...ranked.primary, ...ranked.more]) {
@@ -1747,12 +1844,15 @@ export class ComposerController {
         const token = this.currentToken();
         if (!token.query || !this.tokenUnread(token)) return;
         const { rows } = this.buildRows(token);
+        // One word can begin several phrases. None of them is then the one the
+        // author means, so the author chooses.
+        const phrases = rows.filter((r) => r.kind === 'phrase').length;
         const first = rows.findIndex(
-            (r) => r.kind === 'concept' && !r.gated && r.action !== 'remove',
+            (r) =>
+                (r.kind === 'phrase' && phrases === 1) ||
+                (r.kind === 'concept' && !r.gated && r.action !== 'remove'),
         );
-        if (first >= 0 && rows[first].kind === 'concept') {
-            this.activeIndex = first;
-        }
+        if (first >= 0) this.activeIndex = first;
     }
 
     private tokenUnread(token: CaretToken): boolean {
@@ -2077,6 +2177,9 @@ export class ComposerController {
                 if (row.gated) return false;
                 await this.acceptConcept(row);
                 return false;
+            case 'phrase':
+                await this.acceptPhrase(row.phrase);
+                return false;
         }
     }
 
@@ -2148,7 +2251,15 @@ export class ComposerController {
     ): Promise<void> {
         // Browsing changes the displayed rows, not the unfinished token a
         // chosen concept completes. Finished marking tokens stay intact.
-        const token = this.currentToken(true);
+        const typed = this.currentToken(true);
+        // A phrase is finished text even while the caret is still at its end:
+        // replacing one of its values must keep the others.
+        const token =
+            !this.tokenUnread(typed) &&
+            this.port.attached?.(this.liveAssertions()).length &&
+            this.snapshot().mode === 'browse'
+                ? EMPTY_TOKEN
+                : typed;
         const s = row.suggestion;
         const ref = { conceptId: s.conceptId, categoryId: s.categoryId };
         // A pick is a structural edit, like a fix: the concept is added to
@@ -2197,6 +2308,34 @@ export class ComposerController {
                     ).replace('{label}', () => this.displayLabel(s));
         this.announceText(
             [said, ...this.defaultNotes()].join(t('a11y.sentenceSeparator')),
+        );
+    }
+
+    /** Put a phrase's values in the draft, in place of the text that named it. */
+    private async acceptPhrase(phrase: PhraseChoice): Promise<void> {
+        const token = this.currentToken(true);
+        const rest = spliceToken(
+            this.text,
+            token,
+            '',
+            this.port.separators(),
+        ).text;
+        const seq = this.beginAction();
+        let baseline: ComposerReading;
+        try {
+            baseline = await this.port.read(rest.trimEnd(), this.currentBase());
+        } catch {
+            this.failAction(seq);
+            return;
+        }
+        if (seq !== this.actionSeq) return;
+        const next = phrase.concepts.reduce(
+            (held, ref) => this.port.add(held, ref),
+            statedAssertions(baseline.assertions),
+        );
+        if (!(await this.rewrite(next, baseline.unmatched, seq))) return;
+        this.announceText(
+            t('a11y.suggestionAdded').replace('{label}', () => phrase.text),
         );
     }
 
@@ -2496,7 +2635,10 @@ export class ComposerController {
             if (!this._open) return;
             const snap = this.snapshot();
             const count = snap.rows.filter(
-                (r) => r.kind === 'concept' || r.kind === 'browse',
+                (r) =>
+                    r.kind === 'concept' ||
+                    r.kind === 'phrase' ||
+                    r.kind === 'browse',
             ).length;
             const parts = [
                 count === 1
