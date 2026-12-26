@@ -181,7 +181,7 @@ describe('controls', () => {
                 ),
             );
             await open();
-            expect(row('1', 'Level').textContent).toContain(
+            expect(row('ONE', 'Level').textContent).toContain(
                 'removes NORTH ONE',
             );
         });
@@ -302,6 +302,25 @@ describe('controls', () => {
             choice(REGION, 'N').click();
             await wait(200);
             expect(held()).toEqual(['level:2', 'region:H']);
+        });
+
+        it('clears both when a dropdown value awaits its text', async () => {
+            await mount(
+                page(
+                    facet('r', 'select', REGION),
+                    facet('l', 'selector', LEVEL),
+                ),
+                { typedRegion: true },
+            );
+            expect(held()).toEqual(['level:1', 'region:N']);
+            const select = root.querySelector('select')!;
+            select.value = 'X';
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            await wait(200);
+            // Until the text is typed the region is empty, and the level alone
+            // would be a mark of the home region.
+            expect(held()).toEqual([]);
+            expect(select.value).toBe('X');
         });
 
         it('clears both from a checklist', async () => {
@@ -451,7 +470,7 @@ describe('controls', () => {
         it.each(['×', 'Backspace', 'Delete'])(
             'leaves whole by %s',
             async (key) => {
-                await mount(field('tags').replace('N1', 'N1//E'));
+                await mount(field('tags').replace('N1', 'N1//W'));
                 const [chip] = chips();
                 if (key === '×') chip.querySelector('button')!.click();
                 else {
@@ -459,7 +478,7 @@ describe('controls', () => {
                     press(chip, key);
                 }
                 await wait(150);
-                expect(held()).toEqual(['region:H', 'share:E']);
+                expect(held()).toEqual(['share:W']);
             },
         );
 
@@ -522,7 +541,7 @@ describe('controls', () => {
         );
 
         it('lists none beside another value of its categories', async () => {
-            await type('E MAX');
+            await type('E 2 MAX');
             expect(phraseRows()).toEqual([]);
         });
 

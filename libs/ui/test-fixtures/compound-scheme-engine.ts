@@ -3,9 +3,10 @@
  *
  * The scheme is made up. A mark names a region and a level, `N 2`, and may name
  * the regions it is shared with, `N 2//N, E`. The home region is filled in by
- * default and never written, so `2` alone is a valid mark of its own. Two pairs
- * have a word instead: north with level one is `N1`, and north with level three
- * is `MAX` in the short format and `MAX NORTH THREE` in the long one.
+ * default beside a level and never written, so `2` alone is a valid mark of its
+ * own. Two pairs have a word instead: north with level one is `N1`, and north
+ * with level three is `MAX` in the short format and `MAX NORTH THREE` in the
+ * long one.
  *
  * Its results are shaped the way the contract describes the runtime's. It says
  * nothing about how the runtime reads or writes a phrase, which only the
@@ -40,6 +41,12 @@ export interface CompoundSchemeOptions {
     manyRegions?: boolean;
     /** Leave the phrases out, as a scheme without any does. */
     withoutPhrases?: boolean;
+    /** Give the scheme a code for all regions a mark is shared with. */
+    groups?: boolean;
+    /** Give the regions one an author names in words. */
+    typedRegion?: boolean;
+    /** Require level three and a share with W of every mark east issues. */
+    eastNeeds?: boolean;
     /** The format with no phrases of its own. */
     silentFormat?: string;
 }
@@ -67,6 +74,7 @@ const CONCEPTS: ConceptView[] = [
     concept('H', 'Home', [REGION, SHARE], 1),
     concept('N', 'North', [REGION, SHARE], 2),
     concept('E', 'East', [REGION, SHARE], 3),
+    concept('W', 'West', [SHARE], 4),
     concept('1', 'One', [LEVEL], 1, {
         rank: 1,
         color: { background: '#1f6f43', text: '#ffffff' },
@@ -80,6 +88,12 @@ const CONCEPTS: ConceptView[] = [
         color: { background: '#9b1c1c', text: '#ffffff' },
     }),
 ];
+
+/** Stands for its members, which are compared as if they were stated. */
+const ALL = concept('ALL', 'All Regions', [SHARE], 5, { members: ['N', 'E'] });
+const TYPED = concept('X', 'Other Region', [REGION], 6, {
+    textInput: { label: 'Region Name' },
+} as Partial<ConceptView>);
 
 const at = (categoryId: string, conceptId: string) => ({
     categoryId,
@@ -140,6 +154,11 @@ const same = (
  */
 export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
     const formats = layouts(options);
+    const concepts = [
+        ...CONCEPTS,
+        ...(options.groups ? [ALL] : []),
+        ...(options.typedRegion ? [TYPED] : []),
+    ];
     const categories = [
         { id: REGION, label: 'Issuing Region', single: !options.manyRegions },
         { id: LEVEL, label: 'Level', single: true, required: true },
@@ -158,7 +177,7 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
         defaultScope: 'marking',
         hasParts: false,
         scopes: [{ id: 'marking', label: 'Marking' }],
-        concepts: CONCEPTS,
+        concepts,
         categories,
         formats,
         defaultOutputFormat: 'short',
@@ -175,7 +194,7 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
         defaultWholeOutputFormat: 'short',
     };
     const spelled = (id: string, format: FormatId) =>
-        CONCEPTS.find((c) => c.id === id)!.views[
+        concepts.find((c) => c.id === id)!.views[
             format === 'short' ? 'default' : 'long'
         ];
 
@@ -202,17 +221,21 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
                   .map((a) => spelled(a.conceptId, format))
                   .join(' ');
         const share = of(SHARE)
+            .filter((a) => a.confidence !== 'inferred')
             .map((a) => spelled(a.conceptId, format))
             .join(', ');
         const omitted = of(REGION).filter((a) => a.conceptId === 'H');
+        const implied = of(SHARE).filter((a) => a.confidence === 'inferred');
         const ref = ({ categoryId, conceptId }: Assertion) =>
             at(categoryId, conceptId);
         return {
             rendered: [head, share].filter(Boolean).join('//'),
             assessment: {
-                emitted: held.filter((a) => !omitted.includes(a)).map(ref),
+                emitted: held
+                    .filter((a) => !omitted.includes(a) && !implied.includes(a))
+                    .map(ref),
                 omitted: omitted.map(ref),
-                collapsed: [],
+                collapsed: implied.map((a) => [ref(a), at(SHARE, 'ALL')]),
                 conflicts: [],
                 unrepresentable: [],
             } as unknown as RenderAssessment,
@@ -224,12 +247,22 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
         const held = stated.filter(
             (a, i) => stated.findIndex((b) => same(a, b)) === i,
         );
-        if (held.length > 0 && !held.some((a) => a.categoryId === REGION))
+        const names = (categoryId: string) =>
+            held.some((a) => a.categoryId === categoryId);
+        if (names(LEVEL) && !names(REGION))
             held.push({
                 ...at(REGION, 'H'),
                 confidence: 'certain',
                 source: 'default',
             });
+        if (held.some((a) => a.conceptId === 'ALL'))
+            for (const id of ALL.members!)
+                if (!held.some((a) => same(a, at(SHARE, id))))
+                    held.push({
+                        ...at(SHARE, id),
+                        confidence: 'inferred',
+                        source: 'infer',
+                    });
         const errors: ProcessResult['errors'] = [];
         const regions = held.filter((a) => a.categoryId === REGION);
         if (regions.length > 1)
@@ -242,12 +275,28 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
                     at(a.categoryId, a.conceptId),
                 ),
             });
-        if (held.length > 0 && !held.some((a) => a.categoryId === LEVEL))
+        if (held.length > 0 && !names(LEVEL))
             errors.push({
                 id: 'level-required',
                 kind: 'requirement',
                 message: 'A mark needs a level.',
                 categoryId: LEVEL,
+            });
+        const missing = [at(LEVEL, '3'), at(SHARE, 'W')].filter(
+            (ref) => !held.some((a) => same(a, ref)),
+        );
+        if (
+            options.eastNeeds &&
+            missing.length > 0 &&
+            held.some((a) => same(a, at(REGION, 'E')))
+        )
+            // Its targets are in two categories, so it names neither.
+            errors.push({
+                id: 'east-needs',
+                kind: 'rule',
+                ruleId: 'east-needs',
+                message: 'East needs Three and West.',
+                affectedConcepts: missing,
             });
         return { held, errors };
     }
@@ -263,7 +312,7 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
                 source: 'parse',
             });
         const named = (word: string, categoryId: string) =>
-            CONCEPTS.find(
+            concepts.find(
                 (c) =>
                     c.categories.includes(categoryId) &&
                     Object.values(c.views).some(
@@ -305,28 +354,33 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
     }
 
     /** What the scheme offers beside some facts; only levels on an empty mark. */
-    function offers(held: readonly AssertionReference[]): ConceptSuggestion[] {
+    function offers(
+        held: readonly AssertionReference[],
+        format: string = 'short',
+    ): ConceptSuggestion[] {
         return categories
             .filter((category) => category.id === LEVEL || held.length > 0)
             .flatMap((category) =>
-                CONCEPTS.filter(
-                    (c) =>
-                        c.categories.includes(category.id) &&
-                        !options.forbids?.(held, at(category.id, c.id)),
-                ).map((c) => ({
-                    kind: 'concept' as const,
-                    conceptId: c.id,
-                    categoryId: category.id,
-                    label: c.views['default'],
-                    name: c.name,
-                    description: c.name,
-                    views: c.views,
-                    group: category.label,
-                    selected: held.some((ref) =>
-                        same(ref, at(category.id, c.id)),
-                    ),
-                    order: c.position ?? 0,
-                })),
+                concepts
+                    .filter(
+                        (c) =>
+                            c.categories.includes(category.id) &&
+                            !options.forbids?.(held, at(category.id, c.id)),
+                    )
+                    .map((c) => ({
+                        kind: 'concept' as const,
+                        conceptId: c.id,
+                        categoryId: category.id,
+                        label: spelled(c.id, format as FormatId),
+                        name: c.name,
+                        description: c.name,
+                        views: c.views,
+                        group: category.label,
+                        selected: held.some((ref) =>
+                            same(ref, at(category.id, c.id)),
+                        ),
+                        order: c.position ?? 0,
+                    })),
             );
     }
 
@@ -367,7 +421,7 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
             appliedFixes: [],
             proposedFixes: [],
             notices: [],
-            displayColor: CONCEPTS.find((c) => c.id === color)?.color,
+            displayColor: concepts.find((c) => c.id === color)?.color,
             recognition: {
                 status: unmatched.length > 0 ? 'partial' : 'complete',
                 unmatched: unmatched.map((span) => ({
@@ -384,6 +438,7 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
                               {
                                   suggestions: offers(
                                       held.filter((a) => a.categoryId !== id),
+                                      call.outputFormat,
                                   ).filter((row) => row.categoryId === id),
                               },
                           ]),
@@ -399,7 +454,7 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
         getSchemeMeta: () => meta,
         listCategories: () => categories,
         getConceptsInCategory: (id: string) =>
-            CONCEPTS.filter((c) => c.categories.includes(id)),
+            concepts.filter((c) => c.categories.includes(id)),
         process,
         validate: (text: string, call: { outputFormat?: string } = {}) =>
             process(text, call),
@@ -410,14 +465,21 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
                 ((typeof call === 'string' ? call : call?.format) ??
                     'short') as FormatId,
             ),
-        suggest: (held: Assertion[]) => ({ suggestions: offers(held) }),
-        suggestForCategories: (held: Assertion[], ids: string[]) =>
+        suggest: (held: Assertion[], call: { outputFormat?: string } = {}) => ({
+            suggestions: offers(held, call.outputFormat),
+        }),
+        suggestForCategories: (
+            held: Assertion[],
+            ids: string[],
+            call: { outputFormat?: string } = {},
+        ) =>
             Object.fromEntries(
                 ids.map((id) => [
                     id,
                     {
                         suggestions: offers(
                             held.filter((a) => a.categoryId !== id),
+                            call.outputFormat,
                         ).filter((row) => row.categoryId === id),
                     },
                 ]),
@@ -427,7 +489,7 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
         aggregateAssertions: (sets: Assertion[][]) => process(sets.flat()),
         describeConcept: (id: string) => ({
             name: id,
-            lines: [CONCEPTS.find((c) => c.id === id)?.definition ?? id],
+            lines: [concepts.find((c) => c.id === id)?.definition ?? id],
         }),
         checkCoverage: () => ({ errors: [], proposedFixes: [] }),
         notices: () => [],
