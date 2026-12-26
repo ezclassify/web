@@ -281,6 +281,7 @@
 }
 .ez-composer__changes {
     display: flex;
+    align-items: center;
     flex-basis: 100%;
     flex-wrap: wrap;
     gap: 0.25rem;
@@ -291,6 +292,10 @@
     line-height: 1.5;
     border: 1px solid currentColor;
     border-radius: 999px;
+}
+.ez-composer__note {
+    font-size: calc(1em * 0.75);
+    color: var(--ez-composer-secondary);
 }
 .ez-composer__change--removed {
     text-decoration: line-through;

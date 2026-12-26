@@ -1650,6 +1650,9 @@ export class ComposerView {
                 );
                 changes.appendChild(rest);
             }
+            // Beside the marks it explains, so the row grows no taller for it.
+            for (const note of s.notes)
+                changes.appendChild(this.span('ez-composer__note', note));
             if (changes.childElementCount > 0)
                 this.resultContent.appendChild(changes);
             const readAs = reading.corrections.filter(
@@ -1668,8 +1671,6 @@ export class ComposerView {
                     .join(t('composer.readAsSeparator'));
                 this.resultContent.appendChild(line);
             }
-            for (const note of s.notes)
-                this.resultContent.appendChild(this.resultLine(note, 'detail'));
             // The same report the field shows under itself when the list is
             // closed: every rule the result breaks, then the warnings. The
             // fix rows below are the ways to fix it.
@@ -1799,10 +1800,7 @@ export class ComposerView {
     }
 
     /** One line of the result row's report: a broken rule or a warning. */
-    private resultLine(
-        text: string,
-        kind: 'rule' | 'warning' | 'detail',
-    ): HTMLElement {
+    private resultLine(text: string, kind: 'rule' | 'warning'): HTMLElement {
         const line = document.createElement('span');
         line.className = `ez-composer__result-${kind}`;
         line.textContent = text;
