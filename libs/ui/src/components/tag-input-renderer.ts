@@ -16,6 +16,9 @@
  * one is left out, come from the engine's render assessments (see
  * written-facts.ts), never from concept ids. Text the engine could not read
  * follows the chips as flagged pills of its own.
+ *
+ * Values the marking writes in one word (see attached-phrases.ts) are one chip
+ * with that word, where the first of them would stand, and leave together.
  */
 
 import { markedLabel } from '../concept-marking';
@@ -37,6 +40,13 @@ import {
     reconcileChildren,
 } from './component-utils';
 import { derivedAssertion } from '../assertion-identity';
+import {
+    attachedPhrases,
+    phraseHolds,
+    phraseLabel,
+    type Phrase,
+    type PhraseSource,
+} from '../attached-phrases';
 
 /** State and callbacks the chip rendering pipeline needs. */
 export interface TagChipRenderContext {
@@ -93,7 +103,46 @@ export interface TagChipRenderContext {
         conceptId: string,
         categoryId: string,
         reason?: string,
+        phrase?: Phrase,
     ) => void;
+}
+
+/** What one chip stands for: a value, or the values of a phrase. */
+interface Chip {
+    /** The value that identifies the chip to its keys and its ×. */
+    readonly fact: Assertion;
+    readonly facts: readonly Assertion[];
+    readonly phrase?: Phrase;
+}
+
+/** One chip per value, except that a phrase's values share one. */
+function chipsOf(assertions: readonly Assertion[], meta: PhraseSource): Chip[] {
+    const attached = attachedPhrases(assertions, meta);
+    const drawn = new Set<Phrase>();
+    return assertions.flatMap((fact): Chip[] => {
+        const phrase = attached.find((one) => phraseHolds(one, fact));
+        if (!phrase) return [{ fact, facts: [fact] }];
+        if (drawn.has(phrase)) return [];
+        drawn.add(phrase);
+        const facts = assertions.filter((a) => phraseHolds(phrase, a));
+        return [
+            {
+                // A stated value, so that the keys see a chip they can remove.
+                fact: facts.find((a) => !derivedAssertion(a)) ?? fact,
+                facts,
+                phrase,
+            },
+        ];
+    });
+}
+
+/** What a screen reader calls a phrase's chip: its name, and its text once. */
+function phraseName({ name }: Phrase, text: string): string {
+    if (!name || name.toUpperCase().includes(text.toUpperCase()))
+        return name ?? text;
+    return t('aria.writtenAs')
+        .replace('{name}', () => name)
+        .replace('{text}', () => text);
 }
 
 /**
@@ -190,47 +239,51 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
         for (const el of unreadEls) inputWrap.insertBefore(el, filterInput);
 
     const tagElsList: HTMLElement[] = [];
-    const newEls = reconcileChildren<Assertion>(
+    const newEls = reconcileChildren<Chip>(
         inputWrap,
-        assertions,
+        chipsOf(assertions, ctx.schemeMeta),
         // The style is part of the key: a chip whose authorship or print
         // state changed is drawn again, not reused.
-        (a) =>
-            `${ctx.formatId}::${a.conceptId}::${a.categoryId}::` +
+        ({ fact: a, facts, phrase }) =>
+            `${ctx.formatId}::${facts
+                .map((one) => `${one.conceptId}::${one.categoryId}`)
+                .join('+')}::` +
             `${derivedAssertion(a) ? 'derived' : 'stated'}::` +
-            `${isUnprinted(a) ? 'unprinted' : 'printed'}::` +
-            (unwrittenReason(a) ?? ''),
-        (a) => {
+            `${facts.every(isUnprinted) ? 'unprinted' : 'printed'}::` +
+            ((!phrase && unwrittenReason(a)) || ''),
+        ({ fact: a, facts, phrase }) => {
             const concept = conceptMap.get(a.conceptId);
             const isInferred = derivedAssertion(a);
-            const reason = unwrittenReason(a);
+            const reason = phrase ? undefined : unwrittenReason(a);
             const isTextInput = !!(concept?.textInput && !isInferred);
             // Match the active format's concept view without adding marking
             // separators or wrappers to individual assertion chips. A chip
             // whose value is typed into it takes the concept's name instead,
             // as DecisionFlow's options do: its view is a template such as
             // "{value}", which says nothing beside the field holding the value.
-            const label = isTextInput
-                ? markedLabel(concept, concept!.name)
-                : writtenLabel(a.conceptId);
+            const label = phrase
+                ? phraseLabel(phrase, ctx.formatId)
+                : isTextInput
+                  ? markedLabel(concept, concept!.name)
+                  : writtenLabel(a.conceptId);
             const authority = resolveMarkingColor(
                 { colorFrom: ctx.colorFrom },
-                [
-                    {
-                        conceptId: a.conceptId,
-                        categoryId: a.categoryId,
-                        color: concept?.color,
-                    },
-                ],
+                facts.map(({ conceptId, categoryId }) => ({
+                    conceptId,
+                    categoryId,
+                    color: conceptMap.get(conceptId)?.color,
+                })),
             );
+            const colorCategory =
+                phrase?.concepts[0].categoryId ?? a.categoryId;
             const color =
-                authority?.background ?? ctx.getCategoryColor(a.categoryId);
+                authority?.background ?? ctx.getCategoryColor(colorCategory);
             // Follow the same authority-first precedence as `color` above: the
             // scheme's authored pair names a text color alongside its
             // background, and the chip is a filled pill where the two colors
             // must actually pair for contrast.
             const textColor =
-                authority?.text ?? ctx.getCategoryTextColor(a.categoryId);
+                authority?.text ?? ctx.getCategoryTextColor(colorCategory);
             const editableOpts = isTextInput
                 ? {
                       value: a.value ?? '',
@@ -252,14 +305,18 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
                 : undefined;
             const el = createTag({
                 label,
-                fullName: concept ? markedLabel(concept, concept.name) : label,
+                fullName: phrase
+                    ? phraseName(phrase, label)
+                    : concept
+                      ? markedLabel(concept, concept.name)
+                      : label,
                 conceptId: a.conceptId,
                 categoryId: a.categoryId,
                 categoryName: categoryNames.get(a.categoryId),
                 color,
                 textColor,
                 inferred: isInferred,
-                unprinted: isUnprinted(a) || reason !== undefined,
+                unprinted: facts.every(isUnprinted) || reason !== undefined,
                 reason,
                 colorCoding: ctx.colorCoding,
                 onRemove: !isInferred
@@ -270,7 +327,7 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
             const hue =
                 authority || ctx.colorCoding === false
                     ? undefined
-                    : ctx.categoryHueOffset?.(a.categoryId);
+                    : ctx.categoryHueOffset?.(colorCategory);
             if (hue !== undefined) {
                 el.setAttribute('data-ez-themed-category', '');
                 el.style.setProperty('--ez-category-hue-offset', String(hue));
@@ -284,7 +341,7 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
                 ctx.onChipKeydown(e, el as HTMLSpanElement),
             );
             el.addEventListener('blur', () => ctx.onChipBlur(el));
-            ctx.onChipCreated?.(el, a.conceptId, a.categoryId, reason);
+            ctx.onChipCreated?.(el, a.conceptId, a.categoryId, reason, phrase);
             return el;
         },
         undefined,

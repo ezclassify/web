@@ -37,6 +37,7 @@ export const defaultLocale = {
     'aria.searchMarkings': 'Search markings',
     'aria.selectedMarkingsAndSearch': 'Selected markings and search',
     'aria.removeTag': 'Remove {name}',
+    'aria.writtenAs': '{name}, written {text}',
     'aria.inferredSuffix': ' (inferred)',
     'guide.scanFailed':
         'Unable to analyze text. Your selections are unchanged.',

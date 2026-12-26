@@ -1,7 +1,7 @@
 import { markedLabel } from '../concept-marking';
 import { storeWarnings } from '../store/store-shared';
 import { AppliedFixHistory } from './applied-fix-history';
-import { conceptHint, conceptHintName } from './concept-hint';
+import { conceptHint, conceptHintName, phraseHint } from './concept-hint';
 /**
  * Interactive base class for form components that support editing.
  *
@@ -22,7 +22,13 @@ import type {
     Warning,
 } from '@ezclassify/types';
 import { categoryById, conceptById } from '../scheme-lookup';
-import { buildTokenTree, type TokenTree } from '../token-tree/token-tree';
+import {
+    attachedRuns,
+    buildTokenTree,
+    locateTokenSpans,
+    type TokenSpan,
+    type TokenTree,
+} from '../token-tree/token-tree';
 import { attachTooltip } from './component-utils';
 import {
     ReadOnlyComponentBase,
@@ -51,6 +57,7 @@ import {
     clearedWithCategory,
     phraseLabel,
     removalNoteText,
+    type Phrase,
 } from '../attached-phrases';
 import {
     dismissStatusMarkPopover,
@@ -1801,6 +1808,35 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                 .toString(16)
                 .padStart(2, '0')
         );
+    }
+
+    /** Which held value each run of the field's text stands for. */
+    protected tokenSpans(text: string): TokenSpan[] {
+        return locateTokenSpans(
+            text,
+            this.getTokenTree(),
+            (node) => this.printsToken(node),
+            attachedRuns(this.assertions, this.schemeMeta, this.formatId),
+        );
+    }
+
+    /** The hint of a phrase, or undefined where the host shows none. */
+    protected getPhraseHint(phrase: Phrase) {
+        return this.shouldShowTooltip()
+            ? phraseHint(
+                  phrase,
+                  this.scheme,
+                  this.options.tooltipConceptProperty,
+              )
+            : undefined;
+    }
+
+    /** Attach a phrase's native help, as {@link attachConceptTitle} does. */
+    protected attachPhraseTitle(el: HTMLElement, phrase: Phrase): void {
+        const hint = this.getPhraseHint(phrase);
+        if (!hint) return;
+        el.title = hint.title;
+        el.setAttribute('aria-description', hint.description);
     }
 
     /** Get token tree for current assertions */

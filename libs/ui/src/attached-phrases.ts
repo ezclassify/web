@@ -157,6 +157,18 @@ export function phraseLabel(phrase: Phrase, formatId: string): string {
     );
 }
 
+/**
+ * The texts to look for a phrase by in a marking: this format's own first, then
+ * the other formats' for one that lists none.
+ */
+export function phraseTexts(phrase: Phrase, formatId: string): string[] {
+    const own = phrase.texts.get(formatId);
+    const others = [...phrase.texts.values()].sort(
+        (a, b) => b.length - a.length,
+    );
+    return own === undefined ? others : [own];
+}
+
 /** What unticking one value of an attached phrase says it takes. */
 export function removalNoteText(text: string): string {
     return t('composer.action.removeAttached').replace('{text}', () => text);

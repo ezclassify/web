@@ -38,6 +38,13 @@ import {
     viewForCategory,
     type FormatLayoutSource,
 } from '../format-layout';
+import {
+    attachedPhrases,
+    phraseHolds,
+    phraseTexts,
+    type Phrase,
+    type PhraseSource,
+} from '../attached-phrases';
 
 /** A single token in the rendered tree */
 export interface TokenNode {
@@ -715,6 +722,36 @@ export function collectAssertions(node: TokenNode): Assertion[] {
     return result;
 }
 
+/** A run of a rendered marking and what it stands for. */
+export interface TokenSpan {
+    start: number;
+    end: number;
+    /** The token, or the first of a phrase's. */
+    token: TokenNode;
+    /** Every token the run stands for. */
+    tokens: TokenNode[];
+    /** The phrase, for values written in one word. */
+    phrase?: Phrase;
+}
+
+/** An attached phrase, with the words a format may have written it as. */
+export interface AttachedRun {
+    readonly phrase: Phrase;
+    readonly texts: readonly string[];
+}
+
+/** The attached phrases of a marking, to look for in one format's text. */
+export function attachedRuns(
+    assertions: readonly Assertion[],
+    meta: PhraseSource,
+    formatId: string,
+): AttachedRun[] {
+    return attachedPhrases(assertions, meta).map((phrase) => ({
+        phrase,
+        texts: phraseTexts(phrase, formatId),
+    }));
+}
+
 /**
  * Locate each token's label inside a rendered marking, left to right: the runs
  * of `text` each token of `tree` paints.
@@ -752,26 +789,68 @@ export function collectAssertions(node: TokenNode): Assertion[] {
  * A token the written marking leaves out (`printed` says no) claims nothing: a
  * value the format suppresses must not take the text of another value that is
  * spelled the same.
+ *
+ * A phrase in `attached` is found first and is one span that uses up the tokens
+ * of all its values. Its word may contain the label of one of them, or of
+ * none.
  */
 export function locateTokenSpans(
     text: string,
     tree: TokenTree,
     printed: (node: TokenNode) => boolean = () => true,
-): { start: number; end: number; token: TokenNode }[] {
-    const unclaimed = flattenTree(tree)
+    attached: readonly AttachedRun[] = [],
+): TokenSpan[] {
+    let unclaimed = flattenTree(tree)
         .map((flat) => flat.node)
         .filter((node) => node.label.length > 0 && printed(node));
-    const spans: { start: number; end: number; token: TokenNode }[] = [];
+    const spans: TokenSpan[] = [];
     const isWordChar = (ch: string | undefined): boolean =>
         ch !== undefined && /[A-Za-z0-9]/.test(ch);
+    const standsAlone = (start: number, end: number): boolean =>
+        !isWordChar(text[start - 1]) && !isWordChar(text[end]);
+    for (const { phrase, texts } of attached) {
+        const tokens = unclaimed.filter(
+            (node) =>
+                node.conceptId !== undefined &&
+                phraseHolds(phrase, {
+                    categoryId: node.categoryId,
+                    conceptId: node.conceptId,
+                }),
+        );
+        if (tokens.length < phrase.concepts.length) continue;
+        const found = texts
+            .flatMap((word) => {
+                for (
+                    let start = word ? text.indexOf(word) : -1;
+                    start >= 0;
+                    start = text.indexOf(word, start + 1)
+                ) {
+                    const end = start + word.length;
+                    if (standsAlone(start, end)) return [{ start, end }];
+                }
+                return [];
+            })
+            .find(
+                ({ start, end }) =>
+                    !spans.some((s) => start < s.end && end > s.start),
+            );
+        if (!found) continue;
+        unclaimed = unclaimed.filter((node) => !tokens.includes(node));
+        spans.push({ ...found, token: tokens[0], phrase, tokens });
+    }
+    const phrases = [...spans];
     let index = 0;
     while (index < text.length) {
+        const phrase = phrases.find((s) => s.start === index);
+        if (phrase) {
+            index = phrase.end;
+            continue;
+        }
         let best = -1;
         for (let i = 0; i < unclaimed.length; i++) {
             const label = unclaimed[i].label;
             if (!text.startsWith(label, index)) continue;
-            if (isWordChar(text[index - 1])) continue;
-            if (isWordChar(text[index + label.length])) continue;
+            if (!standsAlone(index, index + label.length)) continue;
             if (best < 0 || label.length > unclaimed[best].label.length) {
                 best = i;
             }
@@ -800,8 +879,8 @@ export function locateTokenSpans(
         ) {
             end += suffix.length;
         }
-        spans.push({ start, end, token });
+        spans.push({ start, end, token, tokens: [token] });
         index = end;
     }
-    return spans;
+    return spans.sort((a, b) => a.start - b.start);
 }

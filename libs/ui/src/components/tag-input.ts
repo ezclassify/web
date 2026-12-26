@@ -323,8 +323,15 @@ export class TagInput extends ComposerFieldBase {
                     }
                 }, 150);
             },
-            onChipCreated: (el, conceptId, categoryId, reason) =>
-                this.attachConceptTitle(el, conceptId, categoryId, reason),
+            onChipCreated: (el, conceptId, categoryId, reason, phrase) =>
+                phrase
+                    ? this.attachPhraseTitle(el, phrase)
+                    : this.attachConceptTitle(
+                          el,
+                          conceptId,
+                          categoryId,
+                          reason,
+                      ),
         });
 
         this.updateFilterPlaceholder();

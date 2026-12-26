@@ -357,6 +357,125 @@ describe('controls', () => {
         });
     });
 
+    describe('what a phrase looks like', () => {
+        const spans = (selector = '.marking-field-token') =>
+            [...root.querySelectorAll<HTMLElement>(selector)].map(
+                (el) => el.textContent,
+            );
+        const hint =
+            'North One\nA mark the north region issues at level one.\n' +
+            'Issuing Region: North\nLevel: One';
+
+        it('is one span with one tooltip in the short format', async () => {
+            await mount(field('marking'));
+            const [token, ...rest] = root.querySelectorAll<HTMLElement>(
+                '.marking-field-token',
+            );
+            expect(rest).toEqual([]);
+            expect(token.textContent).toBe('N1');
+            expect(token.title).toBe(hint);
+            // The level drives the scheme's color, whichever value is first.
+            expect(token.style.getPropertyValue('--ez-token-underline')).toBe(
+                '#1f6f43',
+            );
+        });
+
+        it('is one span with the same tooltip in the long format', async () => {
+            await mount(
+                field('marking', 'data-ezclassify-format="long"').replace(
+                    'N1',
+                    'NORTH ONE',
+                ),
+            );
+            expect(spans()).toEqual(['NORTH ONE']);
+            expect(
+                root.querySelector<HTMLElement>('.marking-field-token')!.title,
+            ).toBe(hint);
+        });
+
+        it('leaves the same concept in another category its own', async () => {
+            await mount(field('marking').replace('N1', 'N1//N, E'));
+            expect(spans()).toEqual(['N1', 'N', 'E']);
+            expect(
+                [
+                    ...root.querySelectorAll<HTMLElement>(
+                        '.marking-field-token',
+                    ),
+                ][1].title,
+            ).toMatch(/^Shared With: North/);
+        });
+
+        it('stays two spans for values that are not attached', async () => {
+            await mount(field('marking').replace('N1', 'N 2'));
+            expect(spans()).toEqual(['N', '2']);
+        });
+
+        it('is one span in marked text', async () => {
+            await mount(
+                '<input id="mark" value="(N1//N) Notes" data-ezclassify-controller="marked-input" />',
+            );
+            const words = [
+                ...root.querySelectorAll<HTMLElement>(
+                    '[data-ez-segment-concept]',
+                ),
+            ];
+            expect(words.map((el) => el.textContent)).toEqual(['N1', 'N']);
+            expect(words[0].title).toBe(hint);
+        });
+
+        const chips = () => [
+            ...root.querySelectorAll<HTMLElement>('.proto-tag'),
+        ];
+
+        it('is one chip with one stop, named and written', async () => {
+            await mount(field('tags').replace('N1', 'MAX//E'));
+            expect(
+                chips().map(
+                    (c) => c.querySelector('.proto-tag-label')!.textContent,
+                ),
+            ).toEqual(['MAX', 'E']);
+            const [max] = chips();
+            expect(max.getAttribute('aria-label')).toBe('(X) MAX NORTH THREE');
+            expect(max.title).toContain('Issuing Region: North\nLevel: Three');
+            expect(max.querySelectorAll('button')).toHaveLength(1);
+        });
+
+        it('says the text when the name does not hold it', async () => {
+            await mount(field('tags'));
+            expect(chips()[0].getAttribute('aria-label')).toBe(
+                'North One, written N1',
+            );
+        });
+
+        it.each(['×', 'Backspace', 'Delete'])(
+            'leaves whole by %s',
+            async (key) => {
+                await mount(field('tags').replace('N1', 'N1//E'));
+                const [chip] = chips();
+                if (key === '×') chip.querySelector('button')!.click();
+                else {
+                    chip.click();
+                    press(chip, key);
+                }
+                await wait(150);
+                expect(held()).toEqual(['region:H', 'share:E']);
+            },
+        );
+
+        it('uses the name where the format does not write it', async () => {
+            await mount(
+                field('tags', 'data-ezclassify-format="long"').replace(
+                    'N1',
+                    'NORTH ONE',
+                ),
+                { silentFormat: 'long' },
+            );
+            expect(
+                chips()[0].querySelector('.proto-tag-label')!.textContent,
+            ).toBe('North One');
+        });
+    });
+
     it('leaves a scheme without phrases as it was', async () => {
         await mount(field('marking').replace('N1', 'N 1'), {
             withoutPhrases: true,

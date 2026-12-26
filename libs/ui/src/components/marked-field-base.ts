@@ -54,8 +54,12 @@ import {
 import { adoptStylesOnce } from '../styles/adopt';
 import { attachTooltip, COMPONENT_CSS } from './component-utils';
 import { assertDescribesConcepts } from './concept-description';
-import { conceptHint, conceptHintName } from './concept-hint';
-import { buildTokenTree, locateTokenSpans } from '../token-tree/token-tree';
+import { conceptHint, conceptHintName, phraseHint } from './concept-hint';
+import {
+    attachedRuns,
+    buildTokenTree,
+    locateTokenSpans,
+} from '../token-tree/token-tree';
 import {
     assertWritesScopes,
     defaultSurfaceOf,
@@ -1343,12 +1347,10 @@ export abstract class MarkedFieldBase<
             this.scheme.categories,
             meta,
         );
-        const tree = buildTokenTree(
-            assertions.filter((assertion) => !takenFromWhole(assertion)),
-            this.scheme,
-            meta,
-            this.scanFormat,
+        const own = assertions.filter(
+            (assertion) => !takenFromWhole(assertion),
         );
+        const tree = buildTokenTree(own, this.scheme, meta, this.scanFormat);
         const spans = locateTokenSpans(
             text,
             tree,
@@ -1360,10 +1362,11 @@ export abstract class MarkedFieldBase<
                     { conceptId: node.conceptId, categoryId: node.categoryId },
                     true,
                 ),
+            attachedRuns(own, meta, this.scanFormat),
         );
 
         let cursor = 0;
-        for (const { start, end, token } of spans) {
+        for (const { start, end, token, phrase } of spans) {
             if (token.conceptId === undefined) continue;
             const concept = conceptById(this.scheme.concepts, token.conceptId);
             if (!concept) continue;
@@ -1371,11 +1374,20 @@ export abstract class MarkedFieldBase<
                 this.scheme.categories,
                 token.categoryId,
             );
-            const hint = conceptHint(
-                category?.label ?? '',
-                conceptHintName(concept, this.options.tooltipConceptProperty),
-                markedLabel(concept, concept.definition ?? ''),
-            );
+            const hint = phrase
+                ? phraseHint(
+                      phrase,
+                      this.scheme,
+                      this.options.tooltipConceptProperty,
+                  )
+                : conceptHint(
+                      category?.label ?? '',
+                      conceptHintName(
+                          concept,
+                          this.options.tooltipConceptProperty,
+                      ),
+                      markedLabel(concept, concept.definition ?? ''),
+                  );
             const span = document.createElement('span');
             span.dataset.ezSegmentConcept = '';
             span.dataset.conceptId = concept.id;

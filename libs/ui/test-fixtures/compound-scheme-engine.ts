@@ -22,6 +22,7 @@ import type {
     RenderFormatLayout,
     SchemePublicView,
 } from '@ezclassify/types';
+import { mockScanOutcome } from '../src/engine-result-mock';
 import { schemeOnlyContext } from './context-doubles';
 
 export const REGION = 'region';
@@ -161,6 +162,9 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
         categories,
         formats,
         defaultOutputFormat: 'short',
+        embeddedMarking: [
+            { pattern: '\\(([^)]+)\\)', template: '({marking}) ' },
+        ],
         labelPresets: [],
         conceptGroups: [],
         parseRules: [],
@@ -427,6 +431,7 @@ export function compoundSchemeEngine(options: CompoundSchemeOptions = {}) {
         }),
         checkCoverage: () => ({ errors: [], proposedFixes: [] }),
         notices: () => [],
+        scan: () => mockScanOutcome(),
     };
 }
 

@@ -138,7 +138,6 @@ import { writtenValue } from '../value-spelling';
 import { fill, t } from '../i18n';
 import { statusMarkOwnsNode } from './status-mark';
 import { derivedAssertion } from '../assertion-identity';
-import { locateTokenSpans } from '../token-tree/token-tree';
 import {
     categoriesByScope,
     factsInScopes,
@@ -3602,11 +3601,10 @@ export class DecisionFlow extends ComponentBase {
 
     /** Mark the text runs backed by Runtime-derived assertions. */
     private inferredRuns(text: string): { start: number; end: number }[] {
-        return locateTokenSpans(text, this.getTokenTree(), (node) =>
-            this.printsToken(node),
-        ).filter(
-            ({ token }) =>
-                !!token.assertion && derivedAssertion(token.assertion),
+        return this.tokenSpans(text).filter(({ tokens }) =>
+            tokens.every(
+                ({ assertion }) => !!assertion && derivedAssertion(assertion),
+            ),
         );
     }
 
