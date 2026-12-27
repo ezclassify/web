@@ -1238,6 +1238,10 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                             delete settled.sourceRule;
                         if (chosen.sourceCode === undefined)
                             delete settled.sourceCode;
+                        // The mark belongs to a reading, not to the choice. Kept
+                        // from a refused one, it would have access refused to a
+                        // marking that now stands.
+                        if (a.refused === undefined) delete settled.refused;
                         return settled;
                     }
                     // Canonical values can differ from the chosen input. The

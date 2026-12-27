@@ -529,6 +529,41 @@ describe('ComponentBase', () => {
         target.remove();
     });
 
+    it('drops the mark of a refused reading once the corrected marking stands', async () => {
+        const held: Assertion = {
+            conceptId: 'c1',
+            categoryId: 'cat1',
+            source: 'user',
+            confidence: 'certain',
+        };
+        // An access check refuses any fact that still carries the mark.
+        const accessAnswers = (facts: readonly Assertion[]) =>
+            !facts.some((fact) => fact.refused);
+        const engine = createMockEngine();
+        vi.mocked(engine.process).mockReturnValue(
+            mockProcessResult({
+                assertions: [{ ...held, refused: true }],
+                valid: false,
+            }),
+        );
+        const target = document.createElement('div');
+        document.body.append(target);
+        const component = new TestComponent();
+        await component.init(target, toCtx(engine));
+        component.setAssertions([held]);
+        expect(component.getAssertions()[0].refused).toBe(true);
+        expect(accessAnswers(component.getAssertions())).toBe(false);
+
+        vi.mocked(engine.process).mockReturnValue(
+            mockProcessResult({ assertions: [held], valid: true }),
+        );
+        component.doReprocess();
+        expect(component.getAssertions()).toEqual([held]);
+        expect(accessAnswers(component.getAssertions())).toBe(true);
+        component.destroy();
+        target.remove();
+    });
+
     it('preserves chosen parse provenance after settlement and on the next pass', async () => {
         const chosen: Assertion = {
             conceptId: 'c1',
