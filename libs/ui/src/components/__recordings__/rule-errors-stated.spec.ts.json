@@ -1448,7 +1448,7 @@
                         {
                             "action": "remove",
                             "kind": "rule",
-                            "message": "Rule \"a-over-b\": removed \"B\" from category \"caveat\"",
+                            "message": "Rule \"a-over-b\": removed \"B\" from category \"Caveat\"",
                             "removes": [
                                 { "categoryId": "caveat", "conceptId": "B" }
                             ],
@@ -1524,7 +1524,7 @@
                         {
                             "categoryId": "caveat",
                             "concepts": ["A", "C"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"a-over-b\": removed \"B\" from category \"caveat\""
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"a-over-b\": removed \"B\" from category \"Caveat\""
                         }
                     ],
                     "notices": [],
@@ -1667,7 +1667,7 @@
                         {
                             "action": "remove",
                             "kind": "rule",
-                            "message": "Rule \"a-over-b\": removed \"B\" from category \"caveat\"",
+                            "message": "Rule \"a-over-b\": removed \"B\" from category \"Caveat\"",
                             "removes": [
                                 { "categoryId": "caveat", "conceptId": "B" }
                             ],
@@ -1734,7 +1734,7 @@
                         {
                             "categoryId": "caveat",
                             "concepts": ["A", "C"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"a-over-b\": removed \"B\" from category \"caveat\""
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"a-over-b\": removed \"B\" from category \"Caveat\""
                         }
                     ],
                     "notices": [],
@@ -2710,7 +2710,7 @@
                         {
                             "action": "remove",
                             "kind": "rule",
-                            "message": "Rule \"a-over-b\": removed \"B\" from category \"caveat\"",
+                            "message": "Rule \"a-over-b\": removed \"B\" from category \"Caveat\"",
                             "removes": [
                                 { "categoryId": "caveat", "conceptId": "B" }
                             ],
@@ -2769,7 +2769,7 @@
                         {
                             "categoryId": "caveat",
                             "concepts": ["A"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"a-over-b\": removed \"B\" from category \"caveat\""
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"a-over-b\": removed \"B\" from category \"Caveat\""
                         }
                     ],
                     "notices": [],

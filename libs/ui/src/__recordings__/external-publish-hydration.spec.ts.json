@@ -1650,7 +1650,7 @@
                         {
                             "action": "remove",
                             "kind": "not-derived-again",
-                            "message": "Handed-in fact \"OUR_SCHOOL\" in category \"from_school\" under source \"default\" was not derived again and was removed.",
+                            "message": "Handed-in fact \"Our School\" in category \"From School\" under source \"default\" was not derived again and was removed.",
                             "removes": [
                                 {
                                     "categoryId": "from_school",
@@ -1661,7 +1661,7 @@
                         {
                             "action": "remove",
                             "kind": "not-derived-again",
-                            "message": "Handed-in fact \"FILED\" in category \"filing_status\" under source \"default\" was not derived again and was removed.",
+                            "message": "Handed-in fact \"Filed\" in category \"Filing\" under source \"default\" was not derived again and was removed.",
                             "removes": [
                                 {
                                     "categoryId": "filing_status",
@@ -1778,7 +1778,7 @@
                         {
                             "action": "remove",
                             "kind": "not-derived-again",
-                            "message": "Handed-in fact \"OUR_SCHOOL\" in category \"from_school\" under source \"default\" was not derived again and was removed.",
+                            "message": "Handed-in fact \"Our School\" in category \"From School\" under source \"default\" was not derived again and was removed.",
                             "removes": [
                                 {
                                     "categoryId": "from_school",
@@ -1789,7 +1789,7 @@
                         {
                             "action": "remove",
                             "kind": "not-derived-again",
-                            "message": "Handed-in fact \"FILED\" in category \"filing_status\" under source \"default\" was not derived again and was removed.",
+                            "message": "Handed-in fact \"Filed\" in category \"Filing\" under source \"default\" was not derived again and was removed.",
                             "removes": [
                                 {
                                     "categoryId": "filing_status",

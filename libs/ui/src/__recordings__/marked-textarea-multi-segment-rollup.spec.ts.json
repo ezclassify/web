@@ -865,7 +865,7 @@
                             "categoryId": "test_section",
                             "id": "e3",
                             "kind": "tier-child-requires-parent",
-                            "message": "Contributor 1: MATH requires a parent."
+                            "message": "Contributor 1: Math requires a parent."
                         },
                         {
                             "affectedConcepts": [
@@ -905,7 +905,7 @@
                             "categoryId": "test_section",
                             "id": "e6",
                             "kind": "tier-child-requires-parent",
-                            "message": "Contributor 2: MATH requires a parent."
+                            "message": "Contributor 2: Math requires a parent."
                         },
                         {
                             "affectedConcepts": [
@@ -917,7 +917,7 @@
                             "categoryId": "test_section",
                             "id": "e7",
                             "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
+                            "message": "Math requires a parent."
                         }
                     ],
                     "explanations": [
@@ -1048,7 +1048,7 @@
                             "categoryId": "test_section",
                             "id": "e3",
                             "kind": "tier-child-requires-parent",
-                            "message": "Contributor 2: MATH requires a parent."
+                            "message": "Contributor 2: Math requires a parent."
                         },
                         {
                             "affectedConcepts": [
@@ -1060,7 +1060,7 @@
                             "categoryId": "test_section",
                             "id": "e4",
                             "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
+                            "message": "Math requires a parent."
                         }
                     ],
                     "explanations": [
@@ -1873,7 +1873,7 @@
                             "categoryId": "test_section",
                             "id": "e2",
                             "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
+                            "message": "Math requires a parent."
                         }
                     ],
                     "inputWasValid": false,
@@ -2033,7 +2033,7 @@
                             "categoryId": "test_section",
                             "id": "e2",
                             "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
+                            "message": "Math requires a parent."
                         }
                     ],
                     "inputWasValid": false,
@@ -2360,7 +2360,7 @@
                             "categoryId": "test_section",
                             "id": "e2",
                             "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
+                            "message": "Math requires a parent."
                         }
                     ],
                     "inputWasValid": false,
@@ -2849,7 +2849,7 @@
                                         "categoryId": "test_section",
                                         "id": "e2",
                                         "kind": "tier-child-requires-parent",
-                                        "message": "MATH requires a parent."
+                                        "message": "Math requires a parent."
                                     }
                                 ],
                                 "inputWasValid": false,
@@ -4204,7 +4204,7 @@
                             "categoryId": "test_section",
                             "id": "e3",
                             "kind": "tier-child-requires-parent",
-                            "message": "Contributor 2: MATH requires a parent."
+                            "message": "Contributor 2: Math requires a parent."
                         },
                         {
                             "affectedConcepts": [
@@ -4216,7 +4216,7 @@
                             "categoryId": "test_section",
                             "id": "e4",
                             "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
+                            "message": "Math requires a parent."
                         }
                     ],
                     "explanations": [
@@ -5001,7 +5001,7 @@
                             "categoryId": "test_section",
                             "id": "e2",
                             "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
+                            "message": "Math requires a parent."
                         }
                     ],
                     "inputWasValid": false,

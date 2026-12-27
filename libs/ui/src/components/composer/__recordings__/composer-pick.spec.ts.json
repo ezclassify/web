@@ -118,7 +118,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -253,7 +253,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -736,7 +736,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -1345,7 +1345,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -1473,7 +1473,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -1622,7 +1622,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -1849,7 +1849,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -3297,7 +3297,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -3516,7 +3516,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -3745,7 +3745,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -4090,7 +4090,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -4218,7 +4218,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }
@@ -4505,7 +4505,7 @@
                                 { "categoryId": "rel", "conceptId": "RED" }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"rel-starts-with-red\": added \"RED\" to category \"rel\"",
+                            "message": "Rule \"rel-starts-with-red\": added \"Red\" to category \"Used By\"",
                             "ruleId": "rel-starts-with-red",
                             "triggerConceptIds": ["USE"]
                         }

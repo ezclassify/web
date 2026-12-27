@@ -65,7 +65,7 @@
                         {
                             "categoryId": "allow_sharing_with",
                             "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                            "reason": "Matched because Allow sharing with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "level",
@@ -126,7 +126,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }

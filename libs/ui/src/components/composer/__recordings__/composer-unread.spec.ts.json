@@ -22150,7 +22150,7 @@
                                 { "categoryId": "program", "conceptId": "TW" }
                             ],
                             "kind": "tier-child-requires-parent",
-                            "message": "Added required parent \"TW\" in category \"program\" for tier-child \"TW-ALDER\""
+                            "message": "Added required parent \"Towhee\" in category \"Program\" for tier-child \"Alder\""
                         }
                     ],
                     "assertions": [
@@ -28022,7 +28022,7 @@
                                 { "categoryId": "program", "conceptId": "TW" }
                             ],
                             "kind": "tier-child-requires-parent",
-                            "message": "Added required parent \"TW\" in category \"program\" for tier-child \"TW-ALDER\""
+                            "message": "Added required parent \"Towhee\" in category \"Program\" for tier-child \"Alder\""
                         }
                     ],
                     "assertions": [
