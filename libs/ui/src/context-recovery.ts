@@ -23,6 +23,11 @@
  * ({@link recoveringSurface}): the store reads through it and awaits the same
  * load before it reads the scheme.
  *
+ * A question to a scheme surface goes out without the mark of a refused
+ * marking. The engine ignores the mark there, so the same facts asked about
+ * before and after a refusal stay one request and share its answer. The access
+ * surface is sent facts as they are: it is the one that refuses marked ones.
+ *
  * A Context with no `load()`, such as a local one, answers synchronously
  * already and is read as it is.
  */
@@ -339,7 +344,11 @@ function readThrough<T extends object>(
             if (typeof value !== 'function') return value;
             const known = methods.get(property);
             if (known) return known;
-            const method = (...args: unknown[]): unknown => {
+            const asksScheme = isSchemePath(path);
+            const method = (...given: unknown[]): unknown => {
+                const args = asksScheme
+                    ? (withoutRefusedMarks(given) as unknown[])
+                    : given;
                 const key = `${path}.${property}(${safeKey(args)})`;
                 let answer: unknown;
                 try {
@@ -374,6 +383,42 @@ function readThrough<T extends object>(
             return method;
         },
     });
+}
+
+/**
+ * Whether `path` is a scheme surface: `scheme`, or a view `schemes.get`
+ * returns.
+ */
+function isSchemePath(path: string): boolean {
+    return path === 'context.scheme' || path.startsWith('context.schemes.get:');
+}
+
+/**
+ * `value` with no assertion in it marked refused. What holds no mark is
+ * returned as it is, and nothing the caller holds is changed.
+ */
+function withoutRefusedMarks(value: unknown): unknown {
+    if (Array.isArray(value)) {
+        const items: unknown[] = value;
+        const read = items.map(withoutRefusedMarks);
+        return read.some((item, i) => item !== items[i]) ? read : value;
+    }
+    // Only plain objects carry assertions; an abort signal is passed on whole.
+    if (
+        value === null ||
+        typeof value !== 'object' ||
+        Object.getPrototypeOf(value) !== Object.prototype
+    ) {
+        return value;
+    }
+    const members = Object.entries(value);
+    const read = members
+        .filter(([key]) => !(key === 'refused' && 'categoryId' in value))
+        .map(([key, member]) => [key, withoutRefusedMarks(member)] as const);
+    return read.length < members.length ||
+        read.some(([key, member]) => member !== Reflect.get(value, key))
+        ? Object.fromEntries(read)
+        : value;
 }
 
 /** The read-through view `schemes.get(key)` hands out, one per key. */
