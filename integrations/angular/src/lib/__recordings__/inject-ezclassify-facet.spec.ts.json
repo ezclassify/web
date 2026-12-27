@@ -2469,15 +2469,20 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
-                            "categoryId": "level",
                             "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "level",
+                            "id": "e3",
                             "kind": "required-category",
                             "message": "Contributor 1: Choose a protection level.",
                             "ruleId": "protection-level-required"
                         },
                         {
                             "categoryId": "level",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "required-category",
                             "message": "Choose a protection level.",
                             "ruleId": "protection-level-required"

@@ -358,8 +358,9 @@ export interface EzClassifyState {
     /**
      * `true` when a rolled-up state is held or incomplete rather than fresh:
      * the last rollup the store attempted for it failed, so the previous value
-     * is still on display, or a contributor below it failed its first read or
-     * read only part of its source.
+     * is still on display, or a contributor below it failed its first read,
+     * read only part of its source or was refused. With a refused contributor
+     * the state is also not valid and every fact in it is marked `refused`.
      *
      * This applies to each bucket of a level, a whole rollup and a marking
      * computed by `publishAggregate`. An incomplete bound aggregate retains the

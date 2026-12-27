@@ -15,6 +15,7 @@ import type { MarkingPlacement } from '../scheme-parts';
  * would be a lot of churn).
  */
 
+import { withoutRefusedMark } from '../assertion-identity';
 import { setMarkingText } from './marking-text';
 import { whenLoaded } from '../context-recovery';
 import type {
@@ -454,7 +455,7 @@ export class EzClassifyText implements ComponentInstance {
 
     private callRender(assertions: Assertion[], options?: { format?: string }) {
         const format = options?.format;
-        return this.engine.render(assertions, format);
+        return this.engine.render(withoutRefusedMark(assertions), format);
     }
 
     private emitChange(): void {

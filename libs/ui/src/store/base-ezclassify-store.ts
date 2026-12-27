@@ -42,7 +42,10 @@ import type { PhraseSource } from '../attached-phrases';
  */
 
 import { acceptedValue, judgedAsHeld, keepsSource } from '../loaded-value';
-import { validApartFromCoverage } from '../coverage-findings';
+import {
+    refusedContributor,
+    validApartFromCoverage,
+} from '../coverage-findings';
 import { defaultSurfaceOf, resolveOutput } from '../format-resolver';
 import { placementUnderScheme } from '../scheme-parts';
 import {
@@ -56,6 +59,7 @@ import {
     assertionOriginKey,
     assertionSetsEqual,
     takenFromWhole,
+    withoutRefusedMark,
     withoutTakenFromWhole,
 } from '../assertion-identity';
 // Type-only import: `ezclassify-store.ts` subclasses this module's
@@ -149,6 +153,34 @@ interface LevelInputs {
      * rollup.
      */
     stale: Set<BucketKey>;
+    /** Buckets with a contributor that was refused. */
+    refused: Set<BucketKey>;
+}
+
+/**
+ * The facts a marking gives a rollup. They keep the mark of a refused marking,
+ * so the engine refuses what they make and names the contributor. A marking
+ * refused only for how it compares with its whole or its parts still says what
+ * it says, as it does when the engine reads it as text on its own.
+ */
+function contributedFacts(state: EzClassifyState): Assertion[] {
+    return validApartFromCoverage(state)
+        ? withoutRefusedMark(state.assertions)
+        : state.assertions;
+}
+
+/**
+ * A rollup with a contributor that was refused: what could be read of it, not
+ * valid and flagged as missing the rest, with facts no answer can be made
+ * from.
+ */
+function refusedRollup(state: EzClassifyState): EzClassifyState {
+    return {
+        ...state,
+        valid: false,
+        stale: true,
+        assertions: state.assertions.map((one) => ({ ...one, refused: true })),
+    };
 }
 
 /**
@@ -3348,6 +3380,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     private gatherLevel(level: LevelId): LevelInputs {
         const sets = new Map<BucketKey, Assertion[][]>();
         const stale = new Set<BucketKey>();
+        const refused = new Set<BucketKey>();
         const touch = (bucket: BucketKey): Assertion[][] => {
             let list = sets.get(bucket);
             if (!list) {
@@ -3370,7 +3403,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                     node.id,
                 ).get().byBucket) {
                     const list = touch(bucket);
-                    if (state.assertions.length) list.push(state.assertions);
+                    if (state.assertions.length || refusedContributor(state))
+                        list.push(contributedFacts(state));
+                    if (refusedContributor(state)) refused.add(bucket);
                     if (state.stale) stale.add(bucket);
                 }
                 continue;
@@ -3379,12 +3414,17 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (this.keptOut(wholeId)) continue;
             const bucket = this.wholeBucketKey(wholeId);
             if (bucket === undefined) continue;
-            const stated = this.markings.get(wholeId)?.cell.get().assertions;
-            if (stated?.length) touch(bucket).push(stated);
+            const stated = this.markings.get(wholeId)?.cell.get();
+            if (stated && refusedContributor(stated)) {
+                refused.add(bucket);
+                touch(bucket).push(contributedFacts(stated));
+            } else if (stated?.assertions.length)
+                touch(bucket).push(contributedFacts(stated));
             if (this.wholeHasParts(wholeId)) {
                 const rollup = this.wholeRollupCells.get(wholeId)?.get();
                 if (rollup?.assertions.length)
-                    touch(bucket).push(rollup.assertions);
+                    touch(bucket).push(contributedFacts(rollup));
+                if (rollup && refusedContributor(rollup)) refused.add(bucket);
                 if (rollup?.stale) stale.add(bucket);
                 // No-rollup on a whole with parts would drop its content.
                 if (this.noRollupMarkings.has(wholeId)) stale.add(bucket);
@@ -3400,10 +3440,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (wholeId !== null || this.levelOfWhole(contributorId) !== level)
                 continue;
             const bucket = this.bucketKeyOf(contributorId);
-            if (bucket !== undefined) stale.add(bucket);
-            else for (const held of sets.keys()) stale.add(held);
+            for (const held of bucket !== undefined ? [bucket] : sets.keys())
+                refused.add(held);
         }
-        return { sets, stale };
+        return { sets, stale, refused };
     }
 
     /**
@@ -3455,7 +3495,8 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         for (const [bucket, sets] of inputs.sets) {
             let state: EzClassifyState;
             if (sets.length === 0) {
-                if (!inputs.stale.has(bucket)) continue;
+                if (!inputs.stale.has(bucket) && !inputs.refused.has(bucket))
+                    continue;
                 state = EMPTY_EZCLASSIFY_STATE;
             } else {
                 state =
@@ -3465,11 +3506,12 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                     ) ??
                     current.byBucket.get(bucket)!;
             }
-            if (inputs.stale.has(bucket) && !state.stale)
+            if (inputs.refused.has(bucket)) state = refusedRollup(state);
+            else if (inputs.stale.has(bucket) && !state.stale)
                 state = { ...state, stale: true };
             byBucket.set(bucket, state);
         }
-        for (const bucket of inputs.stale) {
+        for (const bucket of [...inputs.stale, ...inputs.refused]) {
             if (!byBucket.has(bucket))
                 byBucket.set(bucket, {
                     ...EMPTY_EZCLASSIFY_STATE,
@@ -3501,7 +3543,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const controller = new AbortController();
         this.wholeRollupAborts.set(wholeId, controller);
         const bucket = this.wholeBucketKey(wholeId);
-        const { sets, mismatched } = this.gatherContributors(wholeId, bucket);
+        const { sets, mismatched, refused } = this.gatherContributors(
+            wholeId,
+            bucket,
+        );
         const next = await (bucket === undefined || sets.length === 0
             ? EMPTY_EZCLASSIFY_STATE
             : this.rollupResult(
@@ -3531,8 +3576,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const before = cell.get();
         const resolved = this.flagMissing(
             wholeId,
-            next ?? this.heldState(before),
+            next ?? (refused ? before : this.heldState(before)),
             mismatched,
+            refused,
         );
         if (resolved !== null && !this.staysEmpty(cell, resolved)) {
             cell.set(resolved);
@@ -3637,20 +3683,23 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * part, one computed over a contributor that read only part of its source
      * is missing the rest, and one that had to leave out a part of another
      * bucket, or a part kept out of rollups, is missing that part. Each says it
-     * is held rather than current.
+     * is held rather than current. A rollup with a part that was refused does
+     * not stand.
      */
     private flagMissing(
         wholeId: string,
         state: EzClassifyState | null,
         mismatched: boolean,
+        refused: boolean,
     ): EzClassifyState | null {
+        if (state && (refused || this.hasIncompleteSource(wholeId)))
+            return refusedRollup(state);
         if (!state || state.stale) return state;
         if (mismatched) return { ...state, stale: true };
         for (const id of this.failedMarkings) {
             if (this.partOfByMarking.get(id) === wholeId)
                 return { ...state, stale: true };
         }
-        if (this.hasIncompleteSource(wholeId)) return { ...state, stale: true };
         for (const id of this.noRollupMarkings) {
             if (this.partOfByMarking.get(id) === wholeId)
                 return { ...state, stale: true };
@@ -3669,7 +3718,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     private gatherContributors(
         wholeId: string,
         bucket: BucketKey | undefined,
-    ): { sets: Assertion[][]; mismatched: boolean } {
+    ): { sets: Assertion[][]; mismatched: boolean; refused: boolean } {
         const parts = this.inDocumentOrder(
             [...this.partOfByMarking]
                 .filter(([, parent]) => parent === wholeId)
@@ -3677,16 +3726,22 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         );
         const sets: Assertion[][] = [];
         let mismatched = false;
+        let refused = false;
         for (const { id } of parts) {
-            const assertions = this.markings.get(id)?.cell.get().assertions;
+            const part = this.markings.get(id)?.cell.get();
             if (this.bucketKeyOf(id) !== bucket) {
-                if (this.layers.has(id) || assertions?.length)
+                if (this.layers.has(id) || part?.assertions.length)
                     mismatched = true;
                 continue;
             }
-            if (assertions?.length) sets.push(assertions);
+            if (!part) continue;
+            // One that was refused with nothing read still takes its place, so
+            // the engine names it.
+            if (refusedContributor(part)) refused = true;
+            else if (part.assertions.length === 0) continue;
+            sets.push(contributedFacts(part));
         }
-        return { sets, mismatched };
+        return { sets, mismatched, refused };
     }
 
     /**

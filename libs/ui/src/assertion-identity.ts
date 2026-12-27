@@ -114,6 +114,22 @@ export function withoutTakenFromWhole<T extends Pick<Assertion, 'source'>>(
 }
 
 /**
+ * `assertions` without the mark of a refused marking, for a call that is about
+ * those facts themselves: judging them again, or writing them as text. A call
+ * that makes an answer out of them keeps the mark, so the answer is refused.
+ */
+export function withoutRefusedMark(
+    assertions: readonly Assertion[],
+): Assertion[] {
+    return assertions.map((one) => {
+        if (one.refused === undefined) return one;
+        const fact = { ...one };
+        delete fact.refused;
+        return fact;
+    });
+}
+
+/**
  * Engine call options with `assertions`, when present, cut down to what the
  * marking states. See {@link withoutTakenFromWhole}.
  */

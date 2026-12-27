@@ -23,10 +23,12 @@
  * ({@link recoveringSurface}): the store reads through it and awaits the same
  * load before it reads the scheme.
  *
- * A question to a scheme surface goes out without the mark of a refused
- * marking. The engine ignores the mark there, so the same facts asked about
- * before and after a refusal stay one request and share its answer. The access
- * surface is sent facts as they are: it is the one that refuses marked ones.
+ * A question about a marking's own facts goes to a scheme surface without the
+ * mark of a refused marking: the engine judges those facts again, so asking
+ * before and after a refusal stays one request and shares its answer. A call
+ * that makes an answer out of the facts is sent them as they are, so the answer
+ * is refused with them: a rollup's contributors, and everything asked of the
+ * access surface.
  *
  * A Context with no `load()`, such as a local one, answers synchronously
  * already and is read as it is.
@@ -346,9 +348,16 @@ function readThrough<T extends object>(
             if (known) return known;
             const asksScheme = isSchemePath(path);
             const method = (...given: unknown[]): unknown => {
-                const args = asksScheme
-                    ? (withoutRefusedMarks(given) as unknown[])
-                    : given;
+                const args = !asksScheme
+                    ? given
+                    : property === 'aggregateAssertions'
+                      ? [
+                            given[0],
+                            ...(withoutRefusedMarks(
+                                given.slice(1),
+                            ) as unknown[]),
+                        ]
+                      : (withoutRefusedMarks(given) as unknown[]);
                 const key = `${path}.${property}(${safeKey(args)})`;
                 let answer: unknown;
                 try {

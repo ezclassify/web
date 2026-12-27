@@ -1,5 +1,9 @@
 import type { Assertion, ContextSchemeEngineAdapter } from '@ezclassify/types';
-import { assertionFactKey, assertionSetsEqual } from './assertion-identity';
+import {
+    assertionFactKey,
+    assertionSetsEqual,
+    withoutRefusedMark,
+} from './assertion-identity';
 import { isMarkingComposing } from './store/base-ezclassify-store';
 import {
     assertWritesScopes,
@@ -411,7 +415,10 @@ export class DecisionFlowForm {
         const current = () => !this.disposed && sequence === this.writeSequence;
         const write = async (facts: Assertion[], format?: string) => {
             if (!facts.length) return '';
-            const result = await this.engine.render(facts, format);
+            const result = await this.engine.render(
+                withoutRefusedMark(facts),
+                format,
+            );
             if (renderViewRefused(result))
                 throw new Error('The runtime could not write this marking.');
             return result.rendered;

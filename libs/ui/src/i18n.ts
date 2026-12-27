@@ -24,6 +24,7 @@ export const defaultLocale = {
         'Puts the marking back to what it was before your last edit.',
     'rollup.incomplete':
         'Some markings were not read, so this marking may be incomplete.',
+    'rollup.refused': 'Not valid until these markings are corrected: {names}.',
     'banner.noMarking': 'No marking',
     'banner.pageMarking': 'Page marking',
     'banner.levelMarking': '{name} marking',

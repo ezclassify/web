@@ -97,41 +97,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "08745458daf326dd2082b8b41c55c75c970a011924a4c8df24fa7c7e39f07e49": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ti-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ti-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" },
-                            { "categoryId": "caveat", "conceptId": "NP" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "rendered": "SEALED//NOPOST"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "14b7f5a0e3f0b908c6b147f6c874e6c92cb12b26ef366f4bdb8f34fc0b831fb1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "0e0b21c04186981f1c85b14673307391301c96ef351cb8cd44644f1e6f0f9dde": {
             "body": {
                 "resolution": {
@@ -739,10 +704,25 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "level",
@@ -752,7 +732,7 @@
                     ],
                     "notices": [],
                     "rendered": "SEALED",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -3375,6 +3355,41 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": { "suggestions": [], "warnings": [] }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "14b7f5a0e3f0b908c6b147f6c874e6c92cb12b26ef366f4bdb8f34fc0b831fb1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c2a37483a0742a56f3b01706f9d87231224f4eed8b1e38cc68aa3c745d1c222f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ti-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ti-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" },
+                            { "categoryId": "caveat", "conceptId": "NP" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "rendered": "SEALED//NOPOST"
+                }
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "14b7f5a0e3f0b908c6b147f6c874e6c92cb12b26ef366f4bdb8f34fc0b831fb1",

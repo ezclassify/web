@@ -125,6 +125,12 @@ export interface FormsConfigState {
         levelId: string | null,
     ): ReadonlyMap<BucketKey, BucketAggregate>;
     /**
+     * What to say of a level's rollup that does not stand because markings in
+     * it were refused, naming them, or undefined when none was. Optional so
+     * non-instance contexts (tests) can omit it.
+     */
+    refusedStatement?(levelId: string | null): string | undefined;
+    /**
      * Report a host error: markup the runtime refuses to read. The rollup has
      * already left the element without a value when it calls this. Optional so
      * non-instance contexts (tests) can omit it.

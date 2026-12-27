@@ -772,7 +772,10 @@ function applyOutputValidity(
     const message =
         state.error ??
         (stale || instanceIncomplete.get(ctx) === true
-            ? t('rollup.incomplete')
+            ? ((state.level === undefined
+                  ? undefined
+                  : ctx.refusedStatement?.(state.level)) ??
+              t('rollup.incomplete'))
             : null);
     const field = holdsValue(el) ? el : null;
     if (message) {

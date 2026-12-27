@@ -1535,6 +1535,112 @@
             "method": "GET",
             "statusCode": 200
         },
+        "6e772be4ed311be7390e3ea91928e85de2a6452a6ceb886292e87e986d22144c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "two-scope-flow",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "two-scope-flow",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "conceptId": "EXEMPT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "COPIED"
+                                },
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "EXEMPT"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "exempt_code",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: An exemption names its exemption code.",
+                            "ruleId": "exempt-needs-code"
+                        },
+                        {
+                            "categoryId": "exempt_code",
+                            "id": "e4",
+                            "kind": "rule",
+                            "message": "An exemption names its exemption code.",
+                            "ruleId": "exempt-needs-code"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "concepts": ["COPIED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "concepts": ["EXEMPT"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH\nRelease: Exempt",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "70cdde567aca76365fc4291767f75110bcb0dec575dd2690a587ec32bfb9673d": {
             "body": {
                 "resolution": {
@@ -2314,107 +2420,6 @@
                 "contextId": "sbx-13794ea8f6d5da43bbec4f5af877335037d6fa0d4cf8e0c91927a6a55b243701"
             },
             "method": "PUT",
-            "statusCode": 200
-        },
-        "9d83d7333ca16d1a0f88aa4bfc339d9ad6414a8bd5949afe06f24359ed348083": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "conceptId": "EXEMPT",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "conceptId": "COPIED",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "HIGH" },
-                                {
-                                    "categoryId": "origin_type",
-                                    "conceptId": "COPIED"
-                                },
-                                {
-                                    "categoryId": "release_type",
-                                    "conceptId": "EXEMPT"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "categoryId": "exempt_code",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: An exemption names its exemption code.",
-                            "ruleId": "exempt-needs-code"
-                        },
-                        {
-                            "categoryId": "exempt_code",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "An exemption names its exemption code.",
-                            "ruleId": "exempt-needs-code"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "concepts": ["COPIED"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "concepts": ["EXEMPT"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH\nRelease: Exempt",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "9f1470ca99f8a76f139e0c11a0898eb99ad906e7effe58206f945292a5d5b0be": {

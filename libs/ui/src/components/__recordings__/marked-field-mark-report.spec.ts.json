@@ -481,6 +481,146 @@
             "method": "POST",
             "statusCode": 200
         },
+        "254960e2d9a7bf51487d163669e68b2f0217fc1191645710165202f86bc3956f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "sensitive_content",
+                            "conceptId": "FINANCIAL_INFORMATION",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "conceptId": "CEDAR_VALLEY_DISTRICT",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "PUBLIC"
+                                },
+                                {
+                                    "categoryId": "sensitive_content",
+                                    "conceptId": "FINANCIAL_INFORMATION"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "sensitive_content",
+                                    "conceptId": "FINANCIAL_INFORMATION"
+                                }
+                            ],
+                            "categoryId": "sensitive_content",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: PUBLIC cannot carry sensitive-content tags.",
+                            "ruleId": "public-has-no-sensitive-content"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "RESTRICTED"
+                                }
+                            ],
+                            "categoryId": "level",
+                            "id": "e4",
+                            "kind": "rule",
+                            "message": "Contributor 1: Financial information is confidential at minimum.",
+                            "ruleId": "financial-information-is-confidential"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "sensitive_content",
+                            "concepts": ["FINANCIAL_INFORMATION"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL//FINANCIAL INFORMATION",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "2a5a5d4b7f01d82ca69b2f1a3ef480c7d26404d8573138f56f1ed11529737800": {
             "body": {
                 "resolution": {
@@ -576,6 +716,147 @@
                     "rendered": "C",
                     "renders": {},
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2a6d18421b6933870df1f7a8b9686d172958ab5cb5cdce021e47c03142a9e763": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "PUBLIC",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "sensitive_content",
+                            "conceptId": "FINANCIAL_INFORMATION",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "PUBLIC"
+                                },
+                                {
+                                    "categoryId": "sensitive_content",
+                                    "conceptId": "FINANCIAL_INFORMATION"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "sensitive_content",
+                                    "conceptId": "FINANCIAL_INFORMATION"
+                                }
+                            ],
+                            "categoryId": "sensitive_content",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: PUBLIC cannot carry sensitive-content tags.",
+                            "ruleId": "public-has-no-sensitive-content"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "RESTRICTED"
+                                }
+                            ],
+                            "categoryId": "level",
+                            "id": "e4",
+                            "kind": "rule",
+                            "message": "Contributor 1: Financial information is confidential at minimum.",
+                            "ruleId": "financial-information-is-confidential"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "sensitive_content",
+                                    "conceptId": "FINANCIAL_INFORMATION"
+                                }
+                            ],
+                            "categoryId": "sensitive_content",
+                            "id": "e5",
+                            "kind": "rule",
+                            "message": "PUBLIC cannot carry sensitive-content tags.",
+                            "ruleId": "public-has-no-sensitive-content"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["PUBLIC"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "sensitive_content",
+                            "concepts": ["FINANCIAL_INFORMATION"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "PUBLIC//FINANCIAL INFORMATION",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -2233,7 +2514,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "50eec633976c78cf14a4152839931592bbf8feb41385b6f3dc4adb9b52fa9da4": {
+        "52ccc33aa6ccb4ab061fc624465dea80ff5f4ed94d8fe4a824d0fb7be5df5428": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2267,7 +2548,7 @@
                     "assertions": [
                         {
                             "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
+                            "conceptId": "PUBLIC",
                             "confidence": "certain",
                             "refused": true,
                             "source": "aggregate"
@@ -2280,15 +2561,22 @@
                             "source": "parse"
                         },
                         {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
+                            "categoryId": "permitted_schools",
+                            "conceptId": "OAKWOOD",
+                            "confidence": "certain",
                             "refused": true,
-                            "source": "aggregate"
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "DO_NOT_FORWARD",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
                         }
                     ],
                     "displayColor": {
-                        "background": "#6a1b9a",
+                        "background": "#2e7d32",
                         "text": "#ffffff"
                     },
                     "errors": [
@@ -2301,11 +2589,37 @@
                                 {
                                     "categoryId": "sensitive_content",
                                     "conceptId": "FINANCIAL_INFORMATION"
+                                },
+                                {
+                                    "categoryId": "permitted_schools",
+                                    "conceptId": "OAKWOOD"
+                                },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
                                 }
                             ],
                             "id": "e1",
                             "kind": "invalid-contributor",
                             "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: PUBLIC is an approved public version and cannot carry handling instructions.",
+                            "ruleId": "public-has-no-handling"
                         },
                         {
                             "affectedConcepts": [
@@ -2315,10 +2629,23 @@
                                 }
                             ],
                             "categoryId": "sensitive_content",
-                            "id": "e2",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "Contributor 1: PUBLIC cannot carry sensitive-content tags.",
                             "ruleId": "public-has-no-sensitive-content"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "permitted_schools",
+                                    "conceptId": "OAKWOOD"
+                                }
+                            ],
+                            "categoryId": "permitted_schools",
+                            "id": "e5",
+                            "kind": "rule",
+                            "message": "Contributor 1: PUBLIC cannot be limited to selected schools.",
+                            "ruleId": "public-has-no-school-limit"
                         },
                         {
                             "affectedConcepts": [
@@ -2332,31 +2659,75 @@
                                 }
                             ],
                             "categoryId": "level",
-                            "id": "e3",
+                            "id": "e6",
                             "kind": "rule",
                             "message": "Contributor 1: Financial information is confidential at minimum.",
                             "ruleId": "financial-information-is-confidential"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e7",
+                            "kind": "rule",
+                            "message": "PUBLIC is an approved public version and cannot carry handling instructions.",
+                            "ruleId": "public-has-no-handling"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "sensitive_content",
+                                    "conceptId": "FINANCIAL_INFORMATION"
+                                }
+                            ],
+                            "categoryId": "sensitive_content",
+                            "id": "e8",
+                            "kind": "rule",
+                            "message": "PUBLIC cannot carry sensitive-content tags.",
+                            "ruleId": "public-has-no-sensitive-content"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "permitted_schools",
+                                    "conceptId": "OAKWOOD"
+                                }
+                            ],
+                            "categoryId": "permitted_schools",
+                            "id": "e9",
+                            "kind": "rule",
+                            "message": "PUBLIC cannot be limited to selected schools.",
+                            "ruleId": "public-has-no-school-limit"
                         }
                     ],
                     "explanations": [
                         {
-                            "categoryId": "allow_sharing_with",
-                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                            "categoryId": "permitted_schools",
+                            "concepts": ["OAKWOOD"],
+                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "level",
-                            "concepts": ["CONFIDENTIAL"],
+                            "concepts": ["PUBLIC"],
                             "reason": "Selected the highest severity."
                         },
                         {
                             "categoryId": "sensitive_content",
                             "concepts": ["FINANCIAL_INFORMATION"],
                             "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["DO_NOT_FORWARD"],
+                            "reason": "Kept every distinct value from the participating inputs."
                         }
                     ],
                     "notices": [],
-                    "rendered": "CONFIDENTIAL//FINANCIAL INFORMATION",
+                    "rendered": "PUBLIC//FINANCIAL INFORMATION//OAKWOOD//DO NOT FORWARD",
                     "valid": false,
                     "warnings": []
                 }
@@ -2560,226 +2931,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "5c46e31e955fde4afce208f7c2f57e9af035f8937fc59e44c2cd326befc0b157": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "PUBLIC",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "sensitive_content",
-                            "conceptId": "FINANCIAL_INFORMATION",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "OAKWOOD",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "DO_NOT_FORWARD",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#2e7d32",
-                        "text": "#ffffff"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "PUBLIC"
-                                },
-                                {
-                                    "categoryId": "sensitive_content",
-                                    "conceptId": "FINANCIAL_INFORMATION"
-                                },
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "DO_NOT_FORWARD"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "DO_NOT_FORWARD"
-                                }
-                            ],
-                            "categoryId": "handling",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: PUBLIC is an approved public version and cannot carry handling instructions.",
-                            "ruleId": "public-has-no-handling"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "sensitive_content",
-                                    "conceptId": "FINANCIAL_INFORMATION"
-                                }
-                            ],
-                            "categoryId": "sensitive_content",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Contributor 1: PUBLIC cannot carry sensitive-content tags.",
-                            "ruleId": "public-has-no-sensitive-content"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                }
-                            ],
-                            "categoryId": "permitted_schools",
-                            "id": "e4",
-                            "kind": "rule",
-                            "message": "Contributor 1: PUBLIC cannot be limited to selected schools.",
-                            "ruleId": "public-has-no-school-limit"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "CONFIDENTIAL"
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "RESTRICTED"
-                                }
-                            ],
-                            "categoryId": "level",
-                            "id": "e5",
-                            "kind": "rule",
-                            "message": "Contributor 1: Financial information is confidential at minimum.",
-                            "ruleId": "financial-information-is-confidential"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "DO_NOT_FORWARD"
-                                }
-                            ],
-                            "categoryId": "handling",
-                            "id": "e6",
-                            "kind": "rule",
-                            "message": "PUBLIC is an approved public version and cannot carry handling instructions.",
-                            "ruleId": "public-has-no-handling"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "sensitive_content",
-                                    "conceptId": "FINANCIAL_INFORMATION"
-                                }
-                            ],
-                            "categoryId": "sensitive_content",
-                            "id": "e7",
-                            "kind": "rule",
-                            "message": "PUBLIC cannot carry sensitive-content tags.",
-                            "ruleId": "public-has-no-sensitive-content"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                }
-                            ],
-                            "categoryId": "permitted_schools",
-                            "id": "e8",
-                            "kind": "rule",
-                            "message": "PUBLIC cannot be limited to selected schools.",
-                            "ruleId": "public-has-no-school-limit"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "permitted_schools",
-                            "concepts": ["OAKWOOD"],
-                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["PUBLIC"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "sensitive_content",
-                            "concepts": ["FINANCIAL_INFORMATION"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["DO_NOT_FORWARD"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "PUBLIC//FINANCIAL INFORMATION//OAKWOOD//DO NOT FORWARD",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "5d5cd98ae5714eee600eb6063b360bd4c9fc6727859ab0cd1935ce87bf5be1f8": {
             "body": {
                 "resolution": {
@@ -2832,6 +2983,120 @@
                         "text": "#ffffff"
                     },
                     "rendered": "C"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5e1e8d97ef16375b5e51cb4434dacd41c2785978e81dfcb834d04b4602f0a43d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "sensitive_content",
+                            "conceptId": "FINANCIAL_INFORMATION",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "conceptId": "CEDAR_VALLEY_DISTRICT",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                },
+                                {
+                                    "categoryId": "sensitive_content",
+                                    "conceptId": "FINANCIAL_INFORMATION"
+                                },
+                                {
+                                    "categoryId": "allow_sharing_with",
+                                    "conceptId": "CEDAR_VALLEY_DISTRICT"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "sensitive_content",
+                            "concepts": ["FINANCIAL_INFORMATION"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL//FINANCIAL INFORMATION",
+                    "valid": false,
+                    "warnings": []
                 }
             },
             "headers": {
@@ -6024,92 +6289,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "a859b25b6288f872cb1e09d75763ab1bf1fb6dcc1f3b84401f832f3baa630518": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "sensitive_content",
-                            "conceptId": "FINANCIAL_INFORMATION",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#6a1b9a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["CONFIDENTIAL"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "sensitive_content",
-                            "concepts": ["FINANCIAL_INFORMATION"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "CONFIDENTIAL//FINANCIAL INFORMATION",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "ab57eb31028015bec07554a905f0d439ea6812194a7d5cc2963b4f75b5a6789c": {
             "body": {
                 "resolution": {
@@ -6317,142 +6496,6 @@
                     "rendered": "C//FINANCIAL",
                     "renders": {},
                     "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "ba9d6363d97d324e1ed02385ba27a8cd96b43b0c054e9f4dc9fa57ec44294c7f": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "PUBLIC",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "sensitive_content",
-                            "conceptId": "FINANCIAL_INFORMATION",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#2e7d32",
-                        "text": "#ffffff"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "PUBLIC"
-                                },
-                                {
-                                    "categoryId": "sensitive_content",
-                                    "conceptId": "FINANCIAL_INFORMATION"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "sensitive_content",
-                                    "conceptId": "FINANCIAL_INFORMATION"
-                                }
-                            ],
-                            "categoryId": "sensitive_content",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: PUBLIC cannot carry sensitive-content tags.",
-                            "ruleId": "public-has-no-sensitive-content"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "CONFIDENTIAL"
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "RESTRICTED"
-                                }
-                            ],
-                            "categoryId": "level",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Contributor 1: Financial information is confidential at minimum.",
-                            "ruleId": "financial-information-is-confidential"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "sensitive_content",
-                                    "conceptId": "FINANCIAL_INFORMATION"
-                                }
-                            ],
-                            "categoryId": "sensitive_content",
-                            "id": "e4",
-                            "kind": "rule",
-                            "message": "PUBLIC cannot carry sensitive-content tags.",
-                            "ruleId": "public-has-no-sensitive-content"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["PUBLIC"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "sensitive_content",
-                            "concepts": ["FINANCIAL_INFORMATION"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "PUBLIC//FINANCIAL INFORMATION",
-                    "valid": false,
                     "warnings": []
                 }
             },

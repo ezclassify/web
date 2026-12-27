@@ -777,16 +777,32 @@
                             "categoryId": "head",
                             "conceptId": "SAME",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "values",
                             "conceptId": "A",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "head", "conceptId": "SAME" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "head",
@@ -801,7 +817,7 @@
                     ],
                     "notices": [],
                     "rendered": "SAME/A",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -1909,10 +1925,25 @@
                             "categoryId": "head",
                             "conceptId": "SAME",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "head", "conceptId": "SAME" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "head",
@@ -1922,7 +1953,7 @@
                     ],
                     "notices": [],
                     "rendered": "SAME",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -2254,6 +2285,51 @@
             "statusCode": 200
         },
         "88a5cde2ef6a1a20b8ba4a4449939445e9cfaa9c5c413134d8a71f5a2f591c30": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-dependency-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-dependency-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "values",
+                            "conceptId": "A",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "values",
+                            "concepts": ["A"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "A",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "98a5ce8b8b96c81e2e0aea663367b7867a0752fe1b5b8f6f1b876371e5e089fd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8ef006e70dc248c901ed093f715716d40fb36ccd0d31b032cb826c91bd2b00f8": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2993,51 +3069,6 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "00c1480cc66abd5b30c779085113e916262c5ed6a530b0a16e78ca50399c1385",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "abd03baf705d8780e927aa718753c04915f23176164f7bef8f02985f54813b59": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-dependency-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-dependency-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "values",
-                            "conceptId": "A",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "values",
-                            "concepts": ["A"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "A",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "98a5ce8b8b96c81e2e0aea663367b7867a0752fe1b5b8f6f1b876371e5e089fd",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3933,11 +3964,16 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "head", "conceptId": "SAME" }
                             ],
                             "categoryId": "head",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "stand-in-requires-whole",
                             "message": "Contributor 1: SAME stands for the whole's Values, so this part needs a valid whole to take them from."
                         }

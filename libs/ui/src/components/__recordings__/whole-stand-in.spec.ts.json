@@ -613,70 +613,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "04e0d2c3e1e3bbb6be2d2de63b3c28391f0a622e41f8048d49b4edfe8d9a6635": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH//SHARE",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "0512f1c1beb8ed232514966b23376589ee3094ef9f9f0b84318406730db76501": {
             "body": {
                 "resolution": {
@@ -837,6 +773,97 @@
                     "rendered": "JOINT L//SHARE",
                     "renders": {},
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0690f50dad47feb6049e398a71d1f072b7586b45482f99517478c7acddd0ba1a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "CLOSED"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["CLOSED", "SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE/CLOSED",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -1080,72 +1107,6 @@
                     "proposedFixes": [],
                     "rendered": "JOINT L//SHARE",
                     "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "0bd10ae4f0fe39d93796a71873028d4f41c7f4633e3e01cc3cb0cab90adff0df": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "CLOSED",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["CLOSED", "SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH//SHARE/CLOSED",
                     "valid": true,
                     "warnings": []
                 }
@@ -2487,7 +2448,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1f5492ef99a6911a7100ceafea6aa347839c7702429e087d14112d65d2655109": {
+        "20fcdc4e542d41cdac87e168f048a312bfd93c1a124f87592125adff957da0b3": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2533,8 +2494,13 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
-                            "categoryId": "partners",
                             "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: Name the partners in this part or in its whole.",
                             "ruleId": "share-names-partners"
@@ -2547,13 +2513,13 @@
                                 }
                             ],
                             "categoryId": "handling",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "stand-in-requires-whole",
                             "message": "Contributor 1: SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
                         },
                         {
                             "categoryId": "partners",
-                            "id": "e4",
+                            "id": "e5",
                             "kind": "rule",
                             "message": "Name the partners in this part or in its whole.",
                             "ruleId": "share-names-partners"
@@ -4386,11 +4352,33 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
-                            "categoryId": "handling",
                             "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: Say how the whole is handled.",
                             "ruleId": "whole-says-how-it-is-handled"
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e4",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e5",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
                         }
                     ],
                     "explanations": [
@@ -5051,66 +5039,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "34c5234133e96f217ba772e23a57c603b829c988b3fd59bafbc86f2c2086b753": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH//SHARE",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "35065503a10118eb26840146645249e9c3b47331109b09c1edf61a792ffa5e98": {
             "body": {
                 "resolution": {
@@ -5562,6 +5490,100 @@
                     ],
                     "rendered": "[unrepresentable:ambiguous-identity]",
                     "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "38cf2990a6b695d75ec44ea76df72d591f56c0adadf815b9df49e49445a8da84": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e4",
+                            "kind": "rule",
+                            "message": "Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//SHARE",
                     "valid": false,
                     "warnings": []
                 }
@@ -7160,6 +7182,135 @@
             "method": "POST",
             "statusCode": 200
         },
+        "533100948d4870499cc059cfacccf84c28b63bc9807e82e0ef96d13d8e784a77": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "SOUTH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "NORTH"
+                                },
+                                { "categoryId": "owners", "conceptId": "SOUTH" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e3",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e4",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "551aed7b2d1050d7facaa96820b773b8131a945034b81e9849de0ff43d09f0f2": {
             "body": {
                 "resolution": {
@@ -7758,76 +7909,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "5953d7f69e88d7fbc7ecaef569a1af62b7bf8308cd840a8e0149823fd6aab134": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "CLOSED",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["CLOSED", "SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH//SHARE/CLOSED",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "5bcb37e0bb38d8577175ff561e787340890a4062795df151eed8f2b94b50d630": {
             "body": {
                 "resolution": {
@@ -8011,134 +8092,6 @@
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
                     "renders": {},
                     "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "5c3077fdf2f8633ad94ab72148e88f64a3e0394ea574cf95e67b1b1581569634": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "HIGH" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE"
-                                },
-                                {
-                                    "categoryId": "owner_shorthand",
-                                    "conceptId": "JOINT-AS-WHOLE"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
-                        },
-                        {
-                            "categoryId": "owners",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Contributor 1: Name the joint owners in this part or in its whole.",
-                            "ruleId": "joint-names-owners"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE"
-                                }
-                            ],
-                            "categoryId": "handling",
-                            "id": "e4",
-                            "kind": "stand-in-requires-whole",
-                            "message": "Contributor 1: SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "owner_shorthand",
-                                    "conceptId": "JOINT-AS-WHOLE"
-                                }
-                            ],
-                            "categoryId": "owner_shorthand",
-                            "id": "e5",
-                            "kind": "stand-in-requires-whole",
-                            "message": "Contributor 1: JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "id": "e6",
-                            "kind": "rule",
-                            "message": "Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH//SHARE",
-                    "valid": false,
                     "warnings": []
                 }
             },
@@ -8963,8 +8916,13 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
-                            "categoryId": "owners",
                             "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "owners",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: Name the joint owners in this part or in its whole.",
                             "ruleId": "joint-names-owners"
@@ -9839,28 +9797,58 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "BRAVO",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "owners",
@@ -9884,7 +9872,7 @@
                     ],
                     "notices": [],
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -10195,7 +10183,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "7dd657dbb2ff11187174fe8db69f3e55b655c0507181e491bbc15a565f20d43e": {
+        "7bbf994d1c3e2659d53b8e8e2157ff1ca6cc908e5e325a4a582918ba5a355718": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -10210,33 +10198,62 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" },
-                            { "categoryId": "handling", "conceptId": "SHARE" }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "owner_shorthand",
-                                "conceptId": "JOINT-AS-WHOLE"
-                            }
-                        ],
-                        "unrepresentable": [
-                            {
-                                "conceptId": "LOW",
-                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
-                                "reason": "ambiguous-identity"
-                            },
-                            {
-                                "conceptId": "SHARE",
-                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
-                                "reason": "ambiguous-identity"
-                            }
-                        ]
-                    },
-                    "rendered": "[unrepresentable:ambiguous-identity]"
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//SHARE",
+                    "valid": false,
+                    "warnings": []
                 }
             },
             "headers": {
@@ -11671,15 +11688,20 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
-                            "categoryId": "partners",
                             "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: Name the partners in this part or in its whole.",
                             "ruleId": "share-names-partners"
                         },
                         {
                             "categoryId": "owners",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "Contributor 1: Name the joint owners in this part or in its whole.",
                             "ruleId": "joint-names-owners"
@@ -11692,7 +11714,7 @@
                                 }
                             ],
                             "categoryId": "handling",
-                            "id": "e4",
+                            "id": "e5",
                             "kind": "stand-in-requires-whole",
                             "message": "Contributor 1: SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
                         },
@@ -11704,13 +11726,13 @@
                                 }
                             ],
                             "categoryId": "owner_shorthand",
-                            "id": "e5",
+                            "id": "e6",
                             "kind": "stand-in-requires-whole",
                             "message": "Contributor 1: JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
                         },
                         {
                             "categoryId": "partners",
-                            "id": "e6",
+                            "id": "e7",
                             "kind": "rule",
                             "message": "Name the partners in this part or in its whole.",
                             "ruleId": "share-names-partners"
@@ -11746,83 +11768,6 @@
                             "message": "Unable to compare with invalid whole."
                         }
                     ]
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8aca16248a9762567d0200ead2e744180dd90e66196b3b554e0c3ff667fc5c66": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "owners",
-                            "conceptId": "NORTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "owners",
-                            "conceptId": "SOUTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
-                    "valid": true,
-                    "warnings": []
                 }
             },
             "headers": {
@@ -13715,6 +13660,246 @@
             "method": "POST",
             "statusCode": 200
         },
+        "9cffedbe31a72e9c41bbd089d4a66c1f62e891601e248f53c72f1a849789be36": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "concepts": ["ALPHA", "BRAVO"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "9e485e0ca2a8082494650617cfd5aeea02f56cc05a9812078ea9bbf6d8c31d92": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "id": "e4",
+                            "kind": "rule",
+                            "message": "Contributor 1: Name the joint owners in this part or in its whole.",
+                            "ruleId": "joint-names-owners"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e5",
+                            "kind": "stand-in-requires-whole",
+                            "message": "Contributor 1: SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "categoryId": "owner_shorthand",
+                            "id": "e6",
+                            "kind": "stand-in-requires-whole",
+                            "message": "Contributor 1: JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e7",
+                            "kind": "rule",
+                            "message": "Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "owner_shorthand",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "a00123a293558aa6895ce4302e671fe872851bdd28c85ef847502077550c8539": {
             "body": {
                 "resolution": {
@@ -14849,95 +15034,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "a89b9cebe926a71f5e7077917df87ef1425d8cd1f91d820c6e7ca37ea32e86af": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "LOW" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
-                        },
-                        {
-                            "categoryId": "partners",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW//SHARE",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "a8afc8235f31a7da752b3c4ddc8b0cfe49ec61350be3e30babac14edeaaddb18": {
             "body": {
                 "resolution": {
@@ -15337,22 +15433,43 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "CLOSED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "owners",
@@ -15371,7 +15488,7 @@
                     ],
                     "notices": [],
                     "rendered": "HIGH//SHARE/CLOSED",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -15587,6 +15704,90 @@
                     "notices": [],
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b23f25e080406117705175a7f353eb4a768943acee0de40bc83445a82946e705": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -16720,15 +16921,20 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
-                            "categoryId": "partners",
                             "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: Name the partners in this part or in its whole.",
                             "ruleId": "share-names-partners"
                         },
                         {
                             "categoryId": "owners",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "Contributor 1: Name the joint owners in this part or in its whole.",
                             "ruleId": "joint-names-owners"
@@ -16741,7 +16947,7 @@
                                 }
                             ],
                             "categoryId": "handling",
-                            "id": "e4",
+                            "id": "e5",
                             "kind": "stand-in-requires-whole",
                             "message": "Contributor 1: SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
                         },
@@ -16753,13 +16959,13 @@
                                 }
                             ],
                             "categoryId": "owner_shorthand",
-                            "id": "e5",
+                            "id": "e6",
                             "kind": "stand-in-requires-whole",
                             "message": "Contributor 1: JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
                         },
                         {
                             "categoryId": "partners",
-                            "id": "e6",
+                            "id": "e7",
                             "kind": "rule",
                             "message": "Name the partners in this part or in its whole.",
                             "ruleId": "share-names-partners"
@@ -17435,22 +17641,76 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "NORTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "NORTH"
+                                },
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e3",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e4",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "owners",
@@ -17478,7 +17738,7 @@
                     ],
                     "notices": [],
                     "rendered": "HIGH NORTH//SHARE",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -17892,6 +18152,110 @@
             "method": "POST",
             "statusCode": 200
         },
+        "d48e84ea7ba66b2ac3527385a4718fbaa40e1114e49983000c6e9bae1505a140": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "CLOSED"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e3",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e4",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["CLOSED", "SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE/CLOSED",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "d57e86b75222b182e9de6cad8920550369f1f8b4da0074f727c2bac699f5cf1c": {
             "body": {
                 "resolution": {
@@ -18193,66 +18557,6 @@
                     },
                     "rendered": "JOINT L//SHARE",
                     "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d8c0f5c93fc7f4b5d1cf5b809c6c78ba7c1ec7e5845fbe1701701b92bb43c49b": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW//SHARE",
                     "valid": true,
                     "warnings": []
                 }
@@ -19057,28 +19361,50 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "NORTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "SOUTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "owners",
@@ -19102,7 +19428,7 @@
                     ],
                     "notices": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -19768,6 +20094,133 @@
             "method": "POST",
             "statusCode": 200
         },
+        "f063ab431d19d59709b8757592d3c23afa4d5ee87a09ee886de38f37bc748eb0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "SOUTH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "NORTH"
+                                },
+                                { "categoryId": "owners", "conceptId": "SOUTH" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "concepts": ["ALPHA", "BRAVO"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "f0f118a48adf0e261911652bc5e2f8439ee6503fdbcac78950ad43307455d228": {
             "body": {
                 "resolution": {
@@ -20051,6 +20504,86 @@
                     },
                     "rendered": "[unrepresentable:ambiguous-identity]",
                     "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f1deabc8bd3e3f4422854ebcebc7495e0abc5d72860d47ca940d6ecb8a134128": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE",
                     "valid": false,
                     "warnings": []
                 }
@@ -20802,15 +21335,20 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
-                            "categoryId": "partners",
                             "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: Name the partners in this part or in its whole.",
                             "ruleId": "share-names-partners"
                         },
                         {
                             "categoryId": "partners",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "Name the partners in this part or in its whole.",
                             "ruleId": "share-names-partners"

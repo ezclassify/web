@@ -3026,12 +3026,17 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "level", "conceptId": "U" },
                                 { "categoryId": "level", "conceptId": "S" }
                             ],
                             "categoryId": "level",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "single-category",
                             "message": "Contributor 1: Level allows one value; U and S were given."
                         }

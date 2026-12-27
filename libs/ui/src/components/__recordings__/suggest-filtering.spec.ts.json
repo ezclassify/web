@@ -2466,8 +2466,28 @@
                     ],
                     "errors": [
                         {
-                            "categoryId": "level",
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OUR_SCHOOL"
+                                },
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "FILED"
+                                }
+                            ],
                             "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "level",
+                            "id": "e3",
                             "kind": "required-category",
                             "message": "Minimum audience level is required.",
                             "ruleId": "level-required"

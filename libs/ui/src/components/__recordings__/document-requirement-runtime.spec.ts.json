@@ -1013,7 +1013,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "7b3b37d73e634379653e276bc12fcd276bac25bc4f2baa51dbf03a46a9cd89e4": {
+        "78d38d51c6fd564dab5db72d7a91e270c0b2bbf5a2ffd9a42cba645aad729157": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1034,10 +1034,25 @@
                             "categoryId": "tier",
                             "conceptId": "T_TOP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tier", "conceptId": "T_TOP" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "tier",
@@ -1047,7 +1062,7 @@
                     ],
                     "notices": [],
                     "rendered": "TOP",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -2598,6 +2613,66 @@
                     "notices": [],
                     "rendered": "LOW",
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "6527c3eabeabe64d6477f5683751c71bdcf4f9e184d637ff976f88690caf3600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e02c19ad909c39290b9302defd8055f3e1383c260c0b7b83ae46dff137af68b4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "document-note",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "document-note",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "tier",
+                            "conceptId": "T_TOP",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tier", "conceptId": "T_TOP" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "tier",
+                            "concepts": ["T_TOP"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "TOP",
+                    "valid": false,
                     "warnings": []
                 }
             },

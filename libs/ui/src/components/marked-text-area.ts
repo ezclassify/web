@@ -44,7 +44,11 @@ import {
     usesPhoneMarkingActions,
     type MarkingSpan,
 } from './marking-touch-actions';
-import { assertionFactKey, withoutTakenFromWhole } from '../assertion-identity';
+import {
+    assertionFactKey,
+    withoutRefusedMark,
+    withoutTakenFromWhole,
+} from '../assertion-identity';
 import { renderViewRefused } from '../render-refusal';
 import { t } from '../i18n';
 import { createAnnouncer } from './accessibility-helpers';
@@ -1142,7 +1146,10 @@ export class MarkedTextArea extends MarkedFieldBase<HTMLTextAreaElement> {
                     return { entryId, marking: previous?.marking ?? '' };
                 if (!state.assertions.length) return { entryId, marking: '' };
                 const result = await Promise.resolve(
-                    this.engine.render(state.assertions, this.scanFormat),
+                    this.engine.render(
+                        withoutRefusedMark(state.assertions),
+                        this.scanFormat,
+                    ),
                 );
                 // A refused write is the engine's marker: the entry keeps
                 // the marking it holds.

@@ -6278,132 +6278,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "567a7efa220de17ccdeaadd686cea29965a1209eafc8013e171716cda9ccf23c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "RESTRICTED",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "sensitive_content",
-                            "conceptId": "FINANCIAL_INFORMATION",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
-                            "refused": true,
-                            "source": "aggregate"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#c62828",
-                        "text": "#ffffff"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "INTERNAL"
-                                },
-                                {
-                                    "categoryId": "sensitive_content",
-                                    "conceptId": "FINANCIAL_INFORMATION"
-                                },
-                                {
-                                    "categoryId": "allow_sharing_with",
-                                    "conceptId": "CEDAR_VALLEY_DISTRICT"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "CONFIDENTIAL"
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "RESTRICTED"
-                                }
-                            ],
-                            "categoryId": "level",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: Financial information is confidential at minimum.",
-                            "ruleId": "financial-information-is-confidential"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["RESTRICTED"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "sensitive_content",
-                            "concepts": ["FINANCIAL_INFORMATION"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "RESTRICTED//FINANCIAL INFORMATION",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "5dd457f05e030474f3c704b5a0d03413253885b9979cf38f0a35f67a2cd18f0f": {
             "body": {
                 "resolution": {
@@ -13120,6 +12994,137 @@
                     "notices": [],
                     "rendered": "RESTRICTED//FINANCIAL INFORMATION/SECURE ASSESSMENTS",
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d371fcaa5cd53a47f798bd921ad24e13e0c8f30861e9b02b891b0ff831266871": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "RESTRICTED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "sensitive_content",
+                            "conceptId": "FINANCIAL_INFORMATION",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "conceptId": "CEDAR_VALLEY_DISTRICT",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "INTERNAL"
+                                },
+                                {
+                                    "categoryId": "sensitive_content",
+                                    "conceptId": "FINANCIAL_INFORMATION"
+                                },
+                                {
+                                    "categoryId": "allow_sharing_with",
+                                    "conceptId": "CEDAR_VALLEY_DISTRICT"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "RESTRICTED"
+                                }
+                            ],
+                            "categoryId": "level",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: Financial information is confidential at minimum.",
+                            "ruleId": "financial-information-is-confidential"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["RESTRICTED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "sensitive_content",
+                            "concepts": ["FINANCIAL_INFORMATION"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "RESTRICTED//FINANCIAL INFORMATION",
+                    "valid": false,
                     "warnings": []
                 }
             },

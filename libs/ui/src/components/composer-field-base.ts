@@ -52,10 +52,23 @@ export abstract class ComposerFieldBase extends ComponentBase {
         });
         this.container.appendChild(this.view.announcer);
         noteAnchor.insertAdjacentElement('afterend', this.view.note);
-        this.controller.subscribe((snapshot) =>
-            this.reportUnverified(snapshot.unverified),
-        );
+        this.controller.subscribe((snapshot) => {
+            this.reportUnverified(snapshot.unverified);
+            this.reportRefusedDraft(snapshot.invalid && snapshot.dirty);
+        });
     }
+
+    /**
+     * Say when the field keeps text it could not commit: the marking the page
+     * holds for it is then not the one the field shows.
+     */
+    private reportRefusedDraft(refused: boolean): void {
+        if (refused === this.draftRefused) return;
+        this.draftRefused = refused;
+        this.options.onDraftRefused?.(refused);
+    }
+
+    private draftRefused = false;
 
     /**
      * The open list covers the note under the field: say there, too, that the
@@ -102,6 +115,7 @@ export abstract class ComposerFieldBase extends ComponentBase {
             () => {
                 this.setShareFailed(false);
                 this.reportUnverified(false);
+                this.reportRefusedDraft(false);
                 this.destroyClearButton();
                 this.removeRuleErrors();
                 this._destroyed = true;

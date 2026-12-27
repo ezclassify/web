@@ -2,6 +2,32 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
+        "02772d6da4e1c90fd8216739057d22a7e445ece19ec1a5381642b7aeb088b547": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "detail": { "field": "/document/parts" },
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
+        "04776a847aa390e05fa68dcac4787c8eb5952f310d6e5cac5b7426e7c1fce620": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "detail": { "field": "/assertions/0/refused" },
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
         "0586ded6f1e3ceb463850e249786e1ef5c28f48ef33c80c24bc2121f92df24fd": {
             "body": {
                 "access": {
@@ -38,6 +64,1179 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "0801d5c0b61f1ac7d81a62f621a1ded47e4e46ef9dfeeda0a4e01c040bea3458": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "CONFIDENTIAL",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0f74d8a82629754845dbf2de3fbdd55e1ade89d3d0024071fae091ec0892eba9": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "detail": { "field": "/document/parts" },
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
+        "0fc27ee69cc78bd86138aa53847a5cd241428d3f71c560ee6fdccab9d7d5e7ab": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "103911aa86f2a2124f879b2eb8c0252f50fbd8ec967ad9d0f68d8fef59bf3c02": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "16c5d36c98163f3162993dd2875ad970f401060dbc4fb4a833ff21ddc8e5f82f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "granted": true,
+                    "rules": [
+                        {
+                            "name": "Protection clearance",
+                            "outcome": "granted",
+                            "rule": {
+                                "artifact": {
+                                    "id": "cedar-valley-handling-access",
+                                    "kind": "access",
+                                    "version": "1.0.0"
+                                },
+                                "ruleDigest": "sha256:fbee98c8e10ea3ed8050d220059274e1fdc0624020db74a94f73a1bd6f2eba4f",
+                                "ruleId": "protection-clearance"
+                            }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1a91635ed791811a486cd43e114525652437c56809333d6a8a9405b80abe62ca": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "detail": { "field": "/document/parts" },
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
+        "1c6d2059415cc62745fb42430e91ddbf7deb8e07af664f46bd58832c77b6439e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "PUBLIC",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "DO_NOT_FORWARD",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "PUBLIC"
+                                },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: PUBLIC is an approved public version and cannot carry handling instructions.",
+                            "ruleId": "public-has-no-handling"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e4",
+                            "kind": "rule",
+                            "message": "PUBLIC is an approved public version and cannot carry handling instructions.",
+                            "ruleId": "public-has-no-handling"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["PUBLIC"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["DO_NOT_FORWARD"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "PUBLIC//DO NOT FORWARD",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "22f065addeba3f91c3d628ee92696f070037b89aef7dd8142b1560a4ac7f75f3": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CONFIDENTIAL",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "257d4f792b7700fd2405171722604d8b9cf41b0addee5329aff183ea5b8d7b5f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": true,
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "excess": [],
+                    "excessLabels": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "missing": [],
+                    "missingLabels": [],
+                    "rendered": "CONFIDENTIAL"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "32e1854b332e1b1cbe0cfe64ee64f580c1de9d488cfc882ce4587683a45d9ad2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "334452cccf0dc99afe6487681478df6a9d8ccadfdba60f023faa5b7ab6de6508": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
+        "38c9f08b70400817af0c0b781967c0ff317d9c139da7ee891018c924425ce1af": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Choose a protection level.",
+                            "ruleId": "protection-level-required"
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "recognition-incomplete",
+                            "message": "The input does not read as a marking."
+                        },
+                        {
+                            "id": "e3",
+                            "kind": "unmatched-token",
+                            "message": "\"scribble\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "unrecognized",
+                        "unmatched": [
+                            {
+                                "span": { "end": 8, "start": 0 },
+                                "text": "scribble"
+                            }
+                        ]
+                    },
+                    "rendered": "scribble",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "39059977f260412a6a8bff02c3f5a1e994f263d9c22eb7e97f65d28f10c988d4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3cca2d68a0bad4de849615c01a4c7c404d9643a0510a132c389aa2f5f7f00279": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "detail": { "field": "/document/parts" },
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
+        "4a43d46d2ecaa1cd13e89f1757850a92b75068b22d776efd4d61b2788135f370": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking; the rest is not recognized."
+                        },
+                        {
+                            "didYouMean": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "REDACT_BEFORE_RELEASE"
+                                }
+                            ],
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"REDACTT\" was not recognized: it matched no known concept and will be kept visible in the rendered marking. Did you mean \"REDACT\"?"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "REDACT_BEFORE_RELEASE"
+                                }
+                            ],
+                            "displayColor": {
+                                "background": "#6a1b9a",
+                                "text": "#ffffff"
+                            },
+                            "keeps": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                }
+                            ],
+                            "message": "Replace \"REDACTT\" with \"REDACT BEFORE RELEASE\".",
+                            "removes": [],
+                            "rendered": "CONFIDENTIAL//REDACT BEFORE RELEASE",
+                            "resolves": ["e1", "e2"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 21, "start": 14 },
+                                "text": "REDACTT"
+                            }
+                        ]
+                    },
+                    "rendered": "CONFIDENTIAL//REDACTT",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "51fd509cdfd6d5929fb2c8ddd438def50a977064a5f05c02bb9be0a687a8d743": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Choose a protection level.",
+                            "ruleId": "protection-level-required"
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "recognition-incomplete",
+                            "message": "The input does not read as a marking."
+                        },
+                        {
+                            "id": "e3",
+                            "kind": "unmatched-token",
+                            "message": "\"scribble\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "unrecognized",
+                        "unmatched": [
+                            {
+                                "span": { "end": 8, "start": 0 },
+                                "text": "scribble"
+                            }
+                        ]
+                    },
+                    "rendered": "scribble",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "617b36a5597402fa475824e7a1ba7f96238d56aa552d0d55bb9c81de54608087": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "CONFIDENTIAL",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "684f9273e51a382772ace589bc87aca764b4b8438dcc9d7ff371cf95f1a75ecf": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
+        "81b42267abd5723c580cc8e24936acccc496726d97717371a75d6c00c7152491": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "covered": true,
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "excess": [],
+                    "excessLabels": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "missing": [],
+                    "missingLabels": [],
+                    "rendered": "CONFIDENTIAL"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "864d4775c60b410ccbfbea3ac2ef78a3375d19ba65c07b00457220111fbe54de": {
@@ -226,6 +1425,84 @@
             "method": "GET",
             "statusCode": 200
         },
+        "8e94f76d2307ef3720bae385109e279fc0dc8aa74eb38df37206b36aee4fd33e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "categoryId": "level",
+                            "id": "e2",
+                            "kind": "required-category",
+                            "message": "Contributor 2: Choose a protection level.",
+                            "ruleId": "protection-level-required"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "90c8ea90a38da5334e1dcfd069dbcde1909a2a2b09c8f58dd6ad77f64757dd34": {
             "body": {
                 "resolution": {
@@ -295,6 +1572,19 @@
             "method": "POST",
             "statusCode": 200
         },
+        "9f64f827c9d9b51de323ebfc35a667893c6e821abee09579379638f5b5695989": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "detail": { "field": "/document/parts" },
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
         "a4fc7d381b133ca720e3963691903f79c6241ea8f5d55dfd8e13508142e50b91": {
             "body": {
                 "resolution": {
@@ -348,6 +1638,311 @@
                     ],
                     "notices": [],
                     "rendered": "PUBLIC",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a94c38f65b302b54f916ab0f60786b60f800fb32cae4b613fac7b78adedf9c09": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking; the rest is not recognized."
+                        },
+                        {
+                            "didYouMean": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "REDACT_BEFORE_RELEASE"
+                                }
+                            ],
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"REDACTT\" was not recognized: it matched no known concept and will be kept visible in the rendered marking. Did you mean \"REDACT\"?"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "REDACT_BEFORE_RELEASE"
+                                }
+                            ],
+                            "displayColor": {
+                                "background": "#6a1b9a",
+                                "text": "#ffffff"
+                            },
+                            "keeps": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                }
+                            ],
+                            "message": "Replace \"REDACTT\" with \"REDACT BEFORE RELEASE\".",
+                            "removes": [],
+                            "rendered": "CONFIDENTIAL//REDACT BEFORE RELEASE",
+                            "resolves": ["e1", "e2"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 21, "start": 14 },
+                                "text": "REDACTT"
+                            }
+                        ]
+                    },
+                    "rendered": "CONFIDENTIAL//REDACTT",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b0b62cc5e353f2c55358c6401bf8c26d6ad9f32537ccaa28d0523d1b84c746b5": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "detail": { "field": "/document/parts" },
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
+        "b1c1c11bd244a186a96552b9b8682f51ae045dd258b57627c8e98ccec8c35c33": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Choose a protection level.",
+                            "ruleId": "protection-level-required"
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "recognition-incomplete",
+                            "message": "The input does not read as a marking."
+                        },
+                        {
+                            "id": "e3",
+                            "kind": "unmatched-token",
+                            "message": "\"scribble\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "status": "unrecognized",
+                        "unmatched": [
+                            {
+                                "span": { "end": 8, "start": 0 },
+                                "text": "scribble"
+                            }
+                        ]
+                    },
+                    "rendered": "scribble",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b6ec681f1c6088716f75610a077711182b479e69e49b7e1399ab968c77415722": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "CONFIDENTIAL",
+                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }
@@ -627,6 +2222,70 @@
             "method": "GET",
             "statusCode": 200
         },
+        "d3b4e9b4f7f81c383e5396c37bc034b935dc472d592a2aa66927ae68055cbac3": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "d6331be7b0cb55f9b4db2fe26d9b8bc80166f36b0561644db832b237a1ace62e": {
             "body": {
                 "resolution": {
@@ -686,6 +2345,136 @@
                     "rendered": "PUBLIC",
                     "renders": {},
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d779eec030430973cc7f9b0aec23ee13e5c2926cd1de856c382fccb002259128": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking; the rest is not recognized."
+                        },
+                        {
+                            "didYouMean": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "REDACT_BEFORE_RELEASE"
+                                }
+                            ],
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"REDACTT\" was not recognized: it matched no known concept and will be kept visible in the rendered marking. Did you mean \"REDACT\"?"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "REDACT_BEFORE_RELEASE"
+                                }
+                            ],
+                            "displayColor": {
+                                "background": "#6a1b9a",
+                                "text": "#ffffff"
+                            },
+                            "keeps": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                }
+                            ],
+                            "message": "Replace \"REDACTT\" with \"REDACT BEFORE RELEASE\".",
+                            "removes": [],
+                            "rendered": "CONFIDENTIAL//REDACT BEFORE RELEASE",
+                            "resolves": ["e1", "e2"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 21, "start": 14 },
+                                "text": "REDACTT"
+                            }
+                        ]
+                    },
+                    "rendered": "CONFIDENTIAL//REDACTT",
+                    "renders": {},
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -900,6 +2689,7 @@
         "ed1a9227a1676c18ad128044b8f3246f3d2d69c4de8719b1c3428f5c6c8dfc01": {
             "body": {
                 "code": "INVALID_INPUT",
+                "detail": { "field": "/assertions/0/refused" },
                 "message": "The marking request is invalid."
             },
             "headers": {
@@ -909,7 +2699,7 @@
             "method": "POST",
             "statusCode": 400
         },
-        "efea489f8e151ffd67d6269a4b7baa371f09f774120635db402e7454a3418c61": {
+        "f594af428fe3bbe20e9b7fa320ca293858716ae45a2a47ce9e2d36299152bcbf": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -943,81 +2733,40 @@
                     "assertions": [
                         {
                             "categoryId": "level",
-                            "conceptId": "PUBLIC",
+                            "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "DO_NOT_FORWARD",
-                            "confidence": "certain",
-                            "refused": true,
                             "source": "parse"
                         }
                     ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "CONFIDENTIAL"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
                     "displayColor": {
-                        "background": "#2e7d32",
+                        "background": "#6a1b9a",
                         "text": "#ffffff"
                     },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "PUBLIC"
-                                },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "DO_NOT_FORWARD"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "DO_NOT_FORWARD"
-                                }
-                            ],
-                            "categoryId": "handling",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: PUBLIC is an approved public version and cannot carry handling instructions.",
-                            "ruleId": "public-has-no-handling"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "DO_NOT_FORWARD"
-                                }
-                            ],
-                            "categoryId": "handling",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "PUBLIC is an approved public version and cannot carry handling instructions.",
-                            "ruleId": "public-has-no-handling"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["PUBLIC"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["DO_NOT_FORWARD"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
+                    "errors": [],
+                    "inputWasValid": true,
                     "notices": [],
-                    "rendered": "PUBLIC//DO NOT FORWARD",
-                    "valid": false,
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "CONFIDENTIAL",
+                    "renders": {},
+                    "valid": true,
                     "warnings": []
                 }
             },

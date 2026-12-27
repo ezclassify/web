@@ -611,6 +611,40 @@ for (const viewport of [
     });
 }
 
+test('shows a document with a refused part as not valid until the part is corrected', async ({
+    page,
+}) => {
+    const observed = observe(page);
+    await page.goto('/');
+    const body = page.locator('textarea.marked-textarea-input');
+    await expect(body).toBeVisible({ timeout: 60_000 });
+    await settle(observed);
+    const computed = page
+        .locator('[data-ezclassify-controller="banner"]')
+        .nth(1);
+    await expect(computed).toHaveText('CONFIDENTIAL');
+
+    const attachment = page.locator('textarea[role=combobox]').nth(1);
+    observed.step = 'refused-attachment';
+    await attachment.fill('CONFIDENTIAL//REDACTT');
+    await attachment.blur();
+    await settle(observed);
+    // The facts read are the ones a good part would give, so only the notice
+    // tells this document from one that is releasable as marked.
+    await expect(computed).toContainText('CONFIDENTIAL');
+    await expect(computed).toContainText(
+        'Not valid until these markings are corrected: Attachment marking (MarkingField).',
+    );
+
+    observed.step = 'corrected-attachment';
+    await attachment.fill('CONFIDENTIAL');
+    await attachment.blur();
+    await settle(observed);
+    await expect(computed).toHaveText('CONFIDENTIAL');
+    expect(observed.failures).toEqual([]);
+    expect(observed.errors).toEqual([]);
+});
+
 test.describe('README document form with touch input', () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 

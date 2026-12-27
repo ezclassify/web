@@ -1045,7 +1045,14 @@
             "method": "POST",
             "statusCode": 200
         },
-        "273b1507a47ce1c303a7c56dbb7ea6bb6f88e98dca877f56ea69679274563ffd": {
+        "2857169f565541418f91075f0ba93258d17defebee9ae4e638789dc42365b8dd": {
+            "body": {
+                "contextId": "sbx-7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "2b0f238271128abce5d1a2688eb22915a1464089ad873db23759de90b6a51109": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1101,6 +1108,11 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 {
                                     "categoryId": "origin_type",
@@ -1112,7 +1124,7 @@
                                 }
                             ],
                             "categoryId": "origin_type",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: Give the source or reason for this decision.",
                             "ruleId": "cite-decision"
@@ -1129,7 +1141,7 @@
                                 }
                             ],
                             "categoryId": "origin_type",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "Give the source or reason for this decision.",
                             "ruleId": "cite-decision"
@@ -1163,13 +1175,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "2857169f565541418f91075f0ba93258d17defebee9ae4e638789dc42365b8dd": {
-            "body": {
-                "contextId": "sbx-7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f"
-            },
-            "method": "PUT",
             "statusCode": 200
         },
         "2b965d149adc68f54e474326c467fe556e2ecc9a75ad59131022a7142511f410": {
@@ -2668,200 +2673,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "426eb7066d24231dbe3cf73843773377fc96d79f78e375a68989df56117ec05e": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "report-standard",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "report-standard",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "remove",
-                            "kind": "rule",
-                            "message": "Choose mail or feed.",
-                            "removes": [
-                                {
-                                    "categoryId": "delivery",
-                                    "conceptId": "FEED"
-                                }
-                            ],
-                            "ruleId": "one-channel"
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "desk",
-                            "conceptId": "CITY",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "delivery",
-                            "conceptId": "MAIL",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "decided_by",
-                            "conceptId": "DECIDED_BY_TEXT",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse",
-                            "value": "River, News Editor"
-                        },
-                        {
-                            "categoryId": "reason",
-                            "conceptId": "REASON_A",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "conceptId": "ON_DATE",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate",
-                            "value": "2040-01-01"
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "conceptId": "ORIGINAL",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "HIGH" },
-                                { "categoryId": "desk", "conceptId": "CITY" },
-                                {
-                                    "categoryId": "delivery",
-                                    "conceptId": "MAIL"
-                                },
-                                {
-                                    "categoryId": "delivery",
-                                    "conceptId": "FEED"
-                                },
-                                {
-                                    "categoryId": "origin_type",
-                                    "conceptId": "ORIGINAL"
-                                },
-                                {
-                                    "categoryId": "decided_by",
-                                    "conceptId": "DECIDED_BY_TEXT",
-                                    "value": "River, News Editor"
-                                },
-                                {
-                                    "categoryId": "reason",
-                                    "conceptId": "REASON_A"
-                                },
-                                {
-                                    "categoryId": "release_type",
-                                    "conceptId": "ON_DATE",
-                                    "value": "2040-01-01"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "delivery",
-                                    "conceptId": "FEED"
-                                }
-                            ],
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: Choose mail or feed.",
-                            "ruleId": "one-channel"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "delivery",
-                                    "conceptId": "FEED"
-                                }
-                            ],
-                            "categoryId": "delivery",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Choose mail or feed.",
-                            "ruleId": "one-channel"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "desk",
-                            "concepts": ["CITY"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "delivery",
-                            "concepts": ["MAIL"],
-                            "reason": "Kept every distinct value from the participating inputs. Choose mail or feed."
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "concepts": ["ORIGINAL"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "decided_by",
-                            "concepts": ["DECIDED_BY_TEXT"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "reason",
-                            "concepts": ["REASON_A"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "concepts": ["ON_DATE"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH//MAIL\nDecided By: River, News Editor\nReason: A\nRelease: 20400101",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "44fa2c8c175a335b8d391321772a91d6a67fb78f7ffb11c1508f574a3a05e569": {
             "body": [
                 {
@@ -3360,6 +3171,79 @@
                     "rendered": "HIGH//MAIL",
                     "renders": {},
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4ef0c901d8dfe6916ba76be44e5b4ed3e9fb66ed3d49cab6b8bee584df77cd4b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                { "categoryId": "desk", "conceptId": "CITY" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "desk",
+                            "concepts": ["CITY"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -4247,6 +4131,205 @@
                     "notices": [],
                     "rendered": "HIGH",
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5dd94ebbc9c9a5d14ae7b852196e27ec719722e5a8017cc9c3168ef3366ad04f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "remove",
+                            "kind": "rule",
+                            "message": "Choose mail or feed.",
+                            "removes": [
+                                {
+                                    "categoryId": "delivery",
+                                    "conceptId": "FEED"
+                                }
+                            ],
+                            "ruleId": "one-channel"
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "delivery",
+                            "conceptId": "MAIL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "decided_by",
+                            "conceptId": "DECIDED_BY_TEXT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse",
+                            "value": "River, News Editor"
+                        },
+                        {
+                            "categoryId": "reason",
+                            "conceptId": "REASON_A",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "conceptId": "ON_DATE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate",
+                            "value": "2040-01-01"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "ORIGINAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                { "categoryId": "desk", "conceptId": "CITY" },
+                                {
+                                    "categoryId": "delivery",
+                                    "conceptId": "MAIL"
+                                },
+                                {
+                                    "categoryId": "delivery",
+                                    "conceptId": "FEED"
+                                },
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "ORIGINAL"
+                                },
+                                {
+                                    "categoryId": "decided_by",
+                                    "conceptId": "DECIDED_BY_TEXT",
+                                    "value": "River, News Editor"
+                                },
+                                {
+                                    "categoryId": "reason",
+                                    "conceptId": "REASON_A"
+                                },
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "ON_DATE",
+                                    "value": "2040-01-01"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "delivery",
+                                    "conceptId": "FEED"
+                                }
+                            ],
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: Choose mail or feed.",
+                            "ruleId": "one-channel"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "delivery",
+                                    "conceptId": "FEED"
+                                }
+                            ],
+                            "categoryId": "delivery",
+                            "id": "e4",
+                            "kind": "rule",
+                            "message": "Choose mail or feed.",
+                            "ruleId": "one-channel"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "desk",
+                            "concepts": ["CITY"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "delivery",
+                            "concepts": ["MAIL"],
+                            "reason": "Kept every distinct value from the participating inputs. Choose mail or feed."
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "concepts": ["ORIGINAL"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "decided_by",
+                            "concepts": ["DECIDED_BY_TEXT"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "reason",
+                            "concepts": ["REASON_A"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "concepts": ["ON_DATE"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//MAIL\nDecided By: River, News Editor\nReason: A\nRelease: 20400101",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -8090,108 +8173,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "ad91c7a53035de6a32c68bb77a08b5afd4646acb1354003c26458d73f3f8a838": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "report-standard",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "report-standard",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "desk",
-                            "conceptId": "CITY",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "decided_by",
-                            "conceptId": "DECIDED_BY_TEXT",
-                            "confidence": "certain",
-                            "source": "parse",
-                            "value": "Jules"
-                        },
-                        {
-                            "categoryId": "source_type",
-                            "conceptId": "MANY_SOURCES",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "conceptId": "ON_DATE",
-                            "confidence": "certain",
-                            "source": "aggregate",
-                            "value": "2050-12-31"
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "conceptId": "COPIED",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "desk",
-                            "concepts": ["CITY"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "concepts": ["COPIED"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "decided_by",
-                            "concepts": ["DECIDED_BY_TEXT"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "source_type",
-                            "concepts": ["MANY_SOURCES"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "concepts": ["ON_DATE"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH\nDecided By: Jules\nSource: Many Sources\nRelease: 20501231",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "b15374e9092885a5bff180de880fa8f4911315bcc13cd52cf5d8708b61e509ca": {
             "body": {
                 "resolution": {
@@ -9498,6 +9479,128 @@
             "method": "POST",
             "statusCode": 200
         },
+        "c0f0968f120c80230c81ac8b34824369649a0ffa4aa7c546bd13aa1badfd1402": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "decided_by",
+                            "conceptId": "DECIDED_BY_TEXT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse",
+                            "value": "Jules"
+                        },
+                        {
+                            "categoryId": "source_type",
+                            "conceptId": "MANY_SOURCES",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "conceptId": "ON_DATE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "COPIED"
+                                },
+                                {
+                                    "categoryId": "decided_by",
+                                    "conceptId": "DECIDED_BY_TEXT",
+                                    "value": "Jules"
+                                },
+                                {
+                                    "categoryId": "source_type",
+                                    "conceptId": "MANY_SOURCES"
+                                },
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "ON_DATE",
+                                    "value": "2050-12-31"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "level",
+                            "id": "e3",
+                            "kind": "required-category",
+                            "message": "Level is required.",
+                            "ruleId": "level-required"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "origin_type",
+                            "concepts": ["COPIED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "decided_by",
+                            "concepts": ["DECIDED_BY_TEXT"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "source_type",
+                            "concepts": ["MANY_SOURCES"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "concepts": ["ON_DATE"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "Decided By: Jules\nSource: Many Sources\nRelease: 20501231",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "c1272ddad7ce5295796929e3e47c56177b4aa004c8d3aeb71f9ecb5507737102": {
             "body": [
                 { "id": "label", "label": "Label Line" },
@@ -10422,98 +10525,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "d8e85b0b36df1cc8e172b97ee1685bc017d5c7068e2267b9c8071f0923661e04": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "report-standard",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "report-standard",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "decided_by",
-                            "conceptId": "DECIDED_BY_TEXT",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse",
-                            "value": "Jules"
-                        },
-                        {
-                            "categoryId": "source_type",
-                            "conceptId": "MANY_SOURCES",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "conceptId": "ON_DATE",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate",
-                            "value": "2050-12-31"
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "conceptId": "COPIED",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Level is required.",
-                            "ruleId": "level-required"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "origin_type",
-                            "concepts": ["COPIED"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "decided_by",
-                            "concepts": ["DECIDED_BY_TEXT"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "source_type",
-                            "concepts": ["MANY_SOURCES"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "concepts": ["ON_DATE"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "Decided By: Jules\nSource: Many Sources\nRelease: 20501231",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "d8ef6457bad5e99abd8fdc2f4a860f0050a5bc54ae1caa234e3f03c98a9510f9": {
             "body": {
                 "resolution": {
@@ -10877,62 +10888,6 @@
                     },
                     "rendered": "",
                     "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "ec42399d29b0c389ce3b151ed5469454ba2288eedd242b4b4130f22d4320885d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "report-standard",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "report-standard",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "desk",
-                            "conceptId": "CITY",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "desk",
-                            "concepts": ["CITY"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH",
                     "valid": true,
                     "warnings": []
                 }
@@ -12112,6 +12067,79 @@
             "method": "POST",
             "statusCode": 200
         },
+        "f9aef225cac69ea6013489a8cede5abe801fd3b53b1e44dedf436cb99b353289": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                { "categoryId": "desk", "conceptId": "CITY" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "desk",
+                            "concepts": ["CITY"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "fce6292ad3f3c705055a10902e0ee6ab7117ae7570448e4f2fab9addca2ba3c0": {
             "body": {
                 "resolution": {
@@ -12412,6 +12440,145 @@
                     "notices": [],
                     "rendered": "HIGH",
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ffb75d6dc855ec7e1b06f4725543ec772373030f35c80c83470500c90a9c3636": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "decided_by",
+                            "conceptId": "DECIDED_BY_TEXT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse",
+                            "value": "Jules"
+                        },
+                        {
+                            "categoryId": "source_type",
+                            "conceptId": "MANY_SOURCES",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "conceptId": "ON_DATE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate",
+                            "value": "2050-12-31"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "COPIED"
+                                },
+                                {
+                                    "categoryId": "decided_by",
+                                    "conceptId": "DECIDED_BY_TEXT",
+                                    "value": "Jules"
+                                },
+                                {
+                                    "categoryId": "source_type",
+                                    "conceptId": "MANY_SOURCES"
+                                },
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "ON_DATE",
+                                    "value": "2050-12-31"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "desk",
+                            "concepts": ["CITY"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "concepts": ["COPIED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "decided_by",
+                            "concepts": ["DECIDED_BY_TEXT"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "source_type",
+                            "concepts": ["MANY_SOURCES"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "concepts": ["ON_DATE"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH\nDecided By: Jules\nSource: Many Sources\nRelease: 20501231",
+                    "valid": false,
                     "warnings": []
                 }
             },

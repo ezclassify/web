@@ -14,16 +14,19 @@ const refused: Assertion = { ...fact, refused: true };
 function remote() {
     const process = vi.fn((..._args: unknown[]) => Promise.resolve({}));
     const second = vi.fn((..._args: unknown[]) => Promise.resolve({}));
+    const aggregateAssertions = vi.fn((..._args: unknown[]) =>
+        Promise.resolve({}),
+    );
     const check = vi.fn((..._args: unknown[]) => Promise.resolve({}));
     const view = { process: second };
     const host = {
         load: () => Promise.resolve(),
-        scheme: { process, getSchemeMeta: () => ({}) },
+        scheme: { process, aggregateAssertions, getSchemeMeta: () => ({}) },
         schemes: { get: () => view },
         access: { check },
     };
     const { context } = recoveringContext(host as unknown as ContextAdapter);
-    return { context, process, second, check };
+    return { context, process, second, aggregateAssertions, check };
 }
 
 describe('facts of a refused marking sent back to a remote Context', () => {
@@ -53,6 +56,18 @@ describe('facts of a refused marking sent back to a remote Context', () => {
         expect(second.mock.calls[0]).toEqual([[fact]]);
         // The caller's own facts keep the mark.
         expect(options.assertions).toEqual([refused]);
+    });
+
+    it('are rolled up with the mark, and compared with a whole without it', async () => {
+        const { context, aggregateAssertions } = remote();
+        const document = { whole: { marking: 'HIGH', assertions: [refused] } };
+        await context.scheme.aggregateAssertions([[fact], [refused]], {
+            document,
+        });
+        expect(aggregateAssertions.mock.calls[0]).toEqual([
+            [[fact], [refused]],
+            { document: { whole: { marking: 'HIGH', assertions: [fact] } } },
+        ]);
     });
 
     it('ask the access policy with the mark, so it can refuse them', async () => {

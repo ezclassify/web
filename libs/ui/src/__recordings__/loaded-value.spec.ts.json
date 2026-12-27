@@ -550,10 +550,15 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "level", "conceptId": "B" }
                             ],
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: TAG-G requires LEVEL B.",
                             "ruleId": "g-needs-b"
@@ -869,6 +874,38 @@
                     },
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "6ac94bfa1931495b5ebcefaf3d3fcff324679004709d99ebed3b9103608d6842",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2930171a2d830c7d86e70bf0a68b048a893126d76cd955e611f74ceea5108a43": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "loaded-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "loaded-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [{ "categoryId": "tag", "conceptId": "X" }],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "rendered": "TAG-X"
                 }
             },
             "headers": {
@@ -1469,11 +1506,16 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "tag", "conceptId": "O" }
                             ],
                             "categoryId": "tag",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: TAG-G requires TAG-O.",
                             "ruleId": "g-adds-o"
@@ -1483,7 +1525,7 @@
                                 { "categoryId": "tag", "conceptId": "O" }
                             ],
                             "categoryId": "tag",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "TAG-G requires TAG-O.",
                             "ruleId": "g-adds-o"
@@ -3014,28 +3056,52 @@
                             "categoryId": "level",
                             "conceptId": "B",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "tag",
                             "conceptId": "X",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "STD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin",
                             "conceptId": "HOME",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "B" },
+                                { "categoryId": "tag", "conceptId": "X" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "STD"
+                                },
+                                { "categoryId": "origin", "conceptId": "HOME" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "level",
@@ -3060,7 +3126,7 @@
                     ],
                     "notices": [],
                     "rendered": "LEVEL B//TAG-X//STD",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -3357,16 +3423,33 @@
                             "categoryId": "level",
                             "conceptId": "A",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "tag",
                             "conceptId": "X",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "A" },
+                                { "categoryId": "tag", "conceptId": "X" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "level",
@@ -3381,7 +3464,7 @@
                     ],
                     "notices": [],
                     "rendered": "LEVEL A//TAG-X",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -4469,12 +4552,17 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "level", "conceptId": "A" },
                                 { "categoryId": "level", "conceptId": "B" }
                             ],
                             "categoryId": "level",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "single-category",
                             "message": "Contributor 1: Level allows one value; LEVEL A and LEVEL B were given."
                         }
@@ -4971,10 +5059,15 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "level", "conceptId": "B" }
                             ],
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: TAG-G requires LEVEL B.",
                             "ruleId": "g-needs-b"
@@ -4984,7 +5077,7 @@
                                 { "categoryId": "tag", "conceptId": "O" }
                             ],
                             "categoryId": "tag",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "Contributor 1: TAG-G requires TAG-O.",
                             "ruleId": "g-adds-o"
@@ -4994,7 +5087,7 @@
                                 { "categoryId": "tag", "conceptId": "O" }
                             ],
                             "categoryId": "tag",
-                            "id": "e4",
+                            "id": "e5",
                             "kind": "rule",
                             "message": "TAG-G requires TAG-O.",
                             "ruleId": "g-adds-o"
@@ -5293,38 +5386,6 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "6ac94bfa1931495b5ebcefaf3d3fcff324679004709d99ebed3b9103608d6842",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "f47057641f545d3e98059e683e1567701cbc15d78180a72c9184580d248e2349": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "loaded-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "loaded-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [{ "categoryId": "tag", "conceptId": "X" }],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "rendered": "TAG-X"
                 }
             },
             "headers": {

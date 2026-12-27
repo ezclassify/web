@@ -851,6 +851,11 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 {
                                     "categoryId": "test_section",
@@ -858,7 +863,7 @@
                                 }
                             ],
                             "categoryId": "test_section",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "tier-child-requires-parent",
                             "message": "Contributor 1: MATH requires a parent."
                         },
@@ -881,9 +886,14 @@
                                     "conceptId": "FILED"
                                 }
                             ],
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "invalid-contributor",
                             "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e5",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
                         },
                         {
                             "affectedConcepts": [
@@ -893,7 +903,7 @@
                                 }
                             ],
                             "categoryId": "test_section",
-                            "id": "e4",
+                            "id": "e6",
                             "kind": "tier-child-requires-parent",
                             "message": "Contributor 2: MATH requires a parent."
                         },
@@ -905,7 +915,7 @@
                                 }
                             ],
                             "categoryId": "test_section",
-                            "id": "e5",
+                            "id": "e7",
                             "kind": "tier-child-requires-parent",
                             "message": "MATH requires a parent."
                         }
@@ -1024,6 +1034,11 @@
                             "message": "Contributor 2 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 {
                                     "categoryId": "test_section",
@@ -1031,7 +1046,7 @@
                                 }
                             ],
                             "categoryId": "test_section",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "tier-child-requires-parent",
                             "message": "Contributor 2: MATH requires a parent."
                         },
@@ -1043,7 +1058,7 @@
                                 }
                             ],
                             "categoryId": "test_section",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "tier-child-requires-parent",
                             "message": "MATH requires a parent."
                         }
@@ -2476,52 +2491,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "8695a9f407e8bae87cbf840dc25972e0650186002702734fdd890dd7e04a51ac": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "test_section",
-                                "conceptId": "MATH"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "rendered": "MATH"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "8dd58d9f46802b6c268aa287370112b4741ece8fbc6f3b6fce993ae956ae0878": {
@@ -4104,6 +4073,52 @@
             "method": "POST",
             "statusCode": 200
         },
+        "be0cf0a41c490e8c6c625dda188fa4b7df6e7efc2d4062094551a01ef0227a15": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "test_section",
+                                "conceptId": "MATH"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "rendered": "MATH"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "c0400429488d682d686554c04ce21b1f5877fbe3df10ca8af8350db8e2c56f3c": {
             "body": {
                 "resolution": {
@@ -4175,6 +4190,11 @@
                             "message": "Contributor 2 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 {
                                     "categoryId": "test_section",
@@ -4182,7 +4202,7 @@
                                 }
                             ],
                             "categoryId": "test_section",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "tier-child-requires-parent",
                             "message": "Contributor 2: MATH requires a parent."
                         },
@@ -4194,7 +4214,7 @@
                                 }
                             ],
                             "categoryId": "test_section",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "tier-child-requires-parent",
                             "message": "MATH requires a parent."
                         }

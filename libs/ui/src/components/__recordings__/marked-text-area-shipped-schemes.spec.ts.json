@@ -4036,6 +4036,126 @@
             "method": "POST",
             "statusCode": 200
         },
+        "8a25b0ab23daf63020c4ea00a0482976f614824b3e4940fe346d52cc48dae788": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "self-wrapped-levels",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "self-wrapped-levels",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "(CONFIDENTIAL)",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "c2d5c961b3dec7d53a4cc8178e7eda26c2dcb1ca226f084270bbf6b93b266ad5",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8c7cddfb6f3b754e12f93d740c03b8bb51a0077b7f0589b05ff2e921c482e322": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "PUBLIC" },
+                            {
+                                "categoryId": "permitted_schools",
+                                "conceptId": "OAKWOOD"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "rendered": "P//OAK"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "91bf2661aa727c15986a7452b9c8bd5ce3354b99d5e96e5f22f5abdf9b7599e4": {
             "body": {
                 "resolution": {
@@ -4669,51 +4789,6 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "9e197ea380c857889395c8b4db5f1cdc5caaca95a9bdba166eec017b5b195d25": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "self-wrapped-levels",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "self-wrapped-levels",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["CONFIDENTIAL"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "(CONFIDENTIAL)",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c2d5c961b3dec7d53a4cc8178e7eda26c2dcb1ca226f084270bbf6b93b266ad5",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5653,63 +5728,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "c42bf9a3e794224bee128ced69c4bc1e978b7bc541990ad0334721d42bf66e15": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "PUBLIC" },
-                            {
-                                "categoryId": "permitted_schools",
-                                "conceptId": "OAKWOOD"
-                            }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#2e7d32",
-                        "text": "#ffffff"
-                    },
-                    "rendered": "P//OAK"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "c4ec274ecc847335680db38ec0c4579c694e874b46b05db26ad35c30c2af2f7c": {
             "body": {
                 "resolution": {
@@ -6191,6 +6209,11 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 {
                                     "categoryId": "permitted_schools",
@@ -6198,7 +6221,7 @@
                                 }
                             ],
                             "categoryId": "permitted_schools",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: PUBLIC cannot be limited to selected schools.",
                             "ruleId": "public-has-no-school-limit"
@@ -6211,7 +6234,7 @@
                                 }
                             ],
                             "categoryId": "permitted_schools",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "PUBLIC cannot be limited to selected schools.",
                             "ruleId": "public-has-no-school-limit"
@@ -6468,6 +6491,11 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 {
                                     "categoryId": "permitted_schools",
@@ -6475,7 +6503,7 @@
                                 }
                             ],
                             "categoryId": "permitted_schools",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: PUBLIC cannot be limited to selected schools.",
                             "ruleId": "public-has-no-school-limit"
@@ -6488,7 +6516,7 @@
                                 }
                             ],
                             "categoryId": "permitted_schools",
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "PUBLIC cannot be limited to selected schools.",
                             "ruleId": "public-has-no-school-limit"

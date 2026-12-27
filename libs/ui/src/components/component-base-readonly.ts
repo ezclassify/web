@@ -35,6 +35,7 @@ import {
 } from '@ezclassify/types';
 import {
     withStatedAssertions,
+    withoutRefusedMark,
     withoutTakenFromWhole,
 } from '../assertion-identity';
 import type {
@@ -303,6 +304,13 @@ export interface ComponentOptions {
      */
     scopes?: readonly string[];
     onChange?: (assertions: Assertion[], rendered: string) => void;
+    /**
+     * Called when the field starts or stops keeping text it could not commit,
+     * so the marking it shows is not the one it last reported.
+     *
+     * @internal
+     */
+    onDraftRefused?: (refused: boolean) => void;
     /**
      * The id named by `data-ezclassify-facet-of`. This component edits one
      * category of that marking. Its host displays the validation result.
@@ -1264,7 +1272,10 @@ export abstract class ReadOnlyComponentBase
         assertions: Assertion[],
         options?: { format?: string },
     ) {
-        return this.engine.render(assertions, options?.format);
+        return this.engine.render(
+            withoutRefusedMark(assertions),
+            options?.format,
+        );
     }
 
     /** Engine.suggest, with only the facts the field states. */

@@ -37,6 +37,7 @@ import {
     assertionFactKey,
     assertionOriginKey,
     inferredFact,
+    withoutRefusedMark,
 } from './assertion-identity';
 import { fixAssertions, type FindingLink } from './components/rule-errors';
 import { setMarkingText } from './components/marking-text';
@@ -146,6 +147,7 @@ import type {
     StatusBanner,
     StatusBannerBucket,
 } from './components/status-banner';
+import { accessibleLabelOf } from './components/status-banner';
 import {
     bucketKey,
     bucketParts,
@@ -218,7 +220,10 @@ import {
 } from './store/base-ezclassify-store';
 import { clearWholeReadGate, setWholeReadGate } from './whole-read-gate';
 import { createEzClassifyFacetBinding } from './facet-binding';
-import { validApartFromCoverage } from './coverage-findings';
+import {
+    refusedContributor,
+    validApartFromCoverage,
+} from './coverage-findings';
 import { t } from './i18n';
 import { MarkingUndo, valueSignature } from './components/marking-undo';
 import {
@@ -280,7 +285,9 @@ async function writeFactsInScopes(
         // A view checks its own scheme when it mounts. A level view also
         // shows buckets of other schemes, which only a write can check.
         assertWritesScopes(engine, categories, output, scopes, 'view');
-        const written = await Promise.resolve(engine.render(facts, output));
+        const written = await Promise.resolve(
+            engine.render(withoutRefusedMark(facts), output),
+        );
         return renderViewRefused(written) ? null : written.rendered;
     } catch {
         return null;
@@ -708,6 +715,8 @@ export class EzClassifyUI {
      * the whole its parts roll up into, as reported to the store.
      */
     private readonly incompleteScans = new Map<string, string | null>();
+    /** Markings whose field keeps text it could not commit. */
+    private readonly refusedDrafts = new Set<string>();
     /**
      * Elements whose markup the binding model refused, each with the
      * contributors that hold the levels above it incomplete in the store: one
@@ -2305,6 +2314,31 @@ export class EzClassifyUI {
     }
 
     /**
+     * @internal What to say of a rollup that does not stand because markings in
+     * it were refused, naming each by its label: the parts of a whole, or for
+     * the page every marking on it. Undefined when none was refused, or for a
+     * collection, whose own statement stays general.
+     */
+    refusedStatement(levelId: string | null): string | undefined {
+        const elements =
+            levelId === null
+                ? [...this.markingHosts.values()]
+                : (rollup.partitionContributorsByParent(this).get(levelId) ??
+                  []);
+        const names = elements
+            .filter(
+                (el) =>
+                    this.validMarkingIds.has(el.id) &&
+                    (this.refusedDrafts.has(el.id) ||
+                        refusedContributor(this.store.get(el.id))),
+            )
+            .map((el) => accessibleLabelOf(el) || el.id);
+        return names.length > 0
+            ? t('rollup.refused').replace('{names}', names.join(', '))
+            : undefined;
+    }
+
+    /**
      * Whether the rollup this scope shows may be missing markings: a
      * MarkedTextArea in it did not read all of its text, an element's markup
      * was refused, the store holds the page aggregate as stale, or a scope
@@ -2564,12 +2598,15 @@ export class EzClassifyUI {
      *
      * @param el - The field's host element
      * @param wholeId - The whole its parts roll up into, or `null` for none
+     * @param markingId - The marking the field holds, when it holds one
      */
     private incompleteContributor(
         el: HTMLElement,
         wholeId: string | null,
+        markingId?: string,
     ): (complete: boolean) => void {
         const contributorId =
+            markingId ||
             el.id ||
             `__ez-marked-text-${this._textIdSalt}-${this._textIdCounter++}`;
         return (complete) => {
@@ -3212,7 +3249,7 @@ export class EzClassifyUI {
             schemeEngineOf(this.resolveContext(input), input);
         /** Write a committed state's facts in this input's format. */
         const writeFacts = async (s: EzClassifyState): Promise<RenderResult> =>
-            engineOf().render(s.assertions, fmt);
+            engineOf().render(withoutRefusedMark(s.assertions), fmt);
         /** Project committed state without publishing native text. */
         const readCommittedState = async (sb: StoreBinding) => {
             const committed = this.store.get(sb.markingId);
@@ -4918,6 +4955,21 @@ export class EzClassifyUI {
                 this.documentMarkingsOutside(documentWhole, el, own, withWhole);
         }
 
+        // A field that keeps text it could not commit still shows it, so the
+        // rollups its marking feeds do not stand on the value it held before.
+        if (storeBinding && !facetOfId && storeMarkingId) {
+            const held = this.incompleteContributor(
+                el,
+                partOfId || null,
+                storeMarkingId,
+            );
+            componentOpts.onDraftRefused = (refused) => {
+                if (refused) this.refusedDrafts.add(storeMarkingId);
+                else this.refusedDrafts.delete(storeMarkingId);
+                held(!refused);
+            };
+        }
+
         // Instantiate component
         const component = createComponent(controller);
         if (!component) return;
@@ -5460,6 +5512,7 @@ export class EzClassifyUI {
                                     ? undefined
                                     : state.displayColor,
                                 incomplete || rendered === null,
+                                this.refusedStatement(levelId ?? null),
                             );
                         };
                         if (refused) {
@@ -5496,7 +5549,10 @@ export class EzClassifyUI {
                         ) {
                             void Promise.resolve()
                                 .then(() =>
-                                    engine.render(state.assertions, format),
+                                    engine.render(
+                                        withoutRefusedMark(state.assertions),
+                                        format,
+                                    ),
                                 )
                                 .then((result) =>
                                     show(
@@ -6566,7 +6622,13 @@ export class EzClassifyUI {
             segments: ReturnType<MarkedTextArea['getCommittedParts']>,
         ) => {
             if (!publishParent || stopped) return;
-            const sets = segments.map((segment) => segment.assertions);
+            // A part that only disagrees with its whole still says what it
+            // says; one that was refused keeps the mark and refuses the rest.
+            const sets = segments.map((segment) =>
+                segment.sourceUnresolved
+                    ? segment.assertions
+                    : withoutRefusedMark(segment.assertions),
+            );
             const signature = JSON.stringify(sets.map(signAssertions));
             if (signature === lastPublishedSig) return;
             lastPublishedSig = signature;
@@ -7342,6 +7404,7 @@ export class EzClassifyUI {
                 false,
             );
         this.incompleteScans.clear();
+        this.refusedDrafts.clear();
         for (const { contributors } of this.hostErrors.values())
             this.releaseErrorContributors(contributors);
         this.hostErrors.clear();

@@ -1323,10 +1323,15 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "level", "conceptId": "HIGH" }
                             ],
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: C requires HIGH.",
                             "ruleId": "c-requires-high"
@@ -1545,11 +1550,16 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "caveat", "conceptId": "A" },
                                 { "categoryId": "caveat", "conceptId": "B" }
                             ],
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: A and B cannot appear together.",
                             "ruleId": "a-over-b"
@@ -1558,7 +1568,7 @@
                             "affectedConcepts": [
                                 { "categoryId": "level", "conceptId": "HIGH" }
                             ],
-                            "id": "e3",
+                            "id": "e4",
                             "kind": "rule",
                             "message": "Contributor 1: C requires HIGH.",
                             "ruleId": "c-requires-high"
@@ -1816,11 +1826,16 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "caveat", "conceptId": "A" },
                                 { "categoryId": "caveat", "conceptId": "B" }
                             ],
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: A and B cannot appear together.",
                             "ruleId": "a-over-b"
@@ -2846,11 +2861,16 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "caveat", "conceptId": "A" },
                                 { "categoryId": "caveat", "conceptId": "B" }
                             ],
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: A and B cannot appear together.",
                             "ruleId": "a-over-b"
@@ -3674,10 +3694,15 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "level", "conceptId": "HIGH" }
                             ],
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "rule",
                             "message": "Contributor 1: C requires HIGH.",
                             "ruleId": "c-requires-high"

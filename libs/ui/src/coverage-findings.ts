@@ -26,3 +26,15 @@ export function validApartFromCoverage(state: {
         (state.errors.length > 0 && state.errors.every(comparesWithParts))
     );
 }
+
+/**
+ * Whether a marking somebody wrote was refused, so nothing it goes into stands.
+ * A blank marking contributes nothing and refuses nothing.
+ */
+export function refusedContributor(state: {
+    rendered: string;
+    valid: boolean;
+    errors: readonly RuleFinding[];
+}): boolean {
+    return state.rendered.trim() !== '' && !validApartFromCoverage(state);
+}

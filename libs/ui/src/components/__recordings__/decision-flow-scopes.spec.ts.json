@@ -1244,6 +1244,54 @@
             "method": "POST",
             "statusCode": 200
         },
+        "1614b2069841be0363100317064e65b8d1844b7b28e275057a3beb3f9c9a274c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "two-scope-flow",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "two-scope-flow",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "decided_by",
+                                "conceptId": "DECIDED_BY_TEXT",
+                                "value": "J. Doe, Editor"
+                            },
+                            {
+                                "categoryId": "source_type",
+                                "conceptId": "ONE_SOURCE",
+                                "value": "Memo 1"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "rendered": "Decided By: J. Doe, Editor\nSource: Memo 1"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "187f92fcd580ba004773a05e29c0ea77b0a8b70415e1885551f3f55ab655d398": {
             "body": {
                 "resolution": {
@@ -3836,7 +3884,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "3f17d7f38212fdbb46a3a4bf85e85b28258047a037116805f202bf00369053ae": {
+        "41aae7d1265e533d089a40b66a73aeb9168309230e027af8a776a13d6686782f": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -3935,40 +3983,6 @@
                     "renders": {},
                     "valid": false,
                     "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "45b683c686561c6d45e2b011c32d920d2141a548e454f81108d27cf592ff8f6c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "rendered": "HIGH"
                 }
             },
             "headers": {
@@ -4440,54 +4454,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "56066caed3a30898bba3eaf484a62a91832475abb58bb4c6ef9cbd6e95e4629b": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "decided_by",
-                                "conceptId": "DECIDED_BY_TEXT",
-                                "value": "J. Doe, Editor"
-                            },
-                            {
-                                "categoryId": "source_type",
-                                "conceptId": "ONE_SOURCE",
-                                "value": "Memo 1"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "origin_type",
-                                "conceptId": "COPIED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "rendered": "Decided By: J. Doe, Editor\nSource: Memo 1"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "563480f8b5929dbd4b6a0e45a3ccd837d800bdd010f1176bd268ce8233a3975e": {
             "body": {
                 "resolution": {
@@ -4867,72 +4833,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "60f2b63418612737b52853138383a2b027af65a1ba3d80d81a977a98e39da915": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "conceptId": "COPIED",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "categoryId": "release_type",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Release is required.",
-                            "ruleId": "release-type-required"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "concepts": ["COPIED"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "62c1e822d09b3dee86389444913f22863508677be53533f754f40990df3611f7": {
             "body": {
                 "resolution": {
@@ -5281,43 +5181,6 @@
                         }
                     ],
                     "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "644f71e434d6e32204aaf52e14b4a97d31ffc07e470d0232d8aa38f3edce3ebb": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [
-                            {
-                                "categoryId": "origin_type",
-                                "conceptId": "COPIED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "rendered": ""
                 }
             },
             "headers": {
@@ -5897,6 +5760,80 @@
             "method": "POST",
             "statusCode": 200
         },
+        "72fc4d30c7bbea5a87444f6b8173924588d87386a5d32d2bea330fb95419dbf3": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "two-scope-flow",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "two-scope-flow",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "id": "e3",
+                            "kind": "required-category",
+                            "message": "Decision Type is required.",
+                            "ruleId": "origin-type-required"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "id": "e4",
+                            "kind": "required-category",
+                            "message": "Release is required.",
+                            "ruleId": "release-type-required"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "757f47ec4adba9eff336cfd8056de4a7b8dfb38bd79c95183e2f609ec24d0928": {
             "body": {
                 "resolution": {
@@ -6445,6 +6382,43 @@
                     "renders": {},
                     "valid": false,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "84fa94a0591f08f3d1d3594aaaaa3cce8ae7c08a9ece08dde2d8e2dfcd11c27f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "two-scope-flow",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "two-scope-flow",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "ORIGINAL"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "rendered": ""
                 }
             },
             "headers": {
@@ -7128,6 +7102,89 @@
                         "source_type": { "suggestions": [], "warnings": [] }
                     },
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8f20c6518b595da0e2be4590682c7a69de36cf4ecc0242a1fb044703b4c080ec": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "two-scope-flow",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "two-scope-flow",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "COPIED"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "id": "e3",
+                            "kind": "required-category",
+                            "message": "Release is required.",
+                            "ruleId": "release-type-required"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "concepts": ["COPIED"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -8862,67 +8919,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "b9513c48997cb19dc41c32e28c81a0c4404459ecb2e18e6f038340a77f893b68": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "categoryId": "origin_type",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Decision Type is required.",
-                            "ruleId": "origin-type-required"
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "id": "e2",
-                            "kind": "required-category",
-                            "message": "Release is required.",
-                            "ruleId": "release-type-required"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "bca84118ca07e201f4452f2fc0d31591cbd8824a6c18ea13197daa70f4418323": {
             "body": {
                 "resolution": {
@@ -9203,43 +9199,6 @@
                     "renders": {},
                     "valid": false,
                     "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "c06e80c40dd7a3ea7dae2047013f3d0d6ff92fac879a821cb2e6048e493ccf40": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [
-                            {
-                                "categoryId": "origin_type",
-                                "conceptId": "ORIGINAL"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "rendered": ""
                 }
             },
             "headers": {
@@ -10542,49 +10501,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "dc6601555cca05cd0f9bb3f0a3e8539f13bae37e63dc7fa97f3bcb046c245d4d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "two-scope-flow",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "two-scope-flow",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "decided_by",
-                                "conceptId": "DECIDED_BY_TEXT",
-                                "value": "J. Doe, Editor"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "origin_type",
-                                "conceptId": "COPIED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "rendered": "Decided By: J. Doe, Editor"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "df0549229adb452a108dc4c8aaee28a1b8d79b143c5c9dd182c3732fcc4b7f0f": {
             "body": {
                 "resolution": {
@@ -11727,6 +11643,49 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "971f80e19e07549137877c379000dd722f9010ac439c9bfb651728338d8a779b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fca30583ad85c1f1cdeeebc3ec3c0d845643260779273f2014bed9b1d4df2c0e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "two-scope-flow",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "two-scope-flow",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "decided_by",
+                                "conceptId": "DECIDED_BY_TEXT",
+                                "value": "J. Doe, Editor"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "rendered": "Decided By: J. Doe, Editor"
                 }
             },
             "headers": {
