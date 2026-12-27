@@ -373,6 +373,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1078,12 +1079,14 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1366,6 +1369,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1950,6 +1954,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2026,6 +2031,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -3631,6 +3637,7 @@
                                         "categoryId": "level",
                                         "conceptId": "S",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -4520,12 +4527,14 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -4829,6 +4838,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -5191,6 +5201,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -5375,6 +5386,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -5445,12 +5457,14 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "caveat",
                             "conceptId": "NP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -6548,12 +6562,14 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "caveat",
                             "conceptId": "NP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -6632,6 +6648,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -6858,12 +6875,14 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -7062,6 +7081,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -7256,6 +7276,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -8789,6 +8810,7 @@
                             "categoryId": "caveat",
                             "conceptId": "NP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -8931,6 +8953,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -9329,6 +9352,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -9421,6 +9445,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -9578,6 +9603,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -9660,6 +9686,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -11831,12 +11858,14 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "caveat",
                             "conceptId": "NP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],

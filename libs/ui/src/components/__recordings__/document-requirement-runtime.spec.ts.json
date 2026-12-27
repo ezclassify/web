@@ -511,6 +511,7 @@
                             "categoryId": "note",
                             "conceptId": "N_RED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -578,6 +579,7 @@
                             "categoryId": "tier",
                             "conceptId": "T_TOP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2097,6 +2099,7 @@
                             "categoryId": "tier",
                             "conceptId": "T_TOP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2414,6 +2417,7 @@
                             "categoryId": "note",
                             "conceptId": "N_RED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2749,6 +2753,7 @@
                             "categoryId": "note",
                             "conceptId": "N_RED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],

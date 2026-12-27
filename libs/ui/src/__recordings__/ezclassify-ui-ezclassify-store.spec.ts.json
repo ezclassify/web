@@ -98,6 +98,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate",
                             "value": "INVALID"
                         },
@@ -105,12 +106,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -185,6 +188,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "THROW"
                         },
@@ -192,12 +196,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -339,6 +345,77 @@
                         ],
                         "warnings": []
                     }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0889ff47ba910479f2ecb77b1a21b1a48dff22ffa4be4ce3853bdf9daa2863b8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STUDENTS",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["STUDENTS"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "STUDENTS",
+                    "valid": true,
+                    "warnings": []
                 }
             },
             "headers": {
@@ -545,71 +622,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "19de92b9b612ecf6dbcba3c4a4f6d3834eb1d58f22e3f9a6c200b2a1045fa669": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Minimum audience level is required.",
-                            "ruleId": "level-required"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "concepts": ["FILED"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "1da904c5003adf656c01f7c82f561410e631f546f570ae2ffd64b6cbc7fd5f39": {
+        "1947682f95129355f11be13fc080ece0853167a071d938c32b5f90e8c93d2625": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -630,6 +643,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate",
                             "value": "KEEP"
                         },
@@ -637,12 +651,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -942,6 +958,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "manual",
                             "value": "EMPTY DEFAULT"
                         },
@@ -949,12 +966,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -1429,6 +1448,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "SLOW"
                         },
@@ -1436,12 +1456,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -1960,18 +1982,21 @@
                             "categoryId": "level",
                             "conceptId": "DISTRICT_COORDINATORS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -2122,12 +2147,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -2301,6 +2328,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate",
                             "value": "2030-12-31"
                         },
@@ -2308,12 +2336,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -2379,6 +2409,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "INVALID"
                         },
@@ -2386,12 +2417,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -2470,6 +2503,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate",
                             "value": "REFUSE"
                         },
@@ -2477,12 +2511,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -2548,6 +2584,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "manual",
                             "value": "REFUSE"
                         },
@@ -2555,12 +2592,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -2889,6 +2928,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "manual",
                             "value": "REFUSE"
                         },
@@ -2896,12 +2936,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -2980,6 +3022,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate",
                             "value": "EMPTY DEFAULT"
                         },
@@ -2987,12 +3030,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -5548,6 +5593,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "manual",
                             "value": "REFUSE"
                         },
@@ -5555,12 +5601,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -5674,18 +5722,21 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -6629,12 +6680,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -6846,6 +6899,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "SLOW-OLD"
                         },
@@ -6853,12 +6907,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -7096,6 +7152,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2030-12-31"
                         },
@@ -7103,12 +7160,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -7187,6 +7246,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "manual",
                             "value": "INVALID"
                         },
@@ -7194,12 +7254,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -7658,6 +7720,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "manual",
                             "value": "2030-12-31"
                         },
@@ -7665,12 +7728,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -7784,6 +7849,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "LATEST"
                         },
@@ -7791,12 +7857,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -7976,6 +8044,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "REFUSE"
                         },
@@ -7983,12 +8052,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -8148,6 +8219,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "manual",
                             "value": "KEEP"
                         },
@@ -8155,12 +8227,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -8207,6 +8281,72 @@
                     "proposedFixes": [],
                     "rendered": "[unrepresentable:value-lossy]",
                     "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c565b4374a3a554e842bd63a86df0c3883c905b3363258c43792fcda0a44d894": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Minimum audience level is required.",
+                            "ruleId": "level-required"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "",
                     "valid": false,
                     "warnings": []
                 }
@@ -8396,12 +8536,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -8958,12 +9100,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -10291,6 +10435,7 @@
                             "categoryId": "level",
                             "conceptId": "STUDENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "manual",
                             "value": "REFUSE"
                         },
@@ -10298,12 +10443,14 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],

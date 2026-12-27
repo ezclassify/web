@@ -148,18 +148,21 @@
                             "categoryId": "source_type",
                             "conceptId": "MANY_SOURCES",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "release_type",
                             "conceptId": "NEVER",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -821,6 +824,7 @@
                             "categoryId": "keep",
                             "conceptId": "KEEP_7Y",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -925,6 +929,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1947,18 +1952,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "release_type",
                             "conceptId": "EXEMPT",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -2177,6 +2185,7 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -2328,18 +2337,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "release_type",
                             "conceptId": "EXEMPT",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],

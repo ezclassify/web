@@ -416,12 +416,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -599,12 +601,14 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -1012,12 +1016,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -1931,12 +1937,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -2413,18 +2421,21 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -2712,24 +2723,28 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "PINECREST",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -3937,12 +3952,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -4382,12 +4399,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -4790,18 +4809,21 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -5140,18 +5162,21 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -5466,12 +5491,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -5657,12 +5684,14 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -5971,18 +6000,21 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "SECURE_ASSESSMENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -6282,18 +6314,21 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -8610,18 +8645,21 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "SECURE_ASSESSMENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -9683,12 +9721,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -9937,12 +9977,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -10745,30 +10787,35 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "PINECREST",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "RIVERSIDE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -11357,18 +11404,21 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -11752,24 +11802,28 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "PINECREST",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -12501,12 +12555,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -12686,12 +12742,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -13234,24 +13292,28 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "PINECREST",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -13369,12 +13431,14 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -14298,12 +14362,14 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -14718,18 +14784,21 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -15436,18 +15505,21 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }
@@ -15640,12 +15712,14 @@
                             "categoryId": "level",
                             "conceptId": "INTERNAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "nonpublic-is-internal-by-default"
                         }

@@ -197,18 +197,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -384,18 +387,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -719,18 +725,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -948,12 +957,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -1291,18 +1302,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -1411,18 +1425,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -1494,18 +1511,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -1589,12 +1609,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -1910,12 +1932,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -1990,18 +2014,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -2390,18 +2417,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -2626,18 +2656,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -2720,18 +2753,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -2932,12 +2968,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -3072,18 +3110,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "desk",
                             "conceptId": "CITY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "origin_type",
                             "conceptId": "COPIED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],

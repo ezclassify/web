@@ -59,36 +59,42 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "NORTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "SOUTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "BRAVO",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -456,18 +462,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1179,12 +1188,14 @@
                                         "categoryId": "level",
                                         "conceptId": "LOW",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -1318,12 +1329,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1366,6 +1379,230 @@
                     ],
                     "notices": [],
                     "rendered": "HIGH//SHARE",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "10d26b5a471b1e3f3477b2d9f31311ac775b47fc9cbffd0533f35e118d6eddec": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "CHARLIE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" },
+                            { "categoryId": "partners", "conceptId": "CHARLIE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "categoryId": "partners",
+                            "id": "e1",
+                            "kind": "exceeds-whole",
+                            "message": "This part exceeds its whole: the whole carries ALPHA and BRAVO, which this part does not allow."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "L//SHARE WITH CHARLIE",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "handling": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE",
+                                    "description": "Share",
+                                    "group": "Handling",
+                                    "kind": "concept",
+                                    "label": "SHARE",
+                                    "name": "Share",
+                                    "order": 0,
+                                    "selected": true,
+                                    "views": { "default": "SHARE" }
+                                },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "CLOSED",
+                                    "description": "Closed",
+                                    "group": "Handling",
+                                    "kind": "concept",
+                                    "label": "CLOSED",
+                                    "name": "Closed",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "CLOSED" }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "LOW",
+                                    "description": "Low",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "L",
+                                    "name": "Low",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "LOW",
+                                        "portion": "L"
+                                    }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "HIGH",
+                                    "description": "High",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "H",
+                                    "name": "High",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "HIGH",
+                                        "portion": "H"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "owner_shorthand": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "owners": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "NORTH",
+                                    "description": "Owner NORTH",
+                                    "group": "Owners",
+                                    "kind": "concept",
+                                    "label": "NORTH",
+                                    "name": "Owner NORTH",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "NORTH" }
+                                },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "SOUTH",
+                                    "description": "Owner SOUTH",
+                                    "group": "Owners",
+                                    "kind": "concept",
+                                    "label": "SOUTH",
+                                    "name": "Owner SOUTH",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "SOUTH" }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "partners": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA",
+                                    "description": "Partner ALPHA",
+                                    "group": "Partners",
+                                    "kind": "concept",
+                                    "label": "ALPHA",
+                                    "name": "Partner ALPHA",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "ALPHA" }
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO",
+                                    "description": "Partner BRAVO",
+                                    "group": "Partners",
+                                    "kind": "concept",
+                                    "label": "BRAVO",
+                                    "name": "Partner BRAVO",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "BRAVO" }
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "CHARLIE",
+                                    "description": "Partner CHARLIE",
+                                    "group": "Partners",
+                                    "kind": "concept",
+                                    "label": "CHARLIE",
+                                    "name": "Partner CHARLIE",
+                                    "order": 0,
+                                    "selected": true,
+                                    "views": { "default": "CHARLIE" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
                     "valid": false,
                     "warnings": []
                 }
@@ -1525,12 +1762,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2269,12 +2508,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2560,12 +2801,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2641,12 +2884,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2734,12 +2979,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2834,12 +3081,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "CLOSED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -3189,12 +3438,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -3899,12 +4150,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "CLOSED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -4062,6 +4315,104 @@
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
                     "renders": {},
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2dd213061a4350d439fb0a4cc9abcaf2578951bba40d730e2d9c7213b54d3679": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "SOUTH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "NORTH"
+                                },
+                                { "categoryId": "owners", "conceptId": "SOUTH" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: Say how the whole is handled.",
+                            "ruleId": "whole-says-how-it-is-handled"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -4380,6 +4731,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -4555,18 +4907,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -4787,30 +5142,35 @@
                                         "categoryId": "level",
                                         "conceptId": "LOW",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "partners",
                                         "conceptId": "ALPHA",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "partners",
                                         "conceptId": "BRAVO",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "owner_shorthand",
                                         "conceptId": "JOINT-AS-WHOLE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -5073,30 +5433,35 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "BRAVO",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -5253,227 +5618,6 @@
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "LOW"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3909f9be69e6f0ae963672770940e42466e0d94215021e2e50cf4cd3827aa238": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "partners",
-                            "conceptId": "CHARLIE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" },
-                            { "categoryId": "handling", "conceptId": "SHARE" },
-                            { "categoryId": "partners", "conceptId": "CHARLIE" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "partners",
-                                    "conceptId": "ALPHA"
-                                },
-                                {
-                                    "categoryId": "partners",
-                                    "conceptId": "BRAVO"
-                                }
-                            ],
-                            "categoryId": "partners",
-                            "id": "e1",
-                            "kind": "exceeds-whole",
-                            "message": "This part exceeds its whole: the whole carries ALPHA and BRAVO, which this part does not allow."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "L//SHARE WITH CHARLIE",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "handling": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE",
-                                    "description": "Share",
-                                    "group": "Handling",
-                                    "kind": "concept",
-                                    "label": "SHARE",
-                                    "name": "Share",
-                                    "order": 0,
-                                    "selected": true,
-                                    "views": { "default": "SHARE" }
-                                },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "CLOSED",
-                                    "description": "Closed",
-                                    "group": "Handling",
-                                    "kind": "concept",
-                                    "label": "CLOSED",
-                                    "name": "Closed",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "CLOSED" }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "LOW",
-                                    "description": "Low",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "L",
-                                    "name": "Low",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "LOW",
-                                        "portion": "L"
-                                    }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "HIGH",
-                                    "description": "High",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "H",
-                                    "name": "High",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "default": "HIGH",
-                                        "portion": "H"
-                                    }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "owner_shorthand": {
-                            "suggestions": [],
-                            "warnings": []
-                        },
-                        "owners": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "owners",
-                                    "conceptId": "NORTH",
-                                    "description": "Owner NORTH",
-                                    "group": "Owners",
-                                    "kind": "concept",
-                                    "label": "NORTH",
-                                    "name": "Owner NORTH",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "NORTH" }
-                                },
-                                {
-                                    "categoryId": "owners",
-                                    "conceptId": "SOUTH",
-                                    "description": "Owner SOUTH",
-                                    "group": "Owners",
-                                    "kind": "concept",
-                                    "label": "SOUTH",
-                                    "name": "Owner SOUTH",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "SOUTH" }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "partners": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "partners",
-                                    "conceptId": "ALPHA",
-                                    "description": "Partner ALPHA",
-                                    "group": "Partners",
-                                    "kind": "concept",
-                                    "label": "ALPHA",
-                                    "name": "Partner ALPHA",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "ALPHA" }
-                                },
-                                {
-                                    "categoryId": "partners",
-                                    "conceptId": "BRAVO",
-                                    "description": "Partner BRAVO",
-                                    "group": "Partners",
-                                    "kind": "concept",
-                                    "label": "BRAVO",
-                                    "name": "Partner BRAVO",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "BRAVO" }
-                                },
-                                {
-                                    "categoryId": "partners",
-                                    "conceptId": "CHARLIE",
-                                    "description": "Partner CHARLIE",
-                                    "group": "Partners",
-                                    "kind": "concept",
-                                    "label": "CHARLIE",
-                                    "name": "Partner CHARLIE",
-                                    "order": 0,
-                                    "selected": true,
-                                    "views": { "default": "CHARLIE" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": false,
-                    "warnings": []
                 }
             },
             "headers": {
@@ -5723,87 +5867,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "3b9e9de92899082ed06c99055835bf84ae37a62bc0dcbcf1208407dc27f9eaf4": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "partners",
-                            "conceptId": "CHARLIE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" },
-                            { "categoryId": "handling", "conceptId": "SHARE" },
-                            { "categoryId": "partners", "conceptId": "CHARLIE" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "partners",
-                                    "conceptId": "ALPHA"
-                                },
-                                {
-                                    "categoryId": "partners",
-                                    "conceptId": "BRAVO"
-                                }
-                            ],
-                            "categoryId": "partners",
-                            "id": "e1",
-                            "kind": "exceeds-whole",
-                            "message": "This part exceeds its whole: the whole carries ALPHA and BRAVO, which this part does not allow."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "L//SHARE WITH CHARLIE",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "40b3320e90ddb2ce9ded7e5fbc30613be524ad970d7a4469246a69aecc24a912": {
             "body": {
                 "resolution": {
@@ -5825,24 +5888,28 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "NORTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "SOUTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -6120,30 +6187,35 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "whole"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "BRAVO",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "whole"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -6263,30 +6335,35 @@
                                         "categoryId": "level",
                                         "conceptId": "HIGH",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "partners",
                                         "conceptId": "ALPHA",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "partners",
                                         "conceptId": "BRAVO",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "owner_shorthand",
                                         "conceptId": "JOINT-AS-WHOLE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -6617,18 +6694,21 @@
                                         "categoryId": "level",
                                         "conceptId": "HIGH",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "owner_shorthand",
                                         "conceptId": "JOINT-AS-WHOLE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -6756,18 +6836,21 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "CHARLIE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -7098,18 +7181,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -7956,12 +8042,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -8082,18 +8170,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -8597,6 +8688,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -8725,12 +8817,14 @@
                                         "categoryId": "level",
                                         "conceptId": "LOW",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -8797,6 +8891,123 @@
             "method": "POST",
             "statusCode": 200
         },
+        "60cee01375400843f3a4b1c42c976b1bb749187f32547d0fd656e9d6c5297146": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                },
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "categoryId": "owners",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: Name the joint owners in this part or in its whole.",
+                            "ruleId": "joint-names-owners"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "owner_shorthand",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "concepts": ["ALPHA", "BRAVO"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "6267b282de65ed2a9e7ffd8555d009d9900b0681d85f7805228610bbd3239690": {
             "body": {
                 "resolution": {
@@ -8824,36 +9035,42 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "NORTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "BRAVO",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -9333,24 +9550,28 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "whole"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "CHARLIE",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "whole"
                         }
                     ],
@@ -9475,6 +9696,90 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6ff4db324812838b16ee75ac1cf910f4ecc92664426ef558b2bdbcaed441c8c0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "CHARLIE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" },
+                            { "categoryId": "partners", "conceptId": "CHARLIE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "categoryId": "partners",
+                            "id": "e1",
+                            "kind": "exceeds-whole",
+                            "message": "This part exceeds its whole: the whole carries ALPHA and BRAVO, which this part does not allow."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "L//SHARE WITH CHARLIE",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "70918057196d63a84f13411c3d172172a3f164af1111df9bb10f604d52b23329": {
             "body": {
                 "resolution": {
@@ -9513,7 +9818,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "7488de40db336c92148c69604a384acc6bda343b545b2f9a31b47cbc74d5918f": {
+        "72f735ae63159750cd036c7e4561c96ccc9699f0026ad9e1cf1da9e9e868d046": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -9541,79 +9846,25 @@
                             "conceptId": "SHARE",
                             "confidence": "certain",
                             "source": "parse"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "HIGH" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE"
-                                },
-                                {
-                                    "categoryId": "owner_shorthand",
-                                    "conceptId": "JOINT-AS-WHOLE"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
                             "categoryId": "partners",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
-                        },
-                        {
-                            "categoryId": "owners",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Contributor 1: Name the joint owners in this part or in its whole.",
-                            "ruleId": "joint-names-owners"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE"
-                                }
-                            ],
-                            "categoryId": "handling",
-                            "id": "e4",
-                            "kind": "stand-in-requires-whole",
-                            "message": "Contributor 1: SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "owner_shorthand",
-                                    "conceptId": "JOINT-AS-WHOLE"
-                                }
-                            ],
-                            "categoryId": "owner_shorthand",
-                            "id": "e5",
-                            "kind": "stand-in-requires-whole",
-                            "message": "Contributor 1: JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "source": "parse"
                         },
                         {
                             "categoryId": "partners",
-                            "id": "e6",
-                            "kind": "rule",
-                            "message": "Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
+                            "conceptId": "BRAVO",
+                            "confidence": "certain",
+                            "source": "parse"
                         }
                     ],
+                    "errors": [],
                     "explanations": [
                         {
                             "categoryId": "owners",
                             "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -9624,18 +9875,17 @@
                             "categoryId": "handling",
                             "concepts": ["SHARE"],
                             "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "concepts": ["ALPHA", "BRAVO"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
                         }
                     ],
                     "notices": [],
-                    "rendered": "HIGH//SHARE",
-                    "valid": false,
-                    "warnings": [
-                        {
-                            "code": "whole-unverified",
-                            "kind": "notice",
-                            "message": "Unable to compare with invalid whole."
-                        }
-                    ]
+                    "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
+                    "valid": true,
+                    "warnings": []
                 }
             },
             "headers": {
@@ -9936,6 +10186,57 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7dd657dbb2ff11187174fe8db69f3e55b655c0507181e491bbc15a565f20d43e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_shorthand",
+                                "conceptId": "JOINT-AS-WHOLE"
+                            }
+                        ],
+                        "unrepresentable": [
+                            {
+                                "conceptId": "LOW",
+                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                "reason": "ambiguous-identity"
+                            },
+                            {
+                                "conceptId": "SHARE",
+                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                "reason": "ambiguous-identity"
+                            }
+                        ]
+                    },
+                    "rendered": "[unrepresentable:ambiguous-identity]"
                 }
             },
             "headers": {
@@ -10375,18 +10676,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -10660,6 +10964,311 @@
                         "partners": { "suggestions": [], "warnings": [] }
                     },
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "83014973119b2ee050084e4343a5cea4e0765a77dfe14b2e2af34c2f1a4569c5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owner_shorthand",
+                            "conceptId": "JOINT-AS-WHOLE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" },
+                            { "categoryId": "handling", "conceptId": "SHARE" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "owner_shorthand",
+                                "conceptId": "JOINT-AS-WHOLE"
+                            }
+                        ],
+                        "unrepresentable": [
+                            {
+                                "conceptId": "HIGH",
+                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                "reason": "ambiguous-identity"
+                            },
+                            {
+                                "conceptId": "SHARE",
+                                "detail": "this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant.",
+                                "reason": "ambiguous-identity"
+                            }
+                        ]
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "partners",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Name the joint owners in this part or in its whole.",
+                            "ruleId": "joint-names-owners"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e3",
+                            "kind": "stand-in-requires-whole",
+                            "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "categoryId": "owner_shorthand",
+                            "id": "e4",
+                            "kind": "stand-in-requires-whole",
+                            "message": "JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "id": "e5",
+                            "kind": "invalid-render",
+                            "message": "`portion` could not write `HIGH` (ambiguous-identity): this output does not read back as what was written: nothing in it says which of the fields that share a spelling, or which of the values a field takes, was meant."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "HIGH" }
+                            ],
+                            "message": "Remove SHARE and remove JOINT.",
+                            "removes": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "rendered": "H",
+                            "resolves": ["e1", "e2", "e3", "e4", "e5"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "message": "Remove JOINT.",
+                            "removes": [
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "rendered": "H//SHARE",
+                            "resolves": ["e2", "e4", "e5"]
+                        }
+                    ],
+                    "rendered": "[unrepresentable:ambiguous-identity]",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "handling": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE",
+                                    "description": "Share",
+                                    "group": "Handling",
+                                    "kind": "concept",
+                                    "label": "SHARE",
+                                    "name": "Share",
+                                    "order": 0,
+                                    "selected": true,
+                                    "views": { "default": "SHARE" }
+                                },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "CLOSED",
+                                    "description": "Closed",
+                                    "group": "Handling",
+                                    "kind": "concept",
+                                    "label": "CLOSED",
+                                    "name": "Closed",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "CLOSED" }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "LOW",
+                                    "description": "Low",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "L",
+                                    "name": "Low",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "LOW",
+                                        "portion": "L"
+                                    }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "HIGH",
+                                    "description": "High",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "H",
+                                    "name": "High",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "default": "HIGH",
+                                        "portion": "H"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "owner_shorthand": {
+                            "suggestions": [],
+                            "warnings": []
+                        },
+                        "owners": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "NORTH",
+                                    "description": "Owner NORTH",
+                                    "group": "Owners",
+                                    "kind": "concept",
+                                    "label": "NORTH",
+                                    "name": "Owner NORTH",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "NORTH" }
+                                },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "SOUTH",
+                                    "description": "Owner SOUTH",
+                                    "group": "Owners",
+                                    "kind": "concept",
+                                    "label": "SOUTH",
+                                    "name": "Owner SOUTH",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "SOUTH" }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "partners": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA",
+                                    "description": "Partner ALPHA",
+                                    "group": "Partners",
+                                    "kind": "concept",
+                                    "label": "ALPHA",
+                                    "name": "Partner ALPHA",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "ALPHA" }
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO",
+                                    "description": "Partner BRAVO",
+                                    "group": "Partners",
+                                    "kind": "concept",
+                                    "label": "BRAVO",
+                                    "name": "Partner BRAVO",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "BRAVO" }
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "CHARLIE",
+                                    "description": "Partner CHARLIE",
+                                    "group": "Partners",
+                                    "kind": "concept",
+                                    "label": "CHARLIE",
+                                    "name": "Partner CHARLIE",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "CHARLIE" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -11012,6 +11621,140 @@
             "method": "POST",
             "statusCode": 200
         },
+        "8a1e0433ac31f9fc364bbc4cc92b6891cf92035c852e74833a7df15d6ba448cd": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: Name the joint owners in this part or in its whole.",
+                            "ruleId": "joint-names-owners"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e4",
+                            "kind": "stand-in-requires-whole",
+                            "message": "Contributor 1: SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "categoryId": "owner_shorthand",
+                            "id": "e5",
+                            "kind": "stand-in-requires-whole",
+                            "message": "Contributor 1: JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e6",
+                            "kind": "rule",
+                            "message": "Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "owner_shorthand",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE",
+                    "valid": false,
+                    "warnings": [
+                        {
+                            "code": "whole-unverified",
+                            "kind": "notice",
+                            "message": "Unable to compare with invalid whole."
+                        }
+                    ]
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "8aca16248a9762567d0200ead2e744180dd90e66196b3b554e0c3ff667fc5c66": {
             "body": {
                 "resolution": {
@@ -11283,30 +12026,35 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "BRAVO",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -11446,18 +12194,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -11600,119 +12351,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "96c2d3c19de90cff524adfb3ec5c98f2359dfa3d5e3e7091c37aff17c37410d5": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "partners",
-                            "conceptId": "ALPHA",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "partners",
-                            "conceptId": "BRAVO",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "HIGH" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE"
-                                },
-                                {
-                                    "categoryId": "partners",
-                                    "conceptId": "ALPHA"
-                                },
-                                {
-                                    "categoryId": "partners",
-                                    "conceptId": "BRAVO"
-                                },
-                                {
-                                    "categoryId": "owner_shorthand",
-                                    "conceptId": "JOINT-AS-WHOLE"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "categoryId": "owners",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: Name the joint owners in this part or in its whole.",
-                            "ruleId": "joint-names-owners"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "concepts": ["ALPHA", "BRAVO"],
-                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "979e4a26c9bf70358b434fec2640a409231836ab8ab2da94b342f5770c03d5ed": {
             "body": {
                 "resolution": {
@@ -11734,6 +12372,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -12027,18 +12666,21 @@
                                         "categoryId": "level",
                                         "conceptId": "HIGH",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "owner_shorthand",
                                         "conceptId": "JOINT-AS-WHOLE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -12263,18 +12905,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -12425,12 +13070,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -12658,12 +13305,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -13087,12 +13736,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -13224,36 +13875,42 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "NORTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "SOUTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "BRAVO",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -13540,18 +14197,21 @@
                                         "categoryId": "level",
                                         "conceptId": "HIGH",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "owner_shorthand",
                                         "conceptId": "JOINT-AS-WHOLE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -13918,6 +14578,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -14029,6 +14690,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -14113,12 +14775,14 @@
                                         "categoryId": "level",
                                         "conceptId": "LOW",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -14206,12 +14870,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -14650,6 +15316,72 @@
             "method": "POST",
             "statusCode": 200
         },
+        "ac11e8f4c4e1b41a54cf50cd4c02fed0cc12c37cc1d04eea25300fced20727bd": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["CLOSED", "SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE/CLOSED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "ac3adc3c0af42dcb32afc1ea31365998385979e7be1f8d278df87a36a1e38283": {
             "body": {
                 "resolution": {
@@ -14964,6 +15696,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -15210,6 +15943,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -15558,12 +16292,14 @@
                                         "categoryId": "level",
                                         "conceptId": "HIGH",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -15842,187 +16578,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "c2fc553a65e5517316041e0f0b4291808ebf2c9538f081ae1645ae2a1caea00a": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "LOW" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
-                        },
-                        {
-                            "categoryId": "partners",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW//SHARE",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "c2feb8af21b149e3a7d7f40646bcc791a80393dd06af4ab3c1ff185e96640d26": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "owners",
-                            "conceptId": "NORTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "owners",
-                            "conceptId": "SOUTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "HIGH" },
-                                {
-                                    "categoryId": "owners",
-                                    "conceptId": "NORTH"
-                                },
-                                { "categoryId": "owners", "conceptId": "SOUTH" }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: Say how the whole is handled.",
-                            "ruleId": "whole-says-how-it-is-handled"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "c3b019d69d1a4f6d532a80f3af59bb56fe277237178cf1e0344ade9ecd59f547": {
             "body": {
                 "resolution": {
@@ -16106,6 +16661,140 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c45323edb2fbcdf8036e997fb2785c50aeabdf3253ef9b12b8b7d09e76f32d49": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: Name the joint owners in this part or in its whole.",
+                            "ruleId": "joint-names-owners"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e4",
+                            "kind": "stand-in-requires-whole",
+                            "message": "Contributor 1: SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "owner_shorthand",
+                                    "conceptId": "JOINT-AS-WHOLE"
+                                }
+                            ],
+                            "categoryId": "owner_shorthand",
+                            "id": "e5",
+                            "kind": "stand-in-requires-whole",
+                            "message": "Contributor 1: JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e6",
+                            "kind": "rule",
+                            "message": "Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "owner_shorthand",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE",
+                    "valid": false,
+                    "warnings": [
+                        {
+                            "code": "whole-unverified",
+                            "kind": "notice",
+                            "message": "Unable to compare with invalid whole."
+                        }
+                    ]
                 }
             },
             "headers": {
@@ -16238,12 +16927,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -16326,6 +17017,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -16648,12 +17340,14 @@
                                         "categoryId": "level",
                                         "conceptId": "LOW",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -16711,6 +17405,81 @@
                     ],
                     "unmarked": [],
                     "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ccf3ccc81e4ac35eca02057f43bddb4cbd1b4220ef87f39e8b322f78f3a7396b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "concepts": ["NORTH"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "owner_shorthand",
+                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH NORTH//SHARE",
+                    "valid": true,
+                    "warnings": []
                 }
             },
             "headers": {
@@ -16786,81 +17555,6 @@
                     ],
                     "notices": [],
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "cf1505c2bc49b2d9880cc3b8d9a86ca5ed475994a3bd93b70b32757721446ad5": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "owners",
-                            "conceptId": "NORTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "concepts": ["NORTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH NORTH//SHARE",
                     "valid": true,
                     "warnings": []
                 }
@@ -17040,12 +17734,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -17227,18 +17923,21 @@
                                         "categoryId": "level",
                                         "conceptId": "LOW",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "owner_shorthand",
                                         "conceptId": "JOINT-AS-WHOLE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -17393,138 +18092,6 @@
                     "renders": {},
                     "valid": true,
                     "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "d8a53b2dd28689b5845fa41cbe43a0ec7219494b2994525fa8456cac4c0ac41e": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "whole-stand-in",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "whole-stand-in",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "SHARE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "HIGH" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE"
-                                },
-                                {
-                                    "categoryId": "owner_shorthand",
-                                    "conceptId": "JOINT-AS-WHOLE"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
-                        },
-                        {
-                            "categoryId": "owners",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Contributor 1: Name the joint owners in this part or in its whole.",
-                            "ruleId": "joint-names-owners"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "SHARE"
-                                }
-                            ],
-                            "categoryId": "handling",
-                            "id": "e4",
-                            "kind": "stand-in-requires-whole",
-                            "message": "Contributor 1: SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "owner_shorthand",
-                                    "conceptId": "JOINT-AS-WHOLE"
-                                }
-                            ],
-                            "categoryId": "owner_shorthand",
-                            "id": "e5",
-                            "kind": "stand-in-requires-whole",
-                            "message": "Contributor 1: JOINT stands for the whole's Owners, so this part needs a valid whole to take them from."
-                        },
-                        {
-                            "categoryId": "partners",
-                            "id": "e6",
-                            "kind": "rule",
-                            "message": "Name the partners in this part or in its whole.",
-                            "ruleId": "share-names-partners"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
-                        },
-                        {
-                            "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["SHARE"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH//SHARE",
-                    "valid": false,
-                    "warnings": [
-                        {
-                            "code": "whole-unverified",
-                            "kind": "notice",
-                            "message": "Unable to compare with invalid whole."
-                        }
-                    ]
                 }
             },
             "headers": {
@@ -18062,18 +18629,21 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "CHARLIE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -18119,6 +18689,45 @@
                     "rendered": "L//SHARE WITH CHARLIE",
                     "renders": {},
                     "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e0ae0e8154be8e0311d39d2d755fc3e66e8c890478f788247c887987866e5378": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "description": "Share",
+                            "group": "Handling",
+                            "kind": "concept",
+                            "label": "SHARE",
+                            "name": "Share",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "SHARE" }
+                        }
+                    ],
                     "warnings": []
                 }
             },
@@ -18210,30 +18819,35 @@
                                         "categoryId": "level",
                                         "conceptId": "HIGH",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "handling",
                                         "conceptId": "SHARE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "partners",
                                         "conceptId": "ALPHA",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "partners",
                                         "conceptId": "BRAVO",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "owner_shorthand",
                                         "conceptId": "JOINT-AS-WHOLE",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -18360,12 +18974,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -18420,6 +19036,83 @@
             "method": "POST",
             "statusCode": 200
         },
+        "e9ae0569e0f00d7afa563c7b2e2de40bd3f43b56c53182519a764300d90af314": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "SOUTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "JOINT HIGH NORTH SOUTH//SHARE",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "e9eb8b96d206b65e40aa4bc8d467506bcb1504697989fe4cb7b08aa51d16380c": {
             "body": {
                 "resolution": {
@@ -18441,24 +19134,28 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "whole"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "BRAVO",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "whole"
                         }
                     ],
@@ -18548,18 +19245,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "NORTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owners",
                             "conceptId": "SOUTH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -18727,18 +19427,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -18996,12 +19699,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -19206,18 +19911,21 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "owner_shorthand",
                             "conceptId": "JOINT-AS-WHOLE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -19651,24 +20359,28 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SHARE",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "ALPHA",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "partners",
                             "conceptId": "BRAVO",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -20035,6 +20747,95 @@
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fcc8b27d6c40d593579007106cb01a13da3f0192ea70be888342f3f3e7177ce8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//SHARE",
+                    "valid": false,
+                    "warnings": []
                 }
             },
             "headers": {

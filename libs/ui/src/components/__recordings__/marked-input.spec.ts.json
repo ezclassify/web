@@ -888,12 +888,14 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2646,6 +2648,84 @@
             "method": "POST",
             "statusCode": 200
         },
+        "c9259479b00a5bc77184caee63947321251ed152fa5c92e3a499fcf391c95102": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mi-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mi-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [
+                            {
+                                "assertions": [
+                                    { "categoryId": "level", "conceptId": "S" },
+                                    { "categoryId": "level", "conceptId": "U" }
+                                ],
+                                "field": "level"
+                            }
+                        ],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "U" },
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "U" },
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "single-category",
+                            "message": "Level allows one value; U and S were given."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "U/S",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3ccc1b53b4f5021db4bdfb52bcea0c888eb2474f1a60c5b287e44c342bfd5a0e",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "c9a44c42223b264184c4bf603f6d308b489d6669118b96e6beb17f7e2d19bd27": {
             "body": [
                 {
@@ -2910,7 +2990,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "e4126c5bb66b9fc9fd596093ec5e62900c207d383c67a0224776019f27363b1f": {
+        "e5a7a74e32b8133b000d4048a4daddd4127512c858964e57397d9b954caa2d90": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2931,6 +3011,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -3311,82 +3392,6 @@
                 "contextId": "sbx-4da537bf338a4ce96c449406563ef36f4430720515a4af3d7c7b1eba437a20f2"
             },
             "method": "PUT",
-            "statusCode": 200
-        },
-        "f6f06bad8e83258d97a708853723cdeab3b932ae5ad523ce5f37148b20eba818": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mi-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mi-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [
-                            {
-                                "assertions": [
-                                    { "categoryId": "level", "conceptId": "S" },
-                                    { "categoryId": "level", "conceptId": "U" }
-                                ],
-                                "field": "level"
-                            }
-                        ],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "U" },
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "U" },
-                                { "categoryId": "level", "conceptId": "S" }
-                            ],
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "single-category",
-                            "message": "Level allows one value; U and S were given."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "U/S",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3ccc1b53b4f5021db4bdfb52bcea0c888eb2474f1a60c5b287e44c342bfd5a0e",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "f721d45af33571667bb45d3baacff945aa1bd1c44ffbe171e19c35605a408d01": {

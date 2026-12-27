@@ -688,12 +688,14 @@
                             "categoryId": "tlp_level",
                             "conceptId": "TLP_GREEN",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "tlp_level",
                             "conceptId": "TLP_RED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1150,12 +1152,14 @@
                             "categoryId": "tlp_level",
                             "conceptId": "TLP_GREEN",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "tlp_level",
                             "conceptId": "TLP_RED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1329,6 +1333,7 @@
                             "categoryId": "tlp_level",
                             "conceptId": "TLP_RED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -1628,6 +1633,7 @@
                             "categoryId": "tlp_level",
                             "conceptId": "TLP_RED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -2305,12 +2311,14 @@
                             "categoryId": "tlp_level",
                             "conceptId": "TLP_GREEN",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "tlp_level",
                             "conceptId": "TLP_RED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],

@@ -609,6 +609,7 @@
                             "categoryId": "sensitive_content",
                             "conceptId": "SECURE_ASSESSMENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1287,6 +1288,7 @@
                             "categoryId": "sensitive_content",
                             "conceptId": "SECURE_ASSESSMENTS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1401,7 +1403,56 @@
             "method": "GET",
             "statusCode": 200
         },
-        "3ee0fd151e3caedf44a7044f769cd2cd6182ad146fe592d623428aa8f1456f7a": {
+        "4f8a0880ec9bcd92c8e41a094d459fe407b37b78019ee213ad3c0ee2d7f1fcf4": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Protection",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "sensitive_content",
+                    "label": "Sensitive content",
+                    "position": 1,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "permitted_schools",
+                    "label": "Permitted schools",
+                    "position": 2,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "allow_sharing_with",
+                    "label": "Allow sharing with",
+                    "position": 3,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "handling",
+                    "label": "Handling",
+                    "position": 4,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "6a04d8f529c73459b6d099dd7941ac6c684e2ab5003e0976c8767dd186089e9a": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1500,141 +1551,6 @@
                         ],
                         "warnings": []
                     }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "4f8a0880ec9bcd92c8e41a094d459fe407b37b78019ee213ad3c0ee2d7f1fcf4": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Protection",
-                    "position": 0,
-                    "required": true,
-                    "single": true
-                },
-                {
-                    "id": "sensitive_content",
-                    "label": "Sensitive content",
-                    "position": 1,
-                    "required": false,
-                    "single": false,
-                    "sort": ["alphabetical"]
-                },
-                {
-                    "id": "permitted_schools",
-                    "label": "Permitted schools",
-                    "position": 2,
-                    "required": false,
-                    "single": false,
-                    "sort": ["alphabetical"]
-                },
-                {
-                    "id": "allow_sharing_with",
-                    "label": "Allow sharing with",
-                    "position": 3,
-                    "required": false,
-                    "single": false,
-                    "sort": ["alphabetical"]
-                },
-                {
-                    "id": "handling",
-                    "label": "Handling",
-                    "position": 4,
-                    "required": false,
-                    "single": false,
-                    "sort": ["alphabetical"]
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "679730fe7933c1188cc8bbb71b997b706642d3f1586b32ffa7e3691b64e19663": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "sensitive_content",
-                            "conceptId": "SECURE_ASSESSMENTS",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "sensitive_content",
-                                    "conceptId": "SECURE_ASSESSMENTS"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "categoryId": "level",
-                            "id": "e2",
-                            "kind": "required-category",
-                            "message": "Contributor 1: Choose a protection level.",
-                            "ruleId": "protection-level-required"
-                        },
-                        {
-                            "categoryId": "level",
-                            "id": "e3",
-                            "kind": "required-category",
-                            "message": "Choose a protection level.",
-                            "ruleId": "protection-level-required"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "sensitive_content",
-                            "concepts": ["SECURE_ASSESSMENTS"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "SECURE ASSESSMENTS",
-                    "valid": false,
-                    "warnings": []
                 }
             },
             "headers": {
@@ -2491,6 +2407,93 @@
                         ],
                         "warnings": []
                     }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b30a1a66836d6f655122f075f7d7beb8297230460253c43a6989f3b7c92745c0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "sensitive_content",
+                            "conceptId": "SECURE_ASSESSMENTS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "sensitive_content",
+                                    "conceptId": "SECURE_ASSESSMENTS"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "categoryId": "level",
+                            "id": "e2",
+                            "kind": "required-category",
+                            "message": "Contributor 1: Choose a protection level.",
+                            "ruleId": "protection-level-required"
+                        },
+                        {
+                            "categoryId": "level",
+                            "id": "e3",
+                            "kind": "required-category",
+                            "message": "Choose a protection level.",
+                            "ruleId": "protection-level-required"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "sensitive_content",
+                            "concepts": ["SECURE_ASSESSMENTS"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "SECURE ASSESSMENTS",
+                    "valid": false,
+                    "warnings": []
                 }
             },
             "headers": {

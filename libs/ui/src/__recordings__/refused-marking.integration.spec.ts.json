@@ -1,0 +1,1032 @@
+{
+    "engineVersion": "1.0.0-dev.30",
+    "openapiVersion": "1.0.0-dev.30",
+    "responses": {
+        "0586ded6f1e3ceb463850e249786e1ef5c28f48ef33c80c24bc2121f92df24fd": {
+            "body": {
+                "access": {
+                    "id": "cedar-valley-handling-access",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "description": "Explore Cedar Valley protection plus four human handling instructions. The marking records the instruction; the host carries out and records the action.",
+                "guides": [
+                    {
+                        "id": "cedar-valley-handling-guide",
+                        "resolvedVersion": "1.0.0",
+                        "version": "1.0.0"
+                    }
+                ],
+                "id": "cedar-valley-handling",
+                "scheme": {
+                    "id": "cedar-valley-handling",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "cedar-valley-handling",
+                        "roles": ["primary"],
+                        "selector": "cedar-valley-handling",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "864d4775c60b410ccbfbea3ac2ef78a3375d19ba65c07b00457220111fbe54de": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "PUBLIC",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "DO_NOT_FORWARD",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "PUBLIC" },
+                            {
+                                "categoryId": "handling",
+                                "conceptId": "DO_NOT_FORWARD"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "PUBLIC is an approved public version and cannot carry handling instructions.",
+                            "ruleId": "public-has-no-handling"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "INTERNAL"
+                                }
+                            ],
+                            "displayColor": {
+                                "background": "#1565c0",
+                                "text": "#ffffff"
+                            },
+                            "keeps": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "message": "Replace PUBLIC with INTERNAL.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "PUBLIC" }
+                            ],
+                            "rendered": "INTERNAL//DO NOT FORWARD",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "displayColor": {
+                                "background": "#2e7d32",
+                                "text": "#ffffff"
+                            },
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "PUBLIC" }
+                            ],
+                            "message": "Remove DO NOT FORWARD.",
+                            "removes": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "rendered": "PUBLIC",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "PUBLIC//DO NOT FORWARD",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8a002d6b3622a2be61210196e783845a1bb5f70f441db0896415053364e7f155": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "8b4839135153986be9f2d453a4f51a3856396607f8a61e916ba4361e8a1ea48d": {
+            "body": {
+                "colorFrom": "level",
+                "defaultOutputFormat": "default",
+                "defaultScope": "marking",
+                "defaultWholeOutputFormat": "default",
+                "description": "Adds four human handling instructions to the four protection levels. Handling instructions combine by union and do not themselves forward, redact, seal, collect, or prove a host action. This is a standalone fictional teaching example.",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "cedar-valley-handling",
+                "name": "Cedar Valley: Protection and Handling",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0",
+                "vocabulary": {
+                    "marking": {
+                        "plural": "File Markings",
+                        "singular": "File Marking"
+                    }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "90c8ea90a38da5334e1dcfd069dbcde1909a2a2b09c8f58dd6ad77f64757dd34": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "PUBLIC",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "PUBLIC" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "PUBLIC",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a4fc7d381b133ca720e3963691903f79c6241ea8f5d55dfd8e13508142e50b91": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "PUBLIC",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["PUBLIC"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "PUBLIC",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b93804af64f1f20888903204638513a54e5bb14575db901cf554f4f1b3ce53f4": {
+            "body": [
+                {
+                    "aliases": ["public"],
+                    "categories": ["level"],
+                    "color": { "background": "#2e7d32", "text": "#ffffff" },
+                    "definition": "This exact version is approved for anyone to read or share. An unmarked file is not automatically public.",
+                    "guidance": "Use for a published lunch menu, school calendar, or released practice questions.",
+                    "id": "PUBLIC",
+                    "name": "Public",
+                    "parents": [],
+                    "position": 0,
+                    "rank": -100,
+                    "views": {
+                        "default": "PUBLIC",
+                        "long": "PUBLIC",
+                        "short": "P"
+                    }
+                },
+                {
+                    "aliases": ["internal"],
+                    "categories": ["level"],
+                    "color": { "background": "#1565c0", "text": "#ffffff" },
+                    "definition": "Routine Cedar Valley business that has not been approved for public distribution.",
+                    "guidance": "Use for a staff plan, district memo, or bus operations schedule without student names or home addresses.",
+                    "id": "INTERNAL",
+                    "name": "Internal",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 100,
+                    "views": {
+                        "default": "INTERNAL",
+                        "long": "INTERNAL",
+                        "short": "I"
+                    }
+                },
+                {
+                    "aliases": ["confidential"],
+                    "categories": ["level"],
+                    "color": { "background": "#6a1b9a", "text": "#ffffff" },
+                    "definition": "Private information that must be protected from unauthorized disclosure.",
+                    "guidance": "Use for student records, employee evaluations, or nonpublic purchasing information. The host application still verifies the reader’s record relationship or approved business purpose.",
+                    "id": "CONFIDENTIAL",
+                    "name": "Confidential",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 200,
+                    "views": {
+                        "default": "CONFIDENTIAL",
+                        "long": "CONFIDENTIAL",
+                        "short": "C"
+                    }
+                },
+                {
+                    "aliases": ["restricted"],
+                    "categories": ["level"],
+                    "color": { "background": "#c62828", "text": "#ffffff" },
+                    "definition": "Information needing the strongest protection because disclosure could compromise safety, an investigation, or an assessment.",
+                    "guidance": "Use for building access codes, an active investigation file, or live assessment questions. The host application verifies explicit assignment to the file, case, assessment, or team.",
+                    "id": "RESTRICTED",
+                    "name": "Restricted",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 300,
+                    "views": {
+                        "default": "RESTRICTED",
+                        "long": "RESTRICTED",
+                        "short": "R"
+                    }
+                },
+                {
+                    "aliases": ["do not forward", "no forward"],
+                    "categories": ["handling"],
+                    "definition": "Do not pass this copy on. Ask the owner before distributing it further.",
+                    "guidance": "A human instruction for material such as an internal purchasing memo circulated for review. The marking does not technically block forwarding.",
+                    "id": "DO_NOT_FORWARD",
+                    "name": "Do not forward",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "DO NOT FORWARD",
+                        "long": "DO NOT FORWARD",
+                        "short": "NO FWD"
+                    }
+                },
+                {
+                    "aliases": ["redact before release", "redact"],
+                    "categories": ["handling"],
+                    "definition": "Remove protected information and obtain approval for a separate public version. This copy stays protected.",
+                    "guidance": "A human instruction for material such as a purchasing report with private contact or payment information. The marking does not perform redaction.",
+                    "id": "REDACT_BEFORE_RELEASE",
+                    "name": "Redact before release",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "REDACT BEFORE RELEASE",
+                        "long": "REDACT BEFORE RELEASE",
+                        "short": "REDACT"
+                    }
+                },
+                {
+                    "aliases": ["keep sealed", "sealed"],
+                    "categories": ["handling"],
+                    "definition": "Keep the packet closed until its authorized opening time or event.",
+                    "guidance": "A human instruction for a live assessment packet awaiting its scheduled session. The marking does not run a clock or verify the seal.",
+                    "id": "KEEP_SEALED",
+                    "name": "Keep sealed",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "KEEP SEALED",
+                        "long": "KEEP SEALED",
+                        "short": "SEALED"
+                    }
+                },
+                {
+                    "aliases": ["collect after use", "collect"],
+                    "categories": ["handling"],
+                    "definition": "Collect every issued copy after the authorized activity and return it to its custodian.",
+                    "guidance": "A human instruction for controlled packets or temporary plans. The marking does not prove that every copy was returned.",
+                    "id": "COLLECT_AFTER_USE",
+                    "name": "Collect after use",
+                    "parents": [],
+                    "position": 0,
+                    "views": {
+                        "default": "COLLECT AFTER USE",
+                        "long": "COLLECT AFTER USE",
+                        "short": "COLLECT"
+                    }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "bed3feff9416b54d45ef539a30f3d9620df63f0e701f7a29ed30de336f7139a7": {
+            "body": [{ "id": "marking", "label": "File marking" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "c1e95750ffd58ea7b4c0f50b1f421d0f3e90999b9206b53a2ca1564f79a7b50d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "granted": true,
+                    "rules": [
+                        {
+                            "name": "Protection clearance",
+                            "outcome": "not-applicable",
+                            "rule": {
+                                "artifact": {
+                                    "id": "cedar-valley-handling-access",
+                                    "kind": "access",
+                                    "version": "1.0.0"
+                                },
+                                "ruleDigest": "sha256:fbee98c8e10ea3ed8050d220059274e1fdc0624020db74a94f73a1bd6f2eba4f",
+                                "ruleId": "protection-clearance"
+                            }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "cca25b95ef3b2e17e34ddabbc679a3e84faded6dc55243df3168822e94098673": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Protection",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "handling",
+                    "label": "Handling",
+                    "position": 1,
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "d2ec8af01372ab445d929af01fcd22b5e8db83ea9ba7e6824e06b3fb49ae31a9": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "handling"],
+                    "categorySeparators": { "handling": "/", "level": "/" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "handling": "//" },
+                    "surface": "marking",
+                    "view": "default"
+                },
+                {
+                    "categoryOrder": ["level", "handling"],
+                    "categorySeparators": { "handling": "/", "level": "/" },
+                    "id": "short",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "handling": "//" },
+                    "surface": "marking",
+                    "view": "short"
+                },
+                {
+                    "categoryOrder": ["level", "handling"],
+                    "categorySeparators": { "handling": ", ", "level": ", " },
+                    "id": "instructions",
+                    "mode": "inline",
+                    "separator": " // ",
+                    "separatorBefore": { "handling": " // " },
+                    "surface": "marking",
+                    "view": "long"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "d6331be7b0cb55f9b4db2fe26d9b8bc80166f36b0561644db832b237a1ace62e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "PUBLIC",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "PUBLIC" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "PUBLIC",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e9fcb082bdd709a2b72015afd6e37843312620d89dfe09fb252d8d8d5362a356": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "categories": [
+                        {
+                            "id": "protection",
+                            "items": [
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Public",
+                                    "outcomeText": "PUBLIC",
+                                    "overrides": [],
+                                    "rationale": "Public is a positive approval for this exact version; an unmarked file is not public.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:c472d1eee8f3c0d042b1db4327b09c15da34ee48d51082ca2824e464d0273e4c",
+                                        "ruleId": "public"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Internal",
+                                    "outcomeText": "INTERNAL",
+                                    "overrides": [],
+                                    "rationale": "Routine district work that has not been approved for public distribution is Internal.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:d9c8b7b18845c30a1630a740d5cfb3fe2cb89ab3a3872638c6dda2cc6bda8a31",
+                                        "ruleId": "internal"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Confidential",
+                                    "outcomeText": "CONFIDENTIAL",
+                                    "overrides": [],
+                                    "rationale": "Private records and active purchasing material need confirmed record or business authorization from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:0678f647fdc9baef886442c41b865b545d2c2250ce37022920b39fb2e1fe6bd3",
+                                        "ruleId": "confidential"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Restricted",
+                                    "outcomeText": "RESTRICTED",
+                                    "overrides": [],
+                                    "rationale": "Safety, investigation, and live-assessment material needs explicit assignment from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:d1d9d179abd9560b47d50a49baf37aa21493cf93db526082f6a4d6cb645e1fda",
+                                        "ruleId": "restricted"
+                                    }
+                                }
+                            ],
+                            "label": "1. Protection"
+                        },
+                        {
+                            "id": "handling",
+                            "items": [
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Do not forward",
+                                    "outcomeText": "DO_NOT_FORWARD",
+                                    "overrides": [],
+                                    "rationale": "This is a human instruction; the marking does not technically block forwarding.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:b0088f52bb8b9e66ea660cf4e8d320e70dcc966a635356d58d805adfbe9ae24d",
+                                        "ruleId": "do-not-forward"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Redact before release",
+                                    "outcomeText": "REDACT_BEFORE_RELEASE",
+                                    "overrides": [],
+                                    "rationale": "Create and approve a separate redacted public version; this copy remains protected.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:5f4c4bb83d9a337fdfe205f4005ffdb6e367d2b789e68649e7ed48ab4a1a8305",
+                                        "ruleId": "redact-before-release"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Keep sealed",
+                                    "outcomeText": "KEEP_SEALED",
+                                    "overrides": [],
+                                    "rationale": "The custodian controls the opening event outside the marking engine.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:1367497c50b6ce985dfeae9518b2d5db764d2194f96f737858087c41b802ae20",
+                                        "ruleId": "keep-sealed"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Collect after use",
+                                    "outcomeText": "COLLECT_AFTER_USE",
+                                    "overrides": [],
+                                    "rationale": "The custodian records collection outside the marking engine.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:677a41cc4ffb8ad41974ab3cf83a6de93ee66e484755773c12bb1b916df33749",
+                                        "ruleId": "collect-after-use"
+                                    }
+                                }
+                            ],
+                            "label": "2. Handling instructions"
+                        }
+                    ],
+                    "description": "Suggests a protection level and any applicable human handling instructions. The host application remains responsible for identity, authorization, and completion of the instructed action.",
+                    "id": "cedar-valley-handling-guide",
+                    "name": "Cedar Valley: Protection and Handling Guide",
+                    "uncategorized": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "ed1a9227a1676c18ad128044b8f3246f3d2d69c4de8719b1c3428f5c6c8dfc01": {
+            "body": {
+                "code": "INVALID_INPUT",
+                "message": "The marking request is invalid."
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 400
+        },
+        "efea489f8e151ffd67d6269a4b7baa371f09f774120635db402e7454a3418c61": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "PUBLIC",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "DO_NOT_FORWARD",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "PUBLIC"
+                                },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: PUBLIC is an approved public version and cannot carry handling instructions.",
+                            "ruleId": "public-has-no-handling"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "DO_NOT_FORWARD"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "PUBLIC is an approved public version and cannot carry handling instructions.",
+                            "ruleId": "public-has-no-handling"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["PUBLIC"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["DO_NOT_FORWARD"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "PUBLIC//DO NOT FORWARD",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        }
+    }
+}

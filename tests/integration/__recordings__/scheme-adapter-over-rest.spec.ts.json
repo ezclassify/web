@@ -76,12 +76,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -939,12 +941,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -1111,12 +1115,14 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -4573,6 +4579,7 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -7159,12 +7166,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -8608,6 +8617,7 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],

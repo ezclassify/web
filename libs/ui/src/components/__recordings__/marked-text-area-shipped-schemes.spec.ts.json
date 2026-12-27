@@ -304,12 +304,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -649,7 +651,32 @@
             "method": "POST",
             "statusCode": 200
         },
-        "0501e6240adb0201f162aa400448ef47a971c1a578b06cef1e4c74aed5684b89": {
+        "09e5c850697506690dd1e17117d2d9a586d1f6943e9cf6d0e82554918d631969": {
+            "body": {
+                "id": "self-wrapped-levels",
+                "scheme": {
+                    "id": "self-wrapped-levels",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "self-wrapped-levels",
+                        "roles": ["primary"],
+                        "selector": "self-wrapped-levels",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "c2d5c961b3dec7d53a4cc8178e7eda26c2dcb1ca226f084270bbf6b93b266ad5",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "0b8b97f27ebc05257b0e2014af6567babe4a6e2d53bf03c5e083c898a6c512fc": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -683,79 +710,74 @@
                     "assertions": [
                         {
                             "categoryId": "level",
-                            "conceptId": "PUBLIC",
+                            "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "permitted_schools",
+                            "conceptId": "ALL",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
-                            "confidence": "certain",
-                            "source": "parse"
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "PINECREST",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "RIVERSIDE",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "conceptId": "CEDAR_VALLEY_DISTRICT",
+                            "confidence": "inferred",
+                            "source": "aggregate"
                         }
                     ],
                     "displayColor": {
-                        "background": "#2e7d32",
+                        "background": "#6a1b9a",
                         "text": "#ffffff"
                     },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "PUBLIC"
-                                },
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                }
-                            ],
-                            "categoryId": "permitted_schools",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: PUBLIC cannot be limited to selected schools.",
-                            "ruleId": "public-has-no-school-limit"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                }
-                            ],
-                            "categoryId": "permitted_schools",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "PUBLIC cannot be limited to selected schools.",
-                            "ruleId": "public-has-no-school-limit"
-                        }
-                    ],
+                    "errors": [],
                     "explanations": [
                         {
                             "categoryId": "permitted_schools",
-                            "concepts": ["OAKWOOD"],
+                            "concepts": [
+                                "ALL",
+                                "OAKWOOD",
+                                "PINECREST",
+                                "RIVERSIDE"
+                            ],
                             "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
                         },
                         {
+                            "categoryId": "allow_sharing_with",
+                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
                             "categoryId": "level",
-                            "concepts": ["PUBLIC"],
+                            "concepts": ["CONFIDENTIAL"],
                             "reason": "Selected the highest severity."
                         }
                     ],
                     "notices": [],
-                    "rendered": "PUBLIC//OAKWOOD",
-                    "valid": false,
+                    "rendered": "CONFIDENTIAL//ALL",
+                    "valid": true,
                     "warnings": []
                 }
             },
@@ -764,31 +786,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "09e5c850697506690dd1e17117d2d9a586d1f6943e9cf6d0e82554918d631969": {
-            "body": {
-                "id": "self-wrapped-levels",
-                "scheme": {
-                    "id": "self-wrapped-levels",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "self-wrapped-levels",
-                        "roles": ["primary"],
-                        "selector": "self-wrapped-levels",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c2d5c961b3dec7d53a4cc8178e7eda26c2dcb1ca226f084270bbf6b93b266ad5",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "0f602a6e6c9c5f841024700792ab9e2da64c8974d15356742c90ff071b665570": {
@@ -977,123 +974,6 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "c2d5c961b3dec7d53a4cc8178e7eda26c2dcb1ca226f084270bbf6b93b266ad5",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "27d3f43cf50084f504a4f115be383a556613ae9aa31d70953e63ceb086f5f94b": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "PUBLIC",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "OAKWOOD",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#2e7d32",
-                        "text": "#ffffff"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "PUBLIC"
-                                },
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                }
-                            ],
-                            "categoryId": "permitted_schools",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: PUBLIC cannot be limited to selected schools.",
-                            "ruleId": "public-has-no-school-limit"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "permitted_schools",
-                                    "conceptId": "OAKWOOD"
-                                }
-                            ],
-                            "categoryId": "permitted_schools",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "PUBLIC cannot be limited to selected schools.",
-                            "ruleId": "public-has-no-school-limit"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "permitted_schools",
-                            "concepts": ["OAKWOOD"],
-                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["PUBLIC"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "PUBLIC//OAKWOOD",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2066,6 +1946,118 @@
             "method": "POST",
             "statusCode": 200
         },
+        "3eb36b1ac585fd9ff2f07635e783cfc43d5da859b09f9400b41f227bd7fed8aa": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "ALL",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "OAKWOOD",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "PINECREST",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "RIVERSIDE",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "conceptId": "CEDAR_VALLEY_DISTRICT",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "permitted_schools",
+                            "concepts": [
+                                "ALL",
+                                "OAKWOOD",
+                                "PINECREST",
+                                "RIVERSIDE"
+                            ],
+                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL//ALL",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "43a3e29143323df9de503458c6395f763ef42ec2020d6dc11eb23d2bfa1307f4": {
             "body": {
                 "resolution": {
@@ -2459,118 +2451,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "5c2df20a3e5738d53fb760005e61fadbff5816bcc8b53584964d340fa8b8254d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "ALL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "OAKWOOD",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "expand-all-schools"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "PINECREST",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "expand-all-schools"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "RIVERSIDE",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "expand-all-schools"
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#6a1b9a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "permitted_schools",
-                            "concepts": [
-                                "ALL",
-                                "OAKWOOD",
-                                "PINECREST",
-                                "RIVERSIDE"
-                            ],
-                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["CONFIDENTIAL"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "CONFIDENTIAL//ALL",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "5e8fefbbe7ebfe3302c7323aaffa0aef45a4d4d6ee7c661e828d72b122266dc3": {
             "body": [
                 {
@@ -2693,12 +2573,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -4154,63 +4036,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "8c7cddfb6f3b754e12f93d740c03b8bb51a0077b7f0589b05ff2e921c482e322": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "PUBLIC" },
-                            {
-                                "categoryId": "permitted_schools",
-                                "conceptId": "OAKWOOD"
-                            }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#2e7d32",
-                        "text": "#ffffff"
-                    },
-                    "rendered": "P//OAK"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "91bf2661aa727c15986a7452b9c8bd5ce3354b99d5e96e5f22f5abdf9b7599e4": {
             "body": {
                 "resolution": {
@@ -4349,8 +4174,8 @@
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "ALL",
-                            "confidence": "certain",
-                            "source": "parse"
+                            "confidence": "inferred",
+                            "source": "aggregate"
                         },
                         {
                             "categoryId": "permitted_schools",
@@ -5213,12 +5038,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -5453,12 +5280,14 @@
                                         "categoryId": "level",
                                         "conceptId": "PUBLIC",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "permitted_schools",
                                         "conceptId": "OAKWOOD",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -5815,6 +5644,63 @@
                     "rendered": "INTERNAL//OAKWOOD/PINECREST",
                     "valid": true,
                     "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c42bf9a3e794224bee128ced69c4bc1e978b7bc541990ad0334721d42bf66e15": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "PUBLIC" },
+                            {
+                                "categoryId": "permitted_schools",
+                                "conceptId": "OAKWOOD"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "rendered": "P//OAK"
                 }
             },
             "headers": {
@@ -6237,7 +6123,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "f11e136e74ee834fe4c6036777f2772c4419c13ec2f07501b193195460770c96": {
+        "e878a141ae7dc4324fdca7c652271f77b2dd5eacbb9d6929ced299f2c6805e52": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -6271,74 +6157,81 @@
                     "assertions": [
                         {
                             "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
+                            "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "ALL",
-                            "confidence": "certain",
-                            "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "expand-all-schools"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "PINECREST",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "expand-all-schools"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "RIVERSIDE",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "expand-all-schools"
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
-                            "source": "aggregate"
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
                         }
                     ],
                     "displayColor": {
-                        "background": "#6a1b9a",
+                        "background": "#2e7d32",
                         "text": "#ffffff"
                     },
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "PUBLIC"
+                                },
+                                {
+                                    "categoryId": "permitted_schools",
+                                    "conceptId": "OAKWOOD"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "permitted_schools",
+                                    "conceptId": "OAKWOOD"
+                                }
+                            ],
+                            "categoryId": "permitted_schools",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: PUBLIC cannot be limited to selected schools.",
+                            "ruleId": "public-has-no-school-limit"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "permitted_schools",
+                                    "conceptId": "OAKWOOD"
+                                }
+                            ],
+                            "categoryId": "permitted_schools",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "PUBLIC cannot be limited to selected schools.",
+                            "ruleId": "public-has-no-school-limit"
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "permitted_schools",
-                            "concepts": [
-                                "ALL",
-                                "OAKWOOD",
-                                "PINECREST",
-                                "RIVERSIDE"
-                            ],
+                            "concepts": ["OAKWOOD"],
                             "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
                         },
                         {
-                            "categoryId": "allow_sharing_with",
-                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
                             "categoryId": "level",
-                            "concepts": ["CONFIDENTIAL"],
+                            "concepts": ["PUBLIC"],
                             "reason": "Selected the highest severity."
                         }
                     ],
                     "notices": [],
-                    "rendered": "CONFIDENTIAL//ALL",
-                    "valid": true,
+                    "rendered": "PUBLIC//OAKWOOD",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -6505,6 +6398,125 @@
                 "contextId": "sbx-c2d5c961b3dec7d53a4cc8178e7eda26c2dcb1ca226f084270bbf6b93b266ad5"
             },
             "method": "PUT",
+            "statusCode": 200
+        },
+        "f8a896c5b13a548f0e5cd89fabd2ef3df52a81530c080a09a6a9730bd30676f6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "PUBLIC",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "OAKWOOD",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "PUBLIC"
+                                },
+                                {
+                                    "categoryId": "permitted_schools",
+                                    "conceptId": "OAKWOOD"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "permitted_schools",
+                                    "conceptId": "OAKWOOD"
+                                }
+                            ],
+                            "categoryId": "permitted_schools",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: PUBLIC cannot be limited to selected schools.",
+                            "ruleId": "public-has-no-school-limit"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "permitted_schools",
+                                    "conceptId": "OAKWOOD"
+                                }
+                            ],
+                            "categoryId": "permitted_schools",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "PUBLIC cannot be limited to selected schools.",
+                            "ruleId": "public-has-no-school-limit"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "permitted_schools",
+                            "concepts": ["OAKWOOD"],
+                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["PUBLIC"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "PUBLIC//OAKWOOD",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "f93d23a3ff9e59b919a2d203afa94e28f971db3f30bb1e7137c33b13d057e837": {

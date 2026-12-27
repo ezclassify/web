@@ -224,12 +224,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "WHOLE-ONLY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -460,12 +462,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "WHOLE-ONLY",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],

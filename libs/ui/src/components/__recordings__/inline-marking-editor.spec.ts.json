@@ -455,6 +455,105 @@
             "method": "POST",
             "statusCode": 200
         },
+        "0cd992c240c81302a2ed4f0e49aaf25d892c0e0100398eca8ff0bda6b4e357ae": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ime-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ime-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Sealed",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "S",
+                            "name": "Sealed",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "S" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "No Posting",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NP",
+                            "name": "No Posting",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NP" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "SX",
+                            "description": "Studio X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "SX",
+                            "name": "Studio X",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "SX" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "TX",
+                            "description": "Team X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "TX",
+                            "name": "Team X",
+                            "order": 3,
+                            "selected": false,
+                            "views": { "default": "TX" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "USE",
+                            "description": "Releasable",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "USE",
+                            "name": "Releasable",
+                            "order": 4,
+                            "selected": false,
+                            "views": { "default": "USE" }
+                        },
+                        {
+                            "categoryId": "branch",
+                            "conceptId": "MAIN",
+                            "description": "Our School",
+                            "group": "Branch",
+                            "kind": "concept",
+                            "label": "OUR SCHOOL",
+                            "name": "Our School",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "OUR SCHOOL" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "0e46feb6e0d72c4ca51bb211e4ccdafc830a5331d943ea96ea3c48e06a6af13c": {
             "body": {
                 "resolution": {
@@ -733,29 +832,6 @@
                     ],
                     "warnings": []
                 }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "1afdebeb7d4446a66e888c86f9dfd5d6fc79320553d74697bad8beb9e205adf6": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ime-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ime-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": { "suggestions": [], "warnings": [] }
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
@@ -1204,6 +1280,69 @@
             "method": "POST",
             "statusCode": 200
         },
+        "2b10b30bea94074e6ce64b6c0f31435709f3c650b3c46f859d8c7724d2a6ff7b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ime-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ime-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "TX",
+                            "description": "Team X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "TX",
+                            "name": "Team X",
+                            "order": 3,
+                            "selected": false,
+                            "views": { "default": "TX" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "No Posting",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NP",
+                            "name": "No Posting",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NP" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "SX",
+                            "description": "Studio X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "SX",
+                            "name": "Studio X",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "SX" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "2d767ec0ad57a389919c4e0bf0186e4f2a665e03eaf5e0556157a9824d0fa58e": {
             "body": {
                 "resolution": {
@@ -1282,6 +1421,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1535,7 +1675,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "36b2746c66e006bacc85fb75342a5bf6686ab5a33c5c05f8aed9d687afd711be": {
+        "324ec7a8e334b3735ad593da35500b1dcb57ab9d438afe35cfc7dea990edf343": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1549,7 +1689,83 @@
                     "requestedVersion": "0.0.0",
                     "resolvedVersion": "1.0.0"
                 },
-                "result": { "suggestions": [], "warnings": [] }
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unrestricted",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "U",
+                            "name": "Unrestricted",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "U" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "No Posting",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NP",
+                            "name": "No Posting",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NP" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "SX",
+                            "description": "Studio X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "SX",
+                            "name": "Studio X",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "SX" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "TX",
+                            "description": "Team X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "TX",
+                            "name": "Team X",
+                            "order": 3,
+                            "selected": false,
+                            "views": { "default": "TX" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "USE",
+                            "description": "Releasable",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "USE",
+                            "name": "Releasable",
+                            "order": 4,
+                            "selected": false,
+                            "views": { "default": "USE" }
+                        },
+                        {
+                            "categoryId": "branch",
+                            "conceptId": "MAIN",
+                            "description": "Our School",
+                            "group": "Branch",
+                            "kind": "concept",
+                            "label": "OUR SCHOOL",
+                            "name": "Our School",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "OUR SCHOOL" }
+                        }
+                    ],
+                    "warnings": []
+                }
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
@@ -1589,6 +1805,29 @@
                     ],
                     "warnings": []
                 }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "371f6400f49afbd1182b1915398f06ec65fb6a65b9d86bf29b42321639f93c53": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ime-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ime-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": { "suggestions": [], "warnings": [] }
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
@@ -1701,6 +1940,7 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2983,6 +3223,81 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6ee858fdfeee3b65e0f53ad645fabf01e99202f4725acfa645af8208b809264f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ime-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ime-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "description": "Unrestricted",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "U",
+                            "name": "Unrestricted",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "U" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "TX",
+                            "description": "Team X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "TX",
+                            "name": "Team X",
+                            "order": 3,
+                            "selected": false,
+                            "views": { "default": "TX" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "No Posting",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NP",
+                            "name": "No Posting",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NP" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "SX",
+                            "description": "Studio X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "SX",
+                            "name": "Studio X",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "SX" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "714738e8e4ca059c0dcdcc7b74cddf9143c017dbbb233d81319e317c228fec1d": {
             "body": {
                 "resolution": {
@@ -3074,6 +3389,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -3741,6 +4057,105 @@
                         "unrepresentable": []
                     },
                     "rendered": "S//TX"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8d6aa03d33827d88468f090554417c528a1802f0d93a76923fc412e95ae6cfc8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ime-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ime-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "description": "Sealed",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "S",
+                            "name": "Sealed",
+                            "order": 1,
+                            "selected": true,
+                            "views": { "default": "S" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "NP",
+                            "description": "No Posting",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "NP",
+                            "name": "No Posting",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "NP" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "SX",
+                            "description": "Studio X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "SX",
+                            "name": "Studio X",
+                            "order": 2,
+                            "selected": true,
+                            "views": { "default": "SX" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "TX",
+                            "description": "Team X",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "TX",
+                            "name": "Team X",
+                            "order": 3,
+                            "selected": false,
+                            "views": { "default": "TX" }
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "USE",
+                            "description": "Releasable",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "USE",
+                            "name": "Releasable",
+                            "order": 4,
+                            "selected": false,
+                            "views": { "default": "USE" }
+                        },
+                        {
+                            "categoryId": "branch",
+                            "conceptId": "MAIN",
+                            "description": "Our School",
+                            "group": "Branch",
+                            "kind": "concept",
+                            "label": "OUR SCHOOL",
+                            "name": "Our School",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "OUR SCHOOL" }
+                        }
+                    ],
+                    "warnings": []
                 }
             },
             "headers": {
@@ -4459,69 +4874,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "b0c1ba5950dc258c251f89e7e4e23d62c22300ff56573619caa26d64dc49df46": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ime-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ime-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "TX",
-                            "description": "Team X",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "TX",
-                            "name": "Team X",
-                            "order": 3,
-                            "selected": false,
-                            "views": { "default": "TX" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NP",
-                            "description": "No Posting",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "NP",
-                            "name": "No Posting",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "NP" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "SX",
-                            "description": "Studio X",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "SX",
-                            "name": "Studio X",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "SX" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "b5be3a5059e696a6ce1a5523455248212019f86626b613f55d1efeb84604b2b3": {
             "body": {
                 "resolution": {
@@ -4543,12 +4895,14 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "caveat",
                             "conceptId": "SX",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -5531,7 +5885,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "f78c5323403437dadb12cabd1891373d32377f2292f819ae5a58d86455e7614d": {
+        "f847f9831e856bdf9cf0293584741db39bb1b81336d68b456d3451b2ff278523": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -5545,59 +5899,7 @@
                     "requestedVersion": "0.0.0",
                     "resolvedVersion": "1.0.0"
                 },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "U",
-                            "description": "Unrestricted",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "U",
-                            "name": "Unrestricted",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "U" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "TX",
-                            "description": "Team X",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "TX",
-                            "name": "Team X",
-                            "order": 3,
-                            "selected": false,
-                            "views": { "default": "TX" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NP",
-                            "description": "No Posting",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "NP",
-                            "name": "No Posting",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "NP" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "SX",
-                            "description": "Studio X",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "SX",
-                            "name": "Studio X",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "SX" }
-                        }
-                    ],
-                    "warnings": []
-                }
+                "result": { "suggestions": [], "warnings": [] }
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",

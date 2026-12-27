@@ -361,12 +361,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1258,24 +1260,28 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "DO_NOT_FORWARD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2263,18 +2269,21 @@
                             "categoryId": "level",
                             "conceptId": "CONFIDENTIAL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -2587,24 +2596,28 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "DO_NOT_FORWARD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2864,12 +2877,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -4083,12 +4098,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -4989,12 +5006,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -5258,12 +5277,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -6342,12 +6363,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -6666,12 +6689,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -7019,24 +7044,28 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "DO_NOT_FORWARD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -7252,12 +7281,14 @@
                                         "categoryId": "level",
                                         "conceptId": "PUBLIC",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "sensitive_content",
                                         "conceptId": "FINANCIAL_INFORMATION",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -7523,12 +7554,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -7782,12 +7815,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "sensitive_content",
                             "conceptId": "FINANCIAL_INFORMATION",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],

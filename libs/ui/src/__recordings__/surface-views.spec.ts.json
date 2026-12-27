@@ -678,45 +678,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "463a89b130ae3bcdf1a781d4003ed237862379cc47d93d2ca5970212fd805b7e": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "sharing",
-                            "conceptId": "PARTNERS",
-                            "description": "Shared with partners",
-                            "group": "Sharing",
-                            "kind": "concept",
-                            "label": "PARTNERS",
-                            "name": "Shared with partners",
-                            "order": 2,
-                            "selected": true,
-                            "views": { "default": "PARTNERS" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "e096be09ba7a71e484f62fb8aaa20f28a8fbf61db0724abeaae1a4db7acded60",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "495376eba81fc50200116e8fabccd42607d3199c125c26e892c20c5d86c2dff3": {
             "body": {
                 "resolution": {
@@ -1143,6 +1104,45 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6e6cef8d0700c6adbe84d944caedec0a327a500fbd8dce41f066ceab50da6cdb": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "sharing",
+                            "conceptId": "PARTNERS",
+                            "description": "Shared with partners",
+                            "group": "Sharing",
+                            "kind": "concept",
+                            "label": "PARTNERS",
+                            "name": "Shared with partners",
+                            "order": 2,
+                            "selected": true,
+                            "views": { "default": "PARTNERS" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "e096be09ba7a71e484f62fb8aaa20f28a8fbf61db0724abeaae1a4db7acded60",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "71b368fa3463e639ca4dc554b3466412edc0d654337c0e77dc261fc82b76016f": {
             "body": [
                 {
@@ -1477,119 +1477,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "923619cf17ae0859d908e4c36e5097af2fd765f2bee081a376488d8aaaad4ea1": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "surfaces",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "surfaces",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "sharing",
-                            "conceptId": "PARTNERS",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "sharing", "conceptId": "PARTNERS" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Level is required.",
-                            "ruleId": "level-required"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "PARTNERS",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "keep": { "suggestions": [], "warnings": [] },
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "INTERNAL",
-                                    "description": "Internal",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "INTERNAL",
-                                    "name": "Internal",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": {
-                                        "abbreviated": "INT",
-                                        "default": "INTERNAL"
-                                    }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "CONFIDENTIAL",
-                                    "description": "Confidential",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "CONFIDENTIAL",
-                                    "name": "Confidential",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": {
-                                        "abbreviated": "CONF",
-                                        "default": "CONFIDENTIAL"
-                                    }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "sharing": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "sharing",
-                                    "conceptId": "PARTNERS",
-                                    "description": "Shared with partners",
-                                    "group": "Sharing",
-                                    "kind": "concept",
-                                    "label": "PARTNERS",
-                                    "name": "Shared with partners",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "PARTNERS" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "e096be09ba7a71e484f62fb8aaa20f28a8fbf61db0724abeaae1a4db7acded60",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "94cc421f7b0c044b333912d0ef7cc48a12cd2b23777b7b3d635b1c8ca27b1cb6": {
             "body": [
                 {
@@ -1640,6 +1527,7 @@
                             "categoryId": "sharing",
                             "conceptId": "PARTNERS",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -2436,6 +2324,120 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "828940ef7f182e4069e10269cbd2d421e6f1d438d95a0fd87c4b6ce8e4224e29",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fc7ec6d88ad8a650315106a7014e29385398848fda557a952a2cbbffa550e1a7": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "surfaces",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "surfaces",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "sharing",
+                            "conceptId": "PARTNERS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "sharing", "conceptId": "PARTNERS" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Level is required.",
+                            "ruleId": "level-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "PARTNERS",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "keep": { "suggestions": [], "warnings": [] },
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "INTERNAL",
+                                    "description": "Internal",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "INTERNAL",
+                                    "name": "Internal",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": {
+                                        "abbreviated": "INT",
+                                        "default": "INTERNAL"
+                                    }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CONFIDENTIAL",
+                                    "description": "Confidential",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "CONFIDENTIAL",
+                                    "name": "Confidential",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": {
+                                        "abbreviated": "CONF",
+                                        "default": "CONFIDENTIAL"
+                                    }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "sharing": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "sharing",
+                                    "conceptId": "PARTNERS",
+                                    "description": "Shared with partners",
+                                    "group": "Sharing",
+                                    "kind": "concept",
+                                    "label": "PARTNERS",
+                                    "name": "Shared with partners",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": { "default": "PARTNERS" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "e096be09ba7a71e484f62fb8aaa20f28a8fbf61db0724abeaae1a4db7acded60",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

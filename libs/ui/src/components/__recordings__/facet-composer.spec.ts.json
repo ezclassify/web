@@ -23,6 +23,7 @@
                             "categoryId": "caveat",
                             "conceptId": "NP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -365,6 +366,7 @@
                             "categoryId": "caveat",
                             "conceptId": "NP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -749,6 +751,7 @@
                             "categoryId": "caveat",
                             "conceptId": "NP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -811,6 +814,7 @@
                             "categoryId": "caveat",
                             "conceptId": "NP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -1183,6 +1187,7 @@
                             "categoryId": "caveat",
                             "conceptId": "NP",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],

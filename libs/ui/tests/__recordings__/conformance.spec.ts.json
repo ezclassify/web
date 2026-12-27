@@ -235,24 +235,28 @@
                             "categoryId": "kind",
                             "conceptId": "HOLD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "until",
                             "conceptId": "NO_END",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "code",
                             "conceptId": "C1",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "code",
                             "conceptId": "C2",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -437,6 +441,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -1065,12 +1070,14 @@
                             "categoryId": "kind",
                             "conceptId": "HOLD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "until",
                             "conceptId": "UNTIL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2050-12-31"
                         },
@@ -1078,12 +1085,14 @@
                             "categoryId": "code",
                             "conceptId": "C1",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "code",
                             "conceptId": "C2",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -1231,12 +1240,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SEALED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -2279,6 +2290,7 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -3134,12 +3146,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -3303,12 +3317,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SEALED",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "high-is-sealed"
                         }
@@ -4659,12 +4675,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SEALED",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "infer",
                             "sourceRule": "high-is-sealed"
                         }
@@ -5658,6 +5676,7 @@
                             "categoryId": "origin",
                             "conceptId": "ORIG",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "ABCXYZ"
                         }
@@ -6147,6 +6166,7 @@
                             "categoryId": "kind",
                             "conceptId": "ON",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2036-12-05"
                         },
@@ -6154,6 +6174,7 @@
                             "categoryId": "kind",
                             "conceptId": "ON",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2051-12-05"
                         },
@@ -6161,6 +6182,7 @@
                             "categoryId": "until",
                             "conceptId": "UNTIL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2060-01-01"
                         }
@@ -7353,12 +7375,14 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "SEALED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -7429,6 +7453,7 @@
                             "categoryId": "origin",
                             "conceptId": "ORIG",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "ABCXYZ"
                         }
@@ -9550,6 +9575,7 @@
                             "categoryId": "origin",
                             "conceptId": "ORIG",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "ABCXYZ"
                         }
@@ -10087,12 +10113,14 @@
                             "categoryId": "kind",
                             "conceptId": "HOLD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "until",
                             "conceptId": "UNTIL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2050-12-31"
                         },
@@ -10100,12 +10128,14 @@
                             "categoryId": "code",
                             "conceptId": "C1",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "code",
                             "conceptId": "C2",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -10538,6 +10568,7 @@
                             "categoryId": "kind",
                             "conceptId": "ON",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2051-12-05"
                         },
@@ -10545,12 +10576,14 @@
                             "categoryId": "kind",
                             "conceptId": "HOLD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "until",
                             "conceptId": "UNTIL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2050-12-31"
                         },
@@ -10558,6 +10591,7 @@
                             "categoryId": "code",
                             "conceptId": "C1",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -10737,18 +10771,21 @@
                             "categoryId": "kind",
                             "conceptId": "OPEN",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "kind",
                             "conceptId": "HOLD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "until",
                             "conceptId": "UNTIL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2050-12-31"
                         },
@@ -10756,6 +10793,7 @@
                             "categoryId": "code",
                             "conceptId": "C1",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -11515,6 +11553,7 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "replacedConceptId": "OLD_LOW",
                             "source": "parse"
                         }
@@ -11589,6 +11628,7 @@
                             "categoryId": "level",
                             "conceptId": "HIGH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -11789,6 +11829,7 @@
                             "categoryId": "keep",
                             "conceptId": "KEEP_7Y",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -12097,6 +12138,7 @@
                             "categoryId": "origin",
                             "conceptId": "ORIG",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "ABCXYZ"
                         }
@@ -12365,6 +12407,7 @@
                             "categoryId": "kind",
                             "conceptId": "ON",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2051-12-05"
                         },
@@ -12372,12 +12415,14 @@
                             "categoryId": "kind",
                             "conceptId": "HOLD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "until",
                             "conceptId": "UNTIL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user",
                             "value": "2050-12-31"
                         },
@@ -12385,6 +12430,7 @@
                             "categoryId": "code",
                             "conceptId": "C1",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],

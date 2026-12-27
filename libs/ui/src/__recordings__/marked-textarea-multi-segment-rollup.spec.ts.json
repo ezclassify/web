@@ -776,6 +776,327 @@
             "method": "POST",
             "statusCode": 200
         },
+        "27c742a67b0efa6d533b3d90848f9994da37b9c524f07747f909a4af8e4511f9": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "test_section",
+                            "conceptId": "MATH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "STATE_ASSESSMENT_STAFF"
+                                },
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OUR_SCHOOL"
+                                },
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                },
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "FILED"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                }
+                            ],
+                            "categoryId": "test_section",
+                            "id": "e2",
+                            "kind": "tier-child-requires-parent",
+                            "message": "Contributor 1: MATH requires a parent."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "STATE_ASSESSMENT_STAFF"
+                                },
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OUR_SCHOOL"
+                                },
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                },
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "FILED"
+                                }
+                            ],
+                            "id": "e3",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                }
+                            ],
+                            "categoryId": "test_section",
+                            "id": "e4",
+                            "kind": "tier-child-requires-parent",
+                            "message": "Contributor 2: MATH requires a parent."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                }
+                            ],
+                            "categoryId": "test_section",
+                            "id": "e5",
+                            "kind": "tier-child-requires-parent",
+                            "message": "MATH requires a parent."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "test_section",
+                            "concepts": ["MATH"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "rendered": "STATE ASSESSMENT STAFF//MATH",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2f674433bfd910c9d1760f7a3a7dcd2985d21d9bd4ed14bf9d168cfcb511987e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "test_section",
+                            "conceptId": "MATH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OUR_SCHOOL"
+                                },
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                },
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "FILED"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                }
+                            ],
+                            "categoryId": "test_section",
+                            "id": "e2",
+                            "kind": "tier-child-requires-parent",
+                            "message": "Contributor 2: MATH requires a parent."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                }
+                            ],
+                            "categoryId": "test_section",
+                            "id": "e3",
+                            "kind": "tier-child-requires-parent",
+                            "message": "MATH requires a parent."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "test_section",
+                            "concepts": ["MATH"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "rendered": "STATE ASSESSMENT STAFF//MATH",
+                    "valid": false,
+                    "warnings": [
+                        {
+                            "code": "whole-unverified",
+                            "kind": "notice",
+                            "message": "Unable to compare with invalid test."
+                        }
+                    ]
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "31116fb36a7ea9eb03fb9347b9d3bcea001bb23f9aeb612fff77644a71ee3bd8": {
             "body": {
                 "resolution": {
@@ -1459,146 +1780,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "4f47e3f69bef7f389d9cfbfae90bbc3baa9aa422bcb8e751bda0d34b8899312d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "test_section",
-                            "conceptId": "MATH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#ff8c00",
-                        "text": "#000000"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "OUR_SCHOOL"
-                                },
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                },
-                                {
-                                    "categoryId": "filing_status",
-                                    "conceptId": "FILED"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 2 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                }
-                            ],
-                            "categoryId": "test_section",
-                            "id": "e2",
-                            "kind": "tier-child-requires-parent",
-                            "message": "Contributor 2: MATH requires a parent."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                }
-                            ],
-                            "categoryId": "test_section",
-                            "id": "e3",
-                            "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["STATE_ASSESSMENT_STAFF"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "test_section",
-                            "concepts": ["MATH"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "concepts": ["FILED"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [
-                        {
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "conceptName": "State Assessment Staff",
-                            "required": true,
-                            "text": "Record access according to the state assessment program’s procedures.",
-                            "type": "admonition"
-                        }
-                    ],
-                    "rendered": "STATE ASSESSMENT STAFF//MATH",
-                    "valid": false,
-                    "warnings": [
-                        {
-                            "code": "whole-unverified",
-                            "kind": "notice",
-                            "message": "Unable to compare with invalid test."
-                        }
-                    ]
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "4fe5c2b49ebe7ec760ba48caaf44152bb54c88bf465c5820e6bd47220dbb8253": {
             "body": {
                 "resolution": {
@@ -1620,18 +1801,21 @@
                             "categoryId": "test_section",
                             "conceptId": "MATH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -1777,18 +1961,21 @@
                             "categoryId": "test_section",
                             "conceptId": "MATH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -1951,179 +2138,6 @@
             "method": "PUT",
             "statusCode": 200
         },
-        "6d9b5c4f25c79c83b4c5112b3934e653c6c39d4ddccd438c141281dc3adfa11d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "test_section",
-                            "conceptId": "MATH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#ff8c00",
-                        "text": "#000000"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "STATE_ASSESSMENT_STAFF"
-                                },
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "OUR_SCHOOL"
-                                },
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                },
-                                {
-                                    "categoryId": "filing_status",
-                                    "conceptId": "FILED"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                }
-                            ],
-                            "categoryId": "test_section",
-                            "id": "e2",
-                            "kind": "tier-child-requires-parent",
-                            "message": "Contributor 1: MATH requires a parent."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "STATE_ASSESSMENT_STAFF"
-                                },
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "OUR_SCHOOL"
-                                },
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                },
-                                {
-                                    "categoryId": "filing_status",
-                                    "conceptId": "FILED"
-                                }
-                            ],
-                            "id": "e3",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 2 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                }
-                            ],
-                            "categoryId": "test_section",
-                            "id": "e4",
-                            "kind": "tier-child-requires-parent",
-                            "message": "Contributor 2: MATH requires a parent."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                }
-                            ],
-                            "categoryId": "test_section",
-                            "id": "e5",
-                            "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["STATE_ASSESSMENT_STAFF"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "test_section",
-                            "concepts": ["MATH"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "concepts": ["FILED"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [
-                        {
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "conceptName": "State Assessment Staff",
-                            "required": true,
-                            "text": "Record access according to the state assessment program’s procedures.",
-                            "type": "admonition"
-                        }
-                    ],
-                    "rendered": "STATE ASSESSMENT STAFF//MATH",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "7042000aeb4dea15149c3fecd4cbbf3f474585a0287aeb5b4d40aaa06c8ae946": {
             "body": {
                 "resolution": {
@@ -2165,140 +2179,6 @@
                         "text": "#000000"
                     },
                     "rendered": "SA"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "761569e313751ea7d426b1421272f1a48e689f41b0a8d3c9c1b6e3f159ccfdaf": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "test_section",
-                            "conceptId": "MATH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#ff8c00",
-                        "text": "#000000"
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "from_school",
-                                    "conceptId": "OUR_SCHOOL"
-                                },
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                },
-                                {
-                                    "categoryId": "filing_status",
-                                    "conceptId": "FILED"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 2 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                }
-                            ],
-                            "categoryId": "test_section",
-                            "id": "e2",
-                            "kind": "tier-child-requires-parent",
-                            "message": "Contributor 2: MATH requires a parent."
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "test_section",
-                                    "conceptId": "MATH"
-                                }
-                            ],
-                            "categoryId": "test_section",
-                            "id": "e3",
-                            "kind": "tier-child-requires-parent",
-                            "message": "MATH requires a parent."
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["STATE_ASSESSMENT_STAFF"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "test_section",
-                            "concepts": ["MATH"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "concepts": ["FILED"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [
-                        {
-                            "conceptId": "STATE_ASSESSMENT_STAFF",
-                            "conceptName": "State Assessment Staff",
-                            "required": true,
-                            "text": "Record access according to the state assessment program’s procedures.",
-                            "type": "admonition"
-                        }
-                    ],
-                    "rendered": "STATE ASSESSMENT STAFF//MATH",
-                    "valid": false,
-                    "warnings": []
                 }
             },
             "headers": {
@@ -2408,18 +2288,21 @@
                             "categoryId": "test_section",
                             "conceptId": "MATH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
@@ -2593,6 +2476,52 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "8695a9f407e8bae87cbf840dc25972e0650186002702734fdd890dd7e04a51ac": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "test_section",
+                                "conceptId": "MATH"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "rendered": "MATH"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "8dd58d9f46802b6c268aa287370112b4741ece8fbc6f3b6fce993ae956ae0878": {
@@ -2894,18 +2823,21 @@
                                         "categoryId": "test_section",
                                         "conceptId": "MATH",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "from_school",
                                         "conceptId": "OUR_SCHOOL",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "default"
                                     },
                                     {
                                         "categoryId": "filing_status",
                                         "conceptId": "FILED",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "default"
                                     }
                                 ],
@@ -4172,7 +4104,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "be0cf0a41c490e8c6c625dda188fa4b7df6e7efc2d4062094551a01ef0227a15": {
+        "c0400429488d682d686554c04ce21b1f5877fbe3df10ca8af8350db8e2c56f3c": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -4187,28 +4119,120 @@
                     "resolvedVersion": "1.0.0"
                 },
                 "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "test_section",
-                                "conceptId": "MATH"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "test_section",
+                            "conceptId": "MATH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#ff8c00",
+                        "text": "#000000"
                     },
-                    "rendered": "MATH"
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OUR_SCHOOL"
+                                },
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                },
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "FILED"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                }
+                            ],
+                            "categoryId": "test_section",
+                            "id": "e2",
+                            "kind": "tier-child-requires-parent",
+                            "message": "Contributor 2: MATH requires a parent."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "test_section",
+                                    "conceptId": "MATH"
+                                }
+                            ],
+                            "categoryId": "test_section",
+                            "id": "e3",
+                            "kind": "tier-child-requires-parent",
+                            "message": "MATH requires a parent."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["STATE_ASSESSMENT_STAFF"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "test_section",
+                            "concepts": ["MATH"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "notices": [
+                        {
+                            "conceptId": "STATE_ASSESSMENT_STAFF",
+                            "conceptName": "State Assessment Staff",
+                            "required": true,
+                            "text": "Record access according to the state assessment program’s procedures.",
+                            "type": "admonition"
+                        }
+                    ],
+                    "rendered": "STATE ASSESSMENT STAFF//MATH",
+                    "valid": false,
+                    "warnings": []
                 }
             },
             "headers": {
@@ -4900,18 +4924,21 @@
                             "categoryId": "test_section",
                             "conceptId": "MATH",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         },
                         {
                             "categoryId": "filing_status",
                             "conceptId": "FILED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "default"
                         }
                     ],
