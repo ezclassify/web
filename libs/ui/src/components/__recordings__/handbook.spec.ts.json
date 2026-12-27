@@ -46,20 +46,20 @@
                         "Scheme rules:",
                         "  One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
                         "  Financial Information Is Confidential: Requires at least one of Confidential, Restricted in Protection",
-                        "  Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with",
+                        "  Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with",
                         "  Choose a protection level."
                     ],
                     "name": "Confidential",
                     "rules": [
                         "One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
                         "Financial Information Is Confidential: Requires at least one of Confidential, Restricted in Protection",
-                        "Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with",
+                        "Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with",
                         "Choose a protection level."
                     ]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -108,19 +108,19 @@
                         "",
                         "Scheme rules:",
                         "  One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
-                        "  Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with",
+                        "  Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with",
                         "  Choose a protection level."
                     ],
                     "name": "Internal",
                     "rules": [
                         "One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
-                        "Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with",
+                        "Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with",
                         "Choose a protection level."
                     ]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -166,7 +166,7 @@
         "0f602a6e6c9c5f841024700792ab9e2da64c8974d15356742c90ff071b665570": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -261,7 +261,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -301,7 +301,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -350,17 +350,17 @@
                         "",
                         "Scheme rules:",
                         "  Public Has No External Allow List: Limits concept count from no minimum to 0 in Allow sharing with",
-                        "  Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with"
+                        "  Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with"
                     ],
                     "name": "Cedar Valley District (implicit)",
                     "rules": [
                         "Public Has No External Allow List: Limits concept count from no minimum to 0 in Allow sharing with",
-                        "Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with"
+                        "Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with"
                     ]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -777,7 +777,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -816,13 +816,13 @@
                     "categoryId": "permitted_schools",
                     "conceptId": "ALL",
                     "definition": "A finite group containing Oakwood Middle School, Pinecrest Middle School, and Riverside High School. It is not a wildcard or an access grant.",
-                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking; permission for all three is displayed as ALL.",
+                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking. A school or ALL is written when a contributing marking wrote it.",
                     "lines": [
                         "Permitted schools: All three schools",
                         "",
                         "Description: A finite group containing Oakwood Middle School, Pinecrest Middle School, and Riverside High School. It is not a wildcard or an access grant.",
                         "",
-                        "Usage: Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking; permission for all three is displayed as ALL.",
+                        "Usage: Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking. A school or ALL is written when a contributing marking wrote it.",
                         "",
                         "Scheme rules:",
                         "  Public Has No School Limit: Limits concept count from no minimum to 0 in Permitted schools",
@@ -838,7 +838,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -876,7 +876,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -964,7 +964,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1013,7 +1013,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1080,7 +1080,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1274,7 +1274,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1573,7 +1573,7 @@
                     "aliases": ["all", "all schools"],
                     "categories": ["permitted_schools"],
                     "definition": "A finite group containing Oakwood Middle School, Pinecrest Middle School, and Riverside High School. It is not a wildcard or an access grant.",
-                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking; permission for all three is displayed as ALL.",
+                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking. A school or ALL is written when a contributing marking wrote it.",
                     "id": "ALL",
                     "members": ["OAKWOOD", "PINECREST", "RIVERSIDE"],
                     "name": "All three schools",
@@ -1743,7 +1743,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1834,7 +1834,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1972,7 +1972,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2029,7 +2029,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2088,7 +2088,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2145,7 +2145,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2206,7 +2206,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2263,7 +2263,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2379,7 +2379,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2436,7 +2436,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2493,7 +2493,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2554,7 +2554,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2622,7 +2622,7 @@
         "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2673,7 +2673,7 @@
                         "  One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
                         "  Financial Information Is Confidential: Requires at least one of Confidential, Restricted in Protection",
                         "  Security Information Is Restricted: Requires at least one of Restricted in Protection",
-                        "  Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with",
+                        "  Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with",
                         "  Choose a protection level."
                     ],
                     "name": "Restricted",
@@ -2681,13 +2681,13 @@
                         "One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
                         "Financial Information Is Confidential: Requires at least one of Confidential, Restricted in Protection",
                         "Security Information Is Restricted: Requires at least one of Restricted in Protection",
-                        "Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with",
+                        "Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with",
                         "Choose a protection level."
                     ]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2746,7 +2746,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

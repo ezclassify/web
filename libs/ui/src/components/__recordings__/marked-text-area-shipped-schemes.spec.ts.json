@@ -104,7 +104,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -262,7 +262,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -406,7 +406,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -586,7 +586,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -760,7 +760,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -794,7 +794,7 @@
         "0f602a6e6c9c5f841024700792ab9e2da64c8974d15356742c90ff071b665570": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -886,7 +886,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1093,7 +1093,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1199,7 +1199,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1273,7 +1273,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1690,7 +1690,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1842,7 +1842,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1880,7 +1880,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2060,7 +2060,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2282,7 +2282,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2331,7 +2331,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2453,7 +2453,119 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5c2df20a3e5738d53fb760005e61fadbff5816bcc8b53584964d340fa8b8254d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "ALL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "OAKWOOD",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "PINECREST",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "RIVERSIDE",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "conceptId": "CEDAR_VALLEY_DISTRICT",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "permitted_schools",
+                            "concepts": [
+                                "ALL",
+                                "OAKWOOD",
+                                "PINECREST",
+                                "RIVERSIDE"
+                            ],
+                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL//ALL",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2683,7 +2795,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2843,7 +2955,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2909,7 +3021,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3071,7 +3183,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3230,7 +3342,7 @@
                     "aliases": ["all", "all schools"],
                     "categories": ["permitted_schools"],
                     "definition": "A finite group containing Oakwood Middle School, Pinecrest Middle School, and Riverside High School. It is not a wildcard or an access grant.",
-                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking; permission for all three is displayed as ALL.",
+                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking. A school or ALL is written when a contributing marking wrote it.",
                     "id": "ALL",
                     "members": ["OAKWOOD", "PINECREST", "RIVERSIDE"],
                     "name": "All three schools",
@@ -3400,7 +3512,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -3515,7 +3627,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3634,119 +3746,10 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "7c751b7d1a898c504b674fe3ef365bdde86ce1105e9c4f82c116fe833ccee095": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "ALL",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "OAKWOOD",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "PINECREST",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "RIVERSIDE",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#6a1b9a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "permitted_schools",
-                            "concepts": [
-                                "OAKWOOD",
-                                "PINECREST",
-                                "RIVERSIDE",
-                                "ALL"
-                            ],
-                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["CONFIDENTIAL"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "CONFIDENTIAL//ALL",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "7da36f54a1720d83cdea6f27405e06570a19367e0225217cc6c8c86a908b0e2d": {
@@ -3849,7 +3852,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3967,7 +3970,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4059,7 +4062,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4145,116 +4148,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8a50836a616204dc8d91c3501db84883b6b2de42e21724c944979f825889c0d6": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley",
-                    "requestedVersion": "latest",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "CONFIDENTIAL",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "ALL",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "OAKWOOD",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "PINECREST",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "permitted_schools",
-                            "conceptId": "RIVERSIDE",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "conceptId": "CEDAR_VALLEY_DISTRICT",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#6a1b9a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "permitted_schools",
-                            "concepts": [
-                                "OAKWOOD",
-                                "PINECREST",
-                                "RIVERSIDE",
-                                "ALL"
-                            ],
-                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "allow_sharing_with",
-                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["CONFIDENTIAL"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "CONFIDENTIAL//ALL",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4311,7 +4205,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4408,7 +4302,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4455,26 +4349,29 @@
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "ALL",
-                            "confidence": "inferred",
-                            "source": "aggregate"
+                            "confidence": "certain",
+                            "source": "parse"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "OAKWOOD",
-                            "confidence": "certain",
-                            "source": "parse"
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "PINECREST",
-                            "confidence": "certain",
-                            "source": "parse"
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
                         },
                         {
                             "categoryId": "permitted_schools",
                             "conceptId": "RIVERSIDE",
-                            "confidence": "certain",
-                            "source": "parse"
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
                         },
                         {
                             "categoryId": "allow_sharing_with",
@@ -4492,10 +4389,10 @@
                         {
                             "categoryId": "permitted_schools",
                             "concepts": [
+                                "ALL",
                                 "OAKWOOD",
                                 "PINECREST",
-                                "RIVERSIDE",
-                                "ALL"
+                                "RIVERSIDE"
                             ],
                             "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
                         },
@@ -4517,7 +4414,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4779,7 +4676,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4946,7 +4843,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5083,7 +4980,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5205,7 +5102,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5274,7 +5171,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5418,7 +5315,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5504,7 +5401,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5620,7 +5517,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5784,7 +5681,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5921,7 +5818,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6152,7 +6049,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6199,10 +6096,10 @@
                         {
                             "categoryId": "permitted_schools",
                             "concepts": [
+                                "ALL",
                                 "OAKWOOD",
                                 "PINECREST",
-                                "RIVERSIDE",
-                                "ALL"
+                                "RIVERSIDE"
                             ],
                             "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
                         },
@@ -6223,7 +6120,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6297,7 +6194,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6335,6 +6232,118 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "c2d5c961b3dec7d53a4cc8178e7eda26c2dcb1ca226f084270bbf6b93b266ad5",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f11e136e74ee834fe4c6036777f2772c4419c13ec2f07501b193195460770c96": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley",
+                    "requestedVersion": "latest",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CONFIDENTIAL",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "ALL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "OAKWOOD",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "PINECREST",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "permitted_schools",
+                            "conceptId": "RIVERSIDE",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "expand-all-schools"
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "conceptId": "CEDAR_VALLEY_DISTRICT",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "displayColor": {
+                        "background": "#6a1b9a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "permitted_schools",
+                            "concepts": [
+                                "ALL",
+                                "OAKWOOD",
+                                "PINECREST",
+                                "RIVERSIDE"
+                            ],
+                            "reason": "Matched because permitted_schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "allow_sharing_with",
+                            "concepts": ["CEDAR_VALLEY_DISTRICT"],
+                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CONFIDENTIAL"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CONFIDENTIAL//ALL",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6476,7 +6485,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6485,7 +6494,7 @@
         "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -6607,7 +6616,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "244fb73ec9eb8e708501e628f36b15690c3bd201e1e916b720866360bdd85bd1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

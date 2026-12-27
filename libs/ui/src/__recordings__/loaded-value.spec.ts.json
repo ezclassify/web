@@ -2,96 +2,6 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "08b6af84d7119f2da1785de0d6e0260a047372c15f68abbcde8490ff05819e6d": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "A",
-                    "name": "Name A",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "LEVEL A" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "B",
-                    "name": "Name B",
-                    "parents": [],
-                    "position": 2,
-                    "rank": 2,
-                    "views": { "default": "LEVEL B" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["tag"],
-                    "id": "X",
-                    "name": "Name X",
-                    "parents": [],
-                    "position": 3,
-                    "rank": 3,
-                    "views": { "default": "TAG-X" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["tag"],
-                    "id": "G",
-                    "name": "Name G",
-                    "parents": [],
-                    "position": 4,
-                    "rank": 4,
-                    "views": { "default": "TAG-G" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["tag"],
-                    "id": "O",
-                    "name": "Name O",
-                    "parents": [],
-                    "position": 5,
-                    "rank": 5,
-                    "views": { "default": "TAG-O" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["tag"],
-                    "id": "R",
-                    "name": "Name R",
-                    "parents": [],
-                    "position": 6,
-                    "rank": 6,
-                    "views": { "default": "TAG-R" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["handling"],
-                    "id": "STD",
-                    "name": "Name STD",
-                    "parents": [],
-                    "position": 7,
-                    "rank": 7,
-                    "views": { "default": "STD" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["origin"],
-                    "id": "HOME",
-                    "name": "Name HOME",
-                    "parents": [],
-                    "position": 8,
-                    "rank": 8,
-                    "views": { "default": "HOME" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
         "09085251d94da80ee8026e76e15ec6c278530f3e13e422b44f1209729f67f7f8": {
             "body": [
                 {
@@ -115,39 +25,6 @@
             ],
             "headers": {
                 "x-ezclassify-resolved-composition": "c94c53d32e7a2b4d3664fda933508732518536f5dd0c9e163efbd290a4a74863",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "0a2297f112eee939ac8da1bc6005b0fd8e0657ed3846c1d8e8232064a0dda845": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "0a3a2249fb71cbf94e9a22bf99124858d40613dee535f958ac87fe1f97444718": {
-            "body": {
-                "defaultOutputFormat": "default",
-                "defaultScope": "marking",
-                "defaultWholeOutputFormat": "default",
-                "description": "Settled values test fixture.",
-                "hasParts": false,
-                "hasWholeCategoryRequirements": false,
-                "id": "settled-values",
-                "name": "Settled values",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -198,6 +75,90 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "6ac94bfa1931495b5ebcefaf3d3fcff324679004709d99ebed3b9103608d6842",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0fc251fff9a21ac936252f176c44177050bffa21d6f5b631b2fe0ee7e457d4c0": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "B",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "O",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["B"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "tag",
+                            "concepts": ["G", "O"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["STD"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "origin",
+                            "concepts": ["HOME"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LEVEL B//TAG-G/TAG-O//STD",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -269,152 +230,13 @@
             "method": "POST",
             "statusCode": 200
         },
-        "157081f10c05ffc56ea21c6bf100ed78a682b787b81256b5f3f3098fb83250dd": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "A",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "R",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "A" },
-                            { "categoryId": "tag", "conceptId": "G" },
-                            { "categoryId": "tag", "conceptId": "R" },
-                            { "categoryId": "handling", "conceptId": "STD" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "origin", "conceptId": "HOME" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "B" }
-                            ],
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "TAG-G requires LEVEL B.",
-                            "ruleId": "g-needs-b"
-                        },
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "tag", "conceptId": "O" }
-                            ],
-                            "categoryId": "tag",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "TAG-G requires TAG-O.",
-                            "ruleId": "g-adds-o"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [
-                        {
-                            "adds": [],
-                            "keeps": [
-                                { "categoryId": "level", "conceptId": "A" },
-                                { "categoryId": "tag", "conceptId": "R" }
-                            ],
-                            "message": "Remove TAG-G.",
-                            "removes": [
-                                { "categoryId": "tag", "conceptId": "G" }
-                            ],
-                            "rendered": "LEVEL A//TAG-R//STD",
-                            "resolves": ["e1", "e2"]
-                        },
-                        {
-                            "adds": [
-                                { "categoryId": "level", "conceptId": "B" }
-                            ],
-                            "keeps": [
-                                { "categoryId": "tag", "conceptId": "G" },
-                                { "categoryId": "tag", "conceptId": "R" }
-                            ],
-                            "message": "Replace LEVEL A with LEVEL B.",
-                            "removes": [
-                                { "categoryId": "level", "conceptId": "A" }
-                            ],
-                            "rendered": "LEVEL B//TAG-G/TAG-R//STD",
-                            "resolves": ["e1"]
-                        },
-                        {
-                            "adds": [],
-                            "keeps": [
-                                { "categoryId": "level", "conceptId": "A" },
-                                { "categoryId": "tag", "conceptId": "G" }
-                            ],
-                            "message": "Remove TAG-R.",
-                            "removes": [
-                                { "categoryId": "tag", "conceptId": "R" }
-                            ],
-                            "rendered": "LEVEL A//TAG-G/TAG-O//STD",
-                            "resolves": ["e2"]
-                        }
-                    ],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "LEVEL A//TAG-G/TAG-R//STD",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
+        "137d7efdce8318ca48e8261711c65c4b04fe6248d08845247943a9a1ac049dad": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
         "15878bcabca0651bbb34d031a9801b8504c1d7c2ab2a8c6b9f9f823c7b4f47bb": {
@@ -653,85 +475,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1af3784c21c1b4e3e600f3b6c72a8632f0c70062417537567fbc2e94da3ae407": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "B",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "X",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "B" },
-                            { "categoryId": "tag", "conceptId": "X" },
-                            { "categoryId": "handling", "conceptId": "STD" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "origin", "conceptId": "HOME" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "LEVEL B//TAG-X//STD",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "1b660f2dfba807d164644b062e634e9f3d24993fadcb8b990bec4af91f8a19d0": {
             "body": {
                 "resolution": {
@@ -811,7 +554,111 @@
             "method": "POST",
             "statusCode": 200
         },
-        "24b661140de3c890394712dcceb9b8301857581caffded7d0ac0af3fe04c191c": {
+        "1dd659d41ee7ba1bdfe47c6103daedb0c3bc534252aa202da7d923ad4e583504": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "B",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "X",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "B" },
+                            { "categoryId": "tag", "conceptId": "X" },
+                            { "categoryId": "handling", "conceptId": "STD" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "origin", "conceptId": "HOME" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "B" },
+                                { "categoryId": "tag", "conceptId": "X" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "STD"
+                                },
+                                { "categoryId": "origin", "conceptId": "HOME" }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"TAG-ZZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 15, "start": 9 },
+                                "text": "TAG-ZZ"
+                            }
+                        ]
+                    },
+                    "rendered": "LEVEL B//TAG-X//STD//TAG-ZZ",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "23986a925a7357ccf12ed9969511b909589d8efeebe9a6b58073609553b05c7d": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -956,35 +803,10 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "2526730c5b59a4efb0d7238da7c144f17434277f19543c1156b2a1d7a3efef75": {
-            "body": {
-                "id": "settled-values",
-                "scheme": {
-                    "id": "settled-values",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "settled-values",
-                        "roles": ["primary"],
-                        "selector": "settled-values",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "2779508864477c2fb69a3f2dd1764508002c0af19945564008a32f3bb0d3c503": {
@@ -1239,181 +1061,6 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "6ac94bfa1931495b5ebcefaf3d3fcff324679004709d99ebed3b9103608d6842",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "333743c5cdfe24fab86109ed81f62825bcf54a307584203bd25d8a9d39edbc19": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "add",
-                            "adds": [{ "categoryId": "tag", "conceptId": "O" }],
-                            "kind": "rule",
-                            "message": "Rule \"g-adds-o\": added \"O\" to category \"tag\"",
-                            "ruleId": "g-adds-o",
-                            "triggerConceptIds": ["G"]
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "B",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "O",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "g-adds-o"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "B" },
-                            { "categoryId": "tag", "conceptId": "G" },
-                            { "categoryId": "tag", "conceptId": "O" },
-                            { "categoryId": "handling", "conceptId": "STD" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "origin", "conceptId": "HOME" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "LEVEL B//TAG-G/TAG-O//STD",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "36d3768238c5ffa977ac93bb6ea8991398a9655d4c1f40041f00e04428a67070": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "B",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "X",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "B" },
-                            { "categoryId": "tag", "conceptId": "X" },
-                            { "categoryId": "handling", "conceptId": "STD" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "origin", "conceptId": "HOME" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "LEVEL B//TAG-X//STD",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1714,127 +1361,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "47af7eefb7017c45bed78a8cf6085a3b329a9548c2848980d1e5af91bf9d3867": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "B",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "R",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "B" },
-                                { "categoryId": "tag", "conceptId": "G" },
-                                { "categoryId": "tag", "conceptId": "R" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "STD"
-                                },
-                                { "categoryId": "origin", "conceptId": "HOME" }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "tag", "conceptId": "O" }
-                            ],
-                            "categoryId": "tag",
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: TAG-G requires TAG-O.",
-                            "ruleId": "g-adds-o"
-                        },
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "tag", "conceptId": "O" }
-                            ],
-                            "categoryId": "tag",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "TAG-G requires TAG-O.",
-                            "ruleId": "g-adds-o"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["B"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "tag",
-                            "concepts": ["G", "R"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["STD"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "origin",
-                            "concepts": ["HOME"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LEVEL B//TAG-G/TAG-R//STD",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "4c122b497fe306b9ff35edccc1d38d194429beb9422c2d89b99e3a1f86950531": {
+        "48f2d88fab2c877a6b2df4edfdb75419b29a69e0145ad25d5c71a4d8d2a24892": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1867,7 +1394,7 @@
                             "categoryId": "handling",
                             "conceptId": "STD",
                             "confidence": "certain",
-                            "source": "default"
+                            "source": "parse"
                         },
                         {
                             "categoryId": "origin",
@@ -1889,246 +1416,87 @@
                         ],
                         "unrepresentable": []
                     },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "B" },
-                                { "categoryId": "tag", "conceptId": "X" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "STD"
-                                },
-                                { "categoryId": "origin", "conceptId": "HOME" }
-                            ],
-                            "id": "e1",
-                            "kind": "recognition-incomplete",
-                            "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
-                        },
-                        {
-                            "id": "e2",
-                            "kind": "unmatched-token",
-                            "message": "\"TAG-ZZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
-                        }
-                    ],
-                    "inputWasValid": false,
+                    "errors": [],
+                    "inputWasValid": true,
                     "notices": [],
                     "proposedFixes": [],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
                         "scope": "marking",
-                        "status": "partial",
-                        "unmatched": [
-                            {
-                                "span": { "end": 15, "start": 9 },
-                                "text": "TAG-ZZ"
-                            }
-                        ]
+                        "status": "complete",
+                        "unmatched": []
                     },
-                    "rendered": "LEVEL B//TAG-X//STD//TAG-ZZ",
+                    "rendered": "LEVEL B//TAG-X//STD",
                     "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "508aa83658ce88adba6e5b67aba80cecbde0867bec816cebde3d857a57b963df": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "A",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "O",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "A" },
-                                { "categoryId": "tag", "conceptId": "G" },
-                                { "categoryId": "tag", "conceptId": "O" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "STD"
-                                },
-                                { "categoryId": "origin", "conceptId": "HOME" }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "B" }
-                            ],
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: TAG-G requires LEVEL B.",
-                            "ruleId": "g-needs-b"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["A"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "tag",
-                            "concepts": ["G", "O"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["STD"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "origin",
-                            "concepts": ["HOME"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LEVEL A//TAG-G/TAG-O//STD",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "5580cf76bcd941b817bcbc5d063844239969a42f566ea915c3011a3718e24644": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "B",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "O",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["B"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "tag",
-                            "concepts": ["G", "O"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["STD"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "origin",
-                            "concepts": ["HOME"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LEVEL B//TAG-G/TAG-O//STD",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "4e9d6d6d4932fd33b9a4b3a98a621f0981981ba2cfe9fb9959f673be660fa208": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "tag", "handling", "origin"],
+                    "categorySeparators": {
+                        "handling": "/",
+                        "level": "/",
+                        "origin": "/",
+                        "tag": "/"
+                    },
+                    "categoryViews": {
+                        "handling": "default",
+                        "level": "default",
+                        "origin": "default",
+                        "tag": "default"
+                    },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "handling": "//",
+                        "origin": "//",
+                        "tag": "//"
+                    },
+                    "surface": "marking"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "54874bb919fbad9f0b781f7bda62dc8d3dcadccd68644050dc246eed49155da2": {
+            "body": {
+                "id": "settled-values",
+                "scheme": {
+                    "id": "settled-values",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "settled-values",
+                        "roles": ["primary"],
+                        "selector": "settled-values",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "56269199b2c8a622f4314d96fd38b636ee86f599548f46e1bcfc729f3a80cc3a": {
@@ -2239,103 +1607,94 @@
             "method": "POST",
             "statusCode": 200
         },
-        "5c62b218b4ed02d83e7d889f413d846c4a9658b14d8bb917a3d1ac9950feeb51": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+        "5fe05518d19c5a0d749cca44125c97fc42c8eff8fd37263428dd239dc5e72496": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "A",
+                    "name": "Name A",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "LEVEL A" }
                 },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "A",
-                            "description": "Name A",
-                            "group": "level",
-                            "kind": "concept",
-                            "label": "LEVEL A",
-                            "name": "Name A",
-                            "order": 0,
-                            "selected": true,
-                            "views": { "default": "LEVEL A" }
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "X",
-                            "description": "Name X",
-                            "group": "tag",
-                            "kind": "concept",
-                            "label": "TAG-X",
-                            "name": "Name X",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "TAG-X" }
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "description": "Name G",
-                            "group": "tag",
-                            "kind": "concept",
-                            "label": "TAG-G",
-                            "name": "Name G",
-                            "order": 3,
-                            "selected": true,
-                            "views": { "default": "TAG-G" }
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "O",
-                            "description": "Name O",
-                            "group": "tag",
-                            "kind": "concept",
-                            "label": "TAG-O",
-                            "name": "Name O",
-                            "order": 4,
-                            "selected": true,
-                            "views": { "default": "TAG-O" }
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "description": "Name STD",
-                            "group": "handling",
-                            "kind": "concept",
-                            "label": "STD",
-                            "name": "Name STD",
-                            "order": 6,
-                            "selected": true,
-                            "views": { "default": "STD" }
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "description": "Name HOME",
-                            "group": "origin",
-                            "kind": "concept",
-                            "label": "HOME",
-                            "name": "Name HOME",
-                            "order": 7,
-                            "selected": true,
-                            "views": { "default": "HOME" }
-                        }
-                    ],
-                    "warnings": []
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "B",
+                    "name": "Name B",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "LEVEL B" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "X",
+                    "name": "Name X",
+                    "parents": [],
+                    "position": 3,
+                    "rank": 3,
+                    "views": { "default": "TAG-X" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "G",
+                    "name": "Name G",
+                    "parents": [],
+                    "position": 4,
+                    "rank": 4,
+                    "views": { "default": "TAG-G" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "O",
+                    "name": "Name O",
+                    "parents": [],
+                    "position": 5,
+                    "rank": 5,
+                    "views": { "default": "TAG-O" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["tag"],
+                    "id": "R",
+                    "name": "Name R",
+                    "parents": [],
+                    "position": 6,
+                    "rank": 6,
+                    "views": { "default": "TAG-R" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["handling"],
+                    "id": "STD",
+                    "name": "Name STD",
+                    "parents": [],
+                    "position": 7,
+                    "rank": 7,
+                    "views": { "default": "STD" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["origin"],
+                    "id": "HOME",
+                    "name": "Name HOME",
+                    "parents": [],
+                    "position": 8,
+                    "rank": 8,
+                    "views": { "default": "HOME" }
                 }
-            },
+            ],
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
         "630cab5b13dde9f486951e8d9ba48895db4a634aa9fc55577472dae83313e32f": {
@@ -2689,7 +2048,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "67f6f1cadb3c9b85011485b90c97f416188528a6e79e12996cacc469d59ff08c": {
+        "667a763d15111163cec60a72fc482c5a510d2380d7c22eb41b8cdc8eaddac8c1": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2810,7 +2169,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2823,146 +2182,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "6bee615614676b85f52d5963bcbb9406c56fa8f9ae1ddcd87c4258c76804020a": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "add",
-                            "adds": [{ "categoryId": "tag", "conceptId": "O" }],
-                            "kind": "rule",
-                            "message": "Rule \"g-adds-o\": added \"O\" to category \"tag\"",
-                            "ruleId": "g-adds-o",
-                            "triggerConceptIds": ["G"]
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "A",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "O",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "g-adds-o"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "A" },
-                            { "categoryId": "tag", "conceptId": "G" },
-                            { "categoryId": "tag", "conceptId": "O" },
-                            { "categoryId": "handling", "conceptId": "STD" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "origin", "conceptId": "HOME" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "B" }
-                            ],
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "TAG-G requires LEVEL B.",
-                            "ruleId": "g-needs-b"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [
-                        {
-                            "adds": [
-                                { "categoryId": "level", "conceptId": "B" }
-                            ],
-                            "keeps": [
-                                { "categoryId": "tag", "conceptId": "G" }
-                            ],
-                            "message": "Replace LEVEL A with LEVEL B.",
-                            "removes": [
-                                { "categoryId": "level", "conceptId": "A" }
-                            ],
-                            "rendered": "LEVEL B//TAG-G/TAG-O//STD",
-                            "resolves": ["e1"]
-                        },
-                        {
-                            "adds": [],
-                            "keeps": [
-                                { "categoryId": "level", "conceptId": "A" }
-                            ],
-                            "message": "Remove TAG-G.",
-                            "removes": [
-                                { "categoryId": "tag", "conceptId": "G" }
-                            ],
-                            "rendered": "LEVEL A//STD",
-                            "resolves": ["e1"]
-                        }
-                    ],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "LEVEL A//TAG-G/TAG-O//STD",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "6e764b661b8798047746911e416307f3f7ee41759e4b5cf7b715882b275f20b7": {
-            "body": {
-                "contextId": "sbx-fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb"
-            },
-            "method": "PUT",
             "statusCode": 200
         },
         "6fc7bb00809dc5788bea0fd5464102da7a5a8499fcf8099a8ebb3692d7d886ff": {
@@ -3173,72 +2392,207 @@
             "method": "POST",
             "statusCode": 200
         },
-        "832cc0905e4ebadf524d45fd7c6a667a8f666b23b3807f2086dabe7d8fb8eaee": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "tag", "handling", "origin"],
-                    "categorySeparators": {
-                        "handling": "/",
-                        "level": "/",
-                        "origin": "/",
-                        "tag": "/"
+        "7ede9001051b262cbb434613d021556371d49555ade55bdd3e07be80459dd22b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "B",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "X",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "B" },
+                            { "categoryId": "tag", "conceptId": "X" },
+                            { "categoryId": "handling", "conceptId": "STD" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "origin", "conceptId": "HOME" }
+                        ],
+                        "unrepresentable": []
                     },
-                    "categoryViews": {
-                        "handling": "default",
-                        "level": "default",
-                        "origin": "default",
-                        "tag": "default"
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "B" },
+                                { "categoryId": "tag", "conceptId": "X" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "STD"
+                                },
+                                { "categoryId": "origin", "conceptId": "HOME" }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"TAG-ZZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 27, "start": 21 },
+                                "text": "TAG-ZZ"
+                            }
+                        ]
                     },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": {
-                        "handling": "//",
-                        "origin": "//",
-                        "tag": "//"
-                    },
-                    "surface": "marking"
+                    "rendered": "LEVEL B//TAG-X//STD//TAG-ZZ",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
                 }
-            ],
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "GET",
+            "method": "POST",
             "statusCode": 200
         },
-        "8cae2acfc3404f269cbc6c48d0972cae40b3ed25a91a9772dadc535b3b7ac5a3": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "level",
-                    "required": false,
-                    "single": true
+        "7f2a0bb3196001cd8ac9955d7fd37b62a23755291861c21df9f8c77a2bc8063a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
                 },
-                {
-                    "id": "tag",
-                    "label": "tag",
-                    "required": false,
-                    "single": false
-                },
-                {
-                    "id": "handling",
-                    "label": "handling",
-                    "required": false,
-                    "single": false
-                },
-                {
-                    "id": "origin",
-                    "label": "origin",
-                    "required": false,
-                    "single": false
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "A",
+                            "description": "Name A",
+                            "group": "level",
+                            "kind": "concept",
+                            "label": "LEVEL A",
+                            "name": "Name A",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "LEVEL A" }
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "X",
+                            "description": "Name X",
+                            "group": "tag",
+                            "kind": "concept",
+                            "label": "TAG-X",
+                            "name": "Name X",
+                            "order": 2,
+                            "selected": false,
+                            "views": { "default": "TAG-X" }
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "description": "Name G",
+                            "group": "tag",
+                            "kind": "concept",
+                            "label": "TAG-G",
+                            "name": "Name G",
+                            "order": 3,
+                            "selected": true,
+                            "views": { "default": "TAG-G" }
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "O",
+                            "description": "Name O",
+                            "group": "tag",
+                            "kind": "concept",
+                            "label": "TAG-O",
+                            "name": "Name O",
+                            "order": 4,
+                            "selected": true,
+                            "views": { "default": "TAG-O" }
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "description": "Name STD",
+                            "group": "handling",
+                            "kind": "concept",
+                            "label": "STD",
+                            "name": "Name STD",
+                            "order": 6,
+                            "selected": true,
+                            "views": { "default": "STD" }
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "description": "Name HOME",
+                            "group": "origin",
+                            "kind": "concept",
+                            "label": "HOME",
+                            "name": "Name HOME",
+                            "order": 7,
+                            "selected": true,
+                            "views": { "default": "HOME" }
+                        }
+                    ],
+                    "warnings": []
                 }
-            ],
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "GET",
+            "method": "POST",
             "statusCode": 200
         },
         "8e39ee8e44d54518df22ac26a25a3c3fe1f0807af6244c2069d02bc04881c6db": {
@@ -3287,6 +2641,84 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "8f842bae9735cf447a2b23043f814137857fe0e4b366f943847760f6e3b9be0c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "B",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "X",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["B"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "tag",
+                            "concepts": ["X"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["STD"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "origin",
+                            "concepts": ["HOME"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LEVEL B//TAG-X//STD",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "92b8812ac33290534e69fafde6171e01b81277ec4cd20e751cbb33dbd9d0f448": {
@@ -3524,199 +2956,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "9ae853a775340f69f823717ac3c41ea7435cf80ed8638b0979a88ef83e4f74ff": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "B",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "X",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "B" },
-                            { "categoryId": "tag", "conceptId": "X" },
-                            { "categoryId": "handling", "conceptId": "STD" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "origin", "conceptId": "HOME" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "B" },
-                                { "categoryId": "tag", "conceptId": "X" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "STD"
-                                },
-                                { "categoryId": "origin", "conceptId": "HOME" }
-                            ],
-                            "id": "e1",
-                            "kind": "recognition-incomplete",
-                            "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
-                        },
-                        {
-                            "id": "e2",
-                            "kind": "unmatched-token",
-                            "message": "\"TAG-ZZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "partial",
-                        "unmatched": [
-                            {
-                                "span": { "end": 27, "start": 21 },
-                                "text": "TAG-ZZ"
-                            }
-                        ]
-                    },
-                    "rendered": "LEVEL B//TAG-X//STD//TAG-ZZ",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "9d7d068f6f4bfb0fc875ae79c3ec6f313125e6686dbb3924fc76fdef8a8eebc5": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [
-                        {
-                            "action": "add",
-                            "adds": [{ "categoryId": "tag", "conceptId": "O" }],
-                            "kind": "rule",
-                            "message": "Rule \"g-adds-o\": added \"O\" to category \"tag\"",
-                            "ruleId": "g-adds-o",
-                            "triggerConceptIds": ["G"]
-                        }
-                    ],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "B",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "O",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "g-adds-o"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "B" },
-                            { "categoryId": "tag", "conceptId": "G" },
-                            { "categoryId": "tag", "conceptId": "O" },
-                            { "categoryId": "handling", "conceptId": "STD" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "origin", "conceptId": "HOME" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "LEVEL B//TAG-G/TAG-O//STD",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "a09a6f218bc0f06e8007e03cb591d793241518f382aa898b5202fa0780da4534": {
             "body": {
                 "resolution": {
@@ -3872,6 +3111,102 @@
             "method": "GET",
             "statusCode": 200
         },
+        "a54386bed5e1b3cbbabf4be48e8e6945b783d5cc98c81c08f4ff07149ab35fcb": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "adds": [{ "categoryId": "tag", "conceptId": "O" }],
+                            "kind": "rule",
+                            "message": "Rule \"g-adds-o\": added \"O\" to category \"tag\"",
+                            "ruleId": "g-adds-o",
+                            "triggerConceptIds": ["G"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "B",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "O",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "g-adds-o"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "B" },
+                            { "categoryId": "tag", "conceptId": "G" },
+                            { "categoryId": "tag", "conceptId": "O" },
+                            { "categoryId": "handling", "conceptId": "STD" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "origin", "conceptId": "HOME" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "LEVEL B//TAG-G/TAG-O//STD",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a654bd67051f9f7aa4d0c201d7d0e65137ac9a37c2a7e8268390854a7c67418e": {
+            "body": {
+                "contextId": "sbx-3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
         "a655ea6709ea18ff144c07ba3934d678f24ec8b0644381d94d58341ff738e00b": {
             "body": {
                 "resolution": {
@@ -3944,215 +3279,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "a97384696341c68c2b57c9ab947571a9ec5dedadf98e0bb7d341ab306544aaff": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "B",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "O",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["B"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "tag",
-                            "concepts": ["G", "O"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["STD"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "origin",
-                            "concepts": ["HOME"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LEVEL B//TAG-G/TAG-O//STD",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "ab6f6ee8361ac529692c1f8224e86b8fafc1914d27921dac937f113c9f0a7e3a": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "B",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "R",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "B" },
-                            { "categoryId": "tag", "conceptId": "G" },
-                            { "categoryId": "tag", "conceptId": "R" },
-                            { "categoryId": "handling", "conceptId": "STD" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "origin", "conceptId": "HOME" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "tag", "conceptId": "O" }
-                            ],
-                            "categoryId": "tag",
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "TAG-G requires TAG-O.",
-                            "ruleId": "g-adds-o"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [
-                        {
-                            "adds": [],
-                            "keeps": [
-                                { "categoryId": "level", "conceptId": "B" },
-                                { "categoryId": "tag", "conceptId": "G" }
-                            ],
-                            "message": "Remove TAG-R.",
-                            "removes": [
-                                { "categoryId": "tag", "conceptId": "R" }
-                            ],
-                            "rendered": "LEVEL B//TAG-G/TAG-O//STD",
-                            "resolves": ["e1"]
-                        },
-                        {
-                            "adds": [],
-                            "keeps": [
-                                { "categoryId": "level", "conceptId": "B" },
-                                { "categoryId": "tag", "conceptId": "R" }
-                            ],
-                            "message": "Remove TAG-G.",
-                            "removes": [
-                                { "categoryId": "tag", "conceptId": "G" }
-                            ],
-                            "rendered": "LEVEL B//TAG-R//STD",
-                            "resolves": ["e1"]
-                        }
-                    ],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "LEVEL B//TAG-G/TAG-R//STD",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "b062ef4762b42311b08b5d5064a40efde686f738cc7a1d544a122ea938f8a4d5": {
+        "ab81d1e1349cb6ec3d3b72c3d00f9d21d9409b1ea54eced6f7e2567e8cfda95e": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -4185,7 +3312,7 @@
                             "categoryId": "handling",
                             "conceptId": "STD",
                             "confidence": "certain",
-                            "source": "parse"
+                            "source": "default"
                         },
                         {
                             "categoryId": "origin",
@@ -4224,7 +3351,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4334,6 +3461,126 @@
             "method": "POST",
             "statusCode": 200
         },
+        "b3895d20c2e50ff6b039901fb426c5c998c6b555cc20750b7288b6815bcf6ed2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "B",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "R",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "B" },
+                                { "categoryId": "tag", "conceptId": "G" },
+                                { "categoryId": "tag", "conceptId": "R" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "STD"
+                                },
+                                { "categoryId": "origin", "conceptId": "HOME" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tag", "conceptId": "O" }
+                            ],
+                            "categoryId": "tag",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: TAG-G requires TAG-O.",
+                            "ruleId": "g-adds-o"
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tag", "conceptId": "O" }
+                            ],
+                            "categoryId": "tag",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "TAG-G requires TAG-O.",
+                            "ruleId": "g-adds-o"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["B"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "tag",
+                            "concepts": ["G", "R"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["STD"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "origin",
+                            "concepts": ["HOME"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LEVEL B//TAG-G/TAG-R//STD",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "ba9fdcd652c3dcf6cbd9a4d7a67957048fd481970f835c0d6f5328ee5e071b48": {
             "body": [],
             "headers": {
@@ -4388,13 +3635,248 @@
             "method": "POST",
             "statusCode": 200
         },
-        "c112dc629d5be6b67db1763a80ee270a02f9b46047f13f2fcc8f321ae5999167": {
-            "body": [{ "id": "marking", "label": "Marking" }],
+        "c05e7959f5e0ee1ebf3dccf073d79e111a9c939938989c79c9402dd845465064": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "A",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "R",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "A" },
+                            { "categoryId": "tag", "conceptId": "G" },
+                            { "categoryId": "tag", "conceptId": "R" },
+                            { "categoryId": "handling", "conceptId": "STD" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "origin", "conceptId": "HOME" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "B" }
+                            ],
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "TAG-G requires LEVEL B.",
+                            "ruleId": "g-needs-b"
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tag", "conceptId": "O" }
+                            ],
+                            "categoryId": "tag",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "TAG-G requires TAG-O.",
+                            "ruleId": "g-adds-o"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "A" },
+                                { "categoryId": "tag", "conceptId": "R" }
+                            ],
+                            "message": "Remove TAG-G.",
+                            "removes": [
+                                { "categoryId": "tag", "conceptId": "G" }
+                            ],
+                            "rendered": "LEVEL A//TAG-R//STD",
+                            "resolves": ["e1", "e2"]
+                        },
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "B" }
+                            ],
+                            "keeps": [
+                                { "categoryId": "tag", "conceptId": "G" },
+                                { "categoryId": "tag", "conceptId": "R" }
+                            ],
+                            "message": "Replace LEVEL A with LEVEL B.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "A" }
+                            ],
+                            "rendered": "LEVEL B//TAG-G/TAG-R//STD",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [{ "categoryId": "tag", "conceptId": "O" }],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "A" },
+                                { "categoryId": "tag", "conceptId": "G" }
+                            ],
+                            "message": "Remove TAG-R and add TAG-O.",
+                            "removes": [
+                                { "categoryId": "tag", "conceptId": "R" }
+                            ],
+                            "rendered": "LEVEL A//TAG-G/TAG-O//STD",
+                            "resolves": ["e2"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "LEVEL A//TAG-G/TAG-R//STD",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "GET",
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c3b49bd9578443559a7111312b873898b10cc197a914c692e996ab8c6a033cd6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "adds": [{ "categoryId": "tag", "conceptId": "O" }],
+                            "kind": "rule",
+                            "message": "Rule \"g-adds-o\": added \"O\" to category \"tag\"",
+                            "ruleId": "g-adds-o",
+                            "triggerConceptIds": ["G"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "B",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "O",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "g-adds-o"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "B" },
+                            { "categoryId": "tag", "conceptId": "G" },
+                            { "categoryId": "tag", "conceptId": "O" },
+                            { "categoryId": "handling", "conceptId": "STD" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "origin", "conceptId": "HOME" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "LEVEL B//TAG-G/TAG-O//STD",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "c87a76a0454eb1a8d606e9803058cc3aa57453695670ce2e05d6977371893c51": {
@@ -4454,7 +3936,116 @@
             "method": "POST",
             "statusCode": 200
         },
-        "ca5e6d04934058608c7a0255fa2660345ee2ba41349cfb066713562754ec7a0f": {
+        "cd56dd0eeed81226919220e105d99028d0f9b8a057bc8760a35f3a2dceef37a1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "A",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "O",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "A" },
+                                { "categoryId": "tag", "conceptId": "G" },
+                                { "categoryId": "tag", "conceptId": "O" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "STD"
+                                },
+                                { "categoryId": "origin", "conceptId": "HOME" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "B" }
+                            ],
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: TAG-G requires LEVEL B.",
+                            "ruleId": "g-needs-b"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["A"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "tag",
+                            "concepts": ["G", "O"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["STD"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "origin",
+                            "concepts": ["HOME"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LEVEL A//TAG-G/TAG-O//STD",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ce17a45d7dca8390c31d867135dc9991434b19ed4f880925ef758d05d23d814f": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -4479,9 +4070,15 @@
                         },
                         {
                             "categoryId": "tag",
-                            "conceptId": "X",
+                            "conceptId": "G",
                             "confidence": "certain",
                             "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "O",
+                            "confidence": "inferred",
+                            "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
@@ -4505,7 +4102,7 @@
                         },
                         {
                             "categoryId": "tag",
-                            "concepts": ["X"],
+                            "concepts": ["G", "O"],
                             "reason": "Kept every distinct value from the participating inputs."
                         },
                         {
@@ -4520,13 +4117,13 @@
                         }
                     ],
                     "notices": [],
-                    "rendered": "LEVEL B//TAG-X//STD",
+                    "rendered": "LEVEL B//TAG-G/TAG-O//STD",
                     "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4723,6 +4320,130 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "6ac94bfa1931495b5ebcefaf3d3fcff324679004709d99ebed3b9103608d6842",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d232f5df20a719f7d196efde9a657ea734c4d975eaa94584d711cb0685f37de6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "B",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "R",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "B" },
+                            { "categoryId": "tag", "conceptId": "G" },
+                            { "categoryId": "tag", "conceptId": "R" },
+                            { "categoryId": "handling", "conceptId": "STD" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "origin", "conceptId": "HOME" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tag", "conceptId": "O" }
+                            ],
+                            "categoryId": "tag",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "TAG-G requires TAG-O.",
+                            "ruleId": "g-adds-o"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [{ "categoryId": "tag", "conceptId": "O" }],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "B" },
+                                { "categoryId": "tag", "conceptId": "G" }
+                            ],
+                            "message": "Remove TAG-R and add TAG-O.",
+                            "removes": [
+                                { "categoryId": "tag", "conceptId": "R" }
+                            ],
+                            "rendered": "LEVEL B//TAG-G/TAG-O//STD",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "B" },
+                                { "categoryId": "tag", "conceptId": "R" }
+                            ],
+                            "message": "Remove TAG-G.",
+                            "removes": [
+                                { "categoryId": "tag", "conceptId": "G" }
+                            ],
+                            "rendered": "LEVEL B//TAG-R//STD",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "LEVEL B//TAG-G/TAG-R//STD",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5021,133 +4742,47 @@
             "method": "POST",
             "statusCode": 200
         },
-        "e45215aa977e72b9f2f880a721f74e03d62676cc824f4f6971f2fc3f94fb0103": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "settled-values",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "settled-values",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "A",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "G",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "tag",
-                            "conceptId": "R",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "handling",
-                            "conceptId": "STD",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin",
-                            "conceptId": "HOME",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "A" },
-                                { "categoryId": "tag", "conceptId": "G" },
-                                { "categoryId": "tag", "conceptId": "R" },
-                                {
-                                    "categoryId": "handling",
-                                    "conceptId": "STD"
-                                },
-                                { "categoryId": "origin", "conceptId": "HOME" }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "B" }
-                            ],
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Contributor 1: TAG-G requires LEVEL B.",
-                            "ruleId": "g-needs-b"
-                        },
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "tag", "conceptId": "O" }
-                            ],
-                            "categoryId": "tag",
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Contributor 1: TAG-G requires TAG-O.",
-                            "ruleId": "g-adds-o"
-                        },
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "tag", "conceptId": "O" }
-                            ],
-                            "categoryId": "tag",
-                            "id": "e4",
-                            "kind": "rule",
-                            "message": "TAG-G requires TAG-O.",
-                            "ruleId": "g-adds-o"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["A"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "tag",
-                            "concepts": ["G", "R"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "handling",
-                            "concepts": ["STD"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "origin",
-                            "concepts": ["HOME"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LEVEL A//TAG-G/TAG-R//STD",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
+        "e1a09eb204d865da2afc84d9f4fe310e25dfcf0b150d5d49a7bffc6487ceb49d": {
+            "body": [{ "id": "marking", "label": "Marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "fbde2d011ae821acb31849f52711173b6a7c9aeaa0126e2b66a6d41c67bfedbb",
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "POST",
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e952f83c5f8c1dc631e3889a35f2070fd58b45c19870ea4ae23ccc3d82fcb71e": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "level",
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "tag",
+                    "label": "tag",
+                    "required": false,
+                    "single": false
+                },
+                {
+                    "id": "handling",
+                    "label": "handling",
+                    "required": false,
+                    "single": false
+                },
+                {
+                    "id": "origin",
+                    "label": "origin",
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "ec117f839cadef9a72850d8ffd29379bc6ab9faaf37a47e218ad203e13e9896b": {
@@ -5397,6 +5032,30 @@
             "method": "POST",
             "statusCode": 200
         },
+        "f1ddeedcdd012b3696c6e1d1fa2bdf9388616d165128f71d9d1f069565dbdcf2": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultScope": "marking",
+                "defaultWholeOutputFormat": "default",
+                "description": "Settled values test fixture.",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "settled-values",
+                "name": "Settled values",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "f24b44d1f489b4334015820ce5d15c30ce9ff9bcc44155b811e203befb4c0bed": {
             "body": {
                 "resolution": {
@@ -5442,6 +5101,139 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "6ac94bfa1931495b5ebcefaf3d3fcff324679004709d99ebed3b9103608d6842",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f504a933e79aaa2112af80c261704f18b8f40c9a9f13d0e54be32a5ab51c52f6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "adds": [{ "categoryId": "tag", "conceptId": "O" }],
+                            "kind": "rule",
+                            "message": "Rule \"g-adds-o\": added \"O\" to category \"tag\"",
+                            "ruleId": "g-adds-o",
+                            "triggerConceptIds": ["G"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "A",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "O",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "g-adds-o"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "A" },
+                            { "categoryId": "tag", "conceptId": "G" },
+                            { "categoryId": "tag", "conceptId": "O" },
+                            { "categoryId": "handling", "conceptId": "STD" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "origin", "conceptId": "HOME" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "B" }
+                            ],
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "TAG-G requires LEVEL B.",
+                            "ruleId": "g-needs-b"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                { "categoryId": "level", "conceptId": "B" }
+                            ],
+                            "keeps": [
+                                { "categoryId": "tag", "conceptId": "G" }
+                            ],
+                            "message": "Replace LEVEL A with LEVEL B.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "A" }
+                            ],
+                            "rendered": "LEVEL B//TAG-G/TAG-O//STD",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "A" }
+                            ],
+                            "message": "Remove TAG-G.",
+                            "removes": [
+                                { "categoryId": "tag", "conceptId": "G" }
+                            ],
+                            "rendered": "LEVEL A//STD",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "LEVEL A//TAG-G/TAG-O//STD",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5534,6 +5326,214 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "6ac94bfa1931495b5ebcefaf3d3fcff324679004709d99ebed3b9103608d6842",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fe81ba125edcd4fb1bdbe963c7eac05c9d985350564eee1dfa288f1f0fbd4474": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "B",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "X",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "B" },
+                            { "categoryId": "tag", "conceptId": "X" },
+                            { "categoryId": "handling", "conceptId": "STD" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "origin", "conceptId": "HOME" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "LEVEL B//TAG-X//STD",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fed843ed171930061dba3136aa56b68841b3469de7553301dc0f1b70f5586b09": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "settled-values",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "settled-values",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "A",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "G",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "tag",
+                            "conceptId": "R",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "STD",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin",
+                            "conceptId": "HOME",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "A" },
+                                { "categoryId": "tag", "conceptId": "G" },
+                                { "categoryId": "tag", "conceptId": "R" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "STD"
+                                },
+                                { "categoryId": "origin", "conceptId": "HOME" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "B" }
+                            ],
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 1: TAG-G requires LEVEL B.",
+                            "ruleId": "g-needs-b"
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tag", "conceptId": "O" }
+                            ],
+                            "categoryId": "tag",
+                            "id": "e3",
+                            "kind": "rule",
+                            "message": "Contributor 1: TAG-G requires TAG-O.",
+                            "ruleId": "g-adds-o"
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "tag", "conceptId": "O" }
+                            ],
+                            "categoryId": "tag",
+                            "id": "e4",
+                            "kind": "rule",
+                            "message": "TAG-G requires TAG-O.",
+                            "ruleId": "g-adds-o"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["A"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "tag",
+                            "concepts": ["G", "R"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["STD"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "origin",
+                            "concepts": ["HOME"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LEVEL A//TAG-G/TAG-R//STD",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3bb31eea67e3588df626de3fcdde5807906ef903c6034b44a71f039370830567",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
