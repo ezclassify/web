@@ -1576,6 +1576,63 @@
             "method": "GET",
             "statusCode": 200
         },
+        "3128e66a6e98b1d3efff6bd17e185d82a3413abad97b9f0e4ea2af4baada7373": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ime-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ime-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "TX",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "caveat", "conceptId": "TX" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "TX",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "31a6e7fb62f1e9adfd2f562294a4fbe5f353f261080dd5a14ce43f3fa40248e6": {
             "body": {
                 "resolution": {
@@ -4031,41 +4088,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "8c19824c1da4b35c1579692cd8812f409027faf2d492c393839059b66c86b66c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ime-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ime-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" },
-                            { "categoryId": "caveat", "conceptId": "TX" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "rendered": "S//TX"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "8d6aa03d33827d88468f090554417c528a1802f0d93a76923fc412e95ae6cfc8": {
             "body": {
                 "resolution": {
@@ -5164,6 +5186,41 @@
             "method": "POST",
             "statusCode": 200
         },
+        "c84170166103af4fd026e1d8f59f88f7250b7388288c4c9676f61c9506378f5f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ime-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ime-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" },
+                            { "categoryId": "caveat", "conceptId": "TX" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "rendered": "S//TX"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "cb126018e43dadcd048704a514bb64fa93d0201445369b8e0eafc2e724f13093": {
             "body": {
                 "resolution": {
@@ -5876,6 +5933,83 @@
                         "unrepresentable": []
                     },
                     "rendered": "S//NP"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3619d499493bf8642a16e15032ab951049167a395dbfad2ca91594da99eac62c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f31278ca61d53d3669b632425cdc31e32c159532198ee23215af85dd14708b90": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ime-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ime-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "reorder",
+                            "kind": "recognition-case",
+                            "message": "Read `u` as `U` (case)."
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "TX",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "U" },
+                            { "categoryId": "caveat", "conceptId": "TX" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [
+                            {
+                                "original": "u",
+                                "reason": "case",
+                                "replacement": "U",
+                                "span": { "end": 1, "start": 0 }
+                            }
+                        ],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "U//TX",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
                 }
             },
             "headers": {

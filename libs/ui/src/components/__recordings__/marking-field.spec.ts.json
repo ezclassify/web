@@ -1710,40 +1710,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1c118fa3e4b5eaad122d2d33342f2a1909f3911a58b6f2ff7142a1ed4da7c660": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "rendered": "SEALED"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "c7b5b442afc5dc07f5837540b2c89cfdca748b10bcf55171e2fbcc437e364fff",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "1ce3109b6ffbd28957fa41f61d01069e32bd2fb5e0fa7621195c776f0e788128": {
             "body": {
                 "resolution": {
@@ -5706,80 +5672,6 @@
                 "contextId": "sbx-5a7e0a3d9003d2e39225faedb55db5034f52e10e109630df380ce57f1b9b6a22"
             },
             "method": "PUT",
-            "statusCode": 200
-        },
-        "64259159a07d905e7ad2d743779db39246a6cbf1d3a872d072ddc7286cb553d8": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "mf-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "mf-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "S" }
-                            ],
-                            "id": "e1",
-                            "kind": "recognition-incomplete",
-                            "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
-                        },
-                        {
-                            "id": "e2",
-                            "kind": "unmatched-token",
-                            "message": "\"S\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "marking",
-                        "status": "partial",
-                        "unmatched": [
-                            { "span": { "end": 8, "start": 7 }, "text": "S" }
-                        ]
-                    },
-                    "rendered": "SEALED//S",
-                    "renders": {},
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f4b7df2d3f3c8107d3b795a075d05ea9259d554b917e22440ba11b34735f6c96",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "64dfc66e30920e64945977096802e8d4cdd4f05eeec97218236f2140adaec873": {
@@ -10805,6 +10697,45 @@
             "method": "POST",
             "statusCode": 200
         },
+        "c78ce3e186d99a660d2898eb9e083133e8c338d099bb182c8c383d38eca1681b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "SPECAT",
+                            "description": "Special Category",
+                            "group": "Caveat",
+                            "kind": "concept",
+                            "label": "SPECAT",
+                            "name": "Special Category",
+                            "order": 3,
+                            "selected": false,
+                            "views": { "default": "SPECAT" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "f4b7df2d3f3c8107d3b795a075d05ea9259d554b917e22440ba11b34735f6c96",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "c7f6c348d6e91ee6bcbb13d5ec3c427477cc78f6e3849e9926ff6edbd3ac67d3": {
             "body": [
                 {
@@ -12383,6 +12314,80 @@
             "method": "POST",
             "statusCode": 200
         },
+        "de486f00f078f88c58cddf4df20b44e46a03c7d015f7c88eb49d6ebfe07da8de": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"S\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "partial",
+                        "unmatched": [
+                            { "span": { "end": 9, "start": 8 }, "text": "S" }
+                        ]
+                    },
+                    "rendered": "SEALED//S",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "f4b7df2d3f3c8107d3b795a075d05ea9259d554b917e22440ba11b34735f6c96",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "df782d2c7ebdfd6a23833a56f7b64ecf85cac86be43df7c4a4bccb740fa71425": {
             "body": {
                 "resolution": {
@@ -12771,6 +12776,80 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "3494611867388f6678e8e352b65d1e5fcefbd037e19d414507eaeaf719cc9b90",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e8b7134debe22c318e0a8d058dd6c3d7d7914a0473f55609e09608d2a48a3998": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"default\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"SP\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "partial",
+                        "unmatched": [
+                            { "span": { "end": 10, "start": 8 }, "text": "SP" }
+                        ]
+                    },
+                    "rendered": "SEALED//SP",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "f4b7df2d3f3c8107d3b795a075d05ea9259d554b917e22440ba11b34735f6c96",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -13828,6 +13907,70 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "c7b5b442afc5dc07f5837540b2c89cfdca748b10bcf55171e2fbcc437e364fff",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "fa5949e1060f616fd65a13509a7df9a3c3fab042aadb52cb0463cfca76a41d10": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "caveat",
+                            "conceptId": "SPECAT",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" },
+                            { "categoryId": "caveat", "conceptId": "SPECAT" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "SEALED//SPECAT",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "f4b7df2d3f3c8107d3b795a075d05ea9259d554b917e22440ba11b34735f6c96",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

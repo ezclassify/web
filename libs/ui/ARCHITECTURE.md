@@ -79,6 +79,8 @@ in shape: `ezclassify:marked-change` fires when the set of recognized marking se
 
 Every component enhances a native control. It must preserve every input mode the native control supports: keyboard-only, mouse-only, and touch-only interaction. EzClassify may add shortcuts such as Tab completion and Up/Down suggestion browsing, but an enhancement must not take away or trap the native interaction.
 
+A field states only what its author typed or picked. Tab and Enter finish the word being typed only when it begins one offered choice and no other, everything else typed is read, and the engine reads the finished word where it was typed. Otherwise the key keeps its ordinary meaning, and a word the scheme does not have stays as typed, with its error. A misspelling is corrected without a pick under the same condition: the corrected word has as many words as the typed one and reads in the same place. A pick that would make unread text read as a value is refused until the author corrects that text.
+
 The current component family also includes read-only displays and headless
 assertion fields that do not enhance a native control. That differs from the
 universal scope stated above; it does not relax the native-input interaction

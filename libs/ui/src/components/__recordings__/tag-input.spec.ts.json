@@ -1469,87 +1469,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "790858928e34bc49cbe44bf4e758cfd9891212c5051657e78fd88d2743e04c6b": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ti-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ti-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SEALED",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "level": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "U",
-                                    "description": "Unrestricted",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "UNRESTRICTED",
-                                    "name": "Unrestricted",
-                                    "order": 0,
-                                    "selected": false,
-                                    "views": { "default": "UNRESTRICTED" }
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "S",
-                                    "description": "Sealed",
-                                    "group": "Level",
-                                    "kind": "concept",
-                                    "label": "SEALED",
-                                    "name": "Sealed",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "SEALED" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "14b7f5a0e3f0b908c6b147f6c874e6c92cb12b26ef366f4bdb8f34fc0b831fb1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "795260e5c3027afaa9503c7fabc47f67c95540b061f508b32984996fc5309c8e": {
             "body": [
                 {
@@ -2247,81 +2166,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "9605ab99d51668ee240370952c328b854837ca6cf0fa6d2b8eaba739b282029d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ti-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ti-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "suggestions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "description": "Sealed",
-                            "group": "Level",
-                            "kind": "concept",
-                            "label": "SEALED",
-                            "name": "Sealed",
-                            "order": 1,
-                            "selected": true,
-                            "views": { "default": "SEALED" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "NP",
-                            "description": "No Posting",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "NOPOST",
-                            "name": "No Posting",
-                            "order": 0,
-                            "selected": false,
-                            "views": { "default": "NOPOST" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "ORBIT",
-                            "description": "Orbit Project",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "ORBIT",
-                            "name": "Orbit Project",
-                            "order": 1,
-                            "selected": false,
-                            "views": { "default": "ORBIT" }
-                        },
-                        {
-                            "categoryId": "caveat",
-                            "conceptId": "USE",
-                            "description": "Releasable",
-                            "group": "Caveat",
-                            "kind": "concept",
-                            "label": "USE",
-                            "name": "Releasable",
-                            "order": 2,
-                            "selected": false,
-                            "views": { "default": "USE" }
-                        }
-                    ],
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "14b7f5a0e3f0b908c6b147f6c874e6c92cb12b26ef366f4bdb8f34fc0b831fb1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "96be6153d9211f1334199932bfa338975f5dec53b536339919f909d579942843": {
             "body": {
                 "resolution": {
@@ -2915,56 +2759,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "b857a691cf876246efd791b58cbe6dbb9a024375a253ed52616a92e41935346f": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ti-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ti-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SEALED",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "14b7f5a0e3f0b908c6b147f6c874e6c92cb12b26ef366f4bdb8f34fc0b831fb1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "b8b5b24f0870f8fbde264911bb8ee2ce468b067007c71385906c1d7b1ebecc1b": {
             "body": {
                 "resolution": {
@@ -3192,7 +2986,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "be5ae74d6e69c97fda891c787954c9f62de0241d992726cf5d7487c029f02550": {
+        "c05eae6f3380dbcad9d0d44d2ab89cc43261e6a2642e250223759bf9d34ca67c": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -3213,18 +3007,27 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
-                            "source": "aggregate"
+                            "source": "parse"
                         }
                     ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "S" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
                     "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["S"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
+                    "inputWasValid": true,
                     "notices": [],
+                    "recognition": {
+                        "inputFormat": "default",
+                        "scope": "marking",
+                        "status": "complete",
+                        "unmatched": []
+                    },
                     "rendered": "SEALED",
                     "valid": true,
                     "warnings": []
@@ -4156,56 +3959,6 @@
                     ],
                     "notices": [],
                     "rendered": "UNRESTRICTED//ORBIT",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "14b7f5a0e3f0b908c6b147f6c874e6c92cb12b26ef366f4bdb8f34fc0b831fb1",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "e5c4c86518f6a5de50866eb176704d059b71972005f15ff7d6e8227815ad2a59": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ti-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ti-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "S" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "SEALED",
-                    "renders": {},
                     "valid": true,
                     "warnings": []
                 }

@@ -1439,11 +1439,10 @@ describe('MarkingField', () => {
         expect(field.getRendered()).toBe('SEALED');
     });
 
-    it("keeps a filled single-choice category's selected member checked, never arms it, and arms the addable match instead", async () => {
-        // The repro: a query that prefix-matches both the selected
-        // single-choice value and an addable concept elsewhere must arm the
-        // addable one. Arming the checked row made Enter a trap that removed
-        // the value the user had.
+    it("keeps a filled single-choice category's selected member checked, and arms the addable match once the word names it alone", async () => {
+        // A word can begin both the selected single-choice value and an
+        // addable concept elsewhere. Enter must take neither: the checked row
+        // would remove the value the user has, and the other is a guess.
         root.innerHTML = `<textarea id="mf" data-ezclassify-controller="marking">SEALED</textarea>`;
         forms = new EzClassifyUI(
             asContext(
@@ -1459,16 +1458,13 @@ describe('MarkingField', () => {
 
         // "S" prefix-matches both SEALED (level, already selected) and
         // SPECAT (caveat, addable, a different category).
-        await typeIn(input, 'SEALED/S', 120);
+        await typeIn(input, 'SEALED//S', 120);
+        expect(activeRow(input)).toBeNull();
 
         // SEALED renders checked, its action is Remove, and it is not armed.
         const sealed = rowFor('SEALED')!;
         expect(sealed.getAttribute('aria-selected')).toBe('true');
         expect(sealed.textContent).toContain('removes it');
-
-        // Armed: SPECAT, the addable match.
-        expect(activeRow(input)?.textContent).toContain('SPECAT');
-        expect(activeRow(input)?.getAttribute('aria-selected')).toBe('false');
 
         // UNRESTRICTED matches "s" only mid-word: it waits behind "more",
         // and when shown it says it replaces the selected value.
@@ -1479,6 +1475,11 @@ describe('MarkingField', () => {
         expect(rowFor('UNRESTRICTED')?.textContent).toContain(
             'replaces SEALED',
         );
+
+        // "SP" begins SPECAT and nothing else.
+        await typeIn(input, 'SEALED//SP', 120);
+        expect(activeRow(input)?.textContent).toContain('SPECAT');
+        expect(activeRow(input)?.getAttribute('aria-selected')).toBe('false');
     });
 
     it('keeps the status mark and clear inline at its trailing edge, reserving their room on both layers', async () => {

@@ -336,6 +336,8 @@ export const defaultLocale = {
     'composer.unverified':
         'This text could not be checked. The result shown may be out of date.',
     'composer.actionFailed': 'That change could not be applied. Try again.',
+    'composer.unreadFirst':
+        'Correct or remove \u201c{text}\u201d first. It is not recognized where you typed it.',
     'share.notShared':
         'Your entry is kept, but it has not reached the rest of the page yet.',
     'share.retryLeave': 'Leave the field to try again.',

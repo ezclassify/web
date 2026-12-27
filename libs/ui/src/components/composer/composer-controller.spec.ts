@@ -6,7 +6,7 @@
  * engine. The same table is proven across the four real fields, with the real
  * engine, in `composer-contract.spec.ts`.
  */
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Assertion, Fix, ConceptSuggestion } from '@ezclassify/types';
 import {
     ComposerController,
@@ -568,6 +568,9 @@ describe('the commit table', () => {
         const c = controller();
         await c.open();
         await typed(c, 'SEALED unr');
+        // Tab and Enter never drop a value the author stated; a pick can.
+        expect(c.activeRow()).toBeNull();
+        c.move(1);
         const row = c.activeRow();
         expect(row?.kind === 'concept' && row.action).toBe('replace');
         expect(row?.kind === 'concept' && row.replaces).toBe('SEALED');
@@ -1918,3 +1921,81 @@ it('discards a catalog returned after its whole context changed', async () => {
         [],
     );
 });
+
+/** Let the reads a settled draft goes on to make come back. */
+const quiet = () => new Promise((resolve) => setTimeout(resolve, 5));
+
+describe('the completion Tab and Enter take', () => {
+    it('is none while an unavailable choice begins the same way', async () => {
+        const c = controller();
+        await c.open();
+        await typed(c, 'SEALED//NOP');
+        await vi.waitFor(() => expect(c.activeRow()).not.toBeNull());
+
+        const offered = await port.suggestions();
+        const near = {
+            ...offered.find((s) => s.conceptId === 'NP')!,
+            conceptId: 'NPX',
+            label: 'NOPOSTX',
+        };
+        port.suggestions = async () => [...offered, near];
+        port.gatedRows = [{ ...near, gated: true }];
+        const other = controller();
+        await other.open();
+        await typed(other, 'SEALED//NOP');
+        await quiet();
+        expect(other.activeRow()).toBeNull();
+    });
+
+    it('is waited for by an Enter pressed before it is proven', async () => {
+        const c = controller();
+        await c.open();
+        void c.input('SEALED//NOP', 11);
+        expect(await c.enter()).toBe('accepted');
+        expect(c.draftText).toBe('SEALED//NOPOST');
+    });
+
+    it('is none while the runtime cannot prove it', async () => {
+        const c = controller();
+        await c.open();
+        const read = port.read.bind(port);
+        port.read = (text, base) =>
+            text === 'SEALED//NOPOST'
+                ? Promise.reject(new Error('unreachable'))
+                : read(text, base);
+        await typed(c, 'SEALED//NOP');
+        await quiet();
+        expect(c.activeRow()).toBeNull();
+        expect(await c.enter()).not.toBe('accepted');
+        expect(port.stored).toEqual([]);
+    });
+});
+
+it.each(['whole', 'additive'] as const)(
+    'refuses a pick that makes unread text read as a value (%s)',
+    async (shape) => {
+        const c = controller(shape);
+        await c.open();
+        // Unread under the word before it, a value anywhere else.
+        const read = port.read.bind(port);
+        port.read = async (text, base) => {
+            if (!text.includes('NOPOST-ORBIT')) return read(text, base);
+            const r = await read(text.replace('-ORBIT', ''), base);
+            const start = text.indexOf('ORBIT');
+            return {
+                ...r,
+                complete: false,
+                unmatched: [{ start, end: start + 5, text: 'ORBIT' }],
+            };
+        };
+        await typed(c, 'NOPOST-ORBIT//SEA');
+        const row = c
+            .snapshot()
+            .rows.find(
+                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'S',
+            )!;
+        await c.activate(row);
+        expect(c.draftText).toBe('NOPOST-ORBIT//SEA');
+        expect(c.snapshot().problem?.rule).toContain('ORBIT');
+    },
+);
