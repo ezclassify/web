@@ -913,8 +913,8 @@ export abstract class ReadOnlyComponentBase
     /**
      * Whether the marking this field shows writes a fact, by the engine's
      * assessments of the forms it shows (see written-facts.ts). A fact the
-     * marking holds but writes nowhere, such as a member collapsed into its
-     * group's name, is not a value of the marking the author sees.
+     * marking holds but writes nowhere, such as a member a rule added for a
+     * written group, is not a value of the marking the author sees.
      */
     protected writtenFact(): WrittenFactTest {
         return writtenFactTest(

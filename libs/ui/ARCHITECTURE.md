@@ -761,10 +761,10 @@ Render-suppressed assertions remain in structured state independently of the
 text shown in the field. TagInput reads what the written marking leaves out
 from the render assessment (`omitted`, `collapsed`), the engine's own
 declaration of it; it never decides that from a concept id. A fact the engine
-derived that the marking does not write, such as a member collapsed into its
-group's written name or a default no output prints, is drawn faded, and its
+derived that the marking does not write, such as a member its written
+group already covers or a default no output prints, is drawn faded, and its
 tooltip and accessible name say why the marking holds it: "Included by
-{choice}" for a collapsed member, naming the value it is written under, and
+{choice}" for a covered member, naming the value it is written under, and
 "Default {category}, not written in the marking" for a default. It is never a
 change on the status mark. A fact the author stated that the marking leaves
 out is drawn faded too. A chip the engine derived (`infer`, `default`,
