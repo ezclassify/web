@@ -107,6 +107,32 @@ describe('the facts of a field whose marking was refused', () => {
         },
     );
 
+    it.each([
+        ['its own label', 'aria-label="Annex"', '', 'Annex'],
+        [
+            'the label of the field that edits it',
+            '',
+            '<label for="view">Overall</label><input id="view" data-ezclassify-controller="marking" data-ezclassify-bound-to="raw-id" />',
+            'Overall',
+        ],
+        ['no id when nothing labels it', '', '', 'Marking input'],
+    ])('are named on a banner by %s', async (_, label, view, name) => {
+        const context = await connectDemoContext({
+            contextId: 'cedar-valley-handling',
+        });
+        const root = document.createElement('form');
+        root.innerHTML = `<input id="raw-id" ${label} value="CONFIDENTIAL//REDACTT" data-ezclassify-controller="marking" />${view}
+            <div data-ezclassify-controller="banner" data-ezclassify-aggregate></div>`;
+        document.body.append(root);
+        ui = new EzClassifyUI(context, { root });
+        const banner = () => root.querySelector('.status-banner')!.textContent;
+        await vi.waitFor(() =>
+            expect(banner()).toContain(`corrected: ${name}.`),
+        );
+        await demoRuntimeSettled();
+        expect(banner()).not.toContain('raw-id');
+    });
+
     /** The page is mounted and its served values are read. */
     const readyEvent = (root: HTMLElement) =>
         new Promise((resolve) =>

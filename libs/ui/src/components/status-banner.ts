@@ -408,8 +408,8 @@ export class StatusBanner extends ReadOnlyComponentBase {
     /**
      * Name the level this banner shows, for its accessible name: the page for a
      * bare `data-ezclassify-aggregate`, or the named whole or collection by its
-     * own accessible label, falling back to its id. Null when the banner
-     * mirrors one marking rather than a level.
+     * own accessible label. Null when that level has no label, or when the
+     * banner mirrors one marking rather than a level.
      */
     private levelLabel(): string | null {
         const host = getMountHost(this.container) ?? this.container;
@@ -420,10 +420,10 @@ export class StatusBanner extends ReadOnlyComponentBase {
         if (!id) return t('banner.pageMarking');
         const doc = host.ownerDocument ?? document;
         const target = doc.getElementById(id);
-        return t('banner.levelMarking').replace(
-            '{name}',
-            (target && accessibleLabelOf(target)) || id,
-        );
+        const name = target && accessibleLabelOf(target);
+        return name
+            ? t('banner.levelMarking').replace('{name}', () => name)
+            : null;
     }
 
     private setAccessibleName(text: string, fallback = ''): void {

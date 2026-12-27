@@ -2347,10 +2347,27 @@ export class EzClassifyUI {
                     (this.refusedDrafts.has(el.id) ||
                         refusedContributor(committedState(this.store, el.id))),
             )
-            .map((el) => accessibleLabelOf(el) || el.id);
+            .map((el) => this.labelOf(el));
         return names.length > 0
-            ? t('rollup.refused').replace('{names}', names.join(', '))
+            ? t('rollup.refused').replace('{names}', () =>
+                  [...new Set(names)].join(', '),
+              )
             : undefined;
+    }
+
+    /**
+     * What a reader calls a marking's element: its label, or the label of a
+     * field that edits it when the element itself is hidden. One nobody labeled
+     * has the name its field is announced by, never its id.
+     */
+    private labelOf(host: Element): string {
+        const views = this.root.querySelectorAll(
+            `[data-ezclassify-bound-to="${cssEscape(host.id)}"]`,
+        );
+        return (
+            [host, ...views].map(accessibleLabelOf).find(Boolean) ??
+            t('aria.markingInput')
+        );
     }
 
     /**
