@@ -85,3 +85,29 @@ test('Tab finishes the one choice a word begins', async ({ page, baseURL }) => {
     await expect(input).toBeFocused();
     expect(wire.misses).toEqual([]);
 });
+
+test('a pick from the whole list keeps text nobody could read', async ({
+    page,
+    baseURL,
+}) => {
+    const wire = installReplayer(page, responses, { allowlist: [/\/v1\//] });
+    await page.goto(`/@fs${EMPTY_PAGE}`);
+    await page.evaluate(
+        async ([url, base, id]) =>
+            (await import(url!)).openField(base, id, 'marking'),
+        [`/@fs${FIELD_PAGE}`, baseURL, CONTEXT_ID],
+    );
+    const input = page.getByRole('combobox');
+    await input.focus();
+    await input.fill('SEALED//QX-ZZ');
+    await expect(input).toHaveAttribute('aria-expanded', 'true');
+    await page.waitForLoadState('networkidle');
+    await input.press('Escape');
+    await input.press('ArrowDown');
+    await page.getByRole('option', { name: /^OPEN/ }).click();
+    await expect(input).toHaveValue('OPEN QX-ZZ');
+    await expect(page.locator('.ez-composer__result')).toContainText(
+        'is not recognized',
+    );
+    expect(wire.misses).toEqual([]);
+});

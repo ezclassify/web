@@ -14,7 +14,9 @@ import {
     activeRow,
     leave,
     press,
+    openSurface,
     rowFor,
+    rows,
     typeText,
     wait,
 } from './composer-harness';
@@ -67,7 +69,11 @@ async function mount(kind: Kind) {
         await wait(120);
     }
     await wait();
-    return { input, stored: () => facts(forms!.store.get('f').assertions) };
+    return {
+        input,
+        stored: () => facts(forms!.store.get('f').assertions),
+        valid: () => forms!.store.get('f').valid,
+    };
 }
 
 const facts = (
@@ -168,6 +174,103 @@ it('refuses a pick that would turn unread text into a value', async () => {
     const text = field.input().value;
     expect(await states(text)).not.toContain('owner:RVN');
     expect(text).toContain('RVN');
+});
+
+/** The spelling corrections the open list offers. */
+const corrections = () =>
+    rows().filter((row) => row.dataset.kind === 'correction');
+
+describe('a spelling correction', () => {
+    it.each([
+        // States again what the marking already states.
+        'SEALED//SEALDE-ZZ//NOPOST',
+        // The part typed under the word would still belong to nothing.
+        'SEALDE-ZZ//NOPOST',
+        'SEALED//TX-R//NOPOST',
+        'SEALED//ZZZ-ORBTI//NOPOST',
+        // Two values where the marking holds one.
+        'OPEN//SEALDE//NOPOST',
+    ])('is not offered for %s', async (text) => {
+        const field = await mount('marking');
+        await type(field.input(), text);
+        expect(corrections().map((row) => row.textContent)).toEqual([]);
+        // Nor does the reason for not saving it suggest one.
+        await leave(field.input());
+        expect(field.input().getAttribute('aria-invalid')).toBe('true');
+        expect(document.body.textContent).not.toContain('Did you mean');
+        expect(field.input().value).toBe(text);
+    });
+
+    it.each([
+        ['SEALED//ORBTI//ZZZ//NOPOST', 'SEALED//ORBIT//ZZZ//NOPOST'],
+        // The part typed under the word reads once the word does.
+        ['SEALED//TWW-ALDER//ZZZ//NOPOST', 'SEALED//TW-ALDER//ZZZ//NOPOST'],
+    ])('of %s changes that word and nothing else', async (text, corrected) => {
+        const field = await mount('marking');
+        await type(field.input(), text);
+        expect(corrections()).toHaveLength(1);
+        corrections()[0].click();
+        await wait();
+        expect(field.input().value).toBe(corrected);
+    });
+});
+
+describe('a pick from the whole list', () => {
+    /** Open the list again over text already typed: every choice shows. */
+    async function browse(kind: Kind, text: string) {
+        const field = await mount(kind);
+        await type(field.input(), text);
+        press(field.input(), 'Escape');
+        press(field.input(), 'ArrowDown');
+        await wait();
+        return field;
+    }
+
+    it.each([
+        ['SEALED//QX-ZZ', 'OPEN QX-ZZ'],
+        ['QX-ZZ', 'OPEN QX-ZZ'],
+        ['SEALED//ZZ', 'OPEN ZZ'],
+        ['SEALED//NOPOST//QX-ZZ', 'OPEN//NOPOST QX-ZZ'],
+        // Begins the choice, but as a part of a word nobody could read.
+        ['SEALED//QX-OP', 'OPEN QX-OP'],
+        // Begins the choice: the pick is what it was typed for.
+        ['SEALED//OP', 'OPEN'],
+    ])('keeps what was typed and not read in %s', async (typed, left) => {
+        const field = await browse('marking', typed);
+        rowFor('OPEN')!.click();
+        await wait();
+        expect(field.input().value).toBe(left);
+        expect(await states(left)).toContain('level:OPEN');
+        if (left === 'OPEN') return;
+        expect(
+            openSurface()!.querySelector('.ez-composer__result')!.textContent,
+        ).toContain('is not recognized');
+        await leave(field.input());
+        expect(field.input().getAttribute('aria-invalid')).toBe('true');
+        expect(field.valid()).toBe(false);
+    });
+
+    it('keeps it beside the tags of a field that adds to them', async () => {
+        const field = await browse('tags', 'QX-ZZ');
+        rowFor('OPEN')!.click();
+        await wait();
+        expect(field.input().value).toBe('QX-ZZ');
+    });
+
+    it('keeps it when the pick removes a value', async () => {
+        const field = await browse('marking', 'SEALED//NOPOST//QX-ZZ');
+        rowFor('NOPOST')!.click();
+        await wait();
+        expect(field.input().value).toBe('SEALED QX-ZZ');
+    });
+});
+
+it('keeps a part of an unread word when a search result is picked', async () => {
+    const field = await mount('marking');
+    await type(field.input(), 'SEALED//QX-OP');
+    rowFor('OPEN')!.click();
+    await wait();
+    expect(field.input().value).toBe('OPEN QX-OP');
 });
 
 /** Every shape of a marking with a word this scheme does not have in it. */

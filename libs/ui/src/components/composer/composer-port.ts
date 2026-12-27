@@ -267,6 +267,16 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
                 .formats?.find((f) => f.id === field.formatId());
             return format ? getPublicFormatSeparators(format) : [];
         },
+        partSeparators: () => {
+            const format = field
+                .meta()
+                .formats?.find((f) => f.id === field.formatId());
+            return Object.values(format?.categoryTiers ?? {})
+                .flat()
+                .flatMap(({ attachedBy }) =>
+                    attachedBy?.trim() ? [attachedBy] : [],
+                );
+        },
         categories: () => {
             const bound = field.categoryId?.();
             const meta = field.meta();

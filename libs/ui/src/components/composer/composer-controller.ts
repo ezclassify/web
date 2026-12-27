@@ -68,6 +68,7 @@ import {
 import {
     closestSpelling,
     normalizeSpelling,
+    rankOne,
     rankSuggestions,
     reachesAny,
     spellingsOf,
@@ -231,6 +232,11 @@ export interface ComposerPort {
     ): Promise<void | false>;
     /** The active format's separators, which bound tokens. */
     separators(): readonly string[];
+    /**
+     * The separators among them that join a part to the value it is a part of.
+     * Optional; without it no word is a part of the one before it.
+     */
+    partSeparators?(): readonly string[];
     /**
      * The categories this field edits, in its active format's declared order,
      * then scheme order for categories the format omits. Includes only the
@@ -539,6 +545,12 @@ interface Completion {
     rowId?: string;
 }
 
+/** A close spelling for a word the parser could not read. */
+interface SpellingGuess {
+    readonly fragment: ComposerFragment;
+    readonly suggestion: ConceptSuggestion;
+}
+
 /** Rows a typed token may complete to: choices that begin with what was typed. */
 type NamedRow = Extract<ComposerRow, { kind: 'concept' | 'phrase' }>;
 
@@ -611,9 +623,22 @@ function unreadText(
     text: string,
 ): readonly ComposerFragment[] {
     const { complete, unmatched, assertions } = reading;
-    return complete || (unmatched.length > 0 && assertions.length > 0)
-        ? unmatched
-        : [{ start: 0, end: text.length, text }];
+    if (!complete && (unmatched.length === 0 || assertions.length === 0))
+        return [{ start: 0, end: text.length, text }];
+    // Pieces with nothing but a separator between them were typed as one run,
+    // so they are carried as one, separator included.
+    const runs: ComposerFragment[] = [];
+    for (const piece of unmatched) {
+        const last = runs.at(-1);
+        if (last && !/[\p{L}\p{N}]/u.test(text.slice(last.end, piece.start))) {
+            runs[runs.length - 1] = {
+                start: last.start,
+                end: piece.end,
+                text: text.slice(last.start, piece.end),
+            };
+        } else runs.push(piece);
+    }
+    return runs;
 }
 
 /**
@@ -832,6 +857,11 @@ export class ComposerController {
     /** The last completion asked about, and its reading once it is proven. */
     private completion: Completion | null = null;
     private completing: Promise<void> = Promise.resolve();
+    /** Whether each close spelling of the current draft holds, once known. */
+    private guesses = new Map<
+        string,
+        { holds?: boolean; readonly proof: Promise<boolean> }
+    >();
     /** The user moved the active row; arming must not override it. */
     private navigated = false;
     /** An accept just landed: nothing is armed until the user types again. */
@@ -899,6 +929,17 @@ export class ComposerController {
             this.snapshotCache = snap;
         }
         for (const listener of this.listeners) listener(snap, spellingEdit);
+    }
+
+    /** Emit a list that gained rows, with the same row active. */
+    private emitKeepingActive(): void {
+        const id = this.activeRow()?.id;
+        this.snapshotCache = null;
+        if (id !== undefined)
+            this.activeIndex = this.buildRows(
+                this.currentToken(),
+            ).rows.findIndex((row) => row.id === id);
+        this.emit();
     }
 
     // --- Lifecycle ---------------------------------------------------------
@@ -1326,6 +1367,7 @@ export class ComposerController {
             this.reading = reading;
             this.readingKey = key;
             this.failedKey = null;
+            this.guesses.clear();
             this.refreshGated();
             this.arm();
             this.emit(undefined, correction !== undefined);
@@ -1368,6 +1410,8 @@ export class ComposerController {
     async settle(): Promise<void> {
         await this.busy;
         await this.settleReads();
+        // Only a draft with unread text has any.
+        await Promise.all([...this.guesses.values()].map((g) => g.proof));
     }
 
     /**
@@ -1580,18 +1624,15 @@ export class ComposerController {
             // The token under the caret is still being typed; the list
             // completes it, so it is not a mistake yet.
             if (isTypingFragment(fragment, token)) continue;
-            for (const part of this.correctable(fragment)) {
-                const close = closestSpelling(
-                    part.text,
-                    this.catalog,
-                    this.aliasesOf,
-                );
-                if (!close) continue;
+            for (const guess of this.guessesFor(fragment)) {
+                // Offered once the engine reads it. The list is painted again
+                // then.
+                if (this._open) void this.proveGuess(guess);
+                if (!this.guesses.get(this.guessKey(guess))?.holds) continue;
                 rows.push({
                     kind: 'correction',
-                    id: `dym-${part.start}`,
-                    fragment: part,
-                    suggestion: close.suggestion,
+                    id: `dym-${guess.fragment.start}`,
+                    ...guess,
                 });
             }
         }
@@ -1626,6 +1667,144 @@ export class ComposerController {
             });
         }
         return parts;
+    }
+
+    /** The close spellings for an unread fragment, none of them proven. */
+    private guessesFor(fragment: ComposerFragment): SpellingGuess[] {
+        return this.correctable(fragment).flatMap((part) => {
+            const close = closestSpelling(
+                part.text,
+                this.catalog,
+                this.aliasesOf,
+            );
+            return close
+                ? [{ fragment: part, suggestion: close.suggestion }]
+                : [];
+        });
+    }
+
+    private guessKey({ fragment, suggestion }: SpellingGuess): string {
+        return `${this.readKey()}\u0000${fragment.start}\u0000${keyOf(suggestion)}`;
+    }
+
+    /**
+     * Ask the engine what the draft reads as with a close spelling in the
+     * word's place. A guess it does not bear out is never offered.
+     */
+    private proveGuess(guess: SpellingGuess): Promise<boolean> {
+        const key = this.guessKey(guess);
+        const held = this.guesses.get(key);
+        if (held) return held.proof;
+        const reading = this.reading!;
+        const { text } = spliceToken(
+            this.text,
+            guess.fragment,
+            guess.suggestion.label,
+            this.port.separators(),
+        );
+        const proof = this.port
+            .read(text.trimEnd(), this.currentBase())
+            .then((after) => {
+                const holds = this.guessHolds(guess, reading, after, text);
+                const known = this.guesses.get(key);
+                if (!known) return holds;
+                known.holds = holds;
+                if (holds) this.emitKeepingActive();
+                return holds;
+            })
+            .catch(() => {
+                // Not an answer: the next look at the draft may ask again.
+                this.guesses.delete(key);
+                return false;
+            });
+        this.guesses.set(key, { proof });
+        return proof;
+    }
+
+    /**
+     * Whether a corrected word states its value where it was typed, beside
+     * everything the draft already stated, and leaves no text unread that was
+     * read before. A part still unread under the word, or a word still unread
+     * that it is itself a part of, says the guess is the wrong word.
+     */
+    private guessHolds(
+        { fragment, suggestion }: SpellingGuess,
+        before: ComposerReading,
+        after: ComposerReading,
+        text: string,
+    ): boolean {
+        if (after.refusal) return false;
+        const stated = statedAssertions(before.assertions);
+        const held = new Set(statedAssertions(after.assertions).map(keyOf));
+        const key = keyOf(suggestion);
+        // A value the engine supplied for a part below it is not one the
+        // author wrote.
+        const written = stated.some(
+            (a) => keyOf(a) === key && a.source !== 'repair',
+        );
+        if (written || !held.has(key)) return false;
+        if (stated.some((a) => !held.has(keyOf(a)))) return false;
+        const at = {
+            start: fragment.start,
+            end: fragment.start + suggestion.label.length,
+        };
+        return (
+            after.unmatched.every(
+                (piece) =>
+                    (piece.end <= at.start || piece.start >= at.end) &&
+                    before.unmatched.some((was) =>
+                        was.text.includes(piece.text.trim()),
+                    ),
+            ) &&
+            !this.joinedToUnread(at, after.unmatched, text) &&
+            this.staysInPlace([suggestion], after, before, text, at)
+        );
+    }
+
+    /**
+     * Whether a range is written as a part of an unread word, or has an unread
+     * part of its own.
+     */
+    private joinedToUnread(
+        at: TextRange,
+        unread: readonly TextRange[],
+        text: string,
+    ): boolean {
+        return (this.port.partSeparators?.() ?? []).some((separator) => {
+            const left = at.start - separator.length;
+            const right = at.end + separator.length;
+            return (
+                (text.slice(0, at.start).endsWith(separator) &&
+                    unread.some((f) => f.start < left && f.end >= left)) ||
+                (text.startsWith(separator, at.end) &&
+                    unread.some((f) => f.end > right && f.start <= right))
+            );
+        });
+    }
+
+    /**
+     * The token a pick takes the place of. A row found by searching for the
+     * token is what it was typed for, and so is a browsed one the token begins.
+     * Any other pick is a choice of its own, and what was typed stays. So does
+     * a part of a word nobody could read.
+     */
+    private pickedToken(
+        row: Extract<ComposerRow, { kind: 'concept' | 'phrase' }>,
+    ): CaretToken {
+        const token = this.currentToken(true);
+        if (!token.query) return token;
+        const unread = this.reading?.unmatched ?? [];
+        if (this.joinedToUnread(token, unread, this.text)) return EMPTY_TOKEN;
+        if (row.kind === 'phrase' || row.ranked) return token;
+        const tier = rankOne(
+            token.query,
+            row.suggestion,
+            this.aliasesOf(row.suggestion),
+        )?.tier;
+        return this.tokenUnread(token) &&
+            (tier === 'exact' || tier === 'prefix')
+            ? token
+            : EMPTY_TOKEN;
     }
 
     private buildRows(token: CaretToken): {
@@ -2013,8 +2192,8 @@ export class ComposerController {
      * Whether a finished token reads where the author typed it. A reader that
      * had to move it, or to change the separator typed before it, found a value
      * of some other place in the marking. Putting a list in order moves only
-     * its own values, so a token right after a value of its own category
-     * stays.
+     * its own values, so a token right after a value of its own category stays.
+     * Text elsewhere may still be unread.
      */
     private staysInPlace(
         refs: readonly { categoryId: string }[],
@@ -2030,7 +2209,6 @@ export class ComposerController {
         const touches = ({ start, end }: TextRange) =>
             start <= at.end &&
             (end > previous.length || start >= previous.length);
-        if (reading.unmatched.length > 0) return false;
         const repairs = reading.corrections.filter(touches);
         if (repairs.some((c) => c.reason === 'separator' && c.original.trim()))
             return false;
@@ -2089,10 +2267,13 @@ export class ComposerController {
             text.slice(0, word.start) + suggestion.label + text.slice(word.end),
             base,
         );
-        return this.staysInPlace([suggestion], placed, reading, text, {
-            start: word.start,
-            end,
-        });
+        return (
+            placed.unmatched.length === 0 &&
+            this.staysInPlace([suggestion], placed, reading, text, {
+                start: word.start,
+                end,
+            })
+        );
     }
 
     /** Read the draft with its token finished, and arm the row it reads as. */
@@ -2515,26 +2696,15 @@ export class ComposerController {
     private async acceptConcept(
         row: Extract<ComposerRow, { kind: 'concept' }>,
     ): Promise<void> {
-        // Browsing changes the displayed rows, not the unfinished token a
-        // chosen concept completes. Finished marking tokens stay intact.
-        const typed = this.currentToken(true);
-        // A phrase is finished text even while the caret is still at its end:
-        // replacing one of its values must keep the others.
-        const token =
-            !this.tokenUnread(typed) &&
-            this.port.attached?.(this.liveAssertions()).length &&
-            this.snapshot().mode === 'browse'
-                ? EMPTY_TOKEN
-                : typed;
+        const token = this.pickedToken(row);
         const s = row.suggestion;
         const ref = { conceptId: s.conceptId, categoryId: s.categoryId };
         const proven = this.provenBy(row);
         // A pick is a structural edit, like a fix: the concept is added to
         // (or removed from) what the draft reads as, and the draft becomes
         // that marking as the format writes it, separators and anything the
-        // engine infers included. The text is never spliced. The token being
-        // completed is not part of what the draft reads as: the pick is what
-        // it was being typed for.
+        // engine infers included. The text is never spliced. The token the pick
+        // completes is not part of what the draft reads as.
         const settled = token.query
             ? spliceToken(this.text, token, '', this.port.separators()).text
             : this.text;
@@ -2586,13 +2756,10 @@ export class ComposerController {
     ): Promise<void> {
         const { phrase } = row;
         const proven = this.provenBy(row);
-        const token = this.currentToken(true);
-        const rest = spliceToken(
-            this.text,
-            token,
-            '',
-            this.port.separators(),
-        ).text;
+        const token = this.pickedToken(row);
+        const rest = token.query
+            ? spliceToken(this.text, token, '', this.port.separators()).text
+            : this.text;
         const seq = this.beginAction();
         let baseline: ComposerReading;
         try {
@@ -2797,6 +2964,7 @@ export class ComposerController {
         // Storing it would drop what was typed since, so nothing is stored.
         const current = this.readingKey === this.readKey();
         const reading = current ? this.reading : null;
+        const seq = this.actionSeq;
         const emptyProblem =
             this.emptyCommitProblem &&
             (!this.text.trim() ||
@@ -2804,19 +2972,22 @@ export class ComposerController {
                 ? { fragment: '', rule: this.emptyCommitProblem }
                 : null;
         if (emptyProblem || !reading || !reading.complete) {
-            return this.refuseCommit(
+            const problem =
                 emptyProblem ??
-                    (current
-                        ? this.describeProblem(reading)
-                        : {
-                              fragment: this.text.trim(),
-                              rule: t('composer.unverified'),
-                          }),
-            );
+                (current
+                    ? await this.describeProblem(reading)
+                    : {
+                          fragment: this.text.trim(),
+                          rule: t('composer.unverified'),
+                      });
+            // Typed on or reverted meanwhile: the problem is not this draft's.
+            return seq === this.actionSeq
+                ? this.refuseCommit(problem)
+                : 'invalid';
         }
         const stored = this.text;
         const resets = this.resets;
-        const seq = this.beginAction();
+        const action = this.beginAction();
         let result: void | false;
         try {
             result = await this.port.store(reading, {
@@ -2827,7 +2998,7 @@ export class ComposerController {
             // is the committed value again; any other stays, with the reason,
             // so the user can try again.
             if (this.resets !== resets) return 'unchanged';
-            this.failAction(seq);
+            this.failAction(action);
             return 'failed';
         }
         if (result === false)
@@ -2883,30 +3054,24 @@ export class ComposerController {
         );
     }
 
-    private describeProblem(reading: ComposerReading | null): ComposerProblem {
+    private async describeProblem(
+        reading: ComposerReading | null,
+    ): Promise<ComposerProblem> {
         const first = reading?.unmatched.find((f) => f.text.trim());
         const fragment = first?.text.trim() ?? this.text.trim();
-        if (!first && reading)
-            return { fragment, rule: ruleMessageOf(reading) };
-        // The first piece with a close spelling names the suggestion.
-        const pieces = first ? this.correctable(first) : [];
-        for (const piece of pieces) {
-            const close = closestSpelling(
-                piece.text,
-                this.catalog,
-                this.aliasesOf,
-            );
-            if (close)
+        if (!first)
+            return reading
+                ? { fragment, rule: ruleMessageOf(reading) }
+                : { fragment };
+        // The first piece with a spelling that holds names the suggestion.
+        for (const guess of this.guessesFor(first)) {
+            if (await this.proveGuess(guess))
                 return {
                     fragment,
-                    suggestion: this.displayLabel(close.suggestion),
+                    suggestion: this.displayLabel(guess.suggestion),
                 };
         }
-        const close = closestSpelling(fragment, this.catalog, this.aliasesOf);
-        return {
-            fragment,
-            suggestion: close ? this.displayLabel(close.suggestion) : undefined,
-        };
+        return { fragment };
     }
 
     /** Human text for a problem, shared by the note and the announcement. */

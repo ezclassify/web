@@ -1999,3 +1999,94 @@ it.each(['whole', 'additive'] as const)(
         expect(c.snapshot().problem?.rule).toContain('ORBIT');
     },
 );
+
+describe('a close spelling is a guess until the engine reads it', () => {
+    const offered = (c: ComposerController) =>
+        c
+            .snapshot()
+            .rows.flatMap((r) =>
+                r.kind === 'correction' ? [r.suggestion.label] : [],
+            );
+
+    it('is not offered or named while the runtime cannot check it', async () => {
+        const c = controller();
+        await c.open();
+        const read = port.read.bind(port);
+        port.read = async (text, base) => {
+            if (text.includes('SEALED')) throw new Error('offline');
+            return read(text, base);
+        };
+        await typed(c, 'SEALDE NOPOST ');
+        expect(offered(c)).toEqual([]);
+        expect(await c.commit()).toBe('invalid');
+        expect(c.snapshot().problem).toEqual({
+            fragment: 'SEALDE',
+            suggestion: undefined,
+        });
+        expect(c.draftText).toBe('SEALDE NOPOST ');
+    });
+
+    it('keeps the row the user moved to when it is added above it', async () => {
+        const c = controller();
+        await c.open();
+        let answer = () => {};
+        const read = port.read.bind(port);
+        port.read = async (text, base) => {
+            if (text.includes('SEALED'))
+                await new Promise<void>((resolve) => (answer = resolve));
+            return read(text, base);
+        };
+        await c.input('SEALDE NOPOST ', 14);
+        c.move(2);
+        const row = c.activeRow();
+        expect(offered(c)).toEqual([]);
+        answer();
+        await c.settle();
+        expect(offered(c)).toEqual(['SEALED']);
+        expect(c.activeRow()?.id).toBe(row?.id);
+    });
+
+    it('does not mark a draft typed on while the reason was looked up', async () => {
+        const c = controller();
+        let answer = () => {};
+        await c.open();
+        c.close();
+        const read = port.read.bind(port);
+        port.read = async (text, base) => {
+            if (text === 'SEALED NOPOST')
+                await new Promise<void>((resolve) => (answer = resolve));
+            return read(text, base);
+        };
+        await typed(c, 'SEALDE NOPOST');
+        const commit = c.commit();
+        await new Promise((resolve) => setTimeout(resolve));
+        const next = c.input('UNRESTRICTED', 12);
+        answer();
+        expect(await commit).toBe('invalid');
+        await next;
+        expect(c.snapshot().invalid).toBe(false);
+    });
+});
+
+it.each(['whole', 'additive'] as const)(
+    'keeps unread text beside a value picked from the whole list in %s fields',
+    async (shape) => {
+        const c = controller(shape);
+        await c.open();
+        await typed(c, 'NOPOST//zzz');
+        c.scopeTo('level');
+        await c.activate(
+            c
+                .snapshot()
+                .rows.find(
+                    (r) =>
+                        r.kind === 'concept' && r.suggestion.conceptId === 'S',
+                )!,
+        );
+        expect(c.draftText).toBe(
+            shape === 'whole' ? 'SEALED//NOPOST zzz' : 'zzz',
+        );
+        expect(await c.enter()).toBe('invalid');
+        expect(port.stored).toHaveLength(0);
+    },
+);

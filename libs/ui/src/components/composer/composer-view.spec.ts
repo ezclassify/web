@@ -597,7 +597,7 @@ describe('corrections', () => {
     it('says why a draft was not saved, under the field, after blur', async () => {
         mount();
         input.focus();
-        await type('SEALED sealde');
+        await type('NOPOST sealde');
         input.blur();
         await wait(200);
         expect(view.note.hidden).toBe(false);
@@ -606,7 +606,7 @@ describe('corrections', () => {
         );
         expect(input.getAttribute('aria-invalid')).toBe('true');
         expect(input.getAttribute('aria-describedby')).toContain(view.note.id);
-        expect(input.value).toBe('SEALED sealde');
+        expect(input.value).toBe('NOPOST sealde');
     });
 });
 
