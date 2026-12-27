@@ -81,6 +81,11 @@ export interface TagChipRenderContext {
     unwritten?: (
         ref: Pick<AssertionReference, 'categoryId' | 'conceptId'>,
     ) => UnwrittenFact | undefined;
+    /** What to say about a default the author's last edit left behind. */
+    filledDefault?: (
+        conceptId: string,
+        categoryId: string,
+    ) => string | undefined;
     /**
      * The order chips' categories go in, the order the field's output writes
      * them in. A category not named goes after those named; within a category
@@ -212,10 +217,14 @@ export function renderTagChips(ctx: TagChipRenderContext): HTMLElement[] {
             const category = scheme.categories.find(
                 (c) => c.id === a.categoryId,
             );
-            return t('tag.defaultUnwritten').replace(
+            const unwritten = t('tag.defaultUnwritten').replace(
                 '{category}',
                 () => category?.label ?? a.categoryId,
             );
+            const filled = ctx.filledDefault?.(a.conceptId, a.categoryId);
+            return filled
+                ? [filled, unwritten].join(t('a11y.sentenceSeparator'))
+                : unwritten;
         }
         return t('tag.unwritten');
     };

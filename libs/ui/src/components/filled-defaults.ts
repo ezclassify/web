@@ -15,20 +15,26 @@ import { conceptHintName } from './concept-hint';
 import { t } from '../i18n';
 import { categoryById, conceptById } from '../scheme-lookup';
 
+/** A default that took the place of a stated value, and the line that says so. */
+export interface FilledDefault {
+    readonly categoryId: string;
+    readonly conceptId: string;
+    readonly text: string;
+}
+
 /**
- * One line for each category that went from a stated value to an unwritten
- * default.
+ * Each category that went from a stated value to an unwritten default.
  *
  * @param before - The facts the field held before the edit
  * @param after - The facts the engine settled on
  * @param omitted - The facts the marking holds without writing them
  */
-export function filledDefaultNotes(
+export function filledDefaults(
     before: readonly Assertion[],
     after: readonly Assertion[],
     omitted: readonly AssertionReference[],
     scheme: Pick<SchemePublicView, 'categories' | 'concepts'>,
-): string[] {
+): FilledDefault[] {
     const unwritten = new Set(omitted.map(referenceKey));
     return after.flatMap((fact) => {
         const { categoryId, conceptId } = fact;
@@ -51,11 +57,15 @@ export function filledDefaultNotes(
         const category = categoryById(scheme.categories, categoryId);
         const concept = conceptById(scheme.concepts, conceptId);
         return [
-            t('field.defaultFilled')
-                .replace('{category}', () => category?.label ?? categoryId)
-                .replace('{value}', () =>
-                    concept ? conceptHintName(concept) : conceptId,
-                ),
+            {
+                categoryId,
+                conceptId,
+                text: t('field.defaultFilled')
+                    .replace('{category}', () => category?.label ?? categoryId)
+                    .replace('{value}', () =>
+                        concept ? conceptHintName(concept) : conceptId,
+                    ),
+            },
         ];
     });
 }

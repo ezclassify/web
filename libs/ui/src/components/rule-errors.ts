@@ -69,8 +69,6 @@ export interface RuleErrorReport {
     readonly links?: readonly (FindingLink | undefined)[];
     /** One message per engine warning, in the engine's order. */
     readonly warnings: readonly string[];
-    /** What else to say about the value, which is neither wrong nor a doubt. */
-    readonly notes?: readonly string[];
 }
 
 /** A report with nothing in it, for a value that breaks no rule. */
@@ -381,7 +379,6 @@ export class RuleErrorList {
             onApply !== null,
             report.messages,
             report.warnings,
-            report.notes,
             this.options?.showRuleNames &&
                 report.errors?.map((error) => [error.id, error.ruleId]),
             // The marking each button writes, not only its words: two
@@ -400,7 +397,6 @@ export class RuleErrorList {
         this.hasContent =
             report.messages.length > 0 ||
             report.warnings.length > 0 ||
-            !!report.notes?.length ||
             Boolean(showFixes);
         const changed = shown !== this.shown;
         if (changed) this.options?.beforeReplace?.();
@@ -413,7 +409,7 @@ export class RuleErrorList {
         const messages = new Map<string, HTMLElement>();
         const row = (
             text: string,
-            kind: 'error' | 'warning' | 'note',
+            kind: 'error' | 'warning',
             error?: ValidationError,
             link?: FindingLink,
         ): HTMLElement => {
@@ -447,7 +443,6 @@ export class RuleErrorList {
                 return row(text, 'error', rule, report.links?.[index]);
             }),
             ...report.warnings.map((text) => row(text, 'warning')),
-            ...(report.notes ?? []).map((text) => row(text, 'note')),
         ];
         if (showFixes) {
             // Without a heading the buttons read as one per error, or as a

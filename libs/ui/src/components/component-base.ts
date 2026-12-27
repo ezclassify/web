@@ -52,7 +52,7 @@ import {
     createConceptDescriber,
 } from './concept-description';
 import { removeAttachedAssertions } from './assertion-removal';
-import { filledDefaultNotes } from './filled-defaults';
+import { filledDefaults, type FilledDefault } from './filled-defaults';
 import {
     attachedPhraseOf,
     clearedWithCategory,
@@ -159,8 +159,11 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         /** Puts that value back. */
         readonly restore: () => Promise<void>;
     } | null = null;
-    /** See {@link valueNotes}. */
-    private defaultNotes: readonly string[] = [];
+    /**
+     * The categories the author's last edit left to a default the marking does
+     * not write. They stand until the value changes again.
+     */
+    private filled: readonly FilledDefault[] = [];
     /**
      * What a facet held before the author emptied it. Its own category is then
      * empty, and the default that fills it comes with the marking's next
@@ -171,7 +174,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     private filledFrom: readonly Assertion[] | null = null;
     /** The value the field last settled on, as {@link valueSignature}. */
     private settledValue = '';
-    /** Says what an undo did. */
+    /** Says what an undo did, and which default an edit left behind. */
     private undoAnnouncer: HTMLElement | null = null;
     /** Where the undo chord is heard: the whole field (see fieldScope). */
     private undoScope: HTMLElement | null = null;
@@ -563,12 +566,15 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         this.destroySuiteChrome();
     }
 
-    /**
-     * The categories the author's last edit left to a default the marking does
-     * not write. They stand until the value changes again.
-     */
-    protected override valueNotes(): readonly string[] {
-        return this.defaultNotes;
+    /** What to say about a value that is a default an edit left behind. */
+    protected filledDefaultNote(
+        conceptId: string,
+        categoryId: string,
+    ): string | undefined {
+        return this.filled.find(
+            (one) =>
+                one.categoryId === categoryId && one.conceptId === conceptId,
+        )?.text;
     }
 
     protected override onAssertionsChanged(): void {
@@ -586,8 +592,8 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                 this.options.facetOf && this.assertions.length === 0
                     ? (editStart?.facts ?? null)
                     : null;
-            const notes = before
-                ? filledDefaultNotes(
+            this.filled = before
+                ? filledDefaults(
                       before,
                       this.assertions,
                       this.unprinted,
@@ -595,10 +601,14 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                   )
                 : [];
             this.editStart = null;
-            if (notes.join('\n') !== this.defaultNotes.join('\n')) {
-                this.defaultNotes = notes;
-                this.refreshReport();
-            }
+            // The value itself says it to a sighted author, in its tooltip.
+            if (this.filled.length > 0 && this.undoAnnouncer)
+                announce(
+                    this.undoAnnouncer,
+                    this.filled
+                        .map(({ text }) => text)
+                        .join(t('a11y.sentenceSeparator')),
+                );
             if (this.feedsUndo) this.undo.observe(value);
         }
         super.onAssertionsChanged();
@@ -1509,7 +1519,11 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         categoryId: string,
         reason?: string,
     ): void {
-        const hint = this.getConceptHint(conceptId, categoryId, reason);
+        const hint = this.getConceptHint(
+            conceptId,
+            categoryId,
+            reason ?? this.filledDefaultNote(conceptId, categoryId),
+        );
         if (!hint) return;
         el.title = hint.title;
         el.setAttribute('aria-description', hint.description);
