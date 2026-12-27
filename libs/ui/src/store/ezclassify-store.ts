@@ -614,6 +614,21 @@ export interface EzClassifyStore extends Partial<MarkingEntriesStore> {
      */
     releaseSeed(id: string): void;
 
+    /** @internal Forget the entry list of an editor that has left the page. */
+    releaseEntryIds?(editorId: string): void;
+
+    /** @internal The marking as committed, whatever draft a field shows. */
+    committedState?(id: string): EzClassifyState;
+
+    /** @internal Seed the text a field was served with, under an earlier seed. */
+    seedServed?(id: string, rendered: string): Promise<void>;
+
+    /** @internal Show what a field holds but could not commit, or stop. */
+    showDraft?(
+        id: string,
+        draft: Pick<EzClassifyState, 'rendered' | 'assertions'> | null,
+    ): void;
+
     /**
      * The current rollup of a level, one state per bucket.
      *

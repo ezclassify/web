@@ -25,6 +25,10 @@ export const defaultLocale = {
     'rollup.incomplete':
         'Some markings were not read, so this marking may be incomplete.',
     'rollup.refused': 'Not valid until these markings are corrected: {names}.',
+    'marking.savedRefused':
+        'Not valid when it was saved. Check this marking and enter it again.',
+    'marking.draftRefused':
+        'The field shows a marking that was not accepted. Correct it there.',
     'banner.noMarking': 'No marking',
     'banner.pageMarking': 'Page marking',
     'banner.levelMarking': '{name} marking',

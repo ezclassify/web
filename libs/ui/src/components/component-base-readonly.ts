@@ -222,6 +222,12 @@ export interface ComponentInstance {
      */
     readsWhole?(): boolean;
     /**
+     * The mark in this field's prose, when the engine could not read all of it.
+     *
+     * @internal
+     */
+    unreadMark?(): string | undefined;
+    /**
      * Whether this component authors a whole marking of its own that its parts
      * are checked against. Defaults to true. A container that only aggregates
      * the parts it owns (a marked-textarea whose parts name it as their parent)
@@ -279,6 +285,12 @@ export interface WholeFindings {
     proposedFixes: NonNullable<ProcessResult['proposedFixes']>;
 }
 
+/** What a field shows but could not commit, and what could be read of it. */
+export interface RefusedDraft {
+    rendered: string;
+    assertions: Assertion[];
+}
+
 export interface ComponentOptions {
     formatId?: string;
     /**
@@ -306,11 +318,19 @@ export interface ComponentOptions {
     onChange?: (assertions: Assertion[], rendered: string) => void;
     /**
      * Called when the field starts or stops keeping text it could not commit,
-     * so the marking it shows is not the one it last reported.
+     * so the marking it shows is not the one it last reported: the draft, or
+     * null once it shows the reported one again.
      *
      * @internal
      */
-    onDraftRefused?: (refused: boolean) => void;
+    onDraftRefused?: (draft: RefusedDraft | null) => void;
+    /**
+     * Called when the author entered the value the field already holds, which
+     * states it again.
+     *
+     * @internal
+     */
+    onReentered?: () => void;
     /**
      * The id named by `data-ezclassify-facet-of`. This component edits one
      * category of that marking. Its host displays the validation result.

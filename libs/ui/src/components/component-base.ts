@@ -75,6 +75,7 @@ import {
 } from './field-chrome';
 import {
     assertionFactKey,
+    assertionSetsEqual,
     derivedAssertion,
     inferredFact,
     takenFromWhole,
@@ -1627,6 +1628,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             reentered: () => {
                 this.recordAppliedFixes([], true);
                 this.refreshFixStatus();
+                this.options.onReentered?.();
             },
             kept: () => this.shareAgain(),
             store: (reading, commit) =>
@@ -1842,7 +1844,15 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         await this.reprocessNow(false, () => {
             failed = true;
         });
-        if (!failed) return;
+        if (!failed) {
+            // Other words for the same facts are the marking entered again.
+            if (
+                commit.replaces &&
+                assertionSetsEqual(assertions, this.assertions)
+            )
+                this.options.onReentered?.();
+            return;
+        }
         // Nothing was stored: the field holds what it held, with its record
         // of fixes, and the composer keeps the draft and says why.
         this.assertions = assertions;

@@ -1070,127 +1070,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "822e3ba300b03c665eb3117b0e26485fe8d1b4fdc97e9a2b8c3861e85d34e943": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "DISTRICT_COORDINATORS",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "comes_from",
-                            "conceptId": "NEW_ITEM",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "DISTRICT_COORDINATORS"
-                            }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "NEW_ITEM"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#546e7a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "DISTRICT COORDINATORS",
-                    "renders": {
-                        "long": {
-                            "assessment": {
-                                "collapsed": [],
-                                "conflicts": [],
-                                "emitted": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "DISTRICT_COORDINATORS"
-                                    }
-                                ],
-                                "omitted": [
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL"
-                                    },
-                                    {
-                                        "categoryId": "comes_from",
-                                        "conceptId": "NEW_ITEM"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED"
-                                    }
-                                ],
-                                "unrepresentable": []
-                            },
-                            "displayColor": {
-                                "background": "#546e7a",
-                                "text": "#ffffff"
-                            },
-                            "rendered": "DISTRICT COORDINATORS"
-                        }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "aafaafb2b3f94f415b7fbd5e98d214a7c6e4134572d5ccc31535d5c9a111d37a": {
             "body": [
                 {
@@ -2045,6 +1924,127 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "e8e96794fc8d7084551e0844b08c4950008514e6f81c37a58ce1c6da4dce6328": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "DISTRICT_COORDINATORS",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "comes_from",
+                            "conceptId": "NEW_ITEM",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "DISTRICT_COORDINATORS"
+                            }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#546e7a",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "DISTRICT COORDINATORS",
+                    "renders": {
+                        "long": {
+                            "assessment": {
+                                "collapsed": [],
+                                "conflicts": [],
+                                "emitted": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "DISTRICT_COORDINATORS"
+                                    }
+                                ],
+                                "omitted": [
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL"
+                                    },
+                                    {
+                                        "categoryId": "comes_from",
+                                        "conceptId": "NEW_ITEM"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED"
+                                    }
+                                ],
+                                "unrepresentable": []
+                            },
+                            "displayColor": {
+                                "background": "#546e7a",
+                                "text": "#ffffff"
+                            },
+                            "rendered": "DISTRICT COORDINATORS"
+                        }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "eb026cf3af657a25a776b77b32e52c6a652dfe5db0664c147ec54bb20c93701a": {

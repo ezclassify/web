@@ -1,4 +1,5 @@
 import { ComponentBase } from './component-base';
+import type { RefusedDraft } from './component-base-readonly';
 import { ComposerController } from './composer/composer-controller';
 import { ComposerView } from './composer/composer-view';
 import type { SchemeMetaView } from '@ezclassify/types';
@@ -54,7 +55,23 @@ export abstract class ComposerFieldBase extends ComponentBase {
         noteAnchor.insertAdjacentElement('afterend', this.view.note);
         this.controller.subscribe((snapshot) => {
             this.reportUnverified(snapshot.unverified);
-            this.reportRefusedDraft(snapshot.invalid && snapshot.dirty);
+            this.reportRefusedDraft(
+                snapshot.invalid && snapshot.dirty
+                    ? {
+                          rendered:
+                              shape === 'whole'
+                                  ? snapshot.text
+                                  : [this._lastRendered, snapshot.text]
+                                        .filter(Boolean)
+                                        .join(' '),
+                          assertions:
+                              (snapshot.stale
+                                  ? undefined
+                                  : snapshot.reading?.assertions) ??
+                              this.assertions,
+                      }
+                    : null,
+            );
         });
     }
 
@@ -62,13 +79,14 @@ export abstract class ComposerFieldBase extends ComponentBase {
      * Say when the field keeps text it could not commit: the marking the page
      * holds for it is then not the one the field shows.
      */
-    private reportRefusedDraft(refused: boolean): void {
-        if (refused === this.draftRefused) return;
-        this.draftRefused = refused;
-        this.options.onDraftRefused?.(refused);
+    private reportRefusedDraft(draft: RefusedDraft | null): void {
+        const text = draft?.rendered ?? null;
+        if (text === this.refusedText) return;
+        this.refusedText = text;
+        this.options.onDraftRefused?.(draft);
     }
 
-    private draftRefused = false;
+    private refusedText: string | null = null;
 
     /**
      * The open list covers the note under the field: say there, too, that the
@@ -115,7 +133,7 @@ export abstract class ComposerFieldBase extends ComponentBase {
             () => {
                 this.setShareFailed(false);
                 this.reportUnverified(false);
-                this.reportRefusedDraft(false);
+                this.reportRefusedDraft(null);
                 this.destroyClearButton();
                 this.removeRuleErrors();
                 this._destroyed = true;

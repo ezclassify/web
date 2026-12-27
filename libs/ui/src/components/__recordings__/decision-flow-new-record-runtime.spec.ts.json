@@ -23058,6 +23058,189 @@
             "method": "POST",
             "statusCode": 200
         },
+        "5f431ed91b8b0e22a858444ba18a586a07e1d654ad973b278d096836739c7abe": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "delivery",
+                            "conceptId": "MAIL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "decided_by",
+                            "conceptId": "DECIDED_BY_TEXT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse",
+                            "value": "Jules"
+                        },
+                        {
+                            "categoryId": "source_type",
+                            "conceptId": "MANY_SOURCES",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "conceptId": "EXEMPT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse",
+                            "sourceRule": "source_type-implies-decision"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" },
+                            { "categoryId": "delivery", "conceptId": "MAIL" },
+                            {
+                                "categoryId": "decided_by",
+                                "conceptId": "DECIDED_BY_TEXT",
+                                "value": "Jules"
+                            },
+                            {
+                                "categoryId": "source_type",
+                                "conceptId": "MANY_SOURCES"
+                            },
+                            {
+                                "categoryId": "release_type",
+                                "conceptId": "EXEMPT"
+                            }
+                        ],
+                        "omitted": [
+                            { "categoryId": "desk", "conceptId": "CITY" },
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "exempt_code",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "An exemption names its exemption code.",
+                            "ruleId": "exempt-needs-code"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "EXEMPT"
+                                }
+                            ],
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Forbidden concepts present: EXEMPT",
+                            "ruleId": "no-photo"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "desk",
+                            "concepts": ["CITY"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "delivery",
+                            "concepts": ["MAIL"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH//MAIL\nDecided By: Jules\nSource: Many Sources\nRelease: Exempt",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "release_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "ON_DATE",
+                                    "description": "On a Date",
+                                    "group": "Release",
+                                    "kind": "concept",
+                                    "label": "YYYYMMDD",
+                                    "name": "On a Date",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "{value}" }
+                                },
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "NEVER",
+                                    "description": "",
+                                    "group": "Release",
+                                    "kind": "concept",
+                                    "label": "Never",
+                                    "name": "Never",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": { "default": "Never" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "5f4c8758cfae2020b677ae23440d3e92c4237acfe0ea9874b19c4f7185204a01": {
             "body": {
                 "resolution": {
@@ -45630,189 +45813,6 @@
                     "rendered": "HIGH//PHOTO//MAIL",
                     "renders": {},
                     "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "ba05dd7495a43b8e87e11a6a14f6f40225f73eac9d69211dddcf591c6084d4a8": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "report-standard",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "report-standard",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "desk",
-                            "conceptId": "CITY",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "delivery",
-                            "conceptId": "MAIL",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "decided_by",
-                            "conceptId": "DECIDED_BY_TEXT",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse",
-                            "value": "Jules"
-                        },
-                        {
-                            "categoryId": "source_type",
-                            "conceptId": "MANY_SOURCES",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "conceptId": "EXEMPT",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "conceptId": "COPIED",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse",
-                            "sourceRule": "source_type-implies-decision"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" },
-                            { "categoryId": "delivery", "conceptId": "MAIL" },
-                            {
-                                "categoryId": "decided_by",
-                                "conceptId": "DECIDED_BY_TEXT",
-                                "value": "Jules"
-                            },
-                            {
-                                "categoryId": "source_type",
-                                "conceptId": "MANY_SOURCES"
-                            },
-                            {
-                                "categoryId": "release_type",
-                                "conceptId": "EXEMPT"
-                            }
-                        ],
-                        "omitted": [
-                            { "categoryId": "desk", "conceptId": "CITY" },
-                            {
-                                "categoryId": "origin_type",
-                                "conceptId": "COPIED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "exempt_code",
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "An exemption names its exemption code.",
-                            "ruleId": "exempt-needs-code"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "release_type",
-                                    "conceptId": "EXEMPT"
-                                }
-                            ],
-                            "id": "e2",
-                            "kind": "rule",
-                            "message": "Forbidden concepts present: EXEMPT",
-                            "ruleId": "no-photo"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "desk",
-                            "concepts": ["CITY"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        },
-                        {
-                            "categoryId": "delivery",
-                            "concepts": ["MAIL"],
-                            "reason": "Kept every distinct value from the participating inputs."
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "HIGH//MAIL\nDecided By: Jules\nSource: Many Sources\nRelease: Exempt",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "release_type": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "release_type",
-                                    "conceptId": "ON_DATE",
-                                    "description": "On a Date",
-                                    "group": "Release",
-                                    "kind": "concept",
-                                    "label": "YYYYMMDD",
-                                    "name": "On a Date",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "{value}" }
-                                },
-                                {
-                                    "categoryId": "release_type",
-                                    "conceptId": "NEVER",
-                                    "description": "",
-                                    "group": "Release",
-                                    "kind": "concept",
-                                    "label": "Never",
-                                    "name": "Never",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "Never" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": false,
                     "warnings": []
                 }
             },

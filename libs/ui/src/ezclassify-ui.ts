@@ -1,3 +1,4 @@
+import { committedState, subscribeCommitted } from './store/committed';
 import { markedSpelling } from './concept-marking';
 import { conceptById } from './scheme-lookup';
 import { clearedWithCategory } from './attached-phrases';
@@ -217,6 +218,7 @@ import {
     isAggregatePending,
     isMarkingComposing,
     runWhenStoreIdle,
+    HELD_REFUSAL,
 } from './store/base-ezclassify-store';
 import { clearWholeReadGate, setWholeReadGate } from './whole-read-gate';
 import { createEzClassifyFacetBinding } from './facet-binding';
@@ -717,6 +719,9 @@ export class EzClassifyUI {
     private readonly incompleteScans = new Map<string, string | null>();
     /** Markings whose field keeps text it could not commit. */
     private readonly refusedDrafts = new Set<string>();
+
+    /** Each bound MarkedTextArea, with the marking its entry list belongs to. */
+    private readonly entryEditors = new Map<HTMLElement, string>();
     /**
      * Elements whose markup the binding model refused, each with the
      * contributors that hold the levels above it incomplete in the store: one
@@ -1374,17 +1379,20 @@ export class EzClassifyUI {
         const views = this.scopeSeedViews.get(id);
         this.scopeSeedViews.delete(id);
         if (!views || this._destroyed) return;
-        let facts = [...this.store.get(id).assertions];
+        let facts = [...committedState(this.store, id).assertions];
         for (const view of views) {
             const component = this.mounted.get(view);
             if (!component) continue;
-            const own = this.factsOfOwnScopes(view, component.getAssertions());
+            const own = this.statedFacts(
+                view,
+                this.factsOfOwnScopes(view, component.getAssertions()),
+            );
             if (own.length === 0) continue;
             facts = [...this.factsOfOtherScopes(view, facts, own), ...own];
         }
         if (
             signAssertions(facts) !==
-            signAssertions(this.store.get(id).assertions)
+            signAssertions(committedState(this.store, id).assertions)
         )
             await this.store.seedAssertions(id, facts);
     }
@@ -1447,6 +1455,10 @@ export class EzClassifyUI {
             return flow.seed(facets);
         }
 
+        // A mark the engine could not read in full is its text: its facts leave
+        // out what was refused.
+        const unread = this.mounted.get(host)?.unreadMark?.();
+        if (unread !== undefined) return this.store.seedRendered(id, unread);
         const assertions = this.bodyEditorMark(host);
         if (assertions) return this.store.seedAssertions(id, assertions);
 
@@ -1456,7 +1468,9 @@ export class EzClassifyUI {
         if (!facets?.size) {
             if (readNative && this.store.seedRenderedFromHost)
                 return this.store.seedRenderedFromHost(id, readNative);
-            return this.store.seedRendered(id, rendered);
+            return this.store.seedServed
+                ? this.store.seedServed(id, rendered)
+                : this.store.seedRendered(id, rendered);
         }
 
         const selected = [...facets.values()].flat();
@@ -1539,7 +1553,7 @@ export class EzClassifyUI {
         const component = this.mounted.get(host);
         if (!component || typeof component.getAssertions !== 'function')
             return undefined;
-        return component.getAssertions() as EngineAssertion[];
+        return this.statedFacts(host, component.getAssertions());
     }
 
     /**
@@ -1580,7 +1594,8 @@ export class EzClassifyUI {
             if (this.storeUnsubscribers.has(host)) continue;
             if (this.helperInputs.has(host)) continue;
             const writableHost = host as HTMLInputElement | HTMLTextAreaElement;
-            const unsubscribe = this.store.subscribe(
+            const unsubscribe = subscribeCommitted(
+                this.store,
                 id,
                 (state: EzClassifyState) => {
                     // A refused state's text is the engine's marker. Nobody
@@ -2330,7 +2345,7 @@ export class EzClassifyUI {
                 (el) =>
                     this.validMarkingIds.has(el.id) &&
                     (this.refusedDrafts.has(el.id) ||
-                        refusedContributor(this.store.get(el.id))),
+                        refusedContributor(committedState(this.store, el.id))),
             )
             .map((el) => accessibleLabelOf(el) || el.id);
         return names.length > 0
@@ -2463,10 +2478,24 @@ export class EzClassifyUI {
                 ? el.id
                 : el.getAttribute('data-ezclassify-source');
         if (!id || !this.validMarkingIds.has(id)) return undefined;
-        const committed = this.store.get(id);
+        const committed = committedState(this.store, id);
         if (!committed.rendered && committed.assertions.length === 0)
             return undefined;
         return committed.rendered.trim();
+    }
+
+    /**
+     * @internal Whether the store holds `rendered` for the marking on `el` as
+     * text it could not read in full.
+     */
+    committedUnread(el: HTMLElement, rendered: string): boolean {
+        if (!el.id || !this.validMarkingIds.has(el.id)) return false;
+        const state = committedState(this.store, el.id);
+        return (
+            state.rendered.trim() === rendered &&
+            state.recognition !== undefined &&
+            state.recognition.status !== 'complete'
+        );
     }
 
     /**
@@ -2482,7 +2511,7 @@ export class EzClassifyUI {
     ): boolean | undefined {
         if (!el.id || !this.validMarkingIds.has(el.id) || this.holdsDraft(el))
             return;
-        const state = this.store.get(el.id);
+        const state = committedState(this.store, el.id);
         if (
             state.rendered.trim() !== rendered ||
             !state.assertions.length ||
@@ -2499,7 +2528,7 @@ export class EzClassifyUI {
     ): EngineAssertion[] | undefined {
         if (!el.id || !this.validMarkingIds.has(el.id) || this.holdsDraft(el))
             return;
-        const state = this.store.get(el.id);
+        const state = committedState(this.store, el.id);
         if (
             !validApartFromCoverage(state) ||
             state.rendered.trim() !== rendered ||
@@ -2576,7 +2605,7 @@ export class EzClassifyUI {
                     this.validMarkingIds.has(el.id) &&
                     !this.holdsDraft(el)
                 )
-                    return this.store.get(el.id).rendered.trim();
+                    return committedState(this.store, el.id).rendered.trim();
                 // A body editor's native value is prose. Its marks come from
                 // the mounted input or the textarea's individual entries,
                 // even while the editor is mounting or being torn down.
@@ -2645,7 +2674,7 @@ export class EzClassifyUI {
     ): ScanDocumentMarkings {
         const whole =
             withWhole && this.validMarkingIds.has(wholeId)
-                ? this.store.get(wholeId).rendered.trim()
+                ? committedState(this.store, wholeId).rendered.trim()
                 : '';
         const parts = this.partMarkingsOf(
             wholeId,
@@ -2782,6 +2811,7 @@ export class EzClassifyUI {
             // A structural change may have registered the host again while
             // its draft was being written; that registration stays.
             if (this.hostEpochs.get(host) !== epoch) return;
+            this.releaseEntryList(host);
             if (host.id && this.validMarkingIds.has(host.id)) {
                 this.store.setPartOf(host.id, null);
                 this.store.releaseSeed(host.id);
@@ -2902,9 +2932,9 @@ export class EzClassifyUI {
                             setMarkingText(el, text || EMPTY_VALUE);
                         });
                 };
-                const unsub = this.store.subscribe(sourceId, update);
+                const unsub = subscribeCommitted(this.store, sourceId, update);
                 this.storeUnsubscribers.set(el, unsub);
-                update(this.store.get(sourceId));
+                update(committedState(this.store, sourceId));
             }
             return;
         }
@@ -3144,7 +3174,7 @@ export class EzClassifyUI {
             getCurrent: () => {
                 const id = targetId();
                 if (!id) return { rendered: '', valid: false };
-                const state = this.store.get(id);
+                const state = committedState(this.store, id);
                 return {
                     rendered: state.rendered,
                     valid: state.valid && state.assertions.length > 0,
@@ -3171,16 +3201,19 @@ export class EzClassifyUI {
                 ];
                 if (!categories.length) return;
                 return publish(id, () => {
-                    const current = this.store.get(id).assertions;
+                    const current = committedState(this.store, id).assertions;
                     const kept = new Map(
                         current.map((fact) => [assertionFactKey(fact), fact]),
                     );
                     const facts = fixAssertions(fix).map(
                         (fact) => kept.get(assertionFactKey(fact)) ?? fact,
                     );
-                    return this.store.publishAssertions(id, facts, undefined, {
-                        categories,
-                    });
+                    return this.store.publishAssertions(
+                        id,
+                        withoutRefusedMark(facts),
+                        undefined,
+                        { categories },
+                    );
                 });
             },
         };
@@ -3252,7 +3285,7 @@ export class EzClassifyUI {
             engineOf().render(withoutRefusedMark(s.assertions), fmt);
         /** Project committed state without publishing native text. */
         const readCommittedState = async (sb: StoreBinding) => {
-            const committed = this.store.get(sb.markingId);
+            const committed = committedState(this.store, sb.markingId);
             const written =
                 writtenIn(committed) ?? (await writeFacts(committed));
             return {
@@ -3605,7 +3638,8 @@ export class EzClassifyUI {
                 output && output !== renderedIn
                     ? this.store.requestOutput(storeBinding.markingId, output)
                     : undefined;
-            const unsubscribe = this.store.subscribe(
+            const unsubscribe = subscribeCommitted(
+                this.store,
                 storeBinding.markingId,
                 applyState,
                 storeBinding.token,
@@ -4001,7 +4035,7 @@ export class EzClassifyUI {
         shows: (categoryId: string) => boolean,
         ownScopes: boolean,
     ): WholeFindings | undefined {
-        const state = this.store.get(wholeId);
+        const state = committedState(this.store, wholeId);
         if (isBlankMarking(state) || state.errors.length === 0) return;
         if (
             ownScopes &&
@@ -4249,9 +4283,9 @@ export class EzClassifyUI {
             if (source && this.validMarkingIds.has(source)) {
                 this.storeUnsubscribers.set(
                     el,
-                    this.store.subscribe(source, show),
+                    subscribeCommitted(this.store, source, show),
                 );
-                show(this.store.get(source));
+                show(committedState(this.store, source));
             }
         };
         const init = component
@@ -4683,7 +4717,7 @@ export class EzClassifyUI {
                 componentOpts.resolveParts = () =>
                     this.documentPartsOf(facetOfId);
             componentOpts.resolveFacetJudgment = () =>
-                this.store.get(facetOfId);
+                committedState(this.store, facetOfId);
             componentOpts.resolveFacetSiblings = () =>
                 this.store
                     .get(facetOfId)
@@ -4693,7 +4727,7 @@ export class EzClassifyUI {
                 resolveFormatAttr(el) ||
                 this.formatsOf(el)[holdsPart(el) ? 'part' : 'whole'];
             componentOpts.resolveFacetRefusal = () => {
-                const held = this.store.get(facetOfId);
+                const held = committedState(this.store, facetOfId);
                 return renderViewRefused(held) &&
                     this.facetSpeaksFor(el, facetOfId)
                     ? renderViewRefusalMessages(writes, held)
@@ -4797,7 +4831,7 @@ export class EzClassifyUI {
                         : host;
                 if (wholeRendered) {
                     const state = this.validMarkingIds.has(partOfId)
-                        ? this.store.get(partOfId)
+                        ? committedState(this.store, partOfId)
                         : undefined;
                     const facts =
                         state?.valid &&
@@ -4963,10 +4997,29 @@ export class EzClassifyUI {
                 partOfId || null,
                 storeMarkingId,
             );
-            componentOpts.onDraftRefused = (refused) => {
-                if (refused) this.refusedDrafts.add(storeMarkingId);
+            componentOpts.onDraftRefused = (draft) => {
+                if (draft) this.refusedDrafts.add(storeMarkingId);
                 else this.refusedDrafts.delete(storeMarkingId);
-                held(!refused);
+                this.store.showDraft?.(storeMarkingId, draft);
+                held(!draft);
+            };
+            // A marking reopened from a refused one says so until the author
+            // changes it or enters it again.
+            componentOpts.onReentered = () => {
+                const { rendered, errors } = committedState(
+                    this.store,
+                    storeMarkingId,
+                );
+                if (errors.some((error) => error.id === HELD_REFUSAL))
+                    void this.store
+                        .publishRendered(storeMarkingId, rendered)
+                        .catch((error) =>
+                            this.reportFailedPublish(
+                                controller,
+                                storeMarkingId,
+                                error,
+                            ),
+                        );
             };
         }
 
@@ -5196,7 +5249,7 @@ export class EzClassifyUI {
                             isMarkingComposing(this.store, partOfId) &&
                             !runWhenStoreIdle(this.store, resume),
                     );
-                const seen = this.store.get(partOfId);
+                const seen = committedState(this.store, partOfId);
                 // The whole may have settled while the part was mounting.
                 if (
                     seen.valid &&
@@ -5210,7 +5263,7 @@ export class EzClassifyUI {
                 let key = wholeKey(seen);
                 this.wholeUnsubscribers.set(
                     el,
-                    this.store.subscribe(partOfId, (state) => {
+                    subscribeCommitted(this.store, partOfId, (state) => {
                         this.wholeCommits.set(partOfId, {
                             rendered: state.rendered,
                             host: this.wholeHostText(partOfId),
@@ -5259,7 +5312,13 @@ export class EzClassifyUI {
                 const stops = [
                     this.store.subscribeWholeRollup(documentWhole, refresh),
                     ...(withWhole
-                        ? [this.store.subscribe(documentWhole, refresh)]
+                        ? [
+                              subscribeCommitted(
+                                  this.store,
+                                  documentWhole,
+                                  refresh,
+                              ),
+                          ]
                         : []),
                 ];
                 this.documentUnsubscribers.set(el, () =>
@@ -5684,12 +5743,13 @@ export class EzClassifyUI {
                     if (source) {
                         // A marking-id reference: mirror that named marking.
                         if (this.validMarkingIds.has(source)) {
-                            const unsub = this.store.subscribe(
+                            const unsub = subscribeCommitted(
+                                this.store,
                                 source,
                                 applyState,
                             );
                             this.storeUnsubscribers.set(el, unsub);
-                            applyState(this.store.get(source));
+                            applyState(committedState(this.store, source));
                         }
                         // Free-floating hint: no marking host registered. Leave blank.
                     }
@@ -5765,10 +5825,11 @@ export class EzClassifyUI {
             lastSeenFindings: '',
             publishesFacts: false,
             lastSeenOwnFacts: signAssertions([]),
-            publish: (assertions: EngineAssertion[], rendered: string) => {
+            publish: (shown: EngineAssertion[], rendered: string) => {
                 // A torn-down runtime publishes nothing; the Context it read
                 // through may be gone with it.
                 if (this._destroyed) return;
+                const assertions = this.statedFacts(el, shown);
                 const otherScope = !isFacet && this.writesOtherScope(el);
                 if (otherScope)
                     handle.lastSeenOwnFacts = signAssertions(
@@ -5782,7 +5843,7 @@ export class EzClassifyUI {
                     const sig = signAssertionOrigins(filtered);
                     if (sig === handle.lastSeenAssertionSig) return;
                     handle.lastSeenAssertionSig = sig;
-                    const current = this.store.get(markingId);
+                    const current = committedState(this.store, markingId);
                     const rest = clearedWithCategory(
                         current.assertions,
                         cat,
@@ -5815,7 +5876,7 @@ export class EzClassifyUI {
                         this.statesOtherScopes(el, assertions) ||
                         this.statesOtherScopes(
                             el,
-                            this.store.get(markingId).assertions,
+                            committedState(this.store, markingId).assertions,
                         );
                     if (handle.publishesFacts) {
                         // The view states the facts of its own scopes only,
@@ -5823,7 +5884,8 @@ export class EzClassifyUI {
                         const facts = [
                             ...this.factsOfOtherScopes(
                                 el,
-                                this.store.get(markingId).assertions,
+                                committedState(this.store, markingId)
+                                    .assertions,
                                 assertions,
                             ),
                             ...assertions,
@@ -5864,7 +5926,10 @@ export class EzClassifyUI {
                     const view: ComponentInstance | undefined =
                         this.mounted.get(el) ??
                         this.autocompleters.get(el as HTMLInputElement);
-                    const held = this.store.get(markingId).recognition;
+                    const held = committedState(
+                        this.store,
+                        markingId,
+                    ).recognition;
                     if (
                         assertions.length > 0 &&
                         view?.readsWhole?.() &&
@@ -5893,6 +5958,23 @@ export class EzClassifyUI {
             },
         };
         return handle;
+    }
+
+    /**
+     * The facts a view publishes. The store judges them again, so the verdict
+     * its own read put on them stays behind. Facts of a text the view could not
+     * read in full keep it: they leave out what was refused.
+     */
+    private statedFacts(
+        el: HTMLElement,
+        assertions: EngineAssertion[],
+    ): EngineAssertion[] {
+        const view: ComponentInstance | undefined =
+            this.mounted.get(el) ??
+            this.autocompleters.get(el as HTMLInputElement);
+        return view?.readsWhole?.() === false
+            ? assertions
+            : withoutRefusedMark(assertions);
     }
 
     /**
@@ -6052,7 +6134,7 @@ export class EzClassifyUI {
         if (state.stop) return;
         // A runtime or store that is gone has nothing left to follow.
         if (this._destroyed || destroyedStores.has(this.store)) return;
-        state.stop = this.store.subscribe(state.watch, () =>
+        state.stop = subscribeCommitted(this.store, state.watch, () =>
             queueMicrotask(() => this.recheckShare(owner)),
         );
     }
@@ -6149,7 +6231,7 @@ export class EzClassifyUI {
                     ? facts.filter((a) => a.categoryId === binding.category)
                     : this.factsOfOwnScopes(host, facts);
             return sameFacts(
-                pick(this.store.get(binding.markingId).assertions),
+                pick(committedState(this.store, binding.markingId).assertions),
                 pick(view.getAssertions()),
             );
         };
@@ -6180,7 +6262,7 @@ export class EzClassifyUI {
         markingId: string,
         apply: (state: EzClassifyState) => void,
     ): void {
-        const committed = this.store.get(markingId);
+        const committed = committedState(this.store, markingId);
         if (committed === EMPTY_EZCLASSIFY_STATE) return;
         apply(committed);
     }
@@ -6333,7 +6415,8 @@ export class EzClassifyUI {
             }
         };
 
-        const unsubState = this.store.subscribe(
+        const unsubState = subscribeCommitted(
+            this.store,
             binding.markingId,
             (state) => {
                 applyState(state);
@@ -6352,7 +6435,7 @@ export class EzClassifyUI {
             ? component.refreshFacetRefusal?.bind(component)
             : undefined;
         const unsubRefusal = refreshRefusal
-            ? this.store.subscribe(binding.markingId, refreshRefusal)
+            ? subscribeCommitted(this.store, binding.markingId, refreshRefusal)
             : undefined;
         refreshRefusal?.();
 
@@ -6368,7 +6451,7 @@ export class EzClassifyUI {
             !boundGuide &&
             !holdsPart(host) &&
             host.hasAttribute('data-ezclassify-bound-to')
-                ? this.store.subscribe(binding.markingId, (state) => {
+                ? subscribeCommitted(this.store, binding.markingId, (state) => {
                       if (state.rendered !== component.getRendered()) return;
                       const findings = signFindings(state);
                       if (findings === ownFindings) return;
@@ -6427,7 +6510,7 @@ export class EzClassifyUI {
         let entry = this.markingUndos.get(markingId);
         if (!entry) {
             const undo = new MarkingUndo();
-            const stop = this.store.subscribe(markingId, (state) =>
+            const stop = subscribeCommitted(this.store, markingId, (state) =>
                 undo.observe(valueSignature(state.rendered, state.assertions)),
             );
             entry = { undo, users: 0, stop };
@@ -6525,7 +6608,7 @@ export class EzClassifyUI {
                               valid: part.valid,
                               errors: part.validationErrors ?? [],
                           }
-                        : this.store.get(entryId);
+                        : committedState(this.store, entryId);
                 };
                 const states = ids.map((entryId) => ({
                     entryId,
@@ -6611,7 +6694,7 @@ export class EzClassifyUI {
                 if (!entrySubscriptions.has(id)) {
                     entrySubscriptions.set(
                         id,
-                        this.store.subscribe(id, () => {
+                        subscribeCommitted(this.store, id, () => {
                             awaitingCommit.delete(id);
                             scheduleReflect();
                         }),
@@ -6697,7 +6780,7 @@ export class EzClassifyUI {
                     source === undefined &&
                     !sameFacts(
                         previous,
-                        this.store.get(segment.entryId).assertions,
+                        committedState(this.store, segment.entryId).assertions,
                     )
                 )
                     continue;
@@ -6724,7 +6807,8 @@ export class EzClassifyUI {
                 );
                 if (categories.length || !told || source !== prior) {
                     const entryId = segment.entryId;
-                    const sent = segment.assertions;
+                    // Read in full, so the store judges these facts again.
+                    const sent = withoutRefusedMark(segment.assertions);
                     awaitingCommit.add(entryId);
                     this.trackShare(
                         binding.token,
@@ -6759,7 +6843,8 @@ export class EzClassifyUI {
                                 return (
                                     !part ||
                                     sameFacts(
-                                        this.store.get(entryId).assertions,
+                                        committedState(this.store, entryId)
+                                            .assertions,
                                         part.assertions,
                                     )
                                 );
@@ -6812,6 +6897,7 @@ export class EzClassifyUI {
             binding.token,
         );
         if (collections) {
+            this.entryEditors.set(textarea, binding.markingId);
             const current = collections.get(binding.markingId);
             if (current === undefined) {
                 // This textarea is the collection's source. Its entries are
@@ -6855,7 +6941,8 @@ export class EzClassifyUI {
         }
         const unsubscribeParent =
             collections && publishParent
-                ? this.store.subscribe(
+                ? subscribeCommitted(
+                      this.store,
                       binding.markingId,
                       (state) => {
                           // A rollup verdict is never an edit to an individual part.
@@ -6880,7 +6967,9 @@ export class EzClassifyUI {
                           void this.store
                               .publishAssertions(
                                   ids[0]!,
-                                  state.assertions,
+                                  validApartFromCoverage(state)
+                                      ? withoutRefusedMark(state.assertions)
+                                      : state.assertions,
                                   binding.token,
                               )
                               .catch((error: unknown) =>
@@ -6917,21 +7006,34 @@ export class EzClassifyUI {
      */
     private publishStructurally(binding: StoreBinding): void {
         let lastPublishedSig: string | undefined;
-        binding.publish = (
-            assertions: EngineAssertion[],
-            _rendered: string,
-        ) => {
+        const host = binding.token.token as HTMLElement;
+        binding.publish = (shown: EngineAssertion[], rendered: string) => {
+            const assertions = this.statedFacts(host, shown);
+            // Facts do not replace a text the store could not read; the mark
+            // that corrects it does.
+            const held = committedState(this.store, binding.markingId);
+            const corrects =
+                rendered !== '' &&
+                this.mounted.get(host)?.unreadMark !== undefined &&
+                held.recognition !== undefined &&
+                held.recognition.status !== 'complete';
             const sig = signAssertions(assertions);
             if (sig === lastPublishedSig) return;
             lastPublishedSig = sig;
             this.trackShare(
                 binding.token,
                 'value',
-                this.store.publishAssertions(
-                    binding.markingId,
-                    assertions,
-                    binding.token,
-                ),
+                corrects
+                    ? this.store.publishRendered(
+                          binding.markingId,
+                          rendered,
+                          binding.token,
+                      )
+                    : this.store.publishAssertions(
+                          binding.markingId,
+                          assertions,
+                          binding.token,
+                      ),
                 (error) => {
                     // The store kept its previous value: send this again next
                     // time rather than take it for one the store holds.
@@ -6958,14 +7060,21 @@ export class EzClassifyUI {
                 publishText(assertions, rendered);
                 return;
             }
-            const held = this.store.get(binding.markingId).assertions;
+            const facts = this.statedFacts(
+                binding.token.token as HTMLElement,
+                assertions,
+            );
+            const held = committedState(
+                this.store,
+                binding.markingId,
+            ).assertions;
             if (signAssertions(held) === signAssertions(assertions)) return;
             this.trackShare(
                 binding.token,
                 'value',
                 this.store.publishAssertions(
                     binding.markingId,
-                    assertions,
+                    facts,
                     binding.token,
                 ),
                 (error) =>
@@ -7032,7 +7141,8 @@ export class EzClassifyUI {
             component.setAssertions(own);
         };
 
-        const unsubscribe = this.store.subscribe(
+        const unsubscribe = subscribeCommitted(
+            this.store,
             binding.markingId,
             applyState,
             binding.token,
@@ -7109,6 +7219,20 @@ export class EzClassifyUI {
     }
 
     /**
+     * Forget the entry list of a MarkedTextArea that left the page. Its entries
+     * are released with it, and an editor mounted in its place under the same
+     * id would otherwise take their empty values for its own parts and erase
+     * them. Another editor still bound to the marking keeps the list.
+     */
+    private releaseEntryList(editor: HTMLElement): void {
+        const markingId = this.entryEditors.get(editor);
+        if (markingId === undefined) return;
+        this.entryEditors.delete(editor);
+        if (![...this.entryEditors.values()].includes(markingId))
+            this.store.releaseEntryIds?.(markingId);
+    }
+
+    /**
      * Release every marking this runtime manages whose host has left the page.
      * The store can outlive the runtime, as an application provider's does.
      *
@@ -7134,6 +7258,13 @@ export class EzClassifyUI {
             queueMicrotask(() => {
                 if (!host.isConnected) store.releaseSeed(id);
             });
+        }
+        for (const editor of [...this.entryEditors.keys()]) {
+            if (!editor.isConnected) this.releaseEntryList(editor);
+            else
+                queueMicrotask(() => {
+                    if (!editor.isConnected) this.releaseEntryList(editor);
+                });
         }
         this.markingHosts.clear();
         this.seededMarkings.clear();

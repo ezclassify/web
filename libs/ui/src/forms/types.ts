@@ -233,6 +233,11 @@ export interface FormsComponentState {
         el: HTMLElement,
         rendered: string,
     ): boolean | undefined;
+    /**
+     * Whether the store holds `rendered` for the marking on `el` as text it
+     * could not read in full.
+     */
+    committedUnread?(el: HTMLElement, rendered: string): boolean;
     /** Canonical whole facts when the displayed surface is incomplete. */
     committedWholeFacts?(
         el: HTMLElement,

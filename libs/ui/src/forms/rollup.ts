@@ -931,7 +931,12 @@ async function runPartitionCoverage(
                 return;
             }
             const nonEmptyChildren = bucket.childRendereds.filter((c) => !!c);
-            if (nonEmptyChildren.length === 0) {
+            // The engine compares only parts it can read, so a whole holding
+            // one it cannot has no answer to ask for.
+            const unread = bucket.childEls.some((el, i) =>
+                ctx.committedUnread?.(el, bucket.childRendereds[i]),
+            );
+            if (nonEmptyChildren.length === 0 || unread) {
                 reportByParent.set(bucket.parentEl, null);
                 return;
             }

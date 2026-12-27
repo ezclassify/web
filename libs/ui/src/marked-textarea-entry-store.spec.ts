@@ -31,10 +31,11 @@ async function mount(
             context: ReturnType<typeof asContext>,
         ) => VanillaEzClassifyStore;
         favorites?: FavoritesConfig;
+        boundTo?: string;
     },
 ) {
-    document.body.innerHTML =
-        '<div id="root"><input id="document" type="hidden" data-ezclassify-marking><textarea id="body" data-ezclassify-controller="marked-textarea" data-ezclassify-bound-to="document"></textarea></div>';
+    const relation = custom?.boundTo === 'body' ? 'part-of' : 'bound-to';
+    document.body.innerHTML = `<div id="root"><input id="document" type="hidden" data-ezclassify-marking><textarea id="body" data-ezclassify-controller="marked-textarea" data-ezclassify-${relation}="document"></textarea></div>`;
     const textarea = document.querySelector('textarea')!;
     textarea.value = text;
     const engine = await loadMultiScopeRegression();
@@ -60,6 +61,34 @@ const student: Assertion = {
 };
 
 describe('MarkedTextArea two-way entry bindings', () => {
+    it.each(['body', 'document'])(
+        'keeps the marks of a body that takes the place of another under the same id (bound to %s)',
+        async (boundTo) => {
+            const { textarea, store } = await mount(
+                '(SA) First body.\n(DC) Second body.',
+                undefined,
+                { boundTo },
+            );
+            const next = textarea.cloneNode() as HTMLTextAreaElement;
+            next.removeAttribute('style');
+            next.removeAttribute('class');
+            next.hidden = false;
+            next.value = '(DC) Another.\n(SA) Body.\n(DC) Longer.';
+            const root = document.getElementById('root')!;
+            textarea.remove();
+            root.append(next);
+            await flush();
+            await flush();
+
+            expect(next.value).toBe('(DC) Another.\n(SA) Body.\n(DC) Longer.');
+            const ids = store.getEntryIds!(boundTo)!;
+            expect(ids).toHaveLength(3);
+            expect(ids.every((id) => store.get(id).assertions.length > 0)).toBe(
+                true,
+            );
+        },
+    );
+
     const openDraft = async (
         textarea: HTMLTextAreaElement,
         selection = false,

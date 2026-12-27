@@ -1,3 +1,4 @@
+import { committedState, subscribeCommitted } from './store/committed';
 import type { Assertion, ContextSchemeEngineAdapter } from '@ezclassify/types';
 import {
     assertionFactKey,
@@ -167,9 +168,13 @@ export class DecisionFlowForm {
         const form = this.whole.form;
         form?.addEventListener('reset', reset);
         form?.addEventListener('submit', submit, true);
-        const unsubscribe = this.store.subscribe(this.markingId, (state) => {
-            if (!this.reading && !this.unread) void this.reflect(state);
-        });
+        const unsubscribe = subscribeCommitted(
+            this.store,
+            this.markingId,
+            (state) => {
+                if (!this.reading && !this.unread) void this.reflect(state);
+            },
+        );
         this.showNative = showNative;
         this.onCommit = onCommit;
         this.cleanup = () => {
@@ -373,9 +378,12 @@ export class DecisionFlowForm {
                     .assertions.filter(({ categoryId }) => !covers(categoryId))
                     .concat(facts);
             }
-            const restored = parts?.length
-                ? await this.restoreInferences(seed, parts)
-                : seed;
+            // Every text was read in full, so the store judges the facts again.
+            const restored = withoutRefusedMark(
+                parts?.length
+                    ? await this.restoreInferences(seed, parts)
+                    : seed,
+            );
             if (!current()) return;
             if (initialFacets)
                 await this.store.seedAssertions(this.markingId, restored);
@@ -390,7 +398,7 @@ export class DecisionFlowForm {
             this.dirty.clear();
             this.unread = false;
             this.reading = false;
-            await this.reflect(this.store.get(this.markingId));
+            await this.reflect(committedState(this.store, this.markingId));
         } catch {
             if (!current()) return;
             this.reading = false;

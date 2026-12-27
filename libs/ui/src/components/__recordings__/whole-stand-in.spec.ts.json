@@ -1575,6 +1575,220 @@
             "method": "POST",
             "statusCode": 200
         },
+        "115f62bda8c16147516f65360003f9b883298d7608bbdfe6ff12f56115549b0f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "concepts": ["ALPHA", "BRAVO"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//SHARE WITH ALPHA, BRAVO",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "11d09bdbdc16e62f81934db6b2a4c9635ed0bdf0c350888f66bba6f31aeeca8e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "CHARLIE",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "CHARLIE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "concepts": ["ALPHA", "CHARLIE"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//SHARE WITH ALPHA, CHARLIE",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "1254a04d24f838455ef1dac866b803bbbdd90044163b3ac6b80d90435ba8a257": {
             "body": {
                 "resolution": {
@@ -2438,6 +2652,119 @@
                     "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
                     "renders": {},
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1fddd05b1ef0ea28568207f8e590c432edb674aa3f6c5831b120c13b1b0e88fe": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" },
+                            { "categoryId": "partners", "conceptId": "ALPHA" },
+                            { "categoryId": "partners", "conceptId": "BRAVO" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"portion\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"XYZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion",
+                        "scope": "classification",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 13, "start": 10 },
+                                "text": "XYZ"
+                            }
+                        ]
+                    },
+                    "rendered": "LOW//SHARE WITH ALPHA, BRAVO//XYZ",
+                    "renders": {},
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -6921,6 +7248,95 @@
             "method": "POST",
             "statusCode": 200
         },
+        "4d4fd2434c02237e82e5f5afdbcb2cdfd9bf8ccb6c1e2a6c3a069e27b7c2d8d1": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" },
+                            { "categoryId": "handling", "conceptId": "SHARE" },
+                            { "categoryId": "partners", "conceptId": "ALPHA" },
+                            { "categoryId": "partners", "conceptId": "BRAVO" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "id": "e1",
+                            "kind": "invalid-part",
+                            "message": "Part 1 does not read as a valid part marking.",
+                            "partIndex": 0
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "banner",
+                        "scope": "classification",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "4db305e1b42389c0b331c44cc778932c9156f250626424d76c091c4b18f8fe01": {
             "body": {
                 "resolution": {
@@ -7172,6 +7588,131 @@
                     "notices": [],
                     "rendered": "JOINT LOW NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "52a72ead01230ab4adb7885c86f0e77eed5dd375e0c0c4a571e7a2d6e23d9472": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "CHARLIE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e3",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e4",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "concepts": ["ALPHA"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE WITH ALPHA",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -9150,6 +9691,234 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6669a41c4508eabce6f910b8377f067a273b1c69678c336d3914af71d7a0857a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "CHARLIE",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "partners", "conceptId": "ALPHA" },
+                            { "categoryId": "partners", "conceptId": "CHARLIE" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "CHARLIE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"portion\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"XYZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion",
+                        "scope": "classification",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 13, "start": 10 },
+                                "text": "XYZ"
+                            }
+                        ]
+                    },
+                    "rendered": "L//SHARE//XYZ",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "66ab3f12c5e6c0290af68d341f4910e86eaaa0b9fcc8d25ce259a06fa970c6e2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "partners", "conceptId": "ALPHA" },
+                            { "categoryId": "partners", "conceptId": "BRAVO" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"portion\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"XYZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion",
+                        "scope": "classification",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 13, "start": 10 },
+                                "text": "XYZ"
+                            }
+                        ]
+                    },
+                    "rendered": "L//SHARE//XYZ",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "670aa7f1db51e5751c416bb08fe8bb68a5a15dfe9d1c05a14c6b6e98b547d1aa": {
             "body": {
                 "resolution": {
@@ -9408,6 +10177,111 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6c9cbb431f90de0c0f9b4ca1da9d80f790dcc5267f87755fab565d771005ea06": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "partners",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Name the partners in this part or in its whole.",
+                            "ruleId": "share-names-partners"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "categoryId": "handling",
+                            "id": "e2",
+                            "kind": "stand-in-requires-whole",
+                            "message": "SHARE stands for the whole's Partners, so this part needs a valid whole to take them from."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                }
+                            ],
+                            "id": "e3",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"portion\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e4",
+                            "kind": "unmatched-token",
+                            "message": "\"XYZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion",
+                        "scope": "classification",
+                        "status": "partial",
+                        "unmatched": [
+                            { "span": { "end": 12, "start": 9 }, "text": "XYZ" }
+                        ]
+                    },
+                    "rendered": "L//SHARE//XYZ",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "6d7b0f5c7b35451b5e9fb9833d390c775d1423d1c8f2125983bcd0fa03beeb29": {
             "body": {
                 "resolution": {
@@ -9645,6 +10519,95 @@
                     "missing": [],
                     "missingLabels": [],
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "6e96d4abf023a81d63214870ea6ba2070988775759091bba35807711f167de93": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "CHARLIE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" },
+                            { "categoryId": "handling", "conceptId": "SHARE" },
+                            { "categoryId": "partners", "conceptId": "ALPHA" },
+                            { "categoryId": "partners", "conceptId": "CHARLIE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "id": "e1",
+                            "kind": "invalid-part",
+                            "message": "Part 1 does not read as a valid part marking.",
+                            "partIndex": 0
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "banner",
+                        "scope": "classification",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "HIGH//SHARE WITH ALPHA, CHARLIE",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
                 }
             },
             "headers": {
@@ -11845,6 +12808,138 @@
                     "rendered": "LOW//SHARE WITH ALPHA, BRAVO",
                     "renders": {},
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8cd58230140729abcd8fa7542dbbc50ae15cb88815c5982612ba7bf663fd9ae2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "CHARLIE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "CHARLIE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "CHARLIE"
+                                }
+                            ],
+                            "id": "e3",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e4",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "concepts": ["ALPHA", "CHARLIE"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE WITH ALPHA, CHARLIE",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -14636,6 +15731,249 @@
                     "rendered": "JOINT HIGH NORTH SOUTH//SHARE WITH ALPHA, BRAVO",
                     "renders": {},
                     "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a379f82d558afe215f778a865acfd71aed1e406d1fb537eefce8a5f57cd24abe": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "partners", "conceptId": "ALPHA" },
+                            { "categoryId": "partners", "conceptId": "BRAVO" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"portion\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"XYZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion",
+                        "scope": "classification",
+                        "status": "partial",
+                        "unmatched": [
+                            { "span": { "end": 12, "start": 9 }, "text": "XYZ" }
+                        ]
+                    },
+                    "rendered": "L//SHARE//XYZ",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a384a3732e8c1d0c2459d8199f23faf34e1c95503e188bbd76189e36bdfcfae3": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "HIGH" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e3",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e4",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "owners",
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "handling",
+                            "concepts": ["SHARE"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "partners",
+                            "concepts": ["ALPHA", "BRAVO"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE WITH ALPHA, BRAVO",
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -17438,6 +18776,120 @@
             "method": "POST",
             "statusCode": 200
         },
+        "c8db9b76ca633cbe40c464a132c35b4d5df87b2b925e70896a40e29a7bd62b56": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "BRAVO",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "partners", "conceptId": "ALPHA" },
+                            { "categoryId": "partners", "conceptId": "BRAVO" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "BRAVO"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"portion\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"XYZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion",
+                        "scope": "classification",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 13, "start": 10 },
+                                "text": "XYZ"
+                            }
+                        ]
+                    },
+                    "rendered": "L//SHARE//XYZ",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "ca52ea4d47719d89fa761d5a9f6da7fe40a3dd391bb9c86a3ad1286d44b9c648": {
             "body": {
                 "resolution": {
@@ -19620,6 +21072,119 @@
                         "unmatched": []
                     },
                     "rendered": "JOINT HIGH NORTH SOUTH",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "30872a040cb41fd2e00c4dc2e37299b543ea318d31025e9d530f1869347d5600",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "eb62e583093a3f88473a16521ad16fec68c69f9ff3d1e44894f181f7ca77ed58": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "whole-stand-in",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "whole-stand-in",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SHARE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "ALPHA",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "partners",
+                            "conceptId": "CHARLIE",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "handling", "conceptId": "SHARE" },
+                            { "categoryId": "partners", "conceptId": "ALPHA" },
+                            { "categoryId": "partners", "conceptId": "CHARLIE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SHARE"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "ALPHA"
+                                },
+                                {
+                                    "categoryId": "partners",
+                                    "conceptId": "CHARLIE"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "recognition-incomplete",
+                            "message": "Only part of the input reads as a marking in the \"portion\" format; the rest is not recognized."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "unmatched-token",
+                            "message": "\"XYZ\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "portion",
+                        "scope": "classification",
+                        "status": "partial",
+                        "unmatched": [
+                            {
+                                "span": { "end": 13, "start": 10 },
+                                "text": "XYZ"
+                            }
+                        ]
+                    },
+                    "rendered": "LOW//SHARE WITH ALPHA, CHARLIE//XYZ",
                     "renders": {},
                     "valid": false,
                     "warnings": []

@@ -44,6 +44,18 @@ const GUIDED_FLOW_PAGE = path.resolve(
     '../../libs/ui/test-fixtures/guided-flow-page.ts',
 );
 
+/** A form saved and opened again, served the same way. */
+const REOPENED_FORM_PAGE = path.resolve(
+    import.meta.dirname,
+    '../../libs/ui/test-fixtures/reopened-form-page.ts',
+);
+
+/** A page of the example's server that holds nothing of the example. */
+const EMPTY_PAGE = path.resolve(
+    import.meta.dirname,
+    '../../libs/ui/test-fixtures/empty-page.html',
+);
+
 /** What the page sent and saw, for the assertions at the end. */
 interface Observed {
     /** Wire requests still waiting for an answer. */
@@ -644,6 +656,78 @@ test('shows a document with a refused part as not valid until the part is correc
     expect(observed.failures).toEqual([]);
     expect(observed.errors).toEqual([]);
 });
+
+for (const text of [true, false]) {
+    test(`opens a refused part as not valid from its saved ${text ? 'text and facts' : 'facts alone'}`, async ({
+        page,
+    }, info) => {
+        test.skip(
+            info.project.name !== 'vanilla-example',
+            'Shared store behavior',
+        );
+        const observed = observe(page);
+        const settledForm = () => settle(observed);
+        await page.goto(`/@fs${EMPTY_PAGE}`);
+        const form = (call: 'openForm' | 'save' | 'load' | 'verdicts') =>
+            page.evaluateHandle(
+                async ([url, name]) => (await import(url))[name],
+                [`/@fs${REOPENED_FORM_PAGE}`, call],
+            );
+        const server = `http://127.0.0.1:4011`;
+        const open = async () => {
+            observed.step = 'open';
+            await (
+                await form('openForm')
+            ).evaluate((run, url) => run(url), server);
+            await settledForm();
+        };
+        const verdicts = async () =>
+            (await form('verdicts')).evaluate((run) => run());
+        const refusesItsWhole = async () => {
+            expect(await verdicts()).toEqual({
+                annex: false,
+                whole: false,
+                refused: true,
+            });
+            await expect(
+                page.locator('[data-ezclassify-controller="banner"]'),
+            ).toContainText(
+                'Not valid until these markings are corrected: Annex marking.',
+            );
+        };
+        const annex = page.locator('textarea[role=combobox]').nth(1);
+        const enter = async (value: string) => {
+            observed.step = `enter ${value}`;
+            await annex.fill(value);
+            await annex.blur();
+            await settledForm();
+        };
+
+        await open();
+        await enter('CONFIDENTIAL//REDACTT');
+        await refusesItsWhole();
+        const saved = await (await form('save')).evaluate((run) => run());
+
+        await open();
+        observed.step = 'load';
+        await (
+            await form('load')
+        ).evaluate((run, args) => run(...args), [saved, text] as const);
+        await settledForm();
+        await refusesItsWhole();
+        await expect(annex).toHaveValue(text ? 'C//REDACTT' : 'C');
+
+        await annex.fill('');
+        await enter('CONFIDENTIAL');
+        expect(await verdicts()).toEqual({
+            annex: true,
+            whole: true,
+            refused: false,
+        });
+        expect(observed.failures).toEqual([]);
+        expect(observed.errors).toEqual([]);
+    });
+}
 
 test.describe('README document form with touch input', () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });

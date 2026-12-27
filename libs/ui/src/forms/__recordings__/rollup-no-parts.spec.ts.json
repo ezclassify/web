@@ -18,18 +18,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "0af6d89df4e82b8b6b6e267207a547eb20d339adcbbc53fe7ae5f447aedb7d8c": {
-            "body": {
-                "code": "INVALID_INPUT",
-                "message": "The marking request is invalid."
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 400
-        },
         "0c0e3ed0dd803b4dcfe7ee8b288285001ad6ced446f165855d6cd9203e23527f": {
             "body": {
                 "code": "INVALID_INPUT",
@@ -1634,18 +1622,6 @@
             },
             "method": "POST",
             "statusCode": 200
-        },
-        "b12727889a52798457c69d7618dd6d24a3155d30842a830827d03c96753cc9bb": {
-            "body": {
-                "code": "INVALID_INPUT",
-                "message": "The marking request is invalid."
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 400
         },
         "b537f2e3a1c510ff8aa9e8a3e5852815f3e8963735b4a8b6da0fb94853aeb694": {
             "body": {

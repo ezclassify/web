@@ -135,48 +135,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "1699a2da223b8c3910857f141cf82e97ac3ea22b09aaaedac0f9eecae88fe29c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "report-standard",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "report-standard",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "170d201e77e71a6d0bcbd52030b42bdbcc96859568e6668a3a8ba0c9c071b3b9": {
+        "14b26636d64c7b52778a1e28ad773eec462b50a6bba0c31349b6a3063b2aff6c": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -262,32 +221,7 @@
                     "notices": [],
                     "proposedFixes": [],
                     "rendered": "HIGH",
-                    "renders": {
-                        "label/line": {
-                            "assessment": {
-                                "collapsed": [],
-                                "conflicts": [],
-                                "emitted": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "HIGH"
-                                    }
-                                ],
-                                "omitted": [
-                                    {
-                                        "categoryId": "desk",
-                                        "conceptId": "CITY"
-                                    },
-                                    {
-                                        "categoryId": "origin_type",
-                                        "conceptId": "COPIED"
-                                    }
-                                ],
-                                "unrepresentable": []
-                            },
-                            "rendered": "HIGH"
-                        }
-                    },
+                    "renders": {},
                     "suggestionsFor": {
                         "origin_type": {
                             "suggestions": [
@@ -349,6 +283,47 @@
                         }
                     },
                     "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "1699a2da223b8c3910857f141cf82e97ac3ea22b09aaaedac0f9eecae88fe29c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
                     "warnings": []
                 }
             },
@@ -545,6 +520,610 @@
                     "proposedFixes": [],
                     "rendered": "HIGH",
                     "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "299fcbdadf88c65912fb14435cdcfbf011eb216d89ac939011c59c52267b4bdf": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "desk", "conceptId": "CITY" },
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "decided_by",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Decided By is required.",
+                            "ruleId": "decided_by-required"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "id": "e2",
+                            "kind": "required-category",
+                            "message": "Release is required.",
+                            "ruleId": "release_type-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "origin_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "ORIGINAL",
+                                    "description": "Original Decision",
+                                    "group": "Decision Type",
+                                    "kind": "concept",
+                                    "label": "Original",
+                                    "name": "Original Decision",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "Original" }
+                                },
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "COPIED",
+                                    "description": "Copied Decision",
+                                    "group": "Decision Type",
+                                    "kind": "concept",
+                                    "label": "Copied",
+                                    "name": "Copied Decision",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": { "default": "Copied" }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "release_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "ON_DATE",
+                                    "description": "On a Date",
+                                    "group": "Release",
+                                    "kind": "concept",
+                                    "label": "YYYYMMDD",
+                                    "name": "On a Date",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "{value}" }
+                                },
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "NEVER",
+                                    "description": "",
+                                    "group": "Release",
+                                    "kind": "concept",
+                                    "label": "Never",
+                                    "name": "Never",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": { "default": "Never" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2b3b31771b29ac279e30f3cb181a71c409dd41b28d2605d306d70defd27e7abc": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "desk", "conceptId": "CITY" },
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "decided_by",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Decided By is required.",
+                            "ruleId": "decided_by-required"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "id": "e2",
+                            "kind": "required-category",
+                            "message": "Release is required.",
+                            "ruleId": "release_type-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {
+                        "label/line": {
+                            "assessment": {
+                                "collapsed": [],
+                                "conflicts": [],
+                                "emitted": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "HIGH"
+                                    }
+                                ],
+                                "omitted": [
+                                    {
+                                        "categoryId": "desk",
+                                        "conceptId": "CITY"
+                                    },
+                                    {
+                                        "categoryId": "origin_type",
+                                        "conceptId": "COPIED"
+                                    }
+                                ],
+                                "unrepresentable": []
+                            },
+                            "rendered": "HIGH"
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2f9b72e224d94c189dc30a684fdd4b095e227991fa63710383bcdf848a5bc90e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "desk", "conceptId": "CITY" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "origin_type",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Decision Type is required.",
+                            "ruleId": "origin_type-required"
+                        },
+                        {
+                            "categoryId": "decided_by",
+                            "id": "e2",
+                            "kind": "required-category",
+                            "message": "Decided By is required.",
+                            "ruleId": "decided_by-required"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "id": "e3",
+                            "kind": "required-category",
+                            "message": "Release is required.",
+                            "ruleId": "release_type-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "origin_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "ORIGINAL",
+                                    "description": "Original Decision",
+                                    "group": "Decision Type",
+                                    "kind": "concept",
+                                    "label": "Original",
+                                    "name": "Original Decision",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "Original" }
+                                },
+                                {
+                                    "categoryId": "origin_type",
+                                    "conceptId": "COPIED",
+                                    "description": "Copied Decision",
+                                    "group": "Decision Type",
+                                    "kind": "concept",
+                                    "label": "Copied",
+                                    "name": "Copied Decision",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": { "default": "Copied" }
+                                }
+                            ],
+                            "warnings": []
+                        },
+                        "release_type": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "ON_DATE",
+                                    "description": "On a Date",
+                                    "group": "Release",
+                                    "kind": "concept",
+                                    "label": "YYYYMMDD",
+                                    "name": "On a Date",
+                                    "order": 1,
+                                    "selected": false,
+                                    "views": { "default": "{value}" }
+                                },
+                                {
+                                    "categoryId": "release_type",
+                                    "conceptId": "NEVER",
+                                    "description": "",
+                                    "group": "Release",
+                                    "kind": "concept",
+                                    "label": "Never",
+                                    "name": "Never",
+                                    "order": 2,
+                                    "selected": false,
+                                    "views": { "default": "Never" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "30346fe1c1ce74dbaae2a1d6829350036dca1f8c2d4b7489496b56993890acd4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "desk", "conceptId": "CITY" }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "origin_type",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Decision Type is required.",
+                            "ruleId": "origin_type-required"
+                        },
+                        {
+                            "categoryId": "decided_by",
+                            "id": "e2",
+                            "kind": "required-category",
+                            "message": "Decided By is required.",
+                            "ruleId": "decided_by-required"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "id": "e3",
+                            "kind": "required-category",
+                            "message": "Release is required.",
+                            "ruleId": "release_type-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "330700259e8a09d4dd3d5b1e58bb6ab85ae0afcdf9f65134495fd484ee4fe457": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "desk",
+                            "conceptId": "CITY",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "origin_type",
+                            "conceptId": "COPIED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "HIGH" }
+                        ],
+                        "omitted": [
+                            { "categoryId": "desk", "conceptId": "CITY" },
+                            {
+                                "categoryId": "origin_type",
+                                "conceptId": "COPIED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "decided_by",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Decided By is required.",
+                            "ruleId": "decided_by-required"
+                        },
+                        {
+                            "categoryId": "release_type",
+                            "id": "e2",
+                            "kind": "required-category",
+                            "message": "Release is required.",
+                            "ruleId": "release_type-required"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "desk",
+                            "concepts": ["CITY"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "HIGH",
+                    "renders": {
+                        "label/line": {
+                            "assessment": {
+                                "collapsed": [],
+                                "conflicts": [],
+                                "emitted": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "HIGH"
+                                    }
+                                ],
+                                "omitted": [
+                                    {
+                                        "categoryId": "desk",
+                                        "conceptId": "CITY"
+                                    },
+                                    {
+                                        "categoryId": "origin_type",
+                                        "conceptId": "COPIED"
+                                    }
+                                ],
+                                "unrepresentable": []
+                            },
+                            "rendered": "HIGH"
+                        }
+                    },
                     "valid": false,
                     "warnings": []
                 }
@@ -2015,222 +2594,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "86dcbbfdbec83dd21989d07b60da2c969e564b6950fada29283f26adf8609393": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "report-standard",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "report-standard",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "desk",
-                            "conceptId": "CITY",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "origin_type",
-                            "conceptId": "COPIED",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "desk", "conceptId": "CITY" },
-                            {
-                                "categoryId": "origin_type",
-                                "conceptId": "COPIED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "decided_by",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Decided By is required.",
-                            "ruleId": "decided_by-required"
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "id": "e2",
-                            "kind": "required-category",
-                            "message": "Release is required.",
-                            "ruleId": "release_type-required"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "HIGH",
-                    "renders": {
-                        "label/line": {
-                            "assessment": {
-                                "collapsed": [],
-                                "conflicts": [],
-                                "emitted": [
-                                    {
-                                        "categoryId": "level",
-                                        "conceptId": "HIGH"
-                                    }
-                                ],
-                                "omitted": [
-                                    {
-                                        "categoryId": "desk",
-                                        "conceptId": "CITY"
-                                    },
-                                    {
-                                        "categoryId": "origin_type",
-                                        "conceptId": "COPIED"
-                                    }
-                                ],
-                                "unrepresentable": []
-                            },
-                            "rendered": "HIGH"
-                        }
-                    },
-                    "suggestionsFor": {
-                        "origin_type": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "origin_type",
-                                    "conceptId": "ORIGINAL",
-                                    "description": "Original Decision",
-                                    "group": "Decision Type",
-                                    "kind": "concept",
-                                    "label": "Original",
-                                    "name": "Original Decision",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "Original" }
-                                },
-                                {
-                                    "categoryId": "origin_type",
-                                    "conceptId": "COPIED",
-                                    "description": "Copied Decision",
-                                    "group": "Decision Type",
-                                    "kind": "concept",
-                                    "label": "Copied",
-                                    "name": "Copied Decision",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "Copied" }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "release_type": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "release_type",
-                                    "conceptId": "ON_DATE",
-                                    "description": "On a Date",
-                                    "group": "Release",
-                                    "kind": "concept",
-                                    "label": "YYYYMMDD",
-                                    "name": "On a Date",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "{value}" }
-                                },
-                                {
-                                    "categoryId": "release_type",
-                                    "conceptId": "NEVER",
-                                    "description": "",
-                                    "group": "Release",
-                                    "kind": "concept",
-                                    "label": "Never",
-                                    "name": "Never",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "Never" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "8f5b6769c37976e2ea095216988707b8d0f909f527ac46d0385e485ea8033bf8": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "report-standard",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "report-standard",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "origin_type": { "suggestions": [], "warnings": [] },
-                        "release_type": { "suggestions": [], "warnings": [] }
-                    },
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "9102785089ba8d6e1b4431e703c74824cdff725f310c5bf049d7091d4d889e4f": {
             "body": {
                 "id": "report-standard",
@@ -2623,6 +2986,51 @@
             "method": "POST",
             "statusCode": 200
         },
+        "a82eeafdfe7a06cf57a8a54715a586ee35e15f9e64fb18ef5451f401e1fee1b8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "report-standard",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "report-standard",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "origin_type": { "suggestions": [], "warnings": [] },
+                        "release_type": { "suggestions": [], "warnings": [] }
+                    },
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "a9ca72583a3b6e231f40f497e1e5dd3a8b2acf5b479d5267dbbf15195ffea08e": {
             "body": {
                 "resolution": {
@@ -2925,148 +3333,6 @@
                         "source_type": { "suggestions": [], "warnings": [] }
                     },
                     "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "7fa92a255dc2e72f34d3c827932e7f82c2602958dc7d2aa6dc15b5010826955f",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "c51998b68c241d8280f747a8c1be9d88f019a7f02365c6b9adb973d22912215a": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "report-standard",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "report-standard",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "desk",
-                            "conceptId": "CITY",
-                            "confidence": "certain",
-                            "refused": true,
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "HIGH" }
-                        ],
-                        "omitted": [
-                            { "categoryId": "desk", "conceptId": "CITY" }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [
-                        {
-                            "categoryId": "origin_type",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Decision Type is required.",
-                            "ruleId": "origin_type-required"
-                        },
-                        {
-                            "categoryId": "decided_by",
-                            "id": "e2",
-                            "kind": "required-category",
-                            "message": "Decided By is required.",
-                            "ruleId": "decided_by-required"
-                        },
-                        {
-                            "categoryId": "release_type",
-                            "id": "e3",
-                            "kind": "required-category",
-                            "message": "Release is required.",
-                            "ruleId": "release_type-required"
-                        }
-                    ],
-                    "inputWasValid": false,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "HIGH",
-                    "renders": {},
-                    "suggestionsFor": {
-                        "origin_type": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "origin_type",
-                                    "conceptId": "ORIGINAL",
-                                    "description": "Original Decision",
-                                    "group": "Decision Type",
-                                    "kind": "concept",
-                                    "label": "Original",
-                                    "name": "Original Decision",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "Original" }
-                                },
-                                {
-                                    "categoryId": "origin_type",
-                                    "conceptId": "COPIED",
-                                    "description": "Copied Decision",
-                                    "group": "Decision Type",
-                                    "kind": "concept",
-                                    "label": "Copied",
-                                    "name": "Copied Decision",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "Copied" }
-                                }
-                            ],
-                            "warnings": []
-                        },
-                        "release_type": {
-                            "suggestions": [
-                                {
-                                    "categoryId": "release_type",
-                                    "conceptId": "ON_DATE",
-                                    "description": "On a Date",
-                                    "group": "Release",
-                                    "kind": "concept",
-                                    "label": "YYYYMMDD",
-                                    "name": "On a Date",
-                                    "order": 1,
-                                    "selected": false,
-                                    "views": { "default": "{value}" }
-                                },
-                                {
-                                    "categoryId": "release_type",
-                                    "conceptId": "NEVER",
-                                    "description": "",
-                                    "group": "Release",
-                                    "kind": "concept",
-                                    "label": "Never",
-                                    "name": "Never",
-                                    "order": 2,
-                                    "selected": false,
-                                    "views": { "default": "Never" }
-                                }
-                            ],
-                            "warnings": []
-                        }
-                    },
-                    "valid": false,
                     "warnings": []
                 }
             },
