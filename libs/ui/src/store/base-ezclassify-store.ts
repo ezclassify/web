@@ -2574,12 +2574,17 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (!state.aggregate && !this.loadWaits.has(id)) delete entry.aggregate;
         if (state.aggregate && this.hasIncompleteSource(id))
             state = { ...state, valid: false, stale: true };
+        // The refused mark repeats the verdict beside it, coverage errors
+        // included, and those leave what the parts read unchanged.
         const wholeReading = (value: EzClassifyState) =>
             JSON.stringify([
                 value.rendered,
                 validApartFromCoverage(value),
                 value.recognition?.status,
-                value.assertions,
+                value.assertions.map((fact) => ({
+                    ...fact,
+                    refused: undefined,
+                })),
             ]);
         const before = wholeReading(entry.cell.get());
         entry.cell.set(state);
