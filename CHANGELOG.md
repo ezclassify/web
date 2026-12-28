@@ -13,9 +13,9 @@ Release candidate of `@ezclassify/ui` and its React, Vue and Angular integration
   span and one chip, with one tooltip. Removing one of the values removes them
   all. Replacing one keeps the others. Typing the word, or its name, offers it as
   one choice.
-- Fields never turn text into a value the author did not name. Tab and Enter finish
-  a word only when it begins exactly one offered choice. Text the scheme does not
-  recognize stays as typed, with its error.
+- Tab and Enter finish a word only when it begins exactly one offered choice. A
+  misspelled word is corrected only when one choice matches it where it was typed.
+  Other text the scheme does not recognize stays as typed, with its error.
 - An overall marking is not valid while one of its parts is refused, and the banner
   names the parts to correct. Facts from a refused marking keep `refused: true`, and
   an access check does not accept them.
