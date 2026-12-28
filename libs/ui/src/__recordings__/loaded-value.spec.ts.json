@@ -3540,7 +3540,7 @@
                             "action": "add",
                             "adds": [{ "categoryId": "tag", "conceptId": "O" }],
                             "kind": "rule",
-                            "message": "Rule \"g-adds-o\": added \"Name O\" to category \"tag\"",
+                            "message": "Rule \"g-adds-o\": added \"TAG-O\" to category \"tag\"",
                             "ruleId": "g-adds-o",
                             "triggerConceptIds": ["G"]
                         }
@@ -3857,7 +3857,7 @@
                             "action": "add",
                             "adds": [{ "categoryId": "tag", "conceptId": "O" }],
                             "kind": "rule",
-                            "message": "Rule \"g-adds-o\": added \"Name O\" to category \"tag\"",
+                            "message": "Rule \"g-adds-o\": added \"TAG-O\" to category \"tag\"",
                             "ruleId": "g-adds-o",
                             "triggerConceptIds": ["G"]
                         }
@@ -5415,7 +5415,7 @@
                             "action": "add",
                             "adds": [{ "categoryId": "tag", "conceptId": "O" }],
                             "kind": "rule",
-                            "message": "Rule \"g-adds-o\": added \"Name O\" to category \"tag\"",
+                            "message": "Rule \"g-adds-o\": added \"TAG-O\" to category \"tag\"",
                             "ruleId": "g-adds-o",
                             "triggerConceptIds": ["G"]
                         }

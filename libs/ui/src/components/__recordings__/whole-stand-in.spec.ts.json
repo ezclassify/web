@@ -4039,7 +4039,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -4577,7 +4577,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -7567,7 +7567,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -9476,7 +9476,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -10498,7 +10498,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -10923,7 +10923,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -11604,7 +11604,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -12708,7 +12708,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -14714,7 +14714,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -14969,7 +14969,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -16434,7 +16434,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -17021,7 +17021,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -17315,7 +17315,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -18316,7 +18316,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -19171,7 +19171,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -22824,7 +22824,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",
@@ -23011,7 +23011,7 @@
                         },
                         {
                             "categoryId": "owner_shorthand",
-                            "reason": "No pipeline step selected this category. Kept each contributing concept."
+                            "reason": "No matching step decides this category. Kept each contributing concept."
                         },
                         {
                             "categoryId": "level",

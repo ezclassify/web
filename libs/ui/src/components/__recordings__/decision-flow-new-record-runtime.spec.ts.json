@@ -699,7 +699,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -1114,7 +1114,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code"
                         },
                         {
@@ -1126,7 +1126,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code"
                         }
                     ],
@@ -1247,7 +1247,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "inputWasValid": false,
@@ -1609,7 +1609,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         },
                         {
@@ -2669,7 +2669,7 @@
                         {
                             "action": "remove",
                             "kind": "rule",
-                            "message": "Rule \"no-photo\": removed forbidden concept \"Exemption 1\"",
+                            "message": "Rule \"no-photo\": removed forbidden concept \"X1\"",
                             "removes": [
                                 {
                                     "categoryId": "exempt_code",
@@ -2777,7 +2777,7 @@
                             ],
                             "id": "e3",
                             "kind": "rule",
-                            "message": "Contributor 1: Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Contributor 1: Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         },
                         {
@@ -2790,7 +2790,7 @@
                             "categoryId": "exempt_code",
                             "id": "e4",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exemption 1",
+                            "message": "Forbidden concepts present: X1",
                             "ruleId": "no-photo"
                         }
                     ],
@@ -2831,7 +2831,7 @@
                         },
                         {
                             "categoryId": "exempt_code",
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"no-photo\": removed forbidden concept \"Exemption 1\""
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"no-photo\": removed forbidden concept \"X1\""
                         }
                     ],
                     "notices": [],
@@ -3764,7 +3764,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -3777,7 +3777,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -4429,7 +4429,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["MAIL"]
                         }
@@ -5873,7 +5873,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -5953,7 +5953,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "notices": [],
@@ -6637,7 +6637,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -6650,7 +6650,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -6979,7 +6979,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code"
                         },
                         {
@@ -6991,7 +6991,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code"
                         }
                     ],
@@ -7105,7 +7105,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "inputWasValid": false,
@@ -8109,7 +8109,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -10783,7 +10783,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -11252,7 +11252,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["MAIL"]
                         }
@@ -12199,7 +12199,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         }
                     ],
@@ -13152,7 +13152,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -14634,7 +14634,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -15549,7 +15549,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code"
                         }
                     ],
@@ -15737,7 +15737,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -16106,7 +16106,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         },
                         {
@@ -17035,7 +17035,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -17048,7 +17048,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -19802,7 +19802,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         },
                         {
@@ -19889,7 +19889,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -20015,7 +20015,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -20601,7 +20601,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -20614,7 +20614,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -20737,7 +20737,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "inputWasValid": false,
@@ -21628,7 +21628,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code"
                         }
                     ],
@@ -23847,7 +23847,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -24216,7 +24216,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -25676,7 +25676,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -27268,7 +27268,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -27580,7 +27580,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         }
                     ],
@@ -28079,7 +28079,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -28250,7 +28250,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -28918,7 +28918,7 @@
                                             }
                                         ],
                                         "kind": "rule",
-                                        "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                                        "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                                         "ruleId": "photo-code",
                                         "triggerConceptIds": ["PHOTO"]
                                     }
@@ -29269,7 +29269,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -29282,7 +29282,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -29405,7 +29405,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "inputWasValid": false,
@@ -29472,7 +29472,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -30011,7 +30011,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -31086,7 +31086,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -31099,7 +31099,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -31222,7 +31222,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "inputWasValid": false,
@@ -31947,7 +31947,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         },
                         {
@@ -32342,7 +32342,7 @@
                                             }
                                         ],
                                         "kind": "rule",
-                                        "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                                        "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                                         "ruleId": "photo-code",
                                         "triggerConceptIds": ["PHOTO"]
                                     }
@@ -33009,7 +33009,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         },
                         {
@@ -33923,7 +33923,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -34619,7 +34619,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -34632,7 +34632,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -35413,7 +35413,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -35940,7 +35940,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         },
                         {
@@ -36450,7 +36450,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -36769,7 +36769,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -36782,7 +36782,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -37309,7 +37309,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["MAIL"]
                         }
@@ -38138,7 +38138,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -38151,7 +38151,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -38794,7 +38794,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -38944,7 +38944,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -39396,7 +39396,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -40129,7 +40129,7 @@
                                             }
                                         ],
                                         "kind": "rule",
-                                        "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                                        "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                                         "ruleId": "photo-code",
                                         "triggerConceptIds": ["PHOTO"]
                                     }
@@ -40975,7 +40975,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -41081,7 +41081,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "notices": [],
@@ -41246,7 +41246,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -41259,7 +41259,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -41815,7 +41815,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -41828,7 +41828,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -41951,7 +41951,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "inputWasValid": false,
@@ -42113,7 +42113,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -42126,7 +42126,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -42252,7 +42252,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "inputWasValid": false,
@@ -42356,7 +42356,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -42841,7 +42841,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -43076,7 +43076,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         },
                         {
@@ -43497,7 +43497,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -44076,7 +44076,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -44089,7 +44089,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -44840,7 +44840,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -45678,7 +45678,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -46045,7 +46045,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -48217,7 +48217,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -49180,7 +49180,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -50415,7 +50415,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -50428,7 +50428,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -50529,7 +50529,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "inputWasValid": false,
@@ -50944,7 +50944,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -52192,7 +52192,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -52375,7 +52375,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -52486,7 +52486,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -53735,7 +53735,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -53906,7 +53906,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["MAIL"]
                         }
@@ -54354,7 +54354,7 @@
                             ],
                             "id": "e1",
                             "kind": "rule",
-                            "message": "Forbidden concepts present: Exempt, Exemption 1",
+                            "message": "Forbidden concepts present: Exempt, X1",
                             "ruleId": "no-photo"
                         },
                         {
@@ -55052,7 +55052,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -56233,7 +56233,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -56417,7 +56417,7 @@
                                             }
                                         ],
                                         "kind": "rule",
-                                        "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                                        "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                                         "ruleId": "photo-code",
                                         "triggerConceptIds": ["PHOTO"]
                                     }
@@ -57208,7 +57208,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["MAIL"]
                         }
@@ -57543,7 +57543,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -58135,7 +58135,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -59578,7 +59578,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -59591,7 +59591,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -62668,7 +62668,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -62681,7 +62681,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -62804,7 +62804,7 @@
                         {
                             "categoryId": "exempt_code",
                             "concepts": ["X1", "X2"],
-                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\". Required by rule text-code"
+                            "reason": "Kept every distinct value from the participating inputs. Rule \"text-code\": added \"X2\" to category \"Exemption Code\". Required by rule text-code"
                         }
                     ],
                     "inputWasValid": false,
@@ -63027,7 +63027,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["MAIL"]
                         }
@@ -63399,7 +63399,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -63412,7 +63412,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -63658,7 +63658,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         },
@@ -63671,7 +63671,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"text-code\": added \"Exemption 2\" to category \"Exemption Code\"",
+                            "message": "Rule \"text-code\": added \"X2\" to category \"Exemption Code\"",
                             "ruleId": "text-code",
                             "triggerConceptIds": ["PHOTO"]
                         }
@@ -64046,7 +64046,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["MAIL"]
                         }
@@ -64409,7 +64409,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"photo-code\": added \"Exemption 1\" to category \"Exemption Code\"",
+                            "message": "Rule \"photo-code\": added \"X1\" to category \"Exemption Code\"",
                             "ruleId": "photo-code",
                             "triggerConceptIds": ["PHOTO"]
                         }

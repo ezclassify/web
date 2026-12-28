@@ -42,7 +42,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -406,7 +406,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -591,7 +591,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -811,7 +811,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -1006,7 +1006,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -1267,7 +1267,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -1927,7 +1927,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -2282,7 +2282,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -2411,7 +2411,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -2611,7 +2611,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -2713,7 +2713,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -2895,7 +2895,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -3010,7 +3010,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -3719,7 +3719,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -3830,7 +3830,7 @@
                                             }
                                         ],
                                         "kind": "rule",
-                                        "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                                        "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                                         "ruleId": "nonpublic-is-internal-by-default",
                                         "triggerConceptIds": ["INTERNAL"]
                                     }
@@ -3942,7 +3942,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -4264,7 +4264,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -4389,7 +4389,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -4658,7 +4658,8 @@
                         {
                             "categoryId": "permitted_schools",
                             "concepts": ["OAKWOOD", "PINECREST"],
-                            "reason": "Matched because Permitted schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Left out of the result: Riverside High School. Found the concepts shared by every contributor with a participating list."
+                            "leftOut": ["RIVERSIDE"],
+                            "reason": "Matched because Permitted schools has content. Blank school scope is neutral. Explicit school scopes intersect; an empty intersection is invalidated by a post-merge rule. Left out of the result: RIVERSIDE. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "allow_sharing_with",
@@ -4799,7 +4800,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -5008,7 +5009,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -5152,7 +5153,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -5359,7 +5360,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -5481,7 +5482,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -5674,7 +5675,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -5794,7 +5795,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -5990,7 +5991,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -6216,7 +6217,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -6393,7 +6394,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -6569,7 +6570,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -6671,7 +6672,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -6766,7 +6767,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -7940,7 +7941,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -8258,7 +8259,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -8509,7 +8510,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -8978,7 +8979,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -9091,7 +9092,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -9237,7 +9238,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -9585,7 +9586,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -9841,7 +9842,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -10215,7 +10216,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -10319,7 +10320,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -10536,7 +10537,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -10651,7 +10652,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -11268,7 +11269,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -11471,7 +11472,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -11566,7 +11567,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -11666,7 +11667,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -12016,7 +12017,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -12249,7 +12250,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -12419,7 +12420,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -12606,7 +12607,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -12751,7 +12752,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -13175,7 +13176,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -13287,7 +13288,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -13426,7 +13427,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -14357,7 +14358,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -14647,7 +14648,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -14779,7 +14780,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -15181,7 +15182,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -15283,7 +15284,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -15398,7 +15399,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -15500,7 +15501,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -15707,7 +15708,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"Cedar Valley District (implicit)\" to category \"Allow sharing with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }

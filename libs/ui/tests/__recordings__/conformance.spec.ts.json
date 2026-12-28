@@ -316,81 +316,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "0acb623e5f93b1dabc8d1ed8a51ea3786117e65d41101492b2b0d9f4dec4aeff": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "LOW",
-                    "name": "Low",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 0,
-                    "views": { "default": "LOW" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "HIGH",
-                    "name": "High",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "HIGH" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["control"],
-                    "id": "SHARE",
-                    "name": "Shared with named recipients",
-                    "parents": [],
-                    "position": 0,
-                    "views": { "default": "SHARE" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["control"],
-                    "id": "HOLD",
-                    "name": "Not shared",
-                    "parents": [],
-                    "position": 1,
-                    "views": { "default": "HOLD" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["recipient"],
-                    "id": "NORTH",
-                    "name": "North office",
-                    "parents": [],
-                    "position": 0,
-                    "views": { "default": "NORTH" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["recipient"],
-                    "id": "SOUTH",
-                    "name": "South office",
-                    "parents": [],
-                    "position": 1,
-                    "views": { "default": "SOUTH" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["recipient"],
-                    "id": "WEST",
-                    "name": "West office",
-                    "parents": [],
-                    "position": 2,
-                    "views": { "default": "WEST" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "e8975acfd16eb72b986b7c8ad10c44759adc7b161bc5b6d3a3c4e27c4d2dd4ef",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
         "0b18ce6473849bd3d86f8b24413faeaa57a5ffaf2295326258eb18a8b06eac3f": {
             "body": {
                 "resolution": {
@@ -595,6 +520,7 @@
                         {
                             "categoryId": "kind",
                             "concepts": ["HOLD"],
+                            "leftOut": ["ON"],
                             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Kept the highest-ranked distinct set of facts."
                         }
                     ],
@@ -1632,73 +1558,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "201834098aeaa67d32dbb31ac759675a14314d2441a8b1284703a5e88956aab9": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-rollup-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-rollup-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "HIGH",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "control",
-                            "conceptId": "SHARE",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "recipient",
-                            "conceptId": "NORTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "control",
-                            "concepts": ["SHARE"],
-                            "reason": "Matched because Control contains Shared with named recipients. A document is shared only with the recipients every part names. Left out of the result: South office and West office."
-                        },
-                        {
-                            "categoryId": "recipient",
-                            "concepts": ["NORTH"],
-                            "reason": "Found the concepts shared by every contributor with a participating list."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["HIGH"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "HIGH//SHARE NORTH",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "e8975acfd16eb72b986b7c8ad10c44759adc7b161bc5b6d3a3c4e27c4d2dd4ef",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "2171e88952c7dbc1db46001a6ffede15764d5ea0bec22bc368106222034da3ce": {
             "body": {
                 "resolution": {
@@ -2146,6 +2005,7 @@
                         {
                             "categoryId": "kind",
                             "concepts": ["ON"],
+                            "leftOut": ["ON"],
                             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                         }
                     ],
@@ -2316,38 +2176,6 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "0c62403f1289d427d15d07f49ae7b0072b5e61de51845944a048a458336518b8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "2da93b5cbec1df2c379139fc4b8975b22afda66a37bd2d73d41c0ccef71f1297": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": true,
-                    "single": true
-                },
-                {
-                    "id": "control",
-                    "label": "Control",
-                    "position": 1,
-                    "required": false,
-                    "single": false
-                },
-                {
-                    "id": "recipient",
-                    "label": "Recipient",
-                    "position": 2,
-                    "required": false,
-                    "single": false,
-                    "sort": ["position"]
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "e8975acfd16eb72b986b7c8ad10c44759adc7b161bc5b6d3a3c4e27c4d2dd4ef",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2596,7 +2424,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"high-is-sealed\": added \"Sealed\" to category \"Handling\"",
+                            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"Handling\"",
                             "ruleId": "high-is-sealed",
                             "triggerConceptIds": ["HIGH"]
                         }
@@ -3481,7 +3309,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"high-is-sealed\": added \"Sealed\" to category \"Handling\"",
+                            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"Handling\"",
                             "ruleId": "high-is-sealed",
                             "triggerConceptIds": ["HIGH"]
                         }
@@ -3698,6 +3526,15 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "428b2b3e9c09d134a38218127134bbeaaa37958b839d47296db637f661b79bcc": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "433140b8eba6ba29b439c442b43f9cc7866218f4eb4df13ce61177fcaa026d3c": {
@@ -4040,6 +3877,7 @@
                         {
                             "categoryId": "kind",
                             "concepts": ["HOLD"],
+                            "leftOut": ["ON"],
                             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2099-01-01\". Kept the highest-ranked distinct set of facts."
                         }
                     ],
@@ -4118,6 +3956,7 @@
                         {
                             "categoryId": "kind",
                             "concepts": ["ON"],
+                            "leftOut": ["ON"],
                             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                         }
                     ],
@@ -4270,6 +4109,63 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "4c1c4c4cdebefa4efce6a9060316572b48b67237ddeb155f939adf8c8fced1ad": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-rollup-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-rollup-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "STOP",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "control",
+                            "concepts": ["STOP"],
+                            "leftOut": ["SHARE", "NORTH"],
+                            "reason": "Matched because Control contains STOP. A document is shared only with the recipients every part names. Left out of the result: SHARE and NORTH. The matched step requires these concepts in the result."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//STOP",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "4c232d13c4519c094a67ff67117d73806e3fe05958468a7c8bbd32b143d98975": {
@@ -4839,7 +4735,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"high-is-sealed\": added \"Sealed\" to category \"Handling\"",
+                            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"Handling\"",
                             "ruleId": "high-is-sealed",
                             "triggerConceptIds": ["HIGH"]
                         }
@@ -4902,33 +4798,10 @@
             "method": "POST",
             "statusCode": 200
         },
-        "599ab5ea7158bab64554fd32ff1a79a644a7a6818ad256b8c7e54aeba7e09ee0": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "control", "recipient"],
-                    "categorySeparators": { "control": "/", "recipient": ", " },
-                    "categoryViews": {
-                        "control": "default",
-                        "level": "default",
-                        "recipient": "default"
-                    },
-                    "headers": [
-                        {
-                            "category": "recipient",
-                            "concept": "SHARE",
-                            "headerCategory": "control",
-                            "position": "prefix"
-                        }
-                    ],
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "control": "//", "recipient": " " },
-                    "surface": "banner"
-                }
-            ],
+        "599fc5e717470b95d3bbeb9e24d9356fb89d465e5f02a89f375c04259c6ce0b0": {
+            "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "e8975acfd16eb72b986b7c8ad10c44759adc7b161bc5b6d3a3c4e27c4d2dd4ef",
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -5128,31 +5001,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "5ca294b968c849234cb3de6013ed995114b648420ec2270fb38e7ac3c2d387b4": {
-            "body": {
-                "defaultOutputFormat": "default",
-                "defaultPartOutputFormat": "default",
-                "defaultScope": "banner",
-                "defaultWholeOutputFormat": "default",
-                "description": "Conformance scheme for a rollup pipeline that intersects a category it does not list first. A marking shares with named recipients, and a document shares only with the recipients every part names.",
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "ref-rollup-1",
-                "name": "Reference Rollup 1",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "e8975acfd16eb72b986b7c8ad10c44759adc7b161bc5b6d3a3c4e27c4d2dd4ef",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
         "5ca5383a86fa9e7426fc35e53dad3d965511ffd65efca8343e58911c4b9c847d": {
             "body": {
                 "resolution": {
@@ -5218,6 +5066,74 @@
             "method": "PUT",
             "statusCode": 200
         },
+        "5e060fc7c936e7bfa983e8fe9d3690a99ed73f0d0ddae9ed2f4b089b70a3535f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-rollup-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-rollup-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SHARE",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "recipient",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SHARE"],
+                            "leftOut": ["SOUTH", "WEST"],
+                            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. Left out of the result: SOUTH and WEST. No matching step decides this category. Kept each contributing concept."
+                        },
+                        {
+                            "categoryId": "recipient",
+                            "concepts": ["NORTH"],
+                            "reason": "Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE NORTH",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "5f1755e2258a06a159f5a261b704554d6b7be1dc64d459103704a617c75837fb": {
             "body": {
                 "resolution": {
@@ -5248,6 +5164,7 @@
                         {
                             "categoryId": "kind",
                             "concepts": ["ON"],
+                            "leftOut": ["ON"],
                             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                         }
                     ],
@@ -6208,6 +6125,13 @@
             "method": "POST",
             "statusCode": 200
         },
+        "750c592e3cb2164d52dce5e775aca50ac679ea968a7cef0da9b0ce3ad9d00140": {
+            "body": {
+                "contextId": "sbx-241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
         "7664ed78593089f719194421cc7e436f4feb46bf2862d48b27ce4ac2f5d3fedf": {
             "body": {
                 "resolution": {
@@ -6374,6 +6298,122 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "7c669c99ba2d783c4758c5457225fd3a545485f15040a47c66b2d633a5d17102": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "control",
+                    "label": "Control",
+                    "position": 1,
+                    "required": false,
+                    "single": false
+                },
+                {
+                    "id": "recipient",
+                    "label": "Recipient",
+                    "position": 2,
+                    "required": false,
+                    "single": false,
+                    "sort": ["position"]
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "7db218e971eaa1536d40199cd7caa597c34ff32978e819387468775afaadc801": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["control"],
+                    "id": "SHARE",
+                    "name": "Shared with named recipients",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "SHARE" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["control"],
+                    "id": "HOLD",
+                    "name": "Not shared",
+                    "parents": [],
+                    "position": 1,
+                    "views": { "default": "HOLD" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["control"],
+                    "id": "STOP",
+                    "name": "Release stopped",
+                    "parents": [],
+                    "position": 2,
+                    "views": { "default": "STOP" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["recipient"],
+                    "id": "NORTH",
+                    "name": "North office",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "NORTH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["recipient"],
+                    "id": "SOUTH",
+                    "name": "South office",
+                    "parents": [],
+                    "position": 1,
+                    "views": { "default": "SOUTH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["recipient"],
+                    "id": "WEST",
+                    "name": "West office",
+                    "parents": [],
+                    "position": 2,
+                    "views": { "default": "WEST" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "7df06f3b8ca782e00c2dad6a813748813d16dcefb8b820746ec5555eee8d765c": {
@@ -7363,6 +7403,67 @@
             "method": "POST",
             "statusCode": 200
         },
+        "88c0b6ba375cb2cbff9bd32be13132445c10274ab8d28c993fe2f36ad85ac58d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-rollup-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-rollup-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "HOLD",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "control",
+                            "concepts": ["HOLD"],
+                            "leftOut": ["SHARE", "NORTH", "SOUTH"],
+                            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. Left out of the result: SHARE, NORTH and SOUTH. No matching step decides this category. Kept each contributing concept."
+                        },
+                        {
+                            "categoryId": "recipient",
+                            "reason": "No concept was shared across the participating lists. The fallback suppresses the ordinary rollup and removes this category's headers."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//HOLD",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "8971c04317ec5a65a41cf2930d10218855cc63e3985d4dd23868f91c8dcff33a": {
             "body": {
                 "resolution": {
@@ -8150,7 +8251,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"high-is-sealed\": added \"Sealed\" to category \"Handling\"",
+                            "message": "Rule \"high-is-sealed\": added \"SEALED\" to category \"Handling\"",
                             "ruleId": "high-is-sealed",
                             "triggerConceptIds": ["HIGH"]
                         }
@@ -8205,13 +8306,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "98648f5a4d8e0f30ef1e2cce14489d6ebd7d8fc27918ede292455711d9927391": {
-            "body": {
-                "contextId": "sbx-e8975acfd16eb72b986b7c8ad10c44759adc7b161bc5b6d3a3c4e27c4d2dd4ef"
-            },
-            "method": "PUT",
             "statusCode": 200
         },
         "9884deb68e5430c929b648227a257e48f2fe44d5a4b1122a1ad089e6b14bb6a7": {
@@ -9325,6 +9419,38 @@
             "method": "POST",
             "statusCode": 200
         },
+        "ae63485324565631a9bf8c4a072ebe65f1a415732daac930784f482b3be33672": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "control", "recipient"],
+                    "categorySeparators": { "control": "/", "recipient": ", " },
+                    "categoryViews": {
+                        "control": "default",
+                        "level": "default",
+                        "recipient": "default"
+                    },
+                    "headers": [
+                        {
+                            "category": "recipient",
+                            "concept": "SHARE",
+                            "headerCategory": "control",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "control": "//", "recipient": " " },
+                    "surface": "banner"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "aeb80a40eba5e9c4d2f4aac939d912e56cf1612556f3ad5473eed7e7d4d97e48": {
             "body": [{ "id": "line", "label": "Line" }],
             "headers": {
@@ -9376,7 +9502,8 @@
                         {
                             "categoryId": "kind",
                             "concepts": ["HOLD"],
-                            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Held until \"2040-01-01\" and Code 2. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
+                            "leftOut": ["UNTIL", "C2"],
+                            "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Held until \"2040-01-01\" and C2. Among the highest-ranked contributors, kept the facts of the one with the latest end date."
                         }
                     ],
                     "notices": [],
@@ -9555,31 +9682,6 @@
             "body": [{ "id": "banner", "label": "Banner" }],
             "headers": {
                 "x-ezclassify-resolved-composition": "c5b9fc38ab2831e463e84e3c54f47e480bcf436988ad331ee2a0974688934dc4",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "b5788f9486b8017bc65c80b997b36ff959f8a7df45c525fb00558576795ac4af": {
-            "body": {
-                "id": "ref-rollup-1",
-                "scheme": {
-                    "id": "ref-rollup-1",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "ref-rollup-1",
-                        "roles": ["primary"],
-                        "selector": "ref-rollup-1",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "e8975acfd16eb72b986b7c8ad10c44759adc7b161bc5b6d3a3c4e27c4d2dd4ef",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -10348,6 +10450,31 @@
             "method": "POST",
             "statusCode": 200
         },
+        "c6edec2a37dac1128c97afb2cd1a3a3275bbb066e8adf19e10d0e538c6f2c42d": {
+            "body": {
+                "id": "ref-rollup-1",
+                "scheme": {
+                    "id": "ref-rollup-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-rollup-1",
+                        "roles": ["primary"],
+                        "selector": "ref-rollup-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "c7bbe8bdaf2e8494cd1e1d3633246684ca5f26bf2285f797e61de74f1c72ca07": {
             "body": {
                 "contextId": "sbx-8fe24cc3cef005875c675903a1cbd66e4adbd2fe1904c7ed725b94cb23582621"
@@ -10613,6 +10740,7 @@
                         {
                             "categoryId": "kind",
                             "concepts": ["HOLD"],
+                            "leftOut": ["ON"],
                             "reason": "This step applies unconditionally. The higher-ranked kind wins, and of equal kinds the one that ends latest, with its own end and code. Left out of the result: Ends on \"2036-12-05\". Kept the highest-ranked distinct set of facts."
                         }
                     ],
@@ -10627,15 +10755,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "ccb0501b57bacf36b876175eb689469dc93169226a459db2b2dc7c4bb2667afd": {
-            "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": {
-                "x-ezclassify-resolved-composition": "e8975acfd16eb72b986b7c8ad10c44759adc7b161bc5b6d3a3c4e27c4d2dd4ef",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "ccbec05f4bdcaea0fdad2349b0c1d8edcb70d56d377eda09cbaa35556dcb0b77": {
@@ -11986,6 +12105,79 @@
             "method": "GET",
             "statusCode": 200
         },
+        "e5f0eca809e2fd13b3dd051ce8662a71b655e4d59990670737060c7993032e8d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-rollup-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-rollup-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SHARE",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "recipient",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "recipient",
+                            "conceptId": "SOUTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SHARE"],
+                            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. No matching step decides this category. Kept each contributing concept."
+                        },
+                        {
+                            "categoryId": "recipient",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "reason": "Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE NORTH, SOUTH",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "e72a45fdbd35f421e2ec09ac14dba39b0769d83e8d4934ac1ed9ab2d073c03e7": {
             "body": [
                 {
@@ -12747,6 +12939,105 @@
             "method": "POST",
             "statusCode": 200
         },
+        "f46e36676bbbbdb804cc681dfcff4d61245f9f0a8b9fb10943b46e727a123f83": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-rollup-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-rollup-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SHARE",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "recipient",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "recipient",
+                            "conceptId": "SOUTH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "HOLD",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SHARE"
+                                },
+                                { "categoryId": "control", "conceptId": "HOLD" }
+                            ],
+                            "categoryId": "control",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "A document is either shared or not shared.",
+                            "ruleId": "one-control"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SHARE", "HOLD"],
+                            "reason": "Matched because Control contains SHARE. A document is shared only with the recipients every part names. No matching step decides this category. Kept each contributing concept."
+                        },
+                        {
+                            "categoryId": "recipient",
+                            "concepts": ["NORTH", "SOUTH"],
+                            "reason": "Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH//SHARE NORTH, SOUTH/HOLD",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "f4d0b15de10abb35afbb630331891df40f5ad5a02f928d597c48ca484af7085f": {
             "body": [
                 {
@@ -12885,15 +13176,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "f9c0b8f8bd8e3358b6debf3e04dfef1dae86ef87d2b118c05e32585d1f69b79f": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "e8975acfd16eb72b986b7c8ad10c44759adc7b161bc5b6d3a3c4e27c4d2dd4ef",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
         "fab25aef170c2f9a8bfa5b9a5cf4f36e04bfd0c1b813403b74a9dc1584191fdd": {
             "body": {
                 "defaultOutputFormat": "default",
@@ -12922,6 +13204,31 @@
             "body": [],
             "headers": {
                 "x-ezclassify-resolved-composition": "24248791a0d439d2478af822bdb0169027b5ccd5abada3ee2483d91d75f41f67",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "fd801be865d9c1340fd6583d897f2a8c3e3e2a9aafe4c96aa969d0887604ca1f": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultPartOutputFormat": "default",
+                "defaultScope": "banner",
+                "defaultWholeOutputFormat": "default",
+                "description": "Conformance scheme for what a rollup step decides. A document shares only with the recipients every sharing part names. A step decides only the categories it names, so a part that is not shared keeps its control beside the shared one, and the document says the two conflict. One control replaces every other, lists included.",
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "ref-rollup-1",
+                "name": "Reference Rollup 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "241236dda1bc62f9bf3276ba2e3e4804a567b3778352fee9fa81c8de3f540bb6",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
