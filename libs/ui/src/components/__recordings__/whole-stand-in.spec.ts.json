@@ -4035,7 +4035,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -4573,7 +4574,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -7563,7 +7565,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -9472,7 +9475,8 @@
                     "explanations": [
                         {
                             "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. Left out of the result: JOINT. The step excludes these concepts from every category at the end of the rollup."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -10494,7 +10498,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -10919,7 +10924,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -11600,7 +11606,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -12704,7 +12711,8 @@
                     "explanations": [
                         {
                             "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. Left out of the result: JOINT. The step excludes these concepts from every category at the end of the rollup."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -14710,7 +14718,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -14965,7 +14974,8 @@
                     "explanations": [
                         {
                             "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. Left out of the result: JOINT. The step excludes these concepts from every category at the end of the rollup."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -16430,7 +16440,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -17017,7 +17028,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -17311,7 +17323,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -18312,7 +18325,8 @@
                     "explanations": [
                         {
                             "categoryId": "owners",
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. Left out of the result: JOINT. The step excludes these concepts from every category at the end of the rollup."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -19167,7 +19181,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -22820,7 +22835,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
@@ -23007,7 +23023,8 @@
                         {
                             "categoryId": "owners",
                             "concepts": ["NORTH", "SOUTH"],
-                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Combined the concepts from all contributors before the final exclusions."
+                            "leftOut": ["JOINT-AS-WHOLE"],
+                            "reason": "This step applies unconditionally. Roll the owners up and drop the word. The step excludes these concepts from every category at the end of the rollup. This step applies unconditionally. Left out of the result: JOINT. Combined the concepts from all contributors before the final exclusions."
                         },
                         {
                             "categoryId": "owner_shorthand",
