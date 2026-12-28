@@ -42,7 +42,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "19846cf771a6ab39e0087f216bd20ae8abb836c3b0a91fb818ff852fed36b048",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -80,7 +80,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "19846cf771a6ab39e0087f216bd20ae8abb836c3b0a91fb818ff852fed36b048",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -118,7 +118,7 @@
                 ]
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "19846cf771a6ab39e0087f216bd20ae8abb836c3b0a91fb818ff852fed36b048",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -187,7 +187,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "19846cf771a6ab39e0087f216bd20ae8abb836c3b0a91fb818ff852fed36b048",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -291,7 +291,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "19846cf771a6ab39e0087f216bd20ae8abb836c3b0a91fb818ff852fed36b048",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -308,7 +308,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "19846cf771a6ab39e0087f216bd20ae8abb836c3b0a91fb818ff852fed36b048",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -431,7 +431,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "19846cf771a6ab39e0087f216bd20ae8abb836c3b0a91fb818ff852fed36b048",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -465,7 +465,7 @@
         "8cb9ebecb82314273ded7ee0c96d5c45ae7a6a841594e7a185f2c03d216dbccc": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "19846cf771a6ab39e0087f216bd20ae8abb836c3b0a91fb818ff852fed36b048",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -474,7 +474,7 @@
         "90ee1759b34bb7be96576d6a6fd7fd0bafb270fcbb4110706d5d842e2a7205ae": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "19846cf771a6ab39e0087f216bd20ae8abb836c3b0a91fb818ff852fed36b048",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

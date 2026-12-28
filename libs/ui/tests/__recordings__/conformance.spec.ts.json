@@ -671,62 +671,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "0f19cf7a46d7f84f9c36a7dcf2cc4c4d233bb0ee3d1c52cdd69a7908040abc49": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-group-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-group-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "NORTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "site",
-                            "concepts": ["NORTH"],
-                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW//NORTH",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "0fdf5b282e097d33b47d9feed7826a81c665de54e9aa0a3ea81dbbd092105784": {
             "body": {
                 "resolution": {
@@ -950,30 +894,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "11ae80a7cd4bf39a7fd4d0c54bc4f33758a2c9ad515c9738c5def5ea8d31c744": {
-            "body": {
-                "defaultOutputFormat": "default",
-                "defaultScope": "banner",
-                "defaultWholeOutputFormat": "default",
-                "description": "Conformance scheme for groups in a rollup. A document may go only to the sites every part names. All sites consumes its members in a rollup, so a site a part names is not written beside it. The pair does not, so its sites stay beside it. A marking on its own keeps what its author wrote.",
-                "hasParts": false,
-                "hasWholeCategoryRequirements": false,
-                "id": "ref-group-1",
-                "name": "Reference Group 1",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "11e50d63490fd0962fe61c92e5ee3f1455f4249d0b458e5dc736b310ca7958ff": {
@@ -2708,6 +2628,15 @@
             "method": "GET",
             "statusCode": 200
         },
+        "2e83b89ad01ad24c1c19e6a1e4e89ce5992593c637298fcd22ca8102d870c108": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "3052df810f28fe08e9757eaa6a81f8509641487036ecfb8ffcf9058aed0b9a78": {
             "body": {
                 "resolution": {
@@ -3687,6 +3616,30 @@
             "method": "GET",
             "statusCode": 200
         },
+        "3b0a01ffefbabdf3697f913480a637aa403578f90b199ef8d0e0840f229681e2": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultScope": "banner",
+                "defaultWholeOutputFormat": "default",
+                "description": "Conformance scheme for groups in a rollup. A document may go only to the sites every part names. All sites is expandable and consumes its members in a rollup, so a site a part names is not written beside it. The pair is expandable and does not consume, so its sites stay beside it. The coast lists its sites and is not expandable, so it is compared as itself. A marking on its own keeps what its author wrote.",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "ref-group-1",
+                "name": "Reference Group 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "3b0b084df4164822dfbf58adf6032526c99606c560f45af3df4c3dcf75152b4e": {
             "body": {
                 "resolution": {
@@ -3716,6 +3669,74 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "70afb2771247d5130f7a9afe15dcc4ef74ed869cbb2264957b24cd174bc0897c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3cff0408e6b704885e7bfd1a7641e475d79c5faff1e1f23d44a365310ffa6eb4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-group-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-group-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "SOUTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "PAIR",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "site",
+                            "concepts": ["NORTH", "SOUTH", "PAIR"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//NORTH, SOUTH, PAIR",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3963,83 +3984,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "42ae3eb43471325d67b6a589a89b1f3ab9a3fe0365ec974f49b2a4f110cb7868": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "LOW",
-                    "name": "Low",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 0,
-                    "views": { "default": "LOW" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "HIGH",
-                    "name": "High",
-                    "parents": [],
-                    "position": 1,
-                    "rank": 1,
-                    "views": { "default": "HIGH" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["site"],
-                    "id": "NORTH",
-                    "name": "North site",
-                    "parents": [],
-                    "position": 0,
-                    "views": { "default": "NORTH" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["site"],
-                    "id": "SOUTH",
-                    "name": "South site",
-                    "parents": [],
-                    "position": 1,
-                    "views": { "default": "SOUTH" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["site"],
-                    "id": "WEST",
-                    "name": "West site",
-                    "parents": [],
-                    "position": 2,
-                    "views": { "default": "WEST" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["site"],
-                    "id": "ALL",
-                    "members": ["NORTH", "SOUTH", "WEST"],
-                    "name": "All sites",
-                    "parents": [],
-                    "position": 3,
-                    "views": { "default": "ALL" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["site"],
-                    "id": "PAIR",
-                    "members": ["NORTH", "SOUTH"],
-                    "name": "North and south sites",
-                    "parents": [],
-                    "position": 4,
-                    "views": { "default": "PAIR" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "433140b8eba6ba29b439c442b43f9cc7866218f4eb4df13ce61177fcaa026d3c": {
@@ -4306,84 +4250,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "46121ec5e79223e09a24e008cd730d667499011eb5b4a65a2a03be12f2f76442": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-group-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-group-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "ALL",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "NORTH",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "site-groups"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "SOUTH",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "site-groups"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "WEST",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "site-groups"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "site",
-                            "concepts": ["NORTH", "SOUTH", "WEST", "ALL"],
-                            "leftOut": ["NORTH", "SOUTH", "WEST"],
-                            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members in a rollup. Left out of the result: NORTH, SOUTH and WEST."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW//ALL",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "46b84cb565ce0b201ddfb2fa0e792ecf1ab8958ecbf981d1eda06450bc785383": {
@@ -4724,6 +4590,15 @@
             "method": "GET",
             "statusCode": 200
         },
+        "4ce918c8bd1b6c219c51278157c3673075bf8fd3bcc20de4e643baafb1b4ce47": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "4db7b496c0a4e726b5cd34707460855e0742fe220bed47e8a9f53c22c6b10b6d": {
             "body": {
                 "contextId": "sbx-5818e2c3660c528e4da2840eea9d862ea72cef7285186b50ffa1ac2490db75d2"
@@ -4848,6 +4723,93 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "6e97100a6a24148efccd54eb8d3df5c7f0af4a3fa5ce70c7504e9363a67becd4",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "515db03951ae233000285e9587c6e43280906602edee8635df3808cc865662b2": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "NORTH",
+                    "name": "North site",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "NORTH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "SOUTH",
+                    "name": "South site",
+                    "parents": [],
+                    "position": 1,
+                    "views": { "default": "SOUTH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "WEST",
+                    "name": "West site",
+                    "parents": [],
+                    "position": 2,
+                    "views": { "default": "WEST" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "ALL",
+                    "members": ["NORTH", "SOUTH", "WEST"],
+                    "name": "All sites",
+                    "parents": [],
+                    "position": 3,
+                    "views": { "default": "ALL" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "PAIR",
+                    "members": ["NORTH", "SOUTH"],
+                    "name": "North and south sites",
+                    "parents": [],
+                    "position": 4,
+                    "views": { "default": "PAIR" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "COAST",
+                    "members": ["SOUTH", "WEST"],
+                    "name": "Coast sites",
+                    "parents": [],
+                    "position": 5,
+                    "views": { "default": "COAST" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -5098,6 +5060,100 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "54b50c62ced5951ca25bee65935643e74677b88fcd8e82bc64aded45c1baaa6e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-group-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-group-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "ALL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "SOUTH",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "site-groups"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "WEST",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "site-groups"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [
+                            [
+                                { "categoryId": "site", "conceptId": "SOUTH" },
+                                { "categoryId": "site", "conceptId": "ALL" }
+                            ],
+                            [
+                                { "categoryId": "site", "conceptId": "WEST" },
+                                { "categoryId": "site", "conceptId": "ALL" }
+                            ]
+                        ],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "LOW" },
+                            { "categoryId": "site", "conceptId": "NORTH" },
+                            { "categoryId": "site", "conceptId": "ALL" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "default",
+                        "scope": "banner",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "LOW//NORTH, ALL",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "54f0ab78eece88c73567c60c53e215fdcbcf5e261a9bdaba2f7d295eea7d63c6": {
@@ -5810,6 +5866,26 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6289740addcaeeb73ef4683069e55278cebe8742ab9efbfb0837b5e1b945cd58": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "site"],
+                    "categorySeparators": { "site": ", " },
+                    "categoryViews": { "level": "default", "site": "default" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "site": "//" },
+                    "surface": "banner"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "62c37d710435c3324217ea7224bc6ffe67a3fc567d710b3b20fce27012fb179a": {
             "body": [
                 {
@@ -6165,31 +6241,6 @@
             ],
             "headers": {
                 "x-ezclassify-resolved-composition": "5818e2c3660c528e4da2840eea9d862ea72cef7285186b50ffa1ac2490db75d2",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "6ba493e8b6ab7929e2884e258cf0800e78b305b08b6eea2c328e4f5fe1bed475": {
-            "body": {
-                "id": "ref-group-1",
-                "scheme": {
-                    "id": "ref-group-1",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "ref-group-1",
-                        "roles": ["primary"],
-                        "selector": "ref-group-1",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -7637,100 +7688,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "85d5cc76c4fd7ba1b6eca946807929e54d0c3cb0416c5964fbbfa48e5781683f": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-group-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-group-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "NORTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "ALL",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "SOUTH",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "site-groups"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "WEST",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "site-groups"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [
-                            [
-                                { "categoryId": "site", "conceptId": "SOUTH" },
-                                { "categoryId": "site", "conceptId": "ALL" }
-                            ],
-                            [
-                                { "categoryId": "site", "conceptId": "WEST" },
-                                { "categoryId": "site", "conceptId": "ALL" }
-                            ]
-                        ],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "LOW" },
-                            { "categoryId": "site", "conceptId": "NORTH" },
-                            { "categoryId": "site", "conceptId": "ALL" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "recognition": {
-                        "corrections": [],
-                        "inputFormat": "default",
-                        "scope": "banner",
-                        "status": "complete",
-                        "unmatched": []
-                    },
-                    "rendered": "LOW//NORTH, ALL",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "863321b800007edd4be6b44c085e5d633e8c3bc5b619b30f9cc79354a4cc3477": {
             "body": {
                 "resolution": {
@@ -8927,31 +8884,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "99f3b45c248fbe7280b6101683414e8f67b06ac129a1ebbcb08b7c89cf1c1beb": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "position": 0,
-                    "required": false,
-                    "single": true
-                },
-                {
-                    "id": "site",
-                    "label": "Permitted site",
-                    "position": 1,
-                    "required": false,
-                    "single": false,
-                    "sort": ["position"]
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
         "9ab255e381c37f6298b86c36706dfdde76273d0eda3676e4e252487e63902fc2": {
             "body": {
                 "id": "ref-scope-2",
@@ -9299,84 +9231,6 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "5818e2c3660c528e4da2840eea9d862ea72cef7285186b50ffa1ac2490db75d2",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "9e6f8ab3944a63dd861b8f1120de0a8f8bf9c09cb9e4cadd627f983f01d3815e": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-group-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-group-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "ALL",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "NORTH",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "site-groups"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "SOUTH",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "site-groups"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "WEST",
-                            "confidence": "inferred",
-                            "source": "infer",
-                            "sourceRule": "site-groups"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "site",
-                            "concepts": ["NORTH", "SOUTH", "WEST", "ALL"],
-                            "leftOut": ["NORTH"],
-                            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members in a rollup. Left out of the result: NORTH."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW//ALL",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -9769,6 +9623,13 @@
             "method": "POST",
             "statusCode": 200
         },
+        "aa4cf0011408e384078b703be977ab077b35ee94483c5e2d1a83660e8e62b409": {
+            "body": {
+                "contextId": "sbx-89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
         "aaff1f27d7505c7f97fbb0ff211cb2eaddffa08ea4cbdf6b6a859b34fc1429a9": {
             "body": {
                 "resolution": {
@@ -10109,6 +9970,84 @@
             "method": "POST",
             "statusCode": 200
         },
+        "acb248d35237055a6f1afce21ef89217f8e01fa59784b6a68c2545a157529dc5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-group-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-group-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "ALL",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "NORTH",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "site-groups"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "SOUTH",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "site-groups"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "WEST",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "site-groups"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "site",
+                            "concepts": ["NORTH", "SOUTH", "WEST", "ALL"],
+                            "leftOut": ["NORTH", "SOUTH", "WEST"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members when markings are combined. Left out of the result: NORTH, SOUTH and WEST."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//ALL",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "ae0dc06fa07bf325fb196b86e9faf39c653f6e565aa427e89d49c289aebc5383": {
             "body": {
                 "defaultOutputFormat": "default",
@@ -10200,6 +10139,31 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "b06be71ddd2e165c367df656ee96ea0b41fd917f95cbcd957c911d2d8d272530": {
+            "body": {
+                "id": "ref-group-1",
+                "scheme": {
+                    "id": "ref-group-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-group-1",
+                        "roles": ["primary"],
+                        "selector": "ref-group-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "b0a660835ee8ebb63338461c1aad4d52c114bd04359fa655c555917561132c0c": {
@@ -10395,6 +10359,84 @@
             "method": "GET",
             "statusCode": 200
         },
+        "b78e1d84063dd07eaf62352fa45d938ea1fbc0f36e64acacdf9dfabbfceda479": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-group-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-group-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "ALL",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "NORTH",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "site-groups"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "SOUTH",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "site-groups"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "WEST",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "site-groups"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "site",
+                            "concepts": ["NORTH", "SOUTH", "WEST", "ALL"],
+                            "leftOut": ["NORTH"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation. ALL consumes its members when markings are combined. Left out of the result: NORTH."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//ALL",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "b7e53bd0b8c361fdb4101cea89d03e29743deae191ed3e562e4a1e02aa69679b": {
             "body": {
                 "resolution": {
@@ -10489,6 +10531,62 @@
             "method": "GET",
             "statusCode": 200
         },
+        "b90da680289b0308413de16332e78392eb4ad3432781bc4ca797eff0c080fd41": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-group-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-group-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "NORTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "site",
+                            "concepts": ["NORTH"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//NORTH",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "b90fc370b6388171429414f8b26bce50b2112cec8e4da2f27dc1313cd61a365f": {
             "body": {
                 "resolution": {
@@ -10540,6 +10638,55 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "70afb2771247d5130f7a9afe15dcc4ef74ed869cbb2264957b24cd174bc0897c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b9e4ff5a3d4e82c3e8511037ffd870f39611bebdea33686a0895026a9870f483": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-group-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-group-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "site",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -10748,26 +10895,6 @@
             ],
             "headers": {
                 "x-ezclassify-resolved-composition": "a360eb4d9d4b18adbc9a67a20cd20abbaae6aa3f7672ace29de11cb590a2c319",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "bf3e251ad17f96a337f3e15d2b61e329778f94603e5a877d1e1cbd78d84c5d90": {
-            "body": [
-                {
-                    "categoryOrder": ["level", "site"],
-                    "categorySeparators": { "site": ", " },
-                    "categoryViews": { "level": "default", "site": "default" },
-                    "id": "default",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": { "site": "//" },
-                    "surface": "banner"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -11376,6 +11503,31 @@
             "method": "POST",
             "statusCode": 200
         },
+        "cb03325364d9d16006460fbc911e06421995a5a859bb331a27c94f4c5df353ca": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "site",
+                    "label": "Permitted site",
+                    "position": 1,
+                    "required": false,
+                    "single": false,
+                    "sort": ["position"]
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "cb2993f3994448274e034e15a1987645ebd1ee4efcafd867e1e14fc95699eb5f": {
             "body": {
                 "resolution": {
@@ -11935,15 +12087,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "d25db12cf706c2673865572dacf6e692655aca7a56e871872a18c2470ef0ef7a": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "d30ffb5b043bdce57b9b0924b4f5d43c6e25dc64c7f0c3f780a129f0be5b2bc9": {
@@ -13697,15 +13840,6 @@
             "method": "POST",
             "statusCode": 200
         },
-        "f4bb9cd439653c50cf7b82ed76304ca741170677b659bc8d19d57154cf032491": {
-            "body": [{ "id": "banner", "label": "Banner" }],
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
         "f4d0b15de10abb35afbb630331891df40f5ad5a02f928d597c48ca484af7085f": {
             "body": [
                 {
@@ -13765,13 +13899,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "f6b616a7c8ff6e88c4851557f058de82e78eedd95663011699022fb67024b1a6": {
-            "body": {
-                "contextId": "sbx-f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8"
-            },
-            "method": "PUT",
             "statusCode": 200
         },
         "f7e1b3df467e63446f43817d301811459b921e2ed8636ca0835805cbd36945f4": {
@@ -13849,74 +13976,6 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "fa2c5840e99db58bfb7db9ce9a1d96926d7cce2b9a14a280e4ecf346edbbb127": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "ref-group-1",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "ref-group-1",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "NORTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "SOUTH",
-                            "confidence": "certain",
-                            "source": "parse"
-                        },
-                        {
-                            "categoryId": "site",
-                            "conceptId": "PAIR",
-                            "confidence": "inferred",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "site",
-                            "concepts": ["NORTH", "SOUTH", "PAIR"],
-                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW//NORTH, SOUTH, PAIR",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "f9518633ab09b721b20da9987d9ff91e325b768aa6175bffe5707c9c48e66eb8",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "fab25aef170c2f9a8bfa5b9a5cf4f36e04bfd0c1b813403b74a9dc1584191fdd": {
