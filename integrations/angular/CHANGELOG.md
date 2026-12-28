@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 1.0.0
 
-The first public release. The Angular integration of the EzClassify forms
+The first official release. The Angular integration of the EzClassify forms
 library. You name your connected Context once with `provideEzClassify`, and
 each `ezClassify` root mounts the `@ezclassify/ui` runtime on its native form
 inputs with a store of its own. It never connects a Context itself.

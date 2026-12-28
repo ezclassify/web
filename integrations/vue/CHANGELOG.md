@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 1.0.0
 
-The first public release. The Vue 3 integration of the EzClassify forms
+The first official release. The Vue 3 integration of the EzClassify forms
 library. You name your engine once and the integration mounts the
 `@ezclassify/ui` runtime on native form inputs. It never builds an engine
 itself.

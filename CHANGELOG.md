@@ -30,7 +30,7 @@ when saved opens as not valid until the author corrects it.
 
 ## [1.0.0]
 
-The first public release. Apache-2.0 UI components and the React, Vue, and
+The first official release. Apache-2.0 UI components and the React, Vue, and
 Angular integrations for EzClassify: `@ezclassify/ui`, `@ezclassify/react`,
 `@ezclassify/vue`, and `@ezclassify/angular`. This is the
 presentation layer. It contains no classification engine and no enterprise
