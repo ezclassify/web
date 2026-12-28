@@ -7,26 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0-rc.0]
 
-`@ezclassify/ui` provides marking fields, banners and suggestions for web
-applications, with React, Vue and Angular integrations. The components show what a
-compatible Runtime adapter reports. They contain no engine and no enterprise
-schemes.
+Web components for security markings and sensitivity labels: fields, pickers and
+document banners that check a marking as the author types and combine the markings
+on a document's parts into its banner. They work in plain HTML and through bindings
+for three frameworks, all licensed under Apache-2.0.
 
-- Values a scheme writes as one word appear as one highlighted span and one chip,
-  with one tooltip. Removing one of the values removes them all. Replacing one keeps
-  the others. Typing the word, or its name, offers it as one choice.
-- Tab and Enter finish a word only when it begins exactly one offered choice. A
-  misspelled word is corrected only when one choice matches it where it was typed.
-  Other text the scheme does not recognize stays as typed, with its error.
-- An overall marking is not valid while one of its parts is refused, and the banner
-  names the parts to correct. Facts from a refused marking carry `refused: true`, and
-  an access check does not accept them.
-- When removing a value leaves a category at a default the marking does not write,
-  the default's chip or option says so in its tooltip and accessible name.
+| Package               | Use it with                         |
+| --------------------- | ----------------------------------- |
+| `@ezclassify/ui`      | Any web page                        |
+| `@ezclassify/react`   | React 18 and 19                     |
+| `@ezclassify/vue`     | Vue 3.3 or newer                    |
+| `@ezclassify/angular` | Angular 20.3.34 or newer, 21 and 22 |
 
-To save a marking, save both `rendered` and `assertions` from `store.get(id)`. To
-reopen it, call `seedRendered`, then `seedAssertions`. A marking that was not valid
-when saved opens as not valid until the author corrects it.
+Install the components, the binding for your framework and the REST client:
+
+```sh
+npm install @ezclassify/ui@1.0.0-rc.0 @ezclassify/react@1.0.0-rc.0 @ezclassify/rest-client@1.0.0-rc.0
+```
+
+Quickstarts: [React](https://ezclassify.com/docs/quickstart-react) ·
+[Vue](https://ezclassify.com/docs/quickstart-vue) ·
+[Angular](https://ezclassify.com/docs/quickstart-angular) ·
+[Plain JavaScript](https://ezclassify.com/docs/quickstart-vanilla)
+
+Things to know:
+
+- The components contain no engine. They show what an EzClassify Runtime answers.
+- To reopen a saved marking exactly as the author left it, save both `rendered` and
+  `assertions`. The quickstarts show how.
 
 ## [1.0.0]
 
