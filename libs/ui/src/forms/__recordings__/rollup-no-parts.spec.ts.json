@@ -12,7 +12,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -25,7 +25,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -79,7 +79,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -140,7 +140,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -186,7 +186,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -195,7 +195,7 @@
         "26db872380d71d61d8e910c4c2ee5f627741ad3a26ba2e551ef1e3c584852325": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -256,7 +256,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -317,7 +317,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -378,7 +378,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -391,7 +391,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -429,7 +429,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -474,7 +474,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -535,7 +535,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -547,7 +547,6 @@
                     "categoryOrder": ["tlp_level"],
                     "id": "default",
                     "mode": "inline",
-                    "separator": "",
                     "surface": "default",
                     "view": "default"
                 },
@@ -555,13 +554,12 @@
                     "categoryOrder": ["tlp_level"],
                     "id": "short",
                     "mode": "inline",
-                    "separator": "",
                     "surface": "default",
                     "view": "short"
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -606,7 +604,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -698,24 +696,8 @@
                                     "conceptId": "TLP_RED"
                                 }
                             ],
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "Only one TLP level may be specified",
-                            "ruleId": "exclusive-tlp"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_GREEN"
-                                },
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_RED"
-                                }
-                            ],
                             "categoryId": "tlp_level",
-                            "id": "e2",
+                            "id": "e1",
                             "kind": "single-category",
                             "message": "TLP Level allows one value; TLP:GREEN and TLP:RED were given."
                         }
@@ -743,7 +725,7 @@
                                 }
                             ],
                             "rendered": "TLP:RED",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         },
                         {
                             "adds": [],
@@ -765,7 +747,7 @@
                                 }
                             ],
                             "rendered": "TLP:GREEN",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         }
                     ],
                     "recognition": {
@@ -782,7 +764,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -795,7 +777,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -841,7 +823,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -902,7 +884,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -929,7 +911,7 @@
                 "version": "2.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -942,7 +924,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -955,7 +937,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -968,7 +950,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1006,7 +988,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1052,7 +1034,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1065,7 +1047,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1157,24 +1139,8 @@
                                     "conceptId": "TLP_RED"
                                 }
                             ],
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "Only one TLP level may be specified",
-                            "ruleId": "exclusive-tlp"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_GREEN"
-                                },
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_RED"
-                                }
-                            ],
                             "categoryId": "tlp_level",
-                            "id": "e2",
+                            "id": "e1",
                             "kind": "single-category",
                             "message": "TLP Level allows one value; TLP:GREEN and TLP:RED were given."
                         }
@@ -1202,7 +1168,7 @@
                                 }
                             ],
                             "rendered": "TLP:RED",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         },
                         {
                             "adds": [],
@@ -1224,7 +1190,7 @@
                                 }
                             ],
                             "rendered": "TLP:GREEN",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         }
                     ],
                     "recognition": {
@@ -1241,7 +1207,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1302,7 +1268,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1348,7 +1314,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1361,7 +1327,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1374,7 +1340,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1387,7 +1353,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1451,24 +1417,8 @@
                                     "conceptId": "TLP_RED"
                                 }
                             ],
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Contributor 1: Only one TLP level may be specified",
-                            "ruleId": "exclusive-tlp"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_GREEN"
-                                },
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_RED"
-                                }
-                            ],
                             "categoryId": "tlp_level",
-                            "id": "e4",
+                            "id": "e3",
                             "kind": "single-category",
                             "message": "Contributor 1: TLP Level allows one value; TLP:GREEN and TLP:RED were given."
                         }
@@ -1487,7 +1437,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1533,7 +1483,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1546,7 +1496,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1607,7 +1557,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1668,7 +1618,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1729,7 +1679,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1738,7 +1688,7 @@
         "bb37bde9a29aa291f886fef27a08d15a02ce9edc9474629a3eaabba490c4fe13": {
             "body": [
                 {
-                    "aliases": ["CLEAR", "TLP:CLEAR", "WHITE", "TLP:WHITE"],
+                    "aliases": ["WHITE", "TLP:WHITE"],
                     "categories": ["tlp_level"],
                     "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:CLEAR), https://www.first.org/tlp/",
                     "color": { "background": "#000000", "text": "#ffffff" },
@@ -1752,7 +1702,7 @@
                     "views": { "default": "TLP:CLEAR", "short": "CLEAR" }
                 },
                 {
-                    "aliases": ["GREEN", "TLP:GREEN"],
+                    "aliases": [],
                     "categories": ["tlp_level"],
                     "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:GREEN), https://www.first.org/tlp/",
                     "color": { "background": "#000000", "text": "#33ff00" },
@@ -1766,7 +1716,7 @@
                     "views": { "default": "TLP:GREEN", "short": "GREEN" }
                 },
                 {
-                    "aliases": ["AMBER", "TLP:AMBER"],
+                    "aliases": [],
                     "categories": ["tlp_level"],
                     "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:AMBER), https://www.first.org/tlp/",
                     "color": { "background": "#000000", "text": "#ffc000" },
@@ -1780,7 +1730,7 @@
                     "views": { "default": "TLP:AMBER", "short": "AMBER" }
                 },
                 {
-                    "aliases": ["AMBER+STRICT", "TLP:AMBER+STRICT"],
+                    "aliases": [],
                     "categories": ["tlp_level"],
                     "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:AMBER+STRICT), https://www.first.org/tlp/",
                     "color": { "background": "#000000", "text": "#ffc000" },
@@ -1797,7 +1747,7 @@
                     }
                 },
                 {
-                    "aliases": ["RED", "TLP:RED"],
+                    "aliases": [],
                     "categories": ["tlp_level"],
                     "citation": "FIRST Traffic Light Protocol v2.0, TLP Definitions (TLP:RED), https://www.first.org/tlp/",
                     "color": { "background": "#000000", "text": "#ff2b2b" },
@@ -1812,7 +1762,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1876,24 +1826,8 @@
                                     "conceptId": "TLP_RED"
                                 }
                             ],
-                            "id": "e3",
-                            "kind": "rule",
-                            "message": "Contributor 2: Only one TLP level may be specified",
-                            "ruleId": "exclusive-tlp"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_GREEN"
-                                },
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_RED"
-                                }
-                            ],
                             "categoryId": "tlp_level",
-                            "id": "e4",
+                            "id": "e3",
                             "kind": "single-category",
                             "message": "Contributor 2: TLP Level allows one value; TLP:GREEN and TLP:RED were given."
                         }
@@ -1912,7 +1846,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1925,7 +1859,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1971,7 +1905,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2035,7 +1969,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2044,7 +1978,7 @@
         "dbb3840bb4c4f69bce87a697b8ea49d4e3e413951a2b81b562b636f22b37981c": {
             "body": [{ "id": "default", "label": "Default" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2090,7 +2024,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2135,7 +2069,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2196,7 +2130,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2242,7 +2176,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2268,7 +2202,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2332,7 +2266,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2345,7 +2279,7 @@
                 "message": "The marking request is invalid."
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2437,24 +2371,8 @@
                                     "conceptId": "TLP_RED"
                                 }
                             ],
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "Only one TLP level may be specified",
-                            "ruleId": "exclusive-tlp"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_GREEN"
-                                },
-                                {
-                                    "categoryId": "tlp_level",
-                                    "conceptId": "TLP_RED"
-                                }
-                            ],
                             "categoryId": "tlp_level",
-                            "id": "e2",
+                            "id": "e1",
                             "kind": "single-category",
                             "message": "TLP Level allows one value; TLP:GREEN and TLP:RED were given."
                         }
@@ -2482,7 +2400,7 @@
                                 }
                             ],
                             "rendered": "TLP:RED",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         },
                         {
                             "adds": [],
@@ -2504,7 +2422,7 @@
                                 }
                             ],
                             "rendered": "TLP:GREEN",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         }
                     ],
                     "recognition": {
@@ -2521,7 +2439,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b7cd83d84b0f93979393d79ff9ed7850fcb2a9aa8a5f64bd90ddd79db50e9c2f",
+                "x-ezclassify-resolved-composition": "ea6c6b69cff50f72bffc01b92208b71460a1d9aad2cc0c55f22b195df3b072b4",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
