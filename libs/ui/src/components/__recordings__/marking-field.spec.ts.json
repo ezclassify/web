@@ -331,7 +331,32 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "message": "Remove UNRESTRICTED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "rendered": "SEALED",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "message": "Remove SEALED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "rendered": "UNRESTRICTED",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "rendered": "UNRESTRICTED/SEALED",
                     "renders": {},
                     "suggestionsFor": {
@@ -717,7 +742,32 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "message": "Remove UNRESTRICTED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "rendered": "SEALED",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "message": "Remove SEALED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "rendered": "UNRESTRICTED",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",

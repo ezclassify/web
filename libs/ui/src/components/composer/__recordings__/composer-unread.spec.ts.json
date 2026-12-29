@@ -9306,16 +9306,36 @@
                             "id": "e1",
                             "kind": "single-category",
                             "message": "Level allows one value; OPEN and SEALED were given."
-                        },
-                        {
-                            "id": "e2",
-                            "kind": "invalid-render",
-                            "message": "`line` could not write `OPEN` (unframable): `level`: this field was given 2 values (`OPEN`, `SEALED`) and declares no separator, so nothing says where one ends and the next begins."
                         }
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "SEALED" }
+                            ],
+                            "message": "Remove OPEN.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "OPEN" }
+                            ],
+                            "rendered": "SEALED",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "OPEN" }
+                            ],
+                            "message": "Remove SEALED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "SEALED" }
+                            ],
+                            "rendered": "OPEN",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "line",
@@ -10222,16 +10242,47 @@
                             "id": "e1",
                             "kind": "single-category",
                             "message": "Level allows one value; OPEN and SEALED were given."
-                        },
-                        {
-                            "id": "e2",
-                            "kind": "invalid-render",
-                            "message": "`line` could not write `OPEN` (unframable): `level`: this field was given 2 values (`OPEN`, `SEALED`) and declares no separator, so nothing says where one ends and the next begins."
                         }
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "SEALED"
+                                },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "NOPOST"
+                                }
+                            ],
+                            "message": "Remove OPEN.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "OPEN" }
+                            ],
+                            "rendered": "SEALED//NOPOST",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "NOPOST"
+                                }
+                            ],
+                            "message": "Remove SEALED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "SEALED" }
+                            ],
+                            "rendered": "OPEN//NOPOST",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "line",
@@ -15490,11 +15541,6 @@
                             "id": "e2",
                             "kind": "unmatched-token",
                             "message": "\"QX\" was not recognized: it matched no known concept and will be kept visible in the rendered marking."
-                        },
-                        {
-                            "id": "e3",
-                            "kind": "invalid-render",
-                            "message": "`line` could not write `OPEN` (unframable): `level`: this field was given 2 values (`OPEN`, `SEALED`) and declares no separator, so nothing says where one ends and the next begins."
                         }
                     ],
                     "inputWasValid": false,
@@ -26946,16 +26992,36 @@
                             "id": "e1",
                             "kind": "single-category",
                             "message": "Level allows one value; OPEN and SEALED were given."
-                        },
-                        {
-                            "id": "e2",
-                            "kind": "invalid-render",
-                            "message": "`line` could not write `OPEN` (unframable): `level`: this field was given 2 values (`OPEN`, `SEALED`) and declares no separator, so nothing says where one ends and the next begins."
                         }
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "SEALED" }
+                            ],
+                            "message": "Remove OPEN.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "OPEN" }
+                            ],
+                            "rendered": "SEALED",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "OPEN" }
+                            ],
+                            "message": "Remove SEALED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "SEALED" }
+                            ],
+                            "rendered": "OPEN",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "line",

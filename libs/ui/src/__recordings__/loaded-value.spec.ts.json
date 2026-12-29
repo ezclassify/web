@@ -303,7 +303,32 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "B" }
+                            ],
+                            "message": "Remove LEVEL A.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "A" }
+                            ],
+                            "rendered": "LEVEL B",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "A" }
+                            ],
+                            "message": "Remove LEVEL B.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "B" }
+                            ],
+                            "rendered": "LEVEL A",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "default",
@@ -4005,7 +4030,34 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "B" },
+                                { "categoryId": "tag", "conceptId": "X" }
+                            ],
+                            "message": "Remove LEVEL A.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "A" }
+                            ],
+                            "rendered": "LEVEL B//TAG-X",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "A" },
+                                { "categoryId": "tag", "conceptId": "X" }
+                            ],
+                            "message": "Remove LEVEL B.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "B" }
+                            ],
+                            "rendered": "LEVEL A//TAG-X",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "rendered": "LEVEL A/LEVEL B//TAG-X",
                     "renders": {},
                     "suggestionsFor": {

@@ -718,11 +718,6 @@
                             "id": "e2",
                             "kind": "single-category",
                             "message": "TLP Level allows one value; TLP:GREEN and TLP:RED were given."
-                        },
-                        {
-                            "id": "e3",
-                            "kind": "invalid-render",
-                            "message": "`default` could not write `TLP_GREEN` (unframable): `tlp_level`: this field was given 2 values (`TLP_GREEN`, `TLP_RED`) and declares no separator, so nothing says where one ends and the next begins."
                         }
                     ],
                     "inputWasValid": false,
@@ -748,7 +743,7 @@
                                 }
                             ],
                             "rendered": "TLP:RED",
-                            "resolves": ["e1", "e2", "e3"]
+                            "resolves": ["e1", "e2"]
                         },
                         {
                             "adds": [],
@@ -770,7 +765,7 @@
                                 }
                             ],
                             "rendered": "TLP:GREEN",
-                            "resolves": ["e1", "e2", "e3"]
+                            "resolves": ["e1", "e2"]
                         }
                     ],
                     "recognition": {
@@ -1182,11 +1177,6 @@
                             "id": "e2",
                             "kind": "single-category",
                             "message": "TLP Level allows one value; TLP:GREEN and TLP:RED were given."
-                        },
-                        {
-                            "id": "e3",
-                            "kind": "invalid-render",
-                            "message": "`default` could not write `TLP_GREEN` (unframable): `tlp_level`: this field was given 2 values (`TLP_GREEN`, `TLP_RED`) and declares no separator, so nothing says where one ends and the next begins."
                         }
                     ],
                     "inputWasValid": false,
@@ -1212,7 +1202,7 @@
                                 }
                             ],
                             "rendered": "TLP:RED",
-                            "resolves": ["e1", "e2", "e3"]
+                            "resolves": ["e1", "e2"]
                         },
                         {
                             "adds": [],
@@ -1234,7 +1224,7 @@
                                 }
                             ],
                             "rendered": "TLP:GREEN",
-                            "resolves": ["e1", "e2", "e3"]
+                            "resolves": ["e1", "e2"]
                         }
                     ],
                     "recognition": {
@@ -2467,11 +2457,6 @@
                             "id": "e2",
                             "kind": "single-category",
                             "message": "TLP Level allows one value; TLP:GREEN and TLP:RED were given."
-                        },
-                        {
-                            "id": "e3",
-                            "kind": "invalid-render",
-                            "message": "`default` could not write `TLP_GREEN` (unframable): `tlp_level`: this field was given 2 values (`TLP_GREEN`, `TLP_RED`) and declares no separator, so nothing says where one ends and the next begins."
                         }
                     ],
                     "inputWasValid": false,
@@ -2497,7 +2482,7 @@
                                 }
                             ],
                             "rendered": "TLP:RED",
-                            "resolves": ["e1", "e2", "e3"]
+                            "resolves": ["e1", "e2"]
                         },
                         {
                             "adds": [],
@@ -2519,7 +2504,7 @@
                                 }
                             ],
                             "rendered": "TLP:GREEN",
-                            "resolves": ["e1", "e2", "e3"]
+                            "resolves": ["e1", "e2"]
                         }
                     ],
                     "recognition": {
