@@ -7,11 +7,12 @@ import { EzClassifyUI } from '../src/index';
 
 let form: EzClassifyUI | undefined;
 
-/** Mount the field over a Context of the runtime at `baseUrl`. */
+/** Mount the field, holding `value`, over a Context of the runtime at `baseUrl`. */
 export async function openField(
     baseUrl: string,
     contextId: string,
     kind: string,
+    value = '',
 ): Promise<void> {
     form?.destroy();
     document.body.innerHTML = `<form id="one-field">
@@ -19,6 +20,7 @@ export async function openField(
         <input id="marking" data-ezclassify-controller="${kind}" />
         <button type="button">Next</button>
     </form>`;
+    document.querySelector('input')!.value = value;
     const client = await connectContext({
         baseUrl,
         contextId,

@@ -13,19 +13,23 @@ import { installReplayer } from '../../libs/ui-tools/src/record-replay/playwrigh
 const UI = path.resolve(import.meta.dirname, '../../libs/ui');
 const FIELD_PAGE = path.join(UI, 'test-fixtures/one-field-page.ts');
 const EMPTY_PAGE = path.join(UI, 'test-fixtures/empty-page.html');
-const { responses } = JSON.parse(
-    readFileSync(
-        path.join(
-            UI,
-            'src/components/composer/__recordings__/composer-unread.spec.ts.json',
-        ),
-        'utf8',
-    ),
+
+/** A unit spec's recordings, and the one scheme they hold, by its runtime id. */
+function recorded(file: string) {
+    const { responses } = JSON.parse(
+        readFileSync(path.join(UI, 'src/components', file), 'utf8'),
+    );
+    const contextId = Object.values<{ body?: { contextId?: string } }>(
+        responses,
+    )
+        .map((answer) => answer.body?.contextId)
+        .find((id) => id?.startsWith('sbx-'))!;
+    return { responses, contextId };
+}
+
+const { responses, contextId: CONTEXT_ID } = recorded(
+    'composer/__recordings__/composer-unread.spec.ts.json',
 );
-/** The one scheme those recordings hold, under the id the runtime gave it. */
-const CONTEXT_ID = Object.values<{ body?: { contextId?: string } }>(responses)
-    .map((answer) => answer.body?.contextId)
-    .find((id) => id?.startsWith('sbx-'))!;
 
 test.beforeEach(({}, info) => {
     test.skip(info.project.name !== 'vanilla-example', 'Shared field behavior');
@@ -109,5 +113,33 @@ test('a pick from the whole list keeps text nobody could read', async ({
     await expect(page.locator('.ez-composer__result')).toContainText(
         'is not recognized',
     );
+    expect(wire.misses).toEqual([]);
+});
+
+test('an accepted fix keeps both values one typed value became', async ({
+    page,
+    baseURL,
+}) => {
+    const { responses, contextId } = recorded(
+        '__recordings__/fix-keeps-values.spec.ts.json',
+    );
+    const wire = installReplayer(page, responses, { allowlist: [/\/v1\//] });
+    await page.goto(`/@fs${EMPTY_PAGE}`);
+    await page.evaluate(
+        async ([url, base, id, value]) =>
+            (await import(url!)).openField(base, id, 'marking', value),
+        [`/@fs${FIELD_PAGE}`, baseURL, contextId, 'OPEN/CLOSED//JOINED'],
+    );
+    const input = page.getByRole('combobox');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await page.locator('.ez-status-mark--tools').click();
+    await page.getByRole('button', { name: 'Remove OPEN' }).click();
+    await expect(input).toHaveValue('CLOSED//SEALED//NOTED');
+    await expect(input).not.toHaveAttribute('aria-invalid', 'true');
+    const stored = await page.evaluate(
+        async (url) => (await import(url)).stored(),
+        `/@fs${FIELD_PAGE}`,
+    );
+    expect(stored).toEqual(['control:SEALED', 'level:CLOSED', 'note:NOTED']);
     expect(wire.misses).toEqual([]);
 });
