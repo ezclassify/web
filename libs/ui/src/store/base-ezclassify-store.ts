@@ -1,4 +1,5 @@
 import type { MarkingPlacement } from '../scheme-parts';
+import type { PhraseSource } from '../attached-phrases';
 /**
  * Shared base for the framework `EzClassifyStore` adapters.
  *
@@ -41,7 +42,10 @@ import type { MarkingPlacement } from '../scheme-parts';
  */
 
 import { acceptedValue, judgedAsHeld, keepsSource } from '../loaded-value';
-import { validApartFromCoverage } from '../coverage-findings';
+import {
+    refusedContributor,
+    validApartFromCoverage,
+} from '../coverage-findings';
 import { defaultSurfaceOf, resolveOutput } from '../format-resolver';
 import { placementUnderScheme } from '../scheme-parts';
 import {
@@ -49,12 +53,19 @@ import {
     recoveringSurface,
     type Recovery,
 } from '../context-recovery';
-import type { Assertion, ConceptSuggestion, Warning } from '@ezclassify/types';
+import type {
+    Assertion,
+    ConceptSuggestion,
+    ValidationError,
+    Warning,
+} from '@ezclassify/types';
+import { t } from '../i18n';
 import {
     assertionFactKey,
     assertionOriginKey,
     assertionSetsEqual,
     takenFromWhole,
+    withoutRefusedMark,
     withoutTakenFromWhole,
 } from '../assertion-identity';
 // Type-only import: `ezclassify-store.ts` subclasses this module's
@@ -78,6 +89,7 @@ import {
     EMPTY_FACET_STATE,
     SOLE_BUCKET,
     destroyedStores,
+    displayedOnly,
     facetStateEqual,
     reflectingNativeSeed,
     storeWarnings,
@@ -129,6 +141,9 @@ interface ResolvedBucket {
 /** A level of the rollup tree: a collection id, or `null` for the page. */
 type LevelId = string | null;
 
+/** Names the error the store itself reports, beside the engine's own. */
+export const HELD_REFUSAL = 'ezclassify-held-refusal';
+
 const pendingAggregates = new WeakSet<EzClassifyAggregate>();
 
 /**
@@ -148,6 +163,34 @@ interface LevelInputs {
      * rollup.
      */
     stale: Set<BucketKey>;
+    /** Buckets with a contributor that was refused. */
+    refused: Set<BucketKey>;
+}
+
+/**
+ * The facts a marking gives a rollup. They keep the mark of a refused marking,
+ * so the engine refuses what they make and names the contributor. A marking
+ * refused only for how it compares with its whole or its parts still says what
+ * it says, as it does when the engine reads it as text on its own.
+ */
+function contributedFacts(state: EzClassifyState): Assertion[] {
+    return validApartFromCoverage(state)
+        ? withoutRefusedMark(state.assertions)
+        : state.assertions;
+}
+
+/**
+ * A rollup with a contributor that was refused: what could be read of it, not
+ * valid and flagged as missing the rest, with facts no answer can be made
+ * from.
+ */
+function refusedRollup(state: EzClassifyState): EzClassifyState {
+    return {
+        ...state,
+        valid: false,
+        stale: true,
+        assertions: refusedFacts(state.assertions),
+    };
 }
 
 /**
@@ -173,6 +216,16 @@ function aggregateDigest(aggregate: EzClassifyAggregate): string {
             )
             .map(([bucket, state]) => [bucket, rollupDigest(state)]),
     );
+}
+
+/** `assertions` with the mark of a refused marking on each. */
+function refusedFacts(assertions: readonly Assertion[]): Assertion[] {
+    return assertions.map((one) => ({ ...one, refused: true }));
+}
+
+/** The error of a marking that is not valid for what its facts cannot say. */
+function notAccepted(message: string): ValidationError {
+    return { id: HELD_REFUSAL, kind: 'refused-assertion', message };
 }
 
 function isEmptyState(state: EzClassifyState): boolean {
@@ -401,7 +454,12 @@ interface MarkingListener {
 }
 
 interface MarkingEntry {
+    /** What the store shows of the marking: its draft, else its commit. */
     cell: ReactiveCell<EzClassifyState>;
+    /** What the marking was last committed as. */
+    committed: EzClassifyState;
+    /** What a field shows but could not commit (see `showDraft`). */
+    draft?: EzClassifyState;
     listeners: Set<MarkingListener>;
     /** A verdict can be restored only for the latest requested contributors. */
     aggregate?: {
@@ -423,6 +481,22 @@ interface TextLayer {
 /** A layer stated as assertions. */
 interface AssertionLayer {
     assertions: Assertion[];
+    /**
+     * The facts came from a refused marking. Facts cannot say what was refused
+     * about it, such as a word nobody could read, so on their own they never
+     * make it valid.
+     */
+    refused?: true;
+    /**
+     * The text the marking was seeded with before these facts. It is the
+     * marking as long as it reads as them: it holds what they leave out.
+     */
+    source?: TextLayer;
+    /**
+     * The application seeded these facts before the page read the field they
+     * belong to, so that read does not start the marking over.
+     */
+    awaitsField?: true;
 }
 
 /**
@@ -445,6 +519,8 @@ interface MarkingLayers {
          * clears the category.
          */
         categories: Map<string, Assertion[]>;
+        /** The facts came from a refused marking (see AssertionLayer). */
+        refused?: true;
     };
 }
 
@@ -794,6 +870,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return this.markings.get(id)?.cell.get() ?? EMPTY_EZCLASSIFY_STATE;
     }
 
+    /**
+     * The marking as committed, whatever draft a field keeps beside it.
+     *
+     * @internal
+     */
+    committedState(id: string): EzClassifyState {
+        return this.markings.get(id)?.committed ?? EMPTY_EZCLASSIFY_STATE;
+    }
+
     subscribe(
         id: string,
         listener: (state: EzClassifyState) => void,
@@ -806,6 +891,43 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return () => {
             entry.listeners.delete(wrapped);
         };
+    }
+
+    /**
+     * Show what a field holds but could not commit, or stop showing it. The
+     * committed marking stays as it was for every other field. A host reading
+     * the store sees the marking the page shows, which is not valid.
+     *
+     * @internal
+     */
+    showDraft(
+        id: string,
+        draft: Pick<EzClassifyState, 'rendered' | 'assertions'> | null,
+    ): void {
+        if (this.destroyed) return;
+        const entry = this.ensureEntry(id);
+        if (!draft && !entry.draft) return;
+        entry.draft = draft
+            ? {
+                  rendered: draft.rendered,
+                  renders: {},
+                  assertions: refusedFacts(draft.assertions),
+                  valid: false,
+                  errors: [notAccepted(t('marking.draftRefused'))],
+              }
+            : undefined;
+        entry.cell.set(entry.draft ?? entry.committed);
+        this.tellShown(entry);
+    }
+
+    /**
+     * Tell the listeners what the store shows of a marking whose commit has not
+     * changed. The fields bound to it skip this; see `subscribeCommitted`.
+     */
+    private tellShown(entry: MarkingEntry): void {
+        const shown = entry.draft ?? { ...entry.committed };
+        displayedOnly.add(shown);
+        for (const l of entry.listeners) l.fn(shown);
     }
 
     /**
@@ -832,7 +954,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const key = JSON.stringify(this.documentPartsResolver?.(id));
         if (this.judgedParts.get(id) === key) return;
         this.judgedParts.set(id, key);
-        if (this.get(id) === EMPTY_EZCLASSIFY_STATE) {
+        if (this.committedState(id) === EMPTY_EZCLASSIFY_STATE) {
             void this.refreshFacets(id, EMPTY_EZCLASSIFY_STATE);
             return;
         }
@@ -902,6 +1024,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (refusal !== undefined) throw refusal;
     }
 
+    /** @internal */
+    phraseSource(id: string): PhraseSource | undefined {
+        // A marking that holds nothing has nothing attached, and its Context
+        // may not have loaded.
+        return this.committedState(id).assertions.length > 0
+            ? this.bucketOf(id).engine.getSchemeMeta()
+            : undefined;
+    }
+
     /** Throw unless the scheme of `id`'s bucket declares `output`. */
     private assertDeclaredOutput(
         id: string,
@@ -962,6 +1093,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 }
             }
             edits.rendered = { text: rendered };
+            this.releaseRefusal(id);
             for (const categoryId of edits.categories.keys()) {
                 if (this.isDefaultScope(id, categoryId))
                     edits.categories.delete(categoryId);
@@ -1018,15 +1150,33 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             // again.
             if (assertions.some(takenFromWhole)) this.standInParts.add(id);
             const { edits } = this.layersOf(id);
+            const committed = this.committedState(id).assertions;
+            const changed = changedCategories(committed, assertions);
             const stated = options?.categories?.length
                 ? options.categories
-                : changedCategories(this.get(id).assertions, assertions);
+                : changed;
             for (const categoryId of stated) {
                 edits.categories.set(
                     categoryId,
-                    assertions.filter((a) => a.categoryId === categoryId),
+                    withoutRefusedMark(
+                        assertions.filter((a) => a.categoryId === categoryId),
+                    ),
                 );
             }
+            // Facts taken from a refused marking bring its refusal with them,
+            // unless this marking already carries it. Any other change is the
+            // author's correction.
+            const carried = new Set(
+                committed.filter((a) => a.refused).map(assertionFactKey),
+            );
+            if (
+                assertions.some(
+                    (a) => a.refused && !carried.has(assertionFactKey(a)),
+                )
+            )
+                edits.refused = true;
+            else if ([...stated].some((category) => changed.has(category)))
+                this.releaseRefusal(id);
             return this.recompose(id, { source, assertions });
         });
     }
@@ -1063,6 +1213,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             edits.aggregate = contributors;
             delete edits.rendered;
             edits.categories.clear();
+            this.releaseRefusal(id);
             return this.recompose(id, { source });
         });
     }
@@ -1073,7 +1224,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (!edits.aggregate) return;
         delete edits.aggregate;
         edits.categories.clear();
-        for (const assertion of this.get(id).assertions) {
+        for (const assertion of this.committedState(id).assertions) {
             const values = edits.categories.get(assertion.categoryId) ?? [];
             values.push(assertion);
             edits.categories.set(assertion.categoryId, values);
@@ -1108,13 +1259,44 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         });
     }
 
+    /**
+     * Seed a marking with the text its field was served with, unless the
+     * application already seeded it with facts that text does not replace.
+     *
+     * @internal
+     */
+    seedServed(id: string, rendered: string): Promise<void> {
+        if (this.destroyed) return Promise.reject(this.destroyedError());
+        return this.afterContextLoad(id, () =>
+            this.keepsEarlySeed(id, rendered)
+                ? this.recompose(id)
+                : this.seedRendered(id, rendered),
+        );
+    }
+
+    /** Whether the facts an application seeded first stay the marking. */
+    private keepsEarlySeed(id: string, text: string): boolean {
+        const baseline = this.layers.get(id)?.baseline;
+        if (!baseline || !('assertions' in baseline) || !baseline.awaitsField)
+            return false;
+        delete baseline.awaitsField;
+        // The field is empty, or already shows these facts. Any other text of a
+        // refused marking says what they leave out.
+        if (!text || text === this.committedState(id).rendered) return true;
+        if (!baseline.refused) return false;
+        baseline.source = { text };
+        return true;
+    }
+
     /** @internal Seed a native field, checking that its served text still holds. */
     seedRenderedFromHost(id: string, readNative: () => string): Promise<void> {
         if (this.destroyed) return Promise.reject(this.destroyedError());
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
         return this.afterContextLoad(id, () => {
-            this.layersOf(id).baseline = { text: readNative() };
+            const text = readNative();
+            if (this.keepsEarlySeed(id, text)) return this.recompose(id);
+            this.layersOf(id).baseline = { text };
             return this.recompose(id, { readNative });
         });
     }
@@ -1151,7 +1333,22 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const unplaced = this.unplacedError(id);
         if (unplaced) return Promise.reject(unplaced);
         return this.afterContextLoad(id, () => {
-            this.layersOf(id).baseline = { assertions };
+            const layers = this.layersOf(id);
+            const refused = assertions.some((a) => a.refused);
+            const prior = layers.baseline;
+            const source = prior && ('text' in prior ? prior : prior.source);
+            layers.baseline = {
+                assertions: withoutRefusedMark(assertions),
+                ...(refused ? { refused: true } : {}),
+                ...(prior || this.committedMarkings.has(id)
+                    ? {}
+                    : { awaitsField: true }),
+                // Facts that leave something out do not replace the text that
+                // says it. Any other facts state the whole marking.
+                ...((refused || assertions.length === 0) && source?.text
+                    ? { source }
+                    : {}),
+            };
             return this.recompose(id);
         });
     }
@@ -1415,6 +1612,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                     state = cleared.state;
                 }
             }
+            this.refuseCarried(id, state);
             this.keepRepairs(id, state);
             // Settled before its commit asks for the rollups it contributes to.
             this.endPublish(id, publish);
@@ -1502,7 +1700,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             state.recognition?.status !== 'complete'
         )
             return;
-        const previous = this.get(id).assertions;
+        const previous = this.committedState(id).assertions;
         const changed = changedCategories(previous, state.assertions);
         if (!changed.size) return;
         // A rule may reject a concept across all its values. An input error
@@ -1586,6 +1784,53 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         return undefined;
     }
 
+    /** The author changed the marking, so what it was refused for is past. */
+    private releaseRefusal(id: string): void {
+        const { baseline, edits } = this.layersOf(id);
+        delete edits.refused;
+        if (baseline && 'assertions' in baseline) delete baseline.refused;
+    }
+
+    /**
+     * Keep a marking stated by a refused marking's facts not valid while the
+     * engine finds nothing wrong with the facts themselves.
+     */
+    private refuseCarried(id: string, state: EzClassifyState): void {
+        const layers = this.layers.get(id);
+        if (!layers) return;
+        const { baseline, edits } = layers;
+        const refused =
+            edits.refused ||
+            (!edits.aggregate &&
+                !edits.rendered &&
+                baseline &&
+                'assertions' in baseline &&
+                baseline.refused &&
+                !this.standsAsText(id, baseline));
+        if (!refused || isEmptyState(state) || !validApartFromCoverage(state))
+            return;
+        // In place: the warnings and choices of a reading are kept by it.
+        Object.assign(state, {
+            valid: false,
+            assertions: refusedFacts(state.assertions),
+            errors: [...state.errors, notAccepted(t('marking.savedRefused'))],
+            proposedFixes: [],
+        } satisfies Partial<EzClassifyState>);
+    }
+
+    /** Whether seeded facts came with a text that reads as them. */
+    private standsAsText(id: string, layer: AssertionLayer): boolean {
+        if (!layer.source?.read) return false;
+        const own = (assertions: Assertion[]) =>
+            withoutTakenFromWhole(assertions).filter((a) =>
+                this.isDefaultScope(id, a.categoryId),
+            );
+        return assertionSetsEqual(
+            own(layer.source.read.assertions),
+            own(layer.assertions),
+        );
+    }
+
     /** Carry each settled edit forward so a later edit cannot undo a repair. */
     private keepRepairs(id: string, state: EzClassifyState): void {
         const edits = this.layers.get(id)?.edits;
@@ -1593,7 +1838,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         for (const categoryId of edits.categories.keys()) {
             edits.categories.set(
                 categoryId,
-                state.assertions.filter((a) => a.categoryId === categoryId),
+                withoutRefusedMark(
+                    state.assertions.filter((a) => a.categoryId === categoryId),
+                ),
             );
         }
     }
@@ -1618,7 +1865,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                 kind: 'aggregate',
                 contributors: edits.aggregate,
             };
-        const stated = edits.rendered ?? baseline;
+        const seeded =
+            baseline && 'assertions' in baseline ? baseline : undefined;
+        if (seeded?.source && !edits.rendered && !seeded.source.read)
+            return { kind: 'unread', layer: seeded.source };
+        const stated =
+            edits.rendered ??
+            (seeded && this.standsAsText(id, seeded)
+                ? { ...seeded.source!, embedded: undefined }
+                : baseline);
         const editedAssertions = [...edits.categories.values()].flat();
         const editedIn =
             (defaultScope: boolean) =>
@@ -1876,7 +2131,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         // one. An empty marking has nothing to write; its next change is
         // written in the new output.
         this.dropReadings(markingId);
-        const held = this.get(markingId);
+        const held = this.committedState(markingId);
         if (
             this.hasCompositionInFlight(markingId) ||
             (this.committedMarkings.has(markingId) &&
@@ -2010,7 +2265,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (whole === null)
                 void this.recomputeLevel(this.levelOfWhole(contributorId));
             else {
-                const current = this.get(whole);
+                const current = this.committedState(whole);
                 if (current.aggregate) {
                     const missing = this.hasIncompleteSource(whole);
                     if (missing && !current.stale) this.commit(whole, current);
@@ -2131,6 +2386,16 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     }
 
     /**
+     * Forget an editor's entry list with the editor that wrote it. An editor
+     * mounted later under the same id names its own entries.
+     *
+     * @internal
+     */
+    releaseEntryIds(editorId: string): void {
+        this.entryLists.delete(editorId);
+    }
+
+    /**
      * Subscribe first, then read the entry list so hydration cannot miss a
      * commit.
      */
@@ -2237,6 +2502,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (!entry) {
             entry = {
                 cell: this.createCell(EMPTY_EZCLASSIFY_STATE),
+                committed: EMPTY_EZCLASSIFY_STATE,
                 listeners: new Set(),
             };
             this.markings.set(id, entry);
@@ -2417,7 +2683,11 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const suggestFor = parts.document
             ? [...(this.facetEntries.get(id) ?? [])].flatMap(
                   ([category, entry]) =>
-                      entry.listeners.size ? [category] : [],
+                      // Other scopes are asked on their own; see
+                      // suggestForFacets.
+                      entry.listeners.size && this.isDefaultScope(id, category)
+                          ? [category]
+                          : [],
               )
             : [];
         const answer = engine.process(input, {
@@ -2564,15 +2834,21 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (!state.aggregate && !this.loadWaits.has(id)) delete entry.aggregate;
         if (state.aggregate && this.hasIncompleteSource(id))
             state = { ...state, valid: false, stale: true };
+        // The refused mark repeats the verdict beside it, coverage errors
+        // included, and those leave what the parts read unchanged.
         const wholeReading = (value: EzClassifyState) =>
             JSON.stringify([
                 value.rendered,
                 validApartFromCoverage(value),
                 value.recognition?.status,
-                value.assertions,
+                value.assertions.map((fact) => ({
+                    ...fact,
+                    refused: undefined,
+                })),
             ]);
-        const before = wholeReading(entry.cell.get());
-        entry.cell.set(state);
+        const before = wholeReading(entry.committed);
+        entry.committed = state;
+        entry.cell.set(entry.draft ?? state);
         // A released row has no committed value for a later seed to fall back to.
         const released = !this.layers.has(id);
         if (released) this.committedMarkings.delete(id);
@@ -2594,6 +2870,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             }
             l.fn(state);
         }
+        if (entry.draft) this.tellShown(entry);
         // A part reaches its level only through its whole's rollup; a whole
         // contributes its stated value to its level directly.
         const partOfWhole = this.partOfByMarking.get(id);
@@ -2622,7 +2899,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         queueMicrotask(() => {
             if (!this.facetsAwaitingRefresh.delete(markingId)) return;
             if (this.hasCompositionInFlight(markingId)) return;
-            void this.refreshFacets(markingId, this.get(markingId));
+            void this.refreshFacets(markingId, this.committedState(markingId));
         });
     }
 
@@ -2635,7 +2912,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         if (!byCategory) return;
         for (const entry of byCategory.values()) {
             if (entry.listeners.size > 0 && !entry.current) {
-                void this.refreshFacets(markingId, this.get(markingId));
+                void this.refreshFacets(
+                    markingId,
+                    this.committedState(markingId),
+                );
                 return;
             }
         }
@@ -2745,14 +3025,15 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * fanned-out one produce the same user-visible result for the same
      * failure.
      *
-     * A document uses the options from its own process result. A picker mounted
-     * later asks with the same parts and every scope's facts. Other markings
-     * prefer `suggestForCategories`, which answers a whole scope in one call
-     * and owns the per-category exclusion itself. A form with a dozen facet
-     * pickers costs a dozen round trips per commit through the `suggest`
-     * fan-out and one per scope through the batch call; the resulting
-     * {@link FacetState} is identical either way, which is why this is a feature
-     * detection and not a contract change.
+     * A document uses the options from its own process result for its default
+     * scope. A picker of another scope, or one mounted later, asks with the
+     * same parts and every scope's facts, once per scope. Other markings prefer
+     * `suggestForCategories`, which answers a whole scope in one call and owns
+     * the per-category exclusion itself. A form with a dozen facet pickers
+     * costs a dozen round trips per commit through the `suggest` fan-out and
+     * one per scope through the batch call; the resulting {@link FacetState} is
+     * identical either way, which is why this is a feature detection and not a
+     * contract change.
      *
      * @param categoryIds - Subscribed categories, in listener-registration
      *   order.
@@ -2780,46 +3061,57 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const parts = this.documentPartsResolver?.(markingId);
         if (committed === EMPTY_EZCLASSIFY_STATE)
             this.judgedParts.set(markingId, JSON.stringify(parts));
-        if (parts) {
-            let options = this.documentChoices.get(committed);
-            if (!options || categoryIds.some((id) => !options?.[id])) {
-                try {
-                    const read = await engine.process(state.assertions, {
-                        document: { parts: [...parts] },
-                        suggestFor: categoryIds,
-                        signal,
-                    });
-                    options = read.suggestionsFor;
-                } catch {
-                    return categoryIds.map(() => null);
-                }
+        const scopeIndex = this.resolveScopeIndex(markingId);
+        const scopeOf = (categoryId: string): string | undefined =>
+            scopeIndex.byCategory.get(categoryId) ?? scopeIndex.defaultScope;
+        // One call per distinct scope, not per category: a request carries a
+        // single scope, and a marking's categories can span an alternate scope
+        // (an authority block) as well as the default. Asked without a scope,
+        // an alternate scope's choices would wait for the marking itself to be
+        // established.
+        const byScope = (ids: readonly string[]) => {
+            const groups = new Map<string | undefined, string[]>();
+            for (const categoryId of ids) {
+                const scope = scopeOf(categoryId);
+                const group = groups.get(scope);
+                if (group) group.push(categoryId);
+                else groups.set(scope, [categoryId]);
             }
+            return groups;
+        };
+        if (parts) {
+            const known = this.documentChoices.get(committed) ?? {};
+            const missing = categoryIds.filter((id) => !known[id]);
+            const answers = await Promise.all(
+                Array.from(byScope(missing), async ([scope, group]) => {
+                    try {
+                        const read = await engine.process(state.assertions, {
+                            document: { parts: [...parts] },
+                            suggestFor: group,
+                            ...(scope === scopeIndex.defaultScope
+                                ? {}
+                                : { scope }),
+                            signal,
+                        });
+                        return read.suggestionsFor ?? {};
+                    } catch {
+                        return {};
+                    }
+                }),
+            );
+            const options: typeof known = Object.assign({}, known, ...answers);
             return categoryIds.map(
                 (id) =>
-                    options?.[id]?.suggestions.filter(
+                    options[id]?.suggestions.filter(
                         (s): s is ConceptSuggestion =>
                             s.kind === 'concept' && s.categoryId === id,
                     ) ?? null,
             );
         }
-        const scopeIndex = this.resolveScopeIndex(markingId);
-        const scopeOf = (categoryId: string): string | undefined =>
-            scopeIndex.byCategory.get(categoryId) ?? scopeIndex.defaultScope;
-
         if (engine.suggestForCategories) {
-            // One call per distinct scope, not per category: the batch option
-            // bag carries a single scope, and a marking's categories can span
-            // an alternate scope (an authority block) as well as the default.
-            const byScope = new Map<string | undefined, string[]>();
-            for (const categoryId of categoryIds) {
-                const scope = scopeOf(categoryId);
-                const group = byScope.get(scope);
-                if (group) group.push(categoryId);
-                else byScope.set(scope, [categoryId]);
-            }
             const answers = new Map<string, ConceptSuggestion[] | null>();
             await Promise.all(
-                Array.from(byScope, async ([scope, group]) => {
+                Array.from(byScope(categoryIds), async ([scope, group]) => {
                     try {
                         const results = await Promise.resolve(
                             engine.suggestForCategories!(
@@ -2899,7 +3191,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * the whole has since changed is never carried forward.
      */
     private wholeContext(wholeId: string): MarkingPlacement | undefined {
-        const state = this.markings.get(wholeId)?.cell.get();
+        const state = this.markings.get(wholeId)?.committed;
         if (!state || (!state.rendered && !state.assertions.length))
             return undefined;
         const canonical =
@@ -3333,6 +3625,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     private gatherLevel(level: LevelId): LevelInputs {
         const sets = new Map<BucketKey, Assertion[][]>();
         const stale = new Set<BucketKey>();
+        const refused = new Set<BucketKey>();
         const touch = (bucket: BucketKey): Assertion[][] => {
             let list = sets.get(bucket);
             if (!list) {
@@ -3355,7 +3648,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                     node.id,
                 ).get().byBucket) {
                     const list = touch(bucket);
-                    if (state.assertions.length) list.push(state.assertions);
+                    if (state.assertions.length || refusedContributor(state))
+                        list.push(contributedFacts(state));
+                    if (refusedContributor(state)) refused.add(bucket);
                     if (state.stale) stale.add(bucket);
                 }
                 continue;
@@ -3364,12 +3659,17 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (this.keptOut(wholeId)) continue;
             const bucket = this.wholeBucketKey(wholeId);
             if (bucket === undefined) continue;
-            const stated = this.markings.get(wholeId)?.cell.get().assertions;
-            if (stated?.length) touch(bucket).push(stated);
+            const stated = this.markings.get(wholeId)?.committed;
+            if (stated && refusedContributor(stated)) {
+                refused.add(bucket);
+                touch(bucket).push(contributedFacts(stated));
+            } else if (stated?.assertions.length)
+                touch(bucket).push(contributedFacts(stated));
             if (this.wholeHasParts(wholeId)) {
                 const rollup = this.wholeRollupCells.get(wholeId)?.get();
                 if (rollup?.assertions.length)
-                    touch(bucket).push(rollup.assertions);
+                    touch(bucket).push(contributedFacts(rollup));
+                if (rollup && refusedContributor(rollup)) refused.add(bucket);
                 if (rollup?.stale) stale.add(bucket);
                 // No-rollup on a whole with parts would drop its content.
                 if (this.noRollupMarkings.has(wholeId)) stale.add(bucket);
@@ -3385,10 +3685,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
             if (wholeId !== null || this.levelOfWhole(contributorId) !== level)
                 continue;
             const bucket = this.bucketKeyOf(contributorId);
-            if (bucket !== undefined) stale.add(bucket);
-            else for (const held of sets.keys()) stale.add(held);
+            for (const held of bucket !== undefined ? [bucket] : sets.keys())
+                refused.add(held);
         }
-        return { sets, stale };
+        return { sets, stale, refused };
     }
 
     /**
@@ -3440,7 +3740,8 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         for (const [bucket, sets] of inputs.sets) {
             let state: EzClassifyState;
             if (sets.length === 0) {
-                if (!inputs.stale.has(bucket)) continue;
+                if (!inputs.stale.has(bucket) && !inputs.refused.has(bucket))
+                    continue;
                 state = EMPTY_EZCLASSIFY_STATE;
             } else {
                 state =
@@ -3450,11 +3751,12 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
                     ) ??
                     current.byBucket.get(bucket)!;
             }
-            if (inputs.stale.has(bucket) && !state.stale)
+            if (inputs.refused.has(bucket)) state = refusedRollup(state);
+            else if (inputs.stale.has(bucket) && !state.stale)
                 state = { ...state, stale: true };
             byBucket.set(bucket, state);
         }
-        for (const bucket of inputs.stale) {
+        for (const bucket of [...inputs.stale, ...inputs.refused]) {
             if (!byBucket.has(bucket))
                 byBucket.set(bucket, {
                     ...EMPTY_EZCLASSIFY_STATE,
@@ -3486,7 +3788,10 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const controller = new AbortController();
         this.wholeRollupAborts.set(wholeId, controller);
         const bucket = this.wholeBucketKey(wholeId);
-        const { sets, mismatched } = this.gatherContributors(wholeId, bucket);
+        const { sets, mismatched, refused } = this.gatherContributors(
+            wholeId,
+            bucket,
+        );
         const next = await (bucket === undefined || sets.length === 0
             ? EMPTY_EZCLASSIFY_STATE
             : this.rollupResult(
@@ -3516,8 +3821,9 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         const before = cell.get();
         const resolved = this.flagMissing(
             wholeId,
-            next ?? this.heldState(before),
+            next ?? (refused ? before : this.heldState(before)),
             mismatched,
+            refused,
         );
         if (resolved !== null && !this.staysEmpty(cell, resolved)) {
             cell.set(resolved);
@@ -3622,20 +3928,23 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
      * part, one computed over a contributor that read only part of its source
      * is missing the rest, and one that had to leave out a part of another
      * bucket, or a part kept out of rollups, is missing that part. Each says it
-     * is held rather than current.
+     * is held rather than current. A rollup with a part that was refused does
+     * not stand.
      */
     private flagMissing(
         wholeId: string,
         state: EzClassifyState | null,
         mismatched: boolean,
+        refused: boolean,
     ): EzClassifyState | null {
+        if (state && (refused || this.hasIncompleteSource(wholeId)))
+            return refusedRollup(state);
         if (!state || state.stale) return state;
         if (mismatched) return { ...state, stale: true };
         for (const id of this.failedMarkings) {
             if (this.partOfByMarking.get(id) === wholeId)
                 return { ...state, stale: true };
         }
-        if (this.hasIncompleteSource(wholeId)) return { ...state, stale: true };
         for (const id of this.noRollupMarkings) {
             if (this.partOfByMarking.get(id) === wholeId)
                 return { ...state, stale: true };
@@ -3654,7 +3963,7 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
     private gatherContributors(
         wholeId: string,
         bucket: BucketKey | undefined,
-    ): { sets: Assertion[][]; mismatched: boolean } {
+    ): { sets: Assertion[][]; mismatched: boolean; refused: boolean } {
         const parts = this.inDocumentOrder(
             [...this.partOfByMarking]
                 .filter(([, parent]) => parent === wholeId)
@@ -3662,16 +3971,22 @@ export abstract class BaseEzClassifyStore implements EzClassifyStore {
         );
         const sets: Assertion[][] = [];
         let mismatched = false;
+        let refused = false;
         for (const { id } of parts) {
-            const assertions = this.markings.get(id)?.cell.get().assertions;
+            const part = this.markings.get(id)?.committed;
             if (this.bucketKeyOf(id) !== bucket) {
-                if (this.layers.has(id) || assertions?.length)
+                if (this.layers.has(id) || part?.assertions.length)
                     mismatched = true;
                 continue;
             }
-            if (assertions?.length) sets.push(assertions);
+            if (!part) continue;
+            // One that was refused with nothing read still takes its place, so
+            // the engine names it.
+            if (refusedContributor(part)) refused = true;
+            else if (part.assertions.length === 0) continue;
+            sets.push(contributedFacts(part));
         }
-        return { sets, mismatched };
+        return { sets, mismatched, refused };
     }
 
     /**

@@ -251,71 +251,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "0e637653e9c65778e27db3b3fbb52022edc8ca24d52f57179dae7b2d3c980fb5": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "marked-test",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "marked-test",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "S",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "U" },
-                                { "categoryId": "level", "conceptId": "S" }
-                            ],
-                            "id": "e1",
-                            "kind": "invalid-contributor",
-                            "message": "Contributor 1 did not produce a complete valid input outcome."
-                        },
-                        {
-                            "affectedConcepts": [
-                                { "categoryId": "level", "conceptId": "U" },
-                                { "categoryId": "level", "conceptId": "S" }
-                            ],
-                            "categoryId": "level",
-                            "id": "e2",
-                            "kind": "single-category",
-                            "message": "Contributor 1: Level allows one value; U and S were given."
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["S"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "S",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "3343d8110bb8f2bcbb0c3e3c43dab100a50e48f4f7ba56979a95e3701d929528",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "0eea6d65377f60d93bc6e638d23a3fa99155065e46733359bb8bec631d8a3373": {
             "body": {
                 "resolution": {
@@ -494,12 +429,14 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -535,7 +472,32 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "message": "Remove U.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "rendered": "S",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "message": "Remove S.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "rendered": "U",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "portion",
@@ -1177,12 +1139,14 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -1218,7 +1182,32 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "message": "Remove U.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "rendered": "S",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "message": "Remove S.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "rendered": "U",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "portion",
@@ -1430,6 +1419,66 @@
             "method": "POST",
             "statusCode": 200
         },
+        "43e8b8c99e64c54468ac762039b095017894139c225ccbc7912a9816f7f1556c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "marked-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "marked-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "S",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3343d8110bb8f2bcbb0c3e3c43dab100a50e48f4f7ba56979a95e3701d929528",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "47ac6cc13f7eaba2b1ac91d3dc74af7a64ce1c49ea972271e51763cd4cfa02f1": {
             "body": {
                 "resolution": {
@@ -1547,7 +1596,7 @@
             "method": "POST",
             "statusCode": 200
         },
-        "47acbafaa55d4996f0c3bcb154de87286bc2e89943d1873612fc6833e3c36576": {
+        "47d8e3d51283f33fbb5bf567ad5cdf67966b7c74c629718d1128c3e21b127492": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1568,10 +1617,36 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
-                    "errors": [],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "U" },
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "U" },
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e3",
+                            "kind": "single-category",
+                            "message": "Contributor 1: Level allows one value; U and S were given."
+                        }
+                    ],
                     "explanations": [
                         {
                             "categoryId": "level",
@@ -1581,7 +1656,7 @@
                     ],
                     "notices": [],
                     "rendered": "S",
-                    "valid": true,
+                    "valid": false,
                     "warnings": []
                 }
             },
@@ -2501,6 +2576,51 @@
             "method": "POST",
             "statusCode": 200
         },
+        "756dcb94230fe3b17ebaf62a93b6ba30f2bd8d7ccd9932cb4b52ff3ab170564c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "marked-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "marked-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "S",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["S"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "S",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3343d8110bb8f2bcbb0c3e3c43dab100a50e48f4f7ba56979a95e3701d929528",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "79929a20424320a58c8e6edba4d451ae8cc824c077e35f83fb78e0e34d3686b7": {
             "body": {
                 "resolution": {
@@ -2702,6 +2822,66 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "228913b7698cf13100fc594259624ba94d25e54c668b832d32234be3b952c887",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7cc8f4438b9577bc10d75cb8e7231a50425fa9400ba02d6286c6a9d2ef982bd6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "marked-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "marked-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "U",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["U"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "U",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3343d8110bb8f2bcbb0c3e3c43dab100a50e48f4f7ba56979a95e3701d929528",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3051,12 +3231,14 @@
                                         "categoryId": "level",
                                         "conceptId": "U",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     },
                                     {
                                         "categoryId": "level",
                                         "conceptId": "S",
                                         "confidence": "certain",
+                                        "refused": true,
                                         "source": "parse"
                                     }
                                 ],
@@ -3760,6 +3942,7 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -5336,6 +5519,7 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -5480,6 +5664,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],

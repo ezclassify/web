@@ -1,0 +1,2349 @@
+{
+    "engineVersion": "1.0.0-dev.30",
+    "openapiVersion": "1.0.0-dev.30",
+    "responses": {
+        "02b708f960568c99627016551129bef25e80d12d7b41ba8468f461d592a1c4de": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CLOSED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SEALED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "note",
+                            "concepts": ["NOTED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0a5e81e690550b9150afcc7d2d0a7380cb4a07164566e24df8993f514e3234b9": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "OPEN",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [
+                            {
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CLOSED"
+                                    },
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "OPEN"
+                                    }
+                                ],
+                                "field": "level"
+                            }
+                        ],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "OPEN" },
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "single-category",
+                            "message": "Level allows one value; OPEN and CLOSED were given."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CLOSED"
+                                },
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                },
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "message": "Remove OPEN.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "OPEN" }
+                            ],
+                            "rendered": "CLOSED//SEALED//NOTED",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                },
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "message": "Remove CLOSED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "rendered": "OPEN//SEALED//NOTED",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "rendered": "OPEN/CLOSED//SEALED//NOTED",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0adb1577d201b737dade7191aaca3e6aee3b2fa2da3cd8150692b075214707a4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "OPEN",
+                            "description": "",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "OPEN",
+                            "name": "OPEN",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "OPEN" }
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "description": "",
+                            "group": "Level",
+                            "kind": "concept",
+                            "label": "CLOSED",
+                            "name": "CLOSED",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "CLOSED" }
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "description": "",
+                            "group": "Control",
+                            "kind": "concept",
+                            "label": "SEALED",
+                            "name": "SEALED",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "SEALED" }
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "description": "",
+                            "group": "Note",
+                            "kind": "concept",
+                            "label": "NOTED",
+                            "name": "NOTED",
+                            "order": 0,
+                            "selected": true,
+                            "views": { "default": "NOTED" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0f68339b8ce6f94cc886520bb0ee008285c94517b765e013b47b17470b62055d": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "OPEN",
+                    "name": "OPEN",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 1,
+                    "views": { "default": "OPEN" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "CLOSED",
+                    "name": "CLOSED",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 2,
+                    "views": { "default": "CLOSED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["control"],
+                    "id": "SEALED",
+                    "name": "SEALED",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "SEALED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["note"],
+                    "id": "JOINED",
+                    "name": "JOINED",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "JOINED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["note"],
+                    "id": "NOTED",
+                    "name": "NOTED",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "NOTED" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "26ee3716db209a5a5ef2e63f7b5eb09393b224efd9e5a268aabbac8f90db3cf4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "line",
+                        "scope": "default",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "287d3e97fa91aa07c71cc4ad44a4fdda4084ca20d8beb618ed414336403e485a": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "38a64346af5630e93ab66b91ba532e0bb98006c3198109c68829812a1e4b6208": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "defaultOutputFormat": "line",
+                            "inner": "OPEN/CLOSED//JOINED",
+                            "marking": "(OPEN/CLOSED//JOINED)",
+                            "proposedFixes": [],
+                            "role": "part",
+                            "span": { "end": 21, "start": 0 },
+                            "validation": {
+                                "appliedFixes": [
+                                    {
+                                        "action": "remove",
+                                        "kind": "rule",
+                                        "message": "Rule \"closed-splits-joined\": removed \"JOINED\" from category \"Note\"",
+                                        "removes": [
+                                            {
+                                                "categoryId": "note",
+                                                "conceptId": "JOINED"
+                                            }
+                                        ],
+                                        "ruleId": "closed-splits-joined",
+                                        "triggerConceptIds": ["CLOSED"]
+                                    },
+                                    {
+                                        "action": "add",
+                                        "adds": [
+                                            {
+                                                "categoryId": "control",
+                                                "conceptId": "SEALED"
+                                            }
+                                        ],
+                                        "kind": "rule",
+                                        "message": "Rule \"closed-splits-joined\": added \"SEALED\" to category \"Control\" in place of \"JOINED\"",
+                                        "ruleId": "closed-splits-joined",
+                                        "triggerConceptIds": ["CLOSED"]
+                                    },
+                                    {
+                                        "action": "add",
+                                        "adds": [
+                                            {
+                                                "categoryId": "note",
+                                                "conceptId": "NOTED"
+                                            }
+                                        ],
+                                        "kind": "rule",
+                                        "message": "Rule \"closed-splits-joined\": added \"NOTED\" to category \"Note\" in place of \"JOINED\"",
+                                        "ruleId": "closed-splits-joined",
+                                        "triggerConceptIds": ["CLOSED"]
+                                    }
+                                ],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "OPEN",
+                                        "confidence": "certain",
+                                        "refused": true,
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CLOSED",
+                                        "confidence": "certain",
+                                        "refused": true,
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "control",
+                                        "conceptId": "SEALED",
+                                        "confidence": "inferred",
+                                        "refused": true,
+                                        "source": "replacement",
+                                        "sourceRule": "closed-splits-joined"
+                                    },
+                                    {
+                                        "categoryId": "note",
+                                        "conceptId": "NOTED",
+                                        "confidence": "inferred",
+                                        "refused": true,
+                                        "source": "replacement",
+                                        "sourceRule": "closed-splits-joined"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [
+                                        {
+                                            "assertions": [
+                                                {
+                                                    "categoryId": "level",
+                                                    "conceptId": "CLOSED"
+                                                },
+                                                {
+                                                    "categoryId": "level",
+                                                    "conceptId": "OPEN"
+                                                }
+                                            ],
+                                            "field": "level"
+                                        }
+                                    ],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "OPEN"
+                                        },
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "CLOSED"
+                                        },
+                                        {
+                                            "categoryId": "control",
+                                            "conceptId": "SEALED"
+                                        },
+                                        {
+                                            "categoryId": "note",
+                                            "conceptId": "NOTED"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [
+                                    {
+                                        "affectedConcepts": [
+                                            {
+                                                "categoryId": "level",
+                                                "conceptId": "OPEN"
+                                            },
+                                            {
+                                                "categoryId": "level",
+                                                "conceptId": "CLOSED"
+                                            }
+                                        ],
+                                        "categoryId": "level",
+                                        "id": "e1",
+                                        "kind": "single-category",
+                                        "message": "Level allows one value; OPEN and CLOSED were given."
+                                    }
+                                ],
+                                "inputWasValid": false,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "line",
+                                    "scope": "default",
+                                    "status": "partial",
+                                    "unmatched": []
+                                },
+                                "rendered": "OPEN/CLOSED//SEALED//NOTED",
+                                "valid": false,
+                                "warnings": []
+                            },
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "425329d6b29ab3f7703a0f05181253b99d2584f504406d500653df2abcbac9f6": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CLOSED"
+                                },
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                },
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e3",
+                            "kind": "single-category",
+                            "message": "Contributor 1: Level allows one value; OPEN and CLOSED were given."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CLOSED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SEALED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "note",
+                            "concepts": ["NOTED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "42b2ed678bc78322a0946226ffa62f69ddc7a99ad17650a4791534cd1cd12565": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 1, "status": "complete" },
+                    "results": [
+                        {
+                            "defaultOutputFormat": "line",
+                            "inner": "CLOSED//SEALED//NOTED",
+                            "marking": "(CLOSED//SEALED//NOTED)",
+                            "proposedFixes": [],
+                            "role": "part",
+                            "span": { "end": 23, "start": 0 },
+                            "validation": {
+                                "appliedFixes": [],
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CLOSED",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "control",
+                                        "conceptId": "SEALED",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    },
+                                    {
+                                        "categoryId": "note",
+                                        "conceptId": "NOTED",
+                                        "confidence": "certain",
+                                        "source": "parse"
+                                    }
+                                ],
+                                "assessment": {
+                                    "collapsed": [],
+                                    "conflicts": [],
+                                    "emitted": [
+                                        {
+                                            "categoryId": "level",
+                                            "conceptId": "CLOSED"
+                                        },
+                                        {
+                                            "categoryId": "control",
+                                            "conceptId": "SEALED"
+                                        },
+                                        {
+                                            "categoryId": "note",
+                                            "conceptId": "NOTED"
+                                        }
+                                    ],
+                                    "omitted": [],
+                                    "unrepresentable": []
+                                },
+                                "errors": [],
+                                "inputWasValid": true,
+                                "notices": [],
+                                "recognition": {
+                                    "inputFormat": "line",
+                                    "scope": "default",
+                                    "status": "complete",
+                                    "unmatched": []
+                                },
+                                "rendered": "CLOSED//SEALED//NOTED",
+                                "valid": true,
+                                "warnings": []
+                            },
+                            "wrapped": true
+                        }
+                    ],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4585e515ff9139f134f2c7566972b9bbe45512ce573d3675f7493cbc55bbc07a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CLOSED"
+                                },
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                },
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e3",
+                            "kind": "single-category",
+                            "message": "Contributor 1: Level allows one value; OPEN and CLOSED were given."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CLOSED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SEALED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "note",
+                            "concepts": ["NOTED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4a0135af37cba06869308849fd2e36a496baf1dffc6454c418a05d48bf4ddfb9": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "control",
+                    "label": "Control",
+                    "required": false,
+                    "single": false
+                },
+                {
+                    "id": "note",
+                    "label": "Note",
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4b0c3996a6c65bb48dea6690b47d1927122f1025336dfcab35dd10346217ac9b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "remove",
+                            "kind": "rule",
+                            "message": "Rule \"closed-splits-joined\": removed \"JOINED\" from category \"Note\"",
+                            "removes": [
+                                { "categoryId": "note", "conceptId": "JOINED" }
+                            ],
+                            "ruleId": "closed-splits-joined",
+                            "triggerConceptIds": ["CLOSED"]
+                        },
+                        {
+                            "action": "add",
+                            "adds": [
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                }
+                            ],
+                            "kind": "rule",
+                            "message": "Rule \"closed-splits-joined\": added \"SEALED\" to category \"Control\" in place of \"JOINED\"",
+                            "ruleId": "closed-splits-joined",
+                            "triggerConceptIds": ["CLOSED"]
+                        },
+                        {
+                            "action": "add",
+                            "adds": [
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "kind": "rule",
+                            "message": "Rule \"closed-splits-joined\": added \"NOTED\" to category \"Note\" in place of \"JOINED\"",
+                            "ruleId": "closed-splits-joined",
+                            "triggerConceptIds": ["CLOSED"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "OPEN",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [
+                            {
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CLOSED"
+                                    },
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "OPEN"
+                                    }
+                                ],
+                                "field": "level"
+                            }
+                        ],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "OPEN" },
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "single-category",
+                            "message": "Level allows one value; OPEN and CLOSED were given."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CLOSED"
+                                },
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                },
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "message": "Remove OPEN.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "OPEN" }
+                            ],
+                            "rendered": "CLOSED//SEALED//NOTED",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                { "categoryId": "note", "conceptId": "JOINED" }
+                            ],
+                            "message": "Remove CLOSED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "rendered": "OPEN//JOINED",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "line",
+                        "scope": "default",
+                        "status": "partial",
+                        "unmatched": []
+                    },
+                    "rendered": "OPEN/CLOSED//SEALED//NOTED",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "4c477b7d9b5088c36bbd1d5c5a69d5a87792c618d954edc480d383d0dc6417f3": {
+            "body": {
+                "defaultOutputFormat": "line",
+                "defaultPartOutputFormat": "line",
+                "defaultWholeOutputFormat": "line",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "split-value",
+                "name": "Split value",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4df0736fbf1b376f5c3bb06b732e555e574fa5abd5068f1466d1e3ac0b7cbb00": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CLOSED"
+                                },
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                },
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CLOSED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SEALED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "note",
+                            "concepts": ["NOTED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "653a0fb66ecb30f5d805ec52878599fe9c8d4ad4dd0371c707102c24eff51a39": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "remove",
+                            "kind": "rule",
+                            "message": "Rule \"closed-splits-joined\": removed \"JOINED\" from category \"Note\"",
+                            "removes": [
+                                { "categoryId": "note", "conceptId": "JOINED" }
+                            ],
+                            "ruleId": "closed-splits-joined",
+                            "triggerConceptIds": ["CLOSED"]
+                        },
+                        {
+                            "action": "add",
+                            "adds": [
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                }
+                            ],
+                            "kind": "rule",
+                            "message": "Rule \"closed-splits-joined\": added \"SEALED\" to category \"Control\" in place of \"JOINED\"",
+                            "ruleId": "closed-splits-joined",
+                            "triggerConceptIds": ["CLOSED"]
+                        },
+                        {
+                            "action": "add",
+                            "adds": [
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "kind": "rule",
+                            "message": "Rule \"closed-splits-joined\": added \"NOTED\" to category \"Note\" in place of \"JOINED\"",
+                            "ruleId": "closed-splits-joined",
+                            "triggerConceptIds": ["CLOSED"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "OPEN",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [
+                            {
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CLOSED"
+                                    },
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "OPEN"
+                                    }
+                                ],
+                                "field": "level"
+                            }
+                        ],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "OPEN" },
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "single-category",
+                            "message": "Level allows one value; OPEN and CLOSED were given."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "recognition": {
+                        "inputFormat": "line",
+                        "scope": "default",
+                        "status": "partial",
+                        "unmatched": []
+                    },
+                    "rendered": "OPEN/CLOSED//SEALED//NOTED",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7d0a801f91da3faccabd9de3a18aa2773a9e2a9dc1eddae8bb026b78e44f2ab4": {
+            "body": {
+                "contextId": "sbx-d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "88223817edf3ef090469ad671a3758e0850fd3213d7a3428483a93c65cfd1859": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "control", "note"],
+                    "categorySeparators": {
+                        "control": "/",
+                        "level": "/",
+                        "note": "/"
+                    },
+                    "categoryViews": {
+                        "control": "default",
+                        "level": "default",
+                        "note": "default"
+                    },
+                    "id": "line",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "control": "//", "note": "//" },
+                    "surface": "default"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "916ed0322385f3df6205554986c617cb2e0bfdd2673857c39dee14c2e585824c": {
+            "body": {
+                "id": "split-value",
+                "scheme": {
+                    "id": "split-value",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "split-value",
+                        "roles": ["primary"],
+                        "selector": "split-value",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "94e8ab58c494b37566f8629075dee1fc8cf6bd9b23b353227248d6d307ba813e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CLOSED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SEALED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "note",
+                            "concepts": ["NOTED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "98297d472eef681ef7d58e944b490706941dafc4f1f2eaba4561d196da27ba88": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "suggestions": [
+                        {
+                            "categoryId": "note",
+                            "conceptId": "JOINED",
+                            "description": "",
+                            "gated": true,
+                            "group": "Note",
+                            "kind": "concept",
+                            "label": "JOINED",
+                            "name": "JOINED",
+                            "order": 0,
+                            "selected": false,
+                            "views": { "default": "JOINED" }
+                        }
+                    ],
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "99f9d90ef322c179f4bc3faf8fc05c19bd54c8a3cf606cb03592d0abf3af7b7f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "OPEN",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [
+                            {
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CLOSED"
+                                    },
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "OPEN"
+                                    }
+                                ],
+                                "field": "level"
+                            }
+                        ],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "OPEN" },
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "single-category",
+                            "message": "Level allows one value; OPEN and CLOSED were given."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CLOSED"
+                                },
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                },
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "message": "Remove OPEN.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "OPEN" }
+                            ],
+                            "rendered": "CLOSED//SEALED//NOTED",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                },
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "message": "Remove CLOSED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "rendered": "OPEN//SEALED//NOTED",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "rendered": "OPEN/CLOSED//SEALED//NOTED",
+                    "renders": {},
+                    "suggestionsFor": {
+                        "level": {
+                            "suggestions": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "OPEN",
+                                    "description": "",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "OPEN",
+                                    "name": "OPEN",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "OPEN" }
+                                },
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CLOSED",
+                                    "description": "",
+                                    "group": "Level",
+                                    "kind": "concept",
+                                    "label": "CLOSED",
+                                    "name": "CLOSED",
+                                    "order": 0,
+                                    "selected": false,
+                                    "views": { "default": "CLOSED" }
+                                }
+                            ],
+                            "warnings": []
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "9ad7f24a909929f5e38f5379db0f49561fbde8dab9e466338920f267f837bbb4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "a3c7fee559bbd0b7f66d92abd64bef134f7630c702701acc6324230291776e51": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CLOSED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SEALED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "note",
+                            "concepts": ["NOTED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ab46bc70496677ce98596be3c15e2ec29874d5f9b8cdc89206340c928dead001": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "b0959ece0039022ab7bd0dc266bf191bdcdfcf6e4d63deb1a1e0178e671adc65": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "remove",
+                            "kind": "rule",
+                            "message": "Rule \"closed-splits-joined\": removed \"JOINED\" from category \"Note\"",
+                            "removes": [
+                                { "categoryId": "note", "conceptId": "JOINED" }
+                            ],
+                            "ruleId": "closed-splits-joined",
+                            "triggerConceptIds": ["CLOSED"]
+                        },
+                        {
+                            "action": "add",
+                            "adds": [
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                }
+                            ],
+                            "kind": "rule",
+                            "message": "Rule \"closed-splits-joined\": added \"SEALED\" to category \"Control\" in place of \"JOINED\"",
+                            "ruleId": "closed-splits-joined",
+                            "triggerConceptIds": ["CLOSED"]
+                        },
+                        {
+                            "action": "add",
+                            "adds": [
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "kind": "rule",
+                            "message": "Rule \"closed-splits-joined\": added \"NOTED\" to category \"Note\" in place of \"JOINED\"",
+                            "ruleId": "closed-splits-joined",
+                            "triggerConceptIds": ["CLOSED"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "OPEN",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "replacement",
+                            "sourceRule": "closed-splits-joined"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [
+                            {
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CLOSED"
+                                    },
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "OPEN"
+                                    }
+                                ],
+                                "field": "level"
+                            }
+                        ],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "OPEN" },
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "single-category",
+                            "message": "Level allows one value; OPEN and CLOSED were given."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                {
+                                    "categoryId": "level",
+                                    "conceptId": "CLOSED"
+                                },
+                                {
+                                    "categoryId": "control",
+                                    "conceptId": "SEALED"
+                                },
+                                { "categoryId": "note", "conceptId": "NOTED" }
+                            ],
+                            "message": "Remove OPEN.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "OPEN" }
+                            ],
+                            "rendered": "CLOSED//SEALED//NOTED",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "OPEN" },
+                                { "categoryId": "note", "conceptId": "JOINED" }
+                            ],
+                            "message": "Remove CLOSED.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "CLOSED" }
+                            ],
+                            "rendered": "OPEN//JOINED",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "line",
+                        "scope": "default",
+                        "status": "partial",
+                        "unmatched": []
+                    },
+                    "rendered": "OPEN/CLOSED//SEALED//NOTED",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c5a791e54d219cd2b47ee20b108eeee60307c3a8ba36d21c3e380b4a40299ce3": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [
+                            {
+                                "assertions": [
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "CLOSED"
+                                    },
+                                    {
+                                        "categoryId": "level",
+                                        "conceptId": "OPEN"
+                                    }
+                                ],
+                                "field": "level"
+                            }
+                        ],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "OPEN" },
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "rendered": "OPEN/CLOSED//SEALED//NOTED"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "c80bd516366c4fd2da744f9725022ce117c93fee686094cf9bd29adcb6a02713": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e74552b9de91624b882f10a967cbddd91621dd42ca4b447b89a99285a5edcd41": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "line",
+                        "scope": "default",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "e7644988993478da4651d6e2db96e4de1a4d3c905ffcb6d74574fe2d034850ef": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "rendered": "CLOSED//SEALED//NOTED"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f5218fde8ef4d1fd0a6b5687a679beb193d65b6be6f366cd071beb63365b73fb": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "CLOSED",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "control",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "note",
+                            "conceptId": "NOTED",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["CLOSED"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "control",
+                            "concepts": ["SEALED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        },
+                        {
+                            "categoryId": "note",
+                            "concepts": ["NOTED"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "CLOSED//SEALED//NOTED",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f904ff885bb8d33159859e432e5e25b483b33e309ea538a82a66118752cb83b8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "split-value",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "split-value",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "CLOSED" },
+                            { "categoryId": "control", "conceptId": "SEALED" },
+                            { "categoryId": "note", "conceptId": "NOTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "rendered": "CLOSED//SEALED//NOTED"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d234f729f039ec8e63d70589398af29fc4c8a87d4ff54bb2872f91eba1a790bd",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        }
+    }
+}

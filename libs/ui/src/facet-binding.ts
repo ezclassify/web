@@ -1,4 +1,6 @@
 import type { Assertion } from '@ezclassify/types';
+import { committedState } from './store/committed';
+import { clearedWithCategory } from './attached-phrases';
 import type {
     EzClassifyState,
     EzClassifyStore,
@@ -102,6 +104,9 @@ export function selectedConceptIds(
  * store. The engine re-renders and validates the complete marking, and every
  * bound view receives the resulting state. The publish names its category, so
  * selecting the value already shown is an edit too.
+ *
+ * Clearing a category whose value the marking writes in one word with values of
+ * other categories clears those too. Choosing a different value keeps them.
  */
 export function publishFacetSelection(
     store: EzClassifyStore,
@@ -110,15 +115,19 @@ export function publishFacetSelection(
     selected: readonly EzClassifyFacetSelectionInput[],
     source?: PublishSource,
 ): Promise<void> {
+    const held = committedState(store, markingId).assertions;
+    const next = replaceFacetAssertions(held, categoryId, selected);
+    const rest = clearedWithCategory(
+        held,
+        categoryId,
+        next,
+        store.phraseSource?.(markingId),
+    );
     return store.publishAssertions(
         markingId,
-        replaceFacetAssertions(
-            store.get(markingId).assertions,
-            categoryId,
-            selected,
-        ),
+        replaceFacetAssertions(rest.assertions, categoryId, selected),
         source,
-        { categories: [categoryId] },
+        { categories: [categoryId, ...rest.categories] },
     );
 }
 
@@ -155,9 +164,10 @@ export function createEzClassifyFacetBinding(
 
     const snapshot = (): EzClassifyFacetSnapshot => {
         const marking = store.get(markingId);
-        const selectedAssertions = marking.assertions.filter(
-            (assertion) => assertion.categoryId === categoryId,
-        );
+        const selectedAssertions = committedState(
+            store,
+            markingId,
+        ).assertions.filter((assertion) => assertion.categoryId === categoryId);
         // Mapped from the filtered list rather than through
         // `selectedConceptIds`, which would walk the whole assertion set again
         // for an answer already in hand.

@@ -307,6 +307,7 @@ export class TagInput extends ComposerFieldBase {
             colorCoding: this.options.colorCoding,
             unprinted: this.unprinted,
             unwritten: this.unwrittenFact(),
+            filledDefault: (c, f) => this.filledDefaultNote(c, f),
             categoryOrder: this.chipCategoryOrder(),
             unread: this.unreadText,
             onRemoveAssertion: (c, f) => this.removeAssertion(c, f),
@@ -323,8 +324,15 @@ export class TagInput extends ComposerFieldBase {
                     }
                 }, 150);
             },
-            onChipCreated: (el, conceptId, categoryId, reason) =>
-                this.attachConceptTitle(el, conceptId, categoryId, reason),
+            onChipCreated: (el, conceptId, categoryId, reason, phrase) =>
+                phrase
+                    ? this.attachPhraseTitle(el, phrase)
+                    : this.attachConceptTitle(
+                          el,
+                          conceptId,
+                          categoryId,
+                          reason,
+                      ),
         });
 
         this.updateFilterPlaceholder();

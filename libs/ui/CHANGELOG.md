@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 1.0.0
 
-The first public release. The shared forms library that enhances native HTML
+The first official release. The shared forms library that enhances native HTML
 inputs with interactive marking components. It works over plain markup and
 underlies the React, Vue, and Angular integrations. It ships components, not
 policy: the engine is an adapter you provide.

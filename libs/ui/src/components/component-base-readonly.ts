@@ -35,6 +35,7 @@ import {
 } from '@ezclassify/types';
 import {
     withStatedAssertions,
+    withoutRefusedMark,
     withoutTakenFromWhole,
 } from '../assertion-identity';
 import type {
@@ -221,6 +222,12 @@ export interface ComponentInstance {
      */
     readsWhole?(): boolean;
     /**
+     * The mark in this field's prose, when the engine could not read all of it.
+     *
+     * @internal
+     */
+    unreadMark?(): string | undefined;
+    /**
      * Whether this component authors a whole marking of its own that its parts
      * are checked against. Defaults to true. A container that only aggregates
      * the parts it owns (a marked-textarea whose parts name it as their parent)
@@ -278,6 +285,12 @@ export interface WholeFindings {
     proposedFixes: NonNullable<ProcessResult['proposedFixes']>;
 }
 
+/** What a field shows but could not commit, and what could be read of it. */
+export interface RefusedDraft {
+    rendered: string;
+    assertions: Assertion[];
+}
+
 export interface ComponentOptions {
     formatId?: string;
     /**
@@ -303,6 +316,21 @@ export interface ComponentOptions {
      */
     scopes?: readonly string[];
     onChange?: (assertions: Assertion[], rendered: string) => void;
+    /**
+     * Called when the field starts or stops keeping text it could not commit,
+     * so the marking it shows is not the one it last reported: the draft, or
+     * null once it shows the reported one again.
+     *
+     * @internal
+     */
+    onDraftRefused?: (draft: RefusedDraft | null) => void;
+    /**
+     * Called when the author entered the value the field already holds, which
+     * states it again.
+     *
+     * @internal
+     */
+    onReentered?: () => void;
     /**
      * The id named by `data-ezclassify-facet-of`. This component edits one
      * category of that marking. Its host displays the validation result.
@@ -913,8 +941,8 @@ export abstract class ReadOnlyComponentBase
     /**
      * Whether the marking this field shows writes a fact, by the engine's
      * assessments of the forms it shows (see written-facts.ts). A fact the
-     * marking holds but writes nowhere, such as a member collapsed into its
-     * group's name, is not a value of the marking the author sees.
+     * marking holds but writes nowhere, such as a member a rule added for a
+     * written group, is not a value of the marking the author sees.
      */
     protected writtenFact(): WrittenFactTest {
         return writtenFactTest(
@@ -1264,7 +1292,10 @@ export abstract class ReadOnlyComponentBase
         assertions: Assertion[],
         options?: { format?: string },
     ) {
-        return this.engine.render(assertions, options?.format);
+        return this.engine.render(
+            withoutRefusedMark(assertions),
+            options?.format,
+        );
     }
 
     /** Engine.suggest, with only the facts the field states. */

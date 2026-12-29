@@ -61,8 +61,6 @@ scheme:
         label: Share With
         single: false
         rollup: intersection
-        collapse_groups: true
-        group_exclude: OUR_SCHOOL
         sort: alphabetical
       - id: in_class_recipients
         label: Read In Class With
@@ -404,6 +402,7 @@ scheme:
           - sharing
         position: 0
       - id: SHARE_WITH
+        list: share_recipients
         name: Share With
         definition: >
           Share With (list follows). You may send this to any school or school group named in the
@@ -420,6 +419,7 @@ scheme:
           - sharing
         position: 1
       - id: READ_IN_CLASS
+        list: in_class_recipients
         name: Read In Class
         definition: >
           Read In Class (list follows). Anyone at a school or school group in the list may look at
@@ -767,7 +767,7 @@ scheme:
             is: has_content
           - category: from_school
             is: count_eq 0
-      action: require
+      action: add
       target: OUR_SCHOOL
       category: from_school
       explanation: >-

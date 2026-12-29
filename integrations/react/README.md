@@ -316,16 +316,17 @@ owns, pass its `ReactEzClassifyStore` through the `store` prop of
 `<EzClassify>`. UI outside the form that needs the same state belongs inside
 the same `<EzClassify>`.
 
-For example, persist a marking's full assertion set with your document:
+Save a marking's text and its facts with your document:
 
 ```ts
-const markingToSave = store.get('document').assertions;
-const savedJson = JSON.stringify(markingToSave);
+const { rendered, assertions } = store.get('document');
+const savedJson = JSON.stringify({ rendered, assertions });
 ```
 
-On opening that document with its fresh form store, load those assertions with
-`await store.seedAssertions('document', savedAssertions)`. `savedAssertions` is
-the assertion array loaded from your document persistence. Save the native
+On opening that document with its fresh form store, load both, text first:
+`await store.seedRendered('document', rendered)`, then
+`await store.seedAssertions('document', assertions)`. A marking that was not
+valid when you saved it opens as not valid until the author corrects it. Save the native
 marked text fields as document content too, so their prose and inline markings
 remain available when rebuilding the form. Keep assertions when persisting
 structured marking state: a displayed format may omit alternate-scope

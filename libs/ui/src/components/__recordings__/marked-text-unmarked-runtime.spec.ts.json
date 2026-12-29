@@ -735,6 +735,66 @@
             "method": "POST",
             "statusCode": 200
         },
+        "20f03c8c0263f6c8a6c631bc43bf9fdf0a18bfc97243cba0463b3585321fc4bd": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-always",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-always",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cf4537be40accad8a6818c3f68e0c4d3379817ca0c8828624a306ba1edd9b9ac",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "24e931c8f032e6df0939fc797765d2a78d9dc66b3a59dae8ce36bbddfee05eb6": {
             "body": {
                 "resolution": {
@@ -1572,51 +1632,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "5b25a7180730f80a8db2d72bcb3a4cc3e40eefdeabf961a1e75fb35f08cb9937": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "unmarked-part",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "unmarked-part",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "cdcbf85d43dd87405a480b2c89b6d09fa6959d1e1f43da780a7ecfc1be14ae79",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "5baaff2c252596f3d153585d4423726ea484099c1415061e8865200b50e762c6": {
             "body": {
                 "resolution": {
@@ -1982,6 +1997,66 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "cf4537be40accad8a6818c3f68e0c4d3379817ca0c8828624a306ba1edd9b9ac",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "638196048fa562dc4a111ee0de237e7987cbddd8ec8ce2df62f12b884aea7734": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-part",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-part",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "cdcbf85d43dd87405a480b2c89b6d09fa6959d1e1f43da780a7ecfc1be14ae79",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3475,51 +3550,6 @@
             "method": "GET",
             "statusCode": 200
         },
-        "ccc03352b4119bdf6598f687c2c0734810a76d419abbb8826812fbf570f7ac81": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "unmarked-always",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "unmarked-always",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "LOW",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        }
-                    ],
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "level",
-                            "concepts": ["LOW"],
-                            "reason": "Selected the highest severity."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "LOW",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "cf4537be40accad8a6818c3f68e0c4d3379817ca0c8828624a306ba1edd9b9ac",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
         "d02e726dff13e55d5cf4bae5ab96aa154d214eb9c9cff7223247a0f2d8c7fe63": {
             "body": {
                 "resolution": {
@@ -3600,6 +3630,66 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "cdcbf85d43dd87405a480b2c89b6d09fa6959d1e1f43da780a7ecfc1be14ae79",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "d1039b9890554e431a151662a805de0907eb4b9e69113d812357a15b1122b2f3": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "unmarked-whole",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "unmarked-whole",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "HIGH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "level", "conceptId": "LOW" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 2: These facts come from a marking that was refused, so nothing made from them stands."
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["HIGH"],
+                            "reason": "Selected the highest severity."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "HIGH",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "622d59c8255217f67bb7c32a40acbb1da6cdcee35ae8bbe6f0ab0294a68117b1",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

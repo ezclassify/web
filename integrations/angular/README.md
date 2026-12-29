@@ -342,9 +342,13 @@ subscriptions return an unsubscribe function. `getWholeRollup(wholeId)` and
 `subscribeWholeRollup` read the parts only. Show a rolled-up state's `stale`
 flag as unresolved after a failed refresh.
 
-Persist structured assertions with your document, for example
-`JSON.stringify(store.get('document').assertions)`. A display format may omit
-alternate-scope categories or captured values. Save native title/body values
+Save a marking's text and its facts with your document: `rendered` and
+`assertions` from `store.get('document')`. The facts hold the alternate-scope
+categories and captured values a display format may omit, and the text holds any
+words nobody could read. To open the document again, call
+`await store.seedRendered(id, rendered)`, then
+`await store.seedAssertions(id, assertions)`. A marking that was not valid when
+you saved it opens as not valid until the author corrects it. Save native title/body values
 too, preserving their prose and inline markings. A marking that code seeds or
 saves needs an `id` on its field. The store's `valid` and `errors` describe the
 marking itself, not whole-versus-parts coverage. The whole MarkingField owns

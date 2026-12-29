@@ -41,7 +41,10 @@ import {
 } from './concept-description';
 import { AppliedFixHistory } from './applied-fix-history';
 import { createComposerPort } from './composer/composer-port';
-import { withoutTakenFromWhole } from '../assertion-identity';
+import {
+    withoutRefusedMark,
+    withoutTakenFromWhole,
+} from '../assertion-identity';
 import { renderViewRefused } from '../render-refusal';
 import {
     coveredCategoriesOf,
@@ -694,7 +697,7 @@ export class InlineMarkingEditor {
 
     /** Engine.render in the given format. */
     private callRender(assertions: Assertion[], format: string) {
-        return this.engine.render(assertions, format);
+        return this.engine.render(withoutRefusedMark(assertions), format);
     }
 
     private callProcess(input: string, opts: ProcessOptions) {

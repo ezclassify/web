@@ -131,7 +131,7 @@ export function browserLane(env, roots) {
     if (!licensed && (!scenario || scenario === 'cedar-valley')) {
         return {
             lane: 'cedar-valley',
-            testMatch: 'examples/document-form.spec.ts',
+            testMatch: 'examples/*.spec.ts',
             projects: EXAMPLES.map((example) => ({
                 name: example.name,
                 baseURL: `http://localhost:${example.appPort}`,

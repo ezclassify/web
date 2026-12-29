@@ -44,6 +44,18 @@ const GUIDED_FLOW_PAGE = path.resolve(
     '../../libs/ui/test-fixtures/guided-flow-page.ts',
 );
 
+/** A form saved and opened again, served the same way. */
+const REOPENED_FORM_PAGE = path.resolve(
+    import.meta.dirname,
+    '../../libs/ui/test-fixtures/reopened-form-page.ts',
+);
+
+/** A page of the example's server that holds nothing of the example. */
+const EMPTY_PAGE = path.resolve(
+    import.meta.dirname,
+    '../../libs/ui/test-fixtures/empty-page.html',
+);
+
 /** What the page sent and saw, for the assertions at the end. */
 interface Observed {
     /** Wire requests still waiting for an answer. */
@@ -608,6 +620,112 @@ for (const viewport of [
                 await page.evaluate(() => document.documentElement.scrollWidth),
             ).toBeLessThanOrEqual(viewport.width);
         });
+    });
+}
+
+test('shows a document with a refused part as not valid until the part is corrected', async ({
+    page,
+}) => {
+    const observed = observe(page);
+    await page.goto('/');
+    const body = page.locator('textarea.marked-textarea-input');
+    await expect(body).toBeVisible({ timeout: 60_000 });
+    await settle(observed);
+    const computed = page
+        .locator('[data-ezclassify-controller="banner"]')
+        .nth(1);
+    await expect(computed).toHaveText('CONFIDENTIAL');
+
+    const attachment = page.locator('textarea[role=combobox]').nth(1);
+    observed.step = 'refused-attachment';
+    await attachment.fill('CONFIDENTIAL//REDACTT');
+    await attachment.blur();
+    await settle(observed);
+    // The facts read are the ones a good part would give, so only the notice
+    // tells this document from one that is releasable as marked.
+    await expect(computed).toContainText('CONFIDENTIAL');
+    await expect(computed).toContainText(
+        'Not valid until these markings are corrected: Attachment marking (MarkingField).',
+    );
+
+    observed.step = 'corrected-attachment';
+    await attachment.fill('CONFIDENTIAL');
+    await attachment.blur();
+    await settle(observed);
+    await expect(computed).toHaveText('CONFIDENTIAL');
+    expect(observed.failures).toEqual([]);
+    expect(observed.errors).toEqual([]);
+});
+
+for (const text of [true, false]) {
+    test(`opens a refused part as not valid from its saved ${text ? 'text and facts' : 'facts alone'}`, async ({
+        page,
+    }, info) => {
+        test.skip(
+            info.project.name !== 'vanilla-example',
+            'Shared store behavior',
+        );
+        const observed = observe(page);
+        const settledForm = () => settle(observed);
+        await page.goto(`/@fs${EMPTY_PAGE}`);
+        const form = (call: 'openForm' | 'save' | 'load' | 'verdicts') =>
+            page.evaluateHandle(
+                async ([url, name]) => (await import(url))[name],
+                [`/@fs${REOPENED_FORM_PAGE}`, call],
+            );
+        const server = `http://127.0.0.1:4011`;
+        const open = async () => {
+            observed.step = 'open';
+            await (
+                await form('openForm')
+            ).evaluate((run, url) => run(url), server);
+            await settledForm();
+        };
+        const verdicts = async () =>
+            (await form('verdicts')).evaluate((run) => run());
+        const refusesItsWhole = async () => {
+            expect(await verdicts()).toEqual({
+                annex: false,
+                whole: false,
+                refused: true,
+            });
+            await expect(
+                page.locator('[data-ezclassify-controller="banner"]'),
+            ).toContainText(
+                'Not valid until these markings are corrected: Annex marking.',
+            );
+        };
+        const annex = page.locator('textarea[role=combobox]').nth(1);
+        const enter = async (value: string) => {
+            observed.step = `enter ${value}`;
+            await annex.fill(value);
+            await annex.blur();
+            await settledForm();
+        };
+
+        await open();
+        await enter('CONFIDENTIAL//REDACTT');
+        await refusesItsWhole();
+        const saved = await (await form('save')).evaluate((run) => run());
+
+        await open();
+        observed.step = 'load';
+        await (
+            await form('load')
+        ).evaluate((run, args) => run(...args), [saved, text] as const);
+        await settledForm();
+        await refusesItsWhole();
+        await expect(annex).toHaveValue(text ? 'C//REDACTT' : 'C');
+
+        await annex.fill('');
+        await enter('CONFIDENTIAL');
+        expect(await verdicts()).toEqual({
+            annex: true,
+            whole: true,
+            refused: false,
+        });
+        expect(observed.failures).toEqual([]);
+        expect(observed.errors).toEqual([]);
     });
 }
 

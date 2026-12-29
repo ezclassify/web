@@ -285,8 +285,8 @@ with an "Undo last edit" button. A MarkedTextArea's list puts each marking's
 changes under the marking as its text writes it, when more than one has
 changes. It lists only what the field's scopes write or
 what it changed, and only changes to what the marking writes: a fact a rule
-derived that the marking does not write, such as a member collapsed into its
-group's written name or a default no output prints, is not a change, so a
+derived that the marking does not write, such as a member its written
+group already covers or a default no output prints, is not a change, so a
 result whose only changes are such facts leaves the mark quiet. A value a rule
 added that the marking writes is listed, whether or not the author wrote it. The tools align with the field's leading edge and choose above or below when
 opened; their side stays fixed as content changes. Style hooks:

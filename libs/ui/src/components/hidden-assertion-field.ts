@@ -6,6 +6,7 @@
  * without rendering an editable widget.
  */
 
+import { withoutRefusedMark } from '../assertion-identity';
 import { whenLoaded } from '../context-recovery';
 import type {
     Assertion,
@@ -144,7 +145,7 @@ export class HiddenAssertionField implements ComponentInstance {
 
     private callRender(assertions: Assertion[], options?: { format?: string }) {
         const format = options?.format;
-        return this.engine.render(assertions, format);
+        return this.engine.render(withoutRefusedMark(assertions), format);
     }
 
     getRendered(): string {

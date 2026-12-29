@@ -1,3 +1,4 @@
+import { committedState, subscribeCommitted } from './store/committed';
 import type { MarkingPlacement } from './scheme-parts';
 import type { ContextSchemeEngineAdapter } from '@ezclassify/types';
 import type {
@@ -84,10 +85,14 @@ export function bindRequiredWhen(
         }
     }
 
-    const stop = store.subscribe(marking, (state) => void refresh(state));
-    const reread = () => void refresh(store.get(marking));
+    const stop = subscribeCommitted(
+        store,
+        marking,
+        (state) => void refresh(state),
+    );
+    const reread = () => void refresh(committedState(store, marking));
     const stopParent = sources.parent
-        ? store.subscribe(sources.parent, reread)
+        ? subscribeCommitted(store, sources.parent, reread)
         : undefined;
     const stopParts = sources.parts
         ? store.subscribeWholeRollup(marking, (state) => {

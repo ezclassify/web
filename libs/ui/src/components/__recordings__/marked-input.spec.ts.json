@@ -888,12 +888,14 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -929,7 +931,32 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "message": "Remove U.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "rendered": "S",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "message": "Remove S.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "rendered": "U",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "recognition": {
                         "corrections": [],
                         "inputFormat": "portion",
@@ -2119,6 +2146,37 @@
             "method": "GET",
             "statusCode": 200
         },
+        "b6a8865b12a5c097c364578300993bb1224731f3d3d187818d1e887502d9d34a": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mi-test",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mi-test",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "errors": [],
+                    "notices": [],
+                    "rendered": "",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3ccc1b53b4f5021db4bdfb52bcea0c888eb2474f1a60c5b287e44c342bfd5a0e",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "b851590f092d018f9011e1e8c12c8d28308f0a0c6659b4c5fa22cc3ddd779314": {
             "body": [],
             "headers": {
@@ -2910,7 +2968,7 @@
             "method": "GET",
             "statusCode": 200
         },
-        "e4126c5bb66b9fc9fd596093ec5e62900c207d383c67a0224776019f27363b1f": {
+        "e5a7a74e32b8133b000d4048a4daddd4127512c858964e57397d9b954caa2d90": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2931,6 +2989,7 @@
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -2945,12 +3004,17 @@
                             "message": "Contributor 1 did not produce a complete valid input outcome."
                         },
                         {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
                             "affectedConcepts": [
                                 { "categoryId": "level", "conceptId": "U" },
                                 { "categoryId": "level", "conceptId": "S" }
                             ],
                             "categoryId": "level",
-                            "id": "e2",
+                            "id": "e3",
                             "kind": "single-category",
                             "message": "Contributor 1: Level allows one value; U and S were given."
                         }
@@ -3334,12 +3398,14 @@
                             "categoryId": "level",
                             "conceptId": "U",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "S",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -3375,7 +3441,32 @@
                     ],
                     "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "message": "Remove U.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "rendered": "S",
+                            "resolves": ["e1"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "level", "conceptId": "U" }
+                            ],
+                            "message": "Remove S.",
+                            "removes": [
+                                { "categoryId": "level", "conceptId": "S" }
+                            ],
+                            "rendered": "U",
+                            "resolves": ["e1"]
+                        }
+                    ],
                     "rendered": "U/S",
                     "renders": {},
                     "valid": false,

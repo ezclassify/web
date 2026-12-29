@@ -16,7 +16,7 @@ describe('browser lanes', () => {
         expect(lane).toEqual(
             browserLane({ EZ_INTEGRATION_SCENARIO: 'cedar-valley' }, ROOTS),
         );
-        expect(lane.testMatch).toBe('examples/document-form.spec.ts');
+        expect(lane.testMatch).toBe('examples/*.spec.ts');
         expect(lane.projects.map((p: { name: string }) => p.name)).toEqual([
             'vanilla-example',
             'react-example',

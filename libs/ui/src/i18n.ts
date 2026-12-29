@@ -24,6 +24,11 @@ export const defaultLocale = {
         'Puts the marking back to what it was before your last edit.',
     'rollup.incomplete':
         'Some markings were not read, so this marking may be incomplete.',
+    'rollup.refused': 'Not valid until these markings are corrected: {names}.',
+    'marking.savedRefused':
+        'Not valid when it was saved. Check this marking and enter it again.',
+    'marking.draftRefused':
+        'The field shows a marking that was not accepted. Correct it there.',
     'banner.noMarking': 'No marking',
     'banner.pageMarking': 'Page marking',
     'banner.levelMarking': '{name} marking',
@@ -37,6 +42,7 @@ export const defaultLocale = {
     'aria.searchMarkings': 'Search markings',
     'aria.selectedMarkingsAndSearch': 'Selected markings and search',
     'aria.removeTag': 'Remove {name}',
+    'aria.writtenAs': '{name}, written {text}',
     'aria.inferredSuffix': ' (inferred)',
     'guide.scanFailed':
         'Unable to analyze text. Your selections are unchanged.',
@@ -330,6 +336,8 @@ export const defaultLocale = {
     'composer.unverified':
         'This text could not be checked. The result shown may be out of date.',
     'composer.actionFailed': 'That change could not be applied. Try again.',
+    'composer.unreadFirst':
+        'Correct or remove \u201c{text}\u201d first. It is not recognized where you typed it.',
     'share.notShared':
         'Your entry is kept, but it has not reached the rest of the page yet.',
     'share.retryLeave': 'Leave the field to try again.',
@@ -352,7 +360,11 @@ export const defaultLocale = {
      */
     'choice.requiresHint': 'Also needs {names}',
     'composer.matched': 'matched {text}',
+    /** After an edit left a category to its default, which goes unwritten. */
+    'field.defaultFilled': '{category} is now {value}',
     'composer.action.remove': 'removes it',
+    /** For a value the marking writes in one word with others: {text} is it. */
+    'composer.action.removeAttached': 'removes {text}',
     'composer.action.replace': 'replaces {label}',
     'composer.inferred': 'inferred',
     'composer.reordered': 'reordered',

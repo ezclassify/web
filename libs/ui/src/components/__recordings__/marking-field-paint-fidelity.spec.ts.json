@@ -173,6 +173,37 @@
             "method": "GET",
             "statusCode": 200
         },
+        "1db98c55e6226c7ac18691de46f7474ba7961ea5033d62c3135436bb0f047e06": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "mf-prefixed",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "mf-prefixed",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [],
+                    "errors": [],
+                    "notices": [],
+                    "rendered": "",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "92ffa1cdfc30cb8d483294e8151f94f41a260a7e06bca89f6d1c601d9e5a5177",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "1f2f8edbddca2d86fb4444f251d96cd0f3383883cd67ea3a9b721eee05f98696": {
             "body": {
                 "resolution": {

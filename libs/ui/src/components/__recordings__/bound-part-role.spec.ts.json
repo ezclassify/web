@@ -118,12 +118,14 @@
                             "categoryId": "level",
                             "conceptId": "LOW",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "handling",
                             "conceptId": "HOLD",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],

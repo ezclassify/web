@@ -629,14 +629,32 @@ app catalog.
 
 ## Load, read and save the form's state
 
-Use `await forms.store.seedAssertions(id, savedAssertions)` to load a
-document's structured marking baseline when opening its form. User and
-application edits then use `publishRendered` or `publishAssertions`; later
-seeding keeps those edits on top of the baseline. For example, serialize the
-authored whole as `JSON.stringify(forms.store.get('document').assertions)`
-alongside your document's content and other marking assertion sets. Restore the
-native marked text values too, so the body and title retain their prose and
-inline markings. A marking that code seeds or saves needs an `id` on its field.
+Save two things for each marking: its text, `store.get(id).rendered`, and its
+facts, `store.get(id).assertions`. When you open the form, load them back in
+that order:
+
+```ts
+const { rendered, assertions } = forms.store.get('document');
+const saved = JSON.stringify({ rendered, assertions });
+
+// On opening the document again:
+const marking = JSON.parse(saved);
+await forms.store.seedRendered('document', marking.rendered);
+await forms.store.seedAssertions('document', marking.assertions);
+```
+
+Restore the native marked text values too, so the body and title retain their
+prose and inline markings. User and application edits then use
+`publishRendered` or `publishAssertions`; later seeding keeps those edits on top
+of the baseline. A marking that code seeds or saves needs an `id` on its field.
+
+A marking that is not valid when you save it is not valid when you load it
+again. Its text brings back the words nobody could read, with the reason. Each
+of its facts carries `refused: true`; keep that property. If you load the facts
+without the text, the marking stays not valid until the author corrects it or
+enters it again. While a field shows text it could not accept, `store.get(id)`
+returns that text and is not valid, so you never save the earlier marking in its
+place.
 
 Use `store.get(id)` for a snapshot and `store.subscribe(id, listener)` for
 committed changes. Subscriptions return unsubscribe functions. Render `stale`

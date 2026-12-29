@@ -109,6 +109,9 @@ environment selects ([`e2e/lanes.mjs`](e2e/lanes.mjs)):
   one `@ezclassify/conformance-server` per example (the server permits one
   browser origin) and each example's own dev server. Any refused request or
   console error fails the run. `npm run e2e` runs it.
+  [`e2e/examples/marking-field.spec.ts`](e2e/examples/marking-field.spec.ts) runs in the same lane and
+  types into one field over a small scheme, answered from its unit spec's
+  recordings.
 - `EZ_INTEGRATION_SCENARIO=golden-corpus` runs [`e2e/hosts/golden-corpus.spec.ts`](e2e/hosts/golden-corpus.spec.ts)
   against the React and Angular integration hosts in [`e2e/hosts/`](e2e/hosts/). Each host's
   dev server starts the replay for the whole golden wire corpus in its own

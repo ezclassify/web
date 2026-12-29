@@ -27,6 +27,7 @@ import { setMarkingText } from '../marking-text';
  */
 
 import { t } from '../../i18n';
+import { removalNoteText } from '../../attached-phrases';
 import { isMacPlatform } from '../dom-helpers';
 import { copyOverlayTheme, portalViewportOverlay } from '../overlay-portal';
 import type { AdoptedStyles } from '../../styles/adopt';
@@ -1649,6 +1650,9 @@ export class ComposerView {
                 );
                 changes.appendChild(rest);
             }
+            // Beside the marks it explains, so the row grows no taller for it.
+            for (const note of s.notes)
+                changes.appendChild(this.span('ez-composer__note', note));
             if (changes.childElementCount > 0)
                 this.resultContent.appendChild(changes);
             const readAs = reading.corrections.filter(
@@ -1992,6 +1996,7 @@ export class ComposerView {
                             row.inferred,
                             row.action,
                             row.replaces ?? '',
+                            row.removes ?? '',
                             row.gated,
                             row.hint ?? '',
                             row.suggestion.label,
@@ -2001,6 +2006,8 @@ export class ComposerView {
                     );
                 } else if (row.kind === 'more' || row.kind === 'browse') {
                     parts.push(`${row.id}:${row.count}`);
+                } else if (row.kind === 'phrase') {
+                    parts.push(`${row.id}:${row.phrase.text}:${row.checked}`);
                 } else if (row.kind === 'correction') {
                     parts.push(
                         `${row.id}:${row.fragment.text}:${row.suggestion.label}`,
@@ -2230,6 +2237,18 @@ export class ComposerView {
                 el.append(this.checkSlot(false), main);
                 break;
             }
+            case 'phrase': {
+                const { text, name, description } = row.phrase;
+                el.title = description;
+                el.setAttribute('aria-selected', String(row.checked));
+                if (row.checked) el.classList.add('ez-composer__row--checked');
+                const line = this.span('ez-composer__line', '');
+                line.append(this.span('ez-composer__short', text));
+                if (name && name.toLowerCase() !== text.toLowerCase())
+                    line.append(this.span('ez-composer__long', name));
+                el.append(this.checkSlot(row.checked), line);
+                break;
+            }
             case 'fix':
                 el.setAttribute('aria-selected', 'false');
                 el.append(
@@ -2438,7 +2457,9 @@ export class ComposerView {
     private actionText(row: Extract<ComposerRow, { kind: 'concept' }>): string {
         switch (row.action) {
             case 'remove':
-                return t('composer.action.remove');
+                return row.removes
+                    ? removalNoteText(row.removes)
+                    : t('composer.action.remove');
             case 'replace':
                 return t('composer.action.replace').replace(
                     '{label}',

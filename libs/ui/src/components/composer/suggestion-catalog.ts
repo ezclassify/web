@@ -37,6 +37,9 @@ export class SuggestionCatalog {
     private disposed = false;
     private contextKey = '';
 
+    /** The facts {@link offered} was last answered for. */
+    private answeredKey: string | null = '[]';
+
     constructor(
         private readonly suggestions: (
             live?: readonly Assertion[],
@@ -120,6 +123,7 @@ export class SuggestionCatalog {
                 const rows = live.length ? await this.suggestions(live) : null;
                 if (this.disposed || sequence !== this.liveSequence) return;
                 this.offered = rows;
+                this.answeredKey = key;
                 if (rows) this.rememberHierarchies(rows);
                 this.changed();
             } catch {
@@ -127,6 +131,11 @@ export class SuggestionCatalog {
             }
         })();
         await this.livePending;
+    }
+
+    /** Whether {@link rows} are what is offered beside `live`. */
+    answers(live: readonly Assertion[]): boolean {
+        return this.answeredKey === liveKeyOf(live);
     }
 
     /** Invalidate a changed binding without starting an engine request. */
@@ -145,6 +154,7 @@ export class SuggestionCatalog {
         this.liveSequence++;
         this.livePending = null;
         this.liveKey = null;
+        this.answeredKey = null;
         this.offered = null;
     }
 
@@ -157,6 +167,7 @@ export class SuggestionCatalog {
         this.offered = null;
         this.hierarchies.clear();
         this.liveKey = '[]';
+        this.answeredKey = '[]';
         this.pending = null;
     }
 

@@ -655,7 +655,7 @@ async function ruledEngine() {
                             },
                             {
                                 id: 'g-adds-o',
-                                action: 'require',
+                                action: 'add',
                                 when: 'G',
                                 target: 'O',
                                 category: 'tag',

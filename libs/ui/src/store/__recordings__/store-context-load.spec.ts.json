@@ -42,7 +42,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["CONFIDENTIAL"]
                         }
@@ -100,7 +100,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -109,7 +109,7 @@
         "0f602a6e6c9c5f841024700792ab9e2da64c8974d15356742c90ff071b665570": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -155,7 +155,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["INTERNAL"]
                         }
@@ -210,7 +210,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -270,7 +270,7 @@
                         {
                             "categoryId": "allow_sharing_with",
                             "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                            "reason": "Matched because Allow sharing with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "level",
@@ -285,7 +285,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -325,7 +325,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -742,7 +742,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -780,7 +780,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -829,7 +829,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -838,7 +838,7 @@
         "76368fd0e69141bb92df5f80d603570a9b3461efdb603d2054087252c1e6ddc6": {
             "body": [
                 {
-                    "aliases": ["public"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#2e7d32", "text": "#ffffff" },
                     "definition": "This exact version is approved for anyone to read or share. An unmarked file is not automatically public.",
@@ -855,7 +855,7 @@
                     }
                 },
                 {
-                    "aliases": ["internal"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#1565c0", "text": "#ffffff" },
                     "definition": "Routine Cedar Valley business that has not been approved for public distribution.",
@@ -872,7 +872,7 @@
                     }
                 },
                 {
-                    "aliases": ["confidential"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#6a1b9a", "text": "#ffffff" },
                     "definition": "Private information that must be protected from unauthorized disclosure.",
@@ -889,7 +889,7 @@
                     }
                 },
                 {
-                    "aliases": ["restricted"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#c62828", "text": "#ffffff" },
                     "definition": "Information needing the strongest protection because disclosure could compromise safety, an investigation, or an assessment.",
@@ -906,7 +906,7 @@
                     }
                 },
                 {
-                    "aliases": ["student information", "student record"],
+                    "aliases": ["student record"],
                     "categories": ["sensitive_content"],
                     "definition": "Protected information about identifiable students, including learning, support, attendance, or individual results.",
                     "guidance": "Access to one student’s information does not grant access to every student. The host application supplies the record relationship.",
@@ -921,7 +921,7 @@
                     }
                 },
                 {
-                    "aliases": ["employee information", "personnel"],
+                    "aliases": ["personnel"],
                     "categories": ["sensitive_content"],
                     "definition": "Private information about individual employees or personnel matters.",
                     "guidance": "Use for an employee evaluation or personnel investigation. The host application supplies the record or case authorization.",
@@ -936,7 +936,7 @@
                     }
                 },
                 {
-                    "aliases": ["financial information", "purchasing notes"],
+                    "aliases": ["purchasing notes"],
                     "categories": ["sensitive_content"],
                     "definition": "Nonpublic purchasing, payment, or financial information.",
                     "guidance": "Use for supplier bids or evaluation notes during an active purchasing review. A published budget does not need this tag.",
@@ -951,11 +951,7 @@
                     }
                 },
                 {
-                    "aliases": [
-                        "secure assessments",
-                        "live exam",
-                        "answer key"
-                    ],
+                    "aliases": ["live exam", "answer key"],
                     "categories": ["sensitive_content"],
                     "definition": "Unreleased questions, answer keys, and other controlled assessment material.",
                     "guidance": "Use for a live assessment booklet or its answer key. The host application verifies assignment to the assessment.",
@@ -970,7 +966,7 @@
                     }
                 },
                 {
-                    "aliases": ["security information", "access code"],
+                    "aliases": ["access code"],
                     "categories": ["sensitive_content"],
                     "definition": "Details that could expose people, buildings, or systems to harm.",
                     "guidance": "Use for door access codes or security-system blind spots. The host application verifies a reader’s operational need.",
@@ -985,10 +981,10 @@
                     }
                 },
                 {
-                    "aliases": ["all", "all schools"],
+                    "aliases": [],
                     "categories": ["permitted_schools"],
                     "definition": "A finite group containing Oakwood Middle School, Pinecrest Middle School, and Riverside High School. It is not a wildcard or an access grant.",
-                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking; permission for all three is displayed as ALL.",
+                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking. A school or ALL is written when a contributing marking wrote it.",
                     "id": "ALL",
                     "members": ["OAKWOOD", "PINECREST", "RIVERSIDE"],
                     "name": "All three schools",
@@ -1001,7 +997,7 @@
                     }
                 },
                 {
-                    "aliases": ["oakwood", "oakwood middle school"],
+                    "aliases": [],
                     "categories": ["permitted_schools"],
                     "definition": "Permitted for Oakwood Middle School. Other protection and access requirements still apply.",
                     "guidance": "Use for an Oakwood staffing plan or include it with another school when both may receive the file.",
@@ -1016,7 +1012,7 @@
                     }
                 },
                 {
-                    "aliases": ["pinecrest", "pinecrest middle school"],
+                    "aliases": [],
                     "categories": ["permitted_schools"],
                     "definition": "Permitted for Pinecrest Middle School. Other protection and access requirements still apply.",
                     "guidance": "Use for a Pinecrest file or include it with another school when both may receive the file.",
@@ -1031,7 +1027,7 @@
                     }
                 },
                 {
-                    "aliases": ["riverside", "riverside high school"],
+                    "aliases": [],
                     "categories": ["permitted_schools"],
                     "definition": "Permitted for Riverside High School. Other protection and access requirements still apply.",
                     "guidance": "Use for a Riverside file or include it with another school when both may receive the file.",
@@ -1061,10 +1057,7 @@
                     }
                 },
                 {
-                    "aliases": [
-                        "commonwealth education department",
-                        "education department"
-                    ],
+                    "aliases": [],
                     "categories": ["allow_sharing_with"],
                     "definition": "Allows delivery to authorized staff of the fictional state education department, in addition to authorized Cedar Valley recipients.",
                     "guidance": "Use only when this exact nonpublic file may be shared with the department. The marking does not establish a recipient’s identity or business need.",
@@ -1097,7 +1090,7 @@
                     }
                 },
                 {
-                    "aliases": ["do not forward", "no forward"],
+                    "aliases": ["no forward"],
                     "categories": ["handling"],
                     "definition": "Do not pass this copy on. Ask the owner before distributing it further.",
                     "guidance": "A human instruction for material such as an internal purchasing memo circulated for review. The marking does not technically block forwarding.",
@@ -1112,7 +1105,7 @@
                     }
                 },
                 {
-                    "aliases": ["redact before release", "redact"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Remove protected information and obtain approval for a separate public version. This copy stays protected.",
                     "guidance": "A human instruction for material such as a purchasing report with private contact or payment information. The marking does not perform redaction.",
@@ -1127,7 +1120,7 @@
                     }
                 },
                 {
-                    "aliases": ["keep sealed", "sealed"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Keep the packet closed until its authorized opening time or event.",
                     "guidance": "A human instruction for a live assessment packet awaiting its scheduled session. The marking does not run a clock or verify the seal.",
@@ -1142,7 +1135,7 @@
                     }
                 },
                 {
-                    "aliases": ["collect after use", "collect"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Collect every issued copy after the authorized activity and return it to its custodian.",
                     "guidance": "A human instruction for controlled packets or temporary plans. The marking does not prove that every copy was returned.",
@@ -1158,7 +1151,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1249,7 +1242,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1357,7 +1350,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1417,7 +1410,7 @@
                         {
                             "categoryId": "allow_sharing_with",
                             "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                            "reason": "Matched because Allow sharing with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "level",
@@ -1432,7 +1425,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1492,7 +1485,7 @@
                         {
                             "categoryId": "allow_sharing_with",
                             "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                            "reason": "Matched because Allow sharing with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "level",
@@ -1507,7 +1500,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1615,7 +1608,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1675,7 +1668,7 @@
                         {
                             "categoryId": "allow_sharing_with",
                             "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                            "reason": "Matched because Allow sharing with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "level",
@@ -1690,7 +1683,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1699,7 +1692,7 @@
         "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",

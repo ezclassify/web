@@ -55,8 +55,19 @@ async function createContext() {
                                 concept('SX', 'SX', 'control', 1),
                                 concept('TX', 'TX', 'control', 2),
                                 concept('NP', 'NOPOST', 'dissem', 1),
-                                concept('USE', 'USE BY', 'dissem', 2),
-                                concept('DO', 'DISPLAY ONLY', 'dissem', 3),
+                                {
+                                    ...concept('USE', 'USE BY', 'dissem', 2),
+                                    list: 'rel',
+                                },
+                                {
+                                    ...concept(
+                                        'DO',
+                                        'DISPLAY ONLY',
+                                        'dissem',
+                                        3,
+                                    ),
+                                    list: 'disp',
+                                },
                                 concept('RED', 'RED', 'rel', 0),
                                 // Two countries that belong to both lists.
                                 {
@@ -127,7 +138,7 @@ async function createContext() {
                                 id: 'rel-starts-with-red',
                                 name: 'USE BY starts with RED',
                                 when: 'USE',
-                                action: 'require',
+                                action: 'add',
                                 target: 'RED',
                                 category: 'rel',
                             },

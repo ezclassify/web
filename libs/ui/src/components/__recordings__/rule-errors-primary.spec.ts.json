@@ -199,6 +199,7 @@
                             "categoryId": "level",
                             "conceptId": "level-1",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -303,6 +304,7 @@
                             "categoryId": "level",
                             "conceptId": "level-1",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],
@@ -492,6 +494,7 @@
                             "categoryId": "level",
                             "conceptId": "level-1",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "parse"
                         }
                     ],

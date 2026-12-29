@@ -125,6 +125,12 @@ export interface FormsConfigState {
         levelId: string | null,
     ): ReadonlyMap<BucketKey, BucketAggregate>;
     /**
+     * What to say of a level's rollup that does not stand because markings in
+     * it were refused, naming them, or undefined when none was. Optional so
+     * non-instance contexts (tests) can omit it.
+     */
+    refusedStatement?(levelId: string | null): string | undefined;
+    /**
      * Report a host error: markup the runtime refuses to read. The rollup has
      * already left the element without a value when it calls this. Optional so
      * non-instance contexts (tests) can omit it.
@@ -227,6 +233,11 @@ export interface FormsComponentState {
         el: HTMLElement,
         rendered: string,
     ): boolean | undefined;
+    /**
+     * Whether the store holds `rendered` for the marking on `el` as text it
+     * could not read in full.
+     */
+    committedUnread?(el: HTMLElement, rendered: string): boolean;
     /** Canonical whole facts when the displayed surface is incomplete. */
     committedWholeFacts?(
         el: HTMLElement,

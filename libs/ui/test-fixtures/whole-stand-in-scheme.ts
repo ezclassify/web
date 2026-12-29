@@ -143,6 +143,7 @@ export const WHOLE_STAND_IN_SCHEME = {
                     name: 'Share',
                     categories: ['handling'],
                     views: 'SHARE',
+                    list: 'partners',
                     stands_for_whole: 'partners',
                 },
                 {

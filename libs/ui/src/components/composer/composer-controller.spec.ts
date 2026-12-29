@@ -6,7 +6,7 @@
  * engine. The same table is proven across the four real fields, with the real
  * engine, in `composer-contract.spec.ts`.
  */
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Assertion, Fix, ConceptSuggestion } from '@ezclassify/types';
 import {
     ComposerController,
@@ -500,6 +500,26 @@ describe('the commit table', () => {
         expect(c.escape()).toBe(false);
     });
 
+    it('keeps text with several readings when a row is picked', async () => {
+        const read = port.read.bind(port);
+        // The engine settles on neither reading of "EITHER": it states no fact
+        // for it and does not list it as unmatched.
+        port.read = async (text, base) => {
+            const r = await read(text, base);
+            return r.assertions.length === 0 ? { ...r, unmatched: [] } : r;
+        };
+        const c = controller();
+        await c.open();
+        await typed(c, 'EITHER ');
+        const row = c
+            .snapshot()
+            .rows.find(
+                (r) => r.kind === 'concept' && r.suggestion.label === 'SEALED',
+            );
+        await c.activate(row!);
+        expect(c.snapshot().text).toBe('SEALED EITHER');
+    });
+
     it('a checked row removes its concept, keeping unread fragments', async () => {
         const c = controller();
         await c.open();
@@ -548,6 +568,9 @@ describe('the commit table', () => {
         const c = controller();
         await c.open();
         await typed(c, 'SEALED unr');
+        // Tab and Enter never drop a value the author stated; a pick can.
+        expect(c.activeRow()).toBeNull();
+        c.move(1);
         const row = c.activeRow();
         expect(row?.kind === 'concept' && row.action).toBe('replace');
         expect(row?.kind === 'concept' && row.replaces).toBe('SEALED');
@@ -1898,3 +1921,172 @@ it('discards a catalog returned after its whole context changed', async () => {
         [],
     );
 });
+
+/** Let the reads a settled draft goes on to make come back. */
+const quiet = () => new Promise((resolve) => setTimeout(resolve, 5));
+
+describe('the completion Tab and Enter take', () => {
+    it('is none while an unavailable choice begins the same way', async () => {
+        const c = controller();
+        await c.open();
+        await typed(c, 'SEALED//NOP');
+        await vi.waitFor(() => expect(c.activeRow()).not.toBeNull());
+
+        const offered = await port.suggestions();
+        const near = {
+            ...offered.find((s) => s.conceptId === 'NP')!,
+            conceptId: 'NPX',
+            label: 'NOPOSTX',
+        };
+        port.suggestions = async () => [...offered, near];
+        port.gatedRows = [{ ...near, gated: true }];
+        const other = controller();
+        await other.open();
+        await typed(other, 'SEALED//NOP');
+        await quiet();
+        expect(other.activeRow()).toBeNull();
+    });
+
+    it('is waited for by an Enter pressed before it is proven', async () => {
+        const c = controller();
+        await c.open();
+        void c.input('SEALED//NOP', 11);
+        expect(await c.enter()).toBe('accepted');
+        expect(c.draftText).toBe('SEALED//NOPOST');
+    });
+
+    it('is none while the runtime cannot prove it', async () => {
+        const c = controller();
+        await c.open();
+        const read = port.read.bind(port);
+        port.read = (text, base) =>
+            text === 'SEALED//NOPOST'
+                ? Promise.reject(new Error('unreachable'))
+                : read(text, base);
+        await typed(c, 'SEALED//NOP');
+        await quiet();
+        expect(c.activeRow()).toBeNull();
+        expect(await c.enter()).not.toBe('accepted');
+        expect(port.stored).toEqual([]);
+    });
+});
+
+it.each(['whole', 'additive'] as const)(
+    'refuses a pick that makes unread text read as a value (%s)',
+    async (shape) => {
+        const c = controller(shape);
+        await c.open();
+        // Unread under the word before it, a value anywhere else.
+        const read = port.read.bind(port);
+        port.read = async (text, base) => {
+            if (!text.includes('NOPOST-ORBIT')) return read(text, base);
+            const r = await read(text.replace('-ORBIT', ''), base);
+            const start = text.indexOf('ORBIT');
+            return {
+                ...r,
+                complete: false,
+                unmatched: [{ start, end: start + 5, text: 'ORBIT' }],
+            };
+        };
+        await typed(c, 'NOPOST-ORBIT//SEA');
+        const row = c
+            .snapshot()
+            .rows.find(
+                (r) => r.kind === 'concept' && r.suggestion.conceptId === 'S',
+            )!;
+        await c.activate(row);
+        expect(c.draftText).toBe('NOPOST-ORBIT//SEA');
+        expect(c.snapshot().problem?.rule).toContain('ORBIT');
+    },
+);
+
+describe('a close spelling is a guess until the engine reads it', () => {
+    const offered = (c: ComposerController) =>
+        c
+            .snapshot()
+            .rows.flatMap((r) =>
+                r.kind === 'correction' ? [r.suggestion.label] : [],
+            );
+
+    it('is not offered or named while the runtime cannot check it', async () => {
+        const c = controller();
+        await c.open();
+        const read = port.read.bind(port);
+        port.read = async (text, base) => {
+            if (text.includes('SEALED')) throw new Error('offline');
+            return read(text, base);
+        };
+        await typed(c, 'SEALDE NOPOST ');
+        expect(offered(c)).toEqual([]);
+        expect(await c.commit()).toBe('invalid');
+        expect(c.snapshot().problem).toEqual({
+            fragment: 'SEALDE',
+            suggestion: undefined,
+        });
+        expect(c.draftText).toBe('SEALDE NOPOST ');
+    });
+
+    it('keeps the row the user moved to when it is added above it', async () => {
+        const c = controller();
+        await c.open();
+        let answer = () => {};
+        const read = port.read.bind(port);
+        port.read = async (text, base) => {
+            if (text.includes('SEALED'))
+                await new Promise<void>((resolve) => (answer = resolve));
+            return read(text, base);
+        };
+        await c.input('SEALDE NOPOST ', 14);
+        c.move(2);
+        const row = c.activeRow();
+        expect(offered(c)).toEqual([]);
+        answer();
+        await c.settle();
+        expect(offered(c)).toEqual(['SEALED']);
+        expect(c.activeRow()?.id).toBe(row?.id);
+    });
+
+    it('does not mark a draft typed on while the reason was looked up', async () => {
+        const c = controller();
+        let answer = () => {};
+        await c.open();
+        c.close();
+        const read = port.read.bind(port);
+        port.read = async (text, base) => {
+            if (text === 'SEALED NOPOST')
+                await new Promise<void>((resolve) => (answer = resolve));
+            return read(text, base);
+        };
+        await typed(c, 'SEALDE NOPOST');
+        const commit = c.commit();
+        await new Promise((resolve) => setTimeout(resolve));
+        const next = c.input('UNRESTRICTED', 12);
+        answer();
+        expect(await commit).toBe('invalid');
+        await next;
+        expect(c.snapshot().invalid).toBe(false);
+    });
+});
+
+it.each(['whole', 'additive'] as const)(
+    'keeps unread text beside a value picked from the whole list in %s fields',
+    async (shape) => {
+        const c = controller(shape);
+        await c.open();
+        await typed(c, 'NOPOST//zzz');
+        c.scopeTo('level');
+        await c.activate(
+            c
+                .snapshot()
+                .rows.find(
+                    (r) =>
+                        r.kind === 'concept' && r.suggestion.conceptId === 'S',
+                )!,
+        );
+        expect(c.draftText).toBe(
+            shape === 'whole' ? 'SEALED//NOPOST zzz' : 'zzz',
+        );
+        expect(await c.enter()).toBe('invalid');
+        expect(port.stored).toHaveLength(0);
+    },
+);

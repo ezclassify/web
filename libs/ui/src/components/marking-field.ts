@@ -38,7 +38,8 @@ import {
     type FieldChrome,
 } from './field-chrome';
 import { t } from '../i18n';
-import { locateTokenSpans, type TokenNode } from '../token-tree/token-tree';
+import type { TokenNode } from '../token-tree/token-tree';
+import type { Phrase } from '../attached-phrases';
 import { derivedAssertion } from '../assertion-identity';
 import {
     commitSettled,
@@ -984,9 +985,7 @@ export class MarkingField extends ComposerFieldBase {
         // claim is emitted verbatim as plain text, so the display's text can
         // only ever be this exact string.
         const text = this._lastRendered;
-        const tokens = locateTokenSpans(text, this.getTokenTree(), (node) =>
-            this.printsToken(node),
-        );
+        const tokens = this.tokenSpans(text);
         // Text the engine could not read is flagged where the engine's
         // recognition of the value places it.
         const unread = this.unreadSpans.filter(
@@ -995,7 +994,7 @@ export class MarkingField extends ComposerFieldBase {
         );
         const spans = [
             ...tokens,
-            ...unread.map((run) => ({ ...run, token: null })),
+            ...unread.map((run) => ({ ...run, token: null, tokens: [] })),
         ].sort((a, b) => a.start - b.start);
         let cursor = 0;
         for (const span of spans) {
@@ -1009,8 +1008,11 @@ export class MarkingField extends ComposerFieldBase {
                 this.paintToken(
                     piece,
                     span.token,
-                    !!span.token.assertion &&
-                        derivedAssertion(span.token.assertion),
+                    span.tokens.every(
+                        ({ assertion }) =>
+                            !!assertion && derivedAssertion(assertion),
+                    ),
+                    'phrase' in span ? span.phrase : undefined,
                 );
             else this.paintUnread(piece);
             cursor = span.end;
@@ -1034,12 +1036,16 @@ export class MarkingField extends ComposerFieldBase {
         label: string,
         token: TokenNode,
         inferred: boolean,
+        phrase?: Phrase,
     ): void {
         const span = document.createElement('span');
         span.className = 'marking-field-token';
         if (inferred) span.classList.add('marking-field-token--inferred');
         let underline = false;
         if (token.conceptId) {
+            // A phrase without a scheme color takes its first value's.
+            const colorCategory =
+                phrase?.concepts[0].categoryId ?? token.categoryId;
             span.dataset.conceptId = token.conceptId;
             span.dataset.categoryId = token.categoryId;
             const category = categoryById(
@@ -1048,20 +1054,25 @@ export class MarkingField extends ComposerFieldBase {
             );
             if (category) span.dataset.categoryName = category.label;
 
-            const concept = conceptById(this.scheme.concepts, token.conceptId);
+            const held = phrase?.concepts ?? [
+                {
+                    conceptId: token.conceptId,
+                    categoryId: token.categoryId,
+                },
+            ];
             const authority = resolveMarkingColor(
                 { colorFrom: this.colorFrom },
-                [
-                    {
-                        conceptId: token.conceptId,
-                        categoryId: token.categoryId,
-                        color: concept?.color,
-                    },
-                ],
+                held.map((ref) => ({
+                    ...ref,
+                    color: conceptById(this.scheme.concepts, ref.conceptId)
+                        ?.color,
+                })),
                 this.scheme,
             );
             const colors =
-                this.options.colorMap?.[token.conceptId] ?? authority;
+                held
+                    .map((ref) => this.options.colorMap?.[ref.conceptId])
+                    .find(Boolean) ?? authority;
             // At-rest paint is an underline, not a filled background: the token
             // keeps normal foreground text and only the underline carries the
             // category color, so this is the sole color property a token needs.
@@ -1069,16 +1080,22 @@ export class MarkingField extends ComposerFieldBase {
             // paintTokenLabel creates below) rather than duplicated per run.
             const hue = colors
                 ? undefined
-                : this.categoryHueOffset(token.categoryId);
+                : this.categoryHueOffset(colorCategory);
             if (hue !== undefined) {
                 span.setAttribute('data-ez-themed-category', '');
                 span.style.setProperty('--ez-category-hue-offset', String(hue));
             }
             span.style.setProperty(
                 '--ez-token-underline',
-                colors?.background ?? this.getCategoryColor(token.categoryId),
+                colors?.background ?? this.getCategoryColor(colorCategory),
             );
-            this.attachConceptTitle(span, token.conceptId, token.categoryId);
+            if (phrase) this.attachPhraseTitle(span, phrase);
+            else
+                this.attachConceptTitle(
+                    span,
+                    token.conceptId,
+                    token.categoryId,
+                );
             underline = true;
         }
         this.paintTokenLabel(span, label, underline);

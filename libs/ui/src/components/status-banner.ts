@@ -197,6 +197,8 @@ export class StatusBanner extends ReadOnlyComponentBase {
     private _overBoundarySeq = 0;
     /** Whether the value on display is incomplete (see setIncomplete). */
     private _incomplete = false;
+    /** What the incomplete statement says, when it can say more than that. */
+    private _incompleteWhy: string | undefined;
     /**
      * The buckets on display when the view shows several (see setBuckets); null
      * while it shows its own one marking.
@@ -295,6 +297,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
      */
     setIncomplete(incomplete: boolean): void {
         if (incomplete === this._incomplete) return;
+        this._incompleteWhy = undefined;
         this._incomplete = incomplete;
         if (this.bannerEl) this.render();
     }
@@ -316,12 +319,18 @@ export class StatusBanner extends ReadOnlyComponentBase {
         if (this.bannerEl) this.render();
     }
 
-    /** Show a single adapter-evaluated rollup without rereading its text. */
+    /**
+     * Show a single adapter-evaluated rollup without rereading its text.
+     *
+     * @param why - What the statement of an incomplete value says, when it can
+     *   name the markings at fault
+     */
     showRollup(
         assertions: Assertion[],
         rendered: string,
         displayColor: StatusBannerColors | undefined,
         incomplete: boolean,
+        why?: string,
     ): void {
         if (this._sbDestroyed) return;
         this.invalidateValueRead();
@@ -330,6 +339,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
         this._lastRendered = rendered;
         this.displayColor = displayColor;
         this._incomplete = incomplete;
+        this._incompleteWhy = why;
         this.render();
     }
 
@@ -398,8 +408,8 @@ export class StatusBanner extends ReadOnlyComponentBase {
     /**
      * Name the level this banner shows, for its accessible name: the page for a
      * bare `data-ezclassify-aggregate`, or the named whole or collection by its
-     * own accessible label, falling back to its id. Null when the banner
-     * mirrors one marking rather than a level.
+     * own accessible label. Null when that level has no label, or when the
+     * banner mirrors one marking rather than a level.
      */
     private levelLabel(): string | null {
         const host = getMountHost(this.container) ?? this.container;
@@ -410,10 +420,10 @@ export class StatusBanner extends ReadOnlyComponentBase {
         if (!id) return t('banner.pageMarking');
         const doc = host.ownerDocument ?? document;
         const target = doc.getElementById(id);
-        return t('banner.levelMarking').replace(
-            '{name}',
-            (target && accessibleLabelOf(target)) || id,
-        );
+        const name = target && accessibleLabelOf(target);
+        return name
+            ? t('banner.levelMarking').replace('{name}', () => name)
+            : null;
     }
 
     private setAccessibleName(text: string, fallback = ''): void {
@@ -443,7 +453,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
             this._incomplete,
         );
         if (!this._incomplete) return;
-        const message = t('rollup.incomplete');
+        const message = this._incompleteWhy ?? t('rollup.incomplete');
         const note = document.createElement('div');
         note.className = 'status-banner-incomplete';
         const icon = document.createElement('span');
@@ -859,7 +869,7 @@ export class StatusBanner extends ReadOnlyComponentBase {
  * An element's own accessible label: `aria-label`, the text `aria-labelledby`
  * names, or a form control's first `<label>`. Empty when it has none.
  */
-function accessibleLabelOf(element: HTMLElement): string {
+export function accessibleLabelOf(element: Element): string {
     const aria = element.getAttribute('aria-label')?.trim();
     if (aria) return aria;
     const doc = element.ownerDocument ?? document;

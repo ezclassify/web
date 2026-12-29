@@ -197,7 +197,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -261,7 +261,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -369,7 +369,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -378,7 +378,7 @@
         "8a002d6b3622a2be61210196e783845a1bb5f70f441db0896415053364e7f155": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -409,7 +409,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -478,7 +478,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -516,7 +516,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -580,7 +580,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -589,7 +589,7 @@
         "b93804af64f1f20888903204638513a54e5bb14575db901cf554f4f1b3ce53f4": {
             "body": [
                 {
-                    "aliases": ["public"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#2e7d32", "text": "#ffffff" },
                     "definition": "This exact version is approved for anyone to read or share. An unmarked file is not automatically public.",
@@ -606,7 +606,7 @@
                     }
                 },
                 {
-                    "aliases": ["internal"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#1565c0", "text": "#ffffff" },
                     "definition": "Routine Cedar Valley business that has not been approved for public distribution.",
@@ -623,7 +623,7 @@
                     }
                 },
                 {
-                    "aliases": ["confidential"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#6a1b9a", "text": "#ffffff" },
                     "definition": "Private information that must be protected from unauthorized disclosure.",
@@ -640,7 +640,7 @@
                     }
                 },
                 {
-                    "aliases": ["restricted"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#c62828", "text": "#ffffff" },
                     "definition": "Information needing the strongest protection because disclosure could compromise safety, an investigation, or an assessment.",
@@ -657,7 +657,7 @@
                     }
                 },
                 {
-                    "aliases": ["do not forward", "no forward"],
+                    "aliases": ["no forward"],
                     "categories": ["handling"],
                     "definition": "Do not pass this copy on. Ask the owner before distributing it further.",
                     "guidance": "A human instruction for material such as an internal purchasing memo circulated for review. The marking does not technically block forwarding.",
@@ -672,7 +672,7 @@
                     }
                 },
                 {
-                    "aliases": ["redact before release", "redact"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Remove protected information and obtain approval for a separate public version. This copy stays protected.",
                     "guidance": "A human instruction for material such as a purchasing report with private contact or payment information. The marking does not perform redaction.",
@@ -687,7 +687,7 @@
                     }
                 },
                 {
-                    "aliases": ["keep sealed", "sealed"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Keep the packet closed until its authorized opening time or event.",
                     "guidance": "A human instruction for a live assessment packet awaiting its scheduled session. The marking does not run a clock or verify the seal.",
@@ -702,7 +702,7 @@
                     }
                 },
                 {
-                    "aliases": ["collect after use", "collect"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Collect every issued copy after the authorized activity and return it to its custodian.",
                     "guidance": "A human instruction for controlled packets or temporary plans. The marking does not prove that every copy was returned.",
@@ -718,7 +718,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -787,7 +787,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -851,7 +851,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -860,7 +860,7 @@
         "bed3feff9416b54d45ef539a30f3d9620df63f0e701f7a29ed30de336f7139a7": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -968,7 +968,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -993,7 +993,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1033,7 +1033,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1097,7 +1097,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1161,7 +1161,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1269,7 +1269,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1333,7 +1333,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1397,7 +1397,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1461,7 +1461,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

@@ -2,7 +2,149 @@
     "engineVersion": "1.0.0-dev.30",
     "openapiVersion": "1.0.0-dev.30",
     "responses": {
-        "0e5ec67044f30651e873a1832e4e6b69c13dce9959d7e741f3051087ccffe4b8": {
+        "049d5ce6adf475ed82876d6bd27f6cdcd951dbf9faca8b9f4be594391bd140f0": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "0f06f6b7f8e3d247d46ff55fa75971f6caabb194c5dcd8c1695989da9f9e6381": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "comes_from",
+                            "conceptId": "NEW_ITEM",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM"
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "categoryId": "level",
+                            "id": "e1",
+                            "kind": "required-category",
+                            "message": "Minimum audience level is required.",
+                            "ruleId": "level-required"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {
+                        "long": {
+                            "assessment": {
+                                "collapsed": [],
+                                "conflicts": [],
+                                "emitted": [],
+                                "omitted": [
+                                    {
+                                        "categoryId": "from_school",
+                                        "conceptId": "OUR_SCHOOL"
+                                    },
+                                    {
+                                        "categoryId": "comes_from",
+                                        "conceptId": "NEW_ITEM"
+                                    },
+                                    {
+                                        "categoryId": "filing_status",
+                                        "conceptId": "FILED"
+                                    }
+                                ],
+                                "unrepresentable": []
+                            },
+                            "rendered": ""
+                        }
+                    },
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "14f3b6ee24001caf6cbc0827080ca163d587511abe8c3b53e8749c02ca39afec": {
+            "body": {
+                "id": "multi-scope-regression",
+                "scheme": {
+                    "id": "multi-scope-regression",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "multi-scope-regression",
+                        "roles": ["primary"],
+                        "selector": "multi-scope-regression",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "1d529f3f665d58d0d0f993548ef263d508b5ad67ab5de5c4fa313f7b62c5f69e": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -89,13 +231,210 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "131c16afd250d08b92f1d65f6786b3e58b4970dc844dc0e26a8fdd01725eb454": {
+        "35f3892e939dda5c9df6e48620fdaa8ea66c54a9214fc14855445852827a76d4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "comes_from": {
+                        "suggestions": [
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "TEST_RULES",
+                                "description": "Test Rules",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "TEST RULES",
+                                "name": "Test Rules",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "TEST RULES",
+                                    "short": "RULES"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM",
+                                "description": "New Item",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "NEW ITEM",
+                                "name": "New Item",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "NEW ITEM",
+                                    "short": "NEW"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_TEST_BANK",
+                                "description": "From Test Bank",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "FROM TEST BANK",
+                                "name": "From Test Bank",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM TEST BANK",
+                                    "short": "BANK"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_LAST_YEAR",
+                                "description": "From Last Year",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "FROM LAST YEAR",
+                                "name": "From Last Year",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM LAST YEAR",
+                                    "short": "LAST YR"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_STATE_OFFICE",
+                                "description": "From State Office",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "FROM STATE OFFICE",
+                                "name": "From State Office",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM STATE OFFICE",
+                                    "short": "STATE"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "38f3e9515314844f9e264bdd357373a269522ed2e0d93c58a6e2d1d715692b22": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "level": {
+                        "suggestions": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STUDENTS",
+                                "description": "Students",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "STUDENTS",
+                                "name": "Students",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "STUDENTS",
+                                    "long": "STUDENTS",
+                                    "short": "ST"
+                                }
+                            },
+                            {
+                                "categoryId": "level",
+                                "conceptId": "SCHOOL_STAFF",
+                                "description": "School Staff",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "SCHOOL STAFF",
+                                "name": "School Staff",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "SCHOOL STAFF",
+                                    "long": "SCHOOL STAFF",
+                                    "short": "SS"
+                                }
+                            },
+                            {
+                                "categoryId": "level",
+                                "conceptId": "DISTRICT_COORDINATORS",
+                                "description": "District Coordinators",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "DISTRICT COORDINATORS",
+                                "name": "District Coordinators",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "DISTRICT COORDINATORS",
+                                    "long": "DISTRICT COORDINATORS",
+                                    "short": "DC"
+                                }
+                            },
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF",
+                                "description": "State Assessment Staff",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "STATE ASSESSMENT STAFF",
+                                "name": "State Assessment Staff",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "STATE ASSESSMENT STAFF",
+                                    "long": "STATE ASSESSMENT STAFF",
+                                    "short": "SA"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3927036c8858c48577db16bf499e91dc111bb974968210e6f24e24edeeb27569": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -116,6 +455,364 @@
                             "categoryId": "from_school",
                             "conceptId": "OUR_SCHOOL",
                             "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "comes_from",
+                            "conceptId": "NEW_ITEM",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "default"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "from_school",
+                                    "conceptId": "OUR_SCHOOL"
+                                },
+                                {
+                                    "categoryId": "comes_from",
+                                    "conceptId": "NEW_ITEM"
+                                },
+                                {
+                                    "categoryId": "filing_status",
+                                    "conceptId": "FILED"
+                                }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 1 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "id": "e2",
+                            "kind": "refused-assertion",
+                            "message": "Contributor 1: These facts come from a marking that was refused, so nothing made from them stands."
+                        },
+                        {
+                            "categoryId": "level",
+                            "id": "e3",
+                            "kind": "required-category",
+                            "message": "Minimum audience level is required.",
+                            "ruleId": "level-required"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
+                        {
+                            "categoryId": "comes_from",
+                            "concepts": ["NEW_ITEM"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "49a341d67801b40421672e16d36d1733f4d99c2b5383471750e9b69672cd33c3": {
+            "body": [
+                { "id": "marking", "label": "Marking" },
+                { "id": "office_record", "label": "Office Record Block" }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "4d8d4adb83d65da4c88a6017688c41a2d67cfea71841a53dbc5f113f5ba7a01b": {
+            "body": {
+                "colorFrom": "level",
+                "defaultOutputFormat": "long",
+                "defaultPartOutputFormat": "short",
+                "defaultScope": "marking",
+                "defaultWholeOutputFormat": "long",
+                "description": "An authored UI regression fixture with marking and office-record scopes, gated category choices, free-text capture, alternate render views, and whole/part rollup behavior.",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "multi-scope-regression",
+                "name": "Multi-scope UI regression",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": true,
+                "roleFormats": { "part": ["short"], "whole": ["long"] },
+                "version": "1.0.0",
+                "vocabulary": {
+                    "part": { "plural": "questions", "singular": "question" },
+                    "whole": { "plural": "tests", "singular": "test" }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "5a754c0d79c598767e2053219dd239279e24a995bb21446267506435944f2d0e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "comes_from": {
+                        "suggestions": [
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "TEST_RULES",
+                                "description": "Test Rules",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "TEST RULES",
+                                "name": "Test Rules",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "TEST RULES",
+                                    "short": "RULES"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM",
+                                "description": "New Item",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "NEW ITEM",
+                                "name": "New Item",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "NEW ITEM",
+                                    "short": "NEW"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_TEST_BANK",
+                                "description": "From Test Bank",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "FROM TEST BANK",
+                                "name": "From Test Bank",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM TEST BANK",
+                                    "short": "BANK"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_LAST_YEAR",
+                                "description": "From Last Year",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "FROM LAST YEAR",
+                                "name": "From Last Year",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM LAST YEAR",
+                                    "short": "LAST YR"
+                                }
+                            },
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "FROM_STATE_OFFICE",
+                                "description": "From State Office",
+                                "group": "Comes From",
+                                "kind": "concept",
+                                "label": "FROM STATE OFFICE",
+                                "name": "From State Office",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "FROM STATE OFFICE",
+                                    "short": "STATE"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "5c3b36325f67c759a45a29663226cd9037af954040c6108af7af387364ae714b": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "level": {
+                        "suggestions": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STUDENTS",
+                                "description": "Students",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "STUDENTS",
+                                "name": "Students",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "STUDENTS",
+                                    "long": "STUDENTS",
+                                    "short": "ST"
+                                }
+                            },
+                            {
+                                "categoryId": "level",
+                                "conceptId": "SCHOOL_STAFF",
+                                "description": "School Staff",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "SCHOOL STAFF",
+                                "name": "School Staff",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "SCHOOL STAFF",
+                                    "long": "SCHOOL STAFF",
+                                    "short": "SS"
+                                }
+                            },
+                            {
+                                "categoryId": "level",
+                                "conceptId": "DISTRICT_COORDINATORS",
+                                "description": "District Coordinators",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "DISTRICT COORDINATORS",
+                                "name": "District Coordinators",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "DISTRICT COORDINATORS",
+                                    "long": "DISTRICT COORDINATORS",
+                                    "short": "DC"
+                                }
+                            },
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF",
+                                "description": "State Assessment Staff",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "STATE ASSESSMENT STAFF",
+                                "name": "State Assessment Staff",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "STATE ASSESSMENT STAFF",
+                                    "long": "STATE ASSESSMENT STAFF",
+                                    "short": "SA"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "64fead39bd1f82af028a93c834429cc495ff34f2bd7ce2d6dd746935035ffe38": {
+            "body": {
+                "contextId": "sbx-804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "6e7585f29d38019e99c41bc9bd490a5c6e5c1bf97fb42a5115becd0c9c32edee": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "DISTRICT_COORDINATORS",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
                             "source": "default"
                         },
                         {
@@ -131,76 +828,141 @@
                             "source": "default"
                         }
                     ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "NEW_ITEM"
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
+                    "displayColor": {
+                        "background": "#546e7a",
+                        "text": "#ffffff"
                     },
-                    "errors": [
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "from_school",
+                            "concepts": ["OUR_SCHOOL"],
+                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
+                        },
                         {
                             "categoryId": "level",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Minimum audience level is required.",
-                            "ruleId": "level-required"
+                            "concepts": ["DISTRICT_COORDINATORS"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "comes_from",
+                            "concepts": ["NEW_ITEM"],
+                            "reason": "Kept the values of the first participating input with content in this category."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "concepts": ["FILED"],
+                            "reason": "Kept the values of the first participating input with content in this category."
                         }
                     ],
-                    "inputWasValid": false,
                     "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "renders": {
-                        "long": {
-                            "assessment": {
-                                "collapsed": [],
-                                "conflicts": [],
-                                "emitted": [],
-                                "omitted": [
-                                    {
-                                        "categoryId": "from_school",
-                                        "conceptId": "OUR_SCHOOL"
-                                    },
-                                    {
-                                        "categoryId": "comes_from",
-                                        "conceptId": "NEW_ITEM"
-                                    },
-                                    {
-                                        "categoryId": "filing_status",
-                                        "conceptId": "FILED"
-                                    }
-                                ],
-                                "unrepresentable": []
-                            },
-                            "rendered": ""
-                        }
-                    },
-                    "valid": false,
+                    "rendered": "DISTRICT COORDINATORS",
+                    "valid": true,
                     "warnings": []
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "50d2365398753f1c7da5eb8820bdaa7ce330e36dbe87dc54a009444afe7ad25d": {
+        "73ed1ce6f25d51d1e8be49b9da712b3bc5e069089da0b25e0d005b2a2a03b548": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "comes_from": { "suggestions": [], "warnings": [] },
+                    "level": {
+                        "suggestions": [
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STUDENTS",
+                                "description": "Students",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "STUDENTS",
+                                "name": "Students",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "STUDENTS",
+                                    "long": "STUDENTS",
+                                    "short": "ST"
+                                }
+                            },
+                            {
+                                "categoryId": "level",
+                                "conceptId": "SCHOOL_STAFF",
+                                "description": "School Staff",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "SCHOOL STAFF",
+                                "name": "School Staff",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "SCHOOL STAFF",
+                                    "long": "SCHOOL STAFF",
+                                    "short": "SS"
+                                }
+                            },
+                            {
+                                "categoryId": "level",
+                                "conceptId": "DISTRICT_COORDINATORS",
+                                "description": "District Coordinators",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "DISTRICT COORDINATORS",
+                                "name": "District Coordinators",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "DISTRICT COORDINATORS",
+                                    "long": "DISTRICT COORDINATORS",
+                                    "short": "DC"
+                                }
+                            },
+                            {
+                                "categoryId": "level",
+                                "conceptId": "STATE_ASSESSMENT_STAFF",
+                                "description": "State Assessment Staff",
+                                "group": "Minimum audience level",
+                                "kind": "concept",
+                                "label": "STATE ASSESSMENT STAFF",
+                                "name": "State Assessment Staff",
+                                "order": 0,
+                                "selected": false,
+                                "views": {
+                                    "default": "STATE ASSESSMENT STAFF",
+                                    "long": "STATE ASSESSMENT STAFF",
+                                    "short": "SA"
+                                }
+                            }
+                        ],
+                        "warnings": []
+                    }
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "7dbcfba0aaf1b0e8f91c5d730c40d607f17409f6af1b1cb2bf8ab5fbd74484fe": {
             "body": [
                 {
                     "id": "level",
@@ -302,606 +1064,13 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "55b6d761173e58cf18afb0a144826d36dd7874ed970dc255c8d41385cb011f77": {
-            "body": [
-                {
-                    "categoryOrder": [
-                        "from_school",
-                        "level",
-                        "test_section",
-                        "status",
-                        "artifact",
-                        "questions_from",
-                        "sharing",
-                        "share_recipients",
-                        "in_class_recipients"
-                    ],
-                    "categorySeparators": {
-                        "artifact": "/",
-                        "in_class_recipients": "/",
-                        "questions_from": ", ",
-                        "share_recipients": ", ",
-                        "sharing": "/",
-                        "test_section": "/"
-                    },
-                    "categoryTiers": {
-                        "test_section": [
-                            { "attachedBy": "-", "tier": "compartment" },
-                            { "attachedBy": "-", "tier": "subcompartment" }
-                        ]
-                    },
-                    "headers": [
-                        {
-                            "category": "share_recipients",
-                            "concept": "SHARE_WITH",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        },
-                        {
-                            "category": "in_class_recipients",
-                            "concept": "READ_IN_CLASS",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        }
-                    ],
-                    "id": "short",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": {
-                        "artifact": "//",
-                        "in_class_recipients": " ",
-                        "level": " ",
-                        "questions_from": "//",
-                        "share_recipients": " ",
-                        "sharing": "//",
-                        "status": "//",
-                        "test_section": "//"
-                    },
-                    "surface": "marking",
-                    "view": "short"
-                },
-                {
-                    "categoryOrder": [
-                        "from_school",
-                        "level",
-                        "test_section",
-                        "status",
-                        "artifact",
-                        "questions_from",
-                        "sharing",
-                        "share_recipients",
-                        "in_class_recipients"
-                    ],
-                    "categorySeparators": {
-                        "artifact": "/",
-                        "in_class_recipients": "/",
-                        "questions_from": ", ",
-                        "share_recipients": ", ",
-                        "sharing": "/",
-                        "test_section": "/"
-                    },
-                    "categoryTiers": {
-                        "test_section": [
-                            { "attachedBy": "-", "tier": "compartment" },
-                            {
-                                "attachedBy": "-",
-                                "tier": "subcompartment",
-                                "view": "default"
-                            }
-                        ]
-                    },
-                    "headers": [
-                        {
-                            "category": "share_recipients",
-                            "concept": "SHARE_WITH",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        },
-                        {
-                            "category": "in_class_recipients",
-                            "concept": "READ_IN_CLASS",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        }
-                    ],
-                    "id": "long",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": {
-                        "artifact": "//",
-                        "in_class_recipients": " ",
-                        "level": " ",
-                        "questions_from": "//",
-                        "share_recipients": " ",
-                        "sharing": "//",
-                        "status": "//",
-                        "test_section": "//"
-                    },
-                    "surface": "marking",
-                    "view": "long"
-                },
-                {
-                    "categoryOrder": [
-                        "from_school",
-                        "level",
-                        "test_section",
-                        "status",
-                        "artifact",
-                        "questions_from",
-                        "sharing",
-                        "share_recipients",
-                        "in_class_recipients"
-                    ],
-                    "categorySeparators": {
-                        "artifact": ", ",
-                        "in_class_recipients": ", ",
-                        "questions_from": ", ",
-                        "share_recipients": ", ",
-                        "sharing": ", ",
-                        "test_section": ", "
-                    },
-                    "categoryTiers": {
-                        "test_section": [
-                            { "attachedBy": "-", "tier": "compartment" },
-                            {
-                                "attachedBy": "-",
-                                "tier": "subcompartment",
-                                "view": "default"
-                            }
-                        ]
-                    },
-                    "headers": [
-                        {
-                            "category": "share_recipients",
-                            "concept": "SHARE_WITH",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        },
-                        {
-                            "category": "in_class_recipients",
-                            "concept": "READ_IN_CLASS",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        }
-                    ],
-                    "id": "instructions",
-                    "mode": "inline",
-                    "separator": " // ",
-                    "separatorBefore": {
-                        "artifact": " // ",
-                        "in_class_recipients": " ",
-                        "level": ": ",
-                        "questions_from": " // ",
-                        "share_recipients": " ",
-                        "sharing": " // ",
-                        "status": " // ",
-                        "test_section": " // "
-                    },
-                    "surface": "marking",
-                    "view": "long"
-                },
-                {
-                    "categoryOrder": [
-                        "from_school",
-                        "level",
-                        "test_section",
-                        "status",
-                        "artifact",
-                        "questions_from",
-                        "sharing",
-                        "share_recipients",
-                        "in_class_recipients",
-                        "marked_by",
-                        "comes_from",
-                        "open_up",
-                        "then_do"
-                    ],
-                    "categorySeparators": {
-                        "artifact": ", ",
-                        "in_class_recipients": ", ",
-                        "questions_from": ", ",
-                        "share_recipients": ", ",
-                        "sharing": ", ",
-                        "test_section": ", "
-                    },
-                    "categoryTiers": {
-                        "test_section": [
-                            { "attachedBy": "-", "tier": "compartment" },
-                            {
-                                "attachedBy": "-",
-                                "tier": "subcompartment",
-                                "view": "default"
-                            }
-                        ]
-                    },
-                    "headers": [
-                        {
-                            "category": "share_recipients",
-                            "concept": "SHARE_WITH",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        },
-                        {
-                            "category": "in_class_recipients",
-                            "concept": "READ_IN_CLASS",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        }
-                    ],
-                    "id": "instructions-with-office-record",
-                    "mode": "inline",
-                    "separator": "\n--- OFFICE RECORD ---\n",
-                    "separatorBefore": {
-                        "artifact": " // ",
-                        "comes_from": "\n",
-                        "in_class_recipients": " ",
-                        "level": ": ",
-                        "marked_by": "\n--- OFFICE RECORD ---\n",
-                        "open_up": "\n",
-                        "questions_from": " // ",
-                        "share_recipients": " ",
-                        "sharing": " // ",
-                        "status": " // ",
-                        "test_section": " // ",
-                        "then_do": "\n"
-                    },
-                    "surface": "marking",
-                    "view": "long"
-                },
-                {
-                    "categoryOrder": ["level", "filing_status"],
-                    "id": "student-notice",
-                    "mode": "inline",
-                    "separator": " — ",
-                    "separatorBefore": { "filing_status": " — " },
-                    "surface": "marking",
-                    "view": "default"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "58e5ff8a9e2646da81e3c030c6ccb1605adafc04b23edcdab675a762fea9c928": {
-            "body": [
-                { "id": "marking", "label": "Marking" },
-                { "id": "office_record", "label": "Office Record Block" }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "6cf9e81680a9f3773b1af0ceb4563aa75a05f3390f0eed9095ad89e3ef1f98b4": {
-            "body": {
-                "contextId": "sbx-b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec"
-            },
-            "method": "PUT",
-            "statusCode": 200
-        },
-        "71fee43cfa84094ce0b178cb0b70e44c6fe268484a2614beaefc0997df335603": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "comes_from": {
-                        "suggestions": [
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "TEST_RULES",
-                                "description": "Test Rules",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "TEST RULES",
-                                "name": "Test Rules",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "TEST RULES",
-                                    "short": "RULES"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "NEW_ITEM",
-                                "description": "New Item",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "NEW ITEM",
-                                "name": "New Item",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "NEW ITEM",
-                                    "short": "NEW"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "FROM_TEST_BANK",
-                                "description": "From Test Bank",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "FROM TEST BANK",
-                                "name": "From Test Bank",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "FROM TEST BANK",
-                                    "short": "BANK"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "FROM_LAST_YEAR",
-                                "description": "From Last Year",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "FROM LAST YEAR",
-                                "name": "From Last Year",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "FROM LAST YEAR",
-                                    "short": "LAST YR"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "FROM_STATE_OFFICE",
-                                "description": "From State Office",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "FROM STATE OFFICE",
-                                "name": "From State Office",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "FROM STATE OFFICE",
-                                    "short": "STATE"
-                                }
-                            }
-                        ],
-                        "warnings": []
-                    }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "73b375784032febc4ad1c2d0078665ac0e1ff441a0323264909c4faf688048b7": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "73c88b9e1b030439921a3a25aa634a56ccc1fdb46549a0641d7924e6b6be5227": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "comes_from": {
-                        "suggestions": [
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "TEST_RULES",
-                                "description": "Test Rules",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "TEST RULES",
-                                "name": "Test Rules",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "TEST RULES",
-                                    "short": "RULES"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "NEW_ITEM",
-                                "description": "New Item",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "NEW ITEM",
-                                "name": "New Item",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "NEW ITEM",
-                                    "short": "NEW"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "FROM_TEST_BANK",
-                                "description": "From Test Bank",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "FROM TEST BANK",
-                                "name": "From Test Bank",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "FROM TEST BANK",
-                                    "short": "BANK"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "FROM_LAST_YEAR",
-                                "description": "From Last Year",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "FROM LAST YEAR",
-                                "name": "From Last Year",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "FROM LAST YEAR",
-                                    "short": "LAST YR"
-                                }
-                            },
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "FROM_STATE_OFFICE",
-                                "description": "From State Office",
-                                "group": "Comes From",
-                                "kind": "concept",
-                                "label": "FROM STATE OFFICE",
-                                "name": "From State Office",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "FROM STATE OFFICE",
-                                    "short": "STATE"
-                                }
-                            }
-                        ],
-                        "warnings": []
-                    }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "75c785549d38555da0d3a42d8b329505c43febc5e1944991c2092dbe518e7472": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "comes_from": { "suggestions": [], "warnings": [] },
-                    "level": {
-                        "suggestions": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STUDENTS",
-                                "description": "Students",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "STUDENTS",
-                                "name": "Students",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "STUDENTS",
-                                    "long": "STUDENTS",
-                                    "short": "ST"
-                                }
-                            },
-                            {
-                                "categoryId": "level",
-                                "conceptId": "SCHOOL_STAFF",
-                                "description": "School Staff",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "SCHOOL STAFF",
-                                "name": "School Staff",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "SCHOOL STAFF",
-                                    "long": "SCHOOL STAFF",
-                                    "short": "SS"
-                                }
-                            },
-                            {
-                                "categoryId": "level",
-                                "conceptId": "DISTRICT_COORDINATORS",
-                                "description": "District Coordinators",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "DISTRICT COORDINATORS",
-                                "name": "District Coordinators",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "DISTRICT COORDINATORS",
-                                    "long": "DISTRICT COORDINATORS",
-                                    "short": "DC"
-                                }
-                            },
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STATE_ASSESSMENT_STAFF",
-                                "description": "State Assessment Staff",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "STATE ASSESSMENT STAFF",
-                                "name": "State Assessment Staff",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "STATE ASSESSMENT STAFF",
-                                    "long": "STATE ASSESSMENT STAFF",
-                                    "short": "SA"
-                                }
-                            }
-                        ],
-                        "warnings": []
-                    }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "98cfe051f79cdfbe2b3e41e2643abd3567638bc22c60067e99fd36f4034f7223": {
+        "aafaafb2b3f94f415b7fbd5e98d214a7c6e4134572d5ccc31535d5c9a111d37a": {
             "body": [
                 {
                     "aliases": ["students", "student"],
@@ -1488,13 +1657,276 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "a3123834ac96c08fd26f184df8ae1042383fb9835ca3450de50e984cf0d9e0c4": {
+        "bbb286d64b023e0df328e75ad7585c83f7206ceb85e8a7b1b330f3d42ca28d2f": {
+            "body": [
+                {
+                    "categoryOrder": [
+                        "from_school",
+                        "level",
+                        "test_section",
+                        "status",
+                        "artifact",
+                        "questions_from",
+                        "sharing",
+                        "share_recipients",
+                        "in_class_recipients"
+                    ],
+                    "categorySeparators": {
+                        "artifact": "/",
+                        "in_class_recipients": "/",
+                        "questions_from": ", ",
+                        "share_recipients": ", ",
+                        "sharing": "/",
+                        "test_section": "/"
+                    },
+                    "categoryTiers": {
+                        "test_section": [
+                            { "attachedBy": "-", "tier": "compartment" },
+                            { "attachedBy": "-", "tier": "subcompartment" }
+                        ]
+                    },
+                    "headers": [
+                        {
+                            "category": "share_recipients",
+                            "concept": "SHARE_WITH",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        },
+                        {
+                            "category": "in_class_recipients",
+                            "concept": "READ_IN_CLASS",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "short",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "artifact": "//",
+                        "in_class_recipients": " ",
+                        "level": " ",
+                        "questions_from": "//",
+                        "share_recipients": " ",
+                        "sharing": "//",
+                        "status": "//",
+                        "test_section": "//"
+                    },
+                    "surface": "marking",
+                    "view": "short"
+                },
+                {
+                    "categoryOrder": [
+                        "from_school",
+                        "level",
+                        "test_section",
+                        "status",
+                        "artifact",
+                        "questions_from",
+                        "sharing",
+                        "share_recipients",
+                        "in_class_recipients"
+                    ],
+                    "categorySeparators": {
+                        "artifact": "/",
+                        "in_class_recipients": "/",
+                        "questions_from": ", ",
+                        "share_recipients": ", ",
+                        "sharing": "/",
+                        "test_section": "/"
+                    },
+                    "categoryTiers": {
+                        "test_section": [
+                            { "attachedBy": "-", "tier": "compartment" },
+                            {
+                                "attachedBy": "-",
+                                "tier": "subcompartment",
+                                "view": "default"
+                            }
+                        ]
+                    },
+                    "headers": [
+                        {
+                            "category": "share_recipients",
+                            "concept": "SHARE_WITH",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        },
+                        {
+                            "category": "in_class_recipients",
+                            "concept": "READ_IN_CLASS",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "long",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "artifact": "//",
+                        "in_class_recipients": " ",
+                        "level": " ",
+                        "questions_from": "//",
+                        "share_recipients": " ",
+                        "sharing": "//",
+                        "status": "//",
+                        "test_section": "//"
+                    },
+                    "surface": "marking",
+                    "view": "long"
+                },
+                {
+                    "categoryOrder": [
+                        "from_school",
+                        "level",
+                        "test_section",
+                        "status",
+                        "artifact",
+                        "questions_from",
+                        "sharing",
+                        "share_recipients",
+                        "in_class_recipients"
+                    ],
+                    "categorySeparators": {
+                        "artifact": ", ",
+                        "in_class_recipients": ", ",
+                        "questions_from": ", ",
+                        "share_recipients": ", ",
+                        "sharing": ", ",
+                        "test_section": ", "
+                    },
+                    "categoryTiers": {
+                        "test_section": [
+                            { "attachedBy": "-", "tier": "compartment" },
+                            {
+                                "attachedBy": "-",
+                                "tier": "subcompartment",
+                                "view": "default"
+                            }
+                        ]
+                    },
+                    "headers": [
+                        {
+                            "category": "share_recipients",
+                            "concept": "SHARE_WITH",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        },
+                        {
+                            "category": "in_class_recipients",
+                            "concept": "READ_IN_CLASS",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "instructions",
+                    "mode": "inline",
+                    "separator": " // ",
+                    "separatorBefore": {
+                        "artifact": " // ",
+                        "in_class_recipients": " ",
+                        "level": ": ",
+                        "questions_from": " // ",
+                        "share_recipients": " ",
+                        "sharing": " // ",
+                        "status": " // ",
+                        "test_section": " // "
+                    },
+                    "surface": "marking",
+                    "view": "long"
+                },
+                {
+                    "categoryOrder": [
+                        "from_school",
+                        "level",
+                        "test_section",
+                        "status",
+                        "artifact",
+                        "questions_from",
+                        "sharing",
+                        "share_recipients",
+                        "in_class_recipients",
+                        "marked_by",
+                        "comes_from",
+                        "open_up",
+                        "then_do"
+                    ],
+                    "categorySeparators": {
+                        "artifact": ", ",
+                        "in_class_recipients": ", ",
+                        "questions_from": ", ",
+                        "share_recipients": ", ",
+                        "sharing": ", ",
+                        "test_section": ", "
+                    },
+                    "categoryTiers": {
+                        "test_section": [
+                            { "attachedBy": "-", "tier": "compartment" },
+                            {
+                                "attachedBy": "-",
+                                "tier": "subcompartment",
+                                "view": "default"
+                            }
+                        ]
+                    },
+                    "headers": [
+                        {
+                            "category": "share_recipients",
+                            "concept": "SHARE_WITH",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        },
+                        {
+                            "category": "in_class_recipients",
+                            "concept": "READ_IN_CLASS",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "instructions-with-office-record",
+                    "mode": "inline",
+                    "separator": "\n--- OFFICE RECORD ---\n",
+                    "separatorBefore": {
+                        "artifact": " // ",
+                        "comes_from": "\n",
+                        "in_class_recipients": " ",
+                        "level": ": ",
+                        "marked_by": "\n--- OFFICE RECORD ---\n",
+                        "open_up": "\n",
+                        "questions_from": " // ",
+                        "share_recipients": " ",
+                        "sharing": " // ",
+                        "status": " // ",
+                        "test_section": " // ",
+                        "then_do": "\n"
+                    },
+                    "surface": "marking",
+                    "view": "long"
+                },
+                {
+                    "categoryOrder": ["level", "filing_status"],
+                    "id": "student-notice",
+                    "mode": "inline",
+                    "separator": " — ",
+                    "separatorBefore": { "filing_status": " — " },
+                    "surface": "marking",
+                    "view": "default"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "e8e96794fc8d7084551e0844b08c4950008514e6f81c37a58ce1c6da4dce6328": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -1609,443 +2041,13 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "a363548f73c03438fdc709ba7c8eba338a3d95cd1fe2e97312b49d29a4c76b41": {
-            "body": {
-                "colorFrom": "level",
-                "defaultOutputFormat": "long",
-                "defaultPartOutputFormat": "short",
-                "defaultScope": "marking",
-                "defaultWholeOutputFormat": "long",
-                "description": "An authored UI regression fixture with marking and office-record scopes, gated category choices, free-text capture, alternate render views, and whole/part rollup behavior.",
-                "embeddedMarking": [
-                    { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
-                ],
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "multi-scope-regression",
-                "name": "Multi-scope UI regression",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": true,
-                "roleFormats": { "part": ["short"], "whole": ["long"] },
-                "version": "1.0.0",
-                "vocabulary": {
-                    "part": { "plural": "questions", "singular": "question" },
-                    "whole": { "plural": "tests", "singular": "test" }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "a7fd4316105136faf09816ea8c64424a2083c8ebaf606f74e647d46610191941": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "comes_from",
-                            "conceptId": "NEW_ITEM",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "errors": [
-                        {
-                            "categoryId": "level",
-                            "id": "e1",
-                            "kind": "required-category",
-                            "message": "Minimum audience level is required.",
-                            "ruleId": "level-required"
-                        }
-                    ],
-                    "explanations": [
-                        {
-                            "categoryId": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "comes_from",
-                            "concepts": ["NEW_ITEM"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "concepts": ["FILED"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "",
-                    "valid": false,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "aab5677ab2ab3ab55ebd3b232ab9f635e301744dbc0cdb47ef88438dfaf1ee77": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "level": {
-                        "suggestions": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STUDENTS",
-                                "description": "Students",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "STUDENTS",
-                                "name": "Students",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "STUDENTS",
-                                    "long": "STUDENTS",
-                                    "short": "ST"
-                                }
-                            },
-                            {
-                                "categoryId": "level",
-                                "conceptId": "SCHOOL_STAFF",
-                                "description": "School Staff",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "SCHOOL STAFF",
-                                "name": "School Staff",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "SCHOOL STAFF",
-                                    "long": "SCHOOL STAFF",
-                                    "short": "SS"
-                                }
-                            },
-                            {
-                                "categoryId": "level",
-                                "conceptId": "DISTRICT_COORDINATORS",
-                                "description": "District Coordinators",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "DISTRICT COORDINATORS",
-                                "name": "District Coordinators",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "DISTRICT COORDINATORS",
-                                    "long": "DISTRICT COORDINATORS",
-                                    "short": "DC"
-                                }
-                            },
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STATE_ASSESSMENT_STAFF",
-                                "description": "State Assessment Staff",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "STATE ASSESSMENT STAFF",
-                                "name": "State Assessment Staff",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "STATE ASSESSMENT STAFF",
-                                    "long": "STATE ASSESSMENT STAFF",
-                                    "short": "SA"
-                                }
-                            }
-                        ],
-                        "warnings": []
-                    }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "bfbf49424f6ded34d00019b81455c68f76508562a4f62f730edba38edd895472": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "comes_from",
-                            "conceptId": "NEW_ITEM",
-                            "confidence": "certain",
-                            "source": "user"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [],
-                        "omitted": [
-                            {
-                                "categoryId": "comes_from",
-                                "conceptId": "NEW_ITEM"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "c090fa2ec3c5152d3a9426b665cad9c3190297b87b35233d964cb7e6aaaae1cf": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "level": {
-                        "suggestions": [
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STUDENTS",
-                                "description": "Students",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "STUDENTS",
-                                "name": "Students",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "STUDENTS",
-                                    "long": "STUDENTS",
-                                    "short": "ST"
-                                }
-                            },
-                            {
-                                "categoryId": "level",
-                                "conceptId": "SCHOOL_STAFF",
-                                "description": "School Staff",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "SCHOOL STAFF",
-                                "name": "School Staff",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "SCHOOL STAFF",
-                                    "long": "SCHOOL STAFF",
-                                    "short": "SS"
-                                }
-                            },
-                            {
-                                "categoryId": "level",
-                                "conceptId": "DISTRICT_COORDINATORS",
-                                "description": "District Coordinators",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "DISTRICT COORDINATORS",
-                                "name": "District Coordinators",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "DISTRICT COORDINATORS",
-                                    "long": "DISTRICT COORDINATORS",
-                                    "short": "DC"
-                                }
-                            },
-                            {
-                                "categoryId": "level",
-                                "conceptId": "STATE_ASSESSMENT_STAFF",
-                                "description": "State Assessment Staff",
-                                "group": "Minimum audience level",
-                                "kind": "concept",
-                                "label": "STATE ASSESSMENT STAFF",
-                                "name": "State Assessment Staff",
-                                "order": 0,
-                                "selected": false,
-                                "views": {
-                                    "default": "STATE ASSESSMENT STAFF",
-                                    "long": "STATE ASSESSMENT STAFF",
-                                    "short": "SA"
-                                }
-                            }
-                        ],
-                        "warnings": []
-                    }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "e70538cb152c1233165915be0845b3dccac19931d4e9f324702c1bbc2df52686": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "DISTRICT_COORDINATORS",
-                            "confidence": "certain",
-                            "source": "aggregate"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "comes_from",
-                            "conceptId": "NEW_ITEM",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "displayColor": {
-                        "background": "#546e7a",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "explanations": [
-                        {
-                            "categoryId": "from_school",
-                            "concepts": ["OUR_SCHOOL"],
-                            "reason": "This step applies unconditionally. Resolve from_school at aggregation time. When all questions share one school, keep it. When questions came from different schools, the test belongs to Our School and the source schools are surfaced as Questions From.\n Combined the concepts from all contributors before the final exclusions."
-                        },
-                        {
-                            "categoryId": "level",
-                            "concepts": ["DISTRICT_COORDINATORS"],
-                            "reason": "Selected the highest severity."
-                        },
-                        {
-                            "categoryId": "comes_from",
-                            "concepts": ["NEW_ITEM"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "concepts": ["FILED"],
-                            "reason": "Kept the values of the first participating input with content in this category."
-                        }
-                    ],
-                    "notices": [],
-                    "rendered": "DISTRICT COORDINATORS",
-                    "valid": true,
-                    "warnings": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "eb73642a3300e889534ffcdbdc1ea47a8fbc6d631903e4209f3ed826d9abf42e": {
+        "eb026cf3af657a25a776b77b32e52c6a652dfe5db0664c147ec54bb20c93701a": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2127,38 +2129,66 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "f1d9a28b2f82f490370a490ed0daee97fa03e6a64dfe60d856c876fe64cf7b5f": {
+        "eb1f9729d41bd80810cd51766ebaecb6f389dd051cc14a40f12903445737bf0e": {
             "body": {
-                "id": "multi-scope-regression",
-                "scheme": {
-                    "id": "multi-scope-regression",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
                 },
-                "schemes": [
-                    {
-                        "id": "multi-scope-regression",
-                        "roles": ["primary"],
-                        "selector": "multi-scope-regression",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "comes_from",
+                            "conceptId": "NEW_ITEM",
+                            "confidence": "certain",
+                            "source": "user"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [],
+                        "omitted": [
+                            {
+                                "categoryId": "comes_from",
+                                "conceptId": "NEW_ITEM"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "GET",
+            "method": "POST",
             "statusCode": 200
         },
-        "f441bfd2a312c8146814cfc2879798965c08b9d04deec87bf217d0a3d452d8d6": {
+        "ef4e800719d0ae266dd608cc94a739919deb7c2c3ee10f477787c9c2972d8a7d": {
             "body": {
                 "resolution": {
                     "artifacts": [
@@ -2256,7 +2286,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "b0a3bc54636eb529bc9b714a12614ebdd1b7dbd3848e1546872b186165ce0aec",
+                "x-ezclassify-resolved-composition": "804dd9c31f069043a2fe9b25e780ab011f81e02ec4d52bd1a42b05aae15c6b70",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

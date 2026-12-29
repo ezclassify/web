@@ -1,7 +1,7 @@
 import { markedLabel } from '../concept-marking';
 import { storeWarnings } from '../store/store-shared';
 import { AppliedFixHistory } from './applied-fix-history';
-import { conceptHint, conceptHintName } from './concept-hint';
+import { conceptHint, conceptHintName, phraseHint } from './concept-hint';
 /**
  * Interactive base class for form components that support editing.
  *
@@ -22,7 +22,13 @@ import type {
     Warning,
 } from '@ezclassify/types';
 import { categoryById, conceptById } from '../scheme-lookup';
-import { buildTokenTree, type TokenTree } from '../token-tree/token-tree';
+import {
+    attachedRuns,
+    buildTokenTree,
+    locateTokenSpans,
+    type TokenSpan,
+    type TokenTree,
+} from '../token-tree/token-tree';
 import { attachTooltip } from './component-utils';
 import {
     ReadOnlyComponentBase,
@@ -45,7 +51,15 @@ import {
     assertDescribesConcepts,
     createConceptDescriber,
 } from './concept-description';
-import { removeAssertionCascade } from './assertion-removal';
+import { removeAttachedAssertions } from './assertion-removal';
+import { filledDefaults, type FilledDefault } from './filled-defaults';
+import {
+    attachedPhraseOf,
+    clearedWithCategory,
+    phraseLabel,
+    removalNoteText,
+    type Phrase,
+} from '../attached-phrases';
 import {
     dismissStatusMarkPopover,
     explainedChanges,
@@ -61,7 +75,9 @@ import {
 } from './field-chrome';
 import {
     assertionFactKey,
+    assertionSetsEqual,
     derivedAssertion,
+    inferredFact,
     takenFromWhole,
 } from '../assertion-identity';
 import type { EzClassifyState } from '../store/ezclassify-store';
@@ -138,11 +154,28 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     private feedsUndo = true;
     private releaseUndo: (() => void) | null = null;
     private releaseRetryOnLeave: (() => void) | null = null;
-    /** Puts back the value the field held when the edit in progress began. */
-    private editStart: (() => Promise<void>) | null = null;
+    /** What the field held when the edit in progress began. */
+    private editStart: {
+        readonly facts: readonly Assertion[];
+        /** Puts that value back. */
+        readonly restore: () => Promise<void>;
+    } | null = null;
+    /**
+     * The categories the author's last edit left to a default the marking does
+     * not write. They stand until the value changes again.
+     */
+    private filled: readonly FilledDefault[] = [];
+    /**
+     * What a facet held before the author emptied it. Its own category is then
+     * empty, and the default that fills it comes with the marking's next
+     * commit, which is all this waits for.
+     */
+    private emptiedFrom: readonly Assertion[] | null = null;
+    /** What a commit's value is compared with, once it answers an emptying. */
+    private filledFrom: readonly Assertion[] | null = null;
     /** The value the field last settled on, as {@link valueSignature}. */
     private settledValue = '';
-    /** Says what an undo did. */
+    /** Says what an undo did, and which default an edit left behind. */
     private undoAnnouncer: HTMLElement | null = null;
     /** Where the undo chord is heard: the whole field (see fieldScope). */
     private undoScope: HTMLElement | null = null;
@@ -224,7 +257,10 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
      * its host or its store does not.
      */
     protected beginUserEdit(): void {
-        this.editStart ??= this.captureValue();
+        this.editStart ??= {
+            facts: this.assertions.map((a) => ({ ...a })),
+            restore: this.captureValue(),
+        };
     }
 
     /**
@@ -531,6 +567,17 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         this.destroySuiteChrome();
     }
 
+    /** What to say about a value that is a default an edit left behind. */
+    protected filledDefaultNote(
+        conceptId: string,
+        categoryId: string,
+    ): string | undefined {
+        return this.filled.find(
+            (one) =>
+                one.categoryId === categoryId && one.conceptId === conceptId,
+        )?.text;
+    }
+
     protected override onAssertionsChanged(): void {
         const value = this.valueSignature();
         if (value !== this.settledValue) {
@@ -538,8 +585,31 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             // The author's edit changed the value: the marking can go back
             // to what it held when the edit began. Offered before the field
             // publishes, so the store's commit of it is heard as its result.
-            if (this.editStart) this.undo.make('edit', this, this.editStart);
+            const { editStart } = this;
+            if (editStart) this.undo.make('edit', this, editStart.restore);
+            const before = editStart?.facts ?? this.filledFrom;
+            this.filledFrom = null;
+            this.emptiedFrom =
+                this.options.facetOf && this.assertions.length === 0
+                    ? (editStart?.facts ?? null)
+                    : null;
+            this.filled = before
+                ? filledDefaults(
+                      before,
+                      this.assertions,
+                      this.unprinted,
+                      this.scheme,
+                  )
+                : [];
             this.editStart = null;
+            // The value itself says it to a sighted author, in its tooltip.
+            if (this.filled.length > 0 && this.undoAnnouncer)
+                announce(
+                    this.undoAnnouncer,
+                    this.filled
+                        .map(({ text }) => text)
+                        .join(t('a11y.sentenceSeparator')),
+                );
             if (this.feedsUndo) this.undo.observe(value);
         }
         super.onAssertionsChanged();
@@ -672,6 +742,8 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     override setAssertions(assertions: Assertion[]): void | Promise<void> {
         // A value from the host or the store is nobody's edit here.
         this.editStart = null;
+        this.filledFrom = this.emptiedFrom;
+        this.emptiedFrom = null;
         this.invalidateValueRead();
         // A marking that drops something the field stated replaces its value,
         // and the fixes behind the old value no longer explain it.
@@ -950,7 +1022,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                     a.conceptId === s.conceptId &&
                     a.categoryId === s.categoryId,
             );
-            if (assertion?.confidence === 'inferred') {
+            if (assertion && inferredFact(assertion)) {
                 // Upgrade inferred to explicit
                 assertion.confidence = 'certain';
                 assertion.source = 'user';
@@ -1112,7 +1184,23 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         const facetCategory = this.options.resolveFacetSiblings
             ? this.options.categoryId
             : undefined;
-        const siblings = this.options.resolveFacetSiblings?.() ?? [];
+        let siblings = this.options.resolveFacetSiblings?.() ?? [];
+        // Emptying this category takes the rest of its attached phrase out of
+        // the marking, so the result is judged without it.
+        const committed =
+            facetCategory && this.options.resolveFacetJudgment?.();
+        if (committed) {
+            const { categories } = clearedWithCategory(
+                committed.assertions,
+                facetCategory,
+                userAssertions,
+                this.schemeMeta,
+            );
+            if (categories.length > 0)
+                siblings = siblings.filter(
+                    (a) => !categories.includes(a.categoryId),
+                );
+        }
 
         // Skip the API call when there's nothing to process
         if (
@@ -1161,11 +1249,21 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                             delete settled.sourceRule;
                         if (chosen.sourceCode === undefined)
                             delete settled.sourceCode;
+                        // The mark belongs to a reading, not to the choice. Kept
+                        // from a refused one, it would have access refused to a
+                        // marking that now stands.
+                        if (a.refused === undefined) delete settled.refused;
                         return settled;
                     }
                     // Canonical values can differ from the chosen input. The
                     // reader retains their chosen origin without a local codec.
-                    if (a.source === 'user' || a.source === 'parse') return a;
+                    // A replacement stands for a value the author chose.
+                    if (
+                        a.source === 'user' ||
+                        a.source === 'parse' ||
+                        a.source === 'replacement'
+                    )
+                        return a;
                     // A value taken from the whole keeps its source: relabeled,
                     // it would read as the part's own and be stated on the
                     // next pass.
@@ -1250,14 +1348,73 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
     protected removeAssertion(conceptId: string, categoryId: string): void {
         this.beginUserEdit();
         this.reprocessEdit(
-            removeAssertionCascade(
+            removeAttachedAssertions(
                 this.assertions,
                 conceptId,
                 categoryId,
                 this.scheme,
                 this.schemeMeta,
+                this.markingFacts(),
             ),
         );
+    }
+
+    /** What the marking holds: a facet's own category beside the others. */
+    protected markingFacts(): Assertion[] {
+        return [
+            ...(this.options.resolveFacetSiblings?.() ?? []),
+            ...this.assertions,
+        ];
+    }
+
+    /**
+     * The one word this field writes a held value in together with others, for
+     * saying what removing the value takes. Undefined for a value that stands
+     * alone.
+     */
+    protected attachedText(
+        conceptId: string,
+        categoryId: string,
+    ): string | undefined {
+        const phrase = attachedPhraseOf(
+            this.markingFacts(),
+            { conceptId, categoryId },
+            this.schemeMeta,
+        );
+        return phrase && phraseLabel(phrase, this.formatId);
+    }
+
+    /** What this field last drew its values as attached to. */
+    private drawnAttachment = '';
+
+    /**
+     * A facet's values can become attached, or stop being, through a commit to
+     * another category. Its own facts are the same then, so nothing else draws
+     * it again.
+     */
+    override refreshFacetRefusal(): void {
+        super.refreshFacetRefusal();
+        // Nothing is left to fill a default beside: a later one answers
+        // whatever is chosen then, not this.
+        if (!this.options.resolveFacetJudgment?.().assertions.length)
+            this.emptiedFrom = null;
+        if (!this.options.facetOf || this._destroyed || !this.schemeMeta)
+            return;
+        const attachment = this.assertions
+            .map((a) => this.attachedText(a.conceptId, a.categoryId) ?? '')
+            .join('\n');
+        if (attachment === this.drawnAttachment) return;
+        this.drawnAttachment = attachment;
+        this.render();
+    }
+
+    /** The note a chosen option carries when unticking it removes more. */
+    protected removalNote(
+        conceptId: string,
+        categoryId: string,
+    ): string | undefined {
+        const text = this.attachedText(conceptId, categoryId);
+        return text && removalNoteText(text);
     }
 
     /**
@@ -1363,7 +1520,11 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         categoryId: string,
         reason?: string,
     ): void {
-        const hint = this.getConceptHint(conceptId, categoryId, reason);
+        const hint = this.getConceptHint(
+            conceptId,
+            categoryId,
+            reason ?? this.filledDefaultNote(conceptId, categoryId),
+        );
         if (!hint) return;
         el.title = hint.title;
         el.setAttribute('aria-description', hint.description);
@@ -1467,6 +1628,7 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
             reentered: () => {
                 this.recordAppliedFixes([], true);
                 this.refreshFixStatus();
+                this.options.onReentered?.();
             },
             kept: () => this.shareAgain(),
             store: (reading, commit) =>
@@ -1682,7 +1844,15 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
         await this.reprocessNow(false, () => {
             failed = true;
         });
-        if (!failed) return;
+        if (!failed) {
+            // Other words for the same facts are the marking entered again.
+            if (
+                commit.replaces &&
+                assertionSetsEqual(assertions, this.assertions)
+            )
+                this.options.onReentered?.();
+            return;
+        }
         // Nothing was stored: the field holds what it held, with its record
         // of fixes, and the composer keeps the draft and says why.
         this.assertions = assertions;
@@ -1724,6 +1894,35 @@ export abstract class ComponentBase extends ReadOnlyComponentBase {
                 .toString(16)
                 .padStart(2, '0')
         );
+    }
+
+    /** Which held value each run of the field's text stands for. */
+    protected tokenSpans(text: string): TokenSpan[] {
+        return locateTokenSpans(
+            text,
+            this.getTokenTree(),
+            (node) => this.printsToken(node),
+            attachedRuns(this.assertions, this.schemeMeta, this.formatId),
+        );
+    }
+
+    /** The hint of a phrase, or undefined where the host shows none. */
+    protected getPhraseHint(phrase: Phrase) {
+        return this.shouldShowTooltip()
+            ? phraseHint(
+                  phrase,
+                  this.scheme,
+                  this.options.tooltipConceptProperty,
+              )
+            : undefined;
+    }
+
+    /** Attach a phrase's native help, as {@link attachConceptTitle} does. */
+    protected attachPhraseTitle(el: HTMLElement, phrase: Phrase): void {
+        const hint = this.getPhraseHint(phrase);
+        if (!hint) return;
+        el.title = hint.title;
+        el.setAttribute('aria-description', hint.description);
     }
 
     /** Get token tree for current assertions */

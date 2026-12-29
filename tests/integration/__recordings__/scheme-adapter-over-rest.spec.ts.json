@@ -34,118 +34,10 @@
                 "result": []
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "039dd5d6dda37c5444d9b1788ba8d6bb1c8d15f29fa0b3f21837865e01c36bc9": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Minimum audience level",
-                    "position": 0,
-                    "required": true,
-                    "single": true
-                },
-                {
-                    "id": "status",
-                    "label": "Release Status",
-                    "required": false,
-                    "single": true
-                },
-                {
-                    "id": "artifact",
-                    "label": "What It Is",
-                    "required": false,
-                    "single": false,
-                    "sort": ["alphabetical"]
-                },
-                {
-                    "defaultConcept": "OUR_SCHOOL",
-                    "id": "from_school",
-                    "label": "From School",
-                    "required": false,
-                    "single": true,
-                    "sort": ["alphabetical"]
-                },
-                {
-                    "id": "questions_from",
-                    "label": "Questions From",
-                    "required": false,
-                    "single": false,
-                    "sort": ["alphabetical"]
-                },
-                {
-                    "id": "test_section",
-                    "label": "Test Section",
-                    "required": false,
-                    "single": false,
-                    "sort": ["position"]
-                },
-                {
-                    "id": "sharing",
-                    "label": "Sharing",
-                    "required": false,
-                    "single": false,
-                    "sort": ["position"]
-                },
-                {
-                    "id": "share_recipients",
-                    "label": "Share With",
-                    "required": false,
-                    "single": false,
-                    "sort": ["alphabetical"]
-                },
-                {
-                    "id": "in_class_recipients",
-                    "label": "Read In Class With",
-                    "required": false,
-                    "single": false,
-                    "sort": ["alphabetical"]
-                },
-                {
-                    "id": "marked_by",
-                    "label": "Marked By",
-                    "required": false,
-                    "scopes": ["office_record"],
-                    "single": true
-                },
-                {
-                    "id": "comes_from",
-                    "label": "Comes From",
-                    "required": false,
-                    "scopes": ["office_record"],
-                    "single": true
-                },
-                {
-                    "id": "open_up",
-                    "label": "Open Up",
-                    "required": false,
-                    "scopes": ["office_record"],
-                    "single": true
-                },
-                {
-                    "id": "then_do",
-                    "label": "Then",
-                    "required": false,
-                    "scopes": ["office_record"],
-                    "single": true
-                },
-                {
-                    "defaultConcept": "FILED",
-                    "id": "filing_status",
-                    "label": "Filing",
-                    "required": false,
-                    "single": true
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "16229e0b565a0a1fcda57f94d54228c47ebd47999fbadf1f579dd9f3e12bab77",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "051dfcbd7f49770905d70f2fe5b113cc422bf08bb84f30e0a7745120f9110cd1": {
@@ -184,12 +76,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -226,28 +120,12 @@
                             "affectedConcepts": [
                                 {
                                     "categoryId": "level",
-                                    "conceptId": "PUBLIC"
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "RESTRICTED"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "Choose exactly one protection level.",
-                            "ruleId": "one-protection-level"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
                                     "conceptId": "RESTRICTED"
                                 },
                                 { "categoryId": "level", "conceptId": "PUBLIC" }
                             ],
                             "categoryId": "level",
-                            "id": "e2",
+                            "id": "e1",
                             "kind": "single-category",
                             "message": "Protection allows one value; RESTRICTED and PUBLIC were given."
                         }
@@ -272,7 +150,7 @@
                                 { "categoryId": "level", "conceptId": "PUBLIC" }
                             ],
                             "rendered": "RESTRICTED",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         },
                         {
                             "adds": [],
@@ -291,7 +169,7 @@
                                 }
                             ],
                             "rendered": "PUBLIC",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         }
                     ],
                     "rendered": "PUBLIC/RESTRICTED",
@@ -301,7 +179,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -349,24 +227,22 @@
                         "Usage: Use for building access codes, an active investigation file, or live assessment questions. The host application verifies explicit assignment to the file, case, assessment, or team.",
                         "",
                         "Scheme rules:",
-                        "  One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
                         "  Financial Information Is Confidential: Requires at least one of Confidential, Restricted in Protection",
                         "  Security Information Is Restricted: Requires at least one of Restricted in Protection",
-                        "  Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with",
+                        "  Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with",
                         "  Choose a protection level."
                     ],
                     "name": "Restricted",
                     "rules": [
-                        "One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
                         "Financial Information Is Confidential: Requires at least one of Confidential, Restricted in Protection",
                         "Security Information Is Restricted: Requires at least one of Restricted in Protection",
-                        "Nonpublic Files Include Cedar Valley: Requires Cedar Valley District (implicit) in Allow sharing with",
+                        "Nonpublic Files Include Cedar Valley: Adds Cedar Valley District (implicit) in Allow sharing with",
                         "Choose a protection level."
                     ]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -379,7 +255,6 @@
                     "categorySeparators": { "level": "/" },
                     "id": "default",
                     "mode": "inline",
-                    "separator": "//",
                     "surface": "marking",
                     "view": "default"
                 },
@@ -388,7 +263,6 @@
                     "categorySeparators": { "level": "/" },
                     "id": "short",
                     "mode": "inline",
-                    "separator": "//",
                     "surface": "marking",
                     "view": "short"
                 },
@@ -397,13 +271,12 @@
                     "categorySeparators": { "level": ", " },
                     "id": "instructions",
                     "mode": "inline",
-                    "separator": " // ",
                     "surface": "marking",
                     "view": "long"
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -701,7 +574,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -765,7 +638,94 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "0f3d6f0a2e97f7bbbfbc6c7448286f0631b66c09c3daa350121adf065f4fd302": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "multi-scope-regression",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "multi-scope-regression",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "STUDENTS",
+                            "confidence": "certain",
+                            "source": "user"
+                        },
+                        {
+                            "categoryId": "from_school",
+                            "conceptId": "OUR_SCHOOL",
+                            "confidence": "certain",
+                            "source": "default"
+                        },
+                        {
+                            "categoryId": "marked_by",
+                            "conceptId": "MARKED_BY_TEXT",
+                            "confidence": "certain",
+                            "source": "user",
+                            "value": "Ruiz, M."
+                        },
+                        {
+                            "categoryId": "filing_status",
+                            "conceptId": "FILED",
+                            "confidence": "certain",
+                            "source": "default"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "STUDENTS" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "from_school",
+                                "conceptId": "OUR_SCHOOL"
+                            },
+                            {
+                                "categoryId": "marked_by",
+                                "conceptId": "MARKED_BY_TEXT",
+                                "value": "Ruiz, M."
+                            },
+                            {
+                                "categoryId": "filing_status",
+                                "conceptId": "FILED"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#2e7d32",
+                        "text": "#ffffff"
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "rendered": "STUDENTS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "2493db143d2ecef9978a82392f77749cfe0dfd5851cfb0b4c946313e6af9553c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -774,7 +734,7 @@
         "0f602a6e6c9c5f841024700792ab9e2da64c8974d15356742c90ff071b665570": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -849,7 +809,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -918,7 +878,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -960,12 +920,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -1001,30 +963,14 @@
                         {
                             "affectedConcepts": [
                                 {
-                                    "categoryId": "level",
-                                    "conceptId": "PUBLIC"
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "RESTRICTED"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "Choose exactly one protection level.",
-                            "ruleId": "one-protection-level"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
                                     "categoryId": "allow_sharing_with",
                                     "conceptId": "CEDAR_VALLEY_DISTRICT"
                                 }
                             ],
                             "categoryId": "allow_sharing_with",
-                            "id": "e2",
+                            "id": "e1",
                             "kind": "rule",
-                            "message": "Required concepts missing: CEDAR_VALLEY_DISTRICT",
+                            "message": "Required concepts missing: CEDAR VALLEY DISTRICT",
                             "ruleId": "nonpublic-is-internal-by-default"
                         },
                         {
@@ -1036,7 +982,7 @@
                                 { "categoryId": "level", "conceptId": "PUBLIC" }
                             ],
                             "categoryId": "level",
-                            "id": "e3",
+                            "id": "e2",
                             "kind": "single-category",
                             "message": "Protection allows one value; RESTRICTED and PUBLIC were given."
                         }
@@ -1045,23 +991,23 @@
                     "notices": [],
                     "proposedFixes": [
                         {
-                            "adds": [],
-                            "displayColor": {
-                                "background": "#c62828",
-                                "text": "#ffffff"
-                            },
-                            "keeps": [
+                            "adds": [
                                 {
                                     "categoryId": "level",
                                     "conceptId": "RESTRICTED"
                                 }
                             ],
-                            "message": "Remove PUBLIC.",
+                            "displayColor": {
+                                "background": "#c62828",
+                                "text": "#ffffff"
+                            },
+                            "keeps": [],
+                            "message": "Replace PUBLIC with RESTRICTED.",
                             "removes": [
                                 { "categoryId": "level", "conceptId": "PUBLIC" }
                             ],
                             "rendered": "RESTRICTED",
-                            "resolves": ["e1", "e2", "e3"]
+                            "resolves": ["e1", "e2"]
                         },
                         {
                             "adds": [],
@@ -1080,7 +1026,7 @@
                                 }
                             ],
                             "rendered": "PUBLIC",
-                            "resolves": ["e1", "e2", "e3"]
+                            "resolves": ["e1", "e2"]
                         }
                     ],
                     "rendered": "PUBLIC/RESTRICTED",
@@ -1090,7 +1036,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1132,12 +1078,14 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         },
                         {
                             "categoryId": "allow_sharing_with",
                             "conceptId": "CEDAR_VALLEY_DISTRICT",
                             "confidence": "inferred",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -1163,7 +1111,7 @@
                         {
                             "categoryId": "allow_sharing_with",
                             "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                            "reason": "Matched because Allow sharing with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "level",
@@ -1178,7 +1126,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1231,7 +1179,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1269,7 +1217,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1322,7 +1270,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1353,13 +1301,13 @@
             "method": "GET",
             "statusCode": 200
         },
-        "1c6a9ba6e18072de983876ef138bdd09ae1e11fa13965bd08420e2bf994eb345": {
+        "1c13d8caa39e4b362bf64fa8668c5383cf701bd9f629ee722f5e4eadb8943dae": {
             "body": [
                 { "id": "sensitivity", "label": "Sensitivity" },
                 { "id": "retention", "label": "Retention" }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "689808bdeca6321eba72e1bccef3643b2c25928747a7a1fc2ae4aed82066ad0b",
+                "x-ezclassify-resolved-composition": "3ea86d5b21b3fcabcbf6c1e95d2da1b0fe4450f3ae972505aaff62ccd3c3214f",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -1481,7 +1429,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1587,7 +1535,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1643,7 +1591,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -1689,7 +1637,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -1738,273 +1686,10 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "2814830d52a37ed339c2561ed82b0a57bc33efc12b52d87de9b114f20b9750b6": {
-            "body": [
-                {
-                    "categoryOrder": [
-                        "from_school",
-                        "level",
-                        "test_section",
-                        "status",
-                        "artifact",
-                        "questions_from",
-                        "sharing",
-                        "share_recipients",
-                        "in_class_recipients"
-                    ],
-                    "categorySeparators": {
-                        "artifact": "/",
-                        "in_class_recipients": "/",
-                        "questions_from": ", ",
-                        "share_recipients": ", ",
-                        "sharing": "/",
-                        "test_section": "/"
-                    },
-                    "categoryTiers": {
-                        "test_section": [
-                            { "attachedBy": "-", "tier": "compartment" },
-                            { "attachedBy": "-", "tier": "subcompartment" }
-                        ]
-                    },
-                    "headers": [
-                        {
-                            "category": "share_recipients",
-                            "concept": "SHARE_WITH",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        },
-                        {
-                            "category": "in_class_recipients",
-                            "concept": "READ_IN_CLASS",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        }
-                    ],
-                    "id": "short",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": {
-                        "artifact": "//",
-                        "in_class_recipients": " ",
-                        "level": " ",
-                        "questions_from": "//",
-                        "share_recipients": " ",
-                        "sharing": "//",
-                        "status": "//",
-                        "test_section": "//"
-                    },
-                    "surface": "marking",
-                    "view": "short"
-                },
-                {
-                    "categoryOrder": [
-                        "from_school",
-                        "level",
-                        "test_section",
-                        "status",
-                        "artifact",
-                        "questions_from",
-                        "sharing",
-                        "share_recipients",
-                        "in_class_recipients"
-                    ],
-                    "categorySeparators": {
-                        "artifact": "/",
-                        "in_class_recipients": "/",
-                        "questions_from": ", ",
-                        "share_recipients": ", ",
-                        "sharing": "/",
-                        "test_section": "/"
-                    },
-                    "categoryTiers": {
-                        "test_section": [
-                            { "attachedBy": "-", "tier": "compartment" },
-                            {
-                                "attachedBy": "-",
-                                "tier": "subcompartment",
-                                "view": "default"
-                            }
-                        ]
-                    },
-                    "headers": [
-                        {
-                            "category": "share_recipients",
-                            "concept": "SHARE_WITH",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        },
-                        {
-                            "category": "in_class_recipients",
-                            "concept": "READ_IN_CLASS",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        }
-                    ],
-                    "id": "long",
-                    "mode": "inline",
-                    "separator": "//",
-                    "separatorBefore": {
-                        "artifact": "//",
-                        "in_class_recipients": " ",
-                        "level": " ",
-                        "questions_from": "//",
-                        "share_recipients": " ",
-                        "sharing": "//",
-                        "status": "//",
-                        "test_section": "//"
-                    },
-                    "surface": "marking",
-                    "view": "long"
-                },
-                {
-                    "categoryOrder": [
-                        "from_school",
-                        "level",
-                        "test_section",
-                        "status",
-                        "artifact",
-                        "questions_from",
-                        "sharing",
-                        "share_recipients",
-                        "in_class_recipients"
-                    ],
-                    "categorySeparators": {
-                        "artifact": ", ",
-                        "in_class_recipients": ", ",
-                        "questions_from": ", ",
-                        "share_recipients": ", ",
-                        "sharing": ", ",
-                        "test_section": ", "
-                    },
-                    "categoryTiers": {
-                        "test_section": [
-                            { "attachedBy": "-", "tier": "compartment" },
-                            {
-                                "attachedBy": "-",
-                                "tier": "subcompartment",
-                                "view": "default"
-                            }
-                        ]
-                    },
-                    "headers": [
-                        {
-                            "category": "share_recipients",
-                            "concept": "SHARE_WITH",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        },
-                        {
-                            "category": "in_class_recipients",
-                            "concept": "READ_IN_CLASS",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        }
-                    ],
-                    "id": "instructions",
-                    "mode": "inline",
-                    "separator": " // ",
-                    "separatorBefore": {
-                        "artifact": " // ",
-                        "in_class_recipients": " ",
-                        "level": ": ",
-                        "questions_from": " // ",
-                        "share_recipients": " ",
-                        "sharing": " // ",
-                        "status": " // ",
-                        "test_section": " // "
-                    },
-                    "surface": "marking",
-                    "view": "long"
-                },
-                {
-                    "categoryOrder": [
-                        "from_school",
-                        "level",
-                        "test_section",
-                        "status",
-                        "artifact",
-                        "questions_from",
-                        "sharing",
-                        "share_recipients",
-                        "in_class_recipients",
-                        "marked_by",
-                        "comes_from",
-                        "open_up",
-                        "then_do"
-                    ],
-                    "categorySeparators": {
-                        "artifact": ", ",
-                        "in_class_recipients": ", ",
-                        "questions_from": ", ",
-                        "share_recipients": ", ",
-                        "sharing": ", ",
-                        "test_section": ", "
-                    },
-                    "categoryTiers": {
-                        "test_section": [
-                            { "attachedBy": "-", "tier": "compartment" },
-                            {
-                                "attachedBy": "-",
-                                "tier": "subcompartment",
-                                "view": "default"
-                            }
-                        ]
-                    },
-                    "headers": [
-                        {
-                            "category": "share_recipients",
-                            "concept": "SHARE_WITH",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        },
-                        {
-                            "category": "in_class_recipients",
-                            "concept": "READ_IN_CLASS",
-                            "headerCategory": "sharing",
-                            "position": "prefix"
-                        }
-                    ],
-                    "id": "instructions-with-office-record",
-                    "mode": "inline",
-                    "separator": "\n--- OFFICE RECORD ---\n",
-                    "separatorBefore": {
-                        "artifact": " // ",
-                        "comes_from": "\n",
-                        "in_class_recipients": " ",
-                        "level": ": ",
-                        "marked_by": "\n--- OFFICE RECORD ---\n",
-                        "open_up": "\n",
-                        "questions_from": " // ",
-                        "share_recipients": " ",
-                        "sharing": " // ",
-                        "status": " // ",
-                        "test_section": " // ",
-                        "then_do": "\n"
-                    },
-                    "surface": "marking",
-                    "view": "long"
-                },
-                {
-                    "categoryOrder": ["level", "filing_status"],
-                    "id": "student-notice",
-                    "mode": "inline",
-                    "separator": " — ",
-                    "separatorBefore": { "filing_status": " — " },
-                    "surface": "marking",
-                    "view": "default"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "16229e0b565a0a1fcda57f94d54228c47ebd47999fbadf1f579dd9f3e12bab77",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "2bc9e370234dae0e21c81a9c4c7f8ea911d0797da1433c8507907cd5a5af2b28": {
@@ -2050,13 +1735,566 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "3287074c0e619f9900445838fd5439eeb559715f3bb7bc26e28be4ba39d086fc": {
+        "33e57cfedab4474af2bd344d26a530cfd4708ea7db5ee5a263e8853920bb3a97": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "1.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "categories": [
+                        {
+                            "id": "protection",
+                            "items": [
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Public",
+                                    "outcomeText": "PUBLIC",
+                                    "overrides": [],
+                                    "rationale": "Public is a positive approval for this exact version; an unmarked file is not public.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:c472d1eee8f3c0d042b1db4327b09c15da34ee48d51082ca2824e464d0273e4c",
+                                        "ruleId": "public"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Internal",
+                                    "outcomeText": "INTERNAL",
+                                    "overrides": [],
+                                    "rationale": "Routine district work that has not been approved for public distribution is Internal.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:d9c8b7b18845c30a1630a740d5cfb3fe2cb89ab3a3872638c6dda2cc6bda8a31",
+                                        "ruleId": "internal"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Confidential",
+                                    "outcomeText": "CONFIDENTIAL",
+                                    "overrides": [],
+                                    "rationale": "Private records and active purchasing material need confirmed record or business authorization from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:0678f647fdc9baef886442c41b865b545d2c2250ce37022920b39fb2e1fe6bd3",
+                                        "ruleId": "confidential"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Restricted",
+                                    "outcomeText": "RESTRICTED",
+                                    "overrides": [],
+                                    "rationale": "Safety, investigation, and live-assessment material needs explicit assignment from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:d1d9d179abd9560b47d50a49baf37aa21493cf93db526082f6a4d6cb645e1fda",
+                                        "ruleId": "restricted"
+                                    }
+                                }
+                            ],
+                            "label": "1. Protection"
+                        },
+                        {
+                            "id": "handling",
+                            "items": [
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Do not forward",
+                                    "outcomeText": "DO_NOT_FORWARD",
+                                    "overrides": [],
+                                    "rationale": "This is a human instruction; the marking does not technically block forwarding.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:b0088f52bb8b9e66ea660cf4e8d320e70dcc966a635356d58d805adfbe9ae24d",
+                                        "ruleId": "do-not-forward"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Redact before release",
+                                    "outcomeText": "REDACT_BEFORE_RELEASE",
+                                    "overrides": [],
+                                    "rationale": "Create and approve a separate redacted public version; this copy remains protected.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:5f4c4bb83d9a337fdfe205f4005ffdb6e367d2b789e68649e7ed48ab4a1a8305",
+                                        "ruleId": "redact-before-release"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Keep sealed",
+                                    "outcomeText": "KEEP_SEALED",
+                                    "overrides": [],
+                                    "rationale": "The custodian controls the opening event outside the marking engine.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:1367497c50b6ce985dfeae9518b2d5db764d2194f96f737858087c41b802ae20",
+                                        "ruleId": "keep-sealed"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Collect after use",
+                                    "outcomeText": "COLLECT_AFTER_USE",
+                                    "overrides": [],
+                                    "rationale": "The custodian records collection outside the marking engine.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-handling-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:677a41cc4ffb8ad41974ab3cf83a6de93ee66e484755773c12bb1b916df33749",
+                                        "ruleId": "collect-after-use"
+                                    }
+                                }
+                            ],
+                            "label": "2. Handling instructions"
+                        }
+                    ],
+                    "description": "Suggests a protection level and any applicable human handling instructions. The host application remains responsible for identity, authorization, and completion of the instructed action.",
+                    "id": "cedar-valley-handling-guide",
+                    "name": "Cedar Valley: Protection and Handling Guide",
+                    "uncategorized": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "3751f9d4d500f15fc1f36f18cb2f47d4058d23ab62a48b766d11eb084fc08b59": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Minimum audience level",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "status",
+                    "label": "Release Status",
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "artifact",
+                    "label": "What It Is",
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "defaultConcept": "OUR_SCHOOL",
+                    "id": "from_school",
+                    "label": "From School",
+                    "required": false,
+                    "single": true,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "questions_from",
+                    "label": "Questions From",
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "test_section",
+                    "label": "Test Section",
+                    "required": false,
+                    "single": false,
+                    "sort": ["position"]
+                },
+                {
+                    "id": "sharing",
+                    "label": "Sharing",
+                    "required": false,
+                    "single": false,
+                    "sort": ["position"]
+                },
+                {
+                    "id": "share_recipients",
+                    "label": "Share With",
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "in_class_recipients",
+                    "label": "Read In Class With",
+                    "required": false,
+                    "single": false,
+                    "sort": ["alphabetical"]
+                },
+                {
+                    "id": "marked_by",
+                    "label": "Marked By",
+                    "required": false,
+                    "scopes": ["office_record"],
+                    "single": true
+                },
+                {
+                    "id": "comes_from",
+                    "label": "Comes From",
+                    "required": false,
+                    "scopes": ["office_record"],
+                    "single": true
+                },
+                {
+                    "id": "open_up",
+                    "label": "Open Up",
+                    "required": false,
+                    "scopes": ["office_record"],
+                    "single": true
+                },
+                {
+                    "id": "then_do",
+                    "label": "Then",
+                    "required": false,
+                    "scopes": ["office_record"],
+                    "single": true
+                },
+                {
+                    "defaultConcept": "FILED",
+                    "id": "filing_status",
+                    "label": "Filing",
+                    "required": false,
+                    "single": true
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "2493db143d2ecef9978a82392f77749cfe0dfd5851cfb0b4c946313e6af9553c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "3769c40cf465af4f53b3196af84539e672a87e3d77d33a9d8dff2cb8cc3fa82d": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-protection",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-protection-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-protection-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-protection",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-protection",
+                    "requestedVersion": "1.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "categories": [
+                        {
+                            "id": "protection",
+                            "items": [
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Public",
+                                    "outcomeText": "PUBLIC",
+                                    "overrides": [],
+                                    "rationale": "Public is a positive approval for this exact version; an unmarked file is not public.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-protection-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:c472d1eee8f3c0d042b1db4327b09c15da34ee48d51082ca2824e464d0273e4c",
+                                        "ruleId": "public"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Internal",
+                                    "outcomeText": "INTERNAL",
+                                    "overrides": [],
+                                    "rationale": "Routine district work that has not been approved for public distribution is Internal.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-protection-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:d9c8b7b18845c30a1630a740d5cfb3fe2cb89ab3a3872638c6dda2cc6bda8a31",
+                                        "ruleId": "internal"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Confidential",
+                                    "outcomeText": "CONFIDENTIAL",
+                                    "overrides": [],
+                                    "rationale": "Private records and active purchasing material need confirmed record or business authorization from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-protection-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:0678f647fdc9baef886442c41b865b545d2c2250ce37022920b39fb2e1fe6bd3",
+                                        "ruleId": "confidential"
+                                    }
+                                },
+                                {
+                                    "dependsOn": [],
+                                    "isComputed": false,
+                                    "matcherLabels": [],
+                                    "name": "Restricted",
+                                    "outcomeText": "RESTRICTED",
+                                    "overrides": [],
+                                    "rationale": "Safety, investigation, and live-assessment material needs explicit assignment from the host.",
+                                    "rule": {
+                                        "artifact": {
+                                            "id": "cedar-valley-protection-guide",
+                                            "kind": "guide",
+                                            "version": "1.0.0"
+                                        },
+                                        "ruleDigest": "sha256:d1d9d179abd9560b47d50a49baf37aa21493cf93db526082f6a4d6cb645e1fda",
+                                        "ruleId": "restricted"
+                                    }
+                                }
+                            ],
+                            "label": "1. Protection"
+                        }
+                    ],
+                    "description": "Suggests one protection level from document language. Suggestions are prompts for an author to review, not proof that a file is public or that a reader is authorized.",
+                    "id": "cedar-valley-protection-guide",
+                    "name": "Cedar Valley: Protection Guide",
+                    "uncategorized": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "3909fa119da53fdb2296548c5f319ac0d8a5017934f1a8af11d8694d903ac4b4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-handling",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-handling",
+                    "requestedVersion": "1.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "limits": { "regionsFound": 2, "status": "complete" },
+                    "results": [],
+                    "unmarked": [],
+                    "unread": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3a0e6b325b2a2d99851112d38cda53f63be38eb58f5e8749edc7ae6c82af834c": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "cedar-valley-protection",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-protection-guide",
+                            "kind": "guide",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-protection-access",
+                            "kind": "access",
+                            "version": "1.0.0"
+                        },
+                        {
+                            "id": "cedar-valley-protection",
+                            "kind": "context",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "cedar-valley-protection",
+                    "requestedVersion": "1.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "level", "conceptId": "RESTRICTED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "displayColor": {
+                        "background": "#c62828",
+                        "text": "#ffffff"
+                    },
+                    "rendered": "R"
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3bdfd5ace34b8f2d17c7a1f858fd2f36a4b3dcf86346152bf25350b829005f94": {
+            "body": {
+                "id": "ref-surfaces-1",
+                "scheme": {
+                    "id": "ref-surfaces-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-surfaces-1",
+                        "roles": ["primary"],
+                        "selector": "ref-surfaces-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3ea86d5b21b3fcabcbf6c1e95d2da1b0fe4450f3ae972505aaff62ccd3c3214f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "3c561754a144f4e657618d12133d465739f2b1681a812a67c16e9ac54c17923d": {
             "body": [
                 {
                     "aliases": ["students", "student"],
@@ -2643,430 +2881,10 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "16229e0b565a0a1fcda57f94d54228c47ebd47999fbadf1f579dd9f3e12bab77",
+                "x-ezclassify-resolved-composition": "2493db143d2ecef9978a82392f77749cfe0dfd5851cfb0b4c946313e6af9553c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
-            "statusCode": 200
-        },
-        "33e57cfedab4474af2bd344d26a530cfd4708ea7db5ee5a263e8853920bb3a97": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley-handling",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-handling-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-handling-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-handling",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley-handling",
-                    "requestedVersion": "1.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "categories": [
-                        {
-                            "id": "protection",
-                            "items": [
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Public",
-                                    "outcomeText": "PUBLIC",
-                                    "overrides": [],
-                                    "rationale": "Public is a positive approval for this exact version; an unmarked file is not public.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-handling-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:c472d1eee8f3c0d042b1db4327b09c15da34ee48d51082ca2824e464d0273e4c",
-                                        "ruleId": "public"
-                                    }
-                                },
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Internal",
-                                    "outcomeText": "INTERNAL",
-                                    "overrides": [],
-                                    "rationale": "Routine district work that has not been approved for public distribution is Internal.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-handling-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:d9c8b7b18845c30a1630a740d5cfb3fe2cb89ab3a3872638c6dda2cc6bda8a31",
-                                        "ruleId": "internal"
-                                    }
-                                },
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Confidential",
-                                    "outcomeText": "CONFIDENTIAL",
-                                    "overrides": [],
-                                    "rationale": "Private records and active purchasing material need confirmed record or business authorization from the host.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-handling-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:0678f647fdc9baef886442c41b865b545d2c2250ce37022920b39fb2e1fe6bd3",
-                                        "ruleId": "confidential"
-                                    }
-                                },
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Restricted",
-                                    "outcomeText": "RESTRICTED",
-                                    "overrides": [],
-                                    "rationale": "Safety, investigation, and live-assessment material needs explicit assignment from the host.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-handling-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:d1d9d179abd9560b47d50a49baf37aa21493cf93db526082f6a4d6cb645e1fda",
-                                        "ruleId": "restricted"
-                                    }
-                                }
-                            ],
-                            "label": "1. Protection"
-                        },
-                        {
-                            "id": "handling",
-                            "items": [
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Do not forward",
-                                    "outcomeText": "DO_NOT_FORWARD",
-                                    "overrides": [],
-                                    "rationale": "This is a human instruction; the marking does not technically block forwarding.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-handling-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:b0088f52bb8b9e66ea660cf4e8d320e70dcc966a635356d58d805adfbe9ae24d",
-                                        "ruleId": "do-not-forward"
-                                    }
-                                },
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Redact before release",
-                                    "outcomeText": "REDACT_BEFORE_RELEASE",
-                                    "overrides": [],
-                                    "rationale": "Create and approve a separate redacted public version; this copy remains protected.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-handling-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:5f4c4bb83d9a337fdfe205f4005ffdb6e367d2b789e68649e7ed48ab4a1a8305",
-                                        "ruleId": "redact-before-release"
-                                    }
-                                },
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Keep sealed",
-                                    "outcomeText": "KEEP_SEALED",
-                                    "overrides": [],
-                                    "rationale": "The custodian controls the opening event outside the marking engine.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-handling-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:1367497c50b6ce985dfeae9518b2d5db764d2194f96f737858087c41b802ae20",
-                                        "ruleId": "keep-sealed"
-                                    }
-                                },
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Collect after use",
-                                    "outcomeText": "COLLECT_AFTER_USE",
-                                    "overrides": [],
-                                    "rationale": "The custodian records collection outside the marking engine.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-handling-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:677a41cc4ffb8ad41974ab3cf83a6de93ee66e484755773c12bb1b916df33749",
-                                        "ruleId": "collect-after-use"
-                                    }
-                                }
-                            ],
-                            "label": "2. Handling instructions"
-                        }
-                    ],
-                    "description": "Suggests a protection level and any applicable human handling instructions. The host application remains responsible for identity, authorization, and completion of the instructed action.",
-                    "id": "cedar-valley-handling-guide",
-                    "name": "Cedar Valley: Protection and Handling Guide",
-                    "uncategorized": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "3769c40cf465af4f53b3196af84539e672a87e3d77d33a9d8dff2cb8cc3fa82d": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley-protection",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-protection-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-protection-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-protection",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley-protection",
-                    "requestedVersion": "1.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "categories": [
-                        {
-                            "id": "protection",
-                            "items": [
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Public",
-                                    "outcomeText": "PUBLIC",
-                                    "overrides": [],
-                                    "rationale": "Public is a positive approval for this exact version; an unmarked file is not public.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-protection-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:c472d1eee8f3c0d042b1db4327b09c15da34ee48d51082ca2824e464d0273e4c",
-                                        "ruleId": "public"
-                                    }
-                                },
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Internal",
-                                    "outcomeText": "INTERNAL",
-                                    "overrides": [],
-                                    "rationale": "Routine district work that has not been approved for public distribution is Internal.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-protection-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:d9c8b7b18845c30a1630a740d5cfb3fe2cb89ab3a3872638c6dda2cc6bda8a31",
-                                        "ruleId": "internal"
-                                    }
-                                },
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Confidential",
-                                    "outcomeText": "CONFIDENTIAL",
-                                    "overrides": [],
-                                    "rationale": "Private records and active purchasing material need confirmed record or business authorization from the host.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-protection-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:0678f647fdc9baef886442c41b865b545d2c2250ce37022920b39fb2e1fe6bd3",
-                                        "ruleId": "confidential"
-                                    }
-                                },
-                                {
-                                    "dependsOn": [],
-                                    "isComputed": false,
-                                    "matcherLabels": [],
-                                    "name": "Restricted",
-                                    "outcomeText": "RESTRICTED",
-                                    "overrides": [],
-                                    "rationale": "Safety, investigation, and live-assessment material needs explicit assignment from the host.",
-                                    "rule": {
-                                        "artifact": {
-                                            "id": "cedar-valley-protection-guide",
-                                            "kind": "guide",
-                                            "version": "1.0.0"
-                                        },
-                                        "ruleDigest": "sha256:d1d9d179abd9560b47d50a49baf37aa21493cf93db526082f6a4d6cb645e1fda",
-                                        "ruleId": "restricted"
-                                    }
-                                }
-                            ],
-                            "label": "1. Protection"
-                        }
-                    ],
-                    "description": "Suggests one protection level from document language. Suggestions are prompts for an author to review, not proof that a file is public or that a reader is authorized.",
-                    "id": "cedar-valley-protection-guide",
-                    "name": "Cedar Valley: Protection Guide",
-                    "uncategorized": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "3909fa119da53fdb2296548c5f319ac0d8a5017934f1a8af11d8694d903ac4b4": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley-handling",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-handling-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-handling-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-handling",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley-handling",
-                    "requestedVersion": "1.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "limits": { "regionsFound": 2, "status": "complete" },
-                    "results": [],
-                    "unmarked": [],
-                    "unread": []
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
-            "statusCode": 200
-        },
-        "3a0e6b325b2a2d99851112d38cda53f63be38eb58f5e8749edc7ae6c82af834c": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "cedar-valley-protection",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-protection-guide",
-                            "kind": "guide",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-protection-access",
-                            "kind": "access",
-                            "version": "1.0.0"
-                        },
-                        {
-                            "id": "cedar-valley-protection",
-                            "kind": "context",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "cedar-valley-protection",
-                    "requestedVersion": "1.0.0",
-                    "resolvedVersion": "1.0.0"
-                },
-                "result": {
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "RESTRICTED" }
-                        ],
-                        "omitted": [],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#c62828",
-                        "text": "#ffffff"
-                    },
-                    "rendered": "R"
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "POST",
             "statusCode": 200
         },
         "3ca5d134eee22f88b0a22a2ff1b39ef368b0233722018d313e6133d34af95937": {
@@ -3119,7 +2937,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3188,7 +3006,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3241,10 +3059,83 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "419109597f6af0daacc8d4ca020520298002f797054342d12be3a3817e0b594d": {
+            "body": [
+                {
+                    "categoryOrder": ["level"],
+                    "defaultFor": ["part"],
+                    "id": "sensitivity/short",
+                    "mode": "inline",
+                    "outputView": "short",
+                    "role": "part",
+                    "surface": "sensitivity",
+                    "view": "abbreviated"
+                },
+                {
+                    "categoryOrder": ["level", "sharing"],
+                    "categoryViews": {
+                        "level": "default",
+                        "sharing": "default"
+                    },
+                    "defaultFor": ["whole"],
+                    "id": "sensitivity/full",
+                    "mode": "inline",
+                    "outputView": "full",
+                    "role": "whole",
+                    "separator": " // ",
+                    "separatorBefore": { "sharing": " // " },
+                    "surface": "sensitivity"
+                },
+                {
+                    "categoryOrder": ["level", "sharing"],
+                    "categoryViews": {
+                        "level": "default",
+                        "sharing": "default"
+                    },
+                    "defaultFor": [],
+                    "id": "sensitivity/xml",
+                    "mode": "block",
+                    "outputView": "xml",
+                    "surface": "sensitivity",
+                    "syntax": { "type": "xml-attributes" }
+                },
+                {
+                    "categoryOrder": ["keep"],
+                    "categoryViews": { "keep": "default" },
+                    "defaultFor": ["whole", "part"],
+                    "id": "retention/block",
+                    "mode": "block",
+                    "outputView": "block",
+                    "surface": "retention"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3ea86d5b21b3fcabcbf6c1e95d2da1b0fe4450f3ae972505aaff62ccd3c3214f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "429341d5f8bc00095c371ef1ce5ca449581dadcdcd3088235fec838fbf861ead": {
+            "body": {
+                "contextId": "sbx-2493db143d2ecef9978a82392f77749cfe0dfd5851cfb0b4c946313e6af9553c"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
+        "42d6cccfdd76e5c879338b6419384605430ae5463518e824f6ae9324391bc773": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3ea86d5b21b3fcabcbf6c1e95d2da1b0fe4450f3ae972505aaff62ccd3c3214f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "43fa142d32ffaa11fcb830fedef431f0f4e854a9190069d81ce37570be9c2fa9": {
@@ -3297,7 +3188,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3328,39 +3219,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "462485c2bef09877e9fdf13af1941a5a57f64240432e1d0e94c732f175660f34": {
-            "body": {
-                "defaultOutputFormat": "sensitivity/full",
-                "defaultPartOutputFormat": "sensitivity/short",
-                "defaultScope": "sensitivity",
-                "defaultWholeOutputFormat": "sensitivity/full",
-                "description": "Surface outputs conformance scheme. Two surfaces: sensitivity, with a part view `short` that is written in `short_line` or, for a marking shared with partners, `short_shared_line`; a whole view `full` written in `full_line` and also read in the retired `full_line_2019`; and an `xml` view with no role. Retention has one view, `block`, with no role. Parts are written in parentheses.",
-                "embeddedMarking": [
-                    { "pattern": "\\((.+)\\)", "template": "({marking}) " }
-                ],
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "ref-surfaces-1",
-                "name": "Reference Surfaces Scheme 1",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": false,
-                "roleFormats": {
-                    "part": ["short_line", "short_shared_line"],
-                    "whole": ["full_line", "full_line_2019"]
-                },
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "689808bdeca6321eba72e1bccef3643b2c25928747a7a1fc2ae4aed82066ad0b",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -3406,7 +3265,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -3455,7 +3314,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3539,7 +3398,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3588,43 +3447,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "4fc0818af89d5b35fb2fd6b15059cd7f37834cb7ffaf93d518de910b9b7413d6": {
-            "body": {
-                "colorFrom": "level",
-                "defaultOutputFormat": "long",
-                "defaultPartOutputFormat": "short",
-                "defaultScope": "marking",
-                "defaultWholeOutputFormat": "long",
-                "definition": "A district file marking, written once per file.",
-                "description": "An authored UI regression fixture with marking and office-record scopes, gated category choices, free-text capture, alternate render views, and whole/part rollup behavior.",
-                "embeddedMarking": [
-                    { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
-                ],
-                "guidance": "Mark the whole file first, then each part that differs.",
-                "hasParts": true,
-                "hasWholeCategoryRequirements": false,
-                "id": "multi-scope-regression",
-                "name": "Multi-scope UI regression",
-                "referenceSurfaceLabel": {
-                    "plural": "Handbooks",
-                    "singular": "Handbook"
-                },
-                "roleAware": true,
-                "roleFormats": { "part": ["short"], "whole": ["long"] },
-                "version": "1.0.0",
-                "vocabulary": {
-                    "part": { "plural": "questions", "singular": "question" },
-                    "whole": { "plural": "tests", "singular": "test" }
-                }
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "16229e0b565a0a1fcda57f94d54228c47ebd47999fbadf1f579dd9f3e12bab77",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -3688,7 +3511,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3810,17 +3633,22 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "53ba37a57a60644ef6bcfea8679487cf7b02f3d91766eb948f12a0e25887f01a": {
-            "body": {
-                "contextId": "sbx-16229e0b565a0a1fcda57f94d54228c47ebd47999fbadf1f579dd9f3e12bab77"
+        "53028f5742d87c9a3ff539b1437b45cfc3dc374f893d4067e1a056b997b1ebaf": {
+            "body": [
+                { "id": "marking", "label": "Marking" },
+                { "id": "office_record", "label": "Office Record Block" }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "2493db143d2ecef9978a82392f77749cfe0dfd5851cfb0b4c946313e6af9553c",
+                "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "PUT",
+            "method": "GET",
             "statusCode": 200
         },
         "55666a9df42c382ae41401641d7c1aaf99cd2e7f37026850868bbe2ad589d4f6": {
@@ -3886,7 +3714,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -3949,7 +3777,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4247,7 +4075,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4293,7 +4121,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -4348,7 +4176,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4423,7 +4251,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4438,7 +4266,7 @@
                 "message": "Unknown label preset: no-such-preset"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4502,7 +4330,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4545,7 +4373,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4554,7 +4382,7 @@
         "6247af58809851783872b981fda840879a249471a44d664a08da4f7c2352f639": {
             "body": [
                 {
-                    "aliases": ["public"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#2e7d32", "text": "#ffffff" },
                     "definition": "This exact version is approved for anyone to read or share. An unmarked file is not automatically public.",
@@ -4571,7 +4399,7 @@
                     }
                 },
                 {
-                    "aliases": ["internal"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#1565c0", "text": "#ffffff" },
                     "definition": "Routine Cedar Valley business that has not been approved for public distribution.",
@@ -4588,7 +4416,7 @@
                     }
                 },
                 {
-                    "aliases": ["confidential"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#6a1b9a", "text": "#ffffff" },
                     "definition": "Private information that must be protected from unauthorized disclosure.",
@@ -4605,7 +4433,7 @@
                     }
                 },
                 {
-                    "aliases": ["restricted"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#c62828", "text": "#ffffff" },
                     "definition": "Information needing the strongest protection because disclosure could compromise safety, an investigation, or an assessment.",
@@ -4623,36 +4451,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "67271d898efbf93b51d7fab45a1e45648449787cb8dae8de10e4f558656e2c5a": {
-            "body": [
-                {
-                    "id": "level",
-                    "label": "Level",
-                    "required": true,
-                    "single": true
-                },
-                {
-                    "id": "sharing",
-                    "label": "Sharing",
-                    "required": false,
-                    "single": true
-                },
-                {
-                    "id": "keep",
-                    "label": "Keep for",
-                    "required": false,
-                    "scopes": ["retention"],
-                    "single": true
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "689808bdeca6321eba72e1bccef3643b2c25928747a7a1fc2ae4aed82066ad0b",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -4743,6 +4542,7 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -4778,7 +4578,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4847,44 +4647,10 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "6ceb68e4fe9c5d5d9b54ffc43160f23d24241868d224dea8b94dc3757df6898b": {
-            "body": {
-                "id": "multi-scope-regression",
-                "scheme": {
-                    "id": "multi-scope-regression",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "multi-scope-regression",
-                        "roles": ["primary"],
-                        "selector": "multi-scope-regression",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "16229e0b565a0a1fcda57f94d54228c47ebd47999fbadf1f579dd9f3e12bab77",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "6fc69b5ba44f8eeb8a6e7528f240c0548713ed544a31a2e8a268ab54752ca6f7": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "16229e0b565a0a1fcda57f94d54228c47ebd47999fbadf1f579dd9f3e12bab77",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "70b11b32f158a05b1271fa3cb14d6e28c36791d08235c239c1a5da8ace791ba9": {
@@ -4924,7 +4690,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -4993,7 +4759,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5010,7 +4776,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -5074,7 +4840,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5083,7 +4849,7 @@
         "76368fd0e69141bb92df5f80d603570a9b3461efdb603d2054087252c1e6ddc6": {
             "body": [
                 {
-                    "aliases": ["public"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#2e7d32", "text": "#ffffff" },
                     "definition": "This exact version is approved for anyone to read or share. An unmarked file is not automatically public.",
@@ -5100,7 +4866,7 @@
                     }
                 },
                 {
-                    "aliases": ["internal"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#1565c0", "text": "#ffffff" },
                     "definition": "Routine Cedar Valley business that has not been approved for public distribution.",
@@ -5117,7 +4883,7 @@
                     }
                 },
                 {
-                    "aliases": ["confidential"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#6a1b9a", "text": "#ffffff" },
                     "definition": "Private information that must be protected from unauthorized disclosure.",
@@ -5134,7 +4900,7 @@
                     }
                 },
                 {
-                    "aliases": ["restricted"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#c62828", "text": "#ffffff" },
                     "definition": "Information needing the strongest protection because disclosure could compromise safety, an investigation, or an assessment.",
@@ -5151,7 +4917,7 @@
                     }
                 },
                 {
-                    "aliases": ["student information", "student record"],
+                    "aliases": ["student record"],
                     "categories": ["sensitive_content"],
                     "definition": "Protected information about identifiable students, including learning, support, attendance, or individual results.",
                     "guidance": "Access to one student’s information does not grant access to every student. The host application supplies the record relationship.",
@@ -5166,7 +4932,7 @@
                     }
                 },
                 {
-                    "aliases": ["employee information", "personnel"],
+                    "aliases": ["personnel"],
                     "categories": ["sensitive_content"],
                     "definition": "Private information about individual employees or personnel matters.",
                     "guidance": "Use for an employee evaluation or personnel investigation. The host application supplies the record or case authorization.",
@@ -5181,7 +4947,7 @@
                     }
                 },
                 {
-                    "aliases": ["financial information", "purchasing notes"],
+                    "aliases": ["purchasing notes"],
                     "categories": ["sensitive_content"],
                     "definition": "Nonpublic purchasing, payment, or financial information.",
                     "guidance": "Use for supplier bids or evaluation notes during an active purchasing review. A published budget does not need this tag.",
@@ -5196,11 +4962,7 @@
                     }
                 },
                 {
-                    "aliases": [
-                        "secure assessments",
-                        "live exam",
-                        "answer key"
-                    ],
+                    "aliases": ["live exam", "answer key"],
                     "categories": ["sensitive_content"],
                     "definition": "Unreleased questions, answer keys, and other controlled assessment material.",
                     "guidance": "Use for a live assessment booklet or its answer key. The host application verifies assignment to the assessment.",
@@ -5215,7 +4977,7 @@
                     }
                 },
                 {
-                    "aliases": ["security information", "access code"],
+                    "aliases": ["access code"],
                     "categories": ["sensitive_content"],
                     "definition": "Details that could expose people, buildings, or systems to harm.",
                     "guidance": "Use for door access codes or security-system blind spots. The host application verifies a reader’s operational need.",
@@ -5230,10 +4992,10 @@
                     }
                 },
                 {
-                    "aliases": ["all", "all schools"],
+                    "aliases": [],
                     "categories": ["permitted_schools"],
                     "definition": "A finite group containing Oakwood Middle School, Pinecrest Middle School, and Riverside High School. It is not a wildcard or an access grant.",
-                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking; permission for all three is displayed as ALL.",
+                    "guidance": "Use ALL by itself for a file permitted at all three schools. Combined markings retain only schools permitted by every contributing marking. A school or ALL is written when a contributing marking wrote it.",
                     "id": "ALL",
                     "members": ["OAKWOOD", "PINECREST", "RIVERSIDE"],
                     "name": "All three schools",
@@ -5246,7 +5008,7 @@
                     }
                 },
                 {
-                    "aliases": ["oakwood", "oakwood middle school"],
+                    "aliases": [],
                     "categories": ["permitted_schools"],
                     "definition": "Permitted for Oakwood Middle School. Other protection and access requirements still apply.",
                     "guidance": "Use for an Oakwood staffing plan or include it with another school when both may receive the file.",
@@ -5261,7 +5023,7 @@
                     }
                 },
                 {
-                    "aliases": ["pinecrest", "pinecrest middle school"],
+                    "aliases": [],
                     "categories": ["permitted_schools"],
                     "definition": "Permitted for Pinecrest Middle School. Other protection and access requirements still apply.",
                     "guidance": "Use for a Pinecrest file or include it with another school when both may receive the file.",
@@ -5276,7 +5038,7 @@
                     }
                 },
                 {
-                    "aliases": ["riverside", "riverside high school"],
+                    "aliases": [],
                     "categories": ["permitted_schools"],
                     "definition": "Permitted for Riverside High School. Other protection and access requirements still apply.",
                     "guidance": "Use for a Riverside file or include it with another school when both may receive the file.",
@@ -5306,10 +5068,7 @@
                     }
                 },
                 {
-                    "aliases": [
-                        "commonwealth education department",
-                        "education department"
-                    ],
+                    "aliases": [],
                     "categories": ["allow_sharing_with"],
                     "definition": "Allows delivery to authorized staff of the fictional state education department, in addition to authorized Cedar Valley recipients.",
                     "guidance": "Use only when this exact nonpublic file may be shared with the department. The marking does not establish a recipient’s identity or business need.",
@@ -5342,7 +5101,7 @@
                     }
                 },
                 {
-                    "aliases": ["do not forward", "no forward"],
+                    "aliases": ["no forward"],
                     "categories": ["handling"],
                     "definition": "Do not pass this copy on. Ask the owner before distributing it further.",
                     "guidance": "A human instruction for material such as an internal purchasing memo circulated for review. The marking does not technically block forwarding.",
@@ -5357,7 +5116,7 @@
                     }
                 },
                 {
-                    "aliases": ["redact before release", "redact"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Remove protected information and obtain approval for a separate public version. This copy stays protected.",
                     "guidance": "A human instruction for material such as a purchasing report with private contact or payment information. The marking does not perform redaction.",
@@ -5372,7 +5131,7 @@
                     }
                 },
                 {
-                    "aliases": ["keep sealed", "sealed"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Keep the packet closed until its authorized opening time or event.",
                     "guidance": "A human instruction for a live assessment packet awaiting its scheduled session. The marking does not run a clock or verify the seal.",
@@ -5387,7 +5146,7 @@
                     }
                 },
                 {
-                    "aliases": ["collect after use", "collect"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Collect every issued copy after the authorized activity and return it to its custodian.",
                     "guidance": "A human instruction for controlled packets or temporary plans. The marking does not prove that every copy was returned.",
@@ -5403,7 +5162,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -5503,7 +5262,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -5609,7 +5368,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5667,7 +5426,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5773,10 +5532,35 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "7e0b37e987b79ad0a21f6fb0830856da9c3dc676ca89fc19c26e301f16b84bf2": {
+            "body": {
+                "id": "multi-scope-regression",
+                "scheme": {
+                    "id": "multi-scope-regression",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "multi-scope-regression",
+                        "roles": ["primary"],
+                        "selector": "multi-scope-regression",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "2493db143d2ecef9978a82392f77749cfe0dfd5851cfb0b4c946313e6af9553c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "803d75d87f4b481281acbebbed3de23bec102a39fc9dfdf2495bf69e1b8362f3": {
@@ -5788,11 +5572,63 @@
                 "message": "Unknown label preset: no-such-preset"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 404
+        },
+        "806eb8a41f7b8324d1be22a4a764a57f8a456951e48aeeac0aeede4f94aeb0be": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "INTERNAL",
+                    "name": "Internal",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "abbreviated": "INT", "default": "INTERNAL" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "CONFIDENTIAL",
+                    "name": "Confidential",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 1,
+                    "views": {
+                        "abbreviated": "CONF",
+                        "default": "CONFIDENTIAL"
+                    }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["sharing"],
+                    "id": "PARTNERS",
+                    "name": "Shared with partners",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "PARTNERS" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["keep"],
+                    "id": "KEEP_7Y",
+                    "name": "Seven years",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "KEEP 7 YEARS" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3ea86d5b21b3fcabcbf6c1e95d2da1b0fe4450f3ae972505aaff62ccd3c3214f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
         },
         "8186ad14a9b571c56bf0fd7ef9f30765364b7b756cdca0d66b137ef25313dcc4": {
             "body": {
@@ -5891,7 +5727,7 @@
                                             }
                                         ],
                                         "kind": "rule",
-                                        "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                                        "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                                         "ruleId": "nonpublic-is-internal-by-default",
                                         "triggerConceptIds": ["RESTRICTED"]
                                     }
@@ -5952,7 +5788,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -5999,7 +5835,7 @@
                         {
                             "categoryId": "allow_sharing_with",
                             "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                            "reason": "Matched because Allow sharing with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "level",
@@ -6026,7 +5862,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6072,7 +5908,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -6121,19 +5957,17 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "843516654f2393d1c303ec5f0951e37d05e40de47afa120570d6c21063b1387b": {
-            "body": [],
-            "headers": {
-                "x-ezclassify-resolved-composition": "689808bdeca6321eba72e1bccef3643b2c25928747a7a1fc2ae4aed82066ad0b",
-                "x-ezclassify-resolved-version": "1.0.0"
+        "84e4610535c8f43d8d9cb2091e091cbae70dcfc7e5f94d66bde9120fa2ee4bd5": {
+            "body": {
+                "contextId": "sbx-3ea86d5b21b3fcabcbf6c1e95d2da1b0fe4450f3ae972505aaff62ccd3c3214f"
             },
-            "method": "GET",
+            "method": "PUT",
             "statusCode": 200
         },
         "865d91b1b93099c7705b073278aaa38f33fe2c4f4d609e29c42cc78aeb79366f": {
@@ -6214,7 +6048,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6276,7 +6110,7 @@
                 "result": []
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6314,7 +6148,7 @@
                 "result": []
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6398,7 +6232,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6467,7 +6301,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6536,7 +6370,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6545,7 +6379,39 @@
         "8a002d6b3622a2be61210196e783845a1bb5f70f441db0896415053364e7f155": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "8a7948d62c79f4ba54e268c63269a0b470ca1de6403c8aa405450644efe20570": {
+            "body": {
+                "defaultOutputFormat": "sensitivity/full",
+                "defaultPartOutputFormat": "sensitivity/short",
+                "defaultScope": "sensitivity",
+                "defaultWholeOutputFormat": "sensitivity/full",
+                "description": "Surface outputs conformance scheme. Two surfaces: sensitivity, with a part view `short` that is written in `short_line` or, for a marking shared with partners, `short_shared_line`; a whole view `full` written in `full_line` and also read in the retired `full_line_2019`; and an `xml` view with no role. Retention has one view, `block`, with no role. Parts are written in parentheses.",
+                "embeddedMarking": [
+                    { "pattern": "\\((.+)\\)", "template": "({marking}) " }
+                ],
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "ref-surfaces-1",
+                "name": "Reference Surfaces Scheme 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "roleFormats": {
+                    "part": ["short_line", "short_shared_line"],
+                    "whole": ["full_line", "full_line_2019"]
+                },
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3ea86d5b21b3fcabcbf6c1e95d2da1b0fe4450f3ae972505aaff62ccd3c3214f",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -6576,7 +6442,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -6629,7 +6495,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6638,7 +6504,7 @@
         "8cb9ebecb82314273ded7ee0c96d5c45ae7a6a841594e7a185f2c03d216dbccc": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -6686,18 +6552,23 @@
                         "Usage: Use for building access codes, an active investigation file, or live assessment questions. The host application verifies explicit assignment to the file, case, assessment, or team.",
                         "",
                         "Scheme rules:",
-                        "  One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
                         "  Choose a protection level."
                     ],
                     "name": "Restricted",
-                    "rules": [
-                        "One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
-                        "Choose a protection level."
-                    ]
+                    "rules": ["Choose a protection level."]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "8fd4e53c57ced0662a380464889d3d6c73801b8238841e1f1048d8682b6c6eb2": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "2493db143d2ecef9978a82392f77749cfe0dfd5851cfb0b4c946313e6af9553c",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -6755,7 +6626,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -6764,97 +6635,39 @@
         "90ee1759b34bb7be96576d6a6fd7fd0bafb270fcbb4110706d5d842e2a7205ae": {
             "body": [],
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
             "statusCode": 200
         },
-        "998f720649d26be4fe484901570f0b3e0c3f8fdb43e84bd21c67fc2fce47a997": {
-            "body": {
-                "resolution": {
-                    "artifacts": [
-                        {
-                            "id": "multi-scope-regression",
-                            "kind": "scheme",
-                            "version": "1.0.0"
-                        }
-                    ],
-                    "contextId": "multi-scope-regression",
-                    "requestedVersion": "0.0.0",
-                    "resolvedVersion": "1.0.0"
+        "93b0355cfe0e15fb5ca338eef8cb90bf334945d8eff18d2301ed1efe1a593b80": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "required": true,
+                    "single": true
                 },
-                "result": {
-                    "appliedFixes": [],
-                    "assertions": [
-                        {
-                            "categoryId": "level",
-                            "conceptId": "STUDENTS",
-                            "confidence": "certain",
-                            "source": "user"
-                        },
-                        {
-                            "categoryId": "from_school",
-                            "conceptId": "OUR_SCHOOL",
-                            "confidence": "certain",
-                            "source": "default"
-                        },
-                        {
-                            "categoryId": "marked_by",
-                            "conceptId": "MARKED_BY_TEXT",
-                            "confidence": "certain",
-                            "source": "user",
-                            "value": "Ruiz, M."
-                        },
-                        {
-                            "categoryId": "filing_status",
-                            "conceptId": "FILED",
-                            "confidence": "certain",
-                            "source": "default"
-                        }
-                    ],
-                    "assessment": {
-                        "collapsed": [],
-                        "conflicts": [],
-                        "emitted": [
-                            { "categoryId": "level", "conceptId": "STUDENTS" }
-                        ],
-                        "omitted": [
-                            {
-                                "categoryId": "from_school",
-                                "conceptId": "OUR_SCHOOL"
-                            },
-                            {
-                                "categoryId": "marked_by",
-                                "conceptId": "MARKED_BY_TEXT",
-                                "value": "Ruiz, M."
-                            },
-                            {
-                                "categoryId": "filing_status",
-                                "conceptId": "FILED"
-                            }
-                        ],
-                        "unrepresentable": []
-                    },
-                    "displayColor": {
-                        "background": "#2e7d32",
-                        "text": "#ffffff"
-                    },
-                    "errors": [],
-                    "inputWasValid": true,
-                    "notices": [],
-                    "proposedFixes": [],
-                    "rendered": "STUDENTS",
-                    "renders": {},
-                    "valid": true,
-                    "warnings": []
+                {
+                    "id": "sharing",
+                    "label": "Sharing",
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "keep",
+                    "label": "Keep for",
+                    "required": false,
+                    "scopes": ["retention"],
+                    "single": true
                 }
-            },
+            ],
             "headers": {
-                "x-ezclassify-resolved-composition": "16229e0b565a0a1fcda57f94d54228c47ebd47999fbadf1f579dd9f3e12bab77",
+                "x-ezclassify-resolved-composition": "3ea86d5b21b3fcabcbf6c1e95d2da1b0fe4450f3ae972505aaff62ccd3c3214f",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
-            "method": "POST",
+            "method": "GET",
             "statusCode": 200
         },
         "9b218191131818f6552c74155e1bd75982a978d9bfae1c28219f76b882239920": {
@@ -6920,62 +6733,10 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "9ec19970837daea21fdf6e743836211e070b0ca4b276baeb305281c447e7b283": {
-            "body": [
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "INTERNAL",
-                    "name": "Internal",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 0,
-                    "views": { "abbreviated": "INT", "default": "INTERNAL" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["level"],
-                    "id": "CONFIDENTIAL",
-                    "name": "Confidential",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 1,
-                    "views": {
-                        "abbreviated": "CONF",
-                        "default": "CONFIDENTIAL"
-                    }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["sharing"],
-                    "id": "PARTNERS",
-                    "name": "Shared with partners",
-                    "parents": [],
-                    "position": 0,
-                    "views": { "default": "PARTNERS" }
-                },
-                {
-                    "aliases": [],
-                    "categories": ["keep"],
-                    "id": "KEEP_7Y",
-                    "name": "Seven years",
-                    "parents": [],
-                    "position": 0,
-                    "rank": 0,
-                    "views": { "default": "KEEP 7 YEARS" }
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "689808bdeca6321eba72e1bccef3643b2c25928747a7a1fc2ae4aed82066ad0b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "a06e100569b95793f09c929b4bf2334982439468b50813302ae12896827fb7a3": {
@@ -7025,67 +6786,10 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "a65448d49223b9e369cf1ee19bc7b62082a1cf25d656c87eb09b84ad6c9a250c": {
-            "body": [
-                {
-                    "categoryOrder": ["level"],
-                    "defaultFor": ["part"],
-                    "id": "sensitivity/short",
-                    "mode": "inline",
-                    "outputView": "short",
-                    "role": "part",
-                    "surface": "sensitivity",
-                    "view": "abbreviated"
-                },
-                {
-                    "categoryOrder": ["level", "sharing"],
-                    "categoryViews": {
-                        "level": "default",
-                        "sharing": "default"
-                    },
-                    "defaultFor": ["whole"],
-                    "id": "sensitivity/full",
-                    "mode": "inline",
-                    "outputView": "full",
-                    "role": "whole",
-                    "separator": " // ",
-                    "separatorBefore": { "sharing": " // " },
-                    "surface": "sensitivity"
-                },
-                {
-                    "categoryOrder": ["level", "sharing"],
-                    "categoryViews": {
-                        "level": "default",
-                        "sharing": "default"
-                    },
-                    "defaultFor": [],
-                    "id": "sensitivity/xml",
-                    "mode": "block",
-                    "outputView": "xml",
-                    "surface": "sensitivity",
-                    "syntax": { "type": "xml-attributes" }
-                },
-                {
-                    "categoryOrder": ["keep"],
-                    "categoryViews": { "keep": "default" },
-                    "defaultFor": ["whole", "part"],
-                    "id": "retention/block",
-                    "mode": "block",
-                    "outputView": "block",
-                    "surface": "retention"
-                }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "689808bdeca6321eba72e1bccef3643b2c25928747a7a1fc2ae4aed82066ad0b",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "a8ad9c6f50cd0b90f2511cb630d903694f1d5c334986c29b1204d75c53843253": {
@@ -7097,7 +6801,7 @@
                 "message": "Unknown label preset: no-such-preset"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7114,6 +6818,269 @@
             },
             "method": "GET",
             "statusCode": 404
+        },
+        "aabed465934c7d7c3012daaaec027973f3fb1f18ac1870185b9122099316e724": {
+            "body": [
+                {
+                    "categoryOrder": [
+                        "from_school",
+                        "level",
+                        "test_section",
+                        "status",
+                        "artifact",
+                        "questions_from",
+                        "sharing",
+                        "share_recipients",
+                        "in_class_recipients"
+                    ],
+                    "categorySeparators": {
+                        "artifact": "/",
+                        "in_class_recipients": "/",
+                        "questions_from": ", ",
+                        "share_recipients": ", ",
+                        "sharing": "/",
+                        "test_section": "/"
+                    },
+                    "categoryTiers": {
+                        "test_section": [
+                            { "attachedBy": "-", "tier": "compartment" },
+                            { "attachedBy": "-", "tier": "subcompartment" }
+                        ]
+                    },
+                    "headers": [
+                        {
+                            "category": "share_recipients",
+                            "concept": "SHARE_WITH",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        },
+                        {
+                            "category": "in_class_recipients",
+                            "concept": "READ_IN_CLASS",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "short",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "artifact": "//",
+                        "in_class_recipients": " ",
+                        "level": " ",
+                        "questions_from": "//",
+                        "share_recipients": " ",
+                        "sharing": "//",
+                        "status": "//",
+                        "test_section": "//"
+                    },
+                    "surface": "marking",
+                    "view": "short"
+                },
+                {
+                    "categoryOrder": [
+                        "from_school",
+                        "level",
+                        "test_section",
+                        "status",
+                        "artifact",
+                        "questions_from",
+                        "sharing",
+                        "share_recipients",
+                        "in_class_recipients"
+                    ],
+                    "categorySeparators": {
+                        "artifact": "/",
+                        "in_class_recipients": "/",
+                        "questions_from": ", ",
+                        "share_recipients": ", ",
+                        "sharing": "/",
+                        "test_section": "/"
+                    },
+                    "categoryTiers": {
+                        "test_section": [
+                            { "attachedBy": "-", "tier": "compartment" },
+                            {
+                                "attachedBy": "-",
+                                "tier": "subcompartment",
+                                "view": "default"
+                            }
+                        ]
+                    },
+                    "headers": [
+                        {
+                            "category": "share_recipients",
+                            "concept": "SHARE_WITH",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        },
+                        {
+                            "category": "in_class_recipients",
+                            "concept": "READ_IN_CLASS",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "long",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "artifact": "//",
+                        "in_class_recipients": " ",
+                        "level": " ",
+                        "questions_from": "//",
+                        "share_recipients": " ",
+                        "sharing": "//",
+                        "status": "//",
+                        "test_section": "//"
+                    },
+                    "surface": "marking",
+                    "view": "long"
+                },
+                {
+                    "categoryOrder": [
+                        "from_school",
+                        "level",
+                        "test_section",
+                        "status",
+                        "artifact",
+                        "questions_from",
+                        "sharing",
+                        "share_recipients",
+                        "in_class_recipients"
+                    ],
+                    "categorySeparators": {
+                        "artifact": ", ",
+                        "in_class_recipients": ", ",
+                        "questions_from": ", ",
+                        "share_recipients": ", ",
+                        "sharing": ", ",
+                        "test_section": ", "
+                    },
+                    "categoryTiers": {
+                        "test_section": [
+                            { "attachedBy": "-", "tier": "compartment" },
+                            {
+                                "attachedBy": "-",
+                                "tier": "subcompartment",
+                                "view": "default"
+                            }
+                        ]
+                    },
+                    "headers": [
+                        {
+                            "category": "share_recipients",
+                            "concept": "SHARE_WITH",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        },
+                        {
+                            "category": "in_class_recipients",
+                            "concept": "READ_IN_CLASS",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "instructions",
+                    "mode": "inline",
+                    "separator": " // ",
+                    "separatorBefore": {
+                        "artifact": " // ",
+                        "in_class_recipients": " ",
+                        "level": ": ",
+                        "questions_from": " // ",
+                        "share_recipients": " ",
+                        "sharing": " // ",
+                        "status": " // ",
+                        "test_section": " // "
+                    },
+                    "surface": "marking",
+                    "view": "long"
+                },
+                {
+                    "categoryOrder": [
+                        "from_school",
+                        "level",
+                        "test_section",
+                        "status",
+                        "artifact",
+                        "questions_from",
+                        "sharing",
+                        "share_recipients",
+                        "in_class_recipients",
+                        "marked_by",
+                        "comes_from",
+                        "open_up",
+                        "then_do"
+                    ],
+                    "categorySeparators": {
+                        "artifact": ", ",
+                        "in_class_recipients": ", ",
+                        "questions_from": ", ",
+                        "share_recipients": ", ",
+                        "sharing": ", ",
+                        "test_section": ", "
+                    },
+                    "categoryTiers": {
+                        "test_section": [
+                            { "attachedBy": "-", "tier": "compartment" },
+                            {
+                                "attachedBy": "-",
+                                "tier": "subcompartment",
+                                "view": "default"
+                            }
+                        ]
+                    },
+                    "headers": [
+                        {
+                            "category": "share_recipients",
+                            "concept": "SHARE_WITH",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        },
+                        {
+                            "category": "in_class_recipients",
+                            "concept": "READ_IN_CLASS",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "instructions-with-office-record",
+                    "mode": "inline",
+                    "separator": "\n--- OFFICE RECORD ---\n",
+                    "separatorBefore": {
+                        "artifact": " // ",
+                        "comes_from": "\n",
+                        "in_class_recipients": " ",
+                        "level": ": ",
+                        "marked_by": "\n--- OFFICE RECORD ---\n",
+                        "open_up": "\n",
+                        "questions_from": " // ",
+                        "share_recipients": " ",
+                        "sharing": " // ",
+                        "status": " // ",
+                        "test_section": " // ",
+                        "then_do": "\n"
+                    },
+                    "surface": "marking",
+                    "view": "long"
+                },
+                {
+                    "categoryOrder": ["level", "filing_status"],
+                    "id": "student-notice",
+                    "mode": "inline",
+                    "separator": " — ",
+                    "separatorBefore": { "filing_status": " — " },
+                    "surface": "marking",
+                    "view": "default"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "2493db143d2ecef9978a82392f77749cfe0dfd5851cfb0b4c946313e6af9553c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
         },
         "abe78dfbff9271d921cd709e05ed08ee17f0880743f78b6717b7facf5ccf4458": {
             "body": {
@@ -7151,12 +7118,14 @@
                             "categoryId": "level",
                             "conceptId": "PUBLIC",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         },
                         {
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "user"
                         }
                     ],
@@ -7193,28 +7162,12 @@
                             "affectedConcepts": [
                                 {
                                     "categoryId": "level",
-                                    "conceptId": "PUBLIC"
-                                },
-                                {
-                                    "categoryId": "level",
-                                    "conceptId": "RESTRICTED"
-                                }
-                            ],
-                            "id": "e1",
-                            "kind": "rule",
-                            "message": "Choose exactly one protection level.",
-                            "ruleId": "one-protection-level"
-                        },
-                        {
-                            "affectedConcepts": [
-                                {
-                                    "categoryId": "level",
                                     "conceptId": "RESTRICTED"
                                 },
                                 { "categoryId": "level", "conceptId": "PUBLIC" }
                             ],
                             "categoryId": "level",
-                            "id": "e2",
+                            "id": "e1",
                             "kind": "single-category",
                             "message": "Protection allows one value; RESTRICTED and PUBLIC were given."
                         }
@@ -7239,7 +7192,7 @@
                                 { "categoryId": "level", "conceptId": "PUBLIC" }
                             ],
                             "rendered": "RESTRICTED",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         },
                         {
                             "adds": [],
@@ -7258,7 +7211,7 @@
                                 }
                             ],
                             "rendered": "PUBLIC",
-                            "resolves": ["e1", "e2"]
+                            "resolves": ["e1"]
                         }
                     ],
                     "rendered": "PUBLIC/RESTRICTED",
@@ -7268,7 +7221,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7321,22 +7274,10 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
-            "statusCode": 200
-        },
-        "afb634bc43ed2de7c97ca465059081162adf5580b4622879c288f45632b23808": {
-            "body": [
-                { "id": "marking", "label": "Marking" },
-                { "id": "office_record", "label": "Office Record Block" }
-            ],
-            "headers": {
-                "x-ezclassify-resolved-composition": "16229e0b565a0a1fcda57f94d54228c47ebd47999fbadf1f579dd9f3e12bab77",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
             "statusCode": 200
         },
         "b09570abc2ea26156f76b64537e8e86318230b163c480adf731a29e055ce87b5": {
@@ -7397,7 +7338,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7435,7 +7376,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -7444,7 +7385,7 @@
         "b93804af64f1f20888903204638513a54e5bb14575db901cf554f4f1b3ce53f4": {
             "body": [
                 {
-                    "aliases": ["public"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#2e7d32", "text": "#ffffff" },
                     "definition": "This exact version is approved for anyone to read or share. An unmarked file is not automatically public.",
@@ -7461,7 +7402,7 @@
                     }
                 },
                 {
-                    "aliases": ["internal"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#1565c0", "text": "#ffffff" },
                     "definition": "Routine Cedar Valley business that has not been approved for public distribution.",
@@ -7478,7 +7419,7 @@
                     }
                 },
                 {
-                    "aliases": ["confidential"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#6a1b9a", "text": "#ffffff" },
                     "definition": "Private information that must be protected from unauthorized disclosure.",
@@ -7495,7 +7436,7 @@
                     }
                 },
                 {
-                    "aliases": ["restricted"],
+                    "aliases": [],
                     "categories": ["level"],
                     "color": { "background": "#c62828", "text": "#ffffff" },
                     "definition": "Information needing the strongest protection because disclosure could compromise safety, an investigation, or an assessment.",
@@ -7512,7 +7453,7 @@
                     }
                 },
                 {
-                    "aliases": ["do not forward", "no forward"],
+                    "aliases": ["no forward"],
                     "categories": ["handling"],
                     "definition": "Do not pass this copy on. Ask the owner before distributing it further.",
                     "guidance": "A human instruction for material such as an internal purchasing memo circulated for review. The marking does not technically block forwarding.",
@@ -7527,7 +7468,7 @@
                     }
                 },
                 {
-                    "aliases": ["redact before release", "redact"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Remove protected information and obtain approval for a separate public version. This copy stays protected.",
                     "guidance": "A human instruction for material such as a purchasing report with private contact or payment information. The marking does not perform redaction.",
@@ -7542,7 +7483,7 @@
                     }
                 },
                 {
-                    "aliases": ["keep sealed", "sealed"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Keep the packet closed until its authorized opening time or event.",
                     "guidance": "A human instruction for a live assessment packet awaiting its scheduled session. The marking does not run a clock or verify the seal.",
@@ -7557,7 +7498,7 @@
                     }
                 },
                 {
-                    "aliases": ["collect after use", "collect"],
+                    "aliases": [],
                     "categories": ["handling"],
                     "definition": "Collect every issued copy after the authorized activity and return it to its custodian.",
                     "guidance": "A human instruction for controlled packets or temporary plans. The marking does not prove that every copy was returned.",
@@ -7573,7 +7514,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -7582,7 +7523,7 @@
         "bed3feff9416b54d45ef539a30f3d9620df63f0e701f7a29ed30de336f7139a7": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -7651,7 +7592,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7699,18 +7640,14 @@
                         "Usage: Use for building access codes, an active investigation file, or live assessment questions. The host application verifies explicit assignment to the file, case, assessment, or team.",
                         "",
                         "Scheme rules:",
-                        "  One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
                         "  Choose a protection level."
                     ],
                     "name": "Restricted",
-                    "rules": [
-                        "One Protection Level: Allows at most one of Public, Internal, Confidential, Restricted",
-                        "Choose a protection level."
-                    ]
+                    "rules": ["Choose a protection level."]
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -7773,7 +7710,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7842,7 +7779,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7902,7 +7839,7 @@
                         {
                             "categoryId": "allow_sharing_with",
                             "concepts": ["CEDAR_VALLEY_DISTRICT"],
-                            "reason": "Matched because allow_sharing_with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
+                            "reason": "Matched because Allow sharing with has content. Every nonpublic portion includes the implicit district recipient. External permissions survive only when every nonpublic portion permits them; Public portions are neutral. Found the concepts shared by every contributor with a participating list."
                         },
                         {
                             "categoryId": "level",
@@ -7917,7 +7854,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -7949,32 +7886,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
-                "x-ezclassify-resolved-version": "1.0.0"
-            },
-            "method": "GET",
-            "statusCode": 200
-        },
-        "d22c0d52a56cf1f5c313171afc93ce2d30853f2f8dadb9865c3bcf49fa8d371e": {
-            "body": {
-                "id": "ref-surfaces-1",
-                "scheme": {
-                    "id": "ref-surfaces-1",
-                    "resolvedVersion": "1.0.0",
-                    "version": "1.0.0"
-                },
-                "schemes": [
-                    {
-                        "id": "ref-surfaces-1",
-                        "roles": ["primary"],
-                        "selector": "ref-surfaces-1",
-                        "version": "1.0.0"
-                    }
-                ],
-                "version": "1.0.0"
-            },
-            "headers": {
-                "x-ezclassify-resolved-composition": "689808bdeca6321eba72e1bccef3643b2c25928747a7a1fc2ae4aed82066ad0b",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -8014,7 +7926,7 @@
                 }
             ],
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -8083,7 +7995,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8500,7 +8412,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -8546,7 +8458,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -8595,7 +8507,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8637,6 +8549,7 @@
                             "categoryId": "level",
                             "conceptId": "RESTRICTED",
                             "confidence": "certain",
+                            "refused": true,
                             "source": "aggregate"
                         }
                     ],
@@ -8672,7 +8585,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8725,7 +8638,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8771,7 +8684,7 @@
                                 }
                             ],
                             "kind": "rule",
-                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR_VALLEY_DISTRICT\" to category \"allow_sharing_with\"",
+                            "message": "Rule \"nonpublic-is-internal-by-default\": added \"CEDAR VALLEY DISTRICT\" to category \"Allow sharing with\"",
                             "ruleId": "nonpublic-is-internal-by-default",
                             "triggerConceptIds": ["RESTRICTED"]
                         }
@@ -8820,17 +8733,46 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
             "statusCode": 200
         },
-        "e8b83a67cb8352b3085252795e5e97863d6d178717e047aa5179c9e6e2bc58bb": {
+        "e638eb139107a289c4757d55c691c745eaa220b0b705d81cd4f4cbec59504046": {
             "body": {
-                "contextId": "sbx-689808bdeca6321eba72e1bccef3643b2c25928747a7a1fc2ae4aed82066ad0b"
+                "colorFrom": "level",
+                "defaultOutputFormat": "long",
+                "defaultPartOutputFormat": "short",
+                "defaultScope": "marking",
+                "defaultWholeOutputFormat": "long",
+                "definition": "A district file marking, written once per file.",
+                "description": "An authored UI regression fixture with marking and office-record scopes, gated category choices, free-text capture, alternate render views, and whole/part rollup behavior.",
+                "embeddedMarking": [
+                    { "pattern": "\\(([^)]+)\\)", "template": "({marking})" }
+                ],
+                "guidance": "Mark the whole file first, then each part that differs.",
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "multi-scope-regression",
+                "name": "Multi-scope UI regression",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": true,
+                "roleFormats": { "part": ["short"], "whole": ["long"] },
+                "version": "1.0.0",
+                "vocabulary": {
+                    "part": { "plural": "questions", "singular": "question" },
+                    "whole": { "plural": "tests", "singular": "test" }
+                }
             },
-            "method": "PUT",
+            "headers": {
+                "x-ezclassify-resolved-composition": "2493db143d2ecef9978a82392f77749cfe0dfd5851cfb0b4c946313e6af9553c",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "e9eabb7e492e16e1d7d5e516ccc1e8a7f4d3d87136f2c43c11db1665f37dfec3": {
@@ -8870,7 +8812,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8923,7 +8865,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -8992,7 +8934,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -9001,7 +8943,7 @@
         "f64766b6d4a0f5ab33e6a01d8d99d473a257fe272062a2e248230306eb7d9809": {
             "body": [{ "id": "marking", "label": "File marking" }],
             "headers": {
-                "x-ezclassify-resolved-composition": "229bbdbce75df4a19f9ffce83c44410115ae31a5f94af14a8f456f0b32cda7e2",
+                "x-ezclassify-resolved-composition": "98e8baff029c631c138af827cc47b5c7a73497088d36997db6c059a35a124ee7",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -9039,7 +8981,7 @@
                 "version": "1.0.0"
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "1a8b578d04f36503d8a059817976576ddd68f5b6a72c880eaecd724b56e8591a",
+                "x-ezclassify-resolved-composition": "6c93640ec3989eb9aaee7b5a32b8fb7924abd89ed1b98b6f5e5741c1b68cfcbe",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -9108,7 +9050,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -9209,7 +9151,7 @@
                 }
             },
             "headers": {
-                "x-ezclassify-resolved-composition": "9a9c512aa116bc1db22b1a98b22faf7d2e08e5bf71f7bd1f7691ac92ef358d9d",
+                "x-ezclassify-resolved-composition": "c7b87ce6a9cb1e423c2b1a394e27e8d62de34d009150a4f7a8d99dee60d6c734",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",

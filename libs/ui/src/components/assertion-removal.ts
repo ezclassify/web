@@ -3,6 +3,7 @@ import {
     getPublicFormatLayout,
     type FormatLayoutSource,
 } from '../format-layout';
+import { attachedPhraseOf } from '../attached-phrases';
 
 /**
  * Remove one assertion together with assertions that depend on it.
@@ -76,4 +77,37 @@ export function removeAssertionCascade(
         }
         if (removed.size === before) return kept;
     }
+}
+
+/**
+ * Remove a value the way its author means it. A value the marking writes in one
+ * word with others (see attached-phrases.ts) takes them along, each with its
+ * own cascade: what stayed would be a different marking. Replacing a value is
+ * not a removal; use {@link removeAssertionCascade} there, which keeps the
+ * rest.
+ *
+ * @param held - The facts to judge attachment by, when `assertions` is only
+ *   part of the marking
+ */
+export function removeAttachedAssertions(
+    assertions: readonly Assertion[],
+    conceptId: string,
+    categoryId: string,
+    scheme: Pick<SchemePublicView, 'concepts'>,
+    meta: FormatLayoutSource,
+    held: readonly Assertion[] = assertions,
+): Assertion[] {
+    const removed = { conceptId, categoryId };
+    const phrase = attachedPhraseOf(held, removed, meta);
+    return (phrase?.concepts ?? [removed]).reduce(
+        (kept, value) =>
+            removeAssertionCascade(
+                kept,
+                value.conceptId,
+                value.categoryId,
+                scheme,
+                meta,
+            ),
+        [...assertions],
+    );
 }

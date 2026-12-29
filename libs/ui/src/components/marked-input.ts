@@ -20,6 +20,7 @@ import type {
 import type {
     ComponentOptions,
     ComponentEngineSource,
+    RefusedDraft,
 } from './component-base-readonly';
 import { returnToField, partsOption } from './component-base-readonly';
 import {
@@ -554,6 +555,28 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         return [...this.assertions];
     }
 
+    /** See {@link ComponentInstance.readsWhole}. */
+    readsWhole(): boolean {
+        return this.unread === undefined;
+    }
+
+    /** See {@link ComponentInstance.unreadMark}. */
+    unreadMark(): string | undefined {
+        return this.unread;
+    }
+
+    /** The text of a mark the engine could not read in full. */
+    private unread: string | undefined;
+
+    /** The marking the page holds is not the misspelled one the field shows. */
+    private reportRefusedDraft(draft: RefusedDraft | null): void {
+        if (!draft && !this.draftRefused) return;
+        this.draftRefused = draft !== null;
+        this.options.onDraftRefused?.(draft);
+    }
+
+    private draftRefused = false;
+
     /** The output this field writes its leading marking in. */
     writtenOutput(): string {
         return this.scanFormat;
@@ -563,6 +586,8 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         // External update: reset user-edit flag so the subsequent renderDisplay
         // pass in apply() does not accidentally trigger a store publish.
         this._userEdited = false;
+        this.unread = undefined;
+        this.reportRefusedDraft(null);
         this.assertions = [...assertions];
         const freeText = this.getFreeText();
 
@@ -900,6 +925,7 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
     }
 
     private teardown(): void {
+        this.reportRefusedDraft(null);
         this.stopTextToolsEdges?.();
         this.stopTextToolsEdges = null;
         this.forgetUnmarked();
@@ -1119,6 +1145,8 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         if (!mark) ++this.scanSeq;
 
         if (!mark) {
+            this.unread = undefined;
+            this.reportRefusedDraft(null);
             this.setFieldUnverified(false);
             this.assertions = [];
             this.rendered = '';
@@ -1242,6 +1270,12 @@ export class MarkedInput extends MarkedFieldBase<HTMLTextAreaElement> {
         // title tell the user what to fix.
         const roundTripFailed = partErrors.some(
             (e) => e.kind === 'unmatched-token',
+        );
+        this.unread = roundTripFailed ? inner : undefined;
+        this.reportRefusedDraft(
+            roundTripFailed && this._userEdited
+                ? { rendered: inner, assertions: this.assertions }
+                : null,
         );
 
         this.renderDisplay();

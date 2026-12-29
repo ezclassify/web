@@ -409,14 +409,15 @@ export class RuleErrorList {
         const messages = new Map<string, HTMLElement>();
         const row = (
             text: string,
-            warning: boolean,
+            kind: 'error' | 'warning',
             error?: ValidationError,
             link?: FindingLink,
         ): HTMLElement => {
             const item = doc.createElement('div');
-            item.className = warning
-                ? 'ez-validation-errors__item ez-validation-errors__item--warning'
-                : 'ez-validation-errors__item';
+            item.className =
+                kind === 'error'
+                    ? 'ez-validation-errors__item'
+                    : `ez-validation-errors__item ez-validation-errors__item--${kind}`;
             const message = doc.createElement('span');
             message.className = 'ez-validation-errors__message';
             message.textContent = text;
@@ -439,9 +440,9 @@ export class RuleErrorList {
             ...report.messages.map((text, index) => {
                 const i = rules.findIndex((error) => error.message === text);
                 const rule = i < 0 ? undefined : rules.splice(i, 1)[0];
-                return row(text, false, rule, report.links?.[index]);
+                return row(text, 'error', rule, report.links?.[index]);
             }),
-            ...report.warnings.map((text) => row(text, true)),
+            ...report.warnings.map((text) => row(text, 'warning')),
         ];
         if (showFixes) {
             // Without a heading the buttons read as one per error, or as a

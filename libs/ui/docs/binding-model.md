@@ -889,7 +889,11 @@ reading of one with the other on top:
 - The **baseline** is what the host was served with. Only `seedRendered` and
   `seedAssertions` set it. A rendered value states only the default scope, so a
   rendered baseline contributes no alternate scope; an assertion baseline
-  contributes both.
+  contributes both. Facts of a refused marking carry `refused: true`, and
+  facts cannot say what was refused. Seeded after the marking's text, they
+  leave that text in place when it reads as them. Seeded alone, they are not
+  valid until the author changes the marking or enters it again. Publishing
+  them to a marking that does not already hold them does the same.
 - The **edits** are what was written. Only `publishRendered` and
   `publishAssertions` change them. A rendered edit restates the whole default
   scope. An assertion edit replaces each category it changed, measured against
@@ -1230,7 +1234,10 @@ control and bind its value through the framework store.
 
 For a control representing one category within a larger marking, use
 `publishFacetSelection`. It replaces only that category and preserves the rest
-of the marking:
+of the marking. The one exception is a value the marking writes in one word with
+values of other categories (a format's `phrases`): clearing it clears them too,
+because what stayed would be a different marking. Choosing another value keeps
+them.
 
 ```ts
 import { publishFacetSelection } from '@ezclassify/ui';

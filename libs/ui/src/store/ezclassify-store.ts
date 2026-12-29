@@ -18,6 +18,7 @@
  */
 
 import type { MarkingPlacement } from '../scheme-parts';
+import type { PhraseSource } from '../attached-phrases';
 import type {
     Assertion,
     MarkingInput,
@@ -357,8 +358,9 @@ export interface EzClassifyState {
     /**
      * `true` when a rolled-up state is held or incomplete rather than fresh:
      * the last rollup the store attempted for it failed, so the previous value
-     * is still on display, or a contributor below it failed its first read or
-     * read only part of its source.
+     * is still on display, or a contributor below it failed its first read,
+     * read only part of its source or was refused. With a refused contributor
+     * the state is also not valid and every fact in it is marked `refused`.
      *
      * This applies to each bucket of a level, a whole rollup and a marking
      * computed by `publishAggregate`. An incomplete bound aggregate retains the
@@ -612,6 +614,21 @@ export interface EzClassifyStore extends Partial<MarkingEntriesStore> {
      */
     releaseSeed(id: string): void;
 
+    /** @internal Forget the entry list of an editor that has left the page. */
+    releaseEntryIds?(editorId: string): void;
+
+    /** @internal The marking as committed, whatever draft a field shows. */
+    committedState?(id: string): EzClassifyState;
+
+    /** @internal Seed the text a field was served with, under an earlier seed. */
+    seedServed?(id: string, rendered: string): Promise<void>;
+
+    /** @internal Show what a field holds but could not commit, or stop. */
+    showDraft?(
+        id: string,
+        draft: Pick<EzClassifyState, 'rendered' | 'assertions'> | null,
+    ): void;
+
     /**
      * The current rollup of a level, one state per bucket.
      *
@@ -727,6 +744,11 @@ export interface EzClassifyStore extends Partial<MarkingEntriesStore> {
     ): void;
     /** @internal Judge a committed whole again when its parts change. */
     documentChanged?(id: string): void;
+    /**
+     * @internal What the marking's scheme writes in one word, for a control that
+     * clears one category (see attached-phrases.ts).
+     */
+    phraseSource?(id: string): PhraseSource | undefined;
     /** @internal Recognize a native field that can consume the store's own rendering. */
     usesRenderedFormat?(id: string, formatId: string): boolean;
     /** @internal Recheck native text before the store commits its mount read. */

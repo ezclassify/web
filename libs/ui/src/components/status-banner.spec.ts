@@ -656,7 +656,7 @@ describe('StatusBanner: level views', () => {
         );
     });
 
-    it('names a collection by its own label, and falls back to its id', async () => {
+    it('names a collection by its own label, and by no id when it has none', async () => {
         const folder = document.createElement('section');
         folder.id = 'folderA';
         folder.setAttribute('aria-label', 'Folder A');
@@ -670,9 +670,7 @@ describe('StatusBanner: level views', () => {
 
         folder.removeAttribute('aria-label');
         await component.setValue('level-high');
-        expect(banner().getAttribute('aria-label')).toBe(
-            'folderA marking: level-high',
-        );
+        expect(banner().getAttribute('aria-label')).toBe('level-high');
     });
 
     it('keeps a one-marking view named by its marking alone', async () => {

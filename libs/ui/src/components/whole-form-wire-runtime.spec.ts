@@ -157,10 +157,11 @@ describe('the wire activity of a report form, from the demo runtime', () => {
         editor.blur();
         editor.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
         await settle();
-        // The field makes six reads, the store two, and the rollup and
+        // The field makes six reads, the store three (the choices of the
+        // other scope are asked on their own), and the rollup and
         // part fields three. The hidden flow still checks the other scope
         // and the whole and writes its step. Choices wait until it opens.
-        expect(distinct(calls, from).size).toBe(14);
+        expect(distinct(calls, from).size).toBe(15);
         expect(calls.slice(from)).toContainEqual({
             method: 'process',
             args: [
@@ -176,8 +177,8 @@ describe('the wire activity of a report form, from the demo runtime', () => {
         await publishFacetSelection(ui.store, 'doc', 'origin_type', ['COPIED']);
         await settle();
         // A facet change still updates both scopes, the document, its
-        // condition and its rollup. The hidden flow needs no choices.
-        expect(distinct(calls, from).size).toBe(9);
+        // condition, its other scope's choices and its rollup. The hidden flow needs no choices.
+        expect(distinct(calls, from).size).toBe(10);
 
         from = calls.length;
         body.focus();

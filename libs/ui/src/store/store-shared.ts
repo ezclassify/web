@@ -24,6 +24,9 @@ export const storeWarnings = new WeakMap<EzClassifyState, Warning[]>();
 /** Identifies a native seed while it is synchronously notifying its fields. */
 export const reflectingNativeSeed = new WeakSet<EzClassifyState>();
 
+/** States told to listeners that no commit made: a field's refused draft. */
+export const displayedOnly = new WeakSet<EzClassifyState>();
+
 /**
  * Stores that have been torn down. A publish to one rejects by design, and is
  * not a failure anyone needs told about: the page that held it is going away.

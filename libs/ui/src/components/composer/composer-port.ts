@@ -29,7 +29,15 @@ import {
 } from './composer-reading';
 import { addUserAssertion } from '../assertion-addition';
 import { takenFromWhole } from '../../assertion-identity';
-import { removeAssertionCascade } from '../assertion-removal';
+import { removeAttachedAssertions } from '../assertion-removal';
+import { phraseHint } from '../concept-hint';
+import { filledDefaults } from '../filled-defaults';
+import {
+    attachedPhrases,
+    clearedWithCategory,
+    phraseLabel,
+    phrasesTyped,
+} from '../../attached-phrases';
 import {
     getPublicFormatSeparators,
     getPublicFormatLayout,
@@ -153,9 +161,23 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
     const judged = async (
         reading: ComposerReading,
     ): Promise<ComposerReading> => {
-        const siblings = field.siblings?.() ?? [];
-        if (siblings.length === 0) return reading;
+        const beside = field.siblings?.() ?? [];
+        if (beside.length === 0) return reading;
         const own = statedAssertions(reading.assertions);
+        // A draft that empties this category would take the rest of its
+        // attached phrase with it, so judge the marking that leaves.
+        const category = field.ownCategory?.();
+        const taken = category
+            ? clearedWithCategory(
+                  [...beside, ...field.committed().assertions],
+                  category,
+                  own,
+                  field.meta(),
+              ).categories
+            : [];
+        const siblings = taken.length
+            ? beside.filter((a) => !taken.includes(a.categoryId))
+            : beside;
         const whole = await field.binding.process('', {
             chosen: [...statedAssertions(siblings), ...own],
         });
@@ -245,6 +267,16 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
                 .formats?.find((f) => f.id === field.formatId());
             return format ? getPublicFormatSeparators(format) : [];
         },
+        partSeparators: () => {
+            const format = field
+                .meta()
+                .formats?.find((f) => f.id === field.formatId());
+            return Object.values(format?.categoryTiers ?? {})
+                .flat()
+                .flatMap(({ attachedBy }) =>
+                    attachedBy?.trim() ? [attachedBy] : [],
+                );
+        },
         categories: () => {
             const bound = field.categoryId?.();
             const meta = field.meta();
@@ -297,14 +329,50 @@ export function createComposerPort(field: ComposerPortField): ComposerPort {
         aliases: (conceptId) =>
             conceptById(field.scheme().concepts, conceptId)?.aliases ?? [],
         add,
-        remove: (assertions, ref) =>
-            removeAssertionCascade(
-                [...assertions],
+        remove: (assertions, ref, held = assertions) =>
+            removeAttachedAssertions(
+                assertions,
                 ref.conceptId,
                 ref.categoryId,
                 field.scheme(),
                 field.meta(),
+                [...(field.siblings?.() ?? []), ...held],
             ),
+        attached: (held) =>
+            attachedPhrases(
+                [...(field.siblings?.() ?? []), ...held],
+                field.meta(),
+            ).map((phrase) => ({
+                concepts: phrase.concepts,
+                text: phraseLabel(phrase, field.formatId()),
+            })),
+        phrases: (typed, live) => {
+            const bound = field.categoryId?.() ?? field.ownCategory?.();
+            return phrasesTyped(
+                typed,
+                [...(field.siblings?.() ?? []), ...live],
+                field.meta(),
+            )
+                .filter(
+                    // A field that writes one category cannot write the rest.
+                    ({ concepts }) =>
+                        !bound ||
+                        concepts.every((ref) => ref.categoryId === bound),
+                )
+                .map((phrase) => ({
+                    concepts: phrase.concepts,
+                    text: phraseLabel(phrase, field.formatId()),
+                    name: phrase.name,
+                    description: phraseHint(phrase, field.scheme()).title,
+                }));
+        },
+        defaultNotes: (reading) =>
+            filledDefaults(
+                field.committed().assertions,
+                owned(reading).assertions,
+                reading.omitted ?? [],
+                field.scheme(),
+            ).map(({ text }) => text),
         conceptMarks: (id) => conceptById(field.scheme().concepts, id),
         conceptName: (conceptId) => {
             const concept = conceptById(field.scheme().concepts, conceptId);

@@ -758,10 +758,15 @@ export class CategorySelector extends ComponentBase {
 
             // Tooltip
             this.attachConceptTitle(btn, concept.id, row.category.id);
-            if (hint)
+            const note =
+                hint ??
+                (isSelected
+                    ? this.removalNote(concept.id, row.category.id)
+                    : undefined);
+            if (note)
                 attachOptionHint({
                     target: btn,
-                    hint,
+                    hint: note,
                     root: this.options.root,
                     visible: this.shouldShowTooltip(),
                 });
@@ -881,10 +886,11 @@ export class CategorySelector extends ComponentBase {
         );
 
         if (isSelected) {
+            const removed = this.attachedText(conceptId, categoryId) ?? name;
             this.removeAssertion(conceptId, categoryId);
             announce(
                 this.announcer,
-                t('a11y.deselected').replace('{label}', () => name),
+                t('a11y.deselected').replace('{label}', () => removed),
             );
         } else {
             // addAssertion still enforces at most one item in a single category.

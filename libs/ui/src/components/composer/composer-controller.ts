@@ -53,10 +53,10 @@ import type {
     Warning,
 } from '@ezclassify/types';
 import { markedLabel, markedSpelling } from '../../concept-marking';
-import { SuggestionCatalog } from './suggestion-catalog';
+import { liveKeyOf, SuggestionCatalog } from './suggestion-catalog';
 import { COMPACT_CHOICE_THRESHOLD } from '../choice-list';
 import { requirementHint } from '../choice-options';
-import { takenFromWhole } from '../../assertion-identity';
+import { inferredFact, takenFromWhole } from '../../assertion-identity';
 import { t } from '../../i18n';
 import { fixAssertions, ruleErrorsFrom } from '../rule-errors';
 import {
@@ -67,8 +67,11 @@ import {
 } from './composer-text';
 import {
     closestSpelling,
+    normalizeSpelling,
+    rankOne,
     rankSuggestions,
     reachesAny,
+    spellingsOf,
     type RankedSuggestion,
 } from './composer-ranking';
 
@@ -114,6 +117,8 @@ export interface ComposerReading {
      * repaired. A commit hands them to the field's status mark with the value.
      */
     readonly appliedFixes: readonly Change[];
+    /** The facts the marking holds without writing them. */
+    readonly omitted?: readonly AssertionReference[];
 }
 
 /**
@@ -228,6 +233,11 @@ export interface ComposerPort {
     /** The active format's separators, which bound tokens. */
     separators(): readonly string[];
     /**
+     * The separators among them that join a part to the value it is a part of.
+     * Optional; without it no word is a part of the one before it.
+     */
+    partSeparators?(): readonly string[];
+    /**
      * The categories this field edits, in its active format's declared order,
      * then scheme order for categories the format omits. Includes only the
      * bound category, if any, and none another surface owns.
@@ -237,16 +247,40 @@ export interface ComposerPort {
     aliases?(conceptId: string): readonly string[];
     /** Add a concept as the user's own choice (single-choice replaces). */
     add(assertions: readonly Assertion[], ref: AssertionReference): Assertion[];
-    /** Remove a concept and whatever the scheme says goes with it. */
+    /**
+     * Remove a concept and whatever goes with it: what the scheme says depends
+     * on it, and the values the marking writes in one word with it. `held` is
+     * what the marking holds, derived facts included, when `assertions` leaves
+     * some out.
+     */
     remove(
         assertions: readonly Assertion[],
         ref: AssertionReference,
+        held?: readonly Assertion[],
     ): Assertion[];
+    /**
+     * The values `held` writes in one word, each with that word as the field
+     * shows it. Optional; without it every value stands alone.
+     */
+    attached?(held: readonly Assertion[]): readonly AttachedText[];
     /**
      * A short name for a concept id, for change marks and for what an option
      * would also need when the engine does not spell it.
      */
     conceptName?(conceptId: string): string;
+    /**
+     * The phrases `typed` asks for beside `live` (see attached-phrases.ts).
+     * Optional.
+     */
+    phrases?(
+        typed: string,
+        live: readonly Assertion[],
+    ): readonly PhraseChoice[];
+    /**
+     * What to say when storing `reading` leaves a category to a default the
+     * marking does not write (see filled-defaults.ts). Optional.
+     */
+    defaultNotes?(reading: ComposerReading): readonly string[];
     /** Reference markings for the concept's name and view values. */
     conceptMarks?(conceptId: string): ConceptView | undefined;
     /**
@@ -255,6 +289,19 @@ export interface ComposerPort {
      * the result shows as a checked row.
      */
     suggestionFor?(assertion: Assertion): ConceptSuggestion | undefined;
+}
+
+/** Values one word stands for, and the word. */
+export interface AttachedText {
+    readonly concepts: readonly AssertionReference[];
+    readonly text: string;
+}
+
+/** A phrase the typed text names, as a row lists it. */
+export interface PhraseChoice extends AttachedText {
+    readonly name?: string;
+    /** Its name, its definition and the values it stands for. */
+    readonly description: string;
 }
 
 /** Whether the draft is the whole marking or an addition to a base set. */
@@ -283,6 +330,8 @@ export type ComposerRow =
           readonly action: ComposerRowAction;
           /** For a replace, the label of the concept it replaces. */
           readonly replaces?: string;
+          /** For a remove, the word that goes when the row is one value of it. */
+          readonly removes?: string;
           /** A conflict with the marking rules it out; not selectable. */
           readonly gated: boolean;
           readonly gatedReason?: string;
@@ -311,6 +360,14 @@ export type ComposerRow =
           readonly categoryId: string;
           readonly label: string;
           readonly count: number;
+      }
+    | {
+          /** Values the marking writes in one word, chosen together. */
+          readonly kind: 'phrase';
+          readonly id: string;
+          readonly phrase: PhraseChoice;
+          /** The draft holds it. */
+          readonly checked: boolean;
       }
     | { readonly kind: 'more'; readonly id: string; readonly count: number };
 
@@ -402,6 +459,8 @@ export interface ComposerSnapshot {
     readonly categories: readonly ComposerCategory[];
     readonly scope: string | null;
     readonly changes: ComposerChange[];
+    /** Categories the draft leaves to an unwritten default, one line each. */
+    readonly notes: readonly string[];
     readonly invalid: boolean;
     readonly problem: ComposerProblem | null;
     readonly dirty: boolean;
@@ -440,6 +499,8 @@ interface RowLookup {
     statedByCategory: Map<string, Assertion>;
     singleCategories: Set<string>;
     labelsByKey: Map<string, string>;
+    /** The word a held value is written in with others, by its key. */
+    attachedText: Map<string, string>;
 }
 
 const EMPTY_TOKEN: CaretToken = { start: 0, end: 0, query: '' };
@@ -473,20 +534,125 @@ function keyOf(a: { conceptId: string; categoryId: string }): string {
     return `${a.categoryId}\u0000${a.conceptId}`;
 }
 
+function factKeyOf(a: Assertion): string {
+    return `${keyOf(a)}\u0000${a.value ?? ''}`;
+}
+
+/** A completion the engine was asked about; its reading once it is proven. */
+interface Completion {
+    readonly key: string;
+    reading?: ComposerReading;
+    rowId?: string;
+}
+
+/** A close spelling for a word the parser could not read. */
+interface SpellingGuess {
+    readonly fragment: ComposerFragment;
+    readonly suggestion: ConceptSuggestion;
+}
+
+/** Rows a typed token may complete to: choices that begin with what was typed. */
+type NamedRow = Extract<ComposerRow, { kind: 'concept' | 'phrase' }>;
+
 /**
- * The assertions a user stated, without what the engine inferred, filled in by
- * default or took from the whole the marking is a part of. A re-render hands
- * the engine only these, so it derives the rest again instead of pinning a
- * stale inference or writing the whole's list into a part that stood for it.
+ * The one spelling the typed token begins, with every row written that way (a
+ * concept can belong to several categories). Null when it begins none, or more
+ * than one: a choice that is unavailable now counts, since it may be the one
+ * the author means.
+ */
+function namedBy(
+    rows: readonly ComposerRow[],
+): { text: string; rows: readonly NamedRow[] } | null {
+    const named: NamedRow[] = [];
+    let text: string | undefined;
+    for (const row of rows) {
+        let spelling: string;
+        if (row.kind === 'phrase') spelling = row.phrase.text;
+        else if (
+            row.kind === 'concept' &&
+            (row.ranked?.tier === 'exact' || row.ranked?.tier === 'prefix')
+        )
+            spelling = row.suggestion.label;
+        else continue;
+        text ??= spelling;
+        if (normalizeSpelling(spelling) !== normalizeSpelling(text))
+            return null;
+        named.push(row);
+    }
+    return text === undefined ? null : { text, rows: named };
+}
+
+/**
+ * The row a finished token reads as: the only one whose values are new in
+ * `after`, which still holds everything the author had stated `before`.
+ */
+function completedRow(
+    rows: readonly NamedRow[],
+    before: ComposerReading,
+    after: ComposerReading,
+): NamedRow | null {
+    const had = new Set(statedAssertions(before.assertions).map(keyOf));
+    const has = new Set(statedAssertions(after.assertions).map(keyOf));
+    if ([...had].some((key) => !has.has(key))) return null;
+    const reads = rows.filter((row) => {
+        if (row.kind === 'concept' && row.gated) return false;
+        const keys = (
+            row.kind === 'phrase' ? row.phrase.concepts : [row.suggestion]
+        ).map(keyOf);
+        return (
+            keys.every((key) => has.has(key)) &&
+            keys.some((key) => !had.has(key))
+        );
+    });
+    const phrases = reads.filter((row) => row.kind === 'phrase');
+    const one = phrases.length > 0 ? phrases : reads;
+    return one.length === 1 ? one[0] : null;
+}
+
+/**
+ * The text an edit has to carry over because `reading` states nothing for it.
+ *
+ * Text with several readings and none settled states no fact, and the engine
+ * does not list it as unmatched. An edit that carried only the unmatched
+ * fragments would drop it without a word.
+ *
+ * @param text - The text that was read
+ */
+function unreadText(
+    reading: ComposerReading,
+    text: string,
+): readonly ComposerFragment[] {
+    const { complete, unmatched, assertions } = reading;
+    if (!complete && (unmatched.length === 0 || assertions.length === 0))
+        return [{ start: 0, end: text.length, text }];
+    // Pieces with nothing but a separator between them were typed as one run,
+    // so they are carried as one, separator included.
+    const runs: ComposerFragment[] = [];
+    for (const piece of unmatched) {
+        const last = runs.at(-1);
+        if (last && !/[\p{L}\p{N}]/u.test(text.slice(last.end, piece.start))) {
+            runs[runs.length - 1] = {
+                start: last.start,
+                end: piece.end,
+                text: text.slice(last.start, piece.end),
+            };
+        } else runs.push(piece);
+    }
+    return runs;
+}
+
+/**
+ * The assertions a user stated, and the replacements rules wrote for them,
+ * without what the engine inferred, filled in by default or took from the whole
+ * the marking is a part of. A re-render hands the engine only these, so it
+ * derives the rest again instead of pinning a stale inference or writing the
+ * whole's list into a part that stood for it.
  */
 export function statedAssertions(
     assertions: readonly Assertion[],
 ): Assertion[] {
     return assertions.filter(
-        (a) =>
-            a.confidence !== 'inferred' &&
-            a.source !== 'default' &&
-            !takenFromWhole(a),
+        (a) => !inferredFact(a) && a.source !== 'default' && !takenFromWhole(a),
     );
 }
 
@@ -661,6 +827,12 @@ export class ComposerController {
             const active = previous?.rows[this.activeIndex];
             this.catalog = this.suggestionCatalog.rows();
             this.reconcileScope();
+            // A completion was the only choice among the old rows, so it is
+            // decided again among the new ones.
+            if (!this.navigated) {
+                this.activeIndex = -1;
+                this.arm();
+            }
             this.emit(
                 previous?.mode === 'browse' &&
                     (active?.kind === 'concept' || active?.kind === 'browse')
@@ -676,7 +848,20 @@ export class ComposerController {
     private listed = new Map<string, ConceptSuggestion>();
     private gatedByKey = new Map<string, ConceptSuggestion>();
     private gatedSeq = 0;
+    /** Whether every choice the typed text could begin has been answered for. */
+    private choicesKnown = false;
+    private choicesPending: Promise<void> = Promise.resolve();
+    /** Whether the engine offers a phrase beside what a draft states. */
+    private phraseOffers = new Map<string, boolean>();
     private activeIndex = -1;
+    /** The last completion asked about, and its reading once it is proven. */
+    private completion: Completion | null = null;
+    private completing: Promise<void> = Promise.resolve();
+    /** Whether each close spelling of the current draft holds, once known. */
+    private guesses = new Map<
+        string,
+        { holds?: boolean; readonly proof: Promise<boolean> }
+    >();
     /** The user moved the active row; arming must not override it. */
     private navigated = false;
     /** An accept just landed: nothing is armed until the user types again. */
@@ -746,6 +931,17 @@ export class ComposerController {
         for (const listener of this.listeners) listener(snap, spellingEdit);
     }
 
+    /** Emit a list that gained rows, with the same row active. */
+    private emitKeepingActive(): void {
+        const id = this.activeRow()?.id;
+        this.snapshotCache = null;
+        if (id !== undefined)
+            this.activeIndex = this.buildRows(
+                this.currentToken(),
+            ).rows.findIndex((row) => row.id === id);
+        this.emit();
+    }
+
     // --- Lifecycle ---------------------------------------------------------
 
     get isOpen(): boolean {
@@ -813,6 +1009,8 @@ export class ComposerController {
         this.suggestionCatalog.invalidate();
         this.gatedSeq++;
         this.gatedByKey.clear();
+        // A new map, so a late answer for the old one is dropped.
+        this.phraseOffers = new Map();
         this.catalog = [];
         this.scope = null;
     }
@@ -1047,8 +1245,8 @@ export class ComposerController {
         }
         const stated = statedAssertions(reading.assertions);
         await this.rewrite(
-            this.port.remove(stated, ref),
-            reading.unmatched,
+            this.port.remove(stated, ref, reading.assertions),
+            unreadText(reading, this.text),
             seq,
         );
     }
@@ -1116,7 +1314,12 @@ export class ComposerController {
             try {
                 reading = await this.port.read(text, base);
                 const fix = mode && spellingFix(reading);
-                if (fix && seq === this.readSeq && key === this.readKey()) {
+                if (
+                    fix &&
+                    (await this.correctsInPlace(fix, reading, text, base)) &&
+                    seq === this.readSeq &&
+                    key === this.readKey()
+                ) {
                     // Resolve this exact draft before displaying or storing it.
                     // Another keystroke or a change of context cancels the edit.
                     const next = await this.port.read(fix.rendered, base);
@@ -1164,6 +1367,7 @@ export class ComposerController {
             this.reading = reading;
             this.readingKey = key;
             this.failedKey = null;
+            this.guesses.clear();
             this.refreshGated();
             this.arm();
             this.emit(undefined, correction !== undefined);
@@ -1206,6 +1410,8 @@ export class ComposerController {
     async settle(): Promise<void> {
         await this.busy;
         await this.settleReads();
+        // Only a draft with unread text has any.
+        await Promise.all([...this.guesses.values()].map((g) => g.proof));
     }
 
     /**
@@ -1228,25 +1434,97 @@ export class ComposerController {
     private refreshGated(): void {
         const query = this.currentToken().query;
         const gated = this.port.gated;
-        if (!gated || !query) {
-            ++this.gatedSeq;
-            if (this.gatedByKey.size > 0) this.gatedByKey = new Map();
-            return;
-        }
         const seq = ++this.gatedSeq;
+        this.choicesKnown = false;
         const live = this.reading?.assertions ?? [];
-        void gated
-            .call(this.port, query, live)
-            .then((rows) => {
+        const unavailable = async () => {
+            if (!gated || !query) {
+                if (this.gatedByKey.size > 0) this.gatedByKey = new Map();
+                return;
+            }
+            const rows = await gated.call(this.port, query, live);
+            if (seq !== this.gatedSeq) return;
+            const next = new Map<string, ConceptSuggestion>();
+            for (const row of rows) if (row.gated) next.set(keyOf(row), row);
+            this.gatedByKey = next;
+            this.reconcileScope();
+            this.emit();
+        };
+        this.choicesPending = Promise.all([
+            unavailable(),
+            this.refreshPhrases(query),
+        ])
+            .then(() => {
                 if (seq !== this.gatedSeq) return;
-                const next = new Map<string, ConceptSuggestion>();
-                for (const row of rows)
-                    if (row.gated) next.set(keyOf(row), row);
-                this.gatedByKey = next;
-                this.reconcileScope();
-                this.emit();
+                this.choicesKnown = true;
+                this.arm();
+                if (this.activeIndex >= 0) this.emit();
             })
+            // Not an answer: nothing is completed without knowing the choices.
             .catch(() => {});
+    }
+
+    /**
+     * Ask whether the engine offers the phrases the typed text names. It offers
+     * one value at a time, so a phrase is offered when its last value is,
+     * beside the others: a rule can forbid a phrase the scheme still
+     * publishes.
+     */
+    private async refreshPhrases(query: string): Promise<void> {
+        const offers = this.phraseOffers;
+        for (const phrase of this.phrasesTyped(query)) {
+            const key = this.offerKey(phrase);
+            if (offers.has(key)) continue;
+            offers.set(key, false);
+            const last = phrase.concepts[phrase.concepts.length - 1];
+            try {
+                const rows = await this.port.suggestions(
+                    this.besideLast(phrase),
+                );
+                if (offers !== this.phraseOffers) return;
+                if (!rows.some((r) => !r.gated && keyOf(r) === keyOf(last)))
+                    continue;
+                offers.set(key, true);
+                this.emit();
+            } catch {
+                // Not an answer: the next keystroke may ask again.
+                offers.delete(key);
+            }
+        }
+    }
+
+    private phrasesTyped(query: string): readonly PhraseChoice[] {
+        if (!query || this.scope) return [];
+        return this.port.phrases?.(query, this.liveAssertions()) ?? [];
+    }
+
+    /** What the draft states, with every value of the phrase but its last. */
+    private besideLast({ concepts }: PhraseChoice): Assertion[] {
+        const last = concepts[concepts.length - 1];
+        const stated = statedAssertions(this.liveAssertions()).filter(
+            (a) => keyOf(a) !== keyOf(last),
+        );
+        return concepts
+            .slice(0, -1)
+            .reduce((held, ref) => this.port.add(held, ref), stated);
+    }
+
+    private offerKey(phrase: PhraseChoice): string {
+        return `${phrase.concepts.map(keyOf).join()}|${liveKeyOf(this.besideLast(phrase))}`;
+    }
+
+    /** The rows for phrases the typed text names and the engine offers. */
+    private phraseRows(query: string): ComposerRow[] {
+        return this.phrasesTyped(query)
+            .filter((phrase) => this.phraseOffers.get(this.offerKey(phrase)))
+            .map((phrase) => ({
+                kind: 'phrase' as const,
+                id: `phrase-${phrase.concepts.map(keyOf).join()}`,
+                phrase,
+                checked: phrase.concepts.every((ref) =>
+                    this.liveAssertions().some((a) => keyOf(a) === keyOf(ref)),
+                ),
+            }));
     }
 
     // --- Rows --------------------------------------------------------------
@@ -1263,7 +1541,11 @@ export class ComposerController {
             this.text,
             this.caret,
             this.port.separators(),
-            (q) => reachesAny(q, this.catalog, this.aliasesOf),
+            (q) =>
+                reachesAny(q, this.catalog, this.aliasesOf) ||
+                // A phrase is one token, however many words it has: a match on
+                // its last word alone would leave the others behind.
+                this.phrasesTyped(q).length > 0,
         );
         // Navigation over recognized text inside the draft keeps the full
         // catalog available. Only an unread fragment there needs completion.
@@ -1283,7 +1565,7 @@ export class ComposerController {
     ): ComposerRow {
         const key = keyOf(suggestion);
         const held = lookup.heldByKey.get(key);
-        const inferred = held?.confidence === 'inferred';
+        const inferred = inferredFact(held);
         const checked = !!held;
         let action: ComposerRowAction = 'add';
         let replaces: string | undefined;
@@ -1321,6 +1603,8 @@ export class ComposerController {
             inferred,
             action,
             replaces,
+            removes:
+                action === 'remove' ? lookup.attachedText.get(key) : undefined,
             gated,
             gatedReason: gated ? t('composer.unavailable') : undefined,
             hint,
@@ -1340,18 +1624,15 @@ export class ComposerController {
             // The token under the caret is still being typed; the list
             // completes it, so it is not a mistake yet.
             if (isTypingFragment(fragment, token)) continue;
-            for (const part of this.correctable(fragment)) {
-                const close = closestSpelling(
-                    part.text,
-                    this.catalog,
-                    this.aliasesOf,
-                );
-                if (!close) continue;
+            for (const guess of this.guessesFor(fragment)) {
+                // Offered once the engine reads it. The list is painted again
+                // then.
+                if (this._open) void this.proveGuess(guess);
+                if (!this.guesses.get(this.guessKey(guess))?.holds) continue;
                 rows.push({
                     kind: 'correction',
-                    id: `dym-${part.start}`,
-                    fragment: part,
-                    suggestion: close.suggestion,
+                    id: `dym-${guess.fragment.start}`,
+                    ...guess,
                 });
             }
         }
@@ -1386,6 +1667,144 @@ export class ComposerController {
             });
         }
         return parts;
+    }
+
+    /** The close spellings for an unread fragment, none of them proven. */
+    private guessesFor(fragment: ComposerFragment): SpellingGuess[] {
+        return this.correctable(fragment).flatMap((part) => {
+            const close = closestSpelling(
+                part.text,
+                this.catalog,
+                this.aliasesOf,
+            );
+            return close
+                ? [{ fragment: part, suggestion: close.suggestion }]
+                : [];
+        });
+    }
+
+    private guessKey({ fragment, suggestion }: SpellingGuess): string {
+        return `${this.readKey()}\u0000${fragment.start}\u0000${keyOf(suggestion)}`;
+    }
+
+    /**
+     * Ask the engine what the draft reads as with a close spelling in the
+     * word's place. A guess it does not bear out is never offered.
+     */
+    private proveGuess(guess: SpellingGuess): Promise<boolean> {
+        const key = this.guessKey(guess);
+        const held = this.guesses.get(key);
+        if (held) return held.proof;
+        const reading = this.reading!;
+        const { text } = spliceToken(
+            this.text,
+            guess.fragment,
+            guess.suggestion.label,
+            this.port.separators(),
+        );
+        const proof = this.port
+            .read(text.trimEnd(), this.currentBase())
+            .then((after) => {
+                const holds = this.guessHolds(guess, reading, after, text);
+                const known = this.guesses.get(key);
+                if (!known) return holds;
+                known.holds = holds;
+                if (holds) this.emitKeepingActive();
+                return holds;
+            })
+            .catch(() => {
+                // Not an answer: the next look at the draft may ask again.
+                this.guesses.delete(key);
+                return false;
+            });
+        this.guesses.set(key, { proof });
+        return proof;
+    }
+
+    /**
+     * Whether a corrected word states its value where it was typed, beside
+     * everything the draft already stated, and leaves no text unread that was
+     * read before. A part still unread under the word, or a word still unread
+     * that it is itself a part of, says the guess is the wrong word.
+     */
+    private guessHolds(
+        { fragment, suggestion }: SpellingGuess,
+        before: ComposerReading,
+        after: ComposerReading,
+        text: string,
+    ): boolean {
+        if (after.refusal) return false;
+        const stated = statedAssertions(before.assertions);
+        const held = new Set(statedAssertions(after.assertions).map(keyOf));
+        const key = keyOf(suggestion);
+        // A value the engine supplied for a part below it is not one the
+        // author wrote.
+        const written = stated.some(
+            (a) => keyOf(a) === key && a.source !== 'repair',
+        );
+        if (written || !held.has(key)) return false;
+        if (stated.some((a) => !held.has(keyOf(a)))) return false;
+        const at = {
+            start: fragment.start,
+            end: fragment.start + suggestion.label.length,
+        };
+        return (
+            after.unmatched.every(
+                (piece) =>
+                    (piece.end <= at.start || piece.start >= at.end) &&
+                    before.unmatched.some((was) =>
+                        was.text.includes(piece.text.trim()),
+                    ),
+            ) &&
+            !this.joinedToUnread(at, after.unmatched, text) &&
+            this.staysInPlace([suggestion], after, before, text, at)
+        );
+    }
+
+    /**
+     * Whether a range is written as a part of an unread word, or has an unread
+     * part of its own.
+     */
+    private joinedToUnread(
+        at: TextRange,
+        unread: readonly TextRange[],
+        text: string,
+    ): boolean {
+        return (this.port.partSeparators?.() ?? []).some((separator) => {
+            const left = at.start - separator.length;
+            const right = at.end + separator.length;
+            return (
+                (text.slice(0, at.start).endsWith(separator) &&
+                    unread.some((f) => f.start < left && f.end >= left)) ||
+                (text.startsWith(separator, at.end) &&
+                    unread.some((f) => f.end > right && f.start <= right))
+            );
+        });
+    }
+
+    /**
+     * The token a pick takes the place of. A row found by searching for the
+     * token is what it was typed for, and so is a browsed one the token begins.
+     * Any other pick is a choice of its own, and what was typed stays. So does
+     * a part of a word nobody could read.
+     */
+    private pickedToken(
+        row: Extract<ComposerRow, { kind: 'concept' | 'phrase' }>,
+    ): CaretToken {
+        const token = this.currentToken(true);
+        if (!token.query) return token;
+        const unread = this.reading?.unmatched ?? [];
+        if (this.joinedToUnread(token, unread, this.text)) return EMPTY_TOKEN;
+        if (row.kind === 'phrase' || row.ranked) return token;
+        const tier = rankOne(
+            token.query,
+            row.suggestion,
+            this.aliasesOf(row.suggestion),
+        )?.tier;
+        return this.tokenUnread(token) &&
+            (tier === 'exact' || tier === 'prefix')
+            ? token
+            : EMPTY_TOKEN;
     }
 
     private buildRows(token: CaretToken): {
@@ -1578,13 +1997,18 @@ export class ComposerController {
             const key = keyOf(assertion);
             if (!heldByKey.has(key)) heldByKey.set(key, assertion);
             if (
-                assertion.confidence !== 'inferred' &&
+                !inferredFact(assertion) &&
                 assertion.source !== 'default' &&
                 !statedByCategory.has(assertion.categoryId)
             ) {
                 statedByCategory.set(assertion.categoryId, assertion);
             }
         }
+        const attachedText = new Map<string, string>();
+        for (const { concepts, text } of this.port.attached?.(
+            this.liveAssertions(),
+        ) ?? [])
+            for (const ref of concepts) attachedText.set(keyOf(ref), text);
         const categories = this.port.categories();
         const singleCategories = new Set(
             categories
@@ -1603,6 +2027,7 @@ export class ComposerController {
             statedByCategory,
             singleCategories,
             labelsByKey,
+            attachedText,
         };
     }
 
@@ -1621,7 +2046,8 @@ export class ComposerController {
             this.catalog.filter(inScope),
             this.aliasesOf,
         );
-        const available: ComposerRow[] = [];
+        // Whole words name a phrase, so it leads the values that only begin so.
+        const available: ComposerRow[] = this.phraseRows(query);
         const extra: ComposerRow[] = [];
         const gated: ComposerRow[] = [];
         for (const r of [...ranked.primary, ...ranked.more]) {
@@ -1665,7 +2091,7 @@ export class ComposerController {
         const live = this.reading?.assertions ?? this.currentBase() ?? [];
         const out = new Set<string>();
         for (const a of live) {
-            if (a.confidence === 'inferred') continue;
+            if (inferredFact(a)) continue;
             if (singleCategories.has(a.categoryId)) out.add(a.categoryId);
         }
         return out;
@@ -1699,7 +2125,12 @@ export class ComposerController {
     }
 
     /**
-     * Arm the best completion, but only for a token the parser cannot read yet.
+     * Arm the completion of a token the parser cannot read yet, so Tab and
+     * Enter finish it. Only one the author has already named: what was typed
+     * begins one spelling and no other, and the draft with that spelling in the
+     * token's place reads completely, with the choice there. Anything less
+     * stays the author's text, and the author may still pick a row.
+     *
      * A token that already reads as a concept is finished, so Enter must commit
      * it rather than swap it for a longer neighbor.
      */
@@ -1709,14 +2140,161 @@ export class ComposerController {
         if (!this._open) return;
         if (this.navigated || this.disarmed || this.activeIndex >= 0) return;
         const token = this.currentToken();
-        if (!token.query || !this.tokenUnread(token)) return;
-        const { rows } = this.buildRows(token);
-        const first = rows.findIndex(
-            (r) => r.kind === 'concept' && !r.gated && r.action !== 'remove',
+        if (!token.query || this.readingKey !== this.readKey()) return;
+        if (!this.tokenUnread(token)) return;
+        const live = statedAssertions(this.liveAssertions());
+        if (!this.choicesKnown || !this.suggestionCatalog.answers(live)) return;
+        const { available, gated } = this.searchRows(
+            token.query,
+            this.rowLookup(),
         );
-        if (first >= 0 && rows[first].kind === 'concept') {
-            this.activeIndex = first;
+        const named = namedBy([...available, ...gated]);
+        if (!named) return;
+        const { text, caret } = spliceToken(
+            this.text,
+            token,
+            named.text,
+            this.port.separators(),
+        );
+        const key = `${this.readKey()}\u0000${text}`;
+        if (this.completion?.key !== key) {
+            this.proveCompletion(key, text);
+            return;
         }
+        const { reading } = this.completion;
+        if (!reading) return;
+        const row = completedRow(named.rows, this.reading!, reading);
+        const at = { start: token.start, end: caret };
+        if (!row) return;
+        const refs =
+            row.kind === 'phrase' ? row.phrase.concepts : [row.suggestion];
+        if (!this.staysInPlace(refs, reading, this.reading!, this.text, at))
+            return;
+        this.completion.rowId = row.id;
+        this.activeIndex = this.buildRows(token).rows.findIndex(
+            (r) => r.id === row.id,
+        );
+    }
+
+    /**
+     * The reading that proved `row` as the completion of the draft on screen:
+     * taking the row leaves what it states, and nothing else.
+     */
+    private provenBy(row: ComposerRow): ComposerReading | undefined {
+        const proof = this.completion;
+        return proof?.rowId === row.id &&
+            proof.key.startsWith(`${this.readKey()}\u0000`)
+            ? proof.reading
+            : undefined;
+    }
+
+    /**
+     * Whether a finished token reads where the author typed it. A reader that
+     * had to move it, or to change the separator typed before it, found a value
+     * of some other place in the marking. Putting a list in order moves only
+     * its own values, so a token right after a value of its own category stays.
+     * Text elsewhere may still be unread.
+     */
+    private staysInPlace(
+        refs: readonly { categoryId: string }[],
+        reading: ComposerReading,
+        typedReading: ComposerReading,
+        text: string,
+        at: TextRange,
+    ): boolean {
+        const before = text.slice(0, at.start);
+        // The word typed before it, without the separator between them.
+        const previous = before.replace(/[^\p{L}\p{N}]+$/u, '');
+        const between = before.slice(previous.length).trim();
+        const touches = ({ start, end }: TextRange) =>
+            start <= at.end &&
+            (end > previous.length || start >= previous.length);
+        const repairs = reading.corrections.filter(touches);
+        if (repairs.some((c) => c.reason === 'separator' && c.original.trim()))
+            return false;
+        const moves = repairs.filter((c) => c.reason === 'order');
+        if (moves.length === 0) return true;
+        if (!moves.some((c) => c.replacement.includes(between))) return false;
+        const typed = normalizeSpelling(previous);
+        const stated = new Set(
+            statedAssertions(typedReading.assertions).map(keyOf),
+        );
+        return this.catalog.some(
+            (s) =>
+                stated.has(keyOf(s)) &&
+                refs.some((ref) => ref.categoryId === s.categoryId) &&
+                spellingsOf(s, this.aliasesOf(s)).some((spelling) =>
+                    typed.endsWith(normalizeSpelling(spelling.text)),
+                ),
+        );
+    }
+
+    /**
+     * Whether a proven spelling belongs where the misspelled word was typed.
+     * The engine proves the whole marking, wherever that puts the word; a word
+     * typed under one value and written as another's is the author's to fix.
+     */
+    private async correctsInPlace(
+        fix: Fix,
+        reading: ComposerReading,
+        text: string,
+        base: readonly Assertion[] | null,
+    ): Promise<boolean> {
+        const [word] = reading.unmatched;
+        await this.loadCatalog();
+        const typed = normalizeSpelling(word.text);
+        const added = fix.adds
+            .map((ref) => this.catalog.find((s) => keyOf(s) === keyOf(ref)))
+            .filter((s) => s !== undefined);
+        // A run of words without separators starts with one of them.
+        const suggestion =
+            fix.adds.length === 1
+                ? added[0]
+                : added.find((s) =>
+                      typed.startsWith(normalizeSpelling(s.label)),
+                  );
+        if (!suggestion) return false;
+        // A spelling mends letters. A word more or less than the author typed
+        // would drop or invent one.
+        const words = (s: string) => s.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+        if (
+            fix.adds.length === 1 &&
+            words(word.text) !== words(suggestion.label)
+        )
+            return false;
+        const end = word.start + suggestion.label.length;
+        const placed = await this.port.read(
+            text.slice(0, word.start) + suggestion.label + text.slice(word.end),
+            base,
+        );
+        return (
+            placed.unmatched.length === 0 &&
+            this.staysInPlace([suggestion], placed, reading, text, {
+                start: word.start,
+                end,
+            })
+        );
+    }
+
+    /** Read the draft with its token finished, and arm the row it reads as. */
+    private proveCompletion(key: string, text: string): void {
+        const proof: Completion = { key };
+        this.completion = proof;
+        this.completing = this.port
+            .read(text.trimEnd(), this.currentBase())
+            .then((reading) => {
+                if (this.completion !== proof || reading.refusal) return;
+                // With other text unread there is no telling where the token
+                // stands in the marking.
+                if (reading.unmatched.length > 0) return;
+                proof.reading = reading;
+                this.arm();
+                this.emit();
+            })
+            // Not an answer: the text stays as typed until the next one.
+            .catch(() => {
+                if (this.completion === proof) this.completion = null;
+            });
     }
 
     private tokenUnread(token: CaretToken): boolean {
@@ -1726,6 +2304,12 @@ export class ComposerController {
     }
 
     // --- Needs and changes --------------------------------------------------
+
+    private defaultNotes(): readonly string[] {
+        return this.reading?.complete
+            ? (this.port.defaultNotes?.(this.reading) ?? [])
+            : [];
+    }
 
     private needs(): ComposerNeed[] {
         const reading = this.reading;
@@ -1862,6 +2446,7 @@ export class ComposerController {
             categories: built.categories,
             scope: this.scope,
             changes: this.changes(built.labelsByKey),
+            notes: this.defaultNotes(),
             invalid: this.invalid,
             problem: this.problem,
             dirty: this.isDirty(),
@@ -1928,6 +2513,11 @@ export class ComposerController {
      */
     async enter(): Promise<CommitOutcome | 'accepted'> {
         await this.settle();
+        if (this._open) {
+            await this.refreshOffered();
+            await this.choicesPending;
+            await this.completing;
+        }
         const row = this._open ? this.activeRow() : null;
         if (row) {
             await this.activate(row);
@@ -2034,6 +2624,9 @@ export class ComposerController {
                 if (row.gated) return false;
                 await this.acceptConcept(row);
                 return false;
+            case 'phrase':
+                await this.acceptPhrase(row);
+                return false;
         }
     }
 
@@ -2103,17 +2696,15 @@ export class ComposerController {
     private async acceptConcept(
         row: Extract<ComposerRow, { kind: 'concept' }>,
     ): Promise<void> {
-        // Browsing changes the displayed rows, not the unfinished token a
-        // chosen concept completes. Finished marking tokens stay intact.
-        const token = this.currentToken(true);
+        const token = this.pickedToken(row);
         const s = row.suggestion;
         const ref = { conceptId: s.conceptId, categoryId: s.categoryId };
+        const proven = this.provenBy(row);
         // A pick is a structural edit, like a fix: the concept is added to
         // (or removed from) what the draft reads as, and the draft becomes
         // that marking as the format writes it, separators and anything the
-        // engine infers included. The text is never spliced. The token being
-        // completed is not part of what the draft reads as: the pick is what
-        // it was being typed for.
+        // engine infers included. The text is never spliced. The token the pick
+        // completes is not part of what the draft reads as.
         const settled = token.query
             ? spliceToken(this.text, token, '', this.port.separators()).text
             : this.text;
@@ -2131,16 +2722,19 @@ export class ComposerController {
         if (seq !== this.actionSeq) return;
         // Apply the edit to the value the engine returned.
         const stated = statedAssertions(baseline.assertions);
-        const next =
-            row.action === 'remove'
-                ? this.port.remove(stated, ref)
-                : this.port.add(stated, ref);
+        const next = proven
+            ? statedAssertions(proven.assertions)
+            : row.action === 'remove'
+              ? this.port.remove(stated, ref, baseline.assertions)
+              : this.port.add(stated, ref);
         // Text the draft could not read stays, after the marking.
-        if (!(await this.rewrite(next, baseline.unmatched, seq))) return;
-        this.announceText(
+        const unread = proven ? [] : unreadText(baseline, settled);
+        if (!(await this.rewrite(next, unread, seq))) return;
+        const said =
             row.action === 'remove'
-                ? t('a11y.suggestionRemoved').replace('{label}', () =>
-                      this.displayLabel(s),
+                ? t('a11y.suggestionRemoved').replace(
+                      '{label}',
+                      () => row.removes ?? this.displayLabel(s),
                   )
                 : row.action === 'replace'
                   ? t('a11y.composer.replaced')
@@ -2150,7 +2744,41 @@ export class ComposerController {
                         row.action === 'confirm'
                             ? 'a11y.composer.confirmed'
                             : 'a11y.suggestionAdded',
-                    ).replace('{label}', () => this.displayLabel(s)),
+                    ).replace('{label}', () => this.displayLabel(s));
+        this.announceText(
+            [said, ...this.defaultNotes()].join(t('a11y.sentenceSeparator')),
+        );
+    }
+
+    /** Put a phrase's values in the draft, in place of the text that named it. */
+    private async acceptPhrase(
+        row: Extract<ComposerRow, { kind: 'phrase' }>,
+    ): Promise<void> {
+        const { phrase } = row;
+        const proven = this.provenBy(row);
+        const token = this.pickedToken(row);
+        const rest = token.query
+            ? spliceToken(this.text, token, '', this.port.separators()).text
+            : this.text;
+        const seq = this.beginAction();
+        let baseline: ComposerReading;
+        try {
+            baseline = await this.port.read(rest.trimEnd(), this.currentBase());
+        } catch {
+            this.failAction(seq);
+            return;
+        }
+        if (seq !== this.actionSeq) return;
+        const next = proven
+            ? statedAssertions(proven.assertions)
+            : phrase.concepts.reduce(
+                  (held, ref) => this.port.add(held, ref),
+                  statedAssertions(baseline.assertions),
+              );
+        const unread = proven ? [] : unreadText(baseline, rest);
+        if (!(await this.rewrite(next, unread, seq))) return;
+        this.announceText(
+            t('a11y.suggestionAdded').replace('{label}', () => phrase.text),
         );
     }
 
@@ -2169,13 +2797,23 @@ export class ComposerController {
     ): Promise<boolean> {
         const carried = leftovers.map((f) => f.text.trim()).filter(Boolean);
         if (this.shape === 'additive') {
+            const text = carried.join(' ');
+            if (
+                !(await this.carriesUnread(
+                    text,
+                    assertions,
+                    assertions,
+                    carried,
+                    seq,
+                ))
+            )
+                return false;
             // The draft was rewritten, not typed: the list browses rather
             // than search for the last word of the marking.
             this.browsing = true;
             this.base = assertions;
             this.baseEdited = true;
             this.baseVersion++;
-            const text = carried.join(' ');
             await this.replaceDraft(text, text.length);
             return true;
         }
@@ -2201,9 +2839,45 @@ export class ComposerController {
         // Exactly the marking, then anything unread: no trailing separator
         // or space. Typing goes on from there as it would anywhere.
         const text = [written.rendered, ...carried].filter(Boolean).join(' ');
+        if (!(await this.carriesUnread(text, null, assertions, carried, seq)))
+            return false;
         this.browsing = true;
         await this.replaceDraft(text, text.length);
         return true;
+    }
+
+    /**
+     * Whether text the parser could not read is still unread where a rewrite
+     * puts it. A piece read as a value in its new place would state something
+     * the author did not, so the draft stays as it was and names the piece.
+     */
+    private async carriesUnread(
+        text: string,
+        base: Assertion[] | null,
+        assertions: readonly Assertion[],
+        carried: readonly string[],
+        seq: number,
+    ): Promise<boolean> {
+        if (carried.length === 0) return true;
+        let moved: ComposerReading;
+        try {
+            moved = await this.port.read(text, base);
+        } catch {
+            this.failAction(seq);
+            return false;
+        }
+        if (seq !== this.actionSeq) return false;
+        const known = new Set(assertions.map(factKeyOf));
+        const invented = statedAssertions(moved.assertions).some(
+            (a) => !known.has(factKeyOf(a)),
+        );
+        if (!invented) return true;
+        this.refuseEdit([
+            t('composer.unreadFirst').replace('{text}', () =>
+                carried.join(' '),
+            ),
+        ]);
+        return false;
     }
 
     /**
@@ -2290,6 +2964,7 @@ export class ComposerController {
         // Storing it would drop what was typed since, so nothing is stored.
         const current = this.readingKey === this.readKey();
         const reading = current ? this.reading : null;
+        const seq = this.actionSeq;
         const emptyProblem =
             this.emptyCommitProblem &&
             (!this.text.trim() ||
@@ -2297,19 +2972,22 @@ export class ComposerController {
                 ? { fragment: '', rule: this.emptyCommitProblem }
                 : null;
         if (emptyProblem || !reading || !reading.complete) {
-            return this.refuseCommit(
+            const problem =
                 emptyProblem ??
-                    (current
-                        ? this.describeProblem(reading)
-                        : {
-                              fragment: this.text.trim(),
-                              rule: t('composer.unverified'),
-                          }),
-            );
+                (current
+                    ? await this.describeProblem(reading)
+                    : {
+                          fragment: this.text.trim(),
+                          rule: t('composer.unverified'),
+                      });
+            // Typed on or reverted meanwhile: the problem is not this draft's.
+            return seq === this.actionSeq
+                ? this.refuseCommit(problem)
+                : 'invalid';
         }
         const stored = this.text;
         const resets = this.resets;
-        const seq = this.beginAction();
+        const action = this.beginAction();
         let result: void | false;
         try {
             result = await this.port.store(reading, {
@@ -2320,7 +2998,7 @@ export class ComposerController {
             // is the committed value again; any other stays, with the reason,
             // so the user can try again.
             if (this.resets !== resets) return 'unchanged';
-            this.failAction(seq);
+            this.failAction(action);
             return 'failed';
         }
         if (result === false)
@@ -2376,30 +3054,24 @@ export class ComposerController {
         );
     }
 
-    private describeProblem(reading: ComposerReading | null): ComposerProblem {
+    private async describeProblem(
+        reading: ComposerReading | null,
+    ): Promise<ComposerProblem> {
         const first = reading?.unmatched.find((f) => f.text.trim());
         const fragment = first?.text.trim() ?? this.text.trim();
-        if (!first && reading)
-            return { fragment, rule: ruleMessageOf(reading) };
-        // The first piece with a close spelling names the suggestion.
-        const pieces = first ? this.correctable(first) : [];
-        for (const piece of pieces) {
-            const close = closestSpelling(
-                piece.text,
-                this.catalog,
-                this.aliasesOf,
-            );
-            if (close)
+        if (!first)
+            return reading
+                ? { fragment, rule: ruleMessageOf(reading) }
+                : { fragment };
+        // The first piece with a spelling that holds names the suggestion.
+        for (const guess of this.guessesFor(first)) {
+            if (await this.proveGuess(guess))
                 return {
                     fragment,
-                    suggestion: this.displayLabel(close.suggestion),
+                    suggestion: this.displayLabel(guess.suggestion),
                 };
         }
-        const close = closestSpelling(fragment, this.catalog, this.aliasesOf);
-        return {
-            fragment,
-            suggestion: close ? this.displayLabel(close.suggestion) : undefined,
-        };
+        return { fragment };
     }
 
     /** Human text for a problem, shared by the note and the announcement. */
@@ -2450,7 +3122,10 @@ export class ComposerController {
             if (!this._open) return;
             const snap = this.snapshot();
             const count = snap.rows.filter(
-                (r) => r.kind === 'concept' || r.kind === 'browse',
+                (r) =>
+                    r.kind === 'concept' ||
+                    r.kind === 'phrase' ||
+                    r.kind === 'browse',
             ).length;
             const parts = [
                 count === 1

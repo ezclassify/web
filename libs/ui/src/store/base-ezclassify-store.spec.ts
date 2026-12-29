@@ -976,7 +976,60 @@ describe('BaseEzClassifyStore: scope-preserving publishAssertions', () => {
             'banner:HIGH',
             'classified_by:NAME',
         ]);
-        expect(documents).toEqual([[], ['banner:X'], ['banner:Y']]);
+        // Each reading, then its choices in the facet's own scope.
+        expect(documents).toEqual([
+            [],
+            [],
+            ['banner:X'],
+            ['banner:X'],
+            ['banner:Y'],
+            ['banner:Y'],
+        ]);
+        store.destroy();
+    });
+
+    it('offers another scope its choices while the document itself states nothing', async () => {
+        const engine = scopedEngine();
+        const read = engine.process;
+        const option = {
+            kind: 'concept',
+            categoryId: 'authority_type',
+            conceptId: 'STANDARD',
+        } as ConceptSuggestion;
+        engine.process = async (input, options) => {
+            const result = await read(input, options);
+            const { scope } = (options ?? {}) as { scope?: string };
+            // Asked about the whole marking, the engine offers only what
+            // establishes it.
+            result.suggestionsFor = Object.fromEntries(
+                (options?.suggestFor ?? []).map((id) => [
+                    id,
+                    {
+                        suggestions: scope === 'authority' ? [option] : [],
+                        warnings: [],
+                    },
+                ]),
+            );
+            return result;
+        };
+        const store = new TestStore(engine);
+        store.setDocumentParts((id) =>
+            id === 'doc' ? ['banner:X'] : undefined,
+        );
+        const seen: FacetState[] = [];
+        store.subscribeFacet('doc', 'authority_type', (state) =>
+            seen.push(state),
+        );
+        await vi.waitFor(() =>
+            expect(seen.at(-1)?.allowableOptions).toEqual([option]),
+        );
+        await store.publishAssertions('doc', [mockAssertion(name)]);
+        await vi.waitFor(() =>
+            expect(asKeys(store.get('doc').assertions)).toEqual([
+                'classified_by:NAME',
+            ]),
+        );
+        expect(seen.at(-1)?.allowableOptions).toEqual([option]);
         store.destroy();
     });
 
