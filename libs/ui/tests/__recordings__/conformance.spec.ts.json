@@ -153,6 +153,55 @@
             "method": "GET",
             "statusCode": 200
         },
+        "0701df042848e2cf3a38ad91001da527620a65fc404550e6e8986ca8e1ca2094": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-group-2",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-group-2",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "site",
+                            "reason": "No concept in this category was shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "079bd199a51b6fb587bb2a3e1bf3de8d6e286690b8a94a0b6f44bcfda13f458b": {
             "body": [
                 {
@@ -664,6 +713,30 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "0f420a3199673b138c13a12b322bb5c370103a695c04645a08516d0a04b59d77": {
+            "body": {
+                "defaultOutputFormat": "default",
+                "defaultScope": "banner",
+                "defaultWholeOutputFormat": "default",
+                "description": "Conformance scheme for groups in an access check. A document may go only to the sites it names. The coast and the shore list the same sites, and only the shore is expandable. The region lists the coast, which is a group, beside one more site. The outpost is a group whose sites nobody has listed. Access reads the sites every group lists, and a rollup reads only those of the shore.",
+                "hasParts": false,
+                "hasWholeCategoryRequirements": false,
+                "id": "ref-group-2",
+                "name": "Reference Group 2",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": false,
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "0fdf5b282e097d33b47d9feed7826a81c665de54e9aa0a3ea81dbbd092105784": {
@@ -5746,6 +5819,102 @@
             "method": "POST",
             "statusCode": 200
         },
+        "5d38e00d64bb08a28470b8194f8ef80559ec25dcfb2a20b89a07441d76dee463": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "LOW",
+                    "name": "Low",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "LOW" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["level"],
+                    "id": "HIGH",
+                    "name": "High",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "HIGH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "NORTH",
+                    "name": "North site",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "NORTH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "SOUTH",
+                    "name": "South site",
+                    "parents": [],
+                    "position": 1,
+                    "views": { "default": "SOUTH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "WEST",
+                    "name": "West site",
+                    "parents": [],
+                    "position": 2,
+                    "views": { "default": "WEST" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "COAST",
+                    "members": ["SOUTH", "WEST"],
+                    "name": "Coast sites",
+                    "parents": [],
+                    "position": 3,
+                    "views": { "default": "COAST" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "SHORE",
+                    "members": ["SOUTH", "WEST"],
+                    "name": "Shore sites",
+                    "parents": [],
+                    "position": 4,
+                    "views": { "default": "SHORE" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "REGION",
+                    "members": ["COAST", "NORTH"],
+                    "name": "Region sites",
+                    "parents": [],
+                    "position": 5,
+                    "views": { "default": "REGION" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["site"],
+                    "id": "OUTPOST",
+                    "name": "Outpost sites",
+                    "parents": [],
+                    "position": 6,
+                    "views": { "default": "OUTPOST" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "5d6793f065aaa4fce89963a503287fe566518d98c2752b5f238ebcb4dd787f73": {
             "body": {
                 "contextId": "sbx-c5b9fc38ab2831e463e84e3c54f47e480bcf436988ad331ee2a0974688934dc4"
@@ -6256,6 +6425,15 @@
             ],
             "headers": {
                 "x-ezclassify-resolved-composition": "5818e2c3660c528e4da2840eea9d862ea72cef7285186b50ffa1ac2490db75d2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "68bbe0333a30f5c9a583cd5601466dcdd8011b392b558aee80c6b56aad79b650": {
+            "body": [{ "id": "banner", "label": "Banner" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -6930,6 +7108,15 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "7bf3b241491d045b394c185a14be31a594cca6f3a9b0d60b6568aa6b77fde6f0": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "7df06f3b8ca782e00c2dad6a813748813d16dcefb8b820746ec5555eee8d765c": {
@@ -8156,6 +8343,62 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "0b3452a4c6f4bae7b85195ade44d98fd3becfc4ee8258ba8ccecfd25c672778f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8beeda74f4dd443948eb6cd6d4f3f4d29e2927d46556443bdc5ee84c1c947ed5": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-group-2",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-group-2",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "level",
+                            "conceptId": "LOW",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "site",
+                            "conceptId": "SOUTH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "level",
+                            "concepts": ["LOW"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "site",
+                            "concepts": ["SOUTH"],
+                            "reason": "Kept the concepts shared by every participating input after rollup preparation."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "LOW//SOUTH",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -10541,6 +10784,31 @@
             "method": "GET",
             "statusCode": 200
         },
+        "b87a80b8edc192f5169f96b7b14dcdf496473697827852e449614cddd96979fc": {
+            "body": [
+                {
+                    "id": "level",
+                    "label": "Level",
+                    "position": 0,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "site",
+                    "label": "Permitted site",
+                    "position": 1,
+                    "required": false,
+                    "single": false,
+                    "sort": ["position"]
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "b90da680289b0308413de16332e78392eb4ad3432781bc4ca797eff0c080fd41": {
             "body": {
                 "resolution": {
@@ -11210,6 +11478,31 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "c5d145d10ab76ead5fd85d7f7113d35e342217250c93cd89a7807845f917b61a": {
+            "body": {
+                "id": "ref-group-2",
+                "scheme": {
+                    "id": "ref-group-2",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-group-2",
+                        "roles": ["primary"],
+                        "selector": "ref-group-2",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "c6129e19143d6724209a5aeba81bf135a8ed4014cbcfe660bc238237f21c48fe": {
@@ -12622,6 +12915,13 @@
             "method": "POST",
             "statusCode": 200
         },
+        "de1bd4ffb0e1d88f89627a9a21b282215ae4887110b82138bd558544a96d8664": {
+            "body": {
+                "contextId": "sbx-3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36"
+            },
+            "method": "PUT",
+            "statusCode": 200
+        },
         "de5f445de53ab0758842f15f626e0879d01abf0fc38f6c125aeeac5c2e1b5bd7": {
             "body": {
                 "resolution": {
@@ -13366,6 +13666,26 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "ea774494ab454768bbe62c0916e2945414e8f1c5047ac8d22b7f262da1574b3b": {
+            "body": [
+                {
+                    "categoryOrder": ["level", "site"],
+                    "categorySeparators": { "site": ", " },
+                    "categoryViews": { "level": "default", "site": "default" },
+                    "id": "default",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": { "site": "//" },
+                    "surface": "banner"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "ea9f857021f1a338883db392d7717eb4c7d96f148f64530c48ea320c93d2c2f7": {
