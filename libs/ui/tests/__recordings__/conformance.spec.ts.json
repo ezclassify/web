@@ -656,6 +656,152 @@
             "method": "POST",
             "statusCode": 200
         },
+        "0ee36d52a9d5ecae79dec9168aa15a857c8a50b54ed780cd789481dd7fc08ea4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "CEDAR",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            { "categoryId": "owners", "conceptId": "CEDAR" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "CEDAR"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "CEDAR"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "CEDAR"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                }
+                            ],
+                            "message": "Add BIRCH and CEDAR to Shared With.",
+                            "removes": [],
+                            "rendered": "DRAFT//OWNERS ATLAS, BIRCH, CEDAR//SHARED WITH ATLAS, BIRCH, CEDAR",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS, BIRCH, CEDAR//SHARED WITH ATLAS",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "0ef06d8af2fc303e82f0ad8092f978db8bb40831114ff9aa43317495a55ec0de": {
             "body": {
                 "resolution": {
@@ -1172,6 +1318,199 @@
             "method": "GET",
             "statusCode": 200
         },
+        "13f7d07bcd53254d1fe98c6af521e479827d0f9665a2d5130e71106724cade70": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "LAB",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "LAB" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "LAB"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS LAB",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "158094a4a82f1b7223e9095520497745c667b04369bed848b4e3b488c23ecefa": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "FINAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "GUILD",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "FINAL" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "GUILD"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "FINAL" },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "GUILD"
+                                }
+                            ],
+                            "message": "Add BIRCH to Shared With.",
+                            "removes": [],
+                            "rendered": "FINAL//OWNERS BIRCH//SHARED WITH BIRCH, GUILD",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "FINAL//OWNERS BIRCH//SHARED WITH GUILD",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "15bd05c746f43d3d7db5d1618c6f006baa5eb18d77cea81004ee7543cd234ef4": {
             "body": {
                 "resolution": {
@@ -1331,11 +1670,184 @@
             "method": "POST",
             "statusCode": 200
         },
+        "18bbecd76b23cc6fc66bee2a6efe20eee362dcda3cf0648b95cf269bc9620864": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "CEDAR",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "CEDAR"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "recognition": {
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS, CEDAR",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "18c8b7cdbea6e2d0b85ebda90a090f130a00ee51e9d7242efe1927c88dd0410b": {
             "body": {
                 "contextId": "sbx-db1f050d07d2239b7e1acc097c41d1a4f46efc99fbb2472dcc38c7af7e877b6b"
             },
             "method": "PUT",
+            "statusCode": 200
+        },
+        "18d1f45df8dd69d2419415055e565cc3fdb321a1fbcf3e15eaf42cc340a3f747": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                { "categoryId": "owners", "conceptId": "ATLAS" }
+                            ],
+                            "id": "e1",
+                            "kind": "invalid-contributor",
+                            "message": "Contributor 2 did not produce a complete valid input outcome."
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Contributor 2: Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "shared_with",
+                            "concepts": ["ATLAS"],
+                            "reason": "This step applies unconditionally. The whole is shared with the teams every list names. A part with no list takes no part. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "stage",
+                            "concepts": ["DRAFT"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "owners",
+                            "concepts": ["ATLAS"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "19cd0f90d0a8e8891ac56de552eb6ac80f51c7cbddddb8af17b9b23823e349a8": {
@@ -1908,6 +2420,173 @@
             "method": "POST",
             "statusCode": 200
         },
+        "2175186b8998d2e2145c0561576369dbd79435d94f9162f45ffbe0d47bbb7eed": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-2",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-2",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "sharing",
+                            "conceptId": "SHARED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "PARTNERS",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            { "categoryId": "sharing", "conceptId": "SHARED" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "PARTNERS"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "sharing",
+                                    "conceptId": "SHARED"
+                                }
+                            ],
+                            "message": "Write out inherited ATLAS and PARTNERS; add BIRCH to Shared With.",
+                            "removes": [],
+                            "rendered": "DRAFT//OWNERS BIRCH//SHARED ATLAS, BIRCH, PARTNERS",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS BIRCH//SHARED",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2191420871f21459d01d9e32f413c81c6fc2634727bdb23eaaa2a5fe8c653ea3": {
+            "body": {
+                "id": "ref-values-of-1",
+                "scheme": {
+                    "id": "ref-values-of-1",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-values-of-1",
+                        "roles": ["primary"],
+                        "selector": "ref-values-of-1",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "2221429cc0bf8d157139c5be31320ecfdd3a7a36aa971588155c3c7c354899ee": {
             "body": {
                 "resolution": {
@@ -2144,6 +2823,111 @@
             "method": "POST",
             "statusCode": 200
         },
+        "2873b58beb254610e20a7c4b3d311091392d5a503ae7e97d02917a70ae8d4851": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "FINAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "PARTNERS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "BIRCH",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "partners-stand-for-their-members-when-final"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "CEDAR",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "partners-stand-for-their-members-when-final"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [
+                            [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ],
+                            [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "CEDAR"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ]
+                        ],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "FINAL" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "PARTNERS"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "recognition": {
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "FINAL//OWNERS BIRCH//SHARED WITH PARTNERS",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "28cee511632a9b29cd0478eb6badb73ccbeba47205e366baf9e2fb8e21ac04fd": {
             "body": {
                 "resolution": {
@@ -2196,6 +2980,122 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "db1f050d07d2239b7e1acc097c41d1a4f46efc99fbb2472dcc38c7af7e877b6b",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "2922d15865d33e4b0f53ca67eb4586c87e74df887b6139c65aa6263c09936e1f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "ATLAS"
+                                },
+                                { "categoryId": "owners", "conceptId": "BIRCH" }
+                            ],
+                            "message": "Add ATLAS and BIRCH to Shared With.",
+                            "removes": [],
+                            "rendered": "DRAFT//OWNERS ATLAS, BIRCH//SHARED WITH ATLAS, BIRCH",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS, BIRCH",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -2601,6 +3501,31 @@
             "method": "GET",
             "statusCode": 200
         },
+        "2d9a7ba2f1f666751cf694954c53e6686d8536546a1afb903a2cd373c4743ad7": {
+            "body": {
+                "id": "ref-values-of-2",
+                "scheme": {
+                    "id": "ref-values-of-2",
+                    "resolvedVersion": "1.0.0",
+                    "version": "1.0.0"
+                },
+                "schemes": [
+                    {
+                        "id": "ref-values-of-2",
+                        "roles": ["primary"],
+                        "selector": "ref-values-of-2",
+                        "version": "1.0.0"
+                    }
+                ],
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "2dbe7efa5a169a3a1a79ceabc75a69439e69a61c023fd3327f0c4c3b3bf52b8c": {
             "body": {
                 "resolution": {
@@ -2695,6 +3620,32 @@
             "body": [],
             "headers": {
                 "x-ezclassify-resolved-composition": "89fbd2296f43bb060728e95b457718f4fc7c8b17c524c1977face0deec99e4cf",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "2f064504d9bde80749252254f2b40d81c0e8677cbd54c82d74b1382e64d7c5a8": {
+            "body": {
+                "defaultOutputFormat": "line",
+                "defaultPartOutputFormat": "part",
+                "defaultScope": "line",
+                "defaultWholeOutputFormat": "line",
+                "description": "Conformance scheme for a rule that requires the values of one category in another. Every team that owns a project must also be on its sharing list, except while it is only an idea. The rule checks and never adds a team. Partners is a group that the sharing list expands once the project is final, and Guild is a group that is never expanded. Lab can own a project and cannot be on a sharing list, and a rule keeps Delta off every list. Another rule adds Echo to the list of the work it owns. A part writes Shared in place of the sharing list of its whole.",
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "ref-values-of-1",
+                "name": "Reference Values Of 1",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": true,
+                "roleFormats": { "part": ["part"], "whole": ["line"] },
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -2915,6 +3866,182 @@
                 "contextId": "sbx-0b3452a4c6f4bae7b85195ade44d98fd3becfc4ee8258ba8ccecfd25c672778f"
             },
             "method": "PUT",
+            "statusCode": 200
+        },
+        "316f386a8c7b4f4f7110a510ea7bd91cbf3cfb0c12e4ad631f58b95d1b6d29ae": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "CEDAR",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "CEDAR"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS, CEDAR",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "3223e2428ac12ce3dfebb2a62885b5fed9696f6713ec975a8937a3bc2dd6c603": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "sharing",
+                            "conceptId": "AS_WHOLE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "sharing", "conceptId": "AS_WHOLE" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "sharing",
+                                    "conceptId": "AS_WHOLE"
+                                }
+                            ],
+                            "categoryId": "sharing",
+                            "id": "e1",
+                            "kind": "stand-in-requires-whole",
+                            "message": "SHARED stands for the whole's Shared With, so this part needs a valid whole to take them from."
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "part",
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS//SHARED",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": [
+                        {
+                            "code": "whole-unverified",
+                            "kind": "notice",
+                            "message": "Unable to compare with invalid whole."
+                        }
+                    ]
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "343f0ad335022e43848e543606547672c290c972e41fe503d10dd5ff8400303f": {
@@ -3981,6 +5108,92 @@
             "method": "GET",
             "statusCode": 200
         },
+        "4161c941f0a7778fe3f2082b5bbfea6ddfc99110e6e24ee2d08c052256d30310": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["stage"],
+                    "id": "DRAFT",
+                    "name": "Draft",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "DRAFT" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["stage"],
+                    "id": "TEAMED",
+                    "name": "Teamed",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "TEAMED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["stage"],
+                    "id": "FINAL",
+                    "name": "Final",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "FINAL" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "ATLAS",
+                    "name": "Atlas",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "ATLAS" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "BIRCH",
+                    "name": "Birch",
+                    "parents": [],
+                    "position": 1,
+                    "views": { "default": "BIRCH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "CEDAR",
+                    "name": "Cedar",
+                    "parents": [],
+                    "position": 2,
+                    "views": { "default": "CEDAR" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "PARTNERS",
+                    "members": ["BIRCH", "CEDAR"],
+                    "name": "Partners",
+                    "parents": [],
+                    "position": 3,
+                    "views": { "default": "PARTNERS" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["sharing"],
+                    "id": "SHARED",
+                    "name": "Shared",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "SHARED" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "419a2b6f369aff683474ccc93c9fc4425611252dd51971bc23e6a0f3fd26ab93": {
             "body": [
                 {
@@ -4081,6 +5294,94 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "4373e70dc3ff858963054876565f89c85a88efc9a33b294ea10ed819fafb751f": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "explanations": [
+                        {
+                            "categoryId": "shared_with",
+                            "leftOut": ["ATLAS", "BIRCH"],
+                            "reason": "This step applies unconditionally. The whole is shared with the teams every list names. A part with no list takes no part. Left out of the result: ATLAS and BIRCH. No concept was shared across the participating lists."
+                        },
+                        {
+                            "categoryId": "stage",
+                            "concepts": ["DRAFT"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "owners",
+                            "concepts": ["ATLAS", "BIRCH"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "DRAFT//OWNERS ATLAS, BIRCH",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "441f3cc995d227907ebbe53d63b7559b3b6aad7c3a02d523c4ea93eda7e73864": {
@@ -4599,6 +5900,166 @@
             "method": "PUT",
             "statusCode": 200
         },
+        "4b6aad9e0e9a1e92982596f048ef521468cb0ac69557f1d63a0591b49c85ab73": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "handling",
+                            "conceptId": "SEALED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "handling", "conceptId": "SEALED" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SEALED"
+                                }
+                            ],
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Owned work is not sealed.",
+                            "ruleId": "owned-work-is-not-sealed"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                { "categoryId": "owners", "conceptId": "ATLAS" }
+                            ],
+                            "message": "Remove SEALED; add ATLAS to Shared With.",
+                            "removes": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SEALED"
+                                }
+                            ],
+                            "rendered": "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS",
+                            "resolves": ["e1", "e2"]
+                        },
+                        {
+                            "adds": [],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                { "categoryId": "owners", "conceptId": "ATLAS" }
+                            ],
+                            "message": "Remove SEALED.",
+                            "removes": [
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SEALED"
+                                }
+                            ],
+                            "rendered": "DRAFT//OWNERS ATLAS",
+                            "resolves": ["e2"]
+                        },
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "handling",
+                                    "conceptId": "SEALED"
+                                }
+                            ],
+                            "message": "Add ATLAS to Shared With.",
+                            "removes": [],
+                            "rendered": "DRAFT//OWNERS ATLAS//SHARED WITH ATLAS//SEALED",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS//SEALED",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "4ba4d676ca84864ae0f992e55454150ab770e939153ce741f16edc72fae375b6": {
             "body": [
                 {
@@ -5073,6 +6534,105 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "541371f27281f2a8653f40954cdea0cff5297ecc5a704e0275b7c62883fd965e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "FINAL",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "PARTNERS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "FINAL" },
+                            { "categoryId": "owners", "conceptId": "PARTNERS" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "FINAL" },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ],
+                            "message": "Add PARTNERS to Shared With.",
+                            "removes": [],
+                            "rendered": "FINAL//OWNERS PARTNERS//SHARED WITH PARTNERS",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "FINAL//OWNERS PARTNERS",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "5459224faf50ae09f022f69e973b1ba36e30e11ff768e8040b01b55c3bfb164e": {
@@ -5922,6 +7482,69 @@
             "method": "PUT",
             "statusCode": 200
         },
+        "5f0a9f0c6f634f09a39a16b3d7209768c42834397dec17c96b4c1d980f32d4f2": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "IDEA",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "IDEA" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "IDEA//OWNERS ATLAS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "5f1755e2258a06a159f5a261b704554d6b7be1dc64d459103704a617c75837fb": {
             "body": {
                 "resolution": {
@@ -5967,6 +7590,46 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "6128ddf4e79b8167a4dcf3d47fd3491ec147ba1a1ac19d1314e8eae9ebbd1a63": {
+            "body": [
+                {
+                    "id": "stage",
+                    "label": "Stage",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "owners",
+                    "label": "Owners",
+                    "position": 1,
+                    "required": false,
+                    "single": false,
+                    "sort": ["position"]
+                },
+                {
+                    "id": "sharing",
+                    "label": "Sharing",
+                    "position": 2,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "shared_with",
+                    "label": "Shared With",
+                    "position": 3,
+                    "required": false,
+                    "single": false,
+                    "sort": ["position"]
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "61c11048ac2d6d3b5078de9ff428985c70a1e246236a8dd5326eaf679ce1f86c": {
@@ -6620,6 +8283,122 @@
             "method": "POST",
             "statusCode": 200
         },
+        "6d5b83de0e2e4e624eabc2327e9e194a3a32ce37f7e047f3ffbbf6e9ca4481cb": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "RELEASED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "RELEASED" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        },
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ARCHIVE"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Released work is shared with the archive.",
+                            "ruleId": "released-work-is-archived"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ARCHIVE"
+                                }
+                            ],
+                            "keeps": [
+                                {
+                                    "categoryId": "stage",
+                                    "conceptId": "RELEASED"
+                                },
+                                { "categoryId": "owners", "conceptId": "ATLAS" }
+                            ],
+                            "message": "Add ATLAS and ARCHIVE to Shared With.",
+                            "removes": [],
+                            "rendered": "RELEASED//OWNERS ATLAS//SHARED WITH ATLAS, ARCHIVE",
+                            "resolves": ["e1", "e2"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "RELEASED//OWNERS ATLAS",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "6dece52c8138132115175bfac50767a5ea28d946cbc7b7f3a907b34a058c2a7d": {
             "body": {
                 "resolution": {
@@ -6696,6 +8475,32 @@
                 "contextId": "sbx-24dbfb03442761727ccd7f822af9e65b554acf8441eeb40b12ab5e800e077331"
             },
             "method": "PUT",
+            "statusCode": 200
+        },
+        "6e3d0401a27cb1803bbb48e67bdeacd24292ad2df6bdab4df64c7237bb5c1049": {
+            "body": {
+                "defaultOutputFormat": "line",
+                "defaultPartOutputFormat": "part",
+                "defaultScope": "line",
+                "defaultWholeOutputFormat": "line",
+                "description": "Conformance scheme for a rule that requires the values of one category in another, where Shared heads every sharing list. A part may write Shared alone to take the list of its whole, so the word stays when the list is written out. While work is teamed, everyone on the list must also own it, so one marking can lack values in both categories. Partners is a group that the sharing list expands once the project is final.",
+                "hasParts": true,
+                "hasWholeCategoryRequirements": false,
+                "id": "ref-values-of-2",
+                "name": "Reference Values Of 2",
+                "referenceSurfaceLabel": {
+                    "plural": "Handbooks",
+                    "singular": "Handbook"
+                },
+                "roleAware": true,
+                "roleFormats": { "part": ["part"], "whole": ["line"] },
+                "version": "1.0.0"
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "6e4098d2a4e1f2745aa4489184f4e1bfb17920f1aee9cd81297a008ff3d277b7": {
@@ -6877,6 +8682,89 @@
                 "contextId": "sbx-a360eb4d9d4b18adbc9a67a20cd20abbaae6aa3f7672ace29de11cb590a2c319"
             },
             "method": "PUT",
+            "statusCode": 200
+        },
+        "70a0b5bd0d3de495172ebe9a935f3e8b00ff46f95a488dce2ed587efc0e63ee8": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "FINAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "PARTNERS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "CEDAR",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "FINAL" },
+                            { "categoryId": "owners", "conceptId": "PARTNERS" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "BIRCH"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "CEDAR"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "FINAL//OWNERS PARTNERS//SHARED WITH BIRCH, CEDAR",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "72044c826c1f9448538a0c2d0a52214aaa5cfc7d7ebcd86212c768f29da7afc4": {
@@ -7110,10 +8998,187 @@
             "method": "POST",
             "statusCode": 200
         },
+        "7b39468054529a00c4bb9dd73e4e29483de5ecc64c94934a08403e697c253248": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "FINAL",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "PARTNERS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "BIRCH",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "partners-stand-for-their-members-when-final"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "CEDAR",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "partners-stand-for-their-members-when-final"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [
+                            [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ],
+                            [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "CEDAR"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ]
+                        ],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "FINAL" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "PARTNERS"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "FINAL//OWNERS BIRCH//SHARED WITH PARTNERS",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "7bf3b241491d045b394c185a14be31a594cca6f3a9b0d60b6568aa6b77fde6f0": {
             "body": [],
             "headers": {
                 "x-ezclassify-resolved-composition": "3f73652c2ae3fa4e1f89bfcc5abc3e97efed0c84332f0c3b01071745ff6f7b36",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "7c3d1db68dc90fc361c60eaf2df13a55a3eddb5fecc5e60b07165602e7fb2bad": {
+            "body": [
+                {
+                    "categoryOrder": [
+                        "stage",
+                        "owners",
+                        "shared_with",
+                        "handling"
+                    ],
+                    "categorySeparators": {
+                        "handling": ", ",
+                        "owners": ", ",
+                        "shared_with": ", "
+                    },
+                    "categoryViews": {
+                        "handling": "default",
+                        "owners": "default",
+                        "shared_with": "default",
+                        "stage": "default"
+                    },
+                    "id": "line",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "handling": "//",
+                        "owners": "//",
+                        "shared_with": "//"
+                    },
+                    "surface": "line"
+                },
+                {
+                    "categoryOrder": [
+                        "stage",
+                        "owners",
+                        "sharing",
+                        "shared_with",
+                        "handling"
+                    ],
+                    "categorySeparators": {
+                        "handling": ", ",
+                        "owners": ", ",
+                        "shared_with": ", "
+                    },
+                    "categoryViews": {
+                        "handling": "default",
+                        "owners": "default",
+                        "shared_with": "default",
+                        "sharing": "default",
+                        "stage": "default"
+                    },
+                    "id": "part",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "handling": "//",
+                        "owners": "//",
+                        "shared_with": "//",
+                        "sharing": "//"
+                    },
+                    "surface": "line"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -7428,6 +9493,13 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "7edf08e12f49ff7c7f9239c85a7d09eea7446f24a1716031a90e653666110962": {
+            "body": {
+                "contextId": "sbx-d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55"
+            },
+            "method": "PUT",
             "statusCode": 200
         },
         "7f1b3b7b98240b32f370c96c0e284cd0e67feb1c32e0f21daf4a4fc36480b9c9": {
@@ -7860,6 +9932,15 @@
             "method": "POST",
             "statusCode": 200
         },
+        "84f5c3f990181c8e12d1325d5c303e792d63f0d6eb9c9ec84404af7d718c7257": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "853e59e0d5abf4d2a21a6f963d57a82f11a171f12ba00eb588b28ff7333af3a1": {
             "body": {
                 "id": "ref-latest-1",
@@ -7883,6 +9964,98 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "85b7623eeb59bee937239e1cc82141107e40a2f6dc24d99a274540e1588aaf9e": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "sharing",
+                            "conceptId": "AS_WHOLE",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "inferred",
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "CEDAR",
+                            "confidence": "inferred",
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "sharing", "conceptId": "AS_WHOLE" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "CEDAR"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "part",
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS//SHARED",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "863321b800007edd4be6b44c085e5d633e8c3bc5b619b30f9cc79354a4cc3477": {
@@ -8035,6 +10208,85 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "87cf6e9867632d007a69da98f1b15c9a474e077bda0db77b2d56051f95b15209": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "source": "aggregate"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "errors": [],
+                    "explanations": [
+                        {
+                            "categoryId": "shared_with",
+                            "concepts": ["ATLAS", "BIRCH"],
+                            "reason": "This step applies unconditionally. The whole is shared with the teams every list names. A part with no list takes no part. Found the concepts shared by every contributor with a participating list."
+                        },
+                        {
+                            "categoryId": "stage",
+                            "concepts": ["DRAFT"],
+                            "reason": "Selected the highest severity."
+                        },
+                        {
+                            "categoryId": "owners",
+                            "concepts": ["ATLAS", "BIRCH"],
+                            "reason": "Kept every distinct value from the participating inputs."
+                        }
+                    ],
+                    "notices": [],
+                    "rendered": "DRAFT//OWNERS ATLAS, BIRCH//SHARED WITH ATLAS, BIRCH",
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "87dcdbe5b07aa800173ac52a8e8264d99b8cb260d3b3cf2c5f190abc71ccf7fe": {
@@ -8491,6 +10743,15 @@
             "method": "GET",
             "statusCode": 200
         },
+        "8da35cfd0f4229249ff7d4dd20d887b282642f83a8468a41d1782c50af7d8643": {
+            "body": [],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "8e9272a8c92742919f4c0f885d28b61b6c93c834647c6b8e7c302fc7f9d78c16": {
             "body": {
                 "resolution": {
@@ -8541,6 +10802,125 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "0b3452a4c6f4bae7b85195ade44d98fd3becfc4ee8258ba8ccecfd25c672778f",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "8eeb1224237597420877f4e4d5c505e4860a0f79d5a9071e4dd96c9c023bc1e4": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "sharing",
+                            "conceptId": "AS_WHOLE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "CEDAR",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            { "categoryId": "sharing", "conceptId": "AS_WHOLE" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "CEDAR"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "part",
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS, BIRCH//SHARED",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -9137,6 +11517,122 @@
             "method": "GET",
             "statusCode": 200
         },
+        "9a3ef9158260db20fb239e7b0ae2fc4deb9a62c03c57e080930f0e49603a36a9": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "CEDAR",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            { "categoryId": "owners", "conceptId": "CEDAR" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "CEDAR"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "recognition": {
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS, BIRCH, CEDAR//SHARED WITH ATLAS",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "9a496b7698c60bdecf9f49ff023e4f24313f9831be1975fbc838c41d9d54f8a7": {
+            "body": [{ "id": "line", "label": "Line" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "9ab255e381c37f6298b86c36706dfdde76273d0eda3676e4e252487e63902fc2": {
             "body": {
                 "id": "ref-scope-2",
@@ -9410,6 +11906,15 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
+            "statusCode": 200
+        },
+        "9d6dd14e16688dfc5f8dffd27ab9d515b0ba1cb9d3faecc56ca682c8fc755cd5": {
+            "body": [{ "id": "line", "label": "Line" }],
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
             "statusCode": 200
         },
         "9dae6505f53833bcb1fcd5ed07e431ae70e44d3f20d47995da9675c82d090425": {
@@ -10006,6 +12511,97 @@
             "method": "GET",
             "statusCode": 200
         },
+        "ab6ea56c9c872ef29a44f12c66da4d83f83a3241faef6e0c23a1bf0d09bf53d9": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "LAB",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "owners", "conceptId": "LAB" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "LAB"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS, LAB",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "aba7a630c2e134d4b0075402c9f4f7410c1c58a5d9ae2c3756720314629c4a09": {
             "body": [
                 {
@@ -10301,6 +12897,72 @@
             "method": "POST",
             "statusCode": 200
         },
+        "acc535e5966695062caddd06de8dc8eb26341076c00af1763afc7cd2b9e41628": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "CEDAR",
+                            "confidence": "certain",
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "CEDAR"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": true,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//SHARED WITH CEDAR",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "ae0dc06fa07bf325fb196b86e9faf39c653f6e565aa427e89d49c289aebc5383": {
             "body": {
                 "defaultOutputFormat": "default",
@@ -10324,6 +12986,236 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "ae1933451e91613e01a71758e92e4e32ccf27f4a001147902ab8ca5a560453aa": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "PARTNERS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "PARTNERS"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "recognition": {
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS BIRCH//SHARED WITH PARTNERS",
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "ae316af9872943d6839543196421705f318f53b86112d13f06c92941274ac939": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-2",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-2",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "TEAMED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "sharing",
+                            "conceptId": "SHARED",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "TEAMED" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "sharing", "conceptId": "SHARED" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "BIRCH"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        },
+                        {
+                            "affectedConcepts": [
+                                { "categoryId": "owners", "conceptId": "BIRCH" }
+                            ],
+                            "categoryId": "owners",
+                            "id": "e2",
+                            "kind": "rule",
+                            "message": "Everyone on the list of teamed work also owns it.",
+                            "ruleId": "the-list-owns-teamed-work"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                }
+                            ],
+                            "keeps": [
+                                {
+                                    "categoryId": "stage",
+                                    "conceptId": "TEAMED"
+                                },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "sharing",
+                                    "conceptId": "SHARED"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "message": "Add BIRCH to Owners; add ATLAS to Shared With.",
+                            "removes": [],
+                            "rendered": "TEAMED//OWNERS ATLAS, BIRCH//SHARED ATLAS, BIRCH",
+                            "resolves": ["e1", "e2"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "TEAMED//OWNERS ATLAS//SHARED BIRCH",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "aeb80a40eba5e9c4d2f4aac939d912e56cf1612556f3ad5473eed7e7d4d97e48": {
@@ -11411,6 +14303,147 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "c533d1d6513022138412cc38824d3b538435f540a72e4699421ae29d9f5e1687": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "sharing",
+                            "conceptId": "AS_WHOLE",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "PARTNERS",
+                            "confidence": "inferred",
+                            "refused": true,
+                            "source": "whole"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            { "categoryId": "sharing", "conceptId": "AS_WHOLE" }
+                        ],
+                        "omitted": [
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "PARTNERS"
+                            }
+                        ],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                { "categoryId": "owners", "conceptId": "BIRCH" }
+                            ],
+                            "message": "Write out inherited ATLAS and PARTNERS in place of SHARED; add BIRCH to Shared With.",
+                            "removes": [
+                                {
+                                    "categoryId": "sharing",
+                                    "conceptId": "AS_WHOLE"
+                                }
+                            ],
+                            "rendered": "DRAFT//OWNERS BIRCH//SHARED WITH ATLAS, BIRCH, PARTNERS",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "inputFormat": "part",
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS BIRCH//SHARED",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "c57abe7d74de088c88c7970c9ad0d75d18ac4d683907f2d5baf6186abf4d92cc": {
@@ -12770,6 +15803,86 @@
             "method": "POST",
             "statusCode": 200
         },
+        "d823c03303bca85d772452434c71670c3de30a6954827005be208581e31b2594": {
+            "body": [
+                {
+                    "categoryOrder": [
+                        "stage",
+                        "owners",
+                        "sharing",
+                        "shared_with"
+                    ],
+                    "categorySeparators": {
+                        "owners": ", ",
+                        "shared_with": ", "
+                    },
+                    "categoryViews": {
+                        "owners": "default",
+                        "shared_with": "default",
+                        "sharing": "default",
+                        "stage": "default"
+                    },
+                    "headers": [
+                        {
+                            "category": "shared_with",
+                            "concept": "SHARED",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "line",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "owners": "//",
+                        "shared_with": " ",
+                        "sharing": "//"
+                    },
+                    "surface": "line"
+                },
+                {
+                    "categoryOrder": [
+                        "stage",
+                        "owners",
+                        "sharing",
+                        "shared_with"
+                    ],
+                    "categorySeparators": {
+                        "owners": ", ",
+                        "shared_with": ", "
+                    },
+                    "categoryViews": {
+                        "owners": "default",
+                        "shared_with": "default",
+                        "sharing": "default",
+                        "stage": "default"
+                    },
+                    "headers": [
+                        {
+                            "category": "shared_with",
+                            "concept": "SHARED",
+                            "headerCategory": "sharing",
+                            "position": "prefix"
+                        }
+                    ],
+                    "id": "part",
+                    "mode": "inline",
+                    "separator": "//",
+                    "separatorBefore": {
+                        "owners": "//",
+                        "shared_with": " ",
+                        "sharing": "//"
+                    },
+                    "surface": "line"
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "d88fae675d9f42296469059f624a63ea08493efa60816f7094338f3d5631bd55",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "db8a59ba1a3a74c316bb4f04a943b44ccdf183b3b2b9e921b2906da7804e46a9": {
             "body": {
                 "resolution": {
@@ -12853,6 +15966,13 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "dd397da56f298f10d44b78cf5d5aab5ea070783af8a2d4171bba7ee31a644062": {
+            "body": {
+                "contextId": "sbx-ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641"
+            },
+            "method": "PUT",
             "statusCode": 200
         },
         "dda21d041fa3af8f7dd8e1bda6ee3cd6c25fed2803288bf924c4c3709d512033": {
@@ -13018,6 +16138,157 @@
             ],
             "headers": {
                 "x-ezclassify-resolved-composition": "6e97100a6a24148efccd54eb8d3df5c7f0af4a3fa5ce70c7504e9363a67becd4",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
+        "df4d3a39615a4333248dff4710b969d4b616d7ae192c3e0e6b14bdf69bd7cdde": {
+            "body": [
+                {
+                    "aliases": [],
+                    "categories": ["stage"],
+                    "id": "IDEA",
+                    "name": "Idea",
+                    "parents": [],
+                    "position": 0,
+                    "rank": 0,
+                    "views": { "default": "IDEA" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["stage"],
+                    "id": "DRAFT",
+                    "name": "Draft",
+                    "parents": [],
+                    "position": 1,
+                    "rank": 1,
+                    "views": { "default": "DRAFT" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["stage"],
+                    "id": "FINAL",
+                    "name": "Final",
+                    "parents": [],
+                    "position": 2,
+                    "rank": 2,
+                    "views": { "default": "FINAL" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["stage"],
+                    "id": "RELEASED",
+                    "name": "Released",
+                    "parents": [],
+                    "position": 3,
+                    "rank": 3,
+                    "views": { "default": "RELEASED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "ATLAS",
+                    "name": "Atlas",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "ATLAS" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "BIRCH",
+                    "name": "Birch",
+                    "parents": [],
+                    "position": 1,
+                    "views": { "default": "BIRCH" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "CEDAR",
+                    "name": "Cedar",
+                    "parents": [],
+                    "position": 2,
+                    "views": { "default": "CEDAR" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "DELTA",
+                    "name": "Delta",
+                    "parents": [],
+                    "position": 3,
+                    "views": { "default": "DELTA" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "ECHO",
+                    "name": "Echo",
+                    "parents": [],
+                    "position": 4,
+                    "views": { "default": "ECHO" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners"],
+                    "id": "LAB",
+                    "name": "Lab",
+                    "parents": [],
+                    "position": 5,
+                    "views": { "default": "LAB" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "PARTNERS",
+                    "members": ["BIRCH", "CEDAR"],
+                    "name": "Partners",
+                    "parents": [],
+                    "position": 6,
+                    "views": { "default": "PARTNERS" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["owners", "shared_with"],
+                    "id": "GUILD",
+                    "members": ["BIRCH", "CEDAR"],
+                    "name": "Guild",
+                    "parents": [],
+                    "position": 7,
+                    "views": { "default": "GUILD" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["shared_with"],
+                    "id": "ARCHIVE",
+                    "name": "Archive",
+                    "parents": [],
+                    "position": 8,
+                    "views": { "default": "ARCHIVE" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["sharing"],
+                    "id": "AS_WHOLE",
+                    "name": "Shared as the whole is",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "SHARED" }
+                },
+                {
+                    "aliases": [],
+                    "categories": ["handling"],
+                    "id": "SEALED",
+                    "name": "Sealed",
+                    "parents": [],
+                    "position": 0,
+                    "views": { "default": "SEALED" }
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
@@ -13531,6 +16802,53 @@
             "method": "POST",
             "statusCode": 200
         },
+        "e859b54672d55e6f87f0f0414ba17585eb55098b95caf82945d112c2c961659a": {
+            "body": [
+                {
+                    "id": "stage",
+                    "label": "Stage",
+                    "position": 0,
+                    "required": true,
+                    "single": true
+                },
+                {
+                    "id": "owners",
+                    "label": "Owners",
+                    "position": 1,
+                    "required": false,
+                    "single": false,
+                    "sort": ["position"]
+                },
+                {
+                    "id": "sharing",
+                    "label": "Sharing",
+                    "position": 2,
+                    "required": false,
+                    "single": true
+                },
+                {
+                    "id": "shared_with",
+                    "label": "Shared With",
+                    "position": 3,
+                    "required": false,
+                    "single": false,
+                    "sort": ["position"]
+                },
+                {
+                    "id": "handling",
+                    "label": "Handling",
+                    "position": 4,
+                    "required": false,
+                    "single": false
+                }
+            ],
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "GET",
+            "statusCode": 200
+        },
         "e893dcc2e41d521db25afbfcde2202cab4d9fb1e183ef92b9c55fa393d129b7b": {
             "body": {
                 "resolution": {
@@ -13668,6 +16986,85 @@
             "method": "POST",
             "statusCode": 200
         },
+        "e943145793031abe37d1d86ef8a5a3ef51c100ed53b72ae7c130bce029372e76": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "DELTA",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "DELTA" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "DELTA"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS DELTA",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
         "ea774494ab454768bbe62c0916e2945414e8f1c5047ac8d22b7f262da1574b3b": {
             "body": [
                 {
@@ -13757,6 +17154,91 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "eaec2cd56812d834d032e34b48fdb64c51d2250df3af80f2a6774f1381259463": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [
+                        {
+                            "action": "add",
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ECHO"
+                                }
+                            ],
+                            "kind": "rule",
+                            "message": "Rule \"echo-sees-its-own-work\": added \"ECHO\" to category \"Shared With\"",
+                            "ruleId": "echo-sees-its-own-work",
+                            "triggerConceptIds": ["ECHO"]
+                        }
+                    ],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ECHO",
+                            "confidence": "certain",
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ECHO",
+                            "confidence": "inferred",
+                            "source": "infer",
+                            "sourceRule": "echo-sees-its-own-work"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ECHO" },
+                            { "categoryId": "shared_with", "conceptId": "ECHO" }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ECHO//SHARED WITH ECHO",
+                    "renders": {},
+                    "valid": true,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "ec3048cb8ae4eb5dbb2ef708f51baceef290cf21bc9645e4b4bb202c9d5620ed": {
@@ -13969,6 +17451,120 @@
             },
             "headers": {
                 "x-ezclassify-resolved-composition": "5818e2c3660c528e4da2840eea9d862ea72cef7285186b50ffa1ac2490db75d2",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
+            "statusCode": 200
+        },
+        "f0c4071405c4e4bfcd37b5a8d48e161da44ab3160b81b91f59ab44cfe947c791": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "PARTNERS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "PARTNERS"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "PARTNERS"
+                                }
+                            ],
+                            "message": "Add BIRCH to Shared With.",
+                            "removes": [],
+                            "rendered": "DRAFT//OWNERS BIRCH//SHARED WITH BIRCH, PARTNERS",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS BIRCH//SHARED WITH PARTNERS",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "POST",
@@ -14286,6 +17882,147 @@
                 "x-ezclassify-resolved-version": "1.0.0"
             },
             "method": "GET",
+            "statusCode": 200
+        },
+        "fa85e020977c368063ee5ac8b22d59d7dbcda0cd8127340bcbfacf7f7911f823": {
+            "body": {
+                "resolution": {
+                    "artifacts": [
+                        {
+                            "id": "ref-values-of-1",
+                            "kind": "scheme",
+                            "version": "1.0.0"
+                        }
+                    ],
+                    "contextId": "ref-values-of-1",
+                    "requestedVersion": "0.0.0",
+                    "resolvedVersion": "1.0.0"
+                },
+                "result": {
+                    "appliedFixes": [],
+                    "assertions": [
+                        {
+                            "categoryId": "stage",
+                            "conceptId": "DRAFT",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "owners",
+                            "conceptId": "BIRCH",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "ATLAS",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        },
+                        {
+                            "categoryId": "shared_with",
+                            "conceptId": "CEDAR",
+                            "confidence": "certain",
+                            "refused": true,
+                            "source": "parse"
+                        }
+                    ],
+                    "assessment": {
+                        "collapsed": [],
+                        "conflicts": [],
+                        "emitted": [
+                            { "categoryId": "stage", "conceptId": "DRAFT" },
+                            { "categoryId": "owners", "conceptId": "ATLAS" },
+                            { "categoryId": "owners", "conceptId": "BIRCH" },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "ATLAS"
+                            },
+                            {
+                                "categoryId": "shared_with",
+                                "conceptId": "CEDAR"
+                            }
+                        ],
+                        "omitted": [],
+                        "unrepresentable": []
+                    },
+                    "errors": [
+                        {
+                            "affectedConcepts": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "categoryId": "shared_with",
+                            "id": "e1",
+                            "kind": "rule",
+                            "message": "Every owner must be able to see the project. Share it with each of them.",
+                            "ruleId": "owners-can-see-it"
+                        }
+                    ],
+                    "inputWasValid": false,
+                    "notices": [],
+                    "proposedFixes": [
+                        {
+                            "adds": [
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "BIRCH"
+                                }
+                            ],
+                            "keeps": [
+                                { "categoryId": "stage", "conceptId": "DRAFT" },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "owners",
+                                    "conceptId": "BIRCH"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "ATLAS"
+                                },
+                                {
+                                    "categoryId": "shared_with",
+                                    "conceptId": "CEDAR"
+                                }
+                            ],
+                            "message": "Add BIRCH to Shared With.",
+                            "removes": [],
+                            "rendered": "DRAFT//OWNERS ATLAS, BIRCH//SHARED WITH ATLAS, BIRCH, CEDAR",
+                            "resolves": ["e1"]
+                        }
+                    ],
+                    "recognition": {
+                        "corrections": [],
+                        "scope": "line",
+                        "status": "complete",
+                        "unmatched": []
+                    },
+                    "rendered": "DRAFT//OWNERS ATLAS, BIRCH//SHARED WITH ATLAS, CEDAR",
+                    "renders": {},
+                    "valid": false,
+                    "warnings": []
+                }
+            },
+            "headers": {
+                "x-ezclassify-resolved-composition": "ad5e0519bcfbad93c4c3b0a62749e4a4e0b37c3351938254c4a75cbaa1d3e641",
+                "x-ezclassify-resolved-version": "1.0.0"
+            },
+            "method": "POST",
             "statusCode": 200
         },
         "fab25aef170c2f9a8bfa5b9a5cf4f36e04bfd0c1b813403b74a9dc1584191fdd": {
