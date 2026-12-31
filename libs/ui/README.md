@@ -75,9 +75,9 @@ Start the runtime. A browser app on a different origin from the runtime needs
 default, so use your dev server's own origin if it differs.
 
 ```bash
-docker run --rm -p 3000:8080 \
+docker run --rm -p 127.0.0.1:3000:8080 \
   -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:5173 \
-  ghcr.io/ezclassify/dev
+  ghcr.io/ezclassify/dev:1.0.0-rc.0
 ```
 
 `data-ezclassify-whole="document"` on the form says the form holds the

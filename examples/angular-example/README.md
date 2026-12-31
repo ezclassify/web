@@ -13,9 +13,9 @@ them, so you can see the form working before you have a runtime of your own.
 `EZCLASSIFY_ALLOWED_ORIGINS` is the app's exact origin. In one terminal:
 
 ```bash
-docker run --rm -p 3000:8080 \
+docker run --rm -p 127.0.0.1:3000:8080 \
   -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:4200 \
-  ghcr.io/ezclassify/dev
+  ghcr.io/ezclassify/dev:1.0.0-rc.0
 ```
 
 In another, from this directory:
