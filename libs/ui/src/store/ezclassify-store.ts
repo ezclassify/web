@@ -102,8 +102,8 @@ export interface EzClassifyStoreEngine {
             assertions?: Assertion[];
             outputFormat?: string;
             /**
-             * The outputs to write into `renders`. The store names only the
-             * ones its views hold (see {@link EzClassifyStore.requestOutput}).
+             * The outputs to write into `renders`. The store names only the ones
+             * its views hold (see {@link EzClassifyStore.requestOutput}).
              */
             outputs?: string[];
             /** Document pickers ask for options in the same read as their parts. */

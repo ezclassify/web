@@ -813,10 +813,10 @@ export class EzClassifyUI {
             root?: HTMLElement;
             store?: EzClassifyStore;
             /**
-             * Host-fed favorites surface applied to every scanner-mounted
-             * field. See the `favorites` field doc comment above; this is the
-             * only way a declarative host reaches it, there is no
-             * `data-ezclassify-*` equivalent.
+             * Host-fed favorites surface applied to every scanner-mounted field.
+             * See the `favorites` field doc comment above; this is the only way a
+             * declarative host reaches it, there is no `data-ezclassify-*`
+             * equivalent.
              */
             favorites?: FavoritesConfig;
         },

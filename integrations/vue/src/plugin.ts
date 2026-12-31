@@ -41,10 +41,9 @@ export type EzClassifyContexts =
       }
     | {
           /**
-           * Several Contexts, each under the key `data-ezclassify-context`
-           * names. Markup outside any `data-ezclassify-context` ancestor has no
-           * Context and is reported as a host error; there is no implicit first
-           * key.
+           * Several Contexts, each under the key `data-ezclassify-context` names.
+           * Markup outside any `data-ezclassify-context` ancestor has no Context and
+           * is reported as a host error; there is no implicit first key.
            */
           contexts: Readonly<Record<string, ContextAdapter>>;
           context?: never;

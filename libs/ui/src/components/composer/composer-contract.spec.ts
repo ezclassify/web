@@ -672,8 +672,8 @@ describe.each(['marked-input', 'marked-textarea'] as const)(
         }
 
         /**
-         * Write the host's text the way a paste over the whole field does, then
-         * let the field read it (MarkedTextArea debounces its scan).
+         * Write the host's text the way a paste over the whole field does, then let
+         * the field read it (MarkedTextArea debounces its scan).
          */
         async function rewrite(field: Field, text: string): Promise<void> {
             field.host.value = text;

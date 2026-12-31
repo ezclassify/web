@@ -29,8 +29,8 @@ const tooltipByRoot = new WeakMap<
         /** Tells {@link target}'s owner the tooltip no longer describes it. */
         release?: () => void;
         /**
-         * Where focus goes when Escape closes the tooltip from inside it, when
-         * the one that showed it names a place other than the target.
+         * Where focus goes when Escape closes the tooltip from inside it, when the
+         * one that showed it names a place other than the target.
          */
         returnFocus?: () => HTMLElement | null;
         /** Fixed field edge and opening side for this tools disclosure. */

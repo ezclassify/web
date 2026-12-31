@@ -135,15 +135,15 @@ export type HostErrorCode =
     /** A nested library instance mounted inside a `whole` container. */
     | 'nested-root-in-whole'
     /**
-     * `role="part"` on what cannot be a part with no whole: the whole its
-     * container names, a member of a collection, or a body editor.
+     * `role="part"` on what cannot be a part with no whole: the whole its container
+     * names, a member of a collection, or a body editor.
      */
     | 'part-role-refused'
     /** A marking host that resolves no Context. */
     | 'context-unresolved'
     /**
-     * A translated view the runtime cannot show: on a form control or a
-     * controller host, or with no crosswalk to translate through.
+     * A translated view the runtime cannot show: on a form control or a controller
+     * host, or with no crosswalk to translate through.
      */
     | 'translate-refused'
     /** Two marking hosts with one id. */

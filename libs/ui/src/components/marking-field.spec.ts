@@ -62,11 +62,11 @@ async function createTestEngine(
     opts: {
         withSuppressedCategory?: boolean;
         /**
-         * Adds a caveat concept (SPECAT) whose label shares a leading "S" with
-         * the `level` category's SEALED: lets a test type a filter that
-         * prefix-matches both an already-selected single-select value and an
-         * addable concept in a different category, the shape the
-         * single-select-suppression + auto-highlight cases need.
+         * Adds a caveat concept (SPECAT) whose label shares a leading "S" with the
+         * `level` category's SEALED: lets a test type a filter that prefix-matches
+         * both an already-selected single-select value and an addable concept in a
+         * different category, the shape the single-select-suppression +
+         * auto-highlight cases need.
          */
         withOverlappingCaveat?: boolean;
         /**
@@ -81,16 +81,16 @@ async function createTestEngine(
          */
         withSuppressedCategoryDefault?: boolean;
         /**
-         * Frames every caveat value with "(" and ")" via the field's `each`
-         * affix, so the rendered string is "SEALED//(NOPOST)/(ORBIT)". Lets a
-         * test prove the paint claims a value's own framing rather than leaving
-         * it as undecorated text beside the token it belongs to.
+         * Frames every caveat value with "(" and ")" via the field's `each` affix,
+         * so the rendered string is "SEALED//(NOPOST)/(ORBIT)". Lets a test prove
+         * the paint claims a value's own framing rather than leaving it as
+         * undecorated text beside the token it belongs to.
          */
         withEachAffix?: boolean;
         /**
-         * Adds a second output, `caveat-first`, that writes the caveats ahead
-         * of the level: "NOPOST//SEALED". Lets a test tell which format a field
-         * writes in.
+         * Adds a second output, `caveat-first`, that writes the caveats ahead of
+         * the level: "NOPOST//SEALED". Lets a test tell which format a field writes
+         * in.
          */
         withCaveatFirstFormat?: boolean;
     } = {},
