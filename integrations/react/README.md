@@ -52,9 +52,9 @@ real HTTP, so the form works before you have a runtime of your own.
 `EZCLASSIFY_ALLOWED_ORIGINS` is your dev server's exact origin; `http://localhost:5173` is the Vite default.
 
 ```bash
-docker run --rm -p 3000:8080 \
+docker run --rm -p 127.0.0.1:3000:8080 \
   -e EZCLASSIFY_ALLOWED_ORIGINS=http://localhost:5173 \
-  ghcr.io/ezclassify/dev
+  ghcr.io/ezclassify/dev:1.0.0-rc.0
 ```
 
 The complete app is in [`examples/react-example`](https://github.com/ezclassify/web/tree/main/examples/react-example).

@@ -110,10 +110,7 @@ export function mountFieldChrome(
         fontSource?: HTMLElement;
         /** A select before the trailing chrome in the field's arrow order. */
         leadingSelect?: HTMLSelectElement;
-        /**
-         * An owned caption retained in reading order while chrome follows the
-         * work.
-         */
+        /** An owned caption retained in reading order while chrome follows the work. */
         header?: () => HTMLElement | null;
     },
 ): FieldChrome {

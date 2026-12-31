@@ -336,9 +336,9 @@ export type ComposerRow =
           readonly gated: boolean;
           readonly gatedReason?: string;
           /**
-           * What choosing it would also need, in the engine's words. The row
-           * stays selectable; once chosen, what is missing is a validation
-           * error with its fix.
+           * What choosing it would also need, in the engine's words. The row stays
+           * selectable; once chosen, what is missing is a validation error with its
+           * fix.
            */
           readonly hint?: string;
       }

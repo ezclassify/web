@@ -65,18 +65,17 @@ export const EZCLASSIFY_CONTEXTS = new InjectionToken<
 export type EzClassifyProvision = (
     | {
           /**
-           * The connected Context, for example the result of
-           * `connectContext()`. The application creates and owns it.
+           * The connected Context, for example the result of `connectContext()`. The
+           * application creates and owns it.
            */
           context: ContextAdapter;
           contexts?: never;
       }
     | {
           /**
-           * Several connected Contexts, each under the key
-           * `data-ezclassify-context` names. Markup outside any
-           * `data-ezclassify-context` ancestor has no Context and is reported
-           * as a host error; there is no implicit first key.
+           * Several connected Contexts, each under the key `data-ezclassify-context`
+           * names. Markup outside any `data-ezclassify-context` ancestor has no
+           * Context and is reported as a host error; there is no implicit first key.
            */
           contexts: Readonly<Record<string, ContextAdapter>>;
           context?: never;
